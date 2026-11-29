@@ -25,7 +25,7 @@ func TestAPIProductVersion(t *testing.T) {
 					Config:          providerConfigUs,
 					ConfigDirectory: config.TestStepDirectory(),
 					Check: resource.ComposeTestCheckFunc(
-						resource.TestCheckNoResourceAttr("konnect_api_product_version.my_null_api_product_version", "gateway_service"),
+						resource.TestCheckNoResourceAttr("konnect_api_product_version.my_null_api_product_version", "gateway_service.id"),
 					),
 				},
 			},

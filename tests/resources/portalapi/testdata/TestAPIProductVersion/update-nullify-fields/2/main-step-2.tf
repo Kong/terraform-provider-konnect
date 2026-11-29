@@ -34,4 +34,5 @@ resource "konnect_api_product" "my_apiproduct" {
 resource "konnect_api_product_version" "my_null_api_product_version" {
   api_product_id = konnect_api_product.my_apiproduct.id
   name           = "v1"
+  gateway_service = null
 }

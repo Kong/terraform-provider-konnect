@@ -18,6 +18,309 @@ servers:
   - url: 'https://me.api.konghq.com'
   - url: 'https://in.api.konghq.com'
 paths:
+  /v1/catalog-services:
+    post:
+      x-speakeasy-entity-operation: CatalogService#create
+      operationId: create-catalog-service
+      summary: Create Service
+      description: Creates a service.
+      requestBody:
+        $ref: '#/components/requestBodies/CreateCatalogServiceRequest'
+      responses:
+        '201':
+          $ref: '#/components/responses/CatalogServiceResponse'
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+      tags:
+        - Catalog Services
+  '/v1/catalog-services/{id}':
+    parameters:
+      - name: id
+        in: path
+        description: The `id` of the service.
+        required: true
+        schema:
+          type: string
+          example: 7f9fd312-a987-4628-b4c5-bb4f4fddd5f7
+    get:
+      x-speakeasy-entity-operation:
+        terraform-resource: CatalogService#read
+        terraform-datasource: null
+      operationId: fetch-catalog-service
+      summary: Get a Service
+      description: Fetches a service.
+      responses:
+        '200':
+          $ref: '#/components/responses/CatalogServiceResponse'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '404':
+          $ref: '#/components/responses/NotFound'
+      tags:
+        - Catalog Services
+    patch:
+      x-speakeasy-entity-operation: CatalogService#update
+      operationId: update-catalog-service
+      summary: Update Service
+      description: Updates a service.
+      requestBody:
+        $ref: '#/components/requestBodies/UpdateCatalogServiceRequest'
+      responses:
+        '200':
+          $ref: '#/components/responses/CatalogServiceResponse'
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '404':
+          $ref: '#/components/responses/NotFound'
+        '409':
+          $ref: '#/components/responses/Conflict'
+      tags:
+        - Catalog Services
+    delete:
+      x-speakeasy-entity-operation: CatalogService#delete
+      operationId: delete-catalog-service
+      summary: Delete Service
+      description: Deletes a service.
+      responses:
+        '204':
+          description: Service was deleted successfully.
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '404':
+          $ref: '#/components/responses/NotFound'
+      tags:
+        - Catalog Services
+  /v1/integration-instances:
+    post:
+      x-speakeasy-entity-operation: IntegrationInstance#create
+      operationId: create-integration-instance
+      summary: Create Integration Instance
+      description: Creates an integration instance.
+      requestBody:
+        $ref: '#/components/requestBodies/CreateIntegrationInstanceRequest'
+      responses:
+        '201':
+          $ref: '#/components/responses/IntegrationInstanceResponse'
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+      tags:
+        - Integration Instances
+  '/v1/integration-instances/{id}':
+    parameters:
+      - name: id
+        in: path
+        description: The `id` of the integration instance.
+        required: true
+        schema:
+          type: string
+          example: 3f51fa25-310a-421d-bd1a-007f859021a3
+    get:
+      x-speakeasy-entity-operation:
+        terraform-resource: IntegrationInstance#read
+        terraform-datasource: null
+      operationId: fetch-integration-instance
+      summary: Get an Integration Instance
+      description: Fetches a integration instance.
+      responses:
+        '200':
+          $ref: '#/components/responses/IntegrationInstanceResponse'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '404':
+          $ref: '#/components/responses/NotFound'
+      tags:
+        - Integration Instances
+    patch:
+      x-speakeasy-entity-operation: IntegrationInstance#update
+      operationId: update-integration-instance
+      summary: Update Integration Instance
+      description: Updates an integration instance.
+      requestBody:
+        $ref: '#/components/requestBodies/UpdateIntegrationInstanceRequest'
+      responses:
+        '200':
+          $ref: '#/components/responses/IntegrationInstanceResponse'
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '404':
+          $ref: '#/components/responses/NotFound'
+        '409':
+          $ref: '#/components/responses/Conflict'
+      tags:
+        - Integration Instances
+    delete:
+      x-speakeasy-entity-operation: IntegrationInstance#delete
+      operationId: delete-integration-instance
+      summary: Delete Integration Instance
+      description: Deletes an integration instance.
+      responses:
+        '204':
+          description: Integration Instance was deleted successfully.
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '404':
+          $ref: '#/components/responses/NotFound'
+      tags:
+        - Integration Instances
+  '/v1/integration-instances/{integrationInstanceId}/auth-config':
+    parameters:
+      - name: integrationInstanceId
+        in: path
+        description: The `id` of the integration instance.
+        required: true
+        schema:
+          type: string
+          example: 3f51fa25-310a-421d-bd1a-007f859021a3
+    get:
+      x-speakeasy-entity-operation:
+        terraform-resource: IntegrationInstanceAuthConfig#read
+        terraform-datasource: null
+      operationId: get-integration-instance-auth-config
+      summary: Get Integration Instance Auth Config
+      description: Fetches auth config scoped to the given integration instance.
+      responses:
+        '200':
+          $ref: '#/components/responses/IntegrationInstanceAuthConfigResponse'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '404':
+          $ref: '#/components/responses/NotFound'
+      tags:
+        - Integration Instance Auth Config
+    put:
+      x-speakeasy-entity-operation: 'IntegrationInstanceAuthConfig#create,update'
+      operationId: upsert-integration-instance-auth-config
+      summary: Upsert Integration Instance Auth Config
+      description: Upserts auth config scoped to the given integration instance.
+      requestBody:
+        $ref: '#/components/requestBodies/UpsertIntegrationInstanceAuthConfigRequest'
+      responses:
+        '200':
+          $ref: '#/components/responses/IntegrationInstanceAuthConfigResponse'
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '404':
+          $ref: '#/components/responses/NotFound'
+      tags:
+        - Integration Instance Auth Config
+    delete:
+      x-speakeasy-entity-operation: IntegrationInstanceAuthConfig#delete
+      operationId: delete-integration-instance-auth-config
+      summary: Delete Integration Instance Auth Config
+      description: Deletes the auth config scoped to the given integration instance.
+      responses:
+        '204':
+          description: Integration Instance Auth Config was deleted successfully.
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '404':
+          $ref: '#/components/responses/NotFound'
+      tags:
+        - Integration Instance Auth Config
+  '/v1/integration-instances/{integrationInstanceId}/auth-credential':
+    parameters:
+      - name: integrationInstanceId
+        in: path
+        description: The `id` of the integration instance.
+        required: true
+        schema:
+          type: string
+          example: 3f51fa25-310a-421d-bd1a-007f859021a3
+    post:
+      x-speakeasy-entity-operation: IntegrationInstanceAuthCredential#create
+      operationId: create-integration-instance-auth-credential
+      summary: Create Integration Instance Auth Credential
+      description: |
+        Creates an auth credential scoped to the given integration instance.
+        Auth credentials are singleton resources that have a 1-to-1 relationship with
+        an integration instance.
+
+        An attempt to create subsequent auth credentials for an instance will result in a 409 response.
+      requestBody:
+        $ref: '#/components/requestBodies/CreateIntegrationInstanceAuthCredentialRequest'
+      responses:
+        '201':
+          $ref: '#/components/responses/IntegrationInstanceAuthCredentialResponse'
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '404':
+          $ref: '#/components/responses/NotFound'
+        '409':
+          $ref: '#/components/responses/Conflict'
+      tags:
+        - Integration Instance Auth Credentials
+    get:
+      x-speakeasy-entity-operation:
+        terraform-resource: IntegrationInstanceAuthCredential#read
+        terraform-datasource: null
+      operationId: get-integration-instance-auth-credential
+      summary: Get Integration Instance Auth Credential
+      description: Fetches the auth credential scoped to the given integration instance.
+      responses:
+        '200':
+          $ref: '#/components/responses/IntegrationInstanceAuthCredentialResponse'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '404':
+          $ref: '#/components/responses/NotFound'
+      tags:
+        - Integration Instance Auth Credentials
+    delete:
+      x-speakeasy-entity-operation: IntegrationInstanceAuthCredential#delete
+      operationId: delete-integration-instance-auth-credential
+      summary: Delete Integration Instance Auth Credential
+      description: Deletes the auth credential scoped to the given integration instance.
+      responses:
+        '204':
+          description: Integration Instance Auth Credential was deleted successfully.
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '404':
+          $ref: '#/components/responses/NotFound'
+      tags:
+        - Integration Instance Auth Credentials
   /v2/api-products:
     post:
       x-speakeasy-entity-operation:
@@ -512,6 +815,211 @@ paths:
           $ref: '#/components/responses/ApiProductNotFound'
       tags:
         - API Products
+  /v2/application-auth-strategies:
+    post:
+      x-speakeasy-entity-operation:
+        terraform-resource: ApplicationAuthStrategy#create
+        terraform-datasource: null
+      operationId: create-app-auth-strategy
+      summary: Create App Auth Strategy
+      description: Creates an application auth strategy.
+      requestBody:
+        $ref: '#/components/requestBodies/CreateAppAuthStrategy'
+      responses:
+        '201':
+          $ref: '#/components/responses/CreateAppAuthStrategy'
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+      tags:
+        - App Auth Strategies
+  '/v2/application-auth-strategies/{authStrategyId}':
+    parameters:
+      - $ref: '#/components/parameters/AuthStrategyId'
+    get:
+      x-speakeasy-entity-operation:
+        terraform-resource: ApplicationAuthStrategy#read
+        terraform-datasource: null
+      operationId: get-app-auth-strategy
+      summary: Get App Auth Strategy
+      description: Returns an application auth strategy.
+      responses:
+        '200':
+          $ref: '#/components/responses/GetAppAuthStrategy'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '404':
+          $ref: '#/components/responses/NotFound'
+      tags:
+        - App Auth Strategies
+    put:
+      x-speakeasy-entity-operation:
+        terraform-resource: ApplicationAuthStrategy#update
+        terraform-datasource: null
+      operationId: replace-app-auth-strategy
+      summary: Replace App Auth Strategy
+      description: Replaces an application auth strategy.
+      requestBody:
+        $ref: '#/components/requestBodies/CreateAppAuthStrategy'
+      responses:
+        '200':
+          $ref: '#/components/responses/CreateAppAuthStrategy'
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '404':
+          $ref: '#/components/responses/NotFound'
+      tags:
+        - App Auth Strategies
+    delete:
+      x-speakeasy-entity-operation:
+        terraform-resource: ApplicationAuthStrategy#delete
+        terraform-datasource: null
+      operationId: delete-app-auth-strategy
+      summary: Delete App Auth Strategy
+      description: Deletes an application auth strategy. An application auth strategy can be deleted ONLY if it's not used by any product version within any portal regardless of their publication statuses. If an application auth strategy is still in use the request will result in an HTTP 409 CONFLICT.
+      responses:
+        '204':
+          description: No Content.
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '404':
+          $ref: '#/components/responses/NotFound'
+        '409':
+          $ref: '#/components/responses/Conflict'
+      tags:
+        - App Auth Strategies
+  /v2/audit-log-destinations:
+    post:
+      x-speakeasy-entity-operation:
+        terraform-resource: AuditLogDestination#create
+        terraform-datasource: null
+      operationId: create-audit-log-destination
+      summary: Create Audit Log Destination
+      description: Creates a configuration for the audit log destination.
+      requestBody:
+        $ref: '#/components/requestBodies/CreateAuditLogDestination'
+      responses:
+        '201':
+          $ref: '#/components/responses/AuditLogDestinationSingle'
+        '400':
+          $ref: '#/components/responses/AuditLogDestinationBadRequest'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+      tags:
+        - Audit Logs
+  '/v2/audit-log-destinations/{auditLogDestinationId}':
+    parameters:
+      - $ref: '#/components/parameters/AuditLogDestinationId'
+    get:
+      x-speakeasy-entity-operation:
+        terraform-resource: AuditLogDestination#read
+        terraform-datasource: null
+      operationId: get-audit-log-destination
+      summary: Get Audit Log Destination
+      description: Returns configuration for the audit log destination.
+      responses:
+        '200':
+          $ref: '#/components/responses/AuditLogDestinationSingle'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '404':
+          $ref: '#/components/responses/NotFound'
+      tags:
+        - Audit Logs
+    patch:
+      x-speakeasy-entity-operation:
+        terraform-resource: AuditLogDestination#update
+        terraform-datasource: null
+      operationId: update-audit-log-destination
+      summary: Update Audit Log Destination
+      description: Updates configuration for the audit log destination.
+      requestBody:
+        $ref: '#/components/requestBodies/UpdateAuditLogDestination'
+      responses:
+        '200':
+          $ref: '#/components/responses/AuditLogDestinationSingle'
+        '400':
+          $ref: '#/components/responses/AuditLogDestinationBadRequest'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '404':
+          $ref: '#/components/responses/NotFound'
+      tags:
+        - Audit Logs
+    delete:
+      x-speakeasy-entity-operation:
+        terraform-resource: AuditLogDestination#delete
+        terraform-datasource: null
+      operationId: delete-audit-log-destination
+      summary: Delete Audit Log Destination
+      description: Deletes configuration for the audit log destination.
+      responses:
+        '204':
+          description: No Content
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '404':
+          $ref: '#/components/responses/NotFound'
+        '409':
+          $ref: '#/components/responses/Conflict'
+      tags:
+        - Audit Logs
+  /v2/audit-log-webhook:
+    patch:
+      x-speakeasy-entity-operation:
+        terraform-resource: AuditLog#update
+        terraform-datasource: null
+      operationId: update-audit-log-webhook
+      summary: Update Audit Log Webhook
+      description: Updates the configuration for a webhook to receive audit logs.
+      requestBody:
+        $ref: '#/components/requestBodies/UpdateAuditLogWebhook'
+      responses:
+        '200':
+          $ref: '#/components/responses/AuditLogWebhook'
+        '400':
+          $ref: '#/components/responses/WebhookBadRequest'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+      tags:
+        - Audit Logs
+    get:
+      x-speakeasy-entity-operation:
+        terraform-resource: AuditLog#read
+        terraform-datasource: null
+      operationId: get-audit-log-webhook
+      summary: Get Audit Log Webhook
+      description: Returns configuration for the audit log webhook.
+      responses:
+        '200':
+          $ref: '#/components/responses/AuditLogWebhook'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+      tags:
+        - Audit Logs
   /v2/control-planes:
     get:
       x-speakeasy-entity-operation:
@@ -877,6 +1385,94 @@ paths:
           $ref: '#/components/responses/HTTP401Error'
       tags:
         - Services
+  /v2/dcr-providers:
+    post:
+      x-speakeasy-entity-operation:
+        terraform-resource: DcrProvider#create
+        terraform-datasource: null
+      operationId: create-dcr-provider
+      summary: Create DCR provider
+      description: Creates a DCR provider.
+      requestBody:
+        $ref: '#/components/requestBodies/CreateDcrProvider'
+      responses:
+        '201':
+          $ref: '#/components/responses/CreateDcrProvider'
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+      tags:
+        - DCR Providers
+  '/v2/dcr-providers/{dcrProviderId}':
+    parameters:
+      - name: dcrProviderId
+        in: path
+        description: DCR provider identifier
+        required: true
+        schema:
+          $ref: '#/components/schemas/UUID'
+        x-speakeasy-match: id
+    get:
+      x-speakeasy-entity-operation:
+        terraform-resource: DcrProvider#read
+        terraform-datasource: null
+      operationId: get-dcr-provider
+      summary: Get a DCR provider
+      description: Returns a DCR provider.
+      responses:
+        '200':
+          $ref: '#/components/responses/GetDcrProvider'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '404':
+          $ref: '#/components/responses/NotFound'
+      tags:
+        - DCR Providers
+    patch:
+      x-speakeasy-entity-operation:
+        terraform-resource: DcrProvider#update
+        terraform-datasource: null
+      operationId: update-dcr-provider
+      summary: Update DCR provider
+      description: Updates a DCR provider.
+      requestBody:
+        $ref: '#/components/requestBodies/UpdateDcrProvider'
+      responses:
+        '200':
+          $ref: '#/components/responses/GetDcrProvider'
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '404':
+          $ref: '#/components/responses/NotFound'
+      tags:
+        - DCR Providers
+    delete:
+      x-speakeasy-entity-operation:
+        terraform-resource: DcrProvider#delete
+        terraform-datasource: null
+      operationId: delete-dcr-provider
+      summary: Delete DCR provider
+      description: Deletes a DCR provider.
+      responses:
+        '204':
+          description: No Content.
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '404':
+          $ref: '#/components/responses/NotFound'
+      tags:
+        - DCR Providers
   '/v2/portals/{portalId}/appearance':
     get:
       x-speakeasy-entity-operation:
@@ -1260,6 +1856,112 @@ paths:
           $ref: '#/components/responses/ApiNotFound'
       tags:
         - API
+  '/v3/apis/{apiId}/documents':
+    parameters:
+      - $ref: '#/components/parameters/ApiId'
+    post:
+      x-speakeasy-entity-operation:
+        terraform-resource: ApiDocument#create
+        terraform-datasource: null
+      operationId: create-api-document
+      summary: Create API Document
+      description: |
+        Publish a new document attached to an API.
+
+        All configuration options may be provided in the frontmatter section of `content`. If you set values in both the `POST` request _and_ in the frontmatter, the values in the `POST` request will take precedence.
+      requestBody:
+        $ref: '#/components/requestBodies/CreateApiDocumentRequest'
+      responses:
+        '201':
+          $ref: '#/components/responses/ApiDocumentResponse'
+        '400':
+          description: Bad Request
+          content:
+            application/problem+json:
+              schema:
+                $ref: '#/components/schemas/BadRequestError'
+        '401':
+          $ref: '#/components/responses/ApiUnauthorized'
+        '403':
+          $ref: '#/components/responses/ApiForbidden'
+        '404':
+          $ref: '#/components/responses/ApiNotFound'
+        '409':
+          $ref: '#/components/responses/ApiSlugConflict'
+        '415':
+          $ref: '#/components/responses/UnsupportedMediaType'
+      tags:
+        - API Documentation
+  '/v3/apis/{apiId}/documents/{documentId}':
+    parameters:
+      - $ref: '#/components/parameters/ApiId'
+      - $ref: '#/components/parameters/DocumentId'
+    get:
+      x-speakeasy-entity-operation:
+        terraform-resource: ApiDocument#read
+        terraform-datasource: null
+      operationId: fetch-api-document
+      summary: Get an API Document
+      description: Returns a document for the API.
+      responses:
+        '200':
+          $ref: '#/components/responses/ApiDocumentResponse'
+        '401':
+          $ref: '#/components/responses/ApiUnauthorized'
+        '403':
+          $ref: '#/components/responses/ApiForbidden'
+        '404':
+          $ref: '#/components/responses/ApiNotFound'
+      tags:
+        - API Documentation
+    patch:
+      x-speakeasy-entity-operation:
+        terraform-resource: ApiDocument#update
+        terraform-datasource: null
+      operationId: update-api-document
+      summary: Update API Document
+      description: Updates a document for an API.
+      requestBody:
+        $ref: '#/components/requestBodies/UpdateApiDocumentRequest'
+      responses:
+        '200':
+          $ref: '#/components/responses/ApiDocumentResponse'
+        '400':
+          description: Bad Request
+          content:
+            application/problem+json:
+              schema:
+                $ref: '#/components/schemas/BadRequestError'
+        '401':
+          $ref: '#/components/responses/ApiUnauthorized'
+        '403':
+          $ref: '#/components/responses/ApiForbidden'
+        '404':
+          $ref: '#/components/responses/ApiNotFound'
+        '409':
+          $ref: '#/components/responses/ApiSlugConflict'
+        '415':
+          $ref: '#/components/responses/UnsupportedMediaType'
+      tags:
+        - API Documentation
+    delete:
+      x-speakeasy-entity-operation:
+        terraform-resource: ApiDocument#delete
+        terraform-datasource: null
+      operationId: delete-api-document
+      summary: Delete API Documentation
+      description: Removes a document from an API.
+      responses:
+        '204':
+          description: Document for the API was deleted successfully.
+        '401':
+          $ref: '#/components/responses/ApiUnauthorized'
+        '403':
+          $ref: '#/components/responses/ApiForbidden'
+        '404':
+          $ref: '#/components/responses/ApiNotFound'
+      tags:
+        - API Documentation
   '/v3/apis/{apiId}/implementations':
     parameters:
       - $ref: '#/components/parameters/ApiId'
@@ -1404,6 +2106,238 @@ paths:
           $ref: '#/components/responses/ApiNotFound'
       tags:
         - API Publication
+  '/v3/apis/{apiId}/specifications':
+    parameters:
+      - $ref: '#/components/parameters/ApiId'
+    post:
+      x-speakeasy-entity-operation:
+        terraform-resource: ApiSpecification#create
+        terraform-datasource: null
+      operationId: create-api-spec
+      summary: Create API Specification
+      description: |
+        Creates a specification (OpenAPI or AsyncAPI) for an API.
+        **Note:** You can only have one specification for an API. This endpoint is deprecated and will be removed: use /versions instead.
+      requestBody:
+        $ref: '#/components/requestBodies/CreateApiSpecRequest'
+      responses:
+        '201':
+          $ref: '#/components/responses/ApiSpecResponse'
+        '400':
+          description: Bad Request
+          content:
+            application/problem+json:
+              schema:
+                $ref: '#/components/schemas/BadRequestError'
+        '401':
+          $ref: '#/components/responses/ApiUnauthorized'
+        '403':
+          $ref: '#/components/responses/ApiForbidden'
+        '404':
+          $ref: '#/components/responses/ApiNotFound'
+        '409':
+          $ref: '#/components/responses/ApiSpecConflict'
+        '415':
+          $ref: '#/components/responses/UnsupportedMediaType'
+      deprecated: true
+      tags:
+        - API Specification
+  '/v3/apis/{apiId}/specifications/{specId}':
+    parameters:
+      - $ref: '#/components/parameters/ApiId'
+      - $ref: '#/components/parameters/SpecId'
+    get:
+      x-speakeasy-entity-operation:
+        terraform-resource: ApiSpecification#read
+        terraform-datasource: null
+      operationId: fetch-api-spec
+      summary: Get API Specification
+      description: |
+        Fetches the specification (OpenAPI or AsyncAPI) of an API.
+        **Note:** This endpoint is deprecated and will be removed: use /versions instead.
+      responses:
+        '200':
+          $ref: '#/components/responses/ApiSpecResponse'
+        '401':
+          $ref: '#/components/responses/ApiUnauthorized'
+        '403':
+          $ref: '#/components/responses/ApiForbidden'
+        '404':
+          $ref: '#/components/responses/ApiNotFound'
+      deprecated: true
+      tags:
+        - API Specification
+    patch:
+      x-speakeasy-entity-operation:
+        terraform-resource: ApiSpecification#update
+        terraform-datasource: null
+      operationId: update-api-spec
+      summary: Update API Specification
+      description: |
+        Updates the specification (OpenAPI or AsyncAPI) of an API.
+        **Note:** This endpoint is deprecated and will be removed: use /versions instead.
+      requestBody:
+        $ref: '#/components/requestBodies/UpdateApiSpecRequest'
+      responses:
+        '200':
+          $ref: '#/components/responses/ApiSpecResponse'
+        '400':
+          description: Bad Request
+          content:
+            application/problem+json:
+              schema:
+                $ref: '#/components/schemas/BadRequestError'
+        '401':
+          $ref: '#/components/responses/ApiUnauthorized'
+        '403':
+          $ref: '#/components/responses/ApiForbidden'
+        '404':
+          $ref: '#/components/responses/ApiNotFound'
+        '409':
+          $ref: '#/components/responses/ApiSpecHiddenConflict'
+        '415':
+          $ref: '#/components/responses/UnsupportedMediaType'
+      deprecated: true
+      tags:
+        - API Specification
+    delete:
+      x-speakeasy-entity-operation:
+        terraform-resource: ApiSpecification#delete
+        terraform-datasource: null
+      operationId: delete-api-spec
+      summary: Delete API Specification
+      description: |
+        Deletes the specification (OpenAPI or AsyncAPI) of an API.
+        **Note:** This endpoint is deprecated and will be removed: use /versions instead.
+      responses:
+        '204':
+          description: API Specification was deleted successfully.
+        '401':
+          $ref: '#/components/responses/ApiUnauthorized'
+        '403':
+          $ref: '#/components/responses/ApiForbidden'
+        '404':
+          $ref: '#/components/responses/ApiNotFound'
+      deprecated: true
+      tags:
+        - API Specification
+  '/v3/apis/{apiId}/versions':
+    parameters:
+      - $ref: '#/components/parameters/ApiId'
+    post:
+      x-speakeasy-entity-operation:
+        terraform-resource: ApiVersion#create
+        terraform-datasource: null
+      operationId: create-api-version
+      summary: Create API Version
+      description: |
+        Creates a version (OpenAPI or AsyncAPI) for an API.
+      requestBody:
+        $ref: '#/components/requestBodies/CreateApiVersionRequest'
+      responses:
+        '201':
+          $ref: '#/components/responses/ApiVersionResponse'
+        '400':
+          description: Bad Request
+          content:
+            application/problem+json:
+              schema:
+                $ref: '#/components/schemas/BadRequestError'
+        '401':
+          $ref: '#/components/responses/ApiUnauthorized'
+        '403':
+          $ref: '#/components/responses/ApiForbidden'
+        '404':
+          $ref: '#/components/responses/ApiNotFound'
+        '409':
+          $ref: '#/components/responses/ApiSpecConflict'
+        '415':
+          $ref: '#/components/responses/UnsupportedMediaType'
+      tags:
+        - API Version
+  '/v3/apis/{apiId}/versions/{versionId}':
+    parameters:
+      - $ref: '#/components/parameters/ApiId'
+      - $ref: '#/components/parameters/VersionId'
+    get:
+      x-speakeasy-entity-operation:
+        terraform-resource: ApiVersion#read
+        terraform-datasource: null
+      operationId: fetch-api-version
+      summary: Get an API Version
+      description: Fetches the version (OpenAPI or AsyncAPI) of an API.
+      responses:
+        '200':
+          $ref: '#/components/responses/ApiVersionResponse'
+        '401':
+          $ref: '#/components/responses/ApiUnauthorized'
+        '403':
+          $ref: '#/components/responses/ApiForbidden'
+        '404':
+          $ref: '#/components/responses/ApiNotFound'
+      tags:
+        - API Version
+    patch:
+      x-speakeasy-entity-operation:
+        terraform-resource: ApiVersion#update
+        terraform-datasource: null
+      operationId: update-api-version
+      summary: Update API Version
+      description: Updates the version (OpenAPI or AsyncAPI) of an API.
+      parameters:
+        - name: force
+          in: query
+          description: |
+            If true, allows operations to be removed from the current version when using access control enforcement.
+            If false, operations removal will be rejected with a 409 error.
+            Omitting the value (i.e., setting `?force`) means true.
+          schema:
+            type: string
+            default: 'false'
+            enum:
+              - 'true'
+              - 'false'
+      requestBody:
+        $ref: '#/components/requestBodies/UpdateApiVersionRequest'
+      responses:
+        '200':
+          $ref: '#/components/responses/ApiVersionResponse'
+        '400':
+          description: Bad Request
+          content:
+            application/problem+json:
+              schema:
+                $ref: '#/components/schemas/BadRequestError'
+        '401':
+          $ref: '#/components/responses/ApiUnauthorized'
+        '403':
+          $ref: '#/components/responses/ApiForbidden'
+        '404':
+          $ref: '#/components/responses/ApiNotFound'
+        '409':
+          $ref: '#/components/responses/ApiVersionPatchConflict'
+        '415':
+          $ref: '#/components/responses/UnsupportedMediaType'
+      tags:
+        - API Version
+    delete:
+      x-speakeasy-entity-operation:
+        terraform-resource: ApiVersion#delete
+        terraform-datasource: null
+      operationId: delete-api-version
+      summary: Delete API Version
+      description: Deletes the version (OpenAPI or AsyncAPI) of an API.
+      responses:
+        '204':
+          description: API Version was deleted successfully.
+        '401':
+          $ref: '#/components/responses/ApiUnauthorized'
+        '403':
+          $ref: '#/components/responses/ApiForbidden'
+        '404':
+          $ref: '#/components/responses/ApiNotFound'
+      tags:
+        - API Version
   /v3/portals:
     get:
       x-speakeasy-entity-operation:
@@ -2965,6 +3899,38 @@ paths:
           $ref: '#/components/responses/NotFound'
       tags:
         - Portal Team Membership
+  /v2/audit-log-webhook#delete:
+    patch:
+      x-speakeasy-entity-operation:
+        terraform-resource: AuditLog#delete
+        terraform-datasource: null
+      operationId: delete-audit-log-webhook
+      summary: Delete the audit log webhook
+      description: Disables the audit log webhook.
+      requestBody:
+        description: The request schema to disable an audit log webhook.
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                enabled:
+                  description: Indicates that the data should not be sent to the webhook.
+                  type: boolean
+                  const: false
+                  nullable: false
+      responses:
+        '200':
+          $ref: '#/components/responses/AuditLogWebhook'
+        '400':
+          $ref: '#/components/responses/WebhookBadRequest'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+      tags:
+        - Audit Logs
+        - Audit Logs
 components:
   parameters:
     ApiId:
@@ -2992,6 +3958,23 @@ components:
       schema:
         type: string
         format: uuid
+      x-speakeasy-match: id
+    AuditLogDestinationId:
+      schema:
+        type: string
+        format: uuid
+      name: auditLogDestinationId
+      in: path
+      required: true
+      description: ID of the Audit Log Destination.
+      x-speakeasy-match: id
+    AuthStrategyId:
+      name: authStrategyId
+      description: Application auth strategy identifier
+      in: path
+      required: true
+      schema:
+        $ref: '#/components/schemas/UUID'
       x-speakeasy-match: id
     ControlPlaneFilter:
       name: filter
@@ -3049,6 +4032,16 @@ components:
         type: string
         format: uuid
         example: d32d905a-ed33-46a3-a093-d8f536af9a8a
+      x-speakeasy-match: id
+    DocumentId:
+      schema:
+        type: string
+        format: uuid
+        example: de5c9818-be5c-42e6-b514-e3d4bc30ddeb
+      name: documentId
+      description: The document identifier related to the API
+      in: path
+      required: true
       x-speakeasy-match: id
     FilterByLabels:
       x-speakeasy-name-override: filter_labels
@@ -3192,6 +4185,16 @@ components:
       required: false
       schema:
         type: string
+    SpecId:
+      schema:
+        type: string
+        format: uuid
+        example: d32d905a-ed33-46a3-a093-d8f536af9a8a
+      name: specId
+      description: The API specification identifier
+      in: path
+      required: true
+      x-speakeasy-match: id
     TeamId:
       schema:
         type: string
@@ -3227,6 +4230,16 @@ components:
       required: false
       schema:
         type: string
+    VersionId:
+      schema:
+        type: string
+        format: uuid
+        example: d32d905a-ed33-46a3-a093-d8f536af9a8a
+      name: versionId
+      description: The API version identifier
+      in: path
+      required: true
+      x-speakeasy-match: id
     Workspace:
       description: The name of the workspace
       in: path
@@ -6340,8 +7353,10 @@ components:
             The form's name. Only `developer-registration` is accepted at this time
           type: string
           example: developer-registration
+          default: developer-registration
           enum:
             - developer-registration
+          x-gen-optional-computed: true
         status:
           type: string
           example: unpublished
@@ -6786,16 +7801,16 @@ components:
             version:
               description: The version of the API the application is registered to.
               type: string
-              default: null
               nullable: true
-              x-speakeasy-param-computed: false
             entity_type:
               $ref: '#/components/schemas/EntityType'
+          readOnly: true
           required:
             - id
             - name
             - version
             - entity_type
+          x-speakeasy-param-suppress-computed-diff: true
         application:
           description: Details about the application the registration is part of.
           type: object
@@ -6806,9 +7821,11 @@ components:
             name:
               description: The name of the application the registration is part of.
               type: string
+          readOnly: true
           required:
             - id
             - name
+          x-speakeasy-param-suppress-computed-diff: true
         consumer:
           description: Details about the consumer associated with this application registration.
           type: object
@@ -7711,23 +8728,20 @@ components:
               type: array
               items:
                 $ref: '#/components/schemas/PortalMenuItem'
-              default: null
-              nullable: true
-              x-speakeasy-param-computed: false
+              default: []
+              nullable: false
             footer_sections:
               type: array
               items:
                 $ref: '#/components/schemas/PortalFooterMenuSection'
-              default: null
-              nullable: true
-              x-speakeasy-param-computed: false
+              default: []
+              nullable: false
             footer_bottom:
               type: array
               items:
                 $ref: '#/components/schemas/PortalMenuItem'
-              default: null
-              nullable: true
-              x-speakeasy-param-computed: false
+              default: []
+              nullable: false
           x-speakeasy-param-computed: false
         spec_renderer:
           description: The spec renderer settings of this portal
@@ -7924,14 +8938,7 @@ components:
         topics:
           - api
           - portal
-      additionalProperties:
-        oneOf:
-          - type: string
-          - type: number
-          - type: boolean
-          - type: array
-            items:
-              type: string
+      additionalProperties: true
       x-speakeasy-type-override: any
     TeamName:
       description: The name of the team.
@@ -8068,6 +9075,11 @@ components:
       description: The identity provider that contains configuration data for the OIDC authentication integration.
       type: object
       properties:
+        type:
+          type: string
+          const: oidc
+          readOnly: true
+          x-speakeasy-param-suppress-computed-diff: true
         issuer_url:
           $ref: '#/components/schemas/OIDCIdentityProviderIssuer'
         client_id:
@@ -8093,6 +9105,96 @@ components:
       example: 'https://mocksaml.com/api/saml/metadata'
       title: SAML Identity Provider Metadata URL
     PortalSAMLIdentityProviderConfig:
+      description: The identity provider that contains configuration data for the SAML authentication integration.
+      type: object
+      properties:
+        type:
+          type: string
+          const: saml
+          readOnly: true
+          x-speakeasy-param-suppress-computed-diff: true
+        idp_metadata_url:
+          $ref: '#/components/schemas/SAMLIdentityProviderMetadataURL'
+        idp_metadata_xml:
+          description: 'The identity provider''s SAML metadata. If the identity provider supports a metadata URL, you can use the idp_metadata_url field instead.'
+          type: string
+          default: ''
+        sp_metadata_url:
+          type: string
+          format: path
+          readOnly: true
+          x-speakeasy-param-suppress-computed-diff: true
+        sp_entity_id:
+          type: string
+          readOnly: true
+          x-speakeasy-param-suppress-computed-diff: true
+        callback_url:
+          type: string
+          format: path
+          readOnly: true
+          x-speakeasy-param-suppress-computed-diff: true
+      additionalProperties: false
+      title: Portal SAML Identity Provider Config
+      x-gen-rename: SAMLIdentityProviderConfig
+    PortalIdentityProviderConfig:
+      description: The configuration data for the authentication integration.
+      discriminator:
+        propertyName: type
+        mapping:
+          oidc: '#/components/schemas/PortalOIDCIdentityProviderConfig'
+          saml: '#/components/schemas/PortalSAMLIdentityProviderConfig'
+      oneOf:
+        - $ref: '#/components/schemas/PortalOIDCIdentityProviderConfig'
+        - $ref: '#/components/schemas/PortalSAMLIdentityProviderConfig'
+      title: Portal Identity Provider Config
+    PortalIdentityProvider:
+      description: The identity provider that contains configuration data for authentication integration.
+      type: object
+      properties:
+        id:
+          $ref: '#/components/schemas/UUID'
+        type:
+          $ref: '#/components/schemas/IdentityProviderType'
+        enabled:
+          $ref: '#/components/schemas/IdentityProviderEnabled'
+        config:
+          $ref: '#/components/schemas/PortalIdentityProviderConfig'
+        created_at:
+          $ref: '#/components/schemas/CreatedAt'
+        updated_at:
+          $ref: '#/components/schemas/UpdatedAt'
+      title: Portal Identity Provider
+      x-declarative-transform-from-api:
+        jq: |
+          .config += { type: .type }
+    CreateOIDCIdentityProviderScopes:
+      description: The scopes requested by your application when authenticating with the identity provider. Must include `openid`.
+      allOf:
+        - $ref: '#/components/schemas/OIDCIdentityProviderScopes'
+        - minItems: 1
+      title: Create OIDC Identity Provider Scopes
+    CreateOIDCIdentityProviderConfig:
+      description: The configuration data for creating an OIDC authentication integration.
+      type: object
+      properties:
+        issuer_url:
+          $ref: '#/components/schemas/OIDCIdentityProviderIssuer'
+        client_id:
+          $ref: '#/components/schemas/OIDCIdentityProviderClientId'
+        client_secret:
+          $ref: '#/components/schemas/OIDCIdentityProviderClientSecret'
+        scopes:
+          $ref: '#/components/schemas/CreateOIDCIdentityProviderScopes'
+        claim_mappings:
+          $ref: '#/components/schemas/OIDCIdentityProviderClaimMappings'
+      additionalProperties: false
+      required:
+        - issuer_url
+        - client_id
+        - client_secret
+      title: Create OIDC Identity Provider Config
+      x-speakeasy-name-override: OIDCIdentityProviderConfig
+    schemas-PortalSAMLIdentityProviderConfig:
       description: The identity provider that contains configuration data for the SAML authentication integration.
       type: object
       properties:
@@ -8124,61 +9226,11 @@ components:
       additionalProperties: false
       title: Portal SAML Identity Provider Config
       x-speakeasy-name-override: SAMLIdentityProviderConfig
-    PortalIdentityProviderConfig:
-      description: The configuration data for the authentication integration.
-      oneOf:
-        - $ref: '#/components/schemas/PortalOIDCIdentityProviderConfig'
-        - $ref: '#/components/schemas/PortalSAMLIdentityProviderConfig'
-      title: Portal Identity Provider Config
-    PortalIdentityProvider:
-      description: The identity provider that contains configuration data for authentication integration.
-      type: object
-      properties:
-        id:
-          $ref: '#/components/schemas/UUID'
-        type:
-          $ref: '#/components/schemas/IdentityProviderType'
-        enabled:
-          $ref: '#/components/schemas/IdentityProviderEnabled'
-        config:
-          $ref: '#/components/schemas/PortalIdentityProviderConfig'
-        created_at:
-          $ref: '#/components/schemas/CreatedAt'
-        updated_at:
-          $ref: '#/components/schemas/UpdatedAt'
-      title: Portal Identity Provider
-    CreateOIDCIdentityProviderScopes:
-      description: The scopes requested by your application when authenticating with the identity provider. Must include `openid`.
-      allOf:
-        - $ref: '#/components/schemas/OIDCIdentityProviderScopes'
-        - minItems: 1
-      title: Create OIDC Identity Provider Scopes
-    CreateOIDCIdentityProviderConfig:
-      description: The configuration data for creating an OIDC authentication integration.
-      type: object
-      properties:
-        issuer_url:
-          $ref: '#/components/schemas/OIDCIdentityProviderIssuer'
-        client_id:
-          $ref: '#/components/schemas/OIDCIdentityProviderClientId'
-        client_secret:
-          $ref: '#/components/schemas/OIDCIdentityProviderClientSecret'
-        scopes:
-          $ref: '#/components/schemas/CreateOIDCIdentityProviderScopes'
-        claim_mappings:
-          $ref: '#/components/schemas/OIDCIdentityProviderClaimMappings'
-      additionalProperties: false
-      required:
-        - issuer_url
-        - client_id
-        - client_secret
-      title: Create OIDC Identity Provider Config
-      x-speakeasy-name-override: OIDCIdentityProviderConfig
     PortalCreateIdentityProviderConfig:
       description: The configuration data for creating an authentication integration.
       oneOf:
         - $ref: '#/components/schemas/CreateOIDCIdentityProviderConfig'
-        - $ref: '#/components/schemas/PortalSAMLIdentityProviderConfig'
+        - $ref: '#/components/schemas/schemas-PortalSAMLIdentityProviderConfig'
       title: Portal Create Identity Provider Config
     PortalCreateIdentityProvider:
       description: The identity provider that contains configuration data for creating an authentication integration.
@@ -8379,6 +9431,7 @@ components:
       example: flights-api-registration
       maxLength: 128
       pattern: '^[a-z0-9-]+$'
+      x-gen-optional-computed: true
     CustomFormStatus:
       description: |
         Whether the form is visible to developers on the portal. `unpublished` forms aren't shown to developers; for the `developer_registration` form, a default form is shown instead.
@@ -9237,6 +10290,7 @@ components:
           example: submit
           enum:
             - submit
+          x-gen-optional-computed: true
         type:
           type: string
           example: submit
@@ -9427,6 +10481,73 @@ components:
       nullable: true
       required:
         - message
+    ApiDocumentId:
+      description: The API document identifier.
+      type: string
+      format: uuid
+      example: de5c9818-be5c-42e6-b514-e3d4bc30ddeb
+      readOnly: true
+      title: API Document ID
+      x-speakeasy-param-suppress-computed-diff: true
+    ApiDocumentContent:
+      description: Raw markdown content to display in your Portal
+      type: string
+      title: API Document Content
+    ApiDocumentTitle:
+      description: The title of the document. Used to populate the `<title>` tag for the page
+      type: string
+      example: API Document
+      title: API Document Title
+    ApiDocumentStatus:
+      description: If `status=published` the document will be visible in your live portal
+      type: string
+      default: unpublished
+      enum:
+        - published
+        - unpublished
+      x-speakeasy-unknown-values: allow
+    ApiDocumentParentDocumentId:
+      description: |
+        API Documents may be rendered as a tree of files.
+
+        Specify the `id` of another API Document as the `parent_document_id` to add some heirarchy do your documents.
+      type: string
+      format: uuid
+      example: null
+      default: null
+      nullable: true
+      title: API Document Parent Document ID
+      x-speakeasy-param-computed: false
+    ApiDocumentSlug:
+      description: |
+        The `slug` is used in generated URLs to provide human readable paths.
+
+        Defaults to `slugify(title)`
+      type: string
+      example: api-document
+      pattern: '^[\w-]+$'
+      title: API Document Slug
+    ApiDocument:
+      type: object
+      properties:
+        id:
+          $ref: '#/components/schemas/ApiDocumentId'
+        content:
+          $ref: '#/components/schemas/ApiDocumentContent'
+        title:
+          $ref: '#/components/schemas/ApiDocumentTitle'
+        slug:
+          $ref: '#/components/schemas/ApiDocumentSlug'
+        status:
+          $ref: '#/components/schemas/ApiDocumentStatus'
+        parent_document_id:
+          $ref: '#/components/schemas/ApiDocumentParentDocumentId'
+        created_at:
+          $ref: '#/components/schemas/CreatedAt'
+        updated_at:
+          $ref: '#/components/schemas/UpdatedAt'
+      additionalProperties: false
+      title: API Document
     ApiVersionSummary:
       type: object
       properties:
@@ -9456,6 +10577,80 @@ components:
       title: API Version Summary
       x-speakeasy-param-suppress-computed-diff: true
       x-speakeasy-terraform-ignore: true
+    APIVersionRequest:
+      type: object
+      properties:
+        version:
+          description: The version of the api.
+          type: string
+          example: 1.0.0
+          default: null
+          nullable: true
+          x-speakeasy-param-computed: false
+        spec:
+          type: object
+          default: null
+          additionalProperties: false
+          nullable: true
+          properties:
+            content:
+              default: null
+              description: 'The raw content of API specification, in json or yaml format (OpenAPI or AsyncAPI).'
+              example: '{"openapi":"3.0.3","info":{"title":"Example API","version":"1.0.0"},"paths":{"/example":{"get":{"summary":"Example endpoint","responses":{"200":{"description":"Successful response"}}}}}}'
+              nullable: true
+              type: string
+              x-speakeasy-param-computed: false
+          x-speakeasy-param-computed: false
+      additionalProperties: false
+      title: API Version Request
+    ApiSpec:
+      type: object
+      properties:
+        id:
+          description: The API specification identifier.
+          type: string
+          format: uuid
+          example: 7710d5c4-d902-410b-992f-18b814155b53
+          readOnly: true
+          x-speakeasy-param-suppress-computed-diff: true
+        content:
+          default: null
+          description: |
+            The raw content of your API specification, in json or yaml format (OpenAPI or AsyncAPI).
+          example: '{"openapi":"3.0.3","info":{"title":"Example API","version":"1.0.0"},"paths":{"/example":{"get":{"summary":"Example endpoint","responses":{"200":{"description":"Successful response"}}}}}}'
+          nullable: true
+          type: string
+          x-speakeasy-param-computed: false
+        validation_messages:
+          description: The errors that occurred while parsing the API specification.
+          type: array
+          items:
+            type: object
+            additionalProperties: false
+            required:
+              - message
+            properties:
+              message:
+                type: string
+          readOnly: true
+          x-speakeasy-param-suppress-computed-diff: true
+        type:
+          description: |
+            The type of specification being stored. This allows us to render the specification correctly.
+          type: string
+          example: oas3
+          enum:
+            - oas2
+            - oas3
+            - asyncapi
+          title: API Spec Type
+          x-speakeasy-unknown-values: allow
+        created_at:
+          $ref: '#/components/schemas/CreatedAt'
+        updated_at:
+          $ref: '#/components/schemas/UpdatedAt'
+      additionalProperties: false
+      title: API Specification
     ApiPublicationVisibility:
       description: |
         The visibility of the API in the portal.
@@ -9534,6 +10729,7 @@ components:
           type: string
           format: uuid
           nullable: true
+          x-gen-optional-computed: true
           x-speakeasy-param-computed: true
         warnings:
           description: Informational warnings (e.g. incompatible fields stripped for ACE). Empty if none.
@@ -9602,6 +10798,8 @@ components:
       properties:
         id:
           $ref: '#/components/schemas/UUID'
+          readOnly: true
+          x-speakeasy-param-suppress-computed-diff: true
         created_at:
           $ref: '#/components/schemas/CreatedAt'
         updated_at:
@@ -9619,6 +10817,8 @@ components:
       properties:
         id:
           $ref: '#/components/schemas/UUID'
+          readOnly: true
+          x-speakeasy-param-suppress-computed-diff: true
         created_at:
           $ref: '#/components/schemas/CreatedAt'
         updated_at:
@@ -9866,7 +11066,9 @@ components:
         updated_at:
           $ref: '#/components/schemas/UpdatedAt'
         labels:
+          default: {}
           $ref: '#/components/schemas/Labels'
+          x-gen-optional-computed: true
         public_labels:
           default: {}
           $ref: '#/components/schemas/PublicLabels'
@@ -9890,12 +11092,13 @@ components:
         id:
           type: string
           format: uuid
+          readOnly: true
+          x-speakeasy-param-suppress-computed-diff: true
         parent_document_id:
           type: string
           format: uuid
-          default: null
+          default: ''
           nullable: true
-          x-speakeasy-param-computed: false
         title:
           type: string
         slug:
@@ -9927,6 +11130,12 @@ components:
         - updated_at
         - created_at
       title: ApiProductDocument
+      x-declarative-transform-from-api:
+        jq: |
+          . + {
+            content: (.content | @base64),
+            parent_document_id: (if .parent_document_id == "" then null else .parent_document_id end)
+          }
     AuthStrategySyncError:
       type: object
       properties:
@@ -10010,10 +11219,9 @@ components:
               type: string
               format: uuid
               example: e4d9ebb1-26b4-426a-b00e-cb67044f3baf
-              default: null
               deprecated: true
-              nullable: true
-              x-speakeasy-param-computed: false
+              readOnly: true
+              x-speakeasy-param-suppress-computed-diff: true
             control_plane_id:
               description: The identifier of the control plane that the gateway service resides in
               type: string
@@ -10095,6 +11303,9 @@ components:
         - created_at
         - updated_at
       title: API Product Version Spec
+      x-declarative-transform-from-api:
+        jq: |
+          . + { content: (.content | @base64) }
     CreateAPIProductDTO:
       x-speakeasy-entity: ApiProduct
       description: The request schema to create an API product.
@@ -10113,7 +11324,9 @@ components:
           default: ''
           nullable: true
         labels:
+          default: {}
           $ref: '#/components/schemas/Labels'
+          x-gen-optional-computed: true
         public_labels:
           default: {}
           $ref: '#/components/schemas/PublicLabels'
@@ -10365,10 +11578,8 @@ components:
           description: 'Indicates if the version of the API product is deprecated. Applies deprecation or removes deprecation from all related portal product versions. This field is deprecated: Use [PortalProductVersion.deprecated](https://docs.konghq.com/konnect/api/portal-management/v2/#/operations/create-portal-product-version) instead.'
           type: boolean
           example: false
-          default: null
+          default: false
           deprecated: true
-          nullable: true
-          x-speakeasy-param-computed: false
         notify:
           description: |
             When set to `true`, and all the following conditions are true:
@@ -10380,7 +11591,9 @@ components:
           example: true
           nullable: false
         gateway_service:
+          default: null
           $ref: '#/components/schemas/GatewayServicePayload'
+          nullable: true
         labels:
           $ref: '#/components/schemas/LabelsUpdate'
       additionalProperties: false
@@ -10470,6 +11683,1462 @@ components:
       maxProperties: 50
       title: PublicLabelsUpdate
       writeOnly: true
+    LogFormat:
+      description: The output format of each log messages.
+      type: string
+      default: cef
+      enum:
+        - cef
+        - json
+        - cps
+      x-speakeasy-unknown-values: allow
+    AuditLogDestination:
+      description: Audit Log Destination Schema
+      type: object
+      properties:
+        id:
+          description: The unique ID of the audit log destination.
+          type: string
+          format: uuid
+          readOnly: true
+          x-speakeasy-param-suppress-computed-diff: true
+        name:
+          description: The name of the audit log destination.
+          type: string
+          default: null
+          nullable: true
+          x-speakeasy-param-computed: false
+        endpoint:
+          description: The endpoint that will receive audit log messages.
+          type: string
+          example: 'https://example.com/audit-logs'
+          default: null
+          nullable: true
+          x-speakeasy-param-computed: false
+        log_format:
+          $ref: '#/components/schemas/LogFormat'
+        skip_ssl_verification:
+          description: Indicates if the SSL certificate verification of the host endpoint should be skipped when delivering payloads.
+          type: boolean
+          example: false
+          default: false
+        created_at:
+          description: Timestamp when this webhook was created.
+          type: string
+          format: date-time
+          readOnly: true
+          x-speakeasy-param-suppress-computed-diff: true
+        updated_at:
+          description: 'Timestamp when this webhook was last updated. Initial value is 0001-01-01T00:00:0Z.'
+          type: string
+          format: date-time
+          readOnly: true
+          x-speakeasy-param-suppress-computed-diff: true
+      title: AuditLogDestination
+    DcrConfigPropertyInitialClientId:
+      description: |
+        This ID should be copied from your identity provider's settings after you create a client
+        and assign it as the management client for DCR for this developer portal
+      type: string
+      maxLength: 256
+      title: DcrConfigPropertyInitialClientId
+    DcrConfigPropertyInitialClientSecret:
+      description: |
+        This secret should be copied from your identity provider's settings after you create a client
+        and assign it as the management client for DCR for this developer portal
+      type: string
+      maxLength: 256
+      title: DcrConfigPropertyInitialClientSecret
+      writeOnly: true
+      x-speakeasy-param-sensitive: true
+      x-speakeasy-terraform-plan-only: true
+    DcrConfigPropertyDcrToken:
+      description: |
+        This secret should be copied from your identity provider's settings after you create a client
+        and assign it as the management client for DCR for this developer portal
+      type: string
+      maxLength: 256
+      title: DcrConfigPropertyInitialDcrToken
+      writeOnly: true
+      x-speakeasy-param-sensitive: true
+      x-speakeasy-terraform-plan-only: true
+    DcrConfigPropertyInitialClientAudience:
+      description: |
+        This is the audience value used for the initial client.
+        If using a custom domain on Auth0, this must be set as to the Auth0 Management API audience value.
+        If left blank, the issuer will be used instead.
+      type: string
+      default: null
+      maxLength: 256
+      nullable: true
+      title: DcrConfigPropertyInitialClientAudience
+      x-speakeasy-param-computed: false
+    DcrConfigPropertyApiKey:
+      description: |
+        This is the API Key that will be sent with each HTTP request to the custom DCR server. It can be
+        verified on the server to ensure that incoming requests are coming from Konnect.
+      type: string
+      maxLength: 256
+      minLength: 12
+      pattern: '^[a-zA-Z0-9_]+$'
+      title: DcrConfigPropertyApiKey
+      writeOnly: true
+      x-speakeasy-param-sensitive: true
+      x-speakeasy-terraform-plan-only: true
+    DcrConfigPropertyDisableEventHooks:
+      description: This flag disables all the event-hooks on the application flow for the DCR provider.
+      type: boolean
+      title: DcrConfigPropertyDisableEventHooks
+    DcrConfigPropertyDisableRefreshSecret:
+      description: This flag disable the refresh-secret endpoint on the application flow for the DCR provider.
+      type: boolean
+      title: DcrConfigPropertyDisableRefreshSecret
+    DcrConfigPropertyAllowMultipleCredentials:
+      description: 'When enabled, indicates that the DCR provider supports creating and managing multiple credentials per application.'
+      type: boolean
+      default: false
+      title: DcrConfigPropertyAllowMultipleCredentials
+    DcrConfigAuth0InResponse:
+      description: A DCR provider configuration for Auth0
+      type: object
+      properties:
+        initial_client_id:
+          $ref: '#/components/schemas/DcrConfigPropertyInitialClientId'
+        initial_client_audience:
+          $ref: '#/components/schemas/DcrConfigPropertyInitialClientAudience'
+        use_developer_managed_scopes:
+          type: boolean
+      additionalProperties: false
+      required:
+        - initial_client_id
+        - initial_client_audience
+        - use_developer_managed_scopes
+      title: DcrConfigAuth0InResponse
+    CreateDcrConfigAuth0InRequest:
+      description: Payload to create an Auth0 DCR provider.
+      type: object
+      properties:
+        initial_client_id:
+          $ref: '#/components/schemas/DcrConfigPropertyInitialClientId'
+        initial_client_secret:
+          $ref: '#/components/schemas/DcrConfigPropertyInitialClientSecret'
+        initial_client_audience:
+          $ref: '#/components/schemas/DcrConfigPropertyInitialClientAudience'
+        use_developer_managed_scopes:
+          type: boolean
+          default: false
+      additionalProperties: false
+      required:
+        - initial_client_id
+        - initial_client_secret
+    UpdateDcrConfigAuth0InRequest:
+      description: Payload to update an Auth0 DCR provider.
+      type: object
+      properties:
+        initial_client_id:
+          $ref: '#/components/schemas/DcrConfigPropertyInitialClientId'
+        initial_client_secret:
+          $ref: '#/components/schemas/DcrConfigPropertyInitialClientSecret'
+        initial_client_audience:
+          $ref: '#/components/schemas/DcrConfigPropertyInitialClientAudience'
+        use_developer_managed_scopes:
+          type: boolean
+          default: false
+      additionalProperties: false
+    DcrConfigAzureAdInResponse:
+      description: A DCR provider configuration for Azure AD
+      type: object
+      properties:
+        initial_client_id:
+          $ref: '#/components/schemas/DcrConfigPropertyInitialClientId'
+      additionalProperties: false
+      required:
+        - initial_client_id
+      title: DcrConfigAzureAdInResponse
+    CreateDcrConfigAzureAdInRequest:
+      description: Payload to create an Azure AD DCR provider.
+      type: object
+      properties:
+        initial_client_id:
+          $ref: '#/components/schemas/DcrConfigPropertyInitialClientId'
+        initial_client_secret:
+          $ref: '#/components/schemas/DcrConfigPropertyInitialClientSecret'
+      additionalProperties: false
+      required:
+        - initial_client_id
+        - initial_client_secret
+    UpdateDcrConfigAzureAdInRequest:
+      description: Payload to update an Azure AD DCR provider.
+      type: object
+      properties:
+        initial_client_id:
+          $ref: '#/components/schemas/DcrConfigPropertyInitialClientId'
+        initial_client_secret:
+          $ref: '#/components/schemas/DcrConfigPropertyInitialClientSecret'
+      additionalProperties: false
+    DcrConfigCurityInResponse:
+      description: A DCR provider configuration for Curity
+      type: object
+      properties:
+        initial_client_id:
+          $ref: '#/components/schemas/DcrConfigPropertyInitialClientId'
+      additionalProperties: false
+      required:
+        - initial_client_id
+      title: DcrConfigCurityInResponse
+    CreateDcrConfigCurityInRequest:
+      description: Payload to create a Curity DCR provider.
+      type: object
+      properties:
+        initial_client_id:
+          $ref: '#/components/schemas/DcrConfigPropertyInitialClientId'
+        initial_client_secret:
+          $ref: '#/components/schemas/DcrConfigPropertyInitialClientSecret'
+      additionalProperties: false
+      required:
+        - initial_client_id
+        - initial_client_secret
+    UpdateDcrConfigCurityInRequest:
+      description: Payload to update a Curity DCR provider.
+      type: object
+      properties:
+        initial_client_id:
+          $ref: '#/components/schemas/DcrConfigPropertyInitialClientId'
+        initial_client_secret:
+          $ref: '#/components/schemas/DcrConfigPropertyInitialClientSecret'
+      additionalProperties: false
+    DcrConfigKongIdentityInResponse:
+      description: A DCR provider configuration for Kong Identity
+      type: object
+      properties: {}
+      additionalProperties: false
+      title: DcrConfigKongIdentityInResponse
+    DcrConfigOktaInResponse:
+      description: A DCR provider configuration for Okta
+      type: object
+      properties: {}
+      additionalProperties: false
+      title: DcrConfigOktaInResponse
+    CreateDcrConfigKongIdentityInRequest:
+      description: Payload to create a Kong Identity DCR provider.
+      type: object
+      additionalProperties: false
+    CreateDcrConfigOktaInRequest:
+      description: Payload to create an Okta DCR provider.
+      type: object
+      properties:
+        dcr_token:
+          $ref: '#/components/schemas/DcrConfigPropertyDcrToken'
+      additionalProperties: false
+      required:
+        - dcr_token
+    UpdateDcrConfigOktaInRequest:
+      description: Payload to update an Okta DCR provider.
+      type: object
+      properties:
+        dcr_token:
+          $ref: '#/components/schemas/DcrConfigPropertyDcrToken'
+      additionalProperties: false
+    DcrConfigHttpInResponse:
+      description: A DCR provider configuration for HTTP
+      type: object
+      properties:
+        dcr_base_url:
+          type: string
+          format: url
+        api_key:
+          $ref: '#/components/schemas/DcrConfigPropertyApiKey'
+          writeOnly: true
+          x-sensitive: true
+          x-speakeasy-param-sensitive: true
+        disable_event_hooks:
+          $ref: '#/components/schemas/DcrConfigPropertyDisableEventHooks'
+        disable_refresh_secret:
+          $ref: '#/components/schemas/DcrConfigPropertyDisableRefreshSecret'
+        allow_multiple_credentials:
+          $ref: '#/components/schemas/DcrConfigPropertyAllowMultipleCredentials'
+      additionalProperties: false
+      required:
+        - dcr_base_url
+      title: DcrConfigHttpInResponse
+    CreateDcrConfigHttpInRequest:
+      description: Payload to create an HTTP DCR provider.
+      type: object
+      properties:
+        dcr_base_url:
+          $ref: '#/components/schemas/DcrBaseUrl'
+        api_key:
+          $ref: '#/components/schemas/DcrConfigPropertyApiKey'
+        disable_event_hooks:
+          $ref: '#/components/schemas/DcrConfigPropertyDisableEventHooks'
+        disable_refresh_secret:
+          $ref: '#/components/schemas/DcrConfigPropertyDisableRefreshSecret'
+        allow_multiple_credentials:
+          $ref: '#/components/schemas/DcrConfigPropertyAllowMultipleCredentials'
+      additionalProperties: false
+      required:
+        - dcr_base_url
+        - api_key
+    UpdateDcrConfigHttpInRequest:
+      description: Payload to update an HTTP DCR provider.
+      type: object
+      properties:
+        dcr_base_url:
+          $ref: '#/components/schemas/DcrBaseUrl'
+        api_key:
+          $ref: '#/components/schemas/DcrConfigPropertyApiKey'
+        disable_event_hooks:
+          $ref: '#/components/schemas/DcrConfigPropertyDisableEventHooks'
+        disable_refresh_secret:
+          $ref: '#/components/schemas/DcrConfigPropertyDisableRefreshSecret'
+        allow_multiple_credentials:
+          $ref: '#/components/schemas/DcrConfigPropertyAllowMultipleCredentials'
+      additionalProperties: false
+    CreateDcrProviderRequestAuth0:
+      description: Request body for creating an Auth0 DCR provider.
+      type: object
+      properties:
+        provider_type:
+          type: string
+          const: auth0
+        dcr_config:
+          $ref: '#/components/schemas/CreateDcrConfigAuth0InRequest'
+        name:
+          $ref: '#/components/schemas/DcrProviderName'
+        display_name:
+          $ref: '#/components/schemas/DcrProviderDisplayName'
+        issuer:
+          type: string
+          format: url
+          maxLength: 256
+        labels:
+          default: {}
+          $ref: '#/components/schemas/Labels'
+      required:
+        - provider_type
+        - dcr_config
+        - name
+        - issuer
+      title: CreateDcrProviderRequestAuth0
+    CreateDcrProviderRequestAzureAd:
+      description: Request body for creating an Azure AD DCR provider.
+      type: object
+      properties:
+        provider_type:
+          type: string
+          const: azureAd
+        dcr_config:
+          $ref: '#/components/schemas/CreateDcrConfigAzureAdInRequest'
+        name:
+          $ref: '#/components/schemas/DcrProviderName'
+        display_name:
+          $ref: '#/components/schemas/DcrProviderDisplayName'
+        issuer:
+          type: string
+          format: url
+          maxLength: 256
+        labels:
+          default: {}
+          $ref: '#/components/schemas/Labels'
+      required:
+        - provider_type
+        - dcr_config
+        - name
+        - issuer
+      title: CreateDcrProviderRequestAzureAd
+    CreateDcrProviderRequestCurity:
+      description: Request body for creating a Curity DCR provider.
+      type: object
+      properties:
+        provider_type:
+          type: string
+          const: curity
+        dcr_config:
+          $ref: '#/components/schemas/CreateDcrConfigCurityInRequest'
+        name:
+          $ref: '#/components/schemas/DcrProviderName'
+        display_name:
+          $ref: '#/components/schemas/DcrProviderDisplayName'
+        issuer:
+          type: string
+          format: url
+          maxLength: 256
+        labels:
+          default: {}
+          $ref: '#/components/schemas/Labels'
+      required:
+        - provider_type
+        - dcr_config
+        - name
+        - issuer
+      title: CreateDcrProviderRequestCurity
+    CreateDcrProviderRequestOkta:
+      description: Request body for creating an Okta DCR provider.
+      type: object
+      properties:
+        provider_type:
+          type: string
+          const: okta
+        dcr_config:
+          $ref: '#/components/schemas/CreateDcrConfigOktaInRequest'
+        name:
+          $ref: '#/components/schemas/DcrProviderName'
+        display_name:
+          $ref: '#/components/schemas/DcrProviderDisplayName'
+        issuer:
+          type: string
+          format: url
+          maxLength: 256
+        labels:
+          default: {}
+          $ref: '#/components/schemas/Labels'
+      required:
+        - provider_type
+        - dcr_config
+        - name
+        - issuer
+      title: CreateDcrProviderRequestOkta
+    CreateDcrProviderRequestKongIdentity:
+      description: Request body for creating a Kong Identity DCR provider.
+      type: object
+      properties:
+        provider_type:
+          type: string
+          const: kongIdentity
+        dcr_config:
+          $ref: '#/components/schemas/CreateDcrConfigKongIdentityInRequest'
+        name:
+          $ref: '#/components/schemas/DcrProviderName'
+        display_name:
+          $ref: '#/components/schemas/DcrProviderDisplayName'
+        issuer:
+          type: string
+          format: url
+          maxLength: 256
+        labels:
+          default: {}
+          $ref: '#/components/schemas/Labels'
+      required:
+        - provider_type
+        - name
+        - issuer
+      title: CreateDcrProviderRequestKongIdentity
+    CreateDcrProviderRequestHttp:
+      description: Request body for creating an HTTP DCR provider.
+      type: object
+      properties:
+        provider_type:
+          type: string
+          const: http
+        dcr_config:
+          $ref: '#/components/schemas/CreateDcrConfigHttpInRequest'
+        name:
+          $ref: '#/components/schemas/DcrProviderName'
+        display_name:
+          $ref: '#/components/schemas/DcrProviderDisplayName'
+        issuer:
+          type: string
+          format: url
+          maxLength: 256
+        labels:
+          default: {}
+          $ref: '#/components/schemas/Labels'
+      required:
+        - provider_type
+        - dcr_config
+        - name
+        - issuer
+      title: CreateDcrProviderRequestHttp
+    CreateDcrProviderRequest:
+      description: Request body for creating a DCR provider. The provider_type cannot be updated after creation.
+      type: object
+      discriminator:
+        propertyName: provider_type
+        mapping:
+          auth0: '#/components/schemas/CreateDcrProviderRequestAuth0'
+          azureAd: '#/components/schemas/CreateDcrProviderRequestAzureAd'
+          curity: '#/components/schemas/CreateDcrProviderRequestCurity'
+          okta: '#/components/schemas/CreateDcrProviderRequestOkta'
+          http: '#/components/schemas/CreateDcrProviderRequestHttp'
+          kongIdentity: '#/components/schemas/CreateDcrProviderRequestKongIdentity'
+      oneOf:
+        - $ref: '#/components/schemas/CreateDcrProviderRequestAuth0'
+        - $ref: '#/components/schemas/CreateDcrProviderRequestAzureAd'
+        - $ref: '#/components/schemas/CreateDcrProviderRequestCurity'
+        - $ref: '#/components/schemas/CreateDcrProviderRequestOkta'
+        - $ref: '#/components/schemas/CreateDcrProviderRequestHttp'
+        - $ref: '#/components/schemas/CreateDcrProviderRequestKongIdentity'
+      title: CreateDcrProviderRequest
+    UpdateDcrProviderRequest:
+      description: A set of updates to a DCR provider. The provider_type cannot be updated after creation.
+      type: object
+      discriminator:
+        propertyName: provider_type
+        mapping:
+          auth0: '#/components/schemas/UpdateDcrProviderRequestAuth0'
+          azureAd: '#/components/schemas/UpdateDcrProviderRequestAzureAd'
+          curity: '#/components/schemas/UpdateDcrProviderRequestCurity'
+          okta: '#/components/schemas/UpdateDcrProviderRequestOkta'
+          http: '#/components/schemas/UpdateDcrProviderRequestHttp'
+      oneOf:
+        - $ref: '#/components/schemas/UpdateDcrProviderRequestAuth0'
+        - $ref: '#/components/schemas/UpdateDcrProviderRequestAzureAd'
+        - $ref: '#/components/schemas/UpdateDcrProviderRequestCurity'
+        - $ref: '#/components/schemas/UpdateDcrProviderRequestOkta'
+        - $ref: '#/components/schemas/UpdateDcrProviderRequestHttp'
+      title: UpdateDcrProviderRequest
+    AuthStrategyPrincipals:
+      description: |
+        Application principal settings for this auth strategy. Runtime effect applies to V3 API Catalog (ACE) portals and
+        applications; stored values may be set for any auth strategy in the organization.
+      type: object
+      properties:
+        enabled:
+          description: Whether application principals are enabled for this auth strategy.
+          type: boolean
+          default: false
+      additionalProperties: false
+      required:
+        - enabled
+      title: AuthStrategyPrincipals
+    AppAuthStrategyConfigKeyAuth:
+      description: |
+        The most basic mode to configure an Application Auth Strategy for an API Product Version.
+        Using this mode will allow developers to generate API keys that will authenticate their application requests.
+        Once authenticated, an application will be granted access to any Product Version it is registered for that is configured for Key Auth.
+      type: object
+      properties:
+        key_names:
+          description: The names of the headers containing the API key. You can specify multiple header names.
+          type: array
+          items:
+            type: string
+            maxLength: 256
+          default: null
+          maxItems: 10
+          minItems: 1
+          nullable: true
+          x-speakeasy-param-computed: false
+        ttl:
+          description: Default maximum Time-To-Live for keys created under this strategy.
+          type: object
+          nullable: false
+          properties:
+            value:
+              type: integer
+              minimum: 1
+            unit:
+              type: string
+              enum:
+                - days
+                - weeks
+                - years
+              x-speakeasy-unknown-values: allow
+          required:
+            - value
+            - unit
+      additionalProperties: false
+      title: AppAuthStrategyConfigKeyAuth
+    AppAuthStrategyConfigOpenIDConnect:
+      description: |
+        A more advanced mode to configure an API Product Version’s Application Auth Strategy.
+        Using this mode will allow developers to use API credentials issued from an external IdP that will authenticate their application requests.
+        Once authenticated, an application will be granted access to any Product Version it is registered for that is configured for the same Auth Strategy.
+        An OIDC strategy may be used in conjunction with a DCR provider to automatically create the IdP application.
+      type: object
+      properties:
+        issuer:
+          type: string
+          format: url
+          maxLength: 256
+        credential_claim:
+          type: array
+          items:
+            type: string
+            maxLength: 128
+          maxItems: 10
+        scopes:
+          type: array
+          items:
+            type: string
+            maxLength: 128
+          maxItems: 50
+        auth_methods:
+          type: array
+          items:
+            type: string
+            maxLength: 64
+          maxItems: 10
+        additional_properties:
+          description: JSON object of additional provider-specific OIDC configuration values.
+          type: string
+          default: null
+          nullable: true
+          x-speakeasy-param-computed: false
+      additionalProperties: true
+      required:
+        - issuer
+        - credential_claim
+        - scopes
+        - auth_methods
+      title: AppAuthStrategyConfigOpenIDConnect
+      x-declarative-transform-from-api:
+        jq: |
+          . + { additional_properties: (del(.issuer, .credential_claim, .scopes, .auth_methods) | tojson) }
+      x-declarative-transform-to-api:
+        jq: |
+          . + ((.additional_properties // "{}") | fromjson) | del(.additional_properties)
+    AppAuthStrategyKeyAuthRequest:
+      description: Request for creating a Key Auth Application Auth Strategy
+      type: object
+      properties:
+        name:
+          $ref: '#/components/schemas/AuthStrategyName'
+        display_name:
+          $ref: '#/components/schemas/AuthStrategyDisplayName'
+        strategy_type:
+          type: string
+          enum:
+            - key_auth
+        configs:
+          description: JSON-B object containing the configuration for the Key Auth strategy
+          type: object
+          additionalProperties: false
+          properties:
+            key-auth:
+              $ref: '#/components/schemas/AppAuthStrategyConfigKeyAuth'
+          required:
+            - key-auth
+        labels:
+          $ref: '#/components/schemas/Labels'
+        principals:
+          $ref: '#/components/schemas/AuthStrategyPrincipals'
+      additionalProperties: false
+      required:
+        - name
+        - display_name
+        - strategy_type
+        - configs
+      title: AppAuthStrategyKeyAuthRequest
+    AppAuthStrategyKeyAuthResponse:
+      description: Response payload from creating or updating a Key Auth Application Auth Strategy
+      type: object
+      properties:
+        id:
+          $ref: '#/components/schemas/UUID'
+        name:
+          $ref: '#/components/schemas/AuthStrategyName'
+        display_name:
+          $ref: '#/components/schemas/AuthStrategyDisplayName'
+        strategy_type:
+          type: string
+          enum:
+            - key_auth
+        configs:
+          description: JSON-B object containing the configuration for the Key Auth strategy
+          type: object
+          additionalProperties: false
+          properties:
+            key-auth:
+              $ref: '#/components/schemas/AppAuthStrategyConfigKeyAuth'
+          required:
+            - key-auth
+        active:
+          description: At least one published entity is using this auth strategy.
+          type: boolean
+          default: false
+          x-gen-optional-computed: true
+        dcr_provider:
+          type: object
+          additionalProperties: false
+          nullable: true
+          properties:
+            id:
+              $ref: '#/components/schemas/UUID'
+            name:
+              type: string
+            display_name:
+              $ref: '#/components/schemas/DcrProviderDisplayName'
+            provider_type:
+              description: The type of DCR provider.
+              type: string
+              enum:
+                - auth0
+                - azureAd
+                - curity
+                - okta
+                - http
+                - kongIdentity
+              x-speakeasy-unknown-values: allow
+          readOnly: true
+          required:
+            - id
+            - name
+            - provider_type
+          x-speakeasy-param-suppress-computed-diff: true
+          x-speakeasy-terraform-ignore: true
+        labels:
+          $ref: '#/components/schemas/Labels'
+        created_at:
+          $ref: '#/components/schemas/CreatedAt'
+        updated_at:
+          $ref: '#/components/schemas/UpdatedAt'
+        supports_multiple_credentials:
+          description: |
+            Indicates whether this auth strategy supports multiple credentials.
+            Always `true` for KEY_AUTH.
+          type: boolean
+          readOnly: true
+          x-speakeasy-param-suppress-computed-diff: true
+        principals:
+          $ref: '#/components/schemas/AuthStrategyPrincipals'
+      additionalProperties: false
+      required:
+        - id
+        - name
+        - display_name
+        - strategy_type
+        - configs
+        - active
+        - dcr_provider
+        - labels
+        - created_at
+        - updated_at
+      title: AppAuthStrategyKeyAuthResponse
+      x-declarative-transform-from-api:
+        jq: |
+          .configs["key-auth"] |= del(.allow_key_import)
+    AppAuthStrategyOpenIDConnectRequest:
+      description: Payload for creating an OIDC Application Auth Strategy
+      type: object
+      properties:
+        name:
+          $ref: '#/components/schemas/AuthStrategyName'
+        display_name:
+          $ref: '#/components/schemas/AuthStrategyDisplayName'
+        strategy_type:
+          type: string
+          enum:
+            - openid_connect
+        configs:
+          description: JSON-B object containing the configuration for the OIDC strategy
+          type: object
+          additionalProperties: false
+          properties:
+            openid-connect:
+              $ref: '#/components/schemas/AppAuthStrategyConfigOpenIDConnect'
+          required:
+            - openid-connect
+        dcr_provider_id:
+          type: string
+          format: uuid
+          default: null
+          nullable: true
+          x-speakeasy-param-computed: false
+        labels:
+          $ref: '#/components/schemas/Labels'
+        principals:
+          $ref: '#/components/schemas/AuthStrategyPrincipals'
+      additionalProperties: false
+      required:
+        - name
+        - display_name
+        - strategy_type
+        - configs
+      title: AppAuthStrategyOpenIDConnectRequest
+    AppAuthStrategyOpenIDConnectResponse:
+      description: Response payload from creating an OIDC Application Auth Strategy
+      type: object
+      properties:
+        id:
+          $ref: '#/components/schemas/UUID'
+        name:
+          $ref: '#/components/schemas/AuthStrategyName'
+        display_name:
+          $ref: '#/components/schemas/AuthStrategyDisplayName'
+        strategy_type:
+          type: string
+          enum:
+            - openid_connect
+        configs:
+          description: JSON-B object containing the configuration for the OIDC strategy
+          type: object
+          additionalProperties: false
+          properties:
+            openid-connect:
+              $ref: '#/components/schemas/AppAuthStrategyConfigOpenIDConnect'
+          required:
+            - openid-connect
+        active:
+          description: At least one published entity is using this auth strategy.
+          type: boolean
+          default: false
+          x-gen-optional-computed: true
+        dcr_provider:
+          type: object
+          additionalProperties: false
+          nullable: true
+          properties:
+            id:
+              $ref: '#/components/schemas/UUID'
+            name:
+              type: string
+            display_name:
+              $ref: '#/components/schemas/DcrProviderDisplayName'
+            provider_type:
+              description: The type of DCR provider.
+              type: string
+              enum:
+                - auth0
+                - azureAd
+                - curity
+                - okta
+                - http
+                - kongIdentity
+              x-speakeasy-unknown-values: allow
+          readOnly: true
+          required:
+            - id
+            - name
+            - provider_type
+          x-speakeasy-param-suppress-computed-diff: true
+          x-speakeasy-terraform-ignore: true
+        labels:
+          $ref: '#/components/schemas/Labels'
+        created_at:
+          $ref: '#/components/schemas/CreatedAt'
+        updated_at:
+          $ref: '#/components/schemas/UpdatedAt'
+        supports_multiple_credentials:
+          description: |
+            Indicates whether this auth strategy supports multiple credentials.
+            - `true` for Key Auth strategies and when supported for Client Credentials strategies
+            - `false` when not supported for Client Credentials strategies
+          type: boolean
+          readOnly: true
+          x-speakeasy-param-suppress-computed-diff: true
+        principals:
+          $ref: '#/components/schemas/AuthStrategyPrincipals'
+        dcr_provider_id:
+          type: string
+          format: uuid
+          default: null
+          nullable: true
+          x-speakeasy-param-computed: false
+      additionalProperties: false
+      required:
+        - id
+        - name
+        - display_name
+        - strategy_type
+        - configs
+        - active
+        - dcr_provider
+        - labels
+        - created_at
+        - updated_at
+      title: AppAuthStrategyOpenIDConnectResponse
+      x-speakeasy-transform-from-api:
+        jq: |
+          . + {
+            dcr_provider_id: .dcr_provider.id
+          }
+    CreateAppAuthStrategyRequest:
+      x-speakeasy-entity: ApplicationAuthStrategy
+      description: Request body for creating an Application Auth Strategy
+      type: object
+      discriminator:
+        propertyName: strategy_type
+        mapping:
+          key_auth: '#/components/schemas/AppAuthStrategyKeyAuthRequest'
+          openid_connect: '#/components/schemas/AppAuthStrategyOpenIDConnectRequest'
+      oneOf:
+        - $ref: '#/components/schemas/AppAuthStrategyKeyAuthRequest'
+        - $ref: '#/components/schemas/AppAuthStrategyOpenIDConnectRequest'
+      required:
+        - strategy_type
+      title: CreateAppAuthStrategyRequest
+    AppAuthStrategy:
+      x-speakeasy-entity: ApplicationAuthStrategy
+      description: A set of plugin configurations that represent how the gateway will perform authentication and authorization for a Product Version. Called “Auth Strategy” for short in the context of portals/applications. The plugins are synced to any Gateway Service that is currently linked or becomes linked to the Product Version.
+      type: object
+      discriminator:
+        propertyName: strategy_type
+        mapping:
+          key_auth: '#/components/schemas/AppAuthStrategyKeyAuthResponse'
+          openid_connect: '#/components/schemas/AppAuthStrategyOpenIDConnectResponse'
+      oneOf:
+        - $ref: '#/components/schemas/AppAuthStrategyKeyAuthResponse'
+        - $ref: '#/components/schemas/AppAuthStrategyOpenIDConnectResponse'
+      required:
+        - strategy_type
+      title: AppAuthStrategy
+    CreateAppAuthStrategyResponse:
+      $ref: '#/components/schemas/AppAuthStrategy'
+    GetAppAuthStrategyResponse:
+      $ref: '#/components/schemas/AppAuthStrategy'
+    DcrBaseUrl:
+      description: |
+        The base URL of the DCR server. This is the URL that will be used to make the HTTP requests from Konnect to the DCR provider.
+        This URL must be accessible from the Konnect service.
+      type: string
+      format: url
+      maxLength: 256
+    DcrProviderDisplayName:
+      description: |
+        The display name of the DCR provider. This is used to identify the DCR provider in the Portal UI.
+      type: string
+      maxLength: 256
+      minLength: 1
+    DcrProviderName:
+      description: |
+        The name of the DCR provider. This is used to identify the DCR provider in the Konnect UI.
+      type: string
+      maxLength: 256
+      minLength: 1
+    AuthStrategyName:
+      description: |
+        The name of the auth strategy. This is used to identify the auth strategy in the Konnect UI.
+      type: string
+      maxLength: 256
+      minLength: 1
+    AuthStrategyDisplayName:
+      description: |
+        The display name of the Auth strategy. This is used to identify the Auth strategy in the Portal UI.
+      type: string
+      maxLength: 256
+    CreateCatalogService:
+      type: object
+      properties:
+        name:
+          description: |
+            The machine name of the Service that uniquely identifies it within the catalog.
+          type: string
+          example: user-svc
+          maxLength: 120
+          minLength: 1
+          pattern: '^[0-9a-z.-]+$'
+        display_name:
+          description: The display name of the Service.
+          type: string
+          example: User Service
+          maxLength: 120
+          minLength: 1
+        description:
+          description: Optionally provide a description of the Service.
+          type: string
+          default: null
+          maxLength: 2048
+          nullable: true
+          x-speakeasy-param-computed: false
+        labels:
+          default: {}
+          $ref: '#/components/schemas/Labels'
+          x-gen-optional-computed: true
+        custom_fields:
+          $ref: '#/components/schemas/CustomFields'
+      additionalProperties: false
+      required:
+        - name
+        - display_name
+    UpdateCatalogService:
+      type: object
+      properties:
+        name:
+          description: |
+            The machine name of the Service that uniquely identifies it within the catalog.
+          type: string
+          example: user-svc
+          default: null
+          maxLength: 120
+          minLength: 1
+          nullable: true
+          pattern: '^[0-9a-z.-]+$'
+          x-speakeasy-param-computed: false
+        display_name:
+          description: The display name of the Service.
+          type: string
+          example: User Service
+          default: null
+          maxLength: 120
+          minLength: 1
+          nullable: true
+          x-speakeasy-param-computed: false
+        description:
+          description: Optionally provide a description of the Service.
+          type: string
+          default: null
+          maxLength: 2048
+          nullable: true
+          x-speakeasy-param-computed: false
+        labels:
+          $ref: '#/components/schemas/LabelsUpdate'
+        custom_fields:
+          $ref: '#/components/schemas/CustomFields'
+      additionalProperties: false
+      title: CatalogServiceUpdate
+    CatalogService:
+      description: The service object contains information about a Service Catalog service.
+      type: object
+      properties:
+        id:
+          description: The service ID.
+          type: string
+          format: uuid
+          example: 7f9fd312-a987-4628-b4c5-bb4f4fddd5f7
+          readOnly: true
+          x-speakeasy-param-suppress-computed-diff: true
+        name:
+          description: |
+            The machine name of the Service that uniquely identifies it within the catalog.
+          type: string
+          example: user-svc
+          maxLength: 120
+          minLength: 1
+          pattern: '^[0-9a-z.-]+$'
+        display_name:
+          description: The display name of the Service.
+          type: string
+          example: User Service
+          maxLength: 120
+          minLength: 1
+        description:
+          description: Optionally provide a description of the Service.
+          type: string
+          default: null
+          maxLength: 2048
+          nullable: true
+          x-speakeasy-param-computed: false
+        custom_fields:
+          $ref: '#/components/schemas/CustomFields'
+        labels:
+          $ref: '#/components/schemas/Labels'
+          x-gen-optional-computed: true
+        created_at:
+          $ref: '#/components/schemas/CreatedAt'
+        updated_at:
+          $ref: '#/components/schemas/UpdatedAt'
+      required:
+        - id
+        - name
+        - display_name
+        - description
+        - custom_fields
+        - labels
+        - created_at
+        - updated_at
+      title: CatalogService
+    CreateIntegrationInstance:
+      type: object
+      properties:
+        integration_name:
+          description: The type of integration instance to create.
+          type: string
+          example: aws-lambda
+          maxLength: 120
+          minLength: 1
+          pattern: '^[0-9a-z.-]+$'
+        name:
+          description: |
+            The machine name of the integration instance that uniquely identifies it within the catalog.
+          type: string
+          example: aws-lambda-prod
+          maxLength: 120
+          minLength: 1
+          pattern: '^[0-9a-z.-]+$'
+        display_name:
+          description: The display name of the integration instance.
+          type: string
+          example: AWS (prod)
+          maxLength: 120
+          minLength: 1
+        description:
+          description: Optionally provide a description of the integration instance.
+          type: string
+          default: null
+          maxLength: 2048
+          nullable: true
+          x-speakeasy-param-computed: false
+        labels:
+          $ref: '#/components/schemas/Labels'
+        config:
+          $ref: '#/components/schemas/IntegrationInstanceConfig'
+      additionalProperties: false
+      required:
+        - integration_name
+        - name
+        - display_name
+        - config
+    UpdateIntegrationInstance:
+      type: object
+      properties:
+        name:
+          description: |
+            The machine name of the integration instance that uniquely identifies it within the catalog.
+          type: string
+          example: aws-lambda-prod
+          default: null
+          maxLength: 120
+          minLength: 1
+          nullable: true
+          pattern: '^[0-9a-z.-]+$'
+          x-speakeasy-param-computed: false
+        display_name:
+          description: The display name of the integration instance.
+          type: string
+          example: AWS (prod)
+          default: null
+          maxLength: 120
+          minLength: 1
+          nullable: true
+          x-speakeasy-param-computed: false
+        description:
+          description: Optionally provide a description of the integration instance.
+          type: string
+          default: null
+          maxLength: 2048
+          nullable: true
+          x-speakeasy-param-computed: false
+        labels:
+          $ref: '#/components/schemas/LabelsUpdate'
+        config:
+          $ref: '#/components/schemas/IntegrationInstanceConfig'
+      additionalProperties: false
+      title: IntegrationInstanceUpdate
+    IntegrationInstance:
+      description: Information about an integration instance.
+      type: object
+      properties:
+        id:
+          description: The integration instance ID.
+          type: string
+          format: uuid
+          example: 3f51fa25-310a-421d-bd1a-007f859021a3
+          readOnly: true
+          x-speakeasy-param-suppress-computed-diff: true
+        name:
+          description: |
+            The machine name of the integration instance that uniquely identifies it within the catalog.
+          type: string
+          example: aws-lambda-prod
+          maxLength: 120
+          minLength: 1
+          pattern: '^[0-9a-z.-]+$'
+        display_name:
+          description: The display name of the integration instance.
+          type: string
+          example: AWS (prod)
+          maxLength: 120
+          minLength: 1
+        description:
+          description: The description of the integration instance.
+          type: string
+          default: null
+          maxLength: 2048
+          nullable: true
+          x-speakeasy-param-computed: false
+        integration:
+          $ref: '#/components/schemas/IntegrationRefWithoutInstance'
+          readOnly: true
+          x-speakeasy-param-suppress-computed-diff: true
+        authorized:
+          description: Denotes whether the integration instance has been authorized within the catalog.
+          type: boolean
+          example: true
+          readOnly: true
+          x-speakeasy-param-suppress-computed-diff: true
+        labels:
+          $ref: '#/components/schemas/Labels'
+        config:
+          $ref: '#/components/schemas/IntegrationInstanceConfig'
+        created_at:
+          $ref: '#/components/schemas/CreatedAt'
+        updated_at:
+          $ref: '#/components/schemas/UpdatedAt'
+      required:
+        - id
+        - name
+        - display_name
+        - description
+        - integration
+        - authorized
+        - config
+        - created_at
+        - updated_at
+    IntegrationInstanceConfig:
+      description: |
+        JSON object representing configuration specific to the integration instance.
+        The expected schema depends on the integration type and is dynamically registered at runtime.
+      type: object
+      example:
+        account_region: eu
+      default: {}
+      additionalProperties: true
+      x-speakeasy-type-override: any
+    CreateIntegrationInstanceAuthCredential:
+      oneOf:
+        - $ref: '#/components/schemas/CreateMultiKeyAuthCredential'
+      title: CreateIntegrationInstanceAuthCredential
+    IntegrationInstanceAuthCredential:
+      description: Object containing metadata for an integration instance auth credential.
+      oneOf:
+        - $ref: '#/components/schemas/MultiKeyAuthCredential'
+      title: IntegrationInstanceAuthCredential
+    CreateMultiKeyAuthCredential:
+      description: Payload used to create an `Multi Key` credential for an integration instance.
+      type: object
+      properties:
+        type:
+          type: string
+          const: multi_key_auth
+        config:
+          type: object
+          additionalProperties: false
+          properties:
+            headers:
+              description: |
+                A list of header key/value pairs used to transmit API credentials to the integration's external API.
+                Header names are defined by the integration within its `Multi Key` authorization strategy definition.
+              type: array
+              items:
+                type: object
+                required:
+                  - name
+                  - key
+                properties:
+                  name:
+                    description: Name of the request header
+                    type: string
+                  key:
+                    description: The key used to populate the request header
+                    type: string
+              example:
+                - name: x-api-key
+                  key: 9f2a3b4c8d6e7f00112233445566778899aabbccddeeff001122334455667788
+          required:
+            - headers
+          title: CreateMultiKeyAuthCredentialConfig
+          x-speakeasy-param-force-new: true
+          x-speakeasy-param-suppress-computed-diff: true
+      additionalProperties: false
+      required:
+        - type
+        - config
+      writeOnly: true
+      x-gen-rename: multi_key_auth
+      x-speakeasy-name-override: multi_key_auth
+    MultiKeyAuthCredential:
+      description: Represents a credential scoped to an integration instance that supports the `Multi Key` authorization strategy.
+      type: object
+      properties:
+        id:
+          type: string
+          format: uuid
+          example: 4f535923-ec24-456c-b4e5-e67f65c8c208
+        integration_instance:
+          $ref: '#/components/schemas/IntegrationInstanceRef'
+        missing_permissions:
+          description: List of detected missing permissions required to enable the full functionality of the given integration instance.
+          type: array
+          items:
+            $ref: '#/components/schemas/MissingPermission'
+        tainted:
+          description: Indicates that the credential is no longer valid and must be replaced with a new valid credential.
+          type: boolean
+        expires_at:
+          type: string
+          format: date-time
+          default: null
+          nullable: true
+          x-speakeasy-param-computed: false
+        created_at:
+          $ref: '#/components/schemas/CreatedAt'
+        type:
+          type: string
+          const: multi_key_auth
+      required:
+        - id
+        - integration_instance
+        - missing_permissions
+        - tainted
+        - expires_at
+        - created_at
+        - type
+      title: MultiKeyAuthCredential
+      x-gen-rename: multi_key_auth
+    MissingPermission:
+      type: object
+      properties:
+        scopes:
+          type: array
+          items:
+            type: string
+            nullable: true
+            x-speakeasy-param-computed: false
+            default: null
+          example:
+            - 'incident:read'
+        message:
+          description: |
+            Describes the degraded experience of the integration instance due to the missing permission.
+            May also include a message on how to resolve the missing permission.
+          type: string
+      required:
+        - scopes
+        - message
+    UpsertIntegrationInstanceAuthConfig:
+      oneOf:
+        - $ref: '#/components/schemas/UpsertOAuthAuthConfig'
+      title: IntegrationInstanceAuthConfig
+    IntegrationInstanceAuthConfig:
+      oneOf:
+        - $ref: '#/components/schemas/OAuthAuthConfig'
+      title: IntegrationInstanceAuthConfig
+    UpsertOAuthAuthConfig:
+      type: object
+      properties:
+        type:
+          type: string
+          const: oauth
+        client_id:
+          description: The OAuth client identifier.
+          type: string
+          example: d745213a-b7e8-4998-abe3-41f164001970
+        client_secret:
+          description: The OAuth client secret.
+          type: string
+          example: s3cr3t4p1cl13ntt0k3n1234567890abcdef
+          writeOnly: true
+        authorization_endpoint:
+          description: The URL where users are redirected to authorize access.
+          type: string
+          format: uri
+          example: 'https://identity.service.com/oauth/authorize'
+        token_endpoint:
+          description: The URL used to retrieve access tokens.
+          type: string
+          format: uri
+          example: 'https://identity.service.com/oauth/token'
+      additionalProperties: false
+      required:
+        - type
+        - client_id
+        - client_secret
+        - authorization_endpoint
+        - token_endpoint
+      title: OAuth Config
+      x-speakeasy-name-override: oauth_config
+    OAuthAuthConfig:
+      type: object
+      properties:
+        type:
+          type: string
+          const: oauth
+        client_id:
+          description: The OAuth client identifier.
+          type: string
+          example: d745213a-b7e8-4998-abe3-41f164001970
+        authorization_endpoint:
+          description: The URL where users are redirected to authorize access.
+          type: string
+          format: uri
+          example: 'https://identity.service.com/oauth/authorize'
+        token_endpoint:
+          description: The URL used to retrieve access tokens.
+          type: string
+          format: uri
+          example: 'https://identity.service.com/oauth/token'
+      required:
+        - type
+        - client_id
+        - authorization_endpoint
+        - token_endpoint
+      x-speakeasy-name-override: OauthAuthConfig
+    CustomFields:
+      description: |
+        Map of customizable, catalog-defined fields providing information about a service.
+      type: object
+      example:
+        owner: John Appleseed
+        dashboard:
+          name: On-Call Dashboard
+          link: 'https://my-dashboard-svc.io/dashboards/1'
+      additionalProperties:
+        oneOf:
+          - $ref: '#/components/schemas/TextCustomField'
+          - $ref: '#/components/schemas/NumericCustomField'
+          - $ref: '#/components/schemas/BooleanCustomField'
+          - $ref: '#/components/schemas/UrlCustomField'
+      x-speakeasy-type-override: any
+    TextCustomField:
+      type: string
+      default: null
+      nullable: true
+      x-speakeasy-param-computed: false
+    NumericCustomField:
+      type: number
+      default: null
+      nullable: true
+      x-speakeasy-param-computed: false
+    BooleanCustomField:
+      type: boolean
+      default: null
+      nullable: true
+      x-speakeasy-param-computed: false
+    UrlCustomField:
+      type: object
+      properties:
+        name:
+          description: The human-readable name of the URL link.
+          type: string
+          example: On-Call Dashboard
+        link:
+          description: The href value of the URL link.
+          type: string
+          format: uri-reference
+          example: 'https://my-dashboard-svc.io/dashboards/1'
+      default: null
+      nullable: true
+      required:
+        - name
+        - link
+      x-speakeasy-param-computed: false
+    IntegrationRefWithoutInstance:
+      description: Short-hand descriptor of an integration that omits instance metadata.
+      type: object
+      properties:
+        name:
+          type: string
+          example: gateway-manager
+        display_name:
+          type: string
+          example: gateway-manager
+      required:
+        - name
+        - display_name
+    IntegrationInstanceRef:
+      description: Short-hand descriptor of an integration instance.
+      type: object
+      properties:
+        id:
+          description: The integration instance ID.
+          type: string
+          format: uuid
+          example: 772b9caf-ddbc-4f4f-8aa4-8dfbbe420351
+        name:
+          description: |
+            The machine name of the integration instance that uniquely identifies it within the catalog.
+          type: string
+          example: aws-lambda-prod
+          pattern: '^[0-9a-z.-]+$'
+        display_name:
+          description: The display name of the integration instance.
+          type: string
+          example: AWS (prod)
+      required:
+        - id
+        - name
+        - display_name
     AcePlugin:
       allOf:
         - $ref: '#/components/schemas/PluginBase'
@@ -11567,6 +14236,450 @@ components:
       pattern: '^data:image/(png|jpeg|x-icon|ico|icon|vnd.microsoft.icon|gif)(;base64)?,(?:[A-Za-z0-9+/]{4})*(?:[A-Za-z0-9+/]{2}==|[A-Za-z0-9+/]{3}=)?$'
       title: PortalAppearanceImageDataUri
       x-validation-message: 'must be a data URL with base64 image data, e.g., data:image/jpeg;base64,<BASE64_IMAGE_DATA>'
+    DcrProviderResponseUnion:
+      x-speakeasy-entity: DcrProvider
+      description: A response containing a single DCR provider object. Sensitive fields will be removed from the response.
+      type: object
+      discriminator:
+        propertyName: provider_type
+        mapping:
+          auth0: '#/components/schemas/DcrProviderResponseAuth0'
+          azureAd: '#/components/schemas/DcrProviderResponseAzureAd'
+          curity: '#/components/schemas/DcrProviderResponseCurity'
+          okta: '#/components/schemas/DcrProviderResponseOkta'
+          kongIdentity: '#/components/schemas/DcrProviderResponseKongIdentity'
+          http: '#/components/schemas/DcrProviderResponseHttp'
+      oneOf:
+        - $ref: '#/components/schemas/DcrProviderResponseAuth0'
+        - $ref: '#/components/schemas/DcrProviderResponseAzureAd'
+        - $ref: '#/components/schemas/DcrProviderResponseCurity'
+        - $ref: '#/components/schemas/DcrProviderResponseOkta'
+        - $ref: '#/components/schemas/DcrProviderResponseKongIdentity'
+        - $ref: '#/components/schemas/DcrProviderResponseHttp'
+    DcrProviderResponseAuth0:
+      description: A DCR provider for Auth0 -- only properties not included in DcrProviderBase
+      type: object
+      properties:
+        id:
+          $ref: '#/components/schemas/UUID'
+        name:
+          $ref: '#/components/schemas/DcrProviderName'
+        display_name:
+          allOf:
+            - $ref: '#/components/schemas/DcrProviderDisplayName'
+          x-speakeasy-terraform-ignore: true
+        provider_type:
+          description: 'The type of DCR provider. Can be one of the following - auth0, azureAd, curity, okta, http'
+          type: string
+          const: auth0
+        issuer:
+          description: The issuer of the DCR provider.
+          type: string
+          format: url
+          maxLength: 256
+        active:
+          description: At least one active auth strategy is using this DCR provider.
+          type: boolean
+          readOnly: true
+          x-speakeasy-param-suppress-computed-diff: true
+        labels:
+          default: {}
+          $ref: '#/components/schemas/Labels'
+          x-gen-optional-computed: true
+        created_at:
+          $ref: '#/components/schemas/CreatedAt'
+        updated_at:
+          $ref: '#/components/schemas/UpdatedAt'
+        dcr_config:
+          $ref: '#/components/schemas/DcrConfigAuth0InResponse'
+      additionalProperties: false
+      required:
+        - id
+        - name
+        - provider_type
+        - issuer
+        - active
+        - created_at
+        - updated_at
+        - dcr_config
+      title: DCR provider - Auth0
+      x-speakeasy-name-override: auth0
+    DcrProviderResponseAzureAd:
+      description: A DCR provider for Azure AD -- only properties not included in DcrProviderBase
+      type: object
+      properties:
+        id:
+          $ref: '#/components/schemas/UUID'
+        name:
+          $ref: '#/components/schemas/DcrProviderName'
+        display_name:
+          allOf:
+            - $ref: '#/components/schemas/DcrProviderDisplayName'
+          x-speakeasy-terraform-ignore: true
+        provider_type:
+          description: 'The type of DCR provider. Can be one of the following - auth0, azureAd, curity, okta, http'
+          type: string
+          const: azureAd
+        issuer:
+          description: The issuer of the DCR provider.
+          type: string
+          format: url
+          maxLength: 256
+        active:
+          description: At least one active auth strategy is using this DCR provider.
+          type: boolean
+          readOnly: true
+          x-speakeasy-param-suppress-computed-diff: true
+        labels:
+          default: {}
+          $ref: '#/components/schemas/Labels'
+          x-gen-optional-computed: true
+        created_at:
+          $ref: '#/components/schemas/CreatedAt'
+        updated_at:
+          $ref: '#/components/schemas/UpdatedAt'
+        dcr_config:
+          $ref: '#/components/schemas/DcrConfigAzureAdInResponse'
+      additionalProperties: false
+      required:
+        - id
+        - name
+        - provider_type
+        - issuer
+        - active
+        - created_at
+        - updated_at
+        - dcr_config
+      title: DCR provider - Azure AD
+      x-speakeasy-name-override: azureAd
+    DcrProviderResponseCurity:
+      description: A DCR provider for Curity -- only properties not included in DcrProviderBase
+      type: object
+      properties:
+        id:
+          $ref: '#/components/schemas/UUID'
+        name:
+          $ref: '#/components/schemas/DcrProviderName'
+        display_name:
+          allOf:
+            - $ref: '#/components/schemas/DcrProviderDisplayName'
+          x-speakeasy-terraform-ignore: true
+        provider_type:
+          description: 'The type of DCR provider. Can be one of the following - auth0, azureAd, curity, okta, http'
+          type: string
+          const: curity
+        issuer:
+          description: The issuer of the DCR provider.
+          type: string
+          format: url
+          maxLength: 256
+        active:
+          description: At least one active auth strategy is using this DCR provider.
+          type: boolean
+          readOnly: true
+          x-speakeasy-param-suppress-computed-diff: true
+        labels:
+          default: {}
+          $ref: '#/components/schemas/Labels'
+          x-gen-optional-computed: true
+        created_at:
+          $ref: '#/components/schemas/CreatedAt'
+        updated_at:
+          $ref: '#/components/schemas/UpdatedAt'
+        dcr_config:
+          $ref: '#/components/schemas/DcrConfigCurityInResponse'
+      additionalProperties: false
+      required:
+        - id
+        - name
+        - provider_type
+        - issuer
+        - active
+        - created_at
+        - updated_at
+        - dcr_config
+      title: DCR provider - Curity
+      x-speakeasy-name-override: curity
+    DcrProviderResponseOkta:
+      description: A DCR provider for Okta -- only properties not included in DcrProviderBase
+      type: object
+      properties:
+        id:
+          $ref: '#/components/schemas/UUID'
+        name:
+          $ref: '#/components/schemas/DcrProviderName'
+        display_name:
+          allOf:
+            - $ref: '#/components/schemas/DcrProviderDisplayName'
+          x-speakeasy-terraform-ignore: true
+        provider_type:
+          description: 'The type of DCR provider. Can be one of the following - auth0, azureAd, curity, okta, http'
+          type: string
+          const: okta
+        issuer:
+          description: The issuer of the DCR provider.
+          type: string
+          format: url
+          maxLength: 256
+        active:
+          description: At least one active auth strategy is using this DCR provider.
+          type: boolean
+          readOnly: true
+          x-speakeasy-param-suppress-computed-diff: true
+        labels:
+          default: {}
+          $ref: '#/components/schemas/Labels'
+          x-gen-optional-computed: true
+        created_at:
+          $ref: '#/components/schemas/CreatedAt'
+        updated_at:
+          $ref: '#/components/schemas/UpdatedAt'
+        dcr_config:
+          $ref: '#/components/schemas/DcrConfigOktaInResponse'
+      additionalProperties: false
+      required:
+        - id
+        - name
+        - provider_type
+        - issuer
+        - active
+        - created_at
+        - updated_at
+        - dcr_config
+      title: DCR provider - OKTA
+      x-speakeasy-name-override: okta
+    DcrProviderResponseKongIdentity:
+      description: A DCR provider for Kong Identity -- only properties not included in DcrProviderBase
+      type: object
+      properties:
+        id:
+          $ref: '#/components/schemas/UUID'
+        name:
+          $ref: '#/components/schemas/DcrProviderName'
+        display_name:
+          allOf:
+            - $ref: '#/components/schemas/DcrProviderDisplayName'
+          x-speakeasy-terraform-ignore: true
+        provider_type:
+          description: 'The type of DCR provider. Can be one of the following - auth0, azureAd, curity, okta, http'
+          type: string
+          const: kongIdentity
+        issuer:
+          description: The issuer of the DCR provider.
+          type: string
+          format: url
+          maxLength: 256
+          x-declarative-requires-replacement: true
+        active:
+          description: At least one active auth strategy is using this DCR provider.
+          type: boolean
+          readOnly: true
+          x-speakeasy-param-suppress-computed-diff: true
+        labels:
+          default: {}
+          $ref: '#/components/schemas/Labels'
+          x-gen-optional-computed: true
+        created_at:
+          $ref: '#/components/schemas/CreatedAt'
+        updated_at:
+          $ref: '#/components/schemas/UpdatedAt'
+        dcr_config:
+          $ref: '#/components/schemas/DcrConfigKongIdentityInResponse'
+      additionalProperties: false
+      required:
+        - id
+        - name
+        - provider_type
+        - issuer
+        - active
+        - created_at
+        - updated_at
+        - dcr_config
+      title: DCR provider - Kong Identity
+      x-speakeasy-name-override: kongIdentity
+    DcrProviderResponseHttp:
+      description: A DCR provider for HTTP -- only properties not included in DcrProviderBase
+      type: object
+      properties:
+        id:
+          $ref: '#/components/schemas/UUID'
+        name:
+          $ref: '#/components/schemas/DcrProviderName'
+        display_name:
+          allOf:
+            - $ref: '#/components/schemas/DcrProviderDisplayName'
+          x-speakeasy-terraform-ignore: true
+        provider_type:
+          description: 'The type of DCR provider. Can be one of the following - auth0, azureAd, curity, okta, http'
+          type: string
+          const: http
+        issuer:
+          description: The issuer of the DCR provider.
+          type: string
+          format: url
+          maxLength: 256
+        active:
+          description: At least one active auth strategy is using this DCR provider.
+          type: boolean
+          readOnly: true
+          x-speakeasy-param-suppress-computed-diff: true
+        labels:
+          default: {}
+          $ref: '#/components/schemas/Labels'
+          x-gen-optional-computed: true
+        created_at:
+          $ref: '#/components/schemas/CreatedAt'
+        updated_at:
+          $ref: '#/components/schemas/UpdatedAt'
+        dcr_config:
+          $ref: '#/components/schemas/DcrConfigHttpInResponse'
+      additionalProperties: false
+      required:
+        - id
+        - name
+        - provider_type
+        - issuer
+        - active
+        - created_at
+        - updated_at
+        - dcr_config
+      title: DCR provider - HTTP
+      x-speakeasy-name-override: http
+    UpdateDcrProviderRequestAuth0:
+      type: object
+      properties:
+        name:
+          $ref: '#/components/schemas/DcrProviderName'
+        display_name:
+          $ref: '#/components/schemas/DcrProviderDisplayName'
+        issuer:
+          type: string
+          format: url
+          default: null
+          maxLength: 256
+          nullable: true
+          x-speakeasy-param-computed: false
+        labels:
+          $ref: '#/components/schemas/LabelsUpdate'
+        provider_type:
+          type: string
+          enum:
+            - auth0
+        dcr_config:
+          $ref: '#/components/schemas/UpdateDcrConfigAuth0InRequest'
+      additionalProperties: false
+      required:
+        - provider_type
+      x-speakeasy-transform-to-api:
+        jq: del(.provider_type)
+    UpdateDcrProviderRequestAzureAd:
+      type: object
+      properties:
+        name:
+          $ref: '#/components/schemas/DcrProviderName'
+        display_name:
+          $ref: '#/components/schemas/DcrProviderDisplayName'
+        issuer:
+          type: string
+          format: url
+          default: null
+          maxLength: 256
+          nullable: true
+          x-speakeasy-param-computed: false
+        labels:
+          $ref: '#/components/schemas/LabelsUpdate'
+        provider_type:
+          type: string
+          enum:
+            - azureAd
+        dcr_config:
+          $ref: '#/components/schemas/UpdateDcrConfigAzureAdInRequest'
+      additionalProperties: false
+      required:
+        - provider_type
+      x-speakeasy-transform-to-api:
+        jq: del(.provider_type)
+    UpdateDcrProviderRequestCurity:
+      type: object
+      properties:
+        name:
+          $ref: '#/components/schemas/DcrProviderName'
+        display_name:
+          $ref: '#/components/schemas/DcrProviderDisplayName'
+        issuer:
+          type: string
+          format: url
+          default: null
+          maxLength: 256
+          nullable: true
+          x-speakeasy-param-computed: false
+        labels:
+          $ref: '#/components/schemas/LabelsUpdate'
+        provider_type:
+          type: string
+          enum:
+            - curity
+        dcr_config:
+          $ref: '#/components/schemas/UpdateDcrConfigCurityInRequest'
+      additionalProperties: false
+      required:
+        - provider_type
+      x-speakeasy-transform-to-api:
+        jq: del(.provider_type)
+    UpdateDcrProviderRequestOkta:
+      type: object
+      properties:
+        name:
+          $ref: '#/components/schemas/DcrProviderName'
+        display_name:
+          $ref: '#/components/schemas/DcrProviderDisplayName'
+        issuer:
+          type: string
+          format: url
+          default: null
+          maxLength: 256
+          nullable: true
+          x-speakeasy-param-computed: false
+        labels:
+          $ref: '#/components/schemas/LabelsUpdate'
+        provider_type:
+          type: string
+          enum:
+            - okta
+        dcr_config:
+          $ref: '#/components/schemas/UpdateDcrConfigOktaInRequest'
+      additionalProperties: false
+      required:
+        - provider_type
+      x-speakeasy-transform-to-api:
+        jq: del(.provider_type)
+    UpdateDcrProviderRequestHttp:
+      type: object
+      properties:
+        name:
+          $ref: '#/components/schemas/DcrProviderName'
+        display_name:
+          $ref: '#/components/schemas/DcrProviderDisplayName'
+        issuer:
+          type: string
+          format: url
+          default: null
+          maxLength: 256
+          nullable: true
+          x-speakeasy-param-computed: false
+        labels:
+          $ref: '#/components/schemas/LabelsUpdate'
+        provider_type:
+          type: string
+          enum:
+            - http
+        dcr_config:
+          $ref: '#/components/schemas/UpdateDcrConfigHttpInRequest'
+      additionalProperties: false
+      required:
+        - provider_type
+      x-speakeasy-transform-to-api:
+        jq: del(.provider_type)
     CreatePortalCustomDomainSSL:
       type: object
       properties:
@@ -12162,6 +15275,113 @@ components:
             required:
               - name
             title: API
+    CreateApiSpecRequest:
+      required: true
+      content:
+        application/json:
+          schema:
+            type: object
+            properties:
+              id:
+                description: The API specification identifier.
+                type: string
+                format: uuid
+                example: 7710d5c4-d902-410b-992f-18b814155b53
+                readOnly: true
+                x-speakeasy-param-suppress-computed-diff: true
+              content:
+                description: |
+                  The raw content of your API specification, in json or yaml format (OpenAPI or AsyncAPI).
+                example: '{"openapi":"3.0.3","info":{"title":"Example API","version":"1.0.0"},"paths":{"/example":{"get":{"summary":"Example endpoint","responses":{"200":{"description":"Successful response"}}}}}}'
+                type: string
+              validation_messages:
+                description: The errors that occurred while parsing the API specification.
+                type: array
+                items:
+                  type: object
+                  additionalProperties: false
+                  required:
+                    - message
+                  properties:
+                    message:
+                      type: string
+                readOnly: true
+                x-speakeasy-param-suppress-computed-diff: true
+              type:
+                description: |
+                  The type of specification being stored. This allows us to render the specification correctly.
+                type: string
+                example: oas3
+                enum:
+                  - oas2
+                  - oas3
+                  - asyncapi
+                title: API Spec Type
+                x-speakeasy-unknown-values: allow
+              created_at:
+                $ref: '#/components/schemas/CreatedAt'
+              updated_at:
+                $ref: '#/components/schemas/UpdatedAt'
+            additionalProperties: false
+            required:
+              - content
+            title: API Specification
+    CreateApiVersionRequest:
+      required: true
+      content:
+        application/json:
+          schema:
+            type: object
+            properties:
+              version:
+                description: The version of the api.
+                type: string
+                example: 1.0.0
+                default: null
+                nullable: true
+                x-speakeasy-param-computed: false
+              spec:
+                type: object
+                additionalProperties: false
+                properties:
+                  content:
+                    default: null
+                    description: 'The raw content of API specification, in json or yaml format (OpenAPI or AsyncAPI).'
+                    example: '{"openapi":"3.0.3","info":{"title":"Example API","version":"1.0.0"},"paths":{"/example":{"get":{"summary":"Example endpoint","responses":{"200":{"description":"Successful response"}}}}}}'
+                    nullable: true
+                    type: string
+                    x-speakeasy-param-computed: false
+            additionalProperties: false
+            required:
+              - spec
+            title: API Version Request
+    CreateApiDocumentRequest:
+      required: true
+      content:
+        application/json:
+          schema:
+            type: object
+            properties:
+              id:
+                $ref: '#/components/schemas/ApiDocumentId'
+              content:
+                $ref: '#/components/schemas/ApiDocumentContent'
+              title:
+                $ref: '#/components/schemas/ApiDocumentTitle'
+              slug:
+                $ref: '#/components/schemas/ApiDocumentSlug'
+              status:
+                $ref: '#/components/schemas/ApiDocumentStatus'
+              parent_document_id:
+                $ref: '#/components/schemas/ApiDocumentParentDocumentId'
+              created_at:
+                $ref: '#/components/schemas/CreatedAt'
+              updated_at:
+                $ref: '#/components/schemas/UpdatedAt'
+            additionalProperties: false
+            required:
+              - content
+            title: API Document
     UpdateApiRequest:
       required: true
       content:
@@ -12266,6 +15486,24 @@ components:
                 $ref: '#/components/schemas/UpdatedAt'
             additionalProperties: false
             title: API
+    UpdateApiDocumentRequest:
+      required: true
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/ApiDocument'
+    UpdateApiSpecRequest:
+      required: true
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/ApiSpec'
+    UpdateApiVersionRequest:
+      required: true
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/APIVersionRequest'
     PutApiPublicationRequest:
       required: true
       content:
@@ -12328,6 +15566,172 @@ components:
         application/json:
           schema:
             $ref: '#/components/schemas/UpdateAPIProductVersionSpecDTO'
+    UpdateAuditLogWebhook:
+      description: The request schema to modify an audit log webhook.
+      content:
+        application/json:
+          schema:
+            x-speakeasy-entity: AuditLog
+            type: object
+            properties:
+              endpoint:
+                description: The endpoint that will receive audit log messages.
+                type: string
+                example: 'https://example.com/audit-logs'
+                default: null
+                nullable: true
+                x-speakeasy-param-computed: false
+              authorization:
+                description: The value to include in the `Authorization` header when sending audit logs to the webhook.
+                type: string
+                example: Bearer sometoken
+                default: null
+                nullable: true
+                x-speakeasy-param-computed: false
+              enabled:
+                description: Indicates if the data should be sent to the webhook.
+                type: boolean
+                example: true
+                default: false
+              log_format:
+                $ref: '#/components/schemas/LogFormat'
+              skip_ssl_verification:
+                description: |-
+                  Indicates if the SSL certificate verification of the host endpoint should be skipped when delivering payloads.
+                  We strongly recommend not setting this to 'true' as you are subject to man-in-the-middle and other attacks.
+                  This option should be considered only for self-signed SSL certificates used in a non-production environment.
+                type: boolean
+                example: false
+                default: false
+    CreateAuditLogDestination:
+      description: The request schema to create an audit log destination.
+      content:
+        application/json:
+          schema:
+            x-speakeasy-entity: AuditLogDestination
+            type: object
+            properties:
+              name:
+                description: The name of the audit log destination.
+                type: string
+                example: My Destination
+              endpoint:
+                description: The endpoint that will receive audit log messages.
+                type: string
+                example: 'https://example.com/audit-logs'
+              authorization:
+                description: The value to include in the `Authorization` header when sending audit logs to the webhook.
+                type: string
+                example: Bearer sometoken
+                writeOnly: true
+              log_format:
+                $ref: '#/components/schemas/LogFormat'
+              skip_ssl_verification:
+                description: |-
+                  Indicates if the SSL certificate verification of the host endpoint should be skipped when delivering payloads.
+                  We strongly recommend not setting this to 'true' as you are subject to man-in-the-middle and other attacks.
+                  This option should be considered only for self-signed SSL certificates used in a non-production environment.
+                type: boolean
+                example: false
+                default: false
+            required:
+              - name
+              - endpoint
+              - log_format
+              - authorization
+    UpdateAuditLogDestination:
+      description: The request schema to modify an audit log destination.
+      content:
+        application/json:
+          schema:
+            type: object
+            properties:
+              name:
+                description: The name of the audit log destination.
+                type: string
+                example: My Destination
+                default: null
+                nullable: true
+                x-speakeasy-param-computed: false
+              endpoint:
+                description: The endpoint that will receive audit log messages.
+                type: string
+                example: 'https://example.com/audit-logs'
+                default: null
+                nullable: true
+                x-speakeasy-param-computed: false
+              authorization:
+                description: The value to include in the `Authorization` header when sending audit logs to the webhook.
+                type: string
+                example: Bearer sometoken
+                default: null
+                nullable: true
+                writeOnly: true
+                x-speakeasy-param-computed: false
+              log_format:
+                $ref: '#/components/schemas/LogFormat'
+              skip_ssl_verification:
+                description: |-
+                  Indicates if the SSL certificate verification of the host endpoint should be skipped when delivering payloads.
+                  We strongly recommend not setting this to 'true' as you are subject to man-in-the-middle and other attacks.
+                  This option should be considered only for self-signed SSL certificates used in a non-production environment.
+                type: boolean
+                example: false
+                default: false
+    CreateDcrProvider:
+      required: true
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/CreateDcrProviderRequest'
+    UpdateDcrProvider:
+      required: true
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/UpdateDcrProviderRequest'
+    CreateAppAuthStrategy:
+      required: true
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/CreateAppAuthStrategyRequest'
+    CreateCatalogServiceRequest:
+      required: true
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/CreateCatalogService'
+    UpdateCatalogServiceRequest:
+      required: true
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/UpdateCatalogService'
+    CreateIntegrationInstanceRequest:
+      required: true
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/CreateIntegrationInstance'
+    UpdateIntegrationInstanceRequest:
+      required: true
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/UpdateIntegrationInstance'
+    CreateIntegrationInstanceAuthCredentialRequest:
+      required: true
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/CreateIntegrationInstanceAuthCredential'
+    UpsertIntegrationInstanceAuthConfigRequest:
+      required: true
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/UpsertIntegrationInstanceAuthConfig'
   responses:
     RetrieveControlPlaneResponse:
       description: A response to retrieving a single control plane.
@@ -12947,6 +16351,40 @@ components:
         application/json:
           schema:
             $ref: '#/components/schemas/PortalIdentityProvider'
+    ApiSlugConflict:
+      description: Conflict - `slug` property must be unique
+      content:
+        application/problem+json:
+          schema:
+            type: object
+            properties:
+              status:
+                type: number
+              title:
+                type: string
+              type:
+                type: string
+                default: null
+                nullable: true
+                x-speakeasy-param-computed: false
+              instance:
+                type: string
+            required:
+              - status
+              - title
+              - instance
+    ApiSpecConflict:
+      description: Conflict - An API may only have one specification
+      content:
+        application/problem+json:
+          schema:
+            $ref: '#/components/schemas/ConflictError'
+    ApiSpecHiddenConflict:
+      description: Conflict - name attribute must be unique across specifications
+      content:
+        application/problem+json:
+          schema:
+            $ref: '#/components/schemas/ConflictError'
     ApiVersionPatchConflict:
       description: Conflict - May occur when constraints are violated
       content:
@@ -12989,6 +16427,166 @@ components:
         application/json:
           schema:
             $ref: '#/components/schemas/ApiResponseSchema'
+    ApiDocumentResponse:
+      description: API document
+      content:
+        application/json:
+          schema:
+            type: object
+            properties:
+              id:
+                $ref: '#/components/schemas/ApiDocumentId'
+              content:
+                $ref: '#/components/schemas/ApiDocumentContent'
+              title:
+                $ref: '#/components/schemas/ApiDocumentTitle'
+              slug:
+                $ref: '#/components/schemas/ApiDocumentSlug'
+              status:
+                $ref: '#/components/schemas/ApiDocumentStatus'
+              parent_document_id:
+                $ref: '#/components/schemas/ApiDocumentParentDocumentId'
+              created_at:
+                $ref: '#/components/schemas/CreatedAt'
+              updated_at:
+                $ref: '#/components/schemas/UpdatedAt'
+            additionalProperties: false
+            required:
+              - id
+              - parent_document_id
+              - title
+              - slug
+              - status
+              - content
+              - updated_at
+              - created_at
+            title: API Document
+    ApiSpecResponse:
+      description: API specification (OpenAPI or AsyncAPI)
+      content:
+        application/json:
+          schema:
+            type: object
+            properties:
+              id:
+                description: The API specification identifier.
+                type: string
+                format: uuid
+                example: 7710d5c4-d902-410b-992f-18b814155b53
+                readOnly: true
+                x-speakeasy-param-suppress-computed-diff: true
+              content:
+                description: |
+                  The raw content of your API specification, in json or yaml format (OpenAPI or AsyncAPI).
+                example: '{"openapi":"3.0.3","info":{"title":"Example API","version":"1.0.0"},"paths":{"/example":{"get":{"summary":"Example endpoint","responses":{"200":{"description":"Successful response"}}}}}}'
+                type: string
+              validation_messages:
+                description: The errors that occurred while parsing the API specification.
+                type: array
+                items:
+                  type: object
+                  additionalProperties: false
+                  required:
+                    - message
+                  properties:
+                    message:
+                      type: string
+                readOnly: true
+                x-speakeasy-param-suppress-computed-diff: true
+              type:
+                description: |
+                  The type of specification being stored. This allows us to render the specification correctly.
+                type: string
+                example: oas3
+                enum:
+                  - oas2
+                  - oas3
+                  - asyncapi
+                title: API Spec Type
+                x-speakeasy-unknown-values: allow
+              created_at:
+                $ref: '#/components/schemas/CreatedAt'
+              updated_at:
+                $ref: '#/components/schemas/UpdatedAt'
+            additionalProperties: false
+            required:
+              - id
+              - content
+              - type
+              - created_at
+              - updated_at
+              - validation_messages
+            title: API Specification
+    ApiVersionResponse:
+      description: API version (OpenAPI or AsyncAPI)
+      content:
+        application/json:
+          schema:
+            type: object
+            properties:
+              id:
+                description: The API version identifier.
+                type: string
+                format: uuid
+                example: 7710d5c4-d902-410b-992f-18b814155b53
+                readOnly: true
+                x-speakeasy-param-suppress-computed-diff: true
+              version:
+                description: The version of the api.
+                type: string
+                example: 1.0.0
+              spec:
+                type: object
+                default: null
+                additionalProperties: false
+                nullable: true
+                properties:
+                  content:
+                    default: null
+                    description: |
+                      The raw content of your API spec, in json or yaml format (OpenAPI or AsyncAPI).
+                    example: '{"openapi":"3.0.3","info":{"title":"Example API","version":"1.0.0"},"paths":{"/example":{"get":{"summary":"Example endpoint","responses":{"200":{"description":"Successful response"}}}}}}'
+                    nullable: true
+                    type: string
+                    x-speakeasy-param-computed: false
+                  type:
+                    description: |
+                      The type of specification being stored. This allows us to render the specification correctly.
+                    type: string
+                    example: oas3
+                    enum:
+                      - oas2
+                      - oas3
+                      - asyncapi
+                    readOnly: true
+                    title: API Spec Type
+                    x-speakeasy-param-suppress-computed-diff: true
+                    x-speakeasy-unknown-values: allow
+                  validation_messages:
+                    description: The errors that occurred while parsing the API version spec.
+                    type: array
+                    items:
+                      type: object
+                      additionalProperties: false
+                      required:
+                        - message
+                      properties:
+                        message:
+                          type: string
+                    readOnly: true
+                    x-speakeasy-param-suppress-computed-diff: true
+                x-speakeasy-param-computed: false
+              created_at:
+                $ref: '#/components/schemas/CreatedAt'
+              updated_at:
+                $ref: '#/components/schemas/UpdatedAt'
+            additionalProperties: false
+            required:
+              - id
+              - version
+              - created_at
+              - updated_at
+            title: API Version
     ApiPublicationResponse:
       description: An API publication in a portal
       content:
@@ -13043,6 +16641,7 @@ components:
                 type: string
                 format: uuid
                 nullable: true
+                x-gen-optional-computed: true
                 x-speakeasy-param-computed: true
               warnings:
                 description: Informational warnings (e.g. incompatible fields stripped for ACE). Empty if none.
@@ -13161,6 +16760,106 @@ components:
         application/json:
           schema:
             $ref: '#/components/schemas/APIProductVersionSpec'
+    AuditLogWebhook:
+      description: Get response for audit log webhook
+      content:
+        application/json:
+          schema:
+            type: object
+            properties:
+              endpoint:
+                description: The endpoint that will receive audit log messages.
+                type: string
+                example: 'https://example.com/audit-logs'
+                default: null
+                nullable: true
+                x-speakeasy-param-computed: false
+              enabled:
+                description: Indicates whether audit data should be sent to the webhook.
+                type: boolean
+                example: true
+                default: null
+                nullable: true
+                x-speakeasy-param-computed: false
+              log_format:
+                $ref: '#/components/schemas/LogFormat'
+              skip_ssl_verification:
+                description: Indicates if the SSL certificate verification of the host endpoint should be skipped when delivering payloads.
+                type: boolean
+                example: false
+                default: false
+              updated_at:
+                description: 'Timestamp when this webhook was last updated. Initial value is 0001-01-01T00:00:0Z.'
+                type: string
+                format: date-time
+                readOnly: true
+                x-speakeasy-param-suppress-computed-diff: true
+    AuditLogDestinationSingle:
+      description: Audit log destination response
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/AuditLogDestination'
+    WebhookBadRequest:
+      description: Bad Request
+      content:
+        application/problem+json:
+          schema:
+            $ref: '#/components/schemas/BadRequestError'
+    AuditLogDestinationBadRequest:
+      description: Bad Request
+      content:
+        application/problem+json:
+          schema:
+            $ref: '#/components/schemas/BadRequestError'
+    CreateDcrProvider:
+      description: A response containing the newly created DCR provider object.
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/DcrProviderResponseUnion'
+    GetDcrProvider:
+      description: A response containing a single DCR provider object. Sensitive fields will be removed from the response.
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/DcrProviderResponseUnion'
+    CreateAppAuthStrategy:
+      description: A response containing the newly created application auth strategy object.
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/CreateAppAuthStrategyResponse'
+    GetAppAuthStrategy:
+      description: A response containing a single application auth strategy object.
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/GetAppAuthStrategyResponse'
+    CatalogServiceResponse:
+      description: A response containing a single service object.
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/CatalogService'
+    IntegrationInstanceResponse:
+      description: A response containing a single integration instance object.
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/IntegrationInstance'
+    IntegrationInstanceAuthCredentialResponse:
+      description: A response containing an integration instance auth credential.
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/IntegrationInstanceAuthCredential'
+    IntegrationInstanceAuthConfigResponse:
+      description: A response containing integration instance auth config.
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/IntegrationInstanceAuthConfig'
     HTTP401Error:
       description: Unauthorized
       content:
@@ -13229,12 +16928,67 @@ tags:
   - name: Portals IP Allow List
     description: APIs related to Konnect Portal IP Allow List.
   - name: API
+  - name: API Documentation
+  - name: API Specification
   - name: API Publication
   - name: API Implementation
   - name: API Products
   - name: API Product Documentation
   - name: API Product Versions
   - name: API Product Version Specification
+  - name: Audit Logs
+  - name: DCR Providers
+    description: |
+      Dynamic Client Registration Providers are configurations representing an external Identity Provider whose clients (i.e. Applications) Konnect will be authorized to manage.
+      For instance, they will be able to perform dynamic client registration (DCR) with the provider.
+      The DCR provider provides credentials to each DCR-enabled application in Konnect that can be used to access Product Versions that the app is registered for.
+  - name: App Auth Strategies
+    description: |
+      Application Auth Strategies are sets of plugin configurations that represent how the gateway will perform authentication and authorization for a Product Version.
+      Called “Auth Strategy” for short in the context of portals/applications.
+      The plugins are synced to any Gateway Service that is currently linked or becomes linked to the Product Version.
+      The optional `principals` property controls application-principal behavior for V3 API Catalog portals and applications. It defaults to disabled when omitted.
+  - name: Catalog Services
+    description: |
+      Create and maintain a centralized catalog of all services running in your organization.
+      Add custom fields and map resources from across your organization to provide a 360-degree overview of your services.
+
+      Custom fields allow you to surface key information such as:
+      - `Owner`: The person or team responsible for the service
+      - `Product Manager`: The person assigned to guide the service's direction for customer success
+      - `Jira Project`: The Jira project which represents past, present and future work for the service
+
+      Resources are discovered from the integrations you use within your organization to create, operate and manage your services.
+      Mapping the resources relevant to your service will provide a rich view of the service's communication channels, dependencies and more.
+      Types of resources which you can map to a service include:
+      - `Code Repositories:` The software project(s) that make up the service
+      - `Monitors and Dashboards:` Tools providing visibility into the health and performance of the service
+      - `Communication Channels`: Virtual spaces where questions and concerns can be raised about the service
+      - `Incident Management Resources`: Alerts setup within your incident management platform to notify individuals regarding issues with the service
+  - name: Integration Instances
+    description: |
+      An integration instance represents a specific account of the integration which contains the resources used to manage and support your services.
+      Some integrations provide configuration options to customize how it should behave once authorized (see the integration's manifest for details).
+      Konnect-internal integrations are built-in and do not need to be installed.
+
+      Once an integration instance is created, authorize the instance to allow the Service Catalog to discover its resources.
+      Note that deleting an integration instance is a **destructive** operation.
+      When an integration instance is deleted, all its resources and mappings will be deleted from the service catalog.
+      In cases where the integration instance's credentials need to be updated, you may re-authorize the instance to retain all currently discovered resources and mappings.
+      To set up and view a list of all the integrations we support, please view our [documentation](https://developer.konghq.com/service-catalog/integrations/).
+  - name: Integration Instance Auth Credentials
+    description: |
+      Represents the credentials use to authorize an integration instance.
+      You will want to configure the integration instance settings and authorization configuration before authorizing the instance.
+      This will inform the authorization process on how to reach and authorize the account.
+      Once the integration instance is authorized, the system will automatically discover all the relevant resources from the account.
+      The integration instance's auth credentials can be removed or updated while retaining all resources which have already been discovered.
+  - name: Integration Instance Auth Config
+    description: |
+      A integration instance may need to be provided with an auth config before authorizing the instance.
+      Typically an auth config will be required when authorizing against a integration which is hosted within your organization.
+      The integration instance's auth config will inform how the Service Catalog will authorize the integration instance.
+      Note that updating the auth config for an instance which is already authorized will **remove the existing credential**, requiring you to re-authorize the instance.
   - description: DP Certificates
     name: DP Certificates
   - description: Custom Plugin Schemas

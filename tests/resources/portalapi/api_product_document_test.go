@@ -50,7 +50,7 @@ func TestAPIProductDocument(t *testing.T) {
 					Config:          providerConfigUs,
 					ConfigDirectory: config.TestStepDirectory(),
 					Check: resource.ComposeTestCheckFunc(
-						resource.TestCheckNoResourceAttr("konnect_api_product_document.my_apiproduct_child_document", "parent_document_id"),
+						resource.TestCheckResourceAttr("konnect_api_product_document.my_apiproduct_child_document", "parent_document_id", ""),
 					),
 				},
 			},

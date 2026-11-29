@@ -29,10 +29,12 @@ func TestPortalCustomization(t *testing.T) {
 					ConfigDirectory: config.TestStepDirectory(),
 					Check: resource.ComposeAggregateTestCheckFunc(
 						resource.TestCheckNoResourceAttr("konnect_portal_customization.my_portal_customization", "robots"),
-						resource.TestCheckNoResourceAttr("konnect_portal_customization.my_portal_customization", "theme"),
+						resource.TestCheckResourceAttr("konnect_portal_customization.my_portal_customization", "theme.name", "ocean"),
 						resource.TestCheckNoResourceAttr("konnect_portal_customization.my_portal_customization", "css"),
-						resource.TestCheckNoResourceAttr("konnect_portal_customization.my_portal_customization", "menu"),
-						resource.TestCheckNoResourceAttr("konnect_portal_customization.my_portal_customization", "spec_renderer"),
+						resource.TestCheckResourceAttr("konnect_portal_customization.my_portal_customization", "menu.main.#", "0"),
+						resource.TestCheckResourceAttr("konnect_portal_customization.my_portal_customization", "menu.footer_sections.#", "0"),
+						resource.TestCheckResourceAttr("konnect_portal_customization.my_portal_customization", "menu.footer_bottom.#", "0"),
+						resource.TestCheckResourceAttr("konnect_portal_customization.my_portal_customization", "spec_renderer.infinite_scroll", "true"),
 					),
 				},
 				{
