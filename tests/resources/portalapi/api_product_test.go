@@ -25,7 +25,7 @@ func TestAPIProduct(t *testing.T) {
 					Config:          providerConfigUs,
 					ConfigDirectory: config.TestStepDirectory(),
 					Check: resource.ComposeTestCheckFunc(
-						resource.TestCheckNoResourceAttr("konnect_api_product.my_null_desc_apiproduct", "description"),
+						resource.TestCheckResourceAttr("konnect_api_product.my_null_desc_apiproduct", "description", ""),
 					),
 				},
 			},

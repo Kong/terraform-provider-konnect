@@ -50,8 +50,10 @@ func TestPortalV2(t *testing.T) {
 					Config:          providerConfigUs,
 					ConfigDirectory: config.TestStepDirectory(),
 					Check: resource.ComposeTestCheckFunc(
-						resource.TestCheckNoResourceAttr("konnect_portal_appearance.nullify_appearance_test", "custom_fonts"),
-						resource.TestCheckNoResourceAttr("konnect_portal_appearance.nullify_appearance_test", "images.logo"),
+						resource.TestCheckResourceAttr("konnect_portal_appearance.nullify_appearance_test", "custom_fonts.base", ""),
+						resource.TestCheckResourceAttr("konnect_portal_appearance.nullify_appearance_test", "custom_fonts.code", ""),
+						resource.TestCheckResourceAttr("konnect_portal_appearance.nullify_appearance_test", "custom_fonts.headings", ""),
+						resource.TestCheckNoResourceAttr("konnect_portal_appearance.nullify_appearance_test", "images.logo.data"),
 					),
 				},
 			},
