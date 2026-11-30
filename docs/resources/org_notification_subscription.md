@@ -37,7 +37,7 @@ resource "konnect_org_notification_subscription" "my_orgnotificationsubscription
 - `destination_ids` (List of String) IDs of 1 to 50 destinations that receive this event. Each ID must be unique.
 - `enabled` (Boolean) Set to false to create the subscription in a paused state.
 - `entities` (List of String) Entity IDs for which notifications are sent. Use `*` for all entities.
-- `event_type` (String) Formatted string ID of the notification event.
+- `event_type` (String) Formatted string ID of the notification event. Requires replacement if changed.
 - `name` (String) Name that identifies the subscription.
 - `regions` (List of String) Regions for which notifications are sent. Use `*` for all regions.
 
