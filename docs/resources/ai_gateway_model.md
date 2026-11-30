@@ -139,55 +139,55 @@ resource "konnect_ai_gateway_model" "my_aigatewaymodel" {
       {
         allow_auth_override = false
         config = {
-          databricks = {
-            cache_read_cost = 9.25
+          ollama = {
+            cache_read_cost = 6.36
             cache_read_cost_list = [
               {
-                cost  = 7.56
-                modal = "text"
+                cost  = 3.01
+                modal = "video"
               }
             ]
-            cache_write_cost = 8.79
+            cache_write_cost = 7.25
             cache_write_cost_list = [
               {
-                cost = 8.23
+                cost = 0.01
                 ttl  = "...my_ttl..."
               }
             ]
             context_window_factor = [
               {
                 above         = "...my_above..."
-                input_factor  = 6.86
-                output_factor = 3.98
+                input_factor  = 3.5
+                output_factor = 1.2
               }
             ]
-            embeddings_dimensions = 2017878719
-            input_cost            = 3.88
+            embeddings_dimensions = 1163998112
+            input_cost            = 3.53
             input_cost_list = [
               {
-                cost  = 9.74
+                cost  = 2.6
                 modal = "video"
               }
             ]
-            max_tokens  = 184807158
-            output_cost = 3.66
+            max_tokens  = 2030002915
+            output_cost = 7.78
             output_cost_list = [
               {
-                cost  = 5.89
-                modal = "audio"
+                cost  = 4.83
+                modal = "image"
               }
             ]
             service_tier_factor = [
               {
-                factor = 4.06
+                factor = 0.08
                 tier   = "...my_tier..."
               }
             ]
-            temperature           = 4.92
-            top_k                 = 299
-            top_p                 = 0.68
-            upstream_url          = "https://determined-skyscraper.name"
-            workspace_instance_id = "...my_workspace_instance_id..."
+            temperature       = 3.02
+            top_k             = 164
+            top_p             = 0.35
+            upstream_base_url = "https://waterlogged-luck.com"
+            upstream_url      = "https://brave-calculus.biz"
           }
         }
         name                 = "gpt-5-model"
@@ -356,54 +356,11 @@ resource "konnect_ai_gateway_model" "my_aigatewaymodel" {
       {
         allow_auth_override = false
         config = {
-          xai = {
-            cache_read_cost = 2.26
-            cache_read_cost_list = [
-              {
-                cost  = 1.04
-                modal = "image"
-              }
-            ]
-            cache_write_cost = 0.32
-            cache_write_cost_list = [
-              {
-                cost = 3.9
-                ttl  = "...my_ttl..."
-              }
-            ]
-            context_window_factor = [
-              {
-                above         = "...my_above..."
-                input_factor  = 2.92
-                output_factor = 4.58
-              }
-            ]
-            embeddings_dimensions = 748376912
-            input_cost            = 3.63
-            input_cost_list = [
-              {
-                cost  = 6.31
-                modal = "audio"
-              }
-            ]
-            max_tokens  = 1493087753
-            output_cost = 1.58
-            output_cost_list = [
-              {
-                cost  = 3.36
-                modal = "audio"
-              }
-            ]
-            service_tier_factor = [
-              {
-                factor = 2.95
-                tier   = "...my_tier..."
-              }
-            ]
-            temperature  = 0.46
-            top_k        = 328
-            top_p        = 0.12
-            upstream_url = "https://carefree-hundred.org"
+          typesafe = {
+            input_cost        = 4.69
+            output_cost       = 7.9
+            upstream_base_url = "https://noteworthy-almighty.info"
+            upstream_url      = "https://equatorial-pants.com/"
           }
         }
         name                 = "gpt-5-model"
@@ -507,8 +464,8 @@ Optional:
 - `balancer` (Attributes) Configuration for a model's load balancer when multiple target models are configured. (see [below for nested schema](#nestedatt--api--config--balancer))
 - `logging` (Attributes) Configuration for AI Gateway logging. (see [below for nested schema](#nestedatt--api--config--logging))
 - `max_request_body_size` (Number) The maximum size, in bytes, of a request body that the gateway reads and sends to the model.
-A request with a larger body fails. Set to 0 for no limit.        
-If you do not set a value, the gateway uses the request size limit that the model's providers publish, 
+A request with a larger body fails. Set to 0 for no limit.
+If you do not set a value, the gateway uses the request size limit that the model's providers publish,
 with defaults to 8 MB.
 If the targets use more than one provider, the gateway uses the highest of these limits.
 - `proxy` (Attributes) HTTP/HTTPS proxy configuration for outbound requests to the upstream AI provider. (see [below for nested schema](#nestedatt--api--config--proxy))
@@ -1017,7 +974,9 @@ Optional:
 - `name` (String) An immutable user-defined identifier for this resource. Not Null
 - `purpose` (String) The model feature that uses the datastore. `semantic-balancer` supplies the connection of the
 model vector store.
-Default: "semantic-balancer"; must be "semantic-balancer"
+
+**`session-affinity` requires a minimum runtime version of `2.4`**.
+possible known values include one of ["semantic-balancer", "session-affinity"]; Default: "semantic-balancer"
 
 
 <a id="nestedatt--api--formats"></a>
@@ -1066,6 +1025,16 @@ example, `https://model-{model_id}.api.baseten.co/environments/{environment}/syn
 - `dashscope` (Attributes) Alibaba DashScope-specific configuration for a model. (see [below for nested schema](#nestedatt--api--targets--config--dashscope))
 - `databricks` (Attributes) Databricks-specific configuration for a model. (see [below for nested schema](#nestedatt--api--targets--config--databricks))
 - `deepseek` (Attributes) Deepseek-specific configuration for a model. (see [below for nested schema](#nestedatt--api--targets--config--deepseek))
+- `fireworks` (Attributes) Fireworks AI-specific configuration for a model. Requests are sent to the Fireworks
+inference API at `https://api.fireworks.ai/inference/v1` by default, and the target `name`
+is the Fireworks model ID, passed through as-is (for example,
+`accounts/fireworks/models/llama-v3p1-70b-instruct`). Use the `openai` format for the
+Chat Completions, Completions, Responses, Embeddings, Rerank, and Decisions APIs, and the
+`anthropic` format for the Messages API. To keep traffic in the US-only region, set
+`upstream_url` to `https://us.api.fireworks.ai/inference/v1`. Upstream errors, including
+`max_tokens` truncation behavior, are returned as produced by Fireworks.
+
+**Requires a minimum runtime version of `2.4`**. (see [below for nested schema](#nestedatt--api--targets--config--fireworks))
 - `gemini` (Attributes) Google Gemini-specific configuration for a model. (see [below for nested schema](#nestedatt--api--targets--config--gemini))
 - `huggingface` (Attributes) Hugging Face-specific configuration for a model. (see [below for nested schema](#nestedatt--api--targets--config--huggingface))
 - `kimi` (Attributes) Kimi (Moonshot AI)-specific configuration for a model. (see [below for nested schema](#nestedatt--api--targets--config--kimi))
@@ -1074,10 +1043,26 @@ example, `https://model-{model_id}.api.baseten.co/environments/{environment}/syn
 Deprecated: the `llama2` provider is deprecated and will be removed in 3.0. Migrate by the
 `format` value: `ollama` maps to the `ollama` provider, `openai` maps to the `openai` provider
 with `upstream_url` set, or to the `vllm` provider; `raw` has no replacement provider. (see [below for nested schema](#nestedatt--api--targets--config--llama2))
+- `meta` (Attributes) Meta-specific configuration for a model served by Meta's hosted Model API. Requests are
+sent to `https://api.meta.ai/v1` by default, and the target `name` is the Meta model ID
+(for example, `muse-spark-1.3`). Model IDs are passed through as-is, including
+`-contributor` variants, which permit Meta to train on submitted prompts; choose them
+deliberately. Use the `openai` format for the Chat Completions and Responses APIs and the
+`anthropic` format for the Messages API. Self-hosted open-weight models (such as Muse Glimmer)
+should use the `ollama` provider, or the `openai` provider with `upstream_url` set on the
+target (or the `vllm` provider); the `llama2` provider is deprecated.
+
+**Requires a minimum runtime version of `2.4`**. (see [below for nested schema](#nestedatt--api--targets--config--meta))
 - `mistral` (Attributes) Mistral-specific configuration for a model. (see [below for nested schema](#nestedatt--api--targets--config--mistral))
 - `ollama` (Attributes) Ollama-specific configuration for a model. (see [below for nested schema](#nestedatt--api--targets--config--ollama))
 - `openai` (Attributes) Openai-specific configuration for a model. (see [below for nested schema](#nestedatt--api--targets--config--openai))
 - `sagemaker` (Attributes) AWS SageMaker-specific configuration for a model. (see [below for nested schema](#nestedatt--api--targets--config--sagemaker))
+- `togetherai` (Attributes) Together AI-specific configuration for a model. Together AI is fully OpenAI-compatible:
+requests are sent to `https://api.together.xyz/v1` by default using the `openai` format,
+and the target `name` is the Together model ID, passed through as-is (for example,
+`meta-llama/Llama-3.3-70B-Instruct-Turbo`). Override the base URL with `upstream_url`.
+
+**Requires a minimum runtime version of `2.4`**. (see [below for nested schema](#nestedatt--api--targets--config--togetherai))
 - `typesafe` (Attributes) Typesafe-specific configuration for a model.
 
 **Requires a minimum runtime version of `2.2`**. (see [below for nested schema](#nestedatt--api--targets--config--typesafe))
@@ -1111,6 +1096,9 @@ Optional:
 - `temperature` (Number) Controls randomness in the model output. Higher values produce more varied responses.
 - `top_k` (Number) Limits the number of highest-probability tokens considered during generation.
 - `top_p` (Number) Nucleus sampling probability mass. Tokens with cumulative probability up to top_p are considered.
+- `upstream_base_url` (String) Base URL used instead of the provider's default upstream endpoint, for regional or private endpoints. It overrides only the scheme, host, and base path; the gateway appends the path of each capability the target serves, so a single target can serve several capabilities from the same base. Mutually exclusive with `upstream_url`, which replaces the full URL. Providers without a default upstream URL ignore it.
+
+**Requires a minimum runtime version of `2.4`**.
 - `upstream_url` (String) The upstream URL for the model endpoint.
 - `version` (String) The Anthropic API version to use. Default: "2023-06-01"
 
@@ -1204,6 +1192,9 @@ possible known values include one of ["/openai/v1", "/anthropic/v1"]; Default: "
 - `temperature` (Number) Controls randomness in the model output. Higher values produce more varied responses.
 - `top_k` (Number) Limits the number of highest-probability tokens considered during generation.
 - `top_p` (Number) Nucleus sampling probability mass. Tokens with cumulative probability up to top_p are considered.
+- `upstream_base_url` (String) Base URL used instead of the provider's default upstream endpoint, for regional or private endpoints. It overrides only the scheme, host, and base path; the gateway appends the path of each capability the target serves, so a single target can serve several capabilities from the same base. Mutually exclusive with `upstream_url`, which replaces the full URL. Providers without a default upstream URL ignore it.
+
+**Requires a minimum runtime version of `2.4`**.
 - `upstream_url` (String) The upstream URL for the model endpoint.
 
 <a id="nestedatt--api--targets--config--azure--cache_read_cost_list"></a>
@@ -1288,6 +1279,9 @@ Optional:
 - `temperature` (Number) Controls randomness in the model output. Higher values produce more varied responses.
 - `top_k` (Number) Limits the number of highest-probability tokens considered during generation.
 - `top_p` (Number) Nucleus sampling probability mass. Tokens with cumulative probability up to top_p are considered.
+- `upstream_base_url` (String) Base URL used instead of the provider's default upstream endpoint, for regional or private endpoints. It overrides only the scheme, host, and base path; the gateway appends the path of each capability the target serves, so a single target can serve several capabilities from the same base. Mutually exclusive with `upstream_url`, which replaces the full URL. Providers without a default upstream URL ignore it.
+
+**Requires a minimum runtime version of `2.4`**.
 - `upstream_url` (String) The upstream URL for the model endpoint.
 
 <a id="nestedatt--api--targets--config--baseten--cache_read_cost_list"></a>
@@ -1389,6 +1383,9 @@ Setting this option overrides the AWS_REGION environment variable.
 - `temperature` (Number) Controls randomness in the model output. Higher values produce more varied responses.
 - `top_k` (Number) Limits the number of highest-probability tokens considered during generation.
 - `top_p` (Number) Nucleus sampling probability mass. Tokens with cumulative probability up to top_p are considered.
+- `upstream_base_url` (String) Base URL used instead of the provider's default upstream endpoint, for regional or private endpoints. It overrides only the scheme, host, and base path; the gateway appends the path of each capability the target serves, so a single target can serve several capabilities from the same base. Mutually exclusive with `upstream_url`, which replaces the full URL. Providers without a default upstream URL ignore it.
+
+**Requires a minimum runtime version of `2.4`**.
 - `upstream_url` (String) The upstream URL for the model endpoint.
 - `video_output_s3_uri` (String) S3 URI for storing video generation outputs.
 - `vpc_endpoint` (String) Hostname of an AWS PrivateLink VPC endpoint to use instead of the public Bedrock endpoint.
@@ -1478,6 +1475,9 @@ Optional:
 - `temperature` (Number) Controls randomness in the model output. Higher values produce more varied responses.
 - `top_k` (Number) Limits the number of highest-probability tokens considered during generation.
 - `top_p` (Number) Nucleus sampling probability mass. Tokens with cumulative probability up to top_p are considered.
+- `upstream_base_url` (String) Base URL used instead of the provider's default upstream endpoint, for regional or private endpoints. It overrides only the scheme, host, and base path; the gateway appends the path of each capability the target serves, so a single target can serve several capabilities from the same base. Mutually exclusive with `upstream_url`, which replaces the full URL. Providers without a default upstream URL ignore it.
+
+**Requires a minimum runtime version of `2.4`**.
 - `upstream_url` (String) The upstream URL for the model endpoint.
 
 <a id="nestedatt--api--targets--config--cerebras--cache_read_cost_list"></a>
@@ -1566,6 +1566,9 @@ possible known values include one of ["v1", "v2"]; Default: "v2"
 - `temperature` (Number) Controls randomness in the model output. Higher values produce more varied responses.
 - `top_k` (Number) Limits the number of highest-probability tokens considered during generation.
 - `top_p` (Number) Nucleus sampling probability mass. Tokens with cumulative probability up to top_p are considered.
+- `upstream_base_url` (String) Base URL used instead of the provider's default upstream endpoint, for regional or private endpoints. It overrides only the scheme, host, and base path; the gateway appends the path of each capability the target serves, so a single target can serve several capabilities from the same base. Mutually exclusive with `upstream_url`, which replaces the full URL. Providers without a default upstream URL ignore it.
+
+**Requires a minimum runtime version of `2.4`**.
 - `upstream_url` (String) The upstream URL for the model endpoint.
 - `wait_for_model` (Boolean) Whether to wait for the model to be ready before sending the request. Default: false
 
@@ -1652,6 +1655,9 @@ Optional:
 - `temperature` (Number) Controls randomness in the model output. Higher values produce more varied responses.
 - `top_k` (Number) Limits the number of highest-probability tokens considered during generation.
 - `top_p` (Number) Nucleus sampling probability mass. Tokens with cumulative probability up to top_p are considered.
+- `upstream_base_url` (String) Base URL used instead of the provider's default upstream endpoint, for regional or private endpoints. It overrides only the scheme, host, and base path; the gateway appends the path of each capability the target serves, so a single target can serve several capabilities from the same base. Mutually exclusive with `upstream_url`, which replaces the full URL. Providers without a default upstream URL ignore it.
+
+**Requires a minimum runtime version of `2.4`**.
 - `upstream_url` (String) The upstream URL for the model endpoint.
 
 <a id="nestedatt--api--targets--config--dashscope--cache_read_cost_list"></a>
@@ -1736,6 +1742,9 @@ Optional:
 - `temperature` (Number) Controls randomness in the model output. Higher values produce more varied responses.
 - `top_k` (Number) Limits the number of highest-probability tokens considered during generation.
 - `top_p` (Number) Nucleus sampling probability mass. Tokens with cumulative probability up to top_p are considered.
+- `upstream_base_url` (String) Base URL used instead of the provider's default upstream endpoint, for regional or private endpoints. It overrides only the scheme, host, and base path; the gateway appends the path of each capability the target serves, so a single target can serve several capabilities from the same base. Mutually exclusive with `upstream_url`, which replaces the full URL. Providers without a default upstream URL ignore it.
+
+**Requires a minimum runtime version of `2.4`**.
 - `upstream_url` (String) The upstream URL for the model endpoint.
 - `workspace_instance_id` (String) The Databricks workspace instance ID. Not Null
 
@@ -1821,6 +1830,9 @@ Optional:
 - `temperature` (Number) Controls randomness in the model output. Higher values produce more varied responses.
 - `top_k` (Number) Limits the number of highest-probability tokens considered during generation.
 - `top_p` (Number) Nucleus sampling probability mass. Tokens with cumulative probability up to top_p are considered.
+- `upstream_base_url` (String) Base URL used instead of the provider's default upstream endpoint, for regional or private endpoints. It overrides only the scheme, host, and base path; the gateway appends the path of each capability the target serves, so a single target can serve several capabilities from the same base. Mutually exclusive with `upstream_url`, which replaces the full URL. Providers without a default upstream URL ignore it.
+
+**Requires a minimum runtime version of `2.4`**.
 - `upstream_url` (String) The upstream URL for the model endpoint.
 
 <a id="nestedatt--api--targets--config--deepseek--cache_read_cost_list"></a>
@@ -1879,6 +1891,93 @@ Optional:
 
 
 
+<a id="nestedatt--api--targets--config--fireworks"></a>
+### Nested Schema for `api.targets.config.fireworks`
+
+Optional:
+
+- `cache_read_cost` (Number) Cost per 1M cache-read (cached) prompt tokens for billing and cost tracking.
+- `cache_read_cost_list` (Attributes List) Per-modality override of `cache_read_cost`, in cost per 1M cache-read prompt tokens. Set it for models that price each modality separately.
+
+**Requires a minimum runtime version of `2.1`**. (see [below for nested schema](#nestedatt--api--targets--config--fireworks--cache_read_cost_list))
+- `cache_write_cost` (Number) Cost per 1M cache-write prompt tokens for billing and cost tracking.
+- `cache_write_cost_list` (Attributes List) Per-cache-TTL cache-write pricing; overrides cache_write_cost per TTL. Configure this when the upstream provider charges differently for different cache TTLs. (see [below for nested schema](#nestedatt--api--targets--config--fireworks--cache_write_cost_list))
+- `context_window_factor` (Attributes List) Above an input-token threshold, scale input and output pricing by the corresponding factor. (see [below for nested schema](#nestedatt--api--targets--config--fireworks--context_window_factor))
+- `embeddings_dimensions` (Number) The number of dimensions for embedding outputs.
+- `input_cost` (Number) Cost per 1M input tokens for billing and cost tracking.
+- `input_cost_list` (Attributes List) Per-modality override of `input_cost`, in cost per 1M prompt tokens. Set it for models that price each modality separately.
+
+**Requires a minimum runtime version of `2.1`**. (see [below for nested schema](#nestedatt--api--targets--config--fireworks--input_cost_list))
+- `max_tokens` (Number) The maximum number of tokens to generate in the response.
+- `output_cost` (Number) Cost per 1M output tokens for billing and cost tracking.
+- `output_cost_list` (Attributes List) Per-modality override of `output_cost`, in cost per 1M output tokens. Set it for models that price each modality separately.
+
+**Requires a minimum runtime version of `2.1`**. (see [below for nested schema](#nestedatt--api--targets--config--fireworks--output_cost_list))
+- `service_tier_factor` (Attributes List) Multiplier applied to the whole request for a service tier. The default factor is 1.0 when no tier matches. (see [below for nested schema](#nestedatt--api--targets--config--fireworks--service_tier_factor))
+- `temperature` (Number) Controls randomness in the model output. Higher values produce more varied responses.
+- `top_k` (Number) Limits the number of highest-probability tokens considered during generation.
+- `top_p` (Number) Nucleus sampling probability mass. Tokens with cumulative probability up to top_p are considered.
+- `upstream_base_url` (String) Base URL used instead of the provider's default upstream endpoint, for regional or private endpoints. It overrides only the scheme, host, and base path; the gateway appends the path of each capability the target serves, so a single target can serve several capabilities from the same base. Mutually exclusive with `upstream_url`, which replaces the full URL. Providers without a default upstream URL ignore it.
+
+**Requires a minimum runtime version of `2.4`**.
+- `upstream_url` (String) The upstream URL for the model endpoint.
+
+<a id="nestedatt--api--targets--config--fireworks--cache_read_cost_list"></a>
+### Nested Schema for `api.targets.config.fireworks.cache_read_cost_list`
+
+Optional:
+
+- `cost` (Number) Cost per 1M tokens for this modal type. Not Null
+- `modal` (String) The modal type this price applies to. possible known values include one of ["text", "audio", "image", "video"]; Not Null
+
+
+<a id="nestedatt--api--targets--config--fireworks--cache_write_cost_list"></a>
+### Nested Schema for `api.targets.config.fireworks.cache_write_cost_list`
+
+Optional:
+
+- `cost` (Number) Cost per 1M cache-write prompt tokens for this TTL. Not Null
+- `ttl` (String) Cache TTL this price applies to, e.g. "5m" or "1h". Not Null
+
+
+<a id="nestedatt--api--targets--config--fireworks--context_window_factor"></a>
+### Nested Schema for `api.targets.config.fireworks.context_window_factor`
+
+Optional:
+
+- `above` (String) Input-token threshold above which the factors apply, e.g. "128k" or "1m". Not Null
+- `input_factor` (Number) Multiplier applied to input pricing above the threshold. Not Null
+- `output_factor` (Number) Multiplier applied to output pricing above the threshold. Not Null
+
+
+<a id="nestedatt--api--targets--config--fireworks--input_cost_list"></a>
+### Nested Schema for `api.targets.config.fireworks.input_cost_list`
+
+Optional:
+
+- `cost` (Number) Cost per 1M tokens for this modal type. Not Null
+- `modal` (String) The modal type this price applies to. possible known values include one of ["text", "audio", "image", "video"]; Not Null
+
+
+<a id="nestedatt--api--targets--config--fireworks--output_cost_list"></a>
+### Nested Schema for `api.targets.config.fireworks.output_cost_list`
+
+Optional:
+
+- `cost` (Number) Cost per 1M tokens for this modal type. Not Null
+- `modal` (String) The modal type this price applies to. possible known values include one of ["text", "audio", "image", "video"]; Not Null
+
+
+<a id="nestedatt--api--targets--config--fireworks--service_tier_factor"></a>
+### Nested Schema for `api.targets.config.fireworks.service_tier_factor`
+
+Optional:
+
+- `factor` (Number) Multiplier applied to the whole request for this service tier. Not Null
+- `tier` (String) Matched case-insensitively as a substring of the vendor's reported service tier (e.g. "priority", "flex", "throughput"). When more than one entry matches, the longest (most specific) tier wins; array order does not matter. Not Null
+
+
+
 <a id="nestedatt--api--targets--config--gemini"></a>
 ### Nested Schema for `api.targets.config.gemini`
 
@@ -1906,6 +2005,9 @@ Optional:
 - `temperature` (Number) Controls randomness in the model output. Higher values produce more varied responses.
 - `top_k` (Number) Limits the number of highest-probability tokens considered during generation.
 - `top_p` (Number) Nucleus sampling probability mass. Tokens with cumulative probability up to top_p are considered.
+- `upstream_base_url` (String) Base URL used instead of the provider's default upstream endpoint, for regional or private endpoints. It overrides only the scheme, host, and base path; the gateway appends the path of each capability the target serves, so a single target can serve several capabilities from the same base. Mutually exclusive with `upstream_url`, which replaces the full URL. Providers without a default upstream URL ignore it.
+
+**Requires a minimum runtime version of `2.4`**.
 - `upstream_url` (String) The upstream URL for the model endpoint.
 
 <a id="nestedatt--api--targets--config--gemini--cache_read_cost_list"></a>
@@ -2000,6 +2102,9 @@ Optional:
 - `temperature` (Number) Controls randomness in the model output. Higher values produce more varied responses.
 - `top_k` (Number) Limits the number of highest-probability tokens considered during generation.
 - `top_p` (Number) Nucleus sampling probability mass. Tokens with cumulative probability up to top_p are considered.
+- `upstream_base_url` (String) Base URL used instead of the provider's default upstream endpoint, for regional or private endpoints. It overrides only the scheme, host, and base path; the gateway appends the path of each capability the target serves, so a single target can serve several capabilities from the same base. Mutually exclusive with `upstream_url`, which replaces the full URL. Providers without a default upstream URL ignore it.
+
+**Requires a minimum runtime version of `2.4`**.
 - `upstream_url` (String) The upstream URL for the model endpoint.
 - `use_cache` (Boolean) Whether to use the Hugging Face inference cache. Default: false
 - `wait_for_model` (Boolean) Whether to wait for the model to load if it is not ready. Default: false
@@ -2089,6 +2194,9 @@ Default: true
 - `temperature` (Number) Controls randomness in the model output. Higher values produce more varied responses.
 - `top_k` (Number) Limits the number of highest-probability tokens considered during generation.
 - `top_p` (Number) Nucleus sampling probability mass. Tokens with cumulative probability up to top_p are considered.
+- `upstream_base_url` (String) Base URL used instead of the provider's default upstream endpoint, for regional or private endpoints. It overrides only the scheme, host, and base path; the gateway appends the path of each capability the target serves, so a single target can serve several capabilities from the same base. Mutually exclusive with `upstream_url`, which replaces the full URL. Providers without a default upstream URL ignore it.
+
+**Requires a minimum runtime version of `2.4`**.
 - `upstream_url` (String) The upstream URL for the model endpoint.
 
 <a id="nestedatt--api--targets--config--kimi--cache_read_cost_list"></a>
@@ -2174,6 +2282,9 @@ Optional:
 - `temperature` (Number) Controls randomness in the model output. Higher values produce more varied responses.
 - `top_k` (Number) Limits the number of highest-probability tokens considered during generation.
 - `top_p` (Number) Nucleus sampling probability mass. Tokens with cumulative probability up to top_p are considered.
+- `upstream_base_url` (String) Base URL used instead of the provider's default upstream endpoint, for regional or private endpoints. It overrides only the scheme, host, and base path; the gateway appends the path of each capability the target serves, so a single target can serve several capabilities from the same base. Mutually exclusive with `upstream_url`, which replaces the full URL. Providers without a default upstream URL ignore it.
+
+**Requires a minimum runtime version of `2.4`**.
 - `upstream_url` (String) The upstream URL for the model endpoint. Not Null
 
 <a id="nestedatt--api--targets--config--llama2--cache_read_cost_list"></a>
@@ -2232,6 +2343,93 @@ Optional:
 
 
 
+<a id="nestedatt--api--targets--config--meta"></a>
+### Nested Schema for `api.targets.config.meta`
+
+Optional:
+
+- `cache_read_cost` (Number) Cost per 1M cache-read (cached) prompt tokens for billing and cost tracking.
+- `cache_read_cost_list` (Attributes List) Per-modality override of `cache_read_cost`, in cost per 1M cache-read prompt tokens. Set it for models that price each modality separately.
+
+**Requires a minimum runtime version of `2.1`**. (see [below for nested schema](#nestedatt--api--targets--config--meta--cache_read_cost_list))
+- `cache_write_cost` (Number) Cost per 1M cache-write prompt tokens for billing and cost tracking.
+- `cache_write_cost_list` (Attributes List) Per-cache-TTL cache-write pricing; overrides cache_write_cost per TTL. Configure this when the upstream provider charges differently for different cache TTLs. (see [below for nested schema](#nestedatt--api--targets--config--meta--cache_write_cost_list))
+- `context_window_factor` (Attributes List) Above an input-token threshold, scale input and output pricing by the corresponding factor. (see [below for nested schema](#nestedatt--api--targets--config--meta--context_window_factor))
+- `embeddings_dimensions` (Number) The number of dimensions for embedding outputs.
+- `input_cost` (Number) Cost per 1M input tokens for billing and cost tracking.
+- `input_cost_list` (Attributes List) Per-modality override of `input_cost`, in cost per 1M prompt tokens. Set it for models that price each modality separately.
+
+**Requires a minimum runtime version of `2.1`**. (see [below for nested schema](#nestedatt--api--targets--config--meta--input_cost_list))
+- `max_tokens` (Number) The maximum number of tokens to generate in the response.
+- `output_cost` (Number) Cost per 1M output tokens for billing and cost tracking.
+- `output_cost_list` (Attributes List) Per-modality override of `output_cost`, in cost per 1M output tokens. Set it for models that price each modality separately.
+
+**Requires a minimum runtime version of `2.1`**. (see [below for nested schema](#nestedatt--api--targets--config--meta--output_cost_list))
+- `service_tier_factor` (Attributes List) Multiplier applied to the whole request for a service tier. The default factor is 1.0 when no tier matches. (see [below for nested schema](#nestedatt--api--targets--config--meta--service_tier_factor))
+- `temperature` (Number) Controls randomness in the model output. Higher values produce more varied responses.
+- `top_k` (Number) Limits the number of highest-probability tokens considered during generation.
+- `top_p` (Number) Nucleus sampling probability mass. Tokens with cumulative probability up to top_p are considered.
+- `upstream_base_url` (String) Base URL used instead of the provider's default upstream endpoint, for regional or private endpoints. It overrides only the scheme, host, and base path; the gateway appends the path of each capability the target serves, so a single target can serve several capabilities from the same base. Mutually exclusive with `upstream_url`, which replaces the full URL. Providers without a default upstream URL ignore it.
+
+**Requires a minimum runtime version of `2.4`**.
+- `upstream_url` (String) The upstream URL for the model endpoint.
+
+<a id="nestedatt--api--targets--config--meta--cache_read_cost_list"></a>
+### Nested Schema for `api.targets.config.meta.cache_read_cost_list`
+
+Optional:
+
+- `cost` (Number) Cost per 1M tokens for this modal type. Not Null
+- `modal` (String) The modal type this price applies to. possible known values include one of ["text", "audio", "image", "video"]; Not Null
+
+
+<a id="nestedatt--api--targets--config--meta--cache_write_cost_list"></a>
+### Nested Schema for `api.targets.config.meta.cache_write_cost_list`
+
+Optional:
+
+- `cost` (Number) Cost per 1M cache-write prompt tokens for this TTL. Not Null
+- `ttl` (String) Cache TTL this price applies to, e.g. "5m" or "1h". Not Null
+
+
+<a id="nestedatt--api--targets--config--meta--context_window_factor"></a>
+### Nested Schema for `api.targets.config.meta.context_window_factor`
+
+Optional:
+
+- `above` (String) Input-token threshold above which the factors apply, e.g. "128k" or "1m". Not Null
+- `input_factor` (Number) Multiplier applied to input pricing above the threshold. Not Null
+- `output_factor` (Number) Multiplier applied to output pricing above the threshold. Not Null
+
+
+<a id="nestedatt--api--targets--config--meta--input_cost_list"></a>
+### Nested Schema for `api.targets.config.meta.input_cost_list`
+
+Optional:
+
+- `cost` (Number) Cost per 1M tokens for this modal type. Not Null
+- `modal` (String) The modal type this price applies to. possible known values include one of ["text", "audio", "image", "video"]; Not Null
+
+
+<a id="nestedatt--api--targets--config--meta--output_cost_list"></a>
+### Nested Schema for `api.targets.config.meta.output_cost_list`
+
+Optional:
+
+- `cost` (Number) Cost per 1M tokens for this modal type. Not Null
+- `modal` (String) The modal type this price applies to. possible known values include one of ["text", "audio", "image", "video"]; Not Null
+
+
+<a id="nestedatt--api--targets--config--meta--service_tier_factor"></a>
+### Nested Schema for `api.targets.config.meta.service_tier_factor`
+
+Optional:
+
+- `factor` (Number) Multiplier applied to the whole request for this service tier. Not Null
+- `tier` (String) Matched case-insensitively as a substring of the vendor's reported service tier (e.g. "priority", "flex", "throughput"). When more than one entry matches, the longest (most specific) tier wins; array order does not matter. Not Null
+
+
+
 <a id="nestedatt--api--targets--config--mistral"></a>
 ### Nested Schema for `api.targets.config.mistral`
 
@@ -2259,6 +2457,9 @@ Optional:
 - `temperature` (Number) Controls randomness in the model output. Higher values produce more varied responses.
 - `top_k` (Number) Limits the number of highest-probability tokens considered during generation.
 - `top_p` (Number) Nucleus sampling probability mass. Tokens with cumulative probability up to top_p are considered.
+- `upstream_base_url` (String) Base URL used instead of the provider's default upstream endpoint, for regional or private endpoints. It overrides only the scheme, host, and base path; the gateway appends the path of each capability the target serves, so a single target can serve several capabilities from the same base. Mutually exclusive with `upstream_url`, which replaces the full URL. Providers without a default upstream URL ignore it.
+
+**Requires a minimum runtime version of `2.4`**.
 - `upstream_url` (String) The upstream URL for the model endpoint.
 
 <a id="nestedatt--api--targets--config--mistral--cache_read_cost_list"></a>
@@ -2343,6 +2544,9 @@ Optional:
 - `temperature` (Number) Controls randomness in the model output. Higher values produce more varied responses.
 - `top_k` (Number) Limits the number of highest-probability tokens considered during generation.
 - `top_p` (Number) Nucleus sampling probability mass. Tokens with cumulative probability up to top_p are considered.
+- `upstream_base_url` (String) Base URL used instead of the provider's default upstream endpoint, for regional or private endpoints. It overrides only the scheme, host, and base path; the gateway appends the path of each capability the target serves, so a single target can serve several capabilities from the same base. Mutually exclusive with `upstream_url`, which replaces the full URL. Providers without a default upstream URL ignore it.
+
+**Requires a minimum runtime version of `2.4`**.
 - `upstream_url` (String) The upstream URL for the model endpoint.
 
 <a id="nestedatt--api--targets--config--ollama--cache_read_cost_list"></a>
@@ -2427,6 +2631,9 @@ Optional:
 - `temperature` (Number) Controls randomness in the model output. Higher values produce more varied responses.
 - `top_k` (Number) Limits the number of highest-probability tokens considered during generation.
 - `top_p` (Number) Nucleus sampling probability mass. Tokens with cumulative probability up to top_p are considered.
+- `upstream_base_url` (String) Base URL used instead of the provider's default upstream endpoint, for regional or private endpoints. It overrides only the scheme, host, and base path; the gateway appends the path of each capability the target serves, so a single target can serve several capabilities from the same base. Mutually exclusive with `upstream_url`, which replaces the full URL. Providers without a default upstream URL ignore it.
+
+**Requires a minimum runtime version of `2.4`**.
 - `upstream_url` (String) The upstream URL for the model endpoint.
 
 <a id="nestedatt--api--targets--config--openai--cache_read_cost_list"></a>
@@ -2513,6 +2720,9 @@ Optional:
 - `temperature` (Number) Controls randomness in the model output. Higher values produce more varied responses.
 - `top_k` (Number) Limits the number of highest-probability tokens considered during generation.
 - `top_p` (Number) Nucleus sampling probability mass. Tokens with cumulative probability up to top_p are considered.
+- `upstream_base_url` (String) Base URL used instead of the provider's default upstream endpoint, for regional or private endpoints. It overrides only the scheme, host, and base path; the gateway appends the path of each capability the target serves, so a single target can serve several capabilities from the same base. Mutually exclusive with `upstream_url`, which replaces the full URL. Providers without a default upstream URL ignore it.
+
+**Requires a minimum runtime version of `2.4`**.
 - `upstream_url` (String) The upstream URL for the model endpoint.
 
 <a id="nestedatt--api--targets--config--sagemaker--aws"></a>
@@ -2592,6 +2802,93 @@ Optional:
 
 
 
+<a id="nestedatt--api--targets--config--togetherai"></a>
+### Nested Schema for `api.targets.config.togetherai`
+
+Optional:
+
+- `cache_read_cost` (Number) Cost per 1M cache-read (cached) prompt tokens for billing and cost tracking.
+- `cache_read_cost_list` (Attributes List) Per-modality override of `cache_read_cost`, in cost per 1M cache-read prompt tokens. Set it for models that price each modality separately.
+
+**Requires a minimum runtime version of `2.1`**. (see [below for nested schema](#nestedatt--api--targets--config--togetherai--cache_read_cost_list))
+- `cache_write_cost` (Number) Cost per 1M cache-write prompt tokens for billing and cost tracking.
+- `cache_write_cost_list` (Attributes List) Per-cache-TTL cache-write pricing; overrides cache_write_cost per TTL. Configure this when the upstream provider charges differently for different cache TTLs. (see [below for nested schema](#nestedatt--api--targets--config--togetherai--cache_write_cost_list))
+- `context_window_factor` (Attributes List) Above an input-token threshold, scale input and output pricing by the corresponding factor. (see [below for nested schema](#nestedatt--api--targets--config--togetherai--context_window_factor))
+- `embeddings_dimensions` (Number) The number of dimensions for embedding outputs.
+- `input_cost` (Number) Cost per 1M input tokens for billing and cost tracking.
+- `input_cost_list` (Attributes List) Per-modality override of `input_cost`, in cost per 1M prompt tokens. Set it for models that price each modality separately.
+
+**Requires a minimum runtime version of `2.1`**. (see [below for nested schema](#nestedatt--api--targets--config--togetherai--input_cost_list))
+- `max_tokens` (Number) The maximum number of tokens to generate in the response.
+- `output_cost` (Number) Cost per 1M output tokens for billing and cost tracking.
+- `output_cost_list` (Attributes List) Per-modality override of `output_cost`, in cost per 1M output tokens. Set it for models that price each modality separately.
+
+**Requires a minimum runtime version of `2.1`**. (see [below for nested schema](#nestedatt--api--targets--config--togetherai--output_cost_list))
+- `service_tier_factor` (Attributes List) Multiplier applied to the whole request for a service tier. The default factor is 1.0 when no tier matches. (see [below for nested schema](#nestedatt--api--targets--config--togetherai--service_tier_factor))
+- `temperature` (Number) Controls randomness in the model output. Higher values produce more varied responses.
+- `top_k` (Number) Limits the number of highest-probability tokens considered during generation.
+- `top_p` (Number) Nucleus sampling probability mass. Tokens with cumulative probability up to top_p are considered.
+- `upstream_base_url` (String) Base URL used instead of the provider's default upstream endpoint, for regional or private endpoints. It overrides only the scheme, host, and base path; the gateway appends the path of each capability the target serves, so a single target can serve several capabilities from the same base. Mutually exclusive with `upstream_url`, which replaces the full URL. Providers without a default upstream URL ignore it.
+
+**Requires a minimum runtime version of `2.4`**.
+- `upstream_url` (String) The upstream URL for the model endpoint.
+
+<a id="nestedatt--api--targets--config--togetherai--cache_read_cost_list"></a>
+### Nested Schema for `api.targets.config.togetherai.cache_read_cost_list`
+
+Optional:
+
+- `cost` (Number) Cost per 1M tokens for this modal type. Not Null
+- `modal` (String) The modal type this price applies to. possible known values include one of ["text", "audio", "image", "video"]; Not Null
+
+
+<a id="nestedatt--api--targets--config--togetherai--cache_write_cost_list"></a>
+### Nested Schema for `api.targets.config.togetherai.cache_write_cost_list`
+
+Optional:
+
+- `cost` (Number) Cost per 1M cache-write prompt tokens for this TTL. Not Null
+- `ttl` (String) Cache TTL this price applies to, e.g. "5m" or "1h". Not Null
+
+
+<a id="nestedatt--api--targets--config--togetherai--context_window_factor"></a>
+### Nested Schema for `api.targets.config.togetherai.context_window_factor`
+
+Optional:
+
+- `above` (String) Input-token threshold above which the factors apply, e.g. "128k" or "1m". Not Null
+- `input_factor` (Number) Multiplier applied to input pricing above the threshold. Not Null
+- `output_factor` (Number) Multiplier applied to output pricing above the threshold. Not Null
+
+
+<a id="nestedatt--api--targets--config--togetherai--input_cost_list"></a>
+### Nested Schema for `api.targets.config.togetherai.input_cost_list`
+
+Optional:
+
+- `cost` (Number) Cost per 1M tokens for this modal type. Not Null
+- `modal` (String) The modal type this price applies to. possible known values include one of ["text", "audio", "image", "video"]; Not Null
+
+
+<a id="nestedatt--api--targets--config--togetherai--output_cost_list"></a>
+### Nested Schema for `api.targets.config.togetherai.output_cost_list`
+
+Optional:
+
+- `cost` (Number) Cost per 1M tokens for this modal type. Not Null
+- `modal` (String) The modal type this price applies to. possible known values include one of ["text", "audio", "image", "video"]; Not Null
+
+
+<a id="nestedatt--api--targets--config--togetherai--service_tier_factor"></a>
+### Nested Schema for `api.targets.config.togetherai.service_tier_factor`
+
+Optional:
+
+- `factor` (Number) Multiplier applied to the whole request for this service tier. Not Null
+- `tier` (String) Matched case-insensitively as a substring of the vendor's reported service tier (e.g. "priority", "flex", "throughput"). When more than one entry matches, the longest (most specific) tier wins; array order does not matter. Not Null
+
+
+
 <a id="nestedatt--api--targets--config--typesafe"></a>
 ### Nested Schema for `api.targets.config.typesafe`
 
@@ -2599,6 +2896,9 @@ Optional:
 
 - `input_cost` (Number) Cost per 1M input tokens for billing and cost tracking.
 - `output_cost` (Number) Cost per 1M output tokens for billing and cost tracking.
+- `upstream_base_url` (String) Base URL used instead of the default Typesafe endpoint. The gateway appends the forwarded request path to this base URL. Mutually exclusive with `upstream_url`.
+
+**Requires a minimum runtime version of `2.4`**.
 - `upstream_url` (String) The upstream URL for the model endpoint.
 
 
@@ -2628,6 +2928,9 @@ Optional:
 - `temperature` (Number) Controls randomness in the model output. Higher values produce more varied responses.
 - `top_k` (Number) Limits the number of highest-probability tokens considered during generation.
 - `top_p` (Number) Nucleus sampling probability mass. Tokens with cumulative probability up to top_p are considered.
+- `upstream_base_url` (String) Base URL used instead of the provider's default upstream endpoint, for regional or private endpoints. It overrides only the scheme, host, and base path; the gateway appends the path of each capability the target serves, so a single target can serve several capabilities from the same base. Mutually exclusive with `upstream_url`, which replaces the full URL. Providers without a default upstream URL ignore it.
+
+**Requires a minimum runtime version of `2.4`**.
 - `upstream_url` (String) The upstream URL for the model endpoint.
 
 <a id="nestedatt--api--targets--config--vercel--cache_read_cost_list"></a>
@@ -2712,6 +3015,9 @@ Optional:
 - `temperature` (Number) Controls randomness in the model output. Higher values produce more varied responses.
 - `top_k` (Number) Limits the number of highest-probability tokens considered during generation.
 - `top_p` (Number) Nucleus sampling probability mass. Tokens with cumulative probability up to top_p are considered.
+- `upstream_base_url` (String) Base URL used instead of the provider's default upstream endpoint, for regional or private endpoints. It overrides only the scheme, host, and base path; the gateway appends the path of each capability the target serves, so a single target can serve several capabilities from the same base. Mutually exclusive with `upstream_url`, which replaces the full URL. Providers without a default upstream URL ignore it.
+
+**Requires a minimum runtime version of `2.4`**.
 - `upstream_url` (String) The upstream URL for the model endpoint. Not Null
 
 <a id="nestedatt--api--targets--config--vllm--cache_read_cost_list"></a>
@@ -2796,6 +3102,9 @@ Optional:
 - `temperature` (Number) Controls randomness in the model output. Higher values produce more varied responses.
 - `top_k` (Number) Limits the number of highest-probability tokens considered during generation.
 - `top_p` (Number) Nucleus sampling probability mass. Tokens with cumulative probability up to top_p are considered.
+- `upstream_base_url` (String) Base URL used instead of the provider's default upstream endpoint, for regional or private endpoints. It overrides only the scheme, host, and base path; the gateway appends the path of each capability the target serves, so a single target can serve several capabilities from the same base. Mutually exclusive with `upstream_url`, which replaces the full URL. Providers without a default upstream URL ignore it.
+
+**Requires a minimum runtime version of `2.4`**.
 - `upstream_url` (String) The upstream URL for the model endpoint.
 
 <a id="nestedatt--api--targets--config--xai--cache_read_cost_list"></a>
@@ -2927,8 +3236,8 @@ Optional:
 - `balancer` (Attributes) Configuration for a model's load balancer when multiple target models are configured. (see [below for nested schema](#nestedatt--model--config--balancer))
 - `logging` (Attributes) Configuration for AI Gateway logging. (see [below for nested schema](#nestedatt--model--config--logging))
 - `max_request_body_size` (Number) The maximum size, in bytes, of a request body that the gateway reads and sends to the model.
-A request with a larger body fails. Set to 0 for no limit.        
-If you do not set a value, the gateway uses the request size limit that the model's providers publish, 
+A request with a larger body fails. Set to 0 for no limit.
+If you do not set a value, the gateway uses the request size limit that the model's providers publish,
 with defaults to 8 MB.
 If the targets use more than one provider, the gateway uses the highest of these limits.
 - `model` (Attributes) (see [below for nested schema](#nestedatt--model--config--model))
@@ -3446,7 +3755,9 @@ Optional:
 - `name` (String) An immutable user-defined identifier for this resource. Not Null
 - `purpose` (String) The model feature that uses the datastore. `semantic-balancer` supplies the connection of the
 model vector store.
-Default: "semantic-balancer"; must be "semantic-balancer"
+
+**`session-affinity` requires a minimum runtime version of `2.4`**.
+possible known values include one of ["semantic-balancer", "session-affinity"]; Default: "semantic-balancer"
 
 
 <a id="nestedatt--model--formats"></a>
@@ -3495,6 +3806,16 @@ example, `https://model-{model_id}.api.baseten.co/environments/{environment}/syn
 - `dashscope` (Attributes) Alibaba DashScope-specific configuration for a model. (see [below for nested schema](#nestedatt--model--targets--config--dashscope))
 - `databricks` (Attributes) Databricks-specific configuration for a model. (see [below for nested schema](#nestedatt--model--targets--config--databricks))
 - `deepseek` (Attributes) Deepseek-specific configuration for a model. (see [below for nested schema](#nestedatt--model--targets--config--deepseek))
+- `fireworks` (Attributes) Fireworks AI-specific configuration for a model. Requests are sent to the Fireworks
+inference API at `https://api.fireworks.ai/inference/v1` by default, and the target `name`
+is the Fireworks model ID, passed through as-is (for example,
+`accounts/fireworks/models/llama-v3p1-70b-instruct`). Use the `openai` format for the
+Chat Completions, Completions, Responses, Embeddings, Rerank, and Decisions APIs, and the
+`anthropic` format for the Messages API. To keep traffic in the US-only region, set
+`upstream_url` to `https://us.api.fireworks.ai/inference/v1`. Upstream errors, including
+`max_tokens` truncation behavior, are returned as produced by Fireworks.
+
+**Requires a minimum runtime version of `2.4`**. (see [below for nested schema](#nestedatt--model--targets--config--fireworks))
 - `gemini` (Attributes) Google Gemini-specific configuration for a model. (see [below for nested schema](#nestedatt--model--targets--config--gemini))
 - `huggingface` (Attributes) Hugging Face-specific configuration for a model. (see [below for nested schema](#nestedatt--model--targets--config--huggingface))
 - `kimi` (Attributes) Kimi (Moonshot AI)-specific configuration for a model. (see [below for nested schema](#nestedatt--model--targets--config--kimi))
@@ -3503,10 +3824,26 @@ example, `https://model-{model_id}.api.baseten.co/environments/{environment}/syn
 Deprecated: the `llama2` provider is deprecated and will be removed in 3.0. Migrate by the
 `format` value: `ollama` maps to the `ollama` provider, `openai` maps to the `openai` provider
 with `upstream_url` set, or to the `vllm` provider; `raw` has no replacement provider. (see [below for nested schema](#nestedatt--model--targets--config--llama2))
+- `meta` (Attributes) Meta-specific configuration for a model served by Meta's hosted Model API. Requests are
+sent to `https://api.meta.ai/v1` by default, and the target `name` is the Meta model ID
+(for example, `muse-spark-1.3`). Model IDs are passed through as-is, including
+`-contributor` variants, which permit Meta to train on submitted prompts; choose them
+deliberately. Use the `openai` format for the Chat Completions and Responses APIs and the
+`anthropic` format for the Messages API. Self-hosted open-weight models (such as Muse Glimmer)
+should use the `ollama` provider, or the `openai` provider with `upstream_url` set on the
+target (or the `vllm` provider); the `llama2` provider is deprecated.
+
+**Requires a minimum runtime version of `2.4`**. (see [below for nested schema](#nestedatt--model--targets--config--meta))
 - `mistral` (Attributes) Mistral-specific configuration for a model. (see [below for nested schema](#nestedatt--model--targets--config--mistral))
 - `ollama` (Attributes) Ollama-specific configuration for a model. (see [below for nested schema](#nestedatt--model--targets--config--ollama))
 - `openai` (Attributes) Openai-specific configuration for a model. (see [below for nested schema](#nestedatt--model--targets--config--openai))
 - `sagemaker` (Attributes) AWS SageMaker-specific configuration for a model. (see [below for nested schema](#nestedatt--model--targets--config--sagemaker))
+- `togetherai` (Attributes) Together AI-specific configuration for a model. Together AI is fully OpenAI-compatible:
+requests are sent to `https://api.together.xyz/v1` by default using the `openai` format,
+and the target `name` is the Together model ID, passed through as-is (for example,
+`meta-llama/Llama-3.3-70B-Instruct-Turbo`). Override the base URL with `upstream_url`.
+
+**Requires a minimum runtime version of `2.4`**. (see [below for nested schema](#nestedatt--model--targets--config--togetherai))
 - `typesafe` (Attributes) Typesafe-specific configuration for a model.
 
 **Requires a minimum runtime version of `2.2`**. (see [below for nested schema](#nestedatt--model--targets--config--typesafe))
@@ -3540,6 +3877,9 @@ Optional:
 - `temperature` (Number) Controls randomness in the model output. Higher values produce more varied responses.
 - `top_k` (Number) Limits the number of highest-probability tokens considered during generation.
 - `top_p` (Number) Nucleus sampling probability mass. Tokens with cumulative probability up to top_p are considered.
+- `upstream_base_url` (String) Base URL used instead of the provider's default upstream endpoint, for regional or private endpoints. It overrides only the scheme, host, and base path; the gateway appends the path of each capability the target serves, so a single target can serve several capabilities from the same base. Mutually exclusive with `upstream_url`, which replaces the full URL. Providers without a default upstream URL ignore it.
+
+**Requires a minimum runtime version of `2.4`**.
 - `upstream_url` (String) The upstream URL for the model endpoint.
 - `version` (String) The Anthropic API version to use. Default: "2023-06-01"
 
@@ -3633,6 +3973,9 @@ possible known values include one of ["/openai/v1", "/anthropic/v1"]; Default: "
 - `temperature` (Number) Controls randomness in the model output. Higher values produce more varied responses.
 - `top_k` (Number) Limits the number of highest-probability tokens considered during generation.
 - `top_p` (Number) Nucleus sampling probability mass. Tokens with cumulative probability up to top_p are considered.
+- `upstream_base_url` (String) Base URL used instead of the provider's default upstream endpoint, for regional or private endpoints. It overrides only the scheme, host, and base path; the gateway appends the path of each capability the target serves, so a single target can serve several capabilities from the same base. Mutually exclusive with `upstream_url`, which replaces the full URL. Providers without a default upstream URL ignore it.
+
+**Requires a minimum runtime version of `2.4`**.
 - `upstream_url` (String) The upstream URL for the model endpoint.
 
 <a id="nestedatt--model--targets--config--azure--cache_read_cost_list"></a>
@@ -3717,6 +4060,9 @@ Optional:
 - `temperature` (Number) Controls randomness in the model output. Higher values produce more varied responses.
 - `top_k` (Number) Limits the number of highest-probability tokens considered during generation.
 - `top_p` (Number) Nucleus sampling probability mass. Tokens with cumulative probability up to top_p are considered.
+- `upstream_base_url` (String) Base URL used instead of the provider's default upstream endpoint, for regional or private endpoints. It overrides only the scheme, host, and base path; the gateway appends the path of each capability the target serves, so a single target can serve several capabilities from the same base. Mutually exclusive with `upstream_url`, which replaces the full URL. Providers without a default upstream URL ignore it.
+
+**Requires a minimum runtime version of `2.4`**.
 - `upstream_url` (String) The upstream URL for the model endpoint.
 
 <a id="nestedatt--model--targets--config--baseten--cache_read_cost_list"></a>
@@ -3818,6 +4164,9 @@ Setting this option overrides the AWS_REGION environment variable.
 - `temperature` (Number) Controls randomness in the model output. Higher values produce more varied responses.
 - `top_k` (Number) Limits the number of highest-probability tokens considered during generation.
 - `top_p` (Number) Nucleus sampling probability mass. Tokens with cumulative probability up to top_p are considered.
+- `upstream_base_url` (String) Base URL used instead of the provider's default upstream endpoint, for regional or private endpoints. It overrides only the scheme, host, and base path; the gateway appends the path of each capability the target serves, so a single target can serve several capabilities from the same base. Mutually exclusive with `upstream_url`, which replaces the full URL. Providers without a default upstream URL ignore it.
+
+**Requires a minimum runtime version of `2.4`**.
 - `upstream_url` (String) The upstream URL for the model endpoint.
 - `video_output_s3_uri` (String) S3 URI for storing video generation outputs.
 - `vpc_endpoint` (String) Hostname of an AWS PrivateLink VPC endpoint to use instead of the public Bedrock endpoint.
@@ -3907,6 +4256,9 @@ Optional:
 - `temperature` (Number) Controls randomness in the model output. Higher values produce more varied responses.
 - `top_k` (Number) Limits the number of highest-probability tokens considered during generation.
 - `top_p` (Number) Nucleus sampling probability mass. Tokens with cumulative probability up to top_p are considered.
+- `upstream_base_url` (String) Base URL used instead of the provider's default upstream endpoint, for regional or private endpoints. It overrides only the scheme, host, and base path; the gateway appends the path of each capability the target serves, so a single target can serve several capabilities from the same base. Mutually exclusive with `upstream_url`, which replaces the full URL. Providers without a default upstream URL ignore it.
+
+**Requires a minimum runtime version of `2.4`**.
 - `upstream_url` (String) The upstream URL for the model endpoint.
 
 <a id="nestedatt--model--targets--config--cerebras--cache_read_cost_list"></a>
@@ -3995,6 +4347,9 @@ possible known values include one of ["v1", "v2"]; Default: "v2"
 - `temperature` (Number) Controls randomness in the model output. Higher values produce more varied responses.
 - `top_k` (Number) Limits the number of highest-probability tokens considered during generation.
 - `top_p` (Number) Nucleus sampling probability mass. Tokens with cumulative probability up to top_p are considered.
+- `upstream_base_url` (String) Base URL used instead of the provider's default upstream endpoint, for regional or private endpoints. It overrides only the scheme, host, and base path; the gateway appends the path of each capability the target serves, so a single target can serve several capabilities from the same base. Mutually exclusive with `upstream_url`, which replaces the full URL. Providers without a default upstream URL ignore it.
+
+**Requires a minimum runtime version of `2.4`**.
 - `upstream_url` (String) The upstream URL for the model endpoint.
 - `wait_for_model` (Boolean) Whether to wait for the model to be ready before sending the request. Default: false
 
@@ -4081,6 +4436,9 @@ Optional:
 - `temperature` (Number) Controls randomness in the model output. Higher values produce more varied responses.
 - `top_k` (Number) Limits the number of highest-probability tokens considered during generation.
 - `top_p` (Number) Nucleus sampling probability mass. Tokens with cumulative probability up to top_p are considered.
+- `upstream_base_url` (String) Base URL used instead of the provider's default upstream endpoint, for regional or private endpoints. It overrides only the scheme, host, and base path; the gateway appends the path of each capability the target serves, so a single target can serve several capabilities from the same base. Mutually exclusive with `upstream_url`, which replaces the full URL. Providers without a default upstream URL ignore it.
+
+**Requires a minimum runtime version of `2.4`**.
 - `upstream_url` (String) The upstream URL for the model endpoint.
 
 <a id="nestedatt--model--targets--config--dashscope--cache_read_cost_list"></a>
@@ -4165,6 +4523,9 @@ Optional:
 - `temperature` (Number) Controls randomness in the model output. Higher values produce more varied responses.
 - `top_k` (Number) Limits the number of highest-probability tokens considered during generation.
 - `top_p` (Number) Nucleus sampling probability mass. Tokens with cumulative probability up to top_p are considered.
+- `upstream_base_url` (String) Base URL used instead of the provider's default upstream endpoint, for regional or private endpoints. It overrides only the scheme, host, and base path; the gateway appends the path of each capability the target serves, so a single target can serve several capabilities from the same base. Mutually exclusive with `upstream_url`, which replaces the full URL. Providers without a default upstream URL ignore it.
+
+**Requires a minimum runtime version of `2.4`**.
 - `upstream_url` (String) The upstream URL for the model endpoint.
 - `workspace_instance_id` (String) The Databricks workspace instance ID. Not Null
 
@@ -4250,6 +4611,9 @@ Optional:
 - `temperature` (Number) Controls randomness in the model output. Higher values produce more varied responses.
 - `top_k` (Number) Limits the number of highest-probability tokens considered during generation.
 - `top_p` (Number) Nucleus sampling probability mass. Tokens with cumulative probability up to top_p are considered.
+- `upstream_base_url` (String) Base URL used instead of the provider's default upstream endpoint, for regional or private endpoints. It overrides only the scheme, host, and base path; the gateway appends the path of each capability the target serves, so a single target can serve several capabilities from the same base. Mutually exclusive with `upstream_url`, which replaces the full URL. Providers without a default upstream URL ignore it.
+
+**Requires a minimum runtime version of `2.4`**.
 - `upstream_url` (String) The upstream URL for the model endpoint.
 
 <a id="nestedatt--model--targets--config--deepseek--cache_read_cost_list"></a>
@@ -4308,6 +4672,93 @@ Optional:
 
 
 
+<a id="nestedatt--model--targets--config--fireworks"></a>
+### Nested Schema for `model.targets.config.fireworks`
+
+Optional:
+
+- `cache_read_cost` (Number) Cost per 1M cache-read (cached) prompt tokens for billing and cost tracking.
+- `cache_read_cost_list` (Attributes List) Per-modality override of `cache_read_cost`, in cost per 1M cache-read prompt tokens. Set it for models that price each modality separately.
+
+**Requires a minimum runtime version of `2.1`**. (see [below for nested schema](#nestedatt--model--targets--config--fireworks--cache_read_cost_list))
+- `cache_write_cost` (Number) Cost per 1M cache-write prompt tokens for billing and cost tracking.
+- `cache_write_cost_list` (Attributes List) Per-cache-TTL cache-write pricing; overrides cache_write_cost per TTL. Configure this when the upstream provider charges differently for different cache TTLs. (see [below for nested schema](#nestedatt--model--targets--config--fireworks--cache_write_cost_list))
+- `context_window_factor` (Attributes List) Above an input-token threshold, scale input and output pricing by the corresponding factor. (see [below for nested schema](#nestedatt--model--targets--config--fireworks--context_window_factor))
+- `embeddings_dimensions` (Number) The number of dimensions for embedding outputs.
+- `input_cost` (Number) Cost per 1M input tokens for billing and cost tracking.
+- `input_cost_list` (Attributes List) Per-modality override of `input_cost`, in cost per 1M prompt tokens. Set it for models that price each modality separately.
+
+**Requires a minimum runtime version of `2.1`**. (see [below for nested schema](#nestedatt--model--targets--config--fireworks--input_cost_list))
+- `max_tokens` (Number) The maximum number of tokens to generate in the response.
+- `output_cost` (Number) Cost per 1M output tokens for billing and cost tracking.
+- `output_cost_list` (Attributes List) Per-modality override of `output_cost`, in cost per 1M output tokens. Set it for models that price each modality separately.
+
+**Requires a minimum runtime version of `2.1`**. (see [below for nested schema](#nestedatt--model--targets--config--fireworks--output_cost_list))
+- `service_tier_factor` (Attributes List) Multiplier applied to the whole request for a service tier. The default factor is 1.0 when no tier matches. (see [below for nested schema](#nestedatt--model--targets--config--fireworks--service_tier_factor))
+- `temperature` (Number) Controls randomness in the model output. Higher values produce more varied responses.
+- `top_k` (Number) Limits the number of highest-probability tokens considered during generation.
+- `top_p` (Number) Nucleus sampling probability mass. Tokens with cumulative probability up to top_p are considered.
+- `upstream_base_url` (String) Base URL used instead of the provider's default upstream endpoint, for regional or private endpoints. It overrides only the scheme, host, and base path; the gateway appends the path of each capability the target serves, so a single target can serve several capabilities from the same base. Mutually exclusive with `upstream_url`, which replaces the full URL. Providers without a default upstream URL ignore it.
+
+**Requires a minimum runtime version of `2.4`**.
+- `upstream_url` (String) The upstream URL for the model endpoint.
+
+<a id="nestedatt--model--targets--config--fireworks--cache_read_cost_list"></a>
+### Nested Schema for `model.targets.config.fireworks.cache_read_cost_list`
+
+Optional:
+
+- `cost` (Number) Cost per 1M tokens for this modal type. Not Null
+- `modal` (String) The modal type this price applies to. possible known values include one of ["text", "audio", "image", "video"]; Not Null
+
+
+<a id="nestedatt--model--targets--config--fireworks--cache_write_cost_list"></a>
+### Nested Schema for `model.targets.config.fireworks.cache_write_cost_list`
+
+Optional:
+
+- `cost` (Number) Cost per 1M cache-write prompt tokens for this TTL. Not Null
+- `ttl` (String) Cache TTL this price applies to, e.g. "5m" or "1h". Not Null
+
+
+<a id="nestedatt--model--targets--config--fireworks--context_window_factor"></a>
+### Nested Schema for `model.targets.config.fireworks.context_window_factor`
+
+Optional:
+
+- `above` (String) Input-token threshold above which the factors apply, e.g. "128k" or "1m". Not Null
+- `input_factor` (Number) Multiplier applied to input pricing above the threshold. Not Null
+- `output_factor` (Number) Multiplier applied to output pricing above the threshold. Not Null
+
+
+<a id="nestedatt--model--targets--config--fireworks--input_cost_list"></a>
+### Nested Schema for `model.targets.config.fireworks.input_cost_list`
+
+Optional:
+
+- `cost` (Number) Cost per 1M tokens for this modal type. Not Null
+- `modal` (String) The modal type this price applies to. possible known values include one of ["text", "audio", "image", "video"]; Not Null
+
+
+<a id="nestedatt--model--targets--config--fireworks--output_cost_list"></a>
+### Nested Schema for `model.targets.config.fireworks.output_cost_list`
+
+Optional:
+
+- `cost` (Number) Cost per 1M tokens for this modal type. Not Null
+- `modal` (String) The modal type this price applies to. possible known values include one of ["text", "audio", "image", "video"]; Not Null
+
+
+<a id="nestedatt--model--targets--config--fireworks--service_tier_factor"></a>
+### Nested Schema for `model.targets.config.fireworks.service_tier_factor`
+
+Optional:
+
+- `factor` (Number) Multiplier applied to the whole request for this service tier. Not Null
+- `tier` (String) Matched case-insensitively as a substring of the vendor's reported service tier (e.g. "priority", "flex", "throughput"). When more than one entry matches, the longest (most specific) tier wins; array order does not matter. Not Null
+
+
+
 <a id="nestedatt--model--targets--config--gemini"></a>
 ### Nested Schema for `model.targets.config.gemini`
 
@@ -4335,6 +4786,9 @@ Optional:
 - `temperature` (Number) Controls randomness in the model output. Higher values produce more varied responses.
 - `top_k` (Number) Limits the number of highest-probability tokens considered during generation.
 - `top_p` (Number) Nucleus sampling probability mass. Tokens with cumulative probability up to top_p are considered.
+- `upstream_base_url` (String) Base URL used instead of the provider's default upstream endpoint, for regional or private endpoints. It overrides only the scheme, host, and base path; the gateway appends the path of each capability the target serves, so a single target can serve several capabilities from the same base. Mutually exclusive with `upstream_url`, which replaces the full URL. Providers without a default upstream URL ignore it.
+
+**Requires a minimum runtime version of `2.4`**.
 - `upstream_url` (String) The upstream URL for the model endpoint.
 
 <a id="nestedatt--model--targets--config--gemini--cache_read_cost_list"></a>
@@ -4429,6 +4883,9 @@ Optional:
 - `temperature` (Number) Controls randomness in the model output. Higher values produce more varied responses.
 - `top_k` (Number) Limits the number of highest-probability tokens considered during generation.
 - `top_p` (Number) Nucleus sampling probability mass. Tokens with cumulative probability up to top_p are considered.
+- `upstream_base_url` (String) Base URL used instead of the provider's default upstream endpoint, for regional or private endpoints. It overrides only the scheme, host, and base path; the gateway appends the path of each capability the target serves, so a single target can serve several capabilities from the same base. Mutually exclusive with `upstream_url`, which replaces the full URL. Providers without a default upstream URL ignore it.
+
+**Requires a minimum runtime version of `2.4`**.
 - `upstream_url` (String) The upstream URL for the model endpoint.
 - `use_cache` (Boolean) Whether to use the Hugging Face inference cache. Default: false
 - `wait_for_model` (Boolean) Whether to wait for the model to load if it is not ready. Default: false
@@ -4518,6 +4975,9 @@ Default: true
 - `temperature` (Number) Controls randomness in the model output. Higher values produce more varied responses.
 - `top_k` (Number) Limits the number of highest-probability tokens considered during generation.
 - `top_p` (Number) Nucleus sampling probability mass. Tokens with cumulative probability up to top_p are considered.
+- `upstream_base_url` (String) Base URL used instead of the provider's default upstream endpoint, for regional or private endpoints. It overrides only the scheme, host, and base path; the gateway appends the path of each capability the target serves, so a single target can serve several capabilities from the same base. Mutually exclusive with `upstream_url`, which replaces the full URL. Providers without a default upstream URL ignore it.
+
+**Requires a minimum runtime version of `2.4`**.
 - `upstream_url` (String) The upstream URL for the model endpoint.
 
 <a id="nestedatt--model--targets--config--kimi--cache_read_cost_list"></a>
@@ -4603,6 +5063,9 @@ Optional:
 - `temperature` (Number) Controls randomness in the model output. Higher values produce more varied responses.
 - `top_k` (Number) Limits the number of highest-probability tokens considered during generation.
 - `top_p` (Number) Nucleus sampling probability mass. Tokens with cumulative probability up to top_p are considered.
+- `upstream_base_url` (String) Base URL used instead of the provider's default upstream endpoint, for regional or private endpoints. It overrides only the scheme, host, and base path; the gateway appends the path of each capability the target serves, so a single target can serve several capabilities from the same base. Mutually exclusive with `upstream_url`, which replaces the full URL. Providers without a default upstream URL ignore it.
+
+**Requires a minimum runtime version of `2.4`**.
 - `upstream_url` (String) The upstream URL for the model endpoint. Not Null
 
 <a id="nestedatt--model--targets--config--llama2--cache_read_cost_list"></a>
@@ -4661,6 +5124,93 @@ Optional:
 
 
 
+<a id="nestedatt--model--targets--config--meta"></a>
+### Nested Schema for `model.targets.config.meta`
+
+Optional:
+
+- `cache_read_cost` (Number) Cost per 1M cache-read (cached) prompt tokens for billing and cost tracking.
+- `cache_read_cost_list` (Attributes List) Per-modality override of `cache_read_cost`, in cost per 1M cache-read prompt tokens. Set it for models that price each modality separately.
+
+**Requires a minimum runtime version of `2.1`**. (see [below for nested schema](#nestedatt--model--targets--config--meta--cache_read_cost_list))
+- `cache_write_cost` (Number) Cost per 1M cache-write prompt tokens for billing and cost tracking.
+- `cache_write_cost_list` (Attributes List) Per-cache-TTL cache-write pricing; overrides cache_write_cost per TTL. Configure this when the upstream provider charges differently for different cache TTLs. (see [below for nested schema](#nestedatt--model--targets--config--meta--cache_write_cost_list))
+- `context_window_factor` (Attributes List) Above an input-token threshold, scale input and output pricing by the corresponding factor. (see [below for nested schema](#nestedatt--model--targets--config--meta--context_window_factor))
+- `embeddings_dimensions` (Number) The number of dimensions for embedding outputs.
+- `input_cost` (Number) Cost per 1M input tokens for billing and cost tracking.
+- `input_cost_list` (Attributes List) Per-modality override of `input_cost`, in cost per 1M prompt tokens. Set it for models that price each modality separately.
+
+**Requires a minimum runtime version of `2.1`**. (see [below for nested schema](#nestedatt--model--targets--config--meta--input_cost_list))
+- `max_tokens` (Number) The maximum number of tokens to generate in the response.
+- `output_cost` (Number) Cost per 1M output tokens for billing and cost tracking.
+- `output_cost_list` (Attributes List) Per-modality override of `output_cost`, in cost per 1M output tokens. Set it for models that price each modality separately.
+
+**Requires a minimum runtime version of `2.1`**. (see [below for nested schema](#nestedatt--model--targets--config--meta--output_cost_list))
+- `service_tier_factor` (Attributes List) Multiplier applied to the whole request for a service tier. The default factor is 1.0 when no tier matches. (see [below for nested schema](#nestedatt--model--targets--config--meta--service_tier_factor))
+- `temperature` (Number) Controls randomness in the model output. Higher values produce more varied responses.
+- `top_k` (Number) Limits the number of highest-probability tokens considered during generation.
+- `top_p` (Number) Nucleus sampling probability mass. Tokens with cumulative probability up to top_p are considered.
+- `upstream_base_url` (String) Base URL used instead of the provider's default upstream endpoint, for regional or private endpoints. It overrides only the scheme, host, and base path; the gateway appends the path of each capability the target serves, so a single target can serve several capabilities from the same base. Mutually exclusive with `upstream_url`, which replaces the full URL. Providers without a default upstream URL ignore it.
+
+**Requires a minimum runtime version of `2.4`**.
+- `upstream_url` (String) The upstream URL for the model endpoint.
+
+<a id="nestedatt--model--targets--config--meta--cache_read_cost_list"></a>
+### Nested Schema for `model.targets.config.meta.cache_read_cost_list`
+
+Optional:
+
+- `cost` (Number) Cost per 1M tokens for this modal type. Not Null
+- `modal` (String) The modal type this price applies to. possible known values include one of ["text", "audio", "image", "video"]; Not Null
+
+
+<a id="nestedatt--model--targets--config--meta--cache_write_cost_list"></a>
+### Nested Schema for `model.targets.config.meta.cache_write_cost_list`
+
+Optional:
+
+- `cost` (Number) Cost per 1M cache-write prompt tokens for this TTL. Not Null
+- `ttl` (String) Cache TTL this price applies to, e.g. "5m" or "1h". Not Null
+
+
+<a id="nestedatt--model--targets--config--meta--context_window_factor"></a>
+### Nested Schema for `model.targets.config.meta.context_window_factor`
+
+Optional:
+
+- `above` (String) Input-token threshold above which the factors apply, e.g. "128k" or "1m". Not Null
+- `input_factor` (Number) Multiplier applied to input pricing above the threshold. Not Null
+- `output_factor` (Number) Multiplier applied to output pricing above the threshold. Not Null
+
+
+<a id="nestedatt--model--targets--config--meta--input_cost_list"></a>
+### Nested Schema for `model.targets.config.meta.input_cost_list`
+
+Optional:
+
+- `cost` (Number) Cost per 1M tokens for this modal type. Not Null
+- `modal` (String) The modal type this price applies to. possible known values include one of ["text", "audio", "image", "video"]; Not Null
+
+
+<a id="nestedatt--model--targets--config--meta--output_cost_list"></a>
+### Nested Schema for `model.targets.config.meta.output_cost_list`
+
+Optional:
+
+- `cost` (Number) Cost per 1M tokens for this modal type. Not Null
+- `modal` (String) The modal type this price applies to. possible known values include one of ["text", "audio", "image", "video"]; Not Null
+
+
+<a id="nestedatt--model--targets--config--meta--service_tier_factor"></a>
+### Nested Schema for `model.targets.config.meta.service_tier_factor`
+
+Optional:
+
+- `factor` (Number) Multiplier applied to the whole request for this service tier. Not Null
+- `tier` (String) Matched case-insensitively as a substring of the vendor's reported service tier (e.g. "priority", "flex", "throughput"). When more than one entry matches, the longest (most specific) tier wins; array order does not matter. Not Null
+
+
+
 <a id="nestedatt--model--targets--config--mistral"></a>
 ### Nested Schema for `model.targets.config.mistral`
 
@@ -4688,6 +5238,9 @@ Optional:
 - `temperature` (Number) Controls randomness in the model output. Higher values produce more varied responses.
 - `top_k` (Number) Limits the number of highest-probability tokens considered during generation.
 - `top_p` (Number) Nucleus sampling probability mass. Tokens with cumulative probability up to top_p are considered.
+- `upstream_base_url` (String) Base URL used instead of the provider's default upstream endpoint, for regional or private endpoints. It overrides only the scheme, host, and base path; the gateway appends the path of each capability the target serves, so a single target can serve several capabilities from the same base. Mutually exclusive with `upstream_url`, which replaces the full URL. Providers without a default upstream URL ignore it.
+
+**Requires a minimum runtime version of `2.4`**.
 - `upstream_url` (String) The upstream URL for the model endpoint.
 
 <a id="nestedatt--model--targets--config--mistral--cache_read_cost_list"></a>
@@ -4772,6 +5325,9 @@ Optional:
 - `temperature` (Number) Controls randomness in the model output. Higher values produce more varied responses.
 - `top_k` (Number) Limits the number of highest-probability tokens considered during generation.
 - `top_p` (Number) Nucleus sampling probability mass. Tokens with cumulative probability up to top_p are considered.
+- `upstream_base_url` (String) Base URL used instead of the provider's default upstream endpoint, for regional or private endpoints. It overrides only the scheme, host, and base path; the gateway appends the path of each capability the target serves, so a single target can serve several capabilities from the same base. Mutually exclusive with `upstream_url`, which replaces the full URL. Providers without a default upstream URL ignore it.
+
+**Requires a minimum runtime version of `2.4`**.
 - `upstream_url` (String) The upstream URL for the model endpoint.
 
 <a id="nestedatt--model--targets--config--ollama--cache_read_cost_list"></a>
@@ -4856,6 +5412,9 @@ Optional:
 - `temperature` (Number) Controls randomness in the model output. Higher values produce more varied responses.
 - `top_k` (Number) Limits the number of highest-probability tokens considered during generation.
 - `top_p` (Number) Nucleus sampling probability mass. Tokens with cumulative probability up to top_p are considered.
+- `upstream_base_url` (String) Base URL used instead of the provider's default upstream endpoint, for regional or private endpoints. It overrides only the scheme, host, and base path; the gateway appends the path of each capability the target serves, so a single target can serve several capabilities from the same base. Mutually exclusive with `upstream_url`, which replaces the full URL. Providers without a default upstream URL ignore it.
+
+**Requires a minimum runtime version of `2.4`**.
 - `upstream_url` (String) The upstream URL for the model endpoint.
 
 <a id="nestedatt--model--targets--config--openai--cache_read_cost_list"></a>
@@ -4942,6 +5501,9 @@ Optional:
 - `temperature` (Number) Controls randomness in the model output. Higher values produce more varied responses.
 - `top_k` (Number) Limits the number of highest-probability tokens considered during generation.
 - `top_p` (Number) Nucleus sampling probability mass. Tokens with cumulative probability up to top_p are considered.
+- `upstream_base_url` (String) Base URL used instead of the provider's default upstream endpoint, for regional or private endpoints. It overrides only the scheme, host, and base path; the gateway appends the path of each capability the target serves, so a single target can serve several capabilities from the same base. Mutually exclusive with `upstream_url`, which replaces the full URL. Providers without a default upstream URL ignore it.
+
+**Requires a minimum runtime version of `2.4`**.
 - `upstream_url` (String) The upstream URL for the model endpoint.
 
 <a id="nestedatt--model--targets--config--sagemaker--aws"></a>
@@ -5021,6 +5583,93 @@ Optional:
 
 
 
+<a id="nestedatt--model--targets--config--togetherai"></a>
+### Nested Schema for `model.targets.config.togetherai`
+
+Optional:
+
+- `cache_read_cost` (Number) Cost per 1M cache-read (cached) prompt tokens for billing and cost tracking.
+- `cache_read_cost_list` (Attributes List) Per-modality override of `cache_read_cost`, in cost per 1M cache-read prompt tokens. Set it for models that price each modality separately.
+
+**Requires a minimum runtime version of `2.1`**. (see [below for nested schema](#nestedatt--model--targets--config--togetherai--cache_read_cost_list))
+- `cache_write_cost` (Number) Cost per 1M cache-write prompt tokens for billing and cost tracking.
+- `cache_write_cost_list` (Attributes List) Per-cache-TTL cache-write pricing; overrides cache_write_cost per TTL. Configure this when the upstream provider charges differently for different cache TTLs. (see [below for nested schema](#nestedatt--model--targets--config--togetherai--cache_write_cost_list))
+- `context_window_factor` (Attributes List) Above an input-token threshold, scale input and output pricing by the corresponding factor. (see [below for nested schema](#nestedatt--model--targets--config--togetherai--context_window_factor))
+- `embeddings_dimensions` (Number) The number of dimensions for embedding outputs.
+- `input_cost` (Number) Cost per 1M input tokens for billing and cost tracking.
+- `input_cost_list` (Attributes List) Per-modality override of `input_cost`, in cost per 1M prompt tokens. Set it for models that price each modality separately.
+
+**Requires a minimum runtime version of `2.1`**. (see [below for nested schema](#nestedatt--model--targets--config--togetherai--input_cost_list))
+- `max_tokens` (Number) The maximum number of tokens to generate in the response.
+- `output_cost` (Number) Cost per 1M output tokens for billing and cost tracking.
+- `output_cost_list` (Attributes List) Per-modality override of `output_cost`, in cost per 1M output tokens. Set it for models that price each modality separately.
+
+**Requires a minimum runtime version of `2.1`**. (see [below for nested schema](#nestedatt--model--targets--config--togetherai--output_cost_list))
+- `service_tier_factor` (Attributes List) Multiplier applied to the whole request for a service tier. The default factor is 1.0 when no tier matches. (see [below for nested schema](#nestedatt--model--targets--config--togetherai--service_tier_factor))
+- `temperature` (Number) Controls randomness in the model output. Higher values produce more varied responses.
+- `top_k` (Number) Limits the number of highest-probability tokens considered during generation.
+- `top_p` (Number) Nucleus sampling probability mass. Tokens with cumulative probability up to top_p are considered.
+- `upstream_base_url` (String) Base URL used instead of the provider's default upstream endpoint, for regional or private endpoints. It overrides only the scheme, host, and base path; the gateway appends the path of each capability the target serves, so a single target can serve several capabilities from the same base. Mutually exclusive with `upstream_url`, which replaces the full URL. Providers without a default upstream URL ignore it.
+
+**Requires a minimum runtime version of `2.4`**.
+- `upstream_url` (String) The upstream URL for the model endpoint.
+
+<a id="nestedatt--model--targets--config--togetherai--cache_read_cost_list"></a>
+### Nested Schema for `model.targets.config.togetherai.cache_read_cost_list`
+
+Optional:
+
+- `cost` (Number) Cost per 1M tokens for this modal type. Not Null
+- `modal` (String) The modal type this price applies to. possible known values include one of ["text", "audio", "image", "video"]; Not Null
+
+
+<a id="nestedatt--model--targets--config--togetherai--cache_write_cost_list"></a>
+### Nested Schema for `model.targets.config.togetherai.cache_write_cost_list`
+
+Optional:
+
+- `cost` (Number) Cost per 1M cache-write prompt tokens for this TTL. Not Null
+- `ttl` (String) Cache TTL this price applies to, e.g. "5m" or "1h". Not Null
+
+
+<a id="nestedatt--model--targets--config--togetherai--context_window_factor"></a>
+### Nested Schema for `model.targets.config.togetherai.context_window_factor`
+
+Optional:
+
+- `above` (String) Input-token threshold above which the factors apply, e.g. "128k" or "1m". Not Null
+- `input_factor` (Number) Multiplier applied to input pricing above the threshold. Not Null
+- `output_factor` (Number) Multiplier applied to output pricing above the threshold. Not Null
+
+
+<a id="nestedatt--model--targets--config--togetherai--input_cost_list"></a>
+### Nested Schema for `model.targets.config.togetherai.input_cost_list`
+
+Optional:
+
+- `cost` (Number) Cost per 1M tokens for this modal type. Not Null
+- `modal` (String) The modal type this price applies to. possible known values include one of ["text", "audio", "image", "video"]; Not Null
+
+
+<a id="nestedatt--model--targets--config--togetherai--output_cost_list"></a>
+### Nested Schema for `model.targets.config.togetherai.output_cost_list`
+
+Optional:
+
+- `cost` (Number) Cost per 1M tokens for this modal type. Not Null
+- `modal` (String) The modal type this price applies to. possible known values include one of ["text", "audio", "image", "video"]; Not Null
+
+
+<a id="nestedatt--model--targets--config--togetherai--service_tier_factor"></a>
+### Nested Schema for `model.targets.config.togetherai.service_tier_factor`
+
+Optional:
+
+- `factor` (Number) Multiplier applied to the whole request for this service tier. Not Null
+- `tier` (String) Matched case-insensitively as a substring of the vendor's reported service tier (e.g. "priority", "flex", "throughput"). When more than one entry matches, the longest (most specific) tier wins; array order does not matter. Not Null
+
+
+
 <a id="nestedatt--model--targets--config--typesafe"></a>
 ### Nested Schema for `model.targets.config.typesafe`
 
@@ -5028,6 +5677,9 @@ Optional:
 
 - `input_cost` (Number) Cost per 1M input tokens for billing and cost tracking.
 - `output_cost` (Number) Cost per 1M output tokens for billing and cost tracking.
+- `upstream_base_url` (String) Base URL used instead of the default Typesafe endpoint. The gateway appends the forwarded request path to this base URL. Mutually exclusive with `upstream_url`.
+
+**Requires a minimum runtime version of `2.4`**.
 - `upstream_url` (String) The upstream URL for the model endpoint.
 
 
@@ -5057,6 +5709,9 @@ Optional:
 - `temperature` (Number) Controls randomness in the model output. Higher values produce more varied responses.
 - `top_k` (Number) Limits the number of highest-probability tokens considered during generation.
 - `top_p` (Number) Nucleus sampling probability mass. Tokens with cumulative probability up to top_p are considered.
+- `upstream_base_url` (String) Base URL used instead of the provider's default upstream endpoint, for regional or private endpoints. It overrides only the scheme, host, and base path; the gateway appends the path of each capability the target serves, so a single target can serve several capabilities from the same base. Mutually exclusive with `upstream_url`, which replaces the full URL. Providers without a default upstream URL ignore it.
+
+**Requires a minimum runtime version of `2.4`**.
 - `upstream_url` (String) The upstream URL for the model endpoint.
 
 <a id="nestedatt--model--targets--config--vercel--cache_read_cost_list"></a>
@@ -5141,6 +5796,9 @@ Optional:
 - `temperature` (Number) Controls randomness in the model output. Higher values produce more varied responses.
 - `top_k` (Number) Limits the number of highest-probability tokens considered during generation.
 - `top_p` (Number) Nucleus sampling probability mass. Tokens with cumulative probability up to top_p are considered.
+- `upstream_base_url` (String) Base URL used instead of the provider's default upstream endpoint, for regional or private endpoints. It overrides only the scheme, host, and base path; the gateway appends the path of each capability the target serves, so a single target can serve several capabilities from the same base. Mutually exclusive with `upstream_url`, which replaces the full URL. Providers without a default upstream URL ignore it.
+
+**Requires a minimum runtime version of `2.4`**.
 - `upstream_url` (String) The upstream URL for the model endpoint. Not Null
 
 <a id="nestedatt--model--targets--config--vllm--cache_read_cost_list"></a>
@@ -5225,6 +5883,9 @@ Optional:
 - `temperature` (Number) Controls randomness in the model output. Higher values produce more varied responses.
 - `top_k` (Number) Limits the number of highest-probability tokens considered during generation.
 - `top_p` (Number) Nucleus sampling probability mass. Tokens with cumulative probability up to top_p are considered.
+- `upstream_base_url` (String) Base URL used instead of the provider's default upstream endpoint, for regional or private endpoints. It overrides only the scheme, host, and base path; the gateway appends the path of each capability the target serves, so a single target can serve several capabilities from the same base. Mutually exclusive with `upstream_url`, which replaces the full URL. Providers without a default upstream URL ignore it.
+
+**Requires a minimum runtime version of `2.4`**.
 - `upstream_url` (String) The upstream URL for the model endpoint.
 
 <a id="nestedatt--model--targets--config--xai--cache_read_cost_list"></a>

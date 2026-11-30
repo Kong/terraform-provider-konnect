@@ -77,7 +77,7 @@ func (r *GatewayPluginAiProxyAdvancedResourceModel) RefreshFromSharedAiProxyAdva
 		if resp.Config.Balancer == nil {
 			r.Config.Balancer = nil
 		} else {
-			r.Config.Balancer = &tfTypes.Balancer{}
+			r.Config.Balancer = &tfTypes.AiProxyAdvancedPluginBalancer{}
 			if resp.Config.Balancer.Algorithm != nil {
 				r.Config.Balancer.Algorithm = types.StringValue(string(*resp.Config.Balancer.Algorithm))
 			} else {
@@ -866,7 +866,7 @@ func (r *GatewayPluginAiProxyAdvancedResourceModel) ToSharedAiProxyAdvancedPlugi
 			Deny:  deny,
 		}
 	}
-	var balancer *shared.Balancer
+	var balancer *shared.AiProxyAdvancedPluginBalancer
 	if r.Config.Balancer != nil {
 		algorithm := new(shared.AiProxyAdvancedPluginAlgorithm)
 		if !r.Config.Balancer.Algorithm.IsUnknown() && !r.Config.Balancer.Algorithm.IsNull() {
@@ -886,9 +886,9 @@ func (r *GatewayPluginAiProxyAdvancedResourceModel) ToSharedAiProxyAdvancedPlugi
 		} else {
 			failTimeout = nil
 		}
-		failoverCriteria := make([]shared.AiProxyAdvancedPluginFailoverCriteria, 0, len(r.Config.Balancer.FailoverCriteria))
+		failoverCriteria := make([]shared.FailoverCriteria, 0, len(r.Config.Balancer.FailoverCriteria))
 		for _, failoverCriteriaItem := range r.Config.Balancer.FailoverCriteria {
-			failoverCriteria = append(failoverCriteria, shared.AiProxyAdvancedPluginFailoverCriteria(failoverCriteriaItem.ValueString()))
+			failoverCriteria = append(failoverCriteria, shared.FailoverCriteria(failoverCriteriaItem.ValueString()))
 		}
 		hashOnHeader := new(string)
 		if !r.Config.Balancer.HashOnHeader.IsUnknown() && !r.Config.Balancer.HashOnHeader.IsNull() {
@@ -938,7 +938,7 @@ func (r *GatewayPluginAiProxyAdvancedResourceModel) ToSharedAiProxyAdvancedPlugi
 		} else {
 			writeTimeout = nil
 		}
-		balancer = &shared.Balancer{
+		balancer = &shared.AiProxyAdvancedPluginBalancer{
 			Algorithm:           algorithm,
 			ConnectTimeout:      connectTimeout,
 			FailTimeout:         failTimeout,

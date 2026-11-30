@@ -28,6 +28,8 @@ import (
 	tfTypes "github.com/kong/terraform-provider-konnect/v3/internal/provider/types"
 	"github.com/kong/terraform-provider-konnect/v3/internal/sdk"
 	"github.com/kong/terraform-provider-konnect/v3/internal/validators"
+	speakeasy_objectvalidators "github.com/kong/terraform-provider-konnect/v3/internal/validators/objectvalidators"
+	speakeasy_stringvalidators "github.com/kong/terraform-provider-konnect/v3/internal/validators/stringvalidators"
 	"regexp"
 )
 
@@ -132,6 +134,27 @@ func (r *AIGatewayAgentResource) Schema(ctx context.Context, req resource.Schema
 			"config": schema.SingleNestedAttribute{
 				Required: true,
 				Attributes: map[string]schema.Attribute{
+					"balancer": schema.SingleNestedAttribute{
+						Optional: true,
+						Attributes: map[string]schema.Attribute{
+							"algorithm": schema.StringAttribute{
+								Required:    true,
+								Description: `possible known values include one of ["consistent-hashing", "least-connections", "lowest-latency", "round-robin"]`,
+							},
+							"hash_on_header": schema.StringAttribute{
+								Optional: true,
+								MarkdownDescription: `The request header whose value selects the target. Requests without the header all hash to the same target.` + "\n" +
+									`` + "\n" +
+									`Required if ` + "`" + `algorithm` + "`" + ` is ` + "`" + `consistent-hashing` + "`" + `.`,
+								Validators: []validator.String{
+									stringvalidator.UTF8LengthAtLeast(1),
+								},
+							},
+						},
+						MarkdownDescription: `Load balancing configuration for ` + "`" + `targets` + "`" + `. Only valid with ` + "`" + `targets` + "`" + `.` + "\n" +
+							`` + "\n" +
+							`**Requires a minimum runtime version of ` + "`" + `2.4` + "`" + `**.`,
+					},
 					"ca_certificates": schema.ListAttribute{
 						Computed:    true,
 						Optional:    true,
@@ -193,6 +216,22 @@ func (r *AIGatewayAgentResource) Schema(ctx context.Context, req resource.Schema
 						Validators: []validator.Int64{
 							int64validator.Between(0, 2147483646),
 						},
+					},
+					"path": schema.StringAttribute{
+						Optional: true,
+						MarkdownDescription: `The path prefix of requests sent to the ` + "`" + `targets` + "`" + `. Only valid with ` + "`" + `targets` + "`" + `.` + "\n" +
+							`` + "\n" +
+							`**Requires a minimum runtime version of ` + "`" + `2.4` + "`" + `**.`,
+						Validators: []validator.String{
+							stringvalidator.RegexMatches(regexp.MustCompile(`^/`), "must match pattern "+regexp.MustCompile(`^/`).String()),
+						},
+					},
+					"protocol": schema.StringAttribute{
+						Optional: true,
+						MarkdownDescription: `The protocol used to reach the ` + "`" + `targets` + "`" + `. Only valid with ` + "`" + `targets` + "`" + `. If unset, the gateway uses ` + "`" + `https` + "`" + `.` + "\n" +
+							`` + "\n" +
+							`**Requires a minimum runtime version of ` + "`" + `2.4` + "`" + `**.` + "\n" +
+							`possible known values include one of ["http", "https"]`,
 					},
 					"proxy": schema.SingleNestedAttribute{
 						Computed: true,
@@ -355,6 +394,47 @@ func (r *AIGatewayAgentResource) Schema(ctx context.Context, req resource.Schema
 							},
 						},
 						Description: `Configuration for an AI Gateway route.`,
+					},
+					"targets": schema.ListNestedAttribute{
+						Optional: true,
+						NestedObject: schema.NestedAttributeObject{
+							Validators: []validator.Object{
+								speakeasy_objectvalidators.NotNull(),
+							},
+							Attributes: map[string]schema.Attribute{
+								"address": schema.StringAttribute{
+									Computed:    true,
+									Optional:    true,
+									Description: `The target address (ip or hostname) and port. If the hostname resolves to an SRV record, the ` + "`" + `port` + "`" + ` value will be overridden by the value from the DNS record. Each address must be unique within the agent. Not Null`,
+									Validators: []validator.String{
+										speakeasy_stringvalidators.NotNull(),
+										stringvalidator.UTF8LengthAtLeast(1),
+									},
+								},
+								"failover": schema.BoolAttribute{
+									Computed:    true,
+									Optional:    true,
+									Default:     booldefault.StaticBool(false),
+									Description: `Whether to use this target only as backup or not. A failover target receives traffic only when all other targets are unhealthy, or when a request has failed on all of them. The gateway checks the health of each target with active and passive health checks. Failover targets are not supported with the ` + "`" + `consistent-hashing` + "`" + ` algorithm, and at least one target must not be a failover target. Default: false`,
+								},
+								"weight": schema.Int64Attribute{
+									Computed:    true,
+									Optional:    true,
+									Default:     int64default.StaticInt64(100),
+									Description: `The weight this target gets within the upstream loadbalancer (` + "`" + `0` + "`" + `-` + "`" + `65535` + "`" + `). If the hostname resolves to an SRV record, the ` + "`" + `weight` + "`" + ` value will be overridden by the value from the DNS record. Default: 100`,
+									Validators: []validator.Int64{
+										int64validator.Between(0, 65535),
+									},
+								},
+							},
+						},
+						MarkdownDescription: `List of targets the upstream load balances requests across.` + "\n" +
+							`Replaces ` + "`" + `url` + "`" + `: set exactly one of ` + "`" + `url` + "`" + ` or ` + "`" + `targets` + "`" + `.` + "\n" +
+							`` + "\n" +
+							`**Requires a minimum runtime version of ` + "`" + `2.4` + "`" + `**.`,
+						Validators: []validator.List{
+							listvalidator.SizeAtLeast(1),
+						},
 					},
 					"upstream": schema.SingleNestedAttribute{
 						Computed: true,

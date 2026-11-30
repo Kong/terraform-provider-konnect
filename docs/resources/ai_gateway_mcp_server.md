@@ -69,6 +69,10 @@ resource "konnect_ai_gateway_mcp_server" "my_aigatewaymcpserver" {
       allowed_versions = [
         "2025-06-18"
       ]
+      balancer = {
+        algorithm      = "lowest-latency"
+        hash_on_header = "X-Session-ID"
+      }
       ca_certificates = [
         "my-ca-certificate"
       ]
@@ -90,6 +94,8 @@ resource "konnect_ai_gateway_mcp_server" "my_aigatewaymcpserver" {
         payloads = false
       }
       max_request_body_size = 8388608
+      path                  = "/mcp"
+      protocol              = "https"
       route = {
         headers = {
           key = jsonencode("value")
@@ -176,6 +182,13 @@ resource "konnect_ai_gateway_mcp_server" "my_aigatewaymcpserver" {
         }
         timeout = 10000
       }
+      targets = [
+        {
+          address  = "booking-agent-1.internal.kongair.com:443"
+          failover = false
+          weight   = 100
+        }
+      ]
       upstream = {
         auth = {
           aws = {
@@ -337,6 +350,10 @@ resource "konnect_ai_gateway_mcp_server" "my_aigatewaymcpserver" {
   }
   conversion_only = {
     config = {
+      balancer = {
+        algorithm      = "least-connections"
+        hash_on_header = "X-Session-ID"
+      }
       ca_certificates = [
         "my-ca-certificate"
       ]
@@ -348,6 +365,8 @@ resource "konnect_ai_gateway_mcp_server" "my_aigatewaymcpserver" {
         payloads = false
       }
       max_request_body_size = 8388608
+      path                  = "/mcp"
+      protocol              = "https"
       route = {
         headers = {
           key = jsonencode("value")
@@ -374,6 +393,13 @@ resource "konnect_ai_gateway_mcp_server" "my_aigatewaymcpserver" {
           "..."
         ]
       }
+      targets = [
+        {
+          address  = "booking-agent-1.internal.kongair.com:443"
+          failover = false
+          weight   = 100
+        }
+      ]
       upstream = {
         auth = {
           aws = {
@@ -814,6 +840,10 @@ resource "konnect_ai_gateway_mcp_server" "my_aigatewaymcpserver" {
       }
     }
     config = {
+      balancer = {
+        algorithm      = "round-robin"
+        hash_on_header = "X-Session-ID"
+      }
       ca_certificates = [
         "my-ca-certificate"
       ]
@@ -825,6 +855,8 @@ resource "konnect_ai_gateway_mcp_server" "my_aigatewaymcpserver" {
         payloads = false
       }
       max_request_body_size = 8388608
+      path                  = "/mcp"
+      protocol              = "https"
       proxy = {
         auth = {
           password = "...my_password..."
@@ -927,6 +959,13 @@ resource "konnect_ai_gateway_mcp_server" "my_aigatewaymcpserver" {
         }
         timeout = 10000
       }
+      targets = [
+        {
+          address  = "booking-agent-1.internal.kongair.com:443"
+          failover = false
+          weight   = 100
+        }
+      ]
       upstream = {
         auth = {
           aws = {
@@ -1055,6 +1094,10 @@ resource "konnect_ai_gateway_mcp_server" "my_aigatewaymcpserver" {
   }
   upstream_server = {
     config = {
+      balancer = {
+        algorithm      = "lowest-latency"
+        hash_on_header = "X-Session-ID"
+      }
       ca_certificates = [
         "my-ca-certificate"
       ]
@@ -1066,6 +1109,8 @@ resource "konnect_ai_gateway_mcp_server" "my_aigatewaymcpserver" {
         payloads = false
       }
       max_request_body_size = 8388608
+      path                  = "/mcp"
+      protocol              = "http"
       route = {
         headers = {
           key = jsonencode("value")
@@ -1159,6 +1204,13 @@ resource "konnect_ai_gateway_mcp_server" "my_aigatewaymcpserver" {
         }
         upstream_protocol_version = "2025-06-18"
       }
+      targets = [
+        {
+          address  = "booking-agent-1.internal.kongair.com:443"
+          failover = false
+          weight   = 100
+        }
+      ]
       tools_cache_ttl_seconds = 7
       upstream = {
         auth = {
@@ -1511,6 +1563,9 @@ list and a request declaring anything else is rejected. Listing only per-request
 revisions refuses handshake clients.
 
 **Requires a minimum runtime version of `2.1`**.
+- `balancer` (Attributes) Load balancing configuration for `targets`. Only valid with `targets`.
+
+**Requires a minimum runtime version of `2.4`**. (see [below for nested schema](#nestedatt--conversion_listener--config--balancer))
 - `ca_certificates` (List of String) CA certificates used to verify the TLS certificate of the upstream MCP server, referenced by
 name. Each entry must be the `name` of an existing AI CA Certificate on the same AI Gateway.
 
@@ -1534,14 +1589,36 @@ certificate may be configured.
 If unset, no client certificate is presented to the upstream.
 - `logging` (Attributes) Configuration for AI Gateway logging. (see [below for nested schema](#nestedatt--conversion_listener--config--logging))
 - `max_request_body_size` (Number) Maximum size of request body to parse. Set to 0 for unlimited. Default: 8388608
+- `path` (String) The path prefix of requests sent to the `targets`. Only valid with `targets`.
+
+**Requires a minimum runtime version of `2.4`**.
+- `protocol` (String) The protocol used to reach the `targets`. Only valid with `targets`. If unset, the gateway uses `https`.
+
+**Requires a minimum runtime version of `2.4`**.
+possible known values include one of ["http", "https"]
 - `route` (Attributes) Route configuration for an MCP Server that terminates its own listener. At least one
 of `hosts`, `paths`, `methods`, or `headers` must be set so the route can match
 incoming requests.
 Not Null (see [below for nested schema](#nestedatt--conversion_listener--config--route))
 - `server` (Attributes) Server-side configuration for the MCP Server. (see [below for nested schema](#nestedatt--conversion_listener--config--server))
+- `targets` (Attributes List) List of targets the upstream load balances requests across.
+Replaces `url`: set exactly one of `url` or `targets`.
+
+**Requires a minimum runtime version of `2.4`**. (see [below for nested schema](#nestedatt--conversion_listener--config--targets))
 - `upstream` (Attributes) Configuration applied when proxying to the upstream service, including authentication. (see [below for nested schema](#nestedatt--conversion_listener--config--upstream))
 - `url` (String) Helper field to set protocol, host, port and path of the upstream service using a URL.
 This is the same as a Kong Gateway Service URL: ${scheme}://${host}:${port}/${path}
+
+<a id="nestedatt--conversion_listener--config--balancer"></a>
+### Nested Schema for `conversion_listener.config.balancer`
+
+Optional:
+
+- `algorithm` (String) possible known values include one of ["consistent-hashing", "least-connections", "lowest-latency", "round-robin"]; Not Null
+- `hash_on_header` (String) The request header whose value selects the target. Requests without the header all hash to the same target.
+
+Required if `algorithm` is `consistent-hashing`.
+
 
 <a id="nestedatt--conversion_listener--config--cache"></a>
 ### Nested Schema for `conversion_listener.config.cache`
@@ -1766,6 +1843,16 @@ Optional:
 
 
 
+
+
+<a id="nestedatt--conversion_listener--config--targets"></a>
+### Nested Schema for `conversion_listener.config.targets`
+
+Optional:
+
+- `address` (String) The target address (ip or hostname) and port. If the hostname resolves to an SRV record, the `port` value will be overridden by the value from the DNS record. Each address must be unique within the agent. Not Null
+- `failover` (Boolean) Whether to use this target only as backup or not. A failover target receives traffic only when all other targets are unhealthy, or when a request has failed on all of them. The gateway checks the health of each target with active and passive health checks. Failover targets are not supported with the `consistent-hashing` algorithm, and at least one target must not be a failover target. Default: false
+- `weight` (Number) The weight this target gets within the upstream loadbalancer (`0`-`65535`). If the hostname resolves to an SRV record, the `weight` value will be overridden by the value from the DNS record. Default: 100
 
 
 <a id="nestedatt--conversion_listener--config--upstream"></a>
@@ -2179,6 +2266,9 @@ Read-Only:
 
 Optional:
 
+- `balancer` (Attributes) Load balancing configuration for `targets`. Only valid with `targets`.
+
+**Requires a minimum runtime version of `2.4`**. (see [below for nested schema](#nestedatt--conversion_only--config--balancer))
 - `ca_certificates` (List of String) CA certificates used to verify the TLS certificate of the upstream MCP server, referenced by
 name. Each entry must be the `name` of an existing AI CA Certificate on the same AI Gateway.
 
@@ -2198,12 +2288,34 @@ certificate may be configured.
 If unset, no client certificate is presented to the upstream.
 - `logging` (Attributes) Configuration for AI Gateway logging. (see [below for nested schema](#nestedatt--conversion_only--config--logging))
 - `max_request_body_size` (Number) Maximum size of request body to parse. Set to 0 for unlimited. Default: 8388608
+- `path` (String) The path prefix of requests sent to the `targets`. Only valid with `targets`.
+
+**Requires a minimum runtime version of `2.4`**.
+- `protocol` (String) The protocol used to reach the `targets`. Only valid with `targets`. If unset, the gateway uses `https`.
+
+**Requires a minimum runtime version of `2.4`**.
+possible known values include one of ["http", "https"]
 - `route` (Attributes) Route configuration for an MCP Server that terminates its own listener. At least one
 of `hosts`, `paths`, `methods`, or `headers` must be set so the route can match
 incoming requests. (see [below for nested schema](#nestedatt--conversion_only--config--route))
+- `targets` (Attributes List) List of targets the upstream load balances requests across.
+Replaces `url`: set exactly one of `url` or `targets`.
+
+**Requires a minimum runtime version of `2.4`**. (see [below for nested schema](#nestedatt--conversion_only--config--targets))
 - `upstream` (Attributes) Configuration applied when proxying to the upstream service, including authentication. (see [below for nested schema](#nestedatt--conversion_only--config--upstream))
 - `url` (String) Helper field to set protocol, host, port and path of the upstream service using a URL.
 This is the same as a Kong Gateway Service URL: ${scheme}://${host}:${port}/${path}
+
+<a id="nestedatt--conversion_only--config--balancer"></a>
+### Nested Schema for `conversion_only.config.balancer`
+
+Optional:
+
+- `algorithm` (String) possible known values include one of ["consistent-hashing", "least-connections", "lowest-latency", "round-robin"]; Not Null
+- `hash_on_header` (String) The request header whose value selects the target. Requests without the header all hash to the same target.
+
+Required if `algorithm` is `consistent-hashing`.
+
 
 <a id="nestedatt--conversion_only--config--logging"></a>
 ### Nested Schema for `conversion_only.config.logging`
@@ -2231,6 +2343,16 @@ Optional:
 - `response_buffering` (Boolean) Whether to enable response body buffering or not. With HTTP 1.1, it may make sense to turn this off on services that send data with chunked transfer encoding. Default: true
 - `strip_path` (Boolean) When matching a route via one of the `paths`, strip the matching prefix from the upstream request URL. Default: true
 - `tags` (List of String) An optional set of strings associated with the route for grouping and filtering.
+
+
+<a id="nestedatt--conversion_only--config--targets"></a>
+### Nested Schema for `conversion_only.config.targets`
+
+Optional:
+
+- `address` (String) The target address (ip or hostname) and port. If the hostname resolves to an SRV record, the `port` value will be overridden by the value from the DNS record. Each address must be unique within the agent. Not Null
+- `failover` (Boolean) Whether to use this target only as backup or not. A failover target receives traffic only when all other targets are unhealthy, or when a request has failed on all of them. The gateway checks the health of each target with active and passive health checks. Failover targets are not supported with the `consistent-hashing` algorithm, and at least one target must not be a failover target. Default: false
+- `weight` (Number) The weight this target gets within the upstream loadbalancer (`0`-`65535`). If the hostname resolves to an SRV record, the `weight` value will be overridden by the value from the DNS record. Default: 100
 
 
 <a id="nestedatt--conversion_only--config--upstream"></a>
@@ -3430,6 +3552,9 @@ Optional:
 
 Optional:
 
+- `balancer` (Attributes) Load balancing configuration for `targets`. Only valid with `targets`.
+
+**Requires a minimum runtime version of `2.4`**. (see [below for nested schema](#nestedatt--passthrough_listener--config--balancer))
 - `ca_certificates` (List of String) CA certificates used to verify the TLS certificate of the upstream MCP server, referenced by
 name. Each entry must be the `name` of an existing AI CA Certificate on the same AI Gateway.
 
@@ -3449,15 +3574,37 @@ certificate may be configured.
 If unset, no client certificate is presented to the upstream.
 - `logging` (Attributes) Configuration for AI Gateway logging. (see [below for nested schema](#nestedatt--passthrough_listener--config--logging))
 - `max_request_body_size` (Number) Maximum size of request body to parse. Set to 0 for unlimited. Default: 8388608
+- `path` (String) The path prefix of requests sent to the `targets`. Only valid with `targets`.
+
+**Requires a minimum runtime version of `2.4`**.
+- `protocol` (String) The protocol used to reach the `targets`. Only valid with `targets`. If unset, the gateway uses `https`.
+
+**Requires a minimum runtime version of `2.4`**.
+possible known values include one of ["http", "https"]
 - `proxy` (Attributes) HTTP/HTTPS proxy configuration for outbound requests to the upstream AI provider. (see [below for nested schema](#nestedatt--passthrough_listener--config--proxy))
 - `route` (Attributes) Route configuration for an MCP Server that terminates its own listener. At least one
 of `hosts`, `paths`, `methods`, or `headers` must be set so the route can match
 incoming requests.
 Not Null (see [below for nested schema](#nestedatt--passthrough_listener--config--route))
 - `server` (Attributes) Server-side configuration for the MCP Server. (see [below for nested schema](#nestedatt--passthrough_listener--config--server))
+- `targets` (Attributes List) List of targets the upstream load balances requests across.
+Replaces `url`: set exactly one of `url` or `targets`.
+
+**Requires a minimum runtime version of `2.4`**. (see [below for nested schema](#nestedatt--passthrough_listener--config--targets))
 - `upstream` (Attributes) Configuration applied when proxying to the upstream service, including authentication. (see [below for nested schema](#nestedatt--passthrough_listener--config--upstream))
 - `url` (String) Helper field to set protocol, host, port and path of the upstream service using a URL.
 This is the same as a Kong Gateway Service URL: ${scheme}://${host}:${port}/${path}
+
+<a id="nestedatt--passthrough_listener--config--balancer"></a>
+### Nested Schema for `passthrough_listener.config.balancer`
+
+Optional:
+
+- `algorithm` (String) possible known values include one of ["consistent-hashing", "least-connections", "lowest-latency", "round-robin"]; Not Null
+- `hash_on_header` (String) The request header whose value selects the target. Requests without the header all hash to the same target.
+
+Required if `algorithm` is `consistent-hashing`.
+
 
 <a id="nestedatt--passthrough_listener--config--logging"></a>
 ### Nested Schema for `passthrough_listener.config.logging`
@@ -3690,6 +3837,16 @@ Optional:
 
 
 
+
+
+<a id="nestedatt--passthrough_listener--config--targets"></a>
+### Nested Schema for `passthrough_listener.config.targets`
+
+Optional:
+
+- `address` (String) The target address (ip or hostname) and port. If the hostname resolves to an SRV record, the `port` value will be overridden by the value from the DNS record. Each address must be unique within the agent. Not Null
+- `failover` (Boolean) Whether to use this target only as backup or not. A failover target receives traffic only when all other targets are unhealthy, or when a request has failed on all of them. The gateway checks the health of each target with active and passive health checks. Failover targets are not supported with the `consistent-hashing` algorithm, and at least one target must not be a failover target. Default: false
+- `weight` (Number) The weight this target gets within the upstream loadbalancer (`0`-`65535`). If the hostname resolves to an SRV record, the `weight` value will be overridden by the value from the DNS record. Default: 100
 
 
 <a id="nestedatt--passthrough_listener--config--upstream"></a>
@@ -4063,6 +4220,9 @@ Read-Only:
 
 Optional:
 
+- `balancer` (Attributes) Load balancing configuration for `targets`. Only valid with `targets`.
+
+**Requires a minimum runtime version of `2.4`**. (see [below for nested schema](#nestedatt--upstream_server--config--balancer))
 - `ca_certificates` (List of String) CA certificates used to verify the TLS certificate of the upstream MCP server, referenced by
 name. Each entry must be the `name` of an existing AI CA Certificate on the same AI Gateway.
 
@@ -4082,17 +4242,39 @@ certificate may be configured.
 If unset, no client certificate is presented to the upstream.
 - `logging` (Attributes) Configuration for AI Gateway logging. (see [below for nested schema](#nestedatt--upstream_server--config--logging))
 - `max_request_body_size` (Number) Maximum size of request body to parse. Set to 0 for unlimited. Default: 8388608
+- `path` (String) The path prefix of requests sent to the `targets`. Only valid with `targets`.
+
+**Requires a minimum runtime version of `2.4`**.
+- `protocol` (String) The protocol used to reach the `targets`. Only valid with `targets`. If unset, the gateway uses `https`.
+
+**Requires a minimum runtime version of `2.4`**.
+possible known values include one of ["http", "https"]
 - `route` (Attributes) Route configuration for an MCP Server that terminates its own listener. At least one
 of `hosts`, `paths`, `methods`, or `headers` must be set so the route can match
 incoming requests.
 Not Null (see [below for nested schema](#nestedatt--upstream_server--config--route))
 - `server` (Attributes) Server-side configuration specific to `upstream-server` mode. (see [below for nested schema](#nestedatt--upstream_server--config--server))
+- `targets` (Attributes List) List of targets the upstream load balances requests across.
+Replaces `url`: set exactly one of `url` or `targets`.
+
+**Requires a minimum runtime version of `2.4`**. (see [below for nested schema](#nestedatt--upstream_server--config--targets))
 - `tools_cache_ttl_seconds` (Number) The time-to-live (TTL) for the upstream tools cache in seconds. Set to `0` to refresh on
 every client call.
 Not Null
 - `upstream` (Attributes) Configuration applied when proxying to the upstream service, including authentication. (see [below for nested schema](#nestedatt--upstream_server--config--upstream))
 - `url` (String) Helper field to set protocol, host, port and path of the upstream service using a URL.
 This is the same as a Kong Gateway Service URL: ${scheme}://${host}:${port}/${path}
+
+<a id="nestedatt--upstream_server--config--balancer"></a>
+### Nested Schema for `upstream_server.config.balancer`
+
+Optional:
+
+- `algorithm` (String) possible known values include one of ["consistent-hashing", "least-connections", "lowest-latency", "round-robin"]; Not Null
+- `hash_on_header` (String) The request header whose value selects the target. Requests without the header all hash to the same target.
+
+Required if `algorithm` is `consistent-hashing`.
+
 
 <a id="nestedatt--upstream_server--config--logging"></a>
 ### Nested Schema for `upstream_server.config.logging`
@@ -4342,6 +4524,16 @@ when fetching the tools list.
 This field is [referenceable](https://developer.konghq.com/gateway/entities/vault/#how-do-i-reference-secrets-stored-in-a-vault).
 
 
+
+
+<a id="nestedatt--upstream_server--config--targets"></a>
+### Nested Schema for `upstream_server.config.targets`
+
+Optional:
+
+- `address` (String) The target address (ip or hostname) and port. If the hostname resolves to an SRV record, the `port` value will be overridden by the value from the DNS record. Each address must be unique within the agent. Not Null
+- `failover` (Boolean) Whether to use this target only as backup or not. A failover target receives traffic only when all other targets are unhealthy, or when a request has failed on all of them. The gateway checks the health of each target with active and passive health checks. Failover targets are not supported with the `consistent-hashing` algorithm, and at least one target must not be a failover target. Default: false
+- `weight` (Number) The weight this target gets within the upstream loadbalancer (`0`-`65535`). If the hostname resolves to an SRV record, the `weight` value will be overridden by the value from the DNS record. Default: 100
 
 
 <a id="nestedatt--upstream_server--config--upstream"></a>

@@ -36,6 +36,9 @@ resource "konnect_ai_gateway_auth_strategy" "my_aigatewayauthstrategy" {
         enabled       = false
         error_on_miss = true
       }
+      principals_cache = {
+        pepper = "...my_pepper..."
+      }
       realm            = "...my_realm..."
       run_on_preflight = true
     }
@@ -380,6 +383,9 @@ resource "konnect_ai_gateway_auth_strategy" "my_aigatewayauthstrategy" {
           "..."
         ]
       }
+      principals_cache = {
+        pepper = "...my_pepper..."
+      }
       proof_of_possession_auth_methods_validation = true
       proof_of_possession_dpop                    = "off"
       proof_of_possession_mtls                    = "off"
@@ -715,10 +721,9 @@ resource "konnect_ai_gateway_auth_strategy" "my_aigatewayauthstrategy" {
 Optional:
 
 - `config` (Attributes) Configuration for the key-auth auth strategy. (see [below for nested schema](#nestedatt--key_auth--config))
-- `datastores` (Attributes List) The Token Vault Datastore holding this entity's credential storage: the directory credentials
-are written to, and the encryption keys that seal them. Required when `token_vault` is set
-(on an auth strategy, when its credential manager is enabled), and the referenced Datastore
-must have type `token-vault`. Only one Datastore can be referenced.
+- `datastores` (Attributes List) The Datastores this auth strategy references. At most one datastore of each supported type
+can be specified (`token-vault` or `redis-ee`). A `token-vault` Datastore holds the credential
+storage and is required when `token_vault` is set.
 
 **Requires a minimum runtime version of `2.3`**. (see [below for nested schema](#nestedatt--key_auth--datastores))
 - `display_name` (String) The display name for this auth strategy instance. Not Null
@@ -752,6 +757,9 @@ Optional:
 - `key_in_query` (Boolean) If enabled (default), the plugin reads the query parameter in the request and tries to find the key in it. Default: true
 - `key_names` (List of String) Describes an array of parameter names where the plugin will look for a key. The key names may only contain [a-z], [A-Z], [0-9], [_] underscore, and [-] hyphen. Default: ["apikey"]
 - `principals` (Attributes) (see [below for nested schema](#nestedatt--key_auth--config--principals))
+- `principals_cache` (Attributes) Shared Redis cache for Kong Identity principal lookups.
+
+**Requires a minimum runtime version of `2.4`**. (see [below for nested schema](#nestedatt--key_auth--config--principals_cache))
 - `realm` (String) When authentication fails the plugin sends `WWW-Authenticate` header with `realm` attribute value.
 - `run_on_preflight` (Boolean) A boolean value that indicates whether the plugin should run (and try to authenticate) on `OPTIONS` preflight requests. If set to `false`, then `OPTIONS` requests are always allowed. Default: true
 
@@ -780,6 +788,14 @@ Optional:
 - `error_on_miss` (Boolean) When true (default), return 401 if no matching principal is found in Kong Identity. When false, allow the request to continue unauthenticated instead. Default: true
 
 
+<a id="nestedatt--key_auth--config--principals_cache"></a>
+### Nested Schema for `key_auth.config.principals_cache`
+
+Optional:
+
+- `pepper` (String) The secret key for the HMAC-SHA256 that names the entries in the shared principal cache.
+
+
 
 <a id="nestedatt--key_auth--datastores"></a>
 ### Nested Schema for `key_auth.datastores`
@@ -796,10 +812,9 @@ Optional:
 Optional:
 
 - `config` (Attributes) Configuration for the OpenID Connect auth strategy. (see [below for nested schema](#nestedatt--openid_connect--config))
-- `datastores` (Attributes List) The Token Vault Datastore holding this entity's credential storage: the directory credentials
-are written to, and the encryption keys that seal them. Required when `token_vault` is set
-(on an auth strategy, when its credential manager is enabled), and the referenced Datastore
-must have type `token-vault`. Only one Datastore can be referenced.
+- `datastores` (Attributes List) The Datastores this auth strategy references. At most one datastore of each supported type
+can be specified (`token-vault` or `redis-ee`). A `token-vault` Datastore holds the credential
+storage and is required when `token_vault` is set.
 
 **Requires a minimum runtime version of `2.3`**. (see [below for nested schema](#nestedatt--openid_connect--datastores))
 - `display_name` (String) The display name for this auth strategy instance. Not Null
@@ -977,6 +992,9 @@ Default: false
 - `password_param_type` (List of String) Where to look for the username and password: - `header`: search the HTTP headers - `query`: search the URL's query string - `body`: search the HTTP request body. Default: ["body","header","query"]
 - `preserve_query_args` (Boolean) With this parameter, you can preserve request query arguments even when doing authorization code flow. Default: false
 - `principals` (Attributes) Configuration for Kong Identity principal hydration after token verification. (see [below for nested schema](#nestedatt--openid_connect--config--principals))
+- `principals_cache` (Attributes) Shared Redis cache for Kong Identity principal lookups.
+
+**Requires a minimum runtime version of `2.4`**. (see [below for nested schema](#nestedatt--openid_connect--config--principals_cache))
 - `proof_of_possession_auth_methods_validation` (Boolean) If set to true, only the auth_methods that are compatible with Proof of Possession (PoP) can be configured when PoP is enabled. If set to false, all auth_methods will be configurable and PoP checks will be silently skipped for those auth_methods that are not compatible with PoP. Default: true
 - `proof_of_possession_dpop` (String) Enable Demonstrating Proof-of-Possession (DPoP). If set to strict, all request are verified despite the presence of the DPoP key claim (cnf.jkt). If set to optional, only tokens bound with DPoP's key are verified with the proof. possible known values include one of ["off", "optional", "strict"]; Default: "off"
 - `proof_of_possession_mtls` (String) Enable mtls proof of possession. If set to strict, all tokens (from supported auth_methods: bearer, introspection, and session granted with bearer or introspection) are verified, if set to optional, only tokens that contain the certificate hash claim are verified. If the verification fails, the request will be rejected with 401. possible known values include one of ["off", "optional", "strict"]; Default: "off"
@@ -1217,6 +1235,14 @@ Optional:
 - `all_claims` (Boolean) Send the full set of verified token claims with the Kong Identity principal lookup. Default: false
 - `claims` (List of String) Send only the named token claims with the Kong Identity principal lookup. The claims are picked from the same source the principal claim is read from. Set all_claims to send every verified claim instead.
 
+
+
+<a id="nestedatt--openid_connect--config--principals_cache"></a>
+### Nested Schema for `openid_connect.config.principals_cache`
+
+Optional:
+
+- `pepper` (String) The secret key for the HMAC-SHA256 that names the entries in the shared principal cache.
 
 
 <a id="nestedatt--openid_connect--config--protected_resource_metadata"></a>

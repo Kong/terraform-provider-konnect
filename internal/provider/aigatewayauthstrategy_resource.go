@@ -194,6 +194,18 @@ func (r *AIGatewayAuthStrategyResource) Schema(ctx context.Context, req resource
 									},
 								},
 							},
+							"principals_cache": schema.SingleNestedAttribute{
+								Optional: true,
+								Attributes: map[string]schema.Attribute{
+									"pepper": schema.StringAttribute{
+										Optional:    true,
+										Description: `The secret key for the HMAC-SHA256 that names the entries in the shared principal cache.`,
+									},
+								},
+								MarkdownDescription: `Shared Redis cache for Kong Identity principal lookups.` + "\n" +
+									`` + "\n" +
+									`**Requires a minimum runtime version of ` + "`" + `2.4` + "`" + `**.`,
+							},
 							"realm": schema.StringAttribute{
 								Optional:    true,
 								Description: `When authentication fails the plugin sends ` + "`" + `WWW-Authenticate` + "`" + ` header with ` + "`" + `realm` + "`" + ` attribute value.`,
@@ -233,15 +245,14 @@ func (r *AIGatewayAuthStrategyResource) Schema(ctx context.Context, req resource
 								},
 							},
 						},
-						MarkdownDescription: `The Token Vault Datastore holding this entity's credential storage: the directory credentials` + "\n" +
-							`are written to, and the encryption keys that seal them. Required when ` + "`" + `token_vault` + "`" + ` is set` + "\n" +
-							`(on an auth strategy, when its credential manager is enabled), and the referenced Datastore` + "\n" +
-							`must have type ` + "`" + `token-vault` + "`" + `. Only one Datastore can be referenced.` + "\n" +
+						MarkdownDescription: `The Datastores this auth strategy references. At most one datastore of each supported type` + "\n" +
+							`can be specified (` + "`" + `token-vault` + "`" + ` or ` + "`" + `redis-ee` + "`" + `). A ` + "`" + `token-vault` + "`" + ` Datastore holds the credential` + "\n" +
+							`storage and is required when ` + "`" + `token_vault` + "`" + ` is set.` + "\n" +
 							`` + "\n" +
 							`**Requires a minimum runtime version of ` + "`" + `2.3` + "`" + `**.`,
 						Validators: []validator.List{
 							listvalidator.SizeAtLeast(1),
-							listvalidator.SizeAtMost(1),
+							listvalidator.SizeAtMost(2),
 						},
 					},
 					"display_name": schema.StringAttribute{
@@ -1448,6 +1459,18 @@ func (r *AIGatewayAuthStrategyResource) Schema(ctx context.Context, req resource
 								},
 								Description: `Configuration for Kong Identity principal hydration after token verification.`,
 							},
+							"principals_cache": schema.SingleNestedAttribute{
+								Optional: true,
+								Attributes: map[string]schema.Attribute{
+									"pepper": schema.StringAttribute{
+										Optional:    true,
+										Description: `The secret key for the HMAC-SHA256 that names the entries in the shared principal cache.`,
+									},
+								},
+								MarkdownDescription: `Shared Redis cache for Kong Identity principal lookups.` + "\n" +
+									`` + "\n" +
+									`**Requires a minimum runtime version of ` + "`" + `2.4` + "`" + `**.`,
+							},
 							"proof_of_possession_auth_methods_validation": schema.BoolAttribute{
 								Computed:    true,
 								Optional:    true,
@@ -2557,15 +2580,14 @@ func (r *AIGatewayAuthStrategyResource) Schema(ctx context.Context, req resource
 								},
 							},
 						},
-						MarkdownDescription: `The Token Vault Datastore holding this entity's credential storage: the directory credentials` + "\n" +
-							`are written to, and the encryption keys that seal them. Required when ` + "`" + `token_vault` + "`" + ` is set` + "\n" +
-							`(on an auth strategy, when its credential manager is enabled), and the referenced Datastore` + "\n" +
-							`must have type ` + "`" + `token-vault` + "`" + `. Only one Datastore can be referenced.` + "\n" +
+						MarkdownDescription: `The Datastores this auth strategy references. At most one datastore of each supported type` + "\n" +
+							`can be specified (` + "`" + `token-vault` + "`" + ` or ` + "`" + `redis-ee` + "`" + `). A ` + "`" + `token-vault` + "`" + ` Datastore holds the credential` + "\n" +
+							`storage and is required when ` + "`" + `token_vault` + "`" + ` is set.` + "\n" +
 							`` + "\n" +
 							`**Requires a minimum runtime version of ` + "`" + `2.3` + "`" + `**.`,
 						Validators: []validator.List{
 							listvalidator.SizeAtLeast(1),
-							listvalidator.SizeAtMost(1),
+							listvalidator.SizeAtMost(2),
 						},
 					},
 					"display_name": schema.StringAttribute{

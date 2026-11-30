@@ -17,10 +17,15 @@ func (r *AIGatewayAuthStrategyResourceModel) RefreshFromSharedAIGatewayAuthStrat
 
 	if resp != nil {
 		if resp.AIGatewayAuthStrategyKeyAuthResponse != nil {
+			keyAuthPriorData := r.KeyAuth
 			r.KeyAuth = &tfTypes.AIGatewayAuthStrategyKeyAuth{}
 			if resp.AIGatewayAuthStrategyKeyAuthResponse.Config == nil {
 				r.KeyAuth.Config = nil
 			} else {
+				var configPriorData *tfTypes.AIGatewayAuthStrategyKeyAuthConfig
+				if keyAuthPriorData != nil {
+					configPriorData = keyAuthPriorData.Config
+				}
 				r.KeyAuth.Config = &tfTypes.AIGatewayAuthStrategyKeyAuthConfig{}
 				r.KeyAuth.Config.Anonymous = types.StringPointerValue(resp.AIGatewayAuthStrategyKeyAuthResponse.Config.Anonymous)
 				r.KeyAuth.Config.HideCredentials = types.BoolPointerValue(resp.AIGatewayAuthStrategyKeyAuthResponse.Config.HideCredentials)
@@ -57,6 +62,18 @@ func (r *AIGatewayAuthStrategyResourceModel) RefreshFromSharedAIGatewayAuthStrat
 					r.KeyAuth.Config.Principals.Directory = types.StringPointerValue(resp.AIGatewayAuthStrategyKeyAuthResponse.Config.Principals.Directory)
 					r.KeyAuth.Config.Principals.Enabled = types.BoolPointerValue(resp.AIGatewayAuthStrategyKeyAuthResponse.Config.Principals.Enabled)
 					r.KeyAuth.Config.Principals.ErrorOnMiss = types.BoolPointerValue(resp.AIGatewayAuthStrategyKeyAuthResponse.Config.Principals.ErrorOnMiss)
+				}
+				if resp.AIGatewayAuthStrategyKeyAuthResponse.Config.PrincipalsCache == nil {
+					r.KeyAuth.Config.PrincipalsCache = nil
+				} else {
+					var principalsCachePriorData *tfTypes.PrincipalsCache
+					if configPriorData != nil {
+						principalsCachePriorData = configPriorData.PrincipalsCache
+					}
+					r.KeyAuth.Config.PrincipalsCache = &tfTypes.PrincipalsCache{}
+					if principalsCachePriorData != nil {
+						r.KeyAuth.Config.PrincipalsCache.Pepper = principalsCachePriorData.Pepper
+					}
 				}
 				r.KeyAuth.Config.Realm = types.StringPointerValue(resp.AIGatewayAuthStrategyKeyAuthResponse.Config.Realm)
 				r.KeyAuth.Config.RunOnPreflight = types.BoolPointerValue(resp.AIGatewayAuthStrategyKeyAuthResponse.Config.RunOnPreflight)
@@ -103,9 +120,9 @@ func (r *AIGatewayAuthStrategyResourceModel) RefreshFromSharedAIGatewayAuthStrat
 			if resp.AIGatewayAuthStrategyOpenIDConnectResponse.Config == nil {
 				r.OpenidConnect.Config = nil
 			} else {
-				var configPriorData *tfTypes.AIGatewayAuthStrategyOpenIDConnectConfig
+				var configPriorData1 *tfTypes.AIGatewayAuthStrategyOpenIDConnectConfig
 				if openidConnectPriorData != nil {
-					configPriorData = openidConnectPriorData.Config
+					configPriorData1 = openidConnectPriorData.Config
 				}
 				r.OpenidConnect.Config = &tfTypes.AIGatewayAuthStrategyOpenIDConnectConfig{}
 				r.OpenidConnect.Config.Anonymous = types.StringPointerValue(resp.AIGatewayAuthStrategyOpenIDConnectResponse.Config.Anonymous)
@@ -700,6 +717,18 @@ func (r *AIGatewayAuthStrategyResourceModel) RefreshFromSharedAIGatewayAuthStrat
 						r.OpenidConnect.Config.Principals.PrincipalClaim = nil
 					}
 				}
+				if resp.AIGatewayAuthStrategyOpenIDConnectResponse.Config.PrincipalsCache == nil {
+					r.OpenidConnect.Config.PrincipalsCache = nil
+				} else {
+					var principalsCachePriorData1 *tfTypes.PrincipalsCache
+					if configPriorData1 != nil {
+						principalsCachePriorData1 = configPriorData1.PrincipalsCache
+					}
+					r.OpenidConnect.Config.PrincipalsCache = &tfTypes.PrincipalsCache{}
+					if principalsCachePriorData1 != nil {
+						r.OpenidConnect.Config.PrincipalsCache.Pepper = principalsCachePriorData1.Pepper
+					}
+				}
 				r.OpenidConnect.Config.ProofOfPossessionAuthMethodsValidation = types.BoolPointerValue(resp.AIGatewayAuthStrategyOpenIDConnectResponse.Config.ProofOfPossessionAuthMethodsValidation)
 				if resp.AIGatewayAuthStrategyOpenIDConnectResponse.Config.ProofOfPossessionDpop != nil {
 					r.OpenidConnect.Config.ProofOfPossessionDpop = types.StringValue(string(*resp.AIGatewayAuthStrategyOpenIDConnectResponse.Config.ProofOfPossessionDpop))
@@ -1282,10 +1311,10 @@ func (r *AIGatewayAuthStrategyResourceModel) RefreshFromSharedAIGatewayAuthStrat
 				r.OpenidConnect.Config.VerifyNonce = types.BoolPointerValue(resp.AIGatewayAuthStrategyOpenIDConnectResponse.Config.VerifyNonce)
 				r.OpenidConnect.Config.VerifyParameters = types.BoolPointerValue(resp.AIGatewayAuthStrategyOpenIDConnectResponse.Config.VerifyParameters)
 				r.OpenidConnect.Config.VerifySignature = types.BoolPointerValue(resp.AIGatewayAuthStrategyOpenIDConnectResponse.Config.VerifySignature)
-				if configPriorData != nil {
-					r.OpenidConnect.Config.ClientSecret = configPriorData.ClientSecret
-					r.OpenidConnect.Config.HTTPProxyAuthorization = configPriorData.HTTPProxyAuthorization
-					r.OpenidConnect.Config.HTTPSProxyAuthorization = configPriorData.HTTPSProxyAuthorization
+				if configPriorData1 != nil {
+					r.OpenidConnect.Config.ClientSecret = configPriorData1.ClientSecret
+					r.OpenidConnect.Config.HTTPProxyAuthorization = configPriorData1.HTTPProxyAuthorization
+					r.OpenidConnect.Config.HTTPSProxyAuthorization = configPriorData1.HTTPSProxyAuthorization
 				}
 			}
 			r.OpenidConnect.CreatedAt = types.StringValue(typeconvert.TimeToString(resp.AIGatewayAuthStrategyOpenIDConnectResponse.CreatedAt))
@@ -1567,6 +1596,18 @@ func (r *AIGatewayAuthStrategyResourceModel) ToSharedCreateAIGatewayAuthStrategy
 			} else {
 				runOnPreflight = nil
 			}
+			var principalsCache *shared.PrincipalsCache
+			if r.KeyAuth.Config.PrincipalsCache != nil {
+				pepper := new(string)
+				if !r.KeyAuth.Config.PrincipalsCache.Pepper.IsUnknown() && !r.KeyAuth.Config.PrincipalsCache.Pepper.IsNull() {
+					*pepper = r.KeyAuth.Config.PrincipalsCache.Pepper.ValueString()
+				} else {
+					pepper = nil
+				}
+				principalsCache = &shared.PrincipalsCache{
+					Pepper: pepper,
+				}
+			}
 			config = &shared.AIGatewayAuthStrategyKeyAuthConfig{
 				HideCredentials: hideCredentials,
 				IdentityRealms:  identityRealms,
@@ -1577,6 +1618,7 @@ func (r *AIGatewayAuthStrategyResourceModel) ToSharedCreateAIGatewayAuthStrategy
 				Principals:      principals,
 				Realm:           realm,
 				RunOnPreflight:  runOnPreflight,
+				PrincipalsCache: principalsCache,
 			}
 		}
 		aiGatewayAuthStrategyKeyAuth = &shared.AIGatewayAuthStrategyKeyAuth{
@@ -4134,6 +4176,18 @@ func (r *AIGatewayAuthStrategyResourceModel) ToSharedCreateAIGatewayAuthStrategy
 			for credentialClaimIndex := range r.OpenidConnect.Config.CredentialClaim {
 				credentialClaim = append(credentialClaim, r.OpenidConnect.Config.CredentialClaim[credentialClaimIndex].ValueString())
 			}
+			var principalsCache1 *shared.AIGatewayAuthStrategyOpenIDConnectPrincipalsCache
+			if r.OpenidConnect.Config.PrincipalsCache != nil {
+				pepper1 := new(string)
+				if !r.OpenidConnect.Config.PrincipalsCache.Pepper.IsUnknown() && !r.OpenidConnect.Config.PrincipalsCache.Pepper.IsNull() {
+					*pepper1 = r.OpenidConnect.Config.PrincipalsCache.Pepper.ValueString()
+				} else {
+					pepper1 = nil
+				}
+				principalsCache1 = &shared.AIGatewayAuthStrategyOpenIDConnectPrincipalsCache{
+					Pepper: pepper1,
+				}
+			}
 			config1 = &shared.AIGatewayAuthStrategyOpenIDConnectConfig{
 				Anonymous:                              anonymous,
 				Audience:                               audience,
@@ -4369,6 +4423,7 @@ func (r *AIGatewayAuthStrategyResourceModel) ToSharedCreateAIGatewayAuthStrategy
 				VerifyParameters:                   verifyParameters,
 				VerifySignature:                    verifySignature1,
 				CredentialClaim:                    credentialClaim,
+				PrincipalsCache:                    principalsCache1,
 			}
 		}
 		aiGatewayAuthStrategyOpenIDConnect = &shared.AIGatewayAuthStrategyOpenIDConnect{
@@ -4525,6 +4580,18 @@ func (r *AIGatewayAuthStrategyResourceModel) ToSharedUpdateAIGatewayAuthStrategy
 			} else {
 				runOnPreflight = nil
 			}
+			var principalsCache *shared.PrincipalsCache
+			if r.KeyAuth.Config.PrincipalsCache != nil {
+				pepper := new(string)
+				if !r.KeyAuth.Config.PrincipalsCache.Pepper.IsUnknown() && !r.KeyAuth.Config.PrincipalsCache.Pepper.IsNull() {
+					*pepper = r.KeyAuth.Config.PrincipalsCache.Pepper.ValueString()
+				} else {
+					pepper = nil
+				}
+				principalsCache = &shared.PrincipalsCache{
+					Pepper: pepper,
+				}
+			}
 			config = &shared.AIGatewayAuthStrategyKeyAuthConfig{
 				HideCredentials: hideCredentials,
 				IdentityRealms:  identityRealms,
@@ -4535,6 +4602,7 @@ func (r *AIGatewayAuthStrategyResourceModel) ToSharedUpdateAIGatewayAuthStrategy
 				Principals:      principals,
 				Realm:           realm,
 				RunOnPreflight:  runOnPreflight,
+				PrincipalsCache: principalsCache,
 			}
 		}
 		aiGatewayAuthStrategyKeyAuth = &shared.AIGatewayAuthStrategyKeyAuth{
@@ -7092,6 +7160,18 @@ func (r *AIGatewayAuthStrategyResourceModel) ToSharedUpdateAIGatewayAuthStrategy
 			for credentialClaimIndex := range r.OpenidConnect.Config.CredentialClaim {
 				credentialClaim = append(credentialClaim, r.OpenidConnect.Config.CredentialClaim[credentialClaimIndex].ValueString())
 			}
+			var principalsCache1 *shared.AIGatewayAuthStrategyOpenIDConnectPrincipalsCache
+			if r.OpenidConnect.Config.PrincipalsCache != nil {
+				pepper1 := new(string)
+				if !r.OpenidConnect.Config.PrincipalsCache.Pepper.IsUnknown() && !r.OpenidConnect.Config.PrincipalsCache.Pepper.IsNull() {
+					*pepper1 = r.OpenidConnect.Config.PrincipalsCache.Pepper.ValueString()
+				} else {
+					pepper1 = nil
+				}
+				principalsCache1 = &shared.AIGatewayAuthStrategyOpenIDConnectPrincipalsCache{
+					Pepper: pepper1,
+				}
+			}
 			config1 = &shared.AIGatewayAuthStrategyOpenIDConnectConfig{
 				Anonymous:                              anonymous,
 				Audience:                               audience,
@@ -7327,6 +7407,7 @@ func (r *AIGatewayAuthStrategyResourceModel) ToSharedUpdateAIGatewayAuthStrategy
 				VerifyParameters:                   verifyParameters,
 				VerifySignature:                    verifySignature1,
 				CredentialClaim:                    credentialClaim,
+				PrincipalsCache:                    principalsCache1,
 			}
 		}
 		aiGatewayAuthStrategyOpenIDConnect = &shared.AIGatewayAuthStrategyOpenIDConnect{
