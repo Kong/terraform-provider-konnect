@@ -6,78 +6,12 @@ import (
 	"github.com/kong/terraform-provider-konnect/v3/internal/sdk/internal/utils"
 )
 
-// AIGatewayModelBalancerLeastConnectionsConfigFailoverCriteria - **`http_400` requires a minimum runtime version of `2.3`**.
-//
-// **`http_401` requires a minimum runtime version of `2.3`**.
-//
-// **`http_402` requires a minimum runtime version of `2.3`**.
-//
-// **`http_405` requires a minimum runtime version of `2.3`**.
-//
-// **`http_408` requires a minimum runtime version of `2.3`**.
-//
-// **`http_409` requires a minimum runtime version of `2.3`**.
-//
-// **`http_413` requires a minimum runtime version of `2.3`**.
-//
-// **`http_415` requires a minimum runtime version of `2.3`**.
-//
-// **`http_422` requires a minimum runtime version of `2.3`**.
-//
-// **`http_522` requires a minimum runtime version of `2.3`**.
-//
-// **`http_529` requires a minimum runtime version of `2.3`**.
-//
-// **`http_5xx` requires a minimum runtime version of `2.3`**.
-type AIGatewayModelBalancerLeastConnectionsConfigFailoverCriteria string
-
-const (
-	AIGatewayModelBalancerLeastConnectionsConfigFailoverCriteriaError         AIGatewayModelBalancerLeastConnectionsConfigFailoverCriteria = "error"
-	AIGatewayModelBalancerLeastConnectionsConfigFailoverCriteriaHttp400       AIGatewayModelBalancerLeastConnectionsConfigFailoverCriteria = "http_400"
-	AIGatewayModelBalancerLeastConnectionsConfigFailoverCriteriaHttp401       AIGatewayModelBalancerLeastConnectionsConfigFailoverCriteria = "http_401"
-	AIGatewayModelBalancerLeastConnectionsConfigFailoverCriteriaHttp402       AIGatewayModelBalancerLeastConnectionsConfigFailoverCriteria = "http_402"
-	AIGatewayModelBalancerLeastConnectionsConfigFailoverCriteriaHttp403       AIGatewayModelBalancerLeastConnectionsConfigFailoverCriteria = "http_403"
-	AIGatewayModelBalancerLeastConnectionsConfigFailoverCriteriaHttp404       AIGatewayModelBalancerLeastConnectionsConfigFailoverCriteria = "http_404"
-	AIGatewayModelBalancerLeastConnectionsConfigFailoverCriteriaHttp405       AIGatewayModelBalancerLeastConnectionsConfigFailoverCriteria = "http_405"
-	AIGatewayModelBalancerLeastConnectionsConfigFailoverCriteriaHttp408       AIGatewayModelBalancerLeastConnectionsConfigFailoverCriteria = "http_408"
-	AIGatewayModelBalancerLeastConnectionsConfigFailoverCriteriaHttp409       AIGatewayModelBalancerLeastConnectionsConfigFailoverCriteria = "http_409"
-	AIGatewayModelBalancerLeastConnectionsConfigFailoverCriteriaHttp413       AIGatewayModelBalancerLeastConnectionsConfigFailoverCriteria = "http_413"
-	AIGatewayModelBalancerLeastConnectionsConfigFailoverCriteriaHttp415       AIGatewayModelBalancerLeastConnectionsConfigFailoverCriteria = "http_415"
-	AIGatewayModelBalancerLeastConnectionsConfigFailoverCriteriaHttp422       AIGatewayModelBalancerLeastConnectionsConfigFailoverCriteria = "http_422"
-	AIGatewayModelBalancerLeastConnectionsConfigFailoverCriteriaHttp429       AIGatewayModelBalancerLeastConnectionsConfigFailoverCriteria = "http_429"
-	AIGatewayModelBalancerLeastConnectionsConfigFailoverCriteriaHttp500       AIGatewayModelBalancerLeastConnectionsConfigFailoverCriteria = "http_500"
-	AIGatewayModelBalancerLeastConnectionsConfigFailoverCriteriaHttp502       AIGatewayModelBalancerLeastConnectionsConfigFailoverCriteria = "http_502"
-	AIGatewayModelBalancerLeastConnectionsConfigFailoverCriteriaHttp503       AIGatewayModelBalancerLeastConnectionsConfigFailoverCriteria = "http_503"
-	AIGatewayModelBalancerLeastConnectionsConfigFailoverCriteriaHttp504       AIGatewayModelBalancerLeastConnectionsConfigFailoverCriteria = "http_504"
-	AIGatewayModelBalancerLeastConnectionsConfigFailoverCriteriaHttp522       AIGatewayModelBalancerLeastConnectionsConfigFailoverCriteria = "http_522"
-	AIGatewayModelBalancerLeastConnectionsConfigFailoverCriteriaHttp529       AIGatewayModelBalancerLeastConnectionsConfigFailoverCriteria = "http_529"
-	AIGatewayModelBalancerLeastConnectionsConfigFailoverCriteriaHttp5xx       AIGatewayModelBalancerLeastConnectionsConfigFailoverCriteria = "http_5xx"
-	AIGatewayModelBalancerLeastConnectionsConfigFailoverCriteriaInvalidHeader AIGatewayModelBalancerLeastConnectionsConfigFailoverCriteria = "invalid_header"
-	AIGatewayModelBalancerLeastConnectionsConfigFailoverCriteriaNonIdempotent AIGatewayModelBalancerLeastConnectionsConfigFailoverCriteria = "non_idempotent"
-	AIGatewayModelBalancerLeastConnectionsConfigFailoverCriteriaTimeout       AIGatewayModelBalancerLeastConnectionsConfigFailoverCriteria = "timeout"
-)
-
-func (e AIGatewayModelBalancerLeastConnectionsConfigFailoverCriteria) ToPointer() *AIGatewayModelBalancerLeastConnectionsConfigFailoverCriteria {
-	return &e
-}
-
-// IsExact returns true if the value matches a known enum value, false otherwise.
-func (e *AIGatewayModelBalancerLeastConnectionsConfigFailoverCriteria) IsExact() bool {
-	if e != nil {
-		switch *e {
-		case "error", "http_400", "http_401", "http_402", "http_403", "http_404", "http_405", "http_408", "http_409", "http_413", "http_415", "http_422", "http_429", "http_500", "http_502", "http_503", "http_504", "http_522", "http_529", "http_5xx", "invalid_header", "non_idempotent", "timeout":
-			return true
-		}
-	}
-	return false
-}
-
 type AIGatewayModelBalancerLeastConnectionsConfig struct {
 	ConnectTimeout *int64 `default:"60000" json:"connect_timeout"`
 	// The period of time (in milliseconds) the target will be considered unavailable after the number of unsuccessful attempts reaches `max_fails`.
 	FailTimeout *int64 `default:"10000" json:"fail_timeout"`
 	// Specifies in which cases an upstream response should be failover to the next target. Each option in the array is equivalent to the function of https://nginx.org/en/docs/http/ngx_http_proxy_module.html#proxy_next_upstream
-	FailoverCriteria []AIGatewayModelBalancerLeastConnectionsConfigFailoverCriteria `json:"failover_criteria,omitempty"`
+	FailoverCriteria []AIGatewayFailoverCriteria `json:"failover_criteria,omitempty"`
 	// Number of unsuccessful attempts to communicate with a target that should occur in the duration defined by `fail_timeout` before the target is considered unavailable. The zero value disables the circuit breaker. What is considered an unsuccessful attempt is defined by `failover_criteria`. Note the cases of `error`, `timeout` and `invalid_header` are always considered unsuccessful attempts, while the cases of `http_403` and `http_404` are never considered unsuccessful attempts.
 	MaxFails    *int64 `default:"0" json:"max_fails"`
 	ReadTimeout *int64 `default:"60000" json:"read_timeout"`
@@ -115,7 +49,7 @@ func (a *AIGatewayModelBalancerLeastConnectionsConfig) GetFailTimeout() *int64 {
 	return a.FailTimeout
 }
 
-func (a *AIGatewayModelBalancerLeastConnectionsConfig) GetFailoverCriteria() []AIGatewayModelBalancerLeastConnectionsConfigFailoverCriteria {
+func (a *AIGatewayModelBalancerLeastConnectionsConfig) GetFailoverCriteria() []AIGatewayFailoverCriteria {
 	if a == nil {
 		return nil
 	}

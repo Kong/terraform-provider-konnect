@@ -6,7 +6,7 @@ import (
 	"github.com/hashicorp/terraform-plugin-framework/types"
 )
 
-type Balancer struct {
+type AiProxyAdvancedPluginBalancer struct {
 	Algorithm           types.String   `tfsdk:"algorithm"`
 	ConnectTimeout      types.Int64    `tfsdk:"connect_timeout"`
 	FailTimeout         types.Int64    `tfsdk:"fail_timeout"`

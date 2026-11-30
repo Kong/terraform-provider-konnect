@@ -135,6 +135,7 @@ type AIGatewayAuthStrategyOpenIDConnectConfig struct {
 	PasswordParamType                            []types.String                                `tfsdk:"password_param_type"`
 	PreserveQueryArgs                            types.Bool                                    `tfsdk:"preserve_query_args"`
 	Principals                                   *AIGatewayAuthStrategyOpenIDConnectPrincipals `tfsdk:"principals"`
+	PrincipalsCache                              *PrincipalsCache                              `tfsdk:"principals_cache"`
 	ProofOfPossessionAuthMethodsValidation       types.Bool                                    `tfsdk:"proof_of_possession_auth_methods_validation"`
 	ProofOfPossessionDpop                        types.String                                  `tfsdk:"proof_of_possession_dpop"`
 	ProofOfPossessionMtls                        types.String                                  `tfsdk:"proof_of_possession_mtls"`

@@ -2,6 +2,6 @@
 
 package types
 
-type AIGatewayUpstreamConfig struct {
+type AIGatewayMCPServerUpstreamConfig struct {
 	Auth *Auth `tfsdk:"auth"`
 }

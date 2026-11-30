@@ -208,6 +208,13 @@ func (r *AIGatewayMCPServerResourceModel) RefreshFromSharedAIGatewayMCPServer(ct
 			} else {
 				r.ConversionListener.Config.AllowedVersions = nil
 			}
+			if resp.AIGatewayMCPServerConversionListenerResponse.Config.Balancer == nil {
+				r.ConversionListener.Config.Balancer = nil
+			} else {
+				r.ConversionListener.Config.Balancer = &tfTypes.CreateAIGatewayAgentRequestBalancer{}
+				r.ConversionListener.Config.Balancer.Algorithm = types.StringValue(string(resp.AIGatewayMCPServerConversionListenerResponse.Config.Balancer.Algorithm))
+				r.ConversionListener.Config.Balancer.HashOnHeader = types.StringPointerValue(resp.AIGatewayMCPServerConversionListenerResponse.Config.Balancer.HashOnHeader)
+			}
 			r.ConversionListener.Config.CaCertificates = make([]types.String, 0, len(resp.AIGatewayMCPServerConversionListenerResponse.Config.CaCertificates))
 			for _, v := range resp.AIGatewayMCPServerConversionListenerResponse.Config.CaCertificates {
 				r.ConversionListener.Config.CaCertificates = append(r.ConversionListener.Config.CaCertificates, types.StringValue(v))
@@ -251,6 +258,12 @@ func (r *AIGatewayMCPServerResourceModel) RefreshFromSharedAIGatewayMCPServer(ct
 				r.ConversionListener.Config.Logging.Payloads = types.BoolPointerValue(resp.AIGatewayMCPServerConversionListenerResponse.Config.Logging.Payloads)
 			}
 			r.ConversionListener.Config.MaxRequestBodySize = types.Int64PointerValue(resp.AIGatewayMCPServerConversionListenerResponse.Config.MaxRequestBodySize)
+			r.ConversionListener.Config.Path = types.StringPointerValue(resp.AIGatewayMCPServerConversionListenerResponse.Config.Path)
+			if resp.AIGatewayMCPServerConversionListenerResponse.Config.Protocol != nil {
+				r.ConversionListener.Config.Protocol = types.StringValue(string(*resp.AIGatewayMCPServerConversionListenerResponse.Config.Protocol))
+			} else {
+				r.ConversionListener.Config.Protocol = types.StringNull()
+			}
 			r.ConversionListener.Config.Route = &tfTypes.AIGatewayRouteConfig{}
 			if len(resp.AIGatewayMCPServerConversionListenerResponse.Config.Route.Headers) > 0 {
 				r.ConversionListener.Config.Route.Headers = make(map[string]jsontypes.Normalized, len(resp.AIGatewayMCPServerConversionListenerResponse.Config.Route.Headers))
@@ -442,14 +455,29 @@ func (r *AIGatewayMCPServerResourceModel) RefreshFromSharedAIGatewayMCPServer(ct
 				}
 				r.ConversionListener.Config.Server.Timeout = types.Int64PointerValue(resp.AIGatewayMCPServerConversionListenerResponse.Config.Server.Timeout)
 			}
+			if resp.AIGatewayMCPServerConversionListenerResponse.Config.Targets != nil {
+				r.ConversionListener.Config.Targets = []tfTypes.AIGatewayUpstreamTarget{}
+
+				for _, targetsItem := range resp.AIGatewayMCPServerConversionListenerResponse.Config.Targets {
+					var targets tfTypes.AIGatewayUpstreamTarget
+
+					targets.Address = types.StringValue(targetsItem.Address)
+					targets.Failover = types.BoolPointerValue(targetsItem.Failover)
+					targets.Weight = types.Int64PointerValue(targetsItem.Weight)
+
+					r.ConversionListener.Config.Targets = append(r.ConversionListener.Config.Targets, targets)
+				}
+			} else {
+				r.ConversionListener.Config.Targets = nil
+			}
 			if resp.AIGatewayMCPServerConversionListenerResponse.Config.Upstream == nil {
 				r.ConversionListener.Config.Upstream = nil
 			} else {
-				var upstreamPriorData *tfTypes.AIGatewayUpstreamConfig
+				var upstreamPriorData *tfTypes.AIGatewayMCPServerUpstreamConfig
 				if configPriorData != nil {
 					upstreamPriorData = configPriorData.Upstream
 				}
-				r.ConversionListener.Config.Upstream = &tfTypes.AIGatewayUpstreamConfig{}
+				r.ConversionListener.Config.Upstream = &tfTypes.AIGatewayMCPServerUpstreamConfig{}
 				if resp.AIGatewayMCPServerConversionListenerResponse.Config.Upstream.Auth != nil {
 					authPriorData := upstreamPriorData.Auth
 					r.ConversionListener.Config.Upstream.Auth = &tfTypes.Auth{}
@@ -831,6 +859,13 @@ func (r *AIGatewayMCPServerResourceModel) RefreshFromSharedAIGatewayMCPServer(ct
 				configPriorData1 = conversionOnlyPriorData.Config
 			}
 			r.ConversionOnly.Config = &tfTypes.AIGatewayMCPServerWithUpstreamNoProxyConfigNoServerConfig{}
+			if resp.AIGatewayMCPServerConversionOnlyResponse.Config.Balancer == nil {
+				r.ConversionOnly.Config.Balancer = nil
+			} else {
+				r.ConversionOnly.Config.Balancer = &tfTypes.CreateAIGatewayAgentRequestBalancer{}
+				r.ConversionOnly.Config.Balancer.Algorithm = types.StringValue(string(resp.AIGatewayMCPServerConversionOnlyResponse.Config.Balancer.Algorithm))
+				r.ConversionOnly.Config.Balancer.HashOnHeader = types.StringPointerValue(resp.AIGatewayMCPServerConversionOnlyResponse.Config.Balancer.HashOnHeader)
+			}
 			r.ConversionOnly.Config.CaCertificates = make([]types.String, 0, len(resp.AIGatewayMCPServerConversionOnlyResponse.Config.CaCertificates))
 			for _, v := range resp.AIGatewayMCPServerConversionOnlyResponse.Config.CaCertificates {
 				r.ConversionOnly.Config.CaCertificates = append(r.ConversionOnly.Config.CaCertificates, types.StringValue(v))
@@ -847,6 +882,12 @@ func (r *AIGatewayMCPServerResourceModel) RefreshFromSharedAIGatewayMCPServer(ct
 				r.ConversionOnly.Config.Logging.Payloads = types.BoolPointerValue(resp.AIGatewayMCPServerConversionOnlyResponse.Config.Logging.Payloads)
 			}
 			r.ConversionOnly.Config.MaxRequestBodySize = types.Int64PointerValue(resp.AIGatewayMCPServerConversionOnlyResponse.Config.MaxRequestBodySize)
+			r.ConversionOnly.Config.Path = types.StringPointerValue(resp.AIGatewayMCPServerConversionOnlyResponse.Config.Path)
+			if resp.AIGatewayMCPServerConversionOnlyResponse.Config.Protocol != nil {
+				r.ConversionOnly.Config.Protocol = types.StringValue(string(*resp.AIGatewayMCPServerConversionOnlyResponse.Config.Protocol))
+			} else {
+				r.ConversionOnly.Config.Protocol = types.StringNull()
+			}
 			if resp.AIGatewayMCPServerConversionOnlyResponse.Config.Route == nil {
 				r.ConversionOnly.Config.Route = nil
 			} else {
@@ -885,14 +926,29 @@ func (r *AIGatewayMCPServerResourceModel) RefreshFromSharedAIGatewayMCPServer(ct
 					r.ConversionOnly.Config.Route.Tags = append(r.ConversionOnly.Config.Route.Tags, types.StringValue(v))
 				}
 			}
+			if resp.AIGatewayMCPServerConversionOnlyResponse.Config.Targets != nil {
+				r.ConversionOnly.Config.Targets = []tfTypes.AIGatewayUpstreamTarget{}
+
+				for _, targetsItem1 := range resp.AIGatewayMCPServerConversionOnlyResponse.Config.Targets {
+					var targets1 tfTypes.AIGatewayUpstreamTarget
+
+					targets1.Address = types.StringValue(targetsItem1.Address)
+					targets1.Failover = types.BoolPointerValue(targetsItem1.Failover)
+					targets1.Weight = types.Int64PointerValue(targetsItem1.Weight)
+
+					r.ConversionOnly.Config.Targets = append(r.ConversionOnly.Config.Targets, targets1)
+				}
+			} else {
+				r.ConversionOnly.Config.Targets = nil
+			}
 			if resp.AIGatewayMCPServerConversionOnlyResponse.Config.Upstream == nil {
 				r.ConversionOnly.Config.Upstream = nil
 			} else {
-				var upstreamPriorData1 *tfTypes.AIGatewayUpstreamConfig
+				var upstreamPriorData1 *tfTypes.AIGatewayMCPServerUpstreamConfig
 				if configPriorData1 != nil {
 					upstreamPriorData1 = configPriorData1.Upstream
 				}
-				r.ConversionOnly.Config.Upstream = &tfTypes.AIGatewayUpstreamConfig{}
+				r.ConversionOnly.Config.Upstream = &tfTypes.AIGatewayMCPServerUpstreamConfig{}
 				if resp.AIGatewayMCPServerConversionOnlyResponse.Config.Upstream.Auth != nil {
 					authPriorData1 := upstreamPriorData1.Auth
 					r.ConversionOnly.Config.Upstream.Auth = &tfTypes.Auth{}
@@ -2080,6 +2136,13 @@ func (r *AIGatewayMCPServerResourceModel) RefreshFromSharedAIGatewayMCPServer(ct
 				configPriorData3 = passthroughListenerPriorData.Config
 			}
 			r.PassthroughListener.Config = &tfTypes.AIGatewayMCPServerWithUpstreamConfig{}
+			if resp.AIGatewayMCPServerPassthroughListenerResponse.Config.Balancer == nil {
+				r.PassthroughListener.Config.Balancer = nil
+			} else {
+				r.PassthroughListener.Config.Balancer = &tfTypes.CreateAIGatewayAgentRequestBalancer{}
+				r.PassthroughListener.Config.Balancer.Algorithm = types.StringValue(string(resp.AIGatewayMCPServerPassthroughListenerResponse.Config.Balancer.Algorithm))
+				r.PassthroughListener.Config.Balancer.HashOnHeader = types.StringPointerValue(resp.AIGatewayMCPServerPassthroughListenerResponse.Config.Balancer.HashOnHeader)
+			}
 			r.PassthroughListener.Config.CaCertificates = make([]types.String, 0, len(resp.AIGatewayMCPServerPassthroughListenerResponse.Config.CaCertificates))
 			for _, v := range resp.AIGatewayMCPServerPassthroughListenerResponse.Config.CaCertificates {
 				r.PassthroughListener.Config.CaCertificates = append(r.PassthroughListener.Config.CaCertificates, types.StringValue(v))
@@ -2096,6 +2159,12 @@ func (r *AIGatewayMCPServerResourceModel) RefreshFromSharedAIGatewayMCPServer(ct
 				r.PassthroughListener.Config.Logging.Payloads = types.BoolPointerValue(resp.AIGatewayMCPServerPassthroughListenerResponse.Config.Logging.Payloads)
 			}
 			r.PassthroughListener.Config.MaxRequestBodySize = types.Int64PointerValue(resp.AIGatewayMCPServerPassthroughListenerResponse.Config.MaxRequestBodySize)
+			r.PassthroughListener.Config.Path = types.StringPointerValue(resp.AIGatewayMCPServerPassthroughListenerResponse.Config.Path)
+			if resp.AIGatewayMCPServerPassthroughListenerResponse.Config.Protocol != nil {
+				r.PassthroughListener.Config.Protocol = types.StringValue(string(*resp.AIGatewayMCPServerPassthroughListenerResponse.Config.Protocol))
+			} else {
+				r.PassthroughListener.Config.Protocol = types.StringNull()
+			}
 			if resp.AIGatewayMCPServerPassthroughListenerResponse.Config.Proxy == nil {
 				r.PassthroughListener.Config.Proxy = nil
 			} else {
@@ -2329,14 +2398,29 @@ func (r *AIGatewayMCPServerResourceModel) RefreshFromSharedAIGatewayMCPServer(ct
 				}
 				r.PassthroughListener.Config.Server.Timeout = types.Int64PointerValue(resp.AIGatewayMCPServerPassthroughListenerResponse.Config.Server.Timeout)
 			}
+			if resp.AIGatewayMCPServerPassthroughListenerResponse.Config.Targets != nil {
+				r.PassthroughListener.Config.Targets = []tfTypes.AIGatewayUpstreamTarget{}
+
+				for _, targetsItem2 := range resp.AIGatewayMCPServerPassthroughListenerResponse.Config.Targets {
+					var targets2 tfTypes.AIGatewayUpstreamTarget
+
+					targets2.Address = types.StringValue(targetsItem2.Address)
+					targets2.Failover = types.BoolPointerValue(targetsItem2.Failover)
+					targets2.Weight = types.Int64PointerValue(targetsItem2.Weight)
+
+					r.PassthroughListener.Config.Targets = append(r.PassthroughListener.Config.Targets, targets2)
+				}
+			} else {
+				r.PassthroughListener.Config.Targets = nil
+			}
 			if resp.AIGatewayMCPServerPassthroughListenerResponse.Config.Upstream == nil {
 				r.PassthroughListener.Config.Upstream = nil
 			} else {
-				var upstreamPriorData2 *tfTypes.AIGatewayUpstreamConfig
+				var upstreamPriorData2 *tfTypes.AIGatewayMCPServerUpstreamConfig
 				if configPriorData3 != nil {
 					upstreamPriorData2 = configPriorData3.Upstream
 				}
-				r.PassthroughListener.Config.Upstream = &tfTypes.AIGatewayUpstreamConfig{}
+				r.PassthroughListener.Config.Upstream = &tfTypes.AIGatewayMCPServerUpstreamConfig{}
 				if resp.AIGatewayMCPServerPassthroughListenerResponse.Config.Upstream.Auth != nil {
 					authPriorData3 := upstreamPriorData2.Auth
 					r.PassthroughListener.Config.Upstream.Auth = &tfTypes.Auth{}
@@ -2652,6 +2736,13 @@ func (r *AIGatewayMCPServerResourceModel) RefreshFromSharedAIGatewayMCPServer(ct
 				configPriorData4 = upstreamServerPriorData.Config
 			}
 			r.UpstreamServer.Config = &tfTypes.AIGatewayMCPServerUpstreamServerConfig{}
+			if resp.AIGatewayMCPServerUpstreamServerResponse.Config.Balancer == nil {
+				r.UpstreamServer.Config.Balancer = nil
+			} else {
+				r.UpstreamServer.Config.Balancer = &tfTypes.CreateAIGatewayAgentRequestBalancer{}
+				r.UpstreamServer.Config.Balancer.Algorithm = types.StringValue(string(resp.AIGatewayMCPServerUpstreamServerResponse.Config.Balancer.Algorithm))
+				r.UpstreamServer.Config.Balancer.HashOnHeader = types.StringPointerValue(resp.AIGatewayMCPServerUpstreamServerResponse.Config.Balancer.HashOnHeader)
+			}
 			r.UpstreamServer.Config.CaCertificates = make([]types.String, 0, len(resp.AIGatewayMCPServerUpstreamServerResponse.Config.CaCertificates))
 			for _, v := range resp.AIGatewayMCPServerUpstreamServerResponse.Config.CaCertificates {
 				r.UpstreamServer.Config.CaCertificates = append(r.UpstreamServer.Config.CaCertificates, types.StringValue(v))
@@ -2668,6 +2759,12 @@ func (r *AIGatewayMCPServerResourceModel) RefreshFromSharedAIGatewayMCPServer(ct
 				r.UpstreamServer.Config.Logging.Payloads = types.BoolPointerValue(resp.AIGatewayMCPServerUpstreamServerResponse.Config.Logging.Payloads)
 			}
 			r.UpstreamServer.Config.MaxRequestBodySize = types.Int64PointerValue(resp.AIGatewayMCPServerUpstreamServerResponse.Config.MaxRequestBodySize)
+			r.UpstreamServer.Config.Path = types.StringPointerValue(resp.AIGatewayMCPServerUpstreamServerResponse.Config.Path)
+			if resp.AIGatewayMCPServerUpstreamServerResponse.Config.Protocol != nil {
+				r.UpstreamServer.Config.Protocol = types.StringValue(string(*resp.AIGatewayMCPServerUpstreamServerResponse.Config.Protocol))
+			} else {
+				r.UpstreamServer.Config.Protocol = types.StringNull()
+			}
 			r.UpstreamServer.Config.Route = &tfTypes.AIGatewayRouteConfig{}
 			if len(resp.AIGatewayMCPServerUpstreamServerResponse.Config.Route.Headers) > 0 {
 				r.UpstreamServer.Config.Route.Headers = make(map[string]jsontypes.Normalized, len(resp.AIGatewayMCPServerUpstreamServerResponse.Config.Route.Headers))
@@ -2890,15 +2987,30 @@ func (r *AIGatewayMCPServerResourceModel) RefreshFromSharedAIGatewayMCPServer(ct
 					r.UpstreamServer.Config.Server.UpstreamProtocolVersion = types.StringNull()
 				}
 			}
+			if resp.AIGatewayMCPServerUpstreamServerResponse.Config.Targets != nil {
+				r.UpstreamServer.Config.Targets = []tfTypes.AIGatewayUpstreamTarget{}
+
+				for _, targetsItem3 := range resp.AIGatewayMCPServerUpstreamServerResponse.Config.Targets {
+					var targets3 tfTypes.AIGatewayUpstreamTarget
+
+					targets3.Address = types.StringValue(targetsItem3.Address)
+					targets3.Failover = types.BoolPointerValue(targetsItem3.Failover)
+					targets3.Weight = types.Int64PointerValue(targetsItem3.Weight)
+
+					r.UpstreamServer.Config.Targets = append(r.UpstreamServer.Config.Targets, targets3)
+				}
+			} else {
+				r.UpstreamServer.Config.Targets = nil
+			}
 			r.UpstreamServer.Config.ToolsCacheTTLSeconds = types.Int64Value(resp.AIGatewayMCPServerUpstreamServerResponse.Config.ToolsCacheTTLSeconds)
 			if resp.AIGatewayMCPServerUpstreamServerResponse.Config.Upstream == nil {
 				r.UpstreamServer.Config.Upstream = nil
 			} else {
-				var upstreamPriorData3 *tfTypes.AIGatewayUpstreamConfig
+				var upstreamPriorData3 *tfTypes.AIGatewayMCPServerUpstreamConfig
 				if configPriorData4 != nil {
 					upstreamPriorData3 = configPriorData4.Upstream
 				}
-				r.UpstreamServer.Config.Upstream = &tfTypes.AIGatewayUpstreamConfig{}
+				r.UpstreamServer.Config.Upstream = &tfTypes.AIGatewayMCPServerUpstreamConfig{}
 				if resp.AIGatewayMCPServerUpstreamServerResponse.Config.Upstream.Auth != nil {
 					authPriorData4 := upstreamPriorData3.Auth
 					r.UpstreamServer.Config.Upstream.Auth = &tfTypes.Auth{}
@@ -3417,9 +3529,61 @@ func (r *AIGatewayMCPServerResourceModel) ToSharedCreateAIGatewayMCPServerReques
 		} else {
 			url = nil
 		}
+		var targets []shared.AIGatewayUpstreamTarget
+		if r.ConversionOnly.Config.Targets != nil {
+			targets = make([]shared.AIGatewayUpstreamTarget, 0, len(r.ConversionOnly.Config.Targets))
+			for targetsIndex := range r.ConversionOnly.Config.Targets {
+				var address string
+				address = r.ConversionOnly.Config.Targets[targetsIndex].Address.ValueString()
+
+				failover := new(bool)
+				if !r.ConversionOnly.Config.Targets[targetsIndex].Failover.IsUnknown() && !r.ConversionOnly.Config.Targets[targetsIndex].Failover.IsNull() {
+					*failover = r.ConversionOnly.Config.Targets[targetsIndex].Failover.ValueBool()
+				} else {
+					failover = nil
+				}
+				weight := new(int64)
+				if !r.ConversionOnly.Config.Targets[targetsIndex].Weight.IsUnknown() && !r.ConversionOnly.Config.Targets[targetsIndex].Weight.IsNull() {
+					*weight = r.ConversionOnly.Config.Targets[targetsIndex].Weight.ValueInt64()
+				} else {
+					weight = nil
+				}
+				targets = append(targets, shared.AIGatewayUpstreamTarget{
+					Address:  address,
+					Failover: failover,
+					Weight:   weight,
+				})
+			}
+		}
+		var balancer *shared.Balancer
+		if r.ConversionOnly.Config.Balancer != nil {
+			algorithm := shared.AIGatewayMCPServerWithUpstreamNoProxyConfigNoServerConfigAlgorithm(r.ConversionOnly.Config.Balancer.Algorithm.ValueString())
+			hashOnHeader := new(string)
+			if !r.ConversionOnly.Config.Balancer.HashOnHeader.IsUnknown() && !r.ConversionOnly.Config.Balancer.HashOnHeader.IsNull() {
+				*hashOnHeader = r.ConversionOnly.Config.Balancer.HashOnHeader.ValueString()
+			} else {
+				hashOnHeader = nil
+			}
+			balancer = &shared.Balancer{
+				Algorithm:    algorithm,
+				HashOnHeader: hashOnHeader,
+			}
+		}
+		protocol := new(shared.Protocol)
+		if !r.ConversionOnly.Config.Protocol.IsUnknown() && !r.ConversionOnly.Config.Protocol.IsNull() {
+			*protocol = shared.Protocol(r.ConversionOnly.Config.Protocol.ValueString())
+		} else {
+			protocol = nil
+		}
+		path := new(string)
+		if !r.ConversionOnly.Config.Path.IsUnknown() && !r.ConversionOnly.Config.Path.IsNull() {
+			*path = r.ConversionOnly.Config.Path.ValueString()
+		} else {
+			path = nil
+		}
 		var upstream *shared.AIGatewayMCPServerUpstreamConfig
 		if r.ConversionOnly.Config.Upstream != nil {
-			var auth *shared.AIGatewayMCPServerUpstreamConfigAuth
+			var auth *shared.Auth
 			if r.ConversionOnly.Config.Upstream.Auth != nil {
 				var aiGatewayUpstreamAuthAWS *shared.AIGatewayUpstreamAuthAWS
 				if r.ConversionOnly.Config.Upstream.Auth.Aws != nil {
@@ -3476,7 +3640,7 @@ func (r *AIGatewayMCPServerResourceModel) ToSharedCreateAIGatewayMCPServerReques
 					}
 				}
 				if aiGatewayUpstreamAuthAWS != nil {
-					auth = &shared.AIGatewayMCPServerUpstreamConfigAuth{
+					auth = &shared.Auth{
 						AIGatewayUpstreamAuthAWS: aiGatewayUpstreamAuthAWS,
 					}
 				}
@@ -3498,6 +3662,10 @@ func (r *AIGatewayMCPServerResourceModel) ToSharedCreateAIGatewayMCPServerReques
 			Logging:            logging,
 			MaxRequestBodySize: maxRequestBodySize,
 			URL:                url,
+			Targets:            targets,
+			Balancer:           balancer,
+			Protocol:           protocol,
+			Path:               path,
 			Upstream:           upstream,
 			Certificates:       certificates,
 			CaCertificates:     caCertificates,
@@ -3598,11 +3766,11 @@ func (r *AIGatewayMCPServerResourceModel) ToSharedCreateAIGatewayMCPServerReques
 				host = nil
 			}
 			method := shared.Method(r.ConversionOnly.Tools[toolsIndex].Method.ValueString())
-			path := new(string)
+			path1 := new(string)
 			if !r.ConversionOnly.Tools[toolsIndex].Path.IsUnknown() && !r.ConversionOnly.Tools[toolsIndex].Path.IsNull() {
-				*path = r.ConversionOnly.Tools[toolsIndex].Path.ValueString()
+				*path1 = r.ConversionOnly.Tools[toolsIndex].Path.ValueString()
 			} else {
-				path = nil
+				path1 = nil
 			}
 			var query interface{}
 			if !r.ConversionOnly.Tools[toolsIndex].Query.IsUnknown() && !r.ConversionOnly.Tools[toolsIndex].Query.IsNull() {
@@ -3662,7 +3830,7 @@ func (r *AIGatewayMCPServerResourceModel) ToSharedCreateAIGatewayMCPServerReques
 				Headers:     headers1,
 				Host:        host,
 				Method:      method,
-				Path:        path,
+				Path:        path1,
 				Query:       query,
 				RequestBody: requestBody,
 				Responses:   responses,
@@ -4609,6 +4777,58 @@ func (r *AIGatewayMCPServerResourceModel) ToSharedCreateAIGatewayMCPServerReques
 		} else {
 			url1 = nil
 		}
+		var targets1 []shared.AIGatewayUpstreamTarget
+		if r.ConversionListener.Config.Targets != nil {
+			targets1 = make([]shared.AIGatewayUpstreamTarget, 0, len(r.ConversionListener.Config.Targets))
+			for targetsIndex1 := range r.ConversionListener.Config.Targets {
+				var address1 string
+				address1 = r.ConversionListener.Config.Targets[targetsIndex1].Address.ValueString()
+
+				failover1 := new(bool)
+				if !r.ConversionListener.Config.Targets[targetsIndex1].Failover.IsUnknown() && !r.ConversionListener.Config.Targets[targetsIndex1].Failover.IsNull() {
+					*failover1 = r.ConversionListener.Config.Targets[targetsIndex1].Failover.ValueBool()
+				} else {
+					failover1 = nil
+				}
+				weight1 := new(int64)
+				if !r.ConversionListener.Config.Targets[targetsIndex1].Weight.IsUnknown() && !r.ConversionListener.Config.Targets[targetsIndex1].Weight.IsNull() {
+					*weight1 = r.ConversionListener.Config.Targets[targetsIndex1].Weight.ValueInt64()
+				} else {
+					weight1 = nil
+				}
+				targets1 = append(targets1, shared.AIGatewayUpstreamTarget{
+					Address:  address1,
+					Failover: failover1,
+					Weight:   weight1,
+				})
+			}
+		}
+		var balancer1 *shared.AIGatewayMCPServerConversionListenerBalancer
+		if r.ConversionListener.Config.Balancer != nil {
+			algorithm1 := shared.AIGatewayMCPServerConversionListenerAlgorithm(r.ConversionListener.Config.Balancer.Algorithm.ValueString())
+			hashOnHeader1 := new(string)
+			if !r.ConversionListener.Config.Balancer.HashOnHeader.IsUnknown() && !r.ConversionListener.Config.Balancer.HashOnHeader.IsNull() {
+				*hashOnHeader1 = r.ConversionListener.Config.Balancer.HashOnHeader.ValueString()
+			} else {
+				hashOnHeader1 = nil
+			}
+			balancer1 = &shared.AIGatewayMCPServerConversionListenerBalancer{
+				Algorithm:    algorithm1,
+				HashOnHeader: hashOnHeader1,
+			}
+		}
+		protocol1 := new(shared.AIGatewayMCPServerConversionListenerProtocol)
+		if !r.ConversionListener.Config.Protocol.IsUnknown() && !r.ConversionListener.Config.Protocol.IsNull() {
+			*protocol1 = shared.AIGatewayMCPServerConversionListenerProtocol(r.ConversionListener.Config.Protocol.ValueString())
+		} else {
+			protocol1 = nil
+		}
+		path2 := new(string)
+		if !r.ConversionListener.Config.Path.IsUnknown() && !r.ConversionListener.Config.Path.IsNull() {
+			*path2 = r.ConversionListener.Config.Path.ValueString()
+		} else {
+			path2 = nil
+		}
 		certificates1 := make([]string, 0, len(r.ConversionListener.Config.Certificates))
 		for certificatesIndex1 := range r.ConversionListener.Config.Certificates {
 			certificates1 = append(certificates1, r.ConversionListener.Config.Certificates[certificatesIndex1].ValueString())
@@ -4671,7 +4891,7 @@ func (r *AIGatewayMCPServerResourceModel) ToSharedCreateAIGatewayMCPServerReques
 		}
 		var upstream1 *shared.AIGatewayMCPServerUpstreamConfig
 		if r.ConversionListener.Config.Upstream != nil {
-			var auth1 *shared.AIGatewayMCPServerUpstreamConfigAuth
+			var auth1 *shared.Auth
 			if r.ConversionListener.Config.Upstream.Auth != nil {
 				var aiGatewayUpstreamAuthAws1 *shared.AIGatewayUpstreamAuthAWS
 				if r.ConversionListener.Config.Upstream.Auth.Aws != nil {
@@ -4728,7 +4948,7 @@ func (r *AIGatewayMCPServerResourceModel) ToSharedCreateAIGatewayMCPServerReques
 					}
 				}
 				if aiGatewayUpstreamAuthAws1 != nil {
-					auth1 = &shared.AIGatewayMCPServerUpstreamConfigAuth{
+					auth1 = &shared.Auth{
 						AIGatewayUpstreamAuthAWS: aiGatewayUpstreamAuthAws1,
 					}
 				}
@@ -4743,6 +4963,10 @@ func (r *AIGatewayMCPServerResourceModel) ToSharedCreateAIGatewayMCPServerReques
 			MaxRequestBodySize: maxRequestBodySize1,
 			Server:             server,
 			URL:                url1,
+			Targets:            targets1,
+			Balancer:           balancer1,
+			Protocol:           protocol1,
+			Path:               path2,
 			Certificates:       certificates1,
 			CaCertificates:     caCertificates1,
 			AllowedVersions:    allowedVersions,
@@ -4845,11 +5069,11 @@ func (r *AIGatewayMCPServerResourceModel) ToSharedCreateAIGatewayMCPServerReques
 				host5 = nil
 			}
 			method1 := shared.Method(r.ConversionListener.Tools[toolsIndex1].Method.ValueString())
-			path1 := new(string)
+			path3 := new(string)
 			if !r.ConversionListener.Tools[toolsIndex1].Path.IsUnknown() && !r.ConversionListener.Tools[toolsIndex1].Path.IsNull() {
-				*path1 = r.ConversionListener.Tools[toolsIndex1].Path.ValueString()
+				*path3 = r.ConversionListener.Tools[toolsIndex1].Path.ValueString()
 			} else {
-				path1 = nil
+				path3 = nil
 			}
 			var query1 interface{}
 			if !r.ConversionListener.Tools[toolsIndex1].Query.IsUnknown() && !r.ConversionListener.Tools[toolsIndex1].Query.IsNull() {
@@ -4909,7 +5133,7 @@ func (r *AIGatewayMCPServerResourceModel) ToSharedCreateAIGatewayMCPServerReques
 				Headers:     headers3,
 				Host:        host5,
 				Method:      method1,
-				Path:        path1,
+				Path:        path3,
 				Query:       query1,
 				RequestBody: requestBody1,
 				Responses:   responses1,
@@ -7385,6 +7609,58 @@ func (r *AIGatewayMCPServerResourceModel) ToSharedCreateAIGatewayMCPServerReques
 		} else {
 			url2 = nil
 		}
+		var targets2 []shared.AIGatewayUpstreamTarget
+		if r.PassthroughListener.Config.Targets != nil {
+			targets2 = make([]shared.AIGatewayUpstreamTarget, 0, len(r.PassthroughListener.Config.Targets))
+			for targetsIndex2 := range r.PassthroughListener.Config.Targets {
+				var address2 string
+				address2 = r.PassthroughListener.Config.Targets[targetsIndex2].Address.ValueString()
+
+				failover2 := new(bool)
+				if !r.PassthroughListener.Config.Targets[targetsIndex2].Failover.IsUnknown() && !r.PassthroughListener.Config.Targets[targetsIndex2].Failover.IsNull() {
+					*failover2 = r.PassthroughListener.Config.Targets[targetsIndex2].Failover.ValueBool()
+				} else {
+					failover2 = nil
+				}
+				weight2 := new(int64)
+				if !r.PassthroughListener.Config.Targets[targetsIndex2].Weight.IsUnknown() && !r.PassthroughListener.Config.Targets[targetsIndex2].Weight.IsNull() {
+					*weight2 = r.PassthroughListener.Config.Targets[targetsIndex2].Weight.ValueInt64()
+				} else {
+					weight2 = nil
+				}
+				targets2 = append(targets2, shared.AIGatewayUpstreamTarget{
+					Address:  address2,
+					Failover: failover2,
+					Weight:   weight2,
+				})
+			}
+		}
+		var balancer2 *shared.AIGatewayMCPServerWithUpstreamConfigBalancer
+		if r.PassthroughListener.Config.Balancer != nil {
+			algorithm2 := shared.AIGatewayMCPServerWithUpstreamConfigAlgorithm(r.PassthroughListener.Config.Balancer.Algorithm.ValueString())
+			hashOnHeader2 := new(string)
+			if !r.PassthroughListener.Config.Balancer.HashOnHeader.IsUnknown() && !r.PassthroughListener.Config.Balancer.HashOnHeader.IsNull() {
+				*hashOnHeader2 = r.PassthroughListener.Config.Balancer.HashOnHeader.ValueString()
+			} else {
+				hashOnHeader2 = nil
+			}
+			balancer2 = &shared.AIGatewayMCPServerWithUpstreamConfigBalancer{
+				Algorithm:    algorithm2,
+				HashOnHeader: hashOnHeader2,
+			}
+		}
+		protocol2 := new(shared.AIGatewayMCPServerWithUpstreamConfigProtocol)
+		if !r.PassthroughListener.Config.Protocol.IsUnknown() && !r.PassthroughListener.Config.Protocol.IsNull() {
+			*protocol2 = shared.AIGatewayMCPServerWithUpstreamConfigProtocol(r.PassthroughListener.Config.Protocol.ValueString())
+		} else {
+			protocol2 = nil
+		}
+		path4 := new(string)
+		if !r.PassthroughListener.Config.Path.IsUnknown() && !r.PassthroughListener.Config.Path.IsNull() {
+			*path4 = r.PassthroughListener.Config.Path.ValueString()
+		} else {
+			path4 = nil
+		}
 		certificates2 := make([]string, 0, len(r.PassthroughListener.Config.Certificates))
 		for certificatesIndex2 := range r.PassthroughListener.Config.Certificates {
 			certificates2 = append(certificates2, r.PassthroughListener.Config.Certificates[certificatesIndex2].ValueString())
@@ -7395,7 +7671,7 @@ func (r *AIGatewayMCPServerResourceModel) ToSharedCreateAIGatewayMCPServerReques
 		}
 		var upstream2 *shared.AIGatewayMCPServerUpstreamConfig
 		if r.PassthroughListener.Config.Upstream != nil {
-			var auth2 *shared.AIGatewayMCPServerUpstreamConfigAuth
+			var auth2 *shared.Auth
 			if r.PassthroughListener.Config.Upstream.Auth != nil {
 				var aiGatewayUpstreamAuthAws2 *shared.AIGatewayUpstreamAuthAWS
 				if r.PassthroughListener.Config.Upstream.Auth.Aws != nil {
@@ -7452,7 +7728,7 @@ func (r *AIGatewayMCPServerResourceModel) ToSharedCreateAIGatewayMCPServerReques
 					}
 				}
 				if aiGatewayUpstreamAuthAws2 != nil {
-					auth2 = &shared.AIGatewayMCPServerUpstreamConfigAuth{
+					auth2 = &shared.Auth{
 						AIGatewayUpstreamAuthAWS: aiGatewayUpstreamAuthAws2,
 					}
 				}
@@ -7546,6 +7822,10 @@ func (r *AIGatewayMCPServerResourceModel) ToSharedCreateAIGatewayMCPServerReques
 			MaxRequestBodySize: maxRequestBodySize3,
 			Server:             server2,
 			URL:                url2,
+			Targets:            targets2,
+			Balancer:           balancer2,
+			Protocol:           protocol2,
+			Path:               path4,
 			Certificates:       certificates2,
 			CaCertificates:     caCertificates2,
 			Upstream:           upstream2,
@@ -8911,6 +9191,58 @@ func (r *AIGatewayMCPServerResourceModel) ToSharedCreateAIGatewayMCPServerReques
 		} else {
 			url3 = nil
 		}
+		var targets3 []shared.AIGatewayUpstreamTarget
+		if r.UpstreamServer.Config.Targets != nil {
+			targets3 = make([]shared.AIGatewayUpstreamTarget, 0, len(r.UpstreamServer.Config.Targets))
+			for targetsIndex3 := range r.UpstreamServer.Config.Targets {
+				var address3 string
+				address3 = r.UpstreamServer.Config.Targets[targetsIndex3].Address.ValueString()
+
+				failover3 := new(bool)
+				if !r.UpstreamServer.Config.Targets[targetsIndex3].Failover.IsUnknown() && !r.UpstreamServer.Config.Targets[targetsIndex3].Failover.IsNull() {
+					*failover3 = r.UpstreamServer.Config.Targets[targetsIndex3].Failover.ValueBool()
+				} else {
+					failover3 = nil
+				}
+				weight3 := new(int64)
+				if !r.UpstreamServer.Config.Targets[targetsIndex3].Weight.IsUnknown() && !r.UpstreamServer.Config.Targets[targetsIndex3].Weight.IsNull() {
+					*weight3 = r.UpstreamServer.Config.Targets[targetsIndex3].Weight.ValueInt64()
+				} else {
+					weight3 = nil
+				}
+				targets3 = append(targets3, shared.AIGatewayUpstreamTarget{
+					Address:  address3,
+					Failover: failover3,
+					Weight:   weight3,
+				})
+			}
+		}
+		var balancer3 *shared.AIGatewayMCPServerUpstreamServerConfigBalancer
+		if r.UpstreamServer.Config.Balancer != nil {
+			algorithm3 := shared.AIGatewayMCPServerUpstreamServerConfigAlgorithm(r.UpstreamServer.Config.Balancer.Algorithm.ValueString())
+			hashOnHeader3 := new(string)
+			if !r.UpstreamServer.Config.Balancer.HashOnHeader.IsUnknown() && !r.UpstreamServer.Config.Balancer.HashOnHeader.IsNull() {
+				*hashOnHeader3 = r.UpstreamServer.Config.Balancer.HashOnHeader.ValueString()
+			} else {
+				hashOnHeader3 = nil
+			}
+			balancer3 = &shared.AIGatewayMCPServerUpstreamServerConfigBalancer{
+				Algorithm:    algorithm3,
+				HashOnHeader: hashOnHeader3,
+			}
+		}
+		protocol3 := new(shared.AIGatewayMCPServerUpstreamServerConfigProtocol)
+		if !r.UpstreamServer.Config.Protocol.IsUnknown() && !r.UpstreamServer.Config.Protocol.IsNull() {
+			*protocol3 = shared.AIGatewayMCPServerUpstreamServerConfigProtocol(r.UpstreamServer.Config.Protocol.ValueString())
+		} else {
+			protocol3 = nil
+		}
+		path5 := new(string)
+		if !r.UpstreamServer.Config.Path.IsUnknown() && !r.UpstreamServer.Config.Path.IsNull() {
+			*path5 = r.UpstreamServer.Config.Path.ValueString()
+		} else {
+			path5 = nil
+		}
 		certificates3 := make([]string, 0, len(r.UpstreamServer.Config.Certificates))
 		for certificatesIndex3 := range r.UpstreamServer.Config.Certificates {
 			certificates3 = append(certificates3, r.UpstreamServer.Config.Certificates[certificatesIndex3].ValueString())
@@ -8921,7 +9253,7 @@ func (r *AIGatewayMCPServerResourceModel) ToSharedCreateAIGatewayMCPServerReques
 		}
 		var upstream3 *shared.AIGatewayMCPServerUpstreamConfig
 		if r.UpstreamServer.Config.Upstream != nil {
-			var auth4 *shared.AIGatewayMCPServerUpstreamConfigAuth
+			var auth4 *shared.Auth
 			if r.UpstreamServer.Config.Upstream.Auth != nil {
 				var aiGatewayUpstreamAuthAws3 *shared.AIGatewayUpstreamAuthAWS
 				if r.UpstreamServer.Config.Upstream.Auth.Aws != nil {
@@ -8978,7 +9310,7 @@ func (r *AIGatewayMCPServerResourceModel) ToSharedCreateAIGatewayMCPServerReques
 					}
 				}
 				if aiGatewayUpstreamAuthAws3 != nil {
-					auth4 = &shared.AIGatewayMCPServerUpstreamConfigAuth{
+					auth4 = &shared.Auth{
 						AIGatewayUpstreamAuthAWS: aiGatewayUpstreamAuthAws3,
 					}
 				}
@@ -8996,6 +9328,10 @@ func (r *AIGatewayMCPServerResourceModel) ToSharedCreateAIGatewayMCPServerReques
 			MaxRequestBodySize:   maxRequestBodySize4,
 			Server:               server3,
 			URL:                  url3,
+			Targets:              targets3,
+			Balancer:             balancer3,
+			Protocol:             protocol3,
+			Path:                 path5,
 			Certificates:         certificates3,
 			CaCertificates:       caCertificates3,
 			Upstream:             upstream3,
@@ -9682,9 +10018,61 @@ func (r *AIGatewayMCPServerResourceModel) ToSharedUpdateAIGatewayMCPServerReques
 		} else {
 			url = nil
 		}
+		var targets []shared.AIGatewayUpstreamTarget
+		if r.ConversionOnly.Config.Targets != nil {
+			targets = make([]shared.AIGatewayUpstreamTarget, 0, len(r.ConversionOnly.Config.Targets))
+			for targetsIndex := range r.ConversionOnly.Config.Targets {
+				var address string
+				address = r.ConversionOnly.Config.Targets[targetsIndex].Address.ValueString()
+
+				failover := new(bool)
+				if !r.ConversionOnly.Config.Targets[targetsIndex].Failover.IsUnknown() && !r.ConversionOnly.Config.Targets[targetsIndex].Failover.IsNull() {
+					*failover = r.ConversionOnly.Config.Targets[targetsIndex].Failover.ValueBool()
+				} else {
+					failover = nil
+				}
+				weight := new(int64)
+				if !r.ConversionOnly.Config.Targets[targetsIndex].Weight.IsUnknown() && !r.ConversionOnly.Config.Targets[targetsIndex].Weight.IsNull() {
+					*weight = r.ConversionOnly.Config.Targets[targetsIndex].Weight.ValueInt64()
+				} else {
+					weight = nil
+				}
+				targets = append(targets, shared.AIGatewayUpstreamTarget{
+					Address:  address,
+					Failover: failover,
+					Weight:   weight,
+				})
+			}
+		}
+		var balancer *shared.Balancer
+		if r.ConversionOnly.Config.Balancer != nil {
+			algorithm := shared.AIGatewayMCPServerWithUpstreamNoProxyConfigNoServerConfigAlgorithm(r.ConversionOnly.Config.Balancer.Algorithm.ValueString())
+			hashOnHeader := new(string)
+			if !r.ConversionOnly.Config.Balancer.HashOnHeader.IsUnknown() && !r.ConversionOnly.Config.Balancer.HashOnHeader.IsNull() {
+				*hashOnHeader = r.ConversionOnly.Config.Balancer.HashOnHeader.ValueString()
+			} else {
+				hashOnHeader = nil
+			}
+			balancer = &shared.Balancer{
+				Algorithm:    algorithm,
+				HashOnHeader: hashOnHeader,
+			}
+		}
+		protocol := new(shared.Protocol)
+		if !r.ConversionOnly.Config.Protocol.IsUnknown() && !r.ConversionOnly.Config.Protocol.IsNull() {
+			*protocol = shared.Protocol(r.ConversionOnly.Config.Protocol.ValueString())
+		} else {
+			protocol = nil
+		}
+		path := new(string)
+		if !r.ConversionOnly.Config.Path.IsUnknown() && !r.ConversionOnly.Config.Path.IsNull() {
+			*path = r.ConversionOnly.Config.Path.ValueString()
+		} else {
+			path = nil
+		}
 		var upstream *shared.AIGatewayMCPServerUpstreamConfig
 		if r.ConversionOnly.Config.Upstream != nil {
-			var auth *shared.AIGatewayMCPServerUpstreamConfigAuth
+			var auth *shared.Auth
 			if r.ConversionOnly.Config.Upstream.Auth != nil {
 				var aiGatewayUpstreamAuthAWS *shared.AIGatewayUpstreamAuthAWS
 				if r.ConversionOnly.Config.Upstream.Auth.Aws != nil {
@@ -9741,7 +10129,7 @@ func (r *AIGatewayMCPServerResourceModel) ToSharedUpdateAIGatewayMCPServerReques
 					}
 				}
 				if aiGatewayUpstreamAuthAWS != nil {
-					auth = &shared.AIGatewayMCPServerUpstreamConfigAuth{
+					auth = &shared.Auth{
 						AIGatewayUpstreamAuthAWS: aiGatewayUpstreamAuthAWS,
 					}
 				}
@@ -9763,6 +10151,10 @@ func (r *AIGatewayMCPServerResourceModel) ToSharedUpdateAIGatewayMCPServerReques
 			Logging:            logging,
 			MaxRequestBodySize: maxRequestBodySize,
 			URL:                url,
+			Targets:            targets,
+			Balancer:           balancer,
+			Protocol:           protocol,
+			Path:               path,
 			Upstream:           upstream,
 			Certificates:       certificates,
 			CaCertificates:     caCertificates,
@@ -9863,11 +10255,11 @@ func (r *AIGatewayMCPServerResourceModel) ToSharedUpdateAIGatewayMCPServerReques
 				host = nil
 			}
 			method := shared.Method(r.ConversionOnly.Tools[toolsIndex].Method.ValueString())
-			path := new(string)
+			path1 := new(string)
 			if !r.ConversionOnly.Tools[toolsIndex].Path.IsUnknown() && !r.ConversionOnly.Tools[toolsIndex].Path.IsNull() {
-				*path = r.ConversionOnly.Tools[toolsIndex].Path.ValueString()
+				*path1 = r.ConversionOnly.Tools[toolsIndex].Path.ValueString()
 			} else {
-				path = nil
+				path1 = nil
 			}
 			var query interface{}
 			if !r.ConversionOnly.Tools[toolsIndex].Query.IsUnknown() && !r.ConversionOnly.Tools[toolsIndex].Query.IsNull() {
@@ -9927,7 +10319,7 @@ func (r *AIGatewayMCPServerResourceModel) ToSharedUpdateAIGatewayMCPServerReques
 				Headers:     headers1,
 				Host:        host,
 				Method:      method,
-				Path:        path,
+				Path:        path1,
 				Query:       query,
 				RequestBody: requestBody,
 				Responses:   responses,
@@ -10874,6 +11266,58 @@ func (r *AIGatewayMCPServerResourceModel) ToSharedUpdateAIGatewayMCPServerReques
 		} else {
 			url1 = nil
 		}
+		var targets1 []shared.AIGatewayUpstreamTarget
+		if r.ConversionListener.Config.Targets != nil {
+			targets1 = make([]shared.AIGatewayUpstreamTarget, 0, len(r.ConversionListener.Config.Targets))
+			for targetsIndex1 := range r.ConversionListener.Config.Targets {
+				var address1 string
+				address1 = r.ConversionListener.Config.Targets[targetsIndex1].Address.ValueString()
+
+				failover1 := new(bool)
+				if !r.ConversionListener.Config.Targets[targetsIndex1].Failover.IsUnknown() && !r.ConversionListener.Config.Targets[targetsIndex1].Failover.IsNull() {
+					*failover1 = r.ConversionListener.Config.Targets[targetsIndex1].Failover.ValueBool()
+				} else {
+					failover1 = nil
+				}
+				weight1 := new(int64)
+				if !r.ConversionListener.Config.Targets[targetsIndex1].Weight.IsUnknown() && !r.ConversionListener.Config.Targets[targetsIndex1].Weight.IsNull() {
+					*weight1 = r.ConversionListener.Config.Targets[targetsIndex1].Weight.ValueInt64()
+				} else {
+					weight1 = nil
+				}
+				targets1 = append(targets1, shared.AIGatewayUpstreamTarget{
+					Address:  address1,
+					Failover: failover1,
+					Weight:   weight1,
+				})
+			}
+		}
+		var balancer1 *shared.AIGatewayMCPServerConversionListenerBalancer
+		if r.ConversionListener.Config.Balancer != nil {
+			algorithm1 := shared.AIGatewayMCPServerConversionListenerAlgorithm(r.ConversionListener.Config.Balancer.Algorithm.ValueString())
+			hashOnHeader1 := new(string)
+			if !r.ConversionListener.Config.Balancer.HashOnHeader.IsUnknown() && !r.ConversionListener.Config.Balancer.HashOnHeader.IsNull() {
+				*hashOnHeader1 = r.ConversionListener.Config.Balancer.HashOnHeader.ValueString()
+			} else {
+				hashOnHeader1 = nil
+			}
+			balancer1 = &shared.AIGatewayMCPServerConversionListenerBalancer{
+				Algorithm:    algorithm1,
+				HashOnHeader: hashOnHeader1,
+			}
+		}
+		protocol1 := new(shared.AIGatewayMCPServerConversionListenerProtocol)
+		if !r.ConversionListener.Config.Protocol.IsUnknown() && !r.ConversionListener.Config.Protocol.IsNull() {
+			*protocol1 = shared.AIGatewayMCPServerConversionListenerProtocol(r.ConversionListener.Config.Protocol.ValueString())
+		} else {
+			protocol1 = nil
+		}
+		path2 := new(string)
+		if !r.ConversionListener.Config.Path.IsUnknown() && !r.ConversionListener.Config.Path.IsNull() {
+			*path2 = r.ConversionListener.Config.Path.ValueString()
+		} else {
+			path2 = nil
+		}
 		certificates1 := make([]string, 0, len(r.ConversionListener.Config.Certificates))
 		for certificatesIndex1 := range r.ConversionListener.Config.Certificates {
 			certificates1 = append(certificates1, r.ConversionListener.Config.Certificates[certificatesIndex1].ValueString())
@@ -10936,7 +11380,7 @@ func (r *AIGatewayMCPServerResourceModel) ToSharedUpdateAIGatewayMCPServerReques
 		}
 		var upstream1 *shared.AIGatewayMCPServerUpstreamConfig
 		if r.ConversionListener.Config.Upstream != nil {
-			var auth1 *shared.AIGatewayMCPServerUpstreamConfigAuth
+			var auth1 *shared.Auth
 			if r.ConversionListener.Config.Upstream.Auth != nil {
 				var aiGatewayUpstreamAuthAws1 *shared.AIGatewayUpstreamAuthAWS
 				if r.ConversionListener.Config.Upstream.Auth.Aws != nil {
@@ -10993,7 +11437,7 @@ func (r *AIGatewayMCPServerResourceModel) ToSharedUpdateAIGatewayMCPServerReques
 					}
 				}
 				if aiGatewayUpstreamAuthAws1 != nil {
-					auth1 = &shared.AIGatewayMCPServerUpstreamConfigAuth{
+					auth1 = &shared.Auth{
 						AIGatewayUpstreamAuthAWS: aiGatewayUpstreamAuthAws1,
 					}
 				}
@@ -11008,6 +11452,10 @@ func (r *AIGatewayMCPServerResourceModel) ToSharedUpdateAIGatewayMCPServerReques
 			MaxRequestBodySize: maxRequestBodySize1,
 			Server:             server,
 			URL:                url1,
+			Targets:            targets1,
+			Balancer:           balancer1,
+			Protocol:           protocol1,
+			Path:               path2,
 			Certificates:       certificates1,
 			CaCertificates:     caCertificates1,
 			AllowedVersions:    allowedVersions,
@@ -11110,11 +11558,11 @@ func (r *AIGatewayMCPServerResourceModel) ToSharedUpdateAIGatewayMCPServerReques
 				host5 = nil
 			}
 			method1 := shared.Method(r.ConversionListener.Tools[toolsIndex1].Method.ValueString())
-			path1 := new(string)
+			path3 := new(string)
 			if !r.ConversionListener.Tools[toolsIndex1].Path.IsUnknown() && !r.ConversionListener.Tools[toolsIndex1].Path.IsNull() {
-				*path1 = r.ConversionListener.Tools[toolsIndex1].Path.ValueString()
+				*path3 = r.ConversionListener.Tools[toolsIndex1].Path.ValueString()
 			} else {
-				path1 = nil
+				path3 = nil
 			}
 			var query1 interface{}
 			if !r.ConversionListener.Tools[toolsIndex1].Query.IsUnknown() && !r.ConversionListener.Tools[toolsIndex1].Query.IsNull() {
@@ -11174,7 +11622,7 @@ func (r *AIGatewayMCPServerResourceModel) ToSharedUpdateAIGatewayMCPServerReques
 				Headers:     headers3,
 				Host:        host5,
 				Method:      method1,
-				Path:        path1,
+				Path:        path3,
 				Query:       query1,
 				RequestBody: requestBody1,
 				Responses:   responses1,
@@ -13650,6 +14098,58 @@ func (r *AIGatewayMCPServerResourceModel) ToSharedUpdateAIGatewayMCPServerReques
 		} else {
 			url2 = nil
 		}
+		var targets2 []shared.AIGatewayUpstreamTarget
+		if r.PassthroughListener.Config.Targets != nil {
+			targets2 = make([]shared.AIGatewayUpstreamTarget, 0, len(r.PassthroughListener.Config.Targets))
+			for targetsIndex2 := range r.PassthroughListener.Config.Targets {
+				var address2 string
+				address2 = r.PassthroughListener.Config.Targets[targetsIndex2].Address.ValueString()
+
+				failover2 := new(bool)
+				if !r.PassthroughListener.Config.Targets[targetsIndex2].Failover.IsUnknown() && !r.PassthroughListener.Config.Targets[targetsIndex2].Failover.IsNull() {
+					*failover2 = r.PassthroughListener.Config.Targets[targetsIndex2].Failover.ValueBool()
+				} else {
+					failover2 = nil
+				}
+				weight2 := new(int64)
+				if !r.PassthroughListener.Config.Targets[targetsIndex2].Weight.IsUnknown() && !r.PassthroughListener.Config.Targets[targetsIndex2].Weight.IsNull() {
+					*weight2 = r.PassthroughListener.Config.Targets[targetsIndex2].Weight.ValueInt64()
+				} else {
+					weight2 = nil
+				}
+				targets2 = append(targets2, shared.AIGatewayUpstreamTarget{
+					Address:  address2,
+					Failover: failover2,
+					Weight:   weight2,
+				})
+			}
+		}
+		var balancer2 *shared.AIGatewayMCPServerWithUpstreamConfigBalancer
+		if r.PassthroughListener.Config.Balancer != nil {
+			algorithm2 := shared.AIGatewayMCPServerWithUpstreamConfigAlgorithm(r.PassthroughListener.Config.Balancer.Algorithm.ValueString())
+			hashOnHeader2 := new(string)
+			if !r.PassthroughListener.Config.Balancer.HashOnHeader.IsUnknown() && !r.PassthroughListener.Config.Balancer.HashOnHeader.IsNull() {
+				*hashOnHeader2 = r.PassthroughListener.Config.Balancer.HashOnHeader.ValueString()
+			} else {
+				hashOnHeader2 = nil
+			}
+			balancer2 = &shared.AIGatewayMCPServerWithUpstreamConfigBalancer{
+				Algorithm:    algorithm2,
+				HashOnHeader: hashOnHeader2,
+			}
+		}
+		protocol2 := new(shared.AIGatewayMCPServerWithUpstreamConfigProtocol)
+		if !r.PassthroughListener.Config.Protocol.IsUnknown() && !r.PassthroughListener.Config.Protocol.IsNull() {
+			*protocol2 = shared.AIGatewayMCPServerWithUpstreamConfigProtocol(r.PassthroughListener.Config.Protocol.ValueString())
+		} else {
+			protocol2 = nil
+		}
+		path4 := new(string)
+		if !r.PassthroughListener.Config.Path.IsUnknown() && !r.PassthroughListener.Config.Path.IsNull() {
+			*path4 = r.PassthroughListener.Config.Path.ValueString()
+		} else {
+			path4 = nil
+		}
 		certificates2 := make([]string, 0, len(r.PassthroughListener.Config.Certificates))
 		for certificatesIndex2 := range r.PassthroughListener.Config.Certificates {
 			certificates2 = append(certificates2, r.PassthroughListener.Config.Certificates[certificatesIndex2].ValueString())
@@ -13660,7 +14160,7 @@ func (r *AIGatewayMCPServerResourceModel) ToSharedUpdateAIGatewayMCPServerReques
 		}
 		var upstream2 *shared.AIGatewayMCPServerUpstreamConfig
 		if r.PassthroughListener.Config.Upstream != nil {
-			var auth2 *shared.AIGatewayMCPServerUpstreamConfigAuth
+			var auth2 *shared.Auth
 			if r.PassthroughListener.Config.Upstream.Auth != nil {
 				var aiGatewayUpstreamAuthAws2 *shared.AIGatewayUpstreamAuthAWS
 				if r.PassthroughListener.Config.Upstream.Auth.Aws != nil {
@@ -13717,7 +14217,7 @@ func (r *AIGatewayMCPServerResourceModel) ToSharedUpdateAIGatewayMCPServerReques
 					}
 				}
 				if aiGatewayUpstreamAuthAws2 != nil {
-					auth2 = &shared.AIGatewayMCPServerUpstreamConfigAuth{
+					auth2 = &shared.Auth{
 						AIGatewayUpstreamAuthAWS: aiGatewayUpstreamAuthAws2,
 					}
 				}
@@ -13811,6 +14311,10 @@ func (r *AIGatewayMCPServerResourceModel) ToSharedUpdateAIGatewayMCPServerReques
 			MaxRequestBodySize: maxRequestBodySize3,
 			Server:             server2,
 			URL:                url2,
+			Targets:            targets2,
+			Balancer:           balancer2,
+			Protocol:           protocol2,
+			Path:               path4,
 			Certificates:       certificates2,
 			CaCertificates:     caCertificates2,
 			Upstream:           upstream2,
@@ -15176,6 +15680,58 @@ func (r *AIGatewayMCPServerResourceModel) ToSharedUpdateAIGatewayMCPServerReques
 		} else {
 			url3 = nil
 		}
+		var targets3 []shared.AIGatewayUpstreamTarget
+		if r.UpstreamServer.Config.Targets != nil {
+			targets3 = make([]shared.AIGatewayUpstreamTarget, 0, len(r.UpstreamServer.Config.Targets))
+			for targetsIndex3 := range r.UpstreamServer.Config.Targets {
+				var address3 string
+				address3 = r.UpstreamServer.Config.Targets[targetsIndex3].Address.ValueString()
+
+				failover3 := new(bool)
+				if !r.UpstreamServer.Config.Targets[targetsIndex3].Failover.IsUnknown() && !r.UpstreamServer.Config.Targets[targetsIndex3].Failover.IsNull() {
+					*failover3 = r.UpstreamServer.Config.Targets[targetsIndex3].Failover.ValueBool()
+				} else {
+					failover3 = nil
+				}
+				weight3 := new(int64)
+				if !r.UpstreamServer.Config.Targets[targetsIndex3].Weight.IsUnknown() && !r.UpstreamServer.Config.Targets[targetsIndex3].Weight.IsNull() {
+					*weight3 = r.UpstreamServer.Config.Targets[targetsIndex3].Weight.ValueInt64()
+				} else {
+					weight3 = nil
+				}
+				targets3 = append(targets3, shared.AIGatewayUpstreamTarget{
+					Address:  address3,
+					Failover: failover3,
+					Weight:   weight3,
+				})
+			}
+		}
+		var balancer3 *shared.AIGatewayMCPServerUpstreamServerConfigBalancer
+		if r.UpstreamServer.Config.Balancer != nil {
+			algorithm3 := shared.AIGatewayMCPServerUpstreamServerConfigAlgorithm(r.UpstreamServer.Config.Balancer.Algorithm.ValueString())
+			hashOnHeader3 := new(string)
+			if !r.UpstreamServer.Config.Balancer.HashOnHeader.IsUnknown() && !r.UpstreamServer.Config.Balancer.HashOnHeader.IsNull() {
+				*hashOnHeader3 = r.UpstreamServer.Config.Balancer.HashOnHeader.ValueString()
+			} else {
+				hashOnHeader3 = nil
+			}
+			balancer3 = &shared.AIGatewayMCPServerUpstreamServerConfigBalancer{
+				Algorithm:    algorithm3,
+				HashOnHeader: hashOnHeader3,
+			}
+		}
+		protocol3 := new(shared.AIGatewayMCPServerUpstreamServerConfigProtocol)
+		if !r.UpstreamServer.Config.Protocol.IsUnknown() && !r.UpstreamServer.Config.Protocol.IsNull() {
+			*protocol3 = shared.AIGatewayMCPServerUpstreamServerConfigProtocol(r.UpstreamServer.Config.Protocol.ValueString())
+		} else {
+			protocol3 = nil
+		}
+		path5 := new(string)
+		if !r.UpstreamServer.Config.Path.IsUnknown() && !r.UpstreamServer.Config.Path.IsNull() {
+			*path5 = r.UpstreamServer.Config.Path.ValueString()
+		} else {
+			path5 = nil
+		}
 		certificates3 := make([]string, 0, len(r.UpstreamServer.Config.Certificates))
 		for certificatesIndex3 := range r.UpstreamServer.Config.Certificates {
 			certificates3 = append(certificates3, r.UpstreamServer.Config.Certificates[certificatesIndex3].ValueString())
@@ -15186,7 +15742,7 @@ func (r *AIGatewayMCPServerResourceModel) ToSharedUpdateAIGatewayMCPServerReques
 		}
 		var upstream3 *shared.AIGatewayMCPServerUpstreamConfig
 		if r.UpstreamServer.Config.Upstream != nil {
-			var auth4 *shared.AIGatewayMCPServerUpstreamConfigAuth
+			var auth4 *shared.Auth
 			if r.UpstreamServer.Config.Upstream.Auth != nil {
 				var aiGatewayUpstreamAuthAws3 *shared.AIGatewayUpstreamAuthAWS
 				if r.UpstreamServer.Config.Upstream.Auth.Aws != nil {
@@ -15243,7 +15799,7 @@ func (r *AIGatewayMCPServerResourceModel) ToSharedUpdateAIGatewayMCPServerReques
 					}
 				}
 				if aiGatewayUpstreamAuthAws3 != nil {
-					auth4 = &shared.AIGatewayMCPServerUpstreamConfigAuth{
+					auth4 = &shared.Auth{
 						AIGatewayUpstreamAuthAWS: aiGatewayUpstreamAuthAws3,
 					}
 				}
@@ -15261,6 +15817,10 @@ func (r *AIGatewayMCPServerResourceModel) ToSharedUpdateAIGatewayMCPServerReques
 			MaxRequestBodySize:   maxRequestBodySize4,
 			Server:               server3,
 			URL:                  url3,
+			Targets:              targets3,
+			Balancer:             balancer3,
+			Protocol:             protocol3,
+			Path:                 path5,
 			Certificates:         certificates3,
 			CaCertificates:       caCertificates3,
 			Upstream:             upstream3,

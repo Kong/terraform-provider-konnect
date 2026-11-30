@@ -169,6 +169,8 @@ func (r *AIGatewayResource) Schema(ctx context.Context, req resource.SchemaReque
 					`` + "\n" +
 					`Data planes older than this version still connect for topology visibility.` + "\n" +
 					`` + "\n" +
+					`Can only be set when deployment_type is ` + "`" + `hybrid` + "`" + `. For ` + "`" + `managed` + "`" + ` and ` + "`" + `serverless` + "`" + ` deployments, Konnect manages this value and it is read-only.` + "\n" +
+					`` + "\n" +
 					`When not specified, the latest generally available runtime version is used.` + "\n" +
 					`` + "\n" +
 					`When runtime_auto_upgrade is enabled (the default), this value is raised automatically to track the minimum runtime version reported across connected data planes, so any value set here may be superseded as the fleet upgrades.`,
@@ -223,10 +225,13 @@ func (r *AIGatewayResource) Schema(ctx context.Context, req resource.SchemaReque
 				Description: `Array of proxy URLs associated with reaching the data-planes connected to a control-plane.`,
 			},
 			"runtime_auto_upgrade": schema.BoolAttribute{
-				Computed:    true,
-				Optional:    true,
-				Default:     booldefault.StaticBool(true),
-				Description: `Whether the control plane should automatically raise min_runtime_version to match the DP fleet's minimum runtime version (the lowest AI Gateway runtime version reported across all connected data planes) as that value increases. Default: true`,
+				Computed: true,
+				Optional: true,
+				Default:  booldefault.StaticBool(true),
+				MarkdownDescription: `Whether the control plane should automatically raise min_runtime_version to match the DP fleet's minimum runtime version (the lowest AI Gateway runtime version reported across all connected data planes) as that value increases.` + "\n" +
+					`` + "\n" +
+					`Can only be set when deployment_type is ` + "`" + `hybrid` + "`" + `. For ` + "`" + `managed` + "`" + ` and ` + "`" + `serverless` + "`" + ` deployments, Konnect manages runtime upgrades and this value is read-only.` + "\n" +
+					`Default: true`,
 			},
 			"updated_at": schema.StringAttribute{
 				Computed: true,

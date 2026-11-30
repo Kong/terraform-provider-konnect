@@ -8,13 +8,17 @@ import (
 
 type AIGatewayMCPServerKongListenerConfig struct {
 	AllowedVersions    []types.String                               `tfsdk:"allowed_versions"`
+	Balancer           *CreateAIGatewayAgentRequestBalancer         `tfsdk:"balancer"`
 	CaCertificates     []types.String                               `tfsdk:"ca_certificates"`
 	Cache              *AIGatewayMCPServerConversionListenerCache   `tfsdk:"cache"`
 	Certificates       []types.String                               `tfsdk:"certificates"`
 	Logging            *AIGatewayMCPServerConversionListenerLogging `tfsdk:"logging"`
 	MaxRequestBodySize types.Int64                                  `tfsdk:"max_request_body_size"`
+	Path               types.String                                 `tfsdk:"path"`
+	Protocol           types.String                                 `tfsdk:"protocol"`
 	Route              *AIGatewayRouteConfig                        `tfsdk:"route"`
 	Server             *AIGatewayMCPServerServerConfigBase          `tfsdk:"server"`
-	Upstream           *AIGatewayUpstreamConfig                     `tfsdk:"upstream"`
+	Targets            []AIGatewayUpstreamTarget                    `tfsdk:"targets"`
+	Upstream           *AIGatewayMCPServerUpstreamConfig            `tfsdk:"upstream"`
 	URL                types.String                                 `tfsdk:"url"`
 }

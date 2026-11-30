@@ -877,6 +877,102 @@ resource "konnect_ai_gateway_model_provider" "my_aigatewaymodelprovider" {
       subject_token_type = "api_key"
     }
   }
+  fireworks = {
+    config = {
+      auth = {
+        headers = [
+          {
+            name  = "...my_name..."
+            value = "...my_value..."
+          }
+        ]
+        params = [
+          {
+            location = "query"
+            name     = "...my_name..."
+            value    = "...my_value..."
+          }
+        ]
+      }
+    }
+    datastores = [
+      {
+        name = "shared-redis"
+      }
+    ]
+    display_name = "Azure AI SE"
+    labels = {
+      key = "value"
+    }
+    managed_by = {
+      key = "value"
+    }
+    name = "azure-ai-se"
+    token_vault = {
+      cache = {
+        redis = {
+          cloud_authentication = {
+            azure = {
+              client_id     = "...my_client_id..."
+              client_secret = "...my_client_secret..."
+              tenant_id     = "...my_tenant_id..."
+            }
+          }
+          cluster = {
+            max_redirections = 5
+            nodes = [
+              {
+                ip   = "127.0.0.1"
+                port = 6379
+              }
+            ]
+          }
+          connect_timeout       = 2000
+          connection_is_proxied = false
+          database              = 0
+          host                  = "127.0.0.1"
+          keepalive = {
+            backlog   = 1211673096
+            pool_size = 256
+          }
+          password     = "...my_password..."
+          port         = 6379
+          read_timeout = 2000
+          send_timeout = 2000
+          sentinel = {
+            master = "...my_master..."
+            nodes = [
+              {
+                host = "127.0.0.1"
+                port = 6379
+              }
+            ]
+            password = "...my_password..."
+            role     = "slave"
+            username = "...my_username..."
+          }
+          server_name = "...my_server_name..."
+          ssl         = true
+          ssl_verify  = true
+          username    = "...my_username..."
+        }
+      }
+      credential = {
+        inbound = {
+          location = "header"
+          name     = "...my_name..."
+          prefix   = "...my_prefix..."
+        }
+        outbound = {
+          location = "body"
+          name     = "...my_name..."
+          prefix   = "...my_prefix..."
+        }
+      }
+      provider           = "...my_provider..."
+      subject_token_type = "access_token"
+    }
+  }
   gateway_id = "5f9fd312-a987-4628-b4c5-bb4f4fddd5f7"
   gemini = {
     config = {
@@ -1260,6 +1356,100 @@ resource "konnect_ai_gateway_model_provider" "my_aigatewaymodelprovider" {
         }
         outbound = {
           location = "query"
+          name     = "...my_name..."
+          prefix   = "...my_prefix..."
+        }
+      }
+      provider           = "...my_provider..."
+      subject_token_type = "api_key"
+    }
+  }
+  meta = {
+    config = {
+      auth = {
+        headers = [
+          {
+            name  = "...my_name..."
+            value = "...my_value..."
+          }
+        ]
+        params = [
+          {
+            location = "query"
+            name     = "...my_name..."
+            value    = "...my_value..."
+          }
+        ]
+      }
+    }
+    datastores = [
+      {
+        name = "shared-redis"
+      }
+    ]
+    display_name = "Azure AI SE"
+    labels = {
+      key = "value"
+    }
+    managed_by = {
+      key = "value"
+    }
+    name = "azure-ai-se"
+    token_vault = {
+      cache = {
+        redis = {
+          cloud_authentication = {
+            gcp = {
+              service_account_json = "...my_service_account_json..."
+            }
+          }
+          cluster = {
+            max_redirections = 5
+            nodes = [
+              {
+                ip   = "127.0.0.1"
+                port = 6379
+              }
+            ]
+          }
+          connect_timeout       = 2000
+          connection_is_proxied = false
+          database              = 0
+          host                  = "127.0.0.1"
+          keepalive = {
+            backlog   = 552848536
+            pool_size = 256
+          }
+          password     = "...my_password..."
+          port         = 6379
+          read_timeout = 2000
+          send_timeout = 2000
+          sentinel = {
+            master = "...my_master..."
+            nodes = [
+              {
+                host = "127.0.0.1"
+                port = 6379
+              }
+            ]
+            password = "...my_password..."
+            role     = "any"
+            username = "...my_username..."
+          }
+          server_name = "...my_server_name..."
+          ssl         = true
+          ssl_verify  = true
+          username    = "...my_username..."
+        }
+      }
+      credential = {
+        inbound = {
+          location = "body"
+          name     = "...my_name..."
+          prefix   = "...my_prefix..."
+        }
+        outbound = {
+          location = "body"
           name     = "...my_name..."
           prefix   = "...my_prefix..."
         }
@@ -1662,6 +1852,106 @@ resource "konnect_ai_gateway_model_provider" "my_aigatewaymodelprovider" {
       subject_token_type = "access_token"
     }
   }
+  togetherai = {
+    config = {
+      auth = {
+        headers = [
+          {
+            name  = "...my_name..."
+            value = "...my_value..."
+          }
+        ]
+        params = [
+          {
+            location = "body"
+            name     = "...my_name..."
+            value    = "...my_value..."
+          }
+        ]
+      }
+    }
+    datastores = [
+      {
+        name = "shared-redis"
+      }
+    ]
+    display_name = "Azure AI SE"
+    labels = {
+      key = "value"
+    }
+    managed_by = {
+      key = "value"
+    }
+    name = "azure-ai-se"
+    token_vault = {
+      cache = {
+        redis = {
+          cloud_authentication = {
+            aws = {
+              access_key_id     = "...my_access_key_id..."
+              assume_role_arn   = "...my_assume_role_arn..."
+              cache_name        = "...my_cache_name..."
+              is_serverless     = true
+              region            = "...my_region..."
+              role_session_name = "...my_role_session_name..."
+              secret_access_key = "...my_secret_access_key..."
+            }
+          }
+          cluster = {
+            max_redirections = 5
+            nodes = [
+              {
+                ip   = "127.0.0.1"
+                port = 6379
+              }
+            ]
+          }
+          connect_timeout       = 2000
+          connection_is_proxied = false
+          database              = 0
+          host                  = "127.0.0.1"
+          keepalive = {
+            backlog   = 1133811132
+            pool_size = 256
+          }
+          password     = "...my_password..."
+          port         = 6379
+          read_timeout = 2000
+          send_timeout = 2000
+          sentinel = {
+            master = "...my_master..."
+            nodes = [
+              {
+                host = "127.0.0.1"
+                port = 6379
+              }
+            ]
+            password = "...my_password..."
+            role     = "any"
+            username = "...my_username..."
+          }
+          server_name = "...my_server_name..."
+          ssl         = true
+          ssl_verify  = true
+          username    = "...my_username..."
+        }
+      }
+      credential = {
+        inbound = {
+          location = "header"
+          name     = "...my_name..."
+          prefix   = "...my_prefix..."
+        }
+        outbound = {
+          location = "header"
+          name     = "...my_name..."
+          prefix   = "...my_prefix..."
+        }
+      }
+      provider           = "...my_provider..."
+      subject_token_type = "api_key"
+    }
+  }
   typesafe = {
     config = {
       auth = {
@@ -2059,6 +2349,7 @@ resource "konnect_ai_gateway_model_provider" "my_aigatewaymodelprovider" {
 - `dashscope` (Attributes) Configuration for an upstream model provider. (see [below for nested schema](#nestedatt--dashscope))
 - `databricks` (Attributes) Configuration for an upstream model provider. (see [below for nested schema](#nestedatt--databricks))
 - `deepseek` (Attributes) Configuration for an upstream model provider. (see [below for nested schema](#nestedatt--deepseek))
+- `fireworks` (Attributes) Configuration for an upstream model provider. (see [below for nested schema](#nestedatt--fireworks))
 - `gemini` (Attributes) Config for GCP model provider. (see [below for nested schema](#nestedatt--gemini))
 - `huggingface` (Attributes) Configuration for an upstream model provider. (see [below for nested schema](#nestedatt--huggingface))
 - `kimi` (Attributes) Configuration for an upstream model provider. (see [below for nested schema](#nestedatt--kimi))
@@ -2068,10 +2359,12 @@ Deprecated: the `llama2` provider is deprecated and will be removed in 3.0. Migr
 target by its `format` value: `ollama` maps to the `ollama` provider, `openai` maps to the
 `openai` provider with `upstream_url` set on the target, or to the `vllm` provider; `raw`
 has no replacement provider. (see [below for nested schema](#nestedatt--llama2))
+- `meta` (Attributes) Configuration for an upstream model provider. (see [below for nested schema](#nestedatt--meta))
 - `mistral` (Attributes) Configuration for an upstream model provider. (see [below for nested schema](#nestedatt--mistral))
 - `ollama` (Attributes) Configuration for an upstream model provider. (see [below for nested schema](#nestedatt--ollama))
 - `openai` (Attributes) Configuration for an upstream model provider. (see [below for nested schema](#nestedatt--openai))
 - `sagemaker` (Attributes) Config for Sagemaker model provider. (see [below for nested schema](#nestedatt--sagemaker))
+- `togetherai` (Attributes) Configuration for an upstream model provider. (see [below for nested schema](#nestedatt--togetherai))
 - `typesafe` (Attributes) Configuration for an upstream model provider. (see [below for nested schema](#nestedatt--typesafe))
 - `vercel` (Attributes) Configuration for an upstream model provider. (see [below for nested schema](#nestedatt--vercel))
 - `vllm` (Attributes) Configuration for an upstream model provider. (see [below for nested schema](#nestedatt--vllm))
@@ -4957,6 +5250,323 @@ Read-Only:
 
 
 
+<a id="nestedatt--fireworks"></a>
+### Nested Schema for `fireworks`
+
+Required:
+
+- `config` (Attributes) Configuration for the model provider. (see [below for nested schema](#nestedatt--fireworks--config))
+- `display_name` (String) The display name for this model provider instance.
+- `name` (String) A user-defined unique identifier for this model provider instance, used as a stable human-readable reference. This value is immutable after creation.
+
+Optional:
+
+- `datastores` (Attributes List) The Token Vault Datastore holding this entity's credential storage: the directory credentials
+are written to, and the encryption keys that seal them. Required when `token_vault` is set
+(on an auth strategy, when its credential manager is enabled), and the referenced Datastore
+must have type `token-vault`. Only one Datastore can be referenced.
+
+**Requires a minimum runtime version of `2.3`**. (see [below for nested schema](#nestedatt--fireworks--datastores))
+- `labels` (Map of String) Public labels store information about an entity that can be used for filtering a list of objects.
+
+Public labels are intended to store **PUBLIC** metadata. 
+
+Keys must be of length 1-63 characters, and cannot start with "kong", "konnect", "mesh", "kic", or "_".
+- `managed_by` (Map of String) Stores information about what manages this entity, such as the tool or system responsible for its lifecycle (for example, `terraform`).
+
+Keys must be 1–63 characters long, start and end with an alphanumeric character, and may contain dashes (`-`), underscores (`_`), and dots (`.`).
+Values must be 1–127 characters long and must not be empty.
+Keys and values must not contain spaces or control characters.
+- `token_vault` (Attributes) Resolves an upstream credential per request via Kong's Token Vault instead of sending a static
+credential. The directory credentials live in, and the keys that encrypt them, come from the
+`token-vault` Datastore this entity references, and are returned read-only in `storage`.
+
+Callers must enroll with the configured Token Vault provider before the credential can be
+resolved. Until enrollment completes, an MCP Server serves virtual `authenticate` and
+`check_authentication_status` tools that guide the caller through the enrollment flow.
+
+**Requires a minimum runtime version of `2.3`**. (see [below for nested schema](#nestedatt--fireworks--token_vault))
+
+Read-Only:
+
+- `created_at` (String) An ISO-8601 timestamp representation of entity creation date.
+- `id` (String) Contains a unique identifier used for this resource.
+- `updated_at` (String) An ISO-8601 timestamp representation of entity update date.
+
+<a id="nestedatt--fireworks--config"></a>
+### Nested Schema for `fireworks.config`
+
+Required:
+
+- `auth` (Attributes) Basic auth config for an upstream model provider. (see [below for nested schema](#nestedatt--fireworks--config--auth))
+
+<a id="nestedatt--fireworks--config--auth"></a>
+### Nested Schema for `fireworks.config.auth`
+
+Optional:
+
+- `headers` (Attributes List) (see [below for nested schema](#nestedatt--fireworks--config--auth--headers))
+- `params` (Attributes List) (see [below for nested schema](#nestedatt--fireworks--config--auth--params))
+
+<a id="nestedatt--fireworks--config--auth--headers"></a>
+### Nested Schema for `fireworks.config.auth.headers`
+
+Optional:
+
+- `name` (String) The name of the header used for authentication.
+This field is [referenceable](https://developer.konghq.com/gateway/entities/vault/#how-do-i-reference-secrets-stored-in-a-vault).
+Not Null
+- `value` (String) The auth header value for ‘header_name’, for example ‘Bearer key...’.
+This field is [referenceable](https://developer.konghq.com/gateway/entities/vault/#how-do-i-reference-secrets-stored-in-a-vault).
+
+
+<a id="nestedatt--fireworks--config--auth--params"></a>
+### Nested Schema for `fireworks.config.auth.params`
+
+Optional:
+
+- `location` (String) Specify whether the param name and value options go in a query string, or the POST form/JSON body. possible known values include one of ["body", "query"]; Not Null
+- `name` (String) This field is [referenceable](https://developer.konghq.com/gateway/entities/vault/#how-do-i-reference-secrets-stored-in-a-vault). Not Null
+- `value` (String) This field is [referenceable](https://developer.konghq.com/gateway/entities/vault/#how-do-i-reference-secrets-stored-in-a-vault).
+
+
+
+
+<a id="nestedatt--fireworks--datastores"></a>
+### Nested Schema for `fireworks.datastores`
+
+Optional:
+
+- `name` (String) An immutable user-defined identifier for this resource. Not Null
+
+
+<a id="nestedatt--fireworks--token_vault"></a>
+### Nested Schema for `fireworks.token_vault`
+
+Required:
+
+- `provider` (String) Name of the upstream credential provider registered in the Token Vault directory.
+
+Optional:
+
+- `cache` (Attributes) Optional best-effort cache for exchanged credentials, shared across the cluster. Losing it
+only costs a re-exchange. Credentials are encrypted with the keys held by the Token Vault
+Datastore before being cached. (see [below for nested schema](#nestedatt--fireworks--token_vault--cache))
+- `credential` (Attributes) Where the caller's subject token is read from, and where the credential the Token Vault returns
+is placed on the upstream request.
+
+Both placements default to `Authorization: Bearer <credential>` in a header, though an
+`outbound` placement left unset honours whatever the provider advertises instead. Set them for
+providers that take the credential elsewhere, such as an `x-api-key` header carrying the raw
+credential. (see [below for nested schema](#nestedatt--fireworks--token_vault--credential))
+- `subject_token_type` (String) The kind of bearer token the caller presents, which the Token Vault exchanges for the
+upstream credential. Omit it unless the request shape makes the token type ambiguous: it is
+otherwise resolved from the request, and failing that from the token's shape (a JWS is an
+`access_token`, anything else an `api_key`).
+possible known values include one of ["access_token", "api_key"]
+
+Read-Only:
+
+- `storage` (Attributes) Read-only. The directory and encryption key versions this entity's credentials are stored
+with, resolved from the `token-vault` Datastore referenced in `datastores`; change them on
+the Datastore. (see [below for nested schema](#nestedatt--fireworks--token_vault--storage))
+
+<a id="nestedatt--fireworks--token_vault--cache"></a>
+### Nested Schema for `fireworks.token_vault.cache`
+
+Optional:
+
+- `redis` (Attributes) Config for connecting to a Cloud Provider's Redis instance. (see [below for nested schema](#nestedatt--fireworks--token_vault--cache--redis))
+
+<a id="nestedatt--fireworks--token_vault--cache--redis"></a>
+### Nested Schema for `fireworks.token_vault.cache.redis`
+
+Optional:
+
+- `cloud_authentication` (Attributes) Auth related config for connecting to a Cloud Provider's Redis instance. (see [below for nested schema](#nestedatt--fireworks--token_vault--cache--redis--cloud_authentication))
+- `cluster` (Attributes) Cluster configuration for the Redis connection. (see [below for nested schema](#nestedatt--fireworks--token_vault--cache--redis--cluster))
+- `connect_timeout` (Number) An integer representing a timeout in milliseconds. Must be between 0 and 2^31-2. Default: 2000
+- `connection_is_proxied` (Boolean) If the connection to Redis is proxied (e.g. Envoy), set it `true`. Set the `host` and `port` to point to the proxy address. Default: false
+- `database` (Number) Database to use for the Redis connection when using the `redis` strategy. Default: 0
+- `host` (String) A string representing a host name, such as example.com.
+This field is [referenceable](https://developer.konghq.com/gateway/entities/vault/#how-do-i-reference-secrets-stored-in-a-vault).
+Default: "127.0.0.1"
+- `keepalive` (Attributes) Keepalive configuration for the Redis connection. (see [below for nested schema](#nestedatt--fireworks--token_vault--cache--redis--keepalive))
+- `password` (String) Password to use for Redis connections. If undefined, no AUTH commands are sent to Redis.
+This field is [referenceable](https://developer.konghq.com/gateway/entities/vault/#how-do-i-reference-secrets-stored-in-a-vault).
+- `port` (String) An integer representing a port number between 0 and 65535, inclusive.
+This field is [referenceable](https://developer.konghq.com/gateway/entities/vault/#how-do-i-reference-secrets-stored-in-a-vault).
+Default: "6379"
+- `read_timeout` (Number) An integer representing a timeout in milliseconds. Must be between 0 and 2^31-2. Default: 2000
+- `send_timeout` (Number) An integer representing a timeout in milliseconds. Must be between 0 and 2^31-2. Default: 2000
+- `sentinel` (Attributes) Configuration for Redis Sentinel. (see [below for nested schema](#nestedatt--fireworks--token_vault--cache--redis--sentinel))
+- `server_name` (String) A string representing an SNI (server name indication) value for TLS.
+This field is [referenceable](https://developer.konghq.com/gateway/entities/vault/#how-do-i-reference-secrets-stored-in-a-vault).
+- `ssl` (Boolean) If set to true, uses SSL to connect to Redis. Default: true
+- `ssl_verify` (Boolean) If set to true, verifies the validity of the server SSL certificate. If setting this parameter, also configure `lua_ssl_trusted_certificate` in `kong.conf` to specify the CA (or server) certificate used by your Redis server. You may also need to configure `lua_ssl_verify_depth` accordingly. Default: true
+- `username` (String) Username to use for Redis connections. If undefined, ACL authentication won't be performed. This requires Redis v6.0.0+. To be compatible with Redis v5.x.y, you can set it to `default`.
+This field is [referenceable](https://developer.konghq.com/gateway/entities/vault/#how-do-i-reference-secrets-stored-in-a-vault).
+
+<a id="nestedatt--fireworks--token_vault--cache--redis--cloud_authentication"></a>
+### Nested Schema for `fireworks.token_vault.cache.redis.cloud_authentication`
+
+Optional:
+
+- `aws` (Attributes) AWS specific configs for connecting to a Cloud Provider's redis instance. (see [below for nested schema](#nestedatt--fireworks--token_vault--cache--redis--cloud_authentication--aws))
+- `azure` (Attributes) Azure specific configs for connecting to a Cloud Provider's redis instance. (see [below for nested schema](#nestedatt--fireworks--token_vault--cache--redis--cloud_authentication--azure))
+- `gcp` (Attributes) GCP specific configs for connecting to a Cloud Provider's redis instance. (see [below for nested schema](#nestedatt--fireworks--token_vault--cache--redis--cloud_authentication--gcp))
+
+<a id="nestedatt--fireworks--token_vault--cache--redis--cloud_authentication--aws"></a>
+### Nested Schema for `fireworks.token_vault.cache.redis.cloud_authentication.aws`
+
+Optional:
+
+- `access_key_id` (String) AWS Access Key ID to be used for authentication.
+This field is [referenceable](https://developer.konghq.com/gateway/entities/vault/#how-do-i-reference-secrets-stored-in-a-vault).
+- `assume_role_arn` (String) The ARN of the IAM role to assume for generating ElastiCache IAM authentication tokens.
+This field is [referenceable](https://developer.konghq.com/gateway/entities/vault/#how-do-i-reference-secrets-stored-in-a-vault).
+- `cache_name` (String) The name of the AWS Elasticache cluster.
+This field is [referenceable](https://developer.konghq.com/gateway/entities/vault/#how-do-i-reference-secrets-stored-in-a-vault).
+- `is_serverless` (Boolean) This flag specifies whether the cluster is serverless. Default: true
+- `region` (String) The region of the AWS ElastiCache cluster.
+This field is [referenceable](https://developer.konghq.com/gateway/entities/vault/#how-do-i-reference-secrets-stored-in-a-vault).
+- `role_session_name` (String) The session name for the temporary credentials when assuming the IAM role.
+This field is [referenceable](https://developer.konghq.com/gateway/entities/vault/#how-do-i-reference-secrets-stored-in-a-vault).
+- `secret_access_key` (String) AWS Secret Access Key.
+This field is [referenceable](https://developer.konghq.com/gateway/entities/vault/#how-do-i-reference-secrets-stored-in-a-vault).
+
+
+<a id="nestedatt--fireworks--token_vault--cache--redis--cloud_authentication--azure"></a>
+### Nested Schema for `fireworks.token_vault.cache.redis.cloud_authentication.azure`
+
+Optional:
+
+- `client_id` (String) Azure Client ID.
+This field is [referenceable](https://developer.konghq.com/gateway/entities/vault/#how-do-i-reference-secrets-stored-in-a-vault).
+- `client_secret` (String) Azure Client Secret.
+This field is [referenceable](https://developer.konghq.com/gateway/entities/vault/#how-do-i-reference-secrets-stored-in-a-vault).
+- `tenant_id` (String) Azure Tenant ID.
+This field is [referenceable](https://developer.konghq.com/gateway/entities/vault/#how-do-i-reference-secrets-stored-in-a-vault).
+
+
+<a id="nestedatt--fireworks--token_vault--cache--redis--cloud_authentication--gcp"></a>
+### Nested Schema for `fireworks.token_vault.cache.redis.cloud_authentication.gcp`
+
+Optional:
+
+- `service_account_json` (String) GCP Service Account JSON.
+This field is [referenceable](https://developer.konghq.com/gateway/entities/vault/#how-do-i-reference-secrets-stored-in-a-vault).
+
+
+
+<a id="nestedatt--fireworks--token_vault--cache--redis--cluster"></a>
+### Nested Schema for `fireworks.token_vault.cache.redis.cluster`
+
+Optional:
+
+- `max_redirections` (Number) Maximum retry attempts for redirection. Default: 5
+- `nodes` (Attributes List) Cluster addresses to use for Redis connections when the `redis` strategy is defined. Defining this field implies using a Redis Cluster. The minimum length of the array is 1 element. (see [below for nested schema](#nestedatt--fireworks--token_vault--cache--redis--cluster--nodes))
+
+<a id="nestedatt--fireworks--token_vault--cache--redis--cluster--nodes"></a>
+### Nested Schema for `fireworks.token_vault.cache.redis.cluster.nodes`
+
+Optional:
+
+- `ip` (String) A string representing a host name, such as example.com. Default: "127.0.0.1"
+- `port` (Number) An integer representing a port number between 0 and 65535, inclusive. Default: 6379
+
+
+
+<a id="nestedatt--fireworks--token_vault--cache--redis--keepalive"></a>
+### Nested Schema for `fireworks.token_vault.cache.redis.keepalive`
+
+Optional:
+
+- `backlog` (Number) Limits the total number of opened connections for a pool. If the connection pool is full, connection queues above the limit go into the backlog queue. If the backlog queue is full, subsequent connect operations fail and return `nil`. Queued operations (subject to set timeouts) resume once the number of connections in the pool is less than `pool_size`. If latency is high or throughput is low, try increasing this value. Empirically, this value is larger than `pool_size`.
+- `pool_size` (Number) The size limit for every cosocket connection pool associated with every remote server, per worker process. If neither `pool_size` nor `backlog` is specified, no pool is created. If `pool_size` isn't specified but `backlog` is specified, then the pool uses the default value. Try to increase (e.g. 512) this value if latency is high or throughput is low. Default: 256
+
+
+<a id="nestedatt--fireworks--token_vault--cache--redis--sentinel"></a>
+### Nested Schema for `fireworks.token_vault.cache.redis.sentinel`
+
+Optional:
+
+- `master` (String) Sentinel master to use for Redis connections. Defining this value implies using Redis Sentinel.
+- `nodes` (Attributes List) Sentinel node addresses to use for Redis connections when the `redis` strategy is defined. Defining this field implies using a Redis Sentinel. The minimum length of the array is 1 element. (see [below for nested schema](#nestedatt--fireworks--token_vault--cache--redis--sentinel--nodes))
+- `password` (String) Sentinel password to authenticate with a Redis Sentinel instance. If undefined, no AUTH commands are sent to Redis Sentinels.
+This field is [referenceable](https://developer.konghq.com/gateway/entities/vault/#how-do-i-reference-secrets-stored-in-a-vault).
+- `role` (String) Sentinel role to use for Redis connections when the `redis` strategy is defined. Defining this value implies using Redis Sentinel. possible known values include one of ["any", "master", "slave"]
+- `username` (String) Sentinel username to authenticate with a Redis Sentinel instance. If undefined, ACL authentication won't be performed. This requires Redis v6.2.0+.
+This field is [referenceable](https://developer.konghq.com/gateway/entities/vault/#how-do-i-reference-secrets-stored-in-a-vault).
+
+<a id="nestedatt--fireworks--token_vault--cache--redis--sentinel--nodes"></a>
+### Nested Schema for `fireworks.token_vault.cache.redis.sentinel.nodes`
+
+Optional:
+
+- `host` (String) A string representing a host name, such as example.com. Default: "127.0.0.1"
+- `port` (Number) An integer representing a port number between 0 and 65535, inclusive. Default: 6379
+
+
+
+
+
+<a id="nestedatt--fireworks--token_vault--credential"></a>
+### Nested Schema for `fireworks.token_vault.credential`
+
+Optional:
+
+- `inbound` (Attributes) (see [below for nested schema](#nestedatt--fireworks--token_vault--credential--inbound))
+- `outbound` (Attributes) (see [below for nested schema](#nestedatt--fireworks--token_vault--credential--outbound))
+
+<a id="nestedatt--fireworks--token_vault--credential--inbound"></a>
+### Nested Schema for `fireworks.token_vault.credential.inbound`
+
+Optional:
+
+- `location` (String) Whether the credential travels in a header, the request body, or the query string. Defaults to `header`. possible known values include one of ["header", "body", "query"]
+- `name` (String) Name of the header, query parameter, or body field carrying the credential. Defaults to
+`Authorization` for a header, `access_token` otherwise.
+- `prefix` (String) String prepended verbatim to the credential value. Defaults to `Bearer ` (with its trailing
+space) for a header, and to no prefix otherwise. Set it to an empty string when the provider
+expects the raw credential.
+
+
+<a id="nestedatt--fireworks--token_vault--credential--outbound"></a>
+### Nested Schema for `fireworks.token_vault.credential.outbound`
+
+Optional:
+
+- `location` (String) Whether the credential travels in a header, the request body, or the query string. Defaults to `header`. possible known values include one of ["header", "body", "query"]
+- `name` (String) Name of the header, query parameter, or body field carrying the credential. Defaults to
+`Authorization` for a header, `access_token` otherwise.
+- `prefix` (String) String prepended verbatim to the credential value. Defaults to `Bearer ` (with its trailing
+space) for a header, and to no prefix otherwise. Set it to an empty string when the provider
+expects the raw credential.
+
+
+
+<a id="nestedatt--fireworks--token_vault--storage"></a>
+### Nested Schema for `fireworks.token_vault.storage`
+
+Read-Only:
+
+- `current_version` (String) The version of the encryption key used to encrypt new tokens.
+- `directory` (String) The name of the directory in which tokens are stored.
+- `keys` (Attributes List) The encryption keys used to protect stored tokens. Keep previous versions in the list so existing tokens can still be decrypted. (see [below for nested schema](#nestedatt--fireworks--token_vault--storage--keys))
+
+<a id="nestedatt--fireworks--token_vault--storage--keys"></a>
+### Nested Schema for `fireworks.token_vault.storage.keys`
+
+Read-Only:
+
+- `key` (String) A [vault reference](https://developer.konghq.com/gateway/entities/vault/#how-do-i-reference-secrets-stored-in-a-vault) to the encryption key. A literal key value is rejected.
+- `version` (String) The identifier of this key version.
+
+
+
+
+
 <a id="nestedatt--gemini"></a>
 ### Nested Schema for `gemini`
 
@@ -6268,6 +6878,323 @@ Read-Only:
 
 
 
+<a id="nestedatt--meta"></a>
+### Nested Schema for `meta`
+
+Required:
+
+- `config` (Attributes) Configuration for the model provider. (see [below for nested schema](#nestedatt--meta--config))
+- `display_name` (String) The display name for this model provider instance.
+- `name` (String) A user-defined unique identifier for this model provider instance, used as a stable human-readable reference. This value is immutable after creation.
+
+Optional:
+
+- `datastores` (Attributes List) The Token Vault Datastore holding this entity's credential storage: the directory credentials
+are written to, and the encryption keys that seal them. Required when `token_vault` is set
+(on an auth strategy, when its credential manager is enabled), and the referenced Datastore
+must have type `token-vault`. Only one Datastore can be referenced.
+
+**Requires a minimum runtime version of `2.3`**. (see [below for nested schema](#nestedatt--meta--datastores))
+- `labels` (Map of String) Public labels store information about an entity that can be used for filtering a list of objects.
+
+Public labels are intended to store **PUBLIC** metadata. 
+
+Keys must be of length 1-63 characters, and cannot start with "kong", "konnect", "mesh", "kic", or "_".
+- `managed_by` (Map of String) Stores information about what manages this entity, such as the tool or system responsible for its lifecycle (for example, `terraform`).
+
+Keys must be 1–63 characters long, start and end with an alphanumeric character, and may contain dashes (`-`), underscores (`_`), and dots (`.`).
+Values must be 1–127 characters long and must not be empty.
+Keys and values must not contain spaces or control characters.
+- `token_vault` (Attributes) Resolves an upstream credential per request via Kong's Token Vault instead of sending a static
+credential. The directory credentials live in, and the keys that encrypt them, come from the
+`token-vault` Datastore this entity references, and are returned read-only in `storage`.
+
+Callers must enroll with the configured Token Vault provider before the credential can be
+resolved. Until enrollment completes, an MCP Server serves virtual `authenticate` and
+`check_authentication_status` tools that guide the caller through the enrollment flow.
+
+**Requires a minimum runtime version of `2.3`**. (see [below for nested schema](#nestedatt--meta--token_vault))
+
+Read-Only:
+
+- `created_at` (String) An ISO-8601 timestamp representation of entity creation date.
+- `id` (String) Contains a unique identifier used for this resource.
+- `updated_at` (String) An ISO-8601 timestamp representation of entity update date.
+
+<a id="nestedatt--meta--config"></a>
+### Nested Schema for `meta.config`
+
+Required:
+
+- `auth` (Attributes) Basic auth config for an upstream model provider. (see [below for nested schema](#nestedatt--meta--config--auth))
+
+<a id="nestedatt--meta--config--auth"></a>
+### Nested Schema for `meta.config.auth`
+
+Optional:
+
+- `headers` (Attributes List) (see [below for nested schema](#nestedatt--meta--config--auth--headers))
+- `params` (Attributes List) (see [below for nested schema](#nestedatt--meta--config--auth--params))
+
+<a id="nestedatt--meta--config--auth--headers"></a>
+### Nested Schema for `meta.config.auth.headers`
+
+Optional:
+
+- `name` (String) The name of the header used for authentication.
+This field is [referenceable](https://developer.konghq.com/gateway/entities/vault/#how-do-i-reference-secrets-stored-in-a-vault).
+Not Null
+- `value` (String) The auth header value for ‘header_name’, for example ‘Bearer key...’.
+This field is [referenceable](https://developer.konghq.com/gateway/entities/vault/#how-do-i-reference-secrets-stored-in-a-vault).
+
+
+<a id="nestedatt--meta--config--auth--params"></a>
+### Nested Schema for `meta.config.auth.params`
+
+Optional:
+
+- `location` (String) Specify whether the param name and value options go in a query string, or the POST form/JSON body. possible known values include one of ["body", "query"]; Not Null
+- `name` (String) This field is [referenceable](https://developer.konghq.com/gateway/entities/vault/#how-do-i-reference-secrets-stored-in-a-vault). Not Null
+- `value` (String) This field is [referenceable](https://developer.konghq.com/gateway/entities/vault/#how-do-i-reference-secrets-stored-in-a-vault).
+
+
+
+
+<a id="nestedatt--meta--datastores"></a>
+### Nested Schema for `meta.datastores`
+
+Optional:
+
+- `name` (String) An immutable user-defined identifier for this resource. Not Null
+
+
+<a id="nestedatt--meta--token_vault"></a>
+### Nested Schema for `meta.token_vault`
+
+Required:
+
+- `provider` (String) Name of the upstream credential provider registered in the Token Vault directory.
+
+Optional:
+
+- `cache` (Attributes) Optional best-effort cache for exchanged credentials, shared across the cluster. Losing it
+only costs a re-exchange. Credentials are encrypted with the keys held by the Token Vault
+Datastore before being cached. (see [below for nested schema](#nestedatt--meta--token_vault--cache))
+- `credential` (Attributes) Where the caller's subject token is read from, and where the credential the Token Vault returns
+is placed on the upstream request.
+
+Both placements default to `Authorization: Bearer <credential>` in a header, though an
+`outbound` placement left unset honours whatever the provider advertises instead. Set them for
+providers that take the credential elsewhere, such as an `x-api-key` header carrying the raw
+credential. (see [below for nested schema](#nestedatt--meta--token_vault--credential))
+- `subject_token_type` (String) The kind of bearer token the caller presents, which the Token Vault exchanges for the
+upstream credential. Omit it unless the request shape makes the token type ambiguous: it is
+otherwise resolved from the request, and failing that from the token's shape (a JWS is an
+`access_token`, anything else an `api_key`).
+possible known values include one of ["access_token", "api_key"]
+
+Read-Only:
+
+- `storage` (Attributes) Read-only. The directory and encryption key versions this entity's credentials are stored
+with, resolved from the `token-vault` Datastore referenced in `datastores`; change them on
+the Datastore. (see [below for nested schema](#nestedatt--meta--token_vault--storage))
+
+<a id="nestedatt--meta--token_vault--cache"></a>
+### Nested Schema for `meta.token_vault.cache`
+
+Optional:
+
+- `redis` (Attributes) Config for connecting to a Cloud Provider's Redis instance. (see [below for nested schema](#nestedatt--meta--token_vault--cache--redis))
+
+<a id="nestedatt--meta--token_vault--cache--redis"></a>
+### Nested Schema for `meta.token_vault.cache.redis`
+
+Optional:
+
+- `cloud_authentication` (Attributes) Auth related config for connecting to a Cloud Provider's Redis instance. (see [below for nested schema](#nestedatt--meta--token_vault--cache--redis--cloud_authentication))
+- `cluster` (Attributes) Cluster configuration for the Redis connection. (see [below for nested schema](#nestedatt--meta--token_vault--cache--redis--cluster))
+- `connect_timeout` (Number) An integer representing a timeout in milliseconds. Must be between 0 and 2^31-2. Default: 2000
+- `connection_is_proxied` (Boolean) If the connection to Redis is proxied (e.g. Envoy), set it `true`. Set the `host` and `port` to point to the proxy address. Default: false
+- `database` (Number) Database to use for the Redis connection when using the `redis` strategy. Default: 0
+- `host` (String) A string representing a host name, such as example.com.
+This field is [referenceable](https://developer.konghq.com/gateway/entities/vault/#how-do-i-reference-secrets-stored-in-a-vault).
+Default: "127.0.0.1"
+- `keepalive` (Attributes) Keepalive configuration for the Redis connection. (see [below for nested schema](#nestedatt--meta--token_vault--cache--redis--keepalive))
+- `password` (String) Password to use for Redis connections. If undefined, no AUTH commands are sent to Redis.
+This field is [referenceable](https://developer.konghq.com/gateway/entities/vault/#how-do-i-reference-secrets-stored-in-a-vault).
+- `port` (String) An integer representing a port number between 0 and 65535, inclusive.
+This field is [referenceable](https://developer.konghq.com/gateway/entities/vault/#how-do-i-reference-secrets-stored-in-a-vault).
+Default: "6379"
+- `read_timeout` (Number) An integer representing a timeout in milliseconds. Must be between 0 and 2^31-2. Default: 2000
+- `send_timeout` (Number) An integer representing a timeout in milliseconds. Must be between 0 and 2^31-2. Default: 2000
+- `sentinel` (Attributes) Configuration for Redis Sentinel. (see [below for nested schema](#nestedatt--meta--token_vault--cache--redis--sentinel))
+- `server_name` (String) A string representing an SNI (server name indication) value for TLS.
+This field is [referenceable](https://developer.konghq.com/gateway/entities/vault/#how-do-i-reference-secrets-stored-in-a-vault).
+- `ssl` (Boolean) If set to true, uses SSL to connect to Redis. Default: true
+- `ssl_verify` (Boolean) If set to true, verifies the validity of the server SSL certificate. If setting this parameter, also configure `lua_ssl_trusted_certificate` in `kong.conf` to specify the CA (or server) certificate used by your Redis server. You may also need to configure `lua_ssl_verify_depth` accordingly. Default: true
+- `username` (String) Username to use for Redis connections. If undefined, ACL authentication won't be performed. This requires Redis v6.0.0+. To be compatible with Redis v5.x.y, you can set it to `default`.
+This field is [referenceable](https://developer.konghq.com/gateway/entities/vault/#how-do-i-reference-secrets-stored-in-a-vault).
+
+<a id="nestedatt--meta--token_vault--cache--redis--cloud_authentication"></a>
+### Nested Schema for `meta.token_vault.cache.redis.cloud_authentication`
+
+Optional:
+
+- `aws` (Attributes) AWS specific configs for connecting to a Cloud Provider's redis instance. (see [below for nested schema](#nestedatt--meta--token_vault--cache--redis--cloud_authentication--aws))
+- `azure` (Attributes) Azure specific configs for connecting to a Cloud Provider's redis instance. (see [below for nested schema](#nestedatt--meta--token_vault--cache--redis--cloud_authentication--azure))
+- `gcp` (Attributes) GCP specific configs for connecting to a Cloud Provider's redis instance. (see [below for nested schema](#nestedatt--meta--token_vault--cache--redis--cloud_authentication--gcp))
+
+<a id="nestedatt--meta--token_vault--cache--redis--cloud_authentication--aws"></a>
+### Nested Schema for `meta.token_vault.cache.redis.cloud_authentication.aws`
+
+Optional:
+
+- `access_key_id` (String) AWS Access Key ID to be used for authentication.
+This field is [referenceable](https://developer.konghq.com/gateway/entities/vault/#how-do-i-reference-secrets-stored-in-a-vault).
+- `assume_role_arn` (String) The ARN of the IAM role to assume for generating ElastiCache IAM authentication tokens.
+This field is [referenceable](https://developer.konghq.com/gateway/entities/vault/#how-do-i-reference-secrets-stored-in-a-vault).
+- `cache_name` (String) The name of the AWS Elasticache cluster.
+This field is [referenceable](https://developer.konghq.com/gateway/entities/vault/#how-do-i-reference-secrets-stored-in-a-vault).
+- `is_serverless` (Boolean) This flag specifies whether the cluster is serverless. Default: true
+- `region` (String) The region of the AWS ElastiCache cluster.
+This field is [referenceable](https://developer.konghq.com/gateway/entities/vault/#how-do-i-reference-secrets-stored-in-a-vault).
+- `role_session_name` (String) The session name for the temporary credentials when assuming the IAM role.
+This field is [referenceable](https://developer.konghq.com/gateway/entities/vault/#how-do-i-reference-secrets-stored-in-a-vault).
+- `secret_access_key` (String) AWS Secret Access Key.
+This field is [referenceable](https://developer.konghq.com/gateway/entities/vault/#how-do-i-reference-secrets-stored-in-a-vault).
+
+
+<a id="nestedatt--meta--token_vault--cache--redis--cloud_authentication--azure"></a>
+### Nested Schema for `meta.token_vault.cache.redis.cloud_authentication.azure`
+
+Optional:
+
+- `client_id` (String) Azure Client ID.
+This field is [referenceable](https://developer.konghq.com/gateway/entities/vault/#how-do-i-reference-secrets-stored-in-a-vault).
+- `client_secret` (String) Azure Client Secret.
+This field is [referenceable](https://developer.konghq.com/gateway/entities/vault/#how-do-i-reference-secrets-stored-in-a-vault).
+- `tenant_id` (String) Azure Tenant ID.
+This field is [referenceable](https://developer.konghq.com/gateway/entities/vault/#how-do-i-reference-secrets-stored-in-a-vault).
+
+
+<a id="nestedatt--meta--token_vault--cache--redis--cloud_authentication--gcp"></a>
+### Nested Schema for `meta.token_vault.cache.redis.cloud_authentication.gcp`
+
+Optional:
+
+- `service_account_json` (String) GCP Service Account JSON.
+This field is [referenceable](https://developer.konghq.com/gateway/entities/vault/#how-do-i-reference-secrets-stored-in-a-vault).
+
+
+
+<a id="nestedatt--meta--token_vault--cache--redis--cluster"></a>
+### Nested Schema for `meta.token_vault.cache.redis.cluster`
+
+Optional:
+
+- `max_redirections` (Number) Maximum retry attempts for redirection. Default: 5
+- `nodes` (Attributes List) Cluster addresses to use for Redis connections when the `redis` strategy is defined. Defining this field implies using a Redis Cluster. The minimum length of the array is 1 element. (see [below for nested schema](#nestedatt--meta--token_vault--cache--redis--cluster--nodes))
+
+<a id="nestedatt--meta--token_vault--cache--redis--cluster--nodes"></a>
+### Nested Schema for `meta.token_vault.cache.redis.cluster.nodes`
+
+Optional:
+
+- `ip` (String) A string representing a host name, such as example.com. Default: "127.0.0.1"
+- `port` (Number) An integer representing a port number between 0 and 65535, inclusive. Default: 6379
+
+
+
+<a id="nestedatt--meta--token_vault--cache--redis--keepalive"></a>
+### Nested Schema for `meta.token_vault.cache.redis.keepalive`
+
+Optional:
+
+- `backlog` (Number) Limits the total number of opened connections for a pool. If the connection pool is full, connection queues above the limit go into the backlog queue. If the backlog queue is full, subsequent connect operations fail and return `nil`. Queued operations (subject to set timeouts) resume once the number of connections in the pool is less than `pool_size`. If latency is high or throughput is low, try increasing this value. Empirically, this value is larger than `pool_size`.
+- `pool_size` (Number) The size limit for every cosocket connection pool associated with every remote server, per worker process. If neither `pool_size` nor `backlog` is specified, no pool is created. If `pool_size` isn't specified but `backlog` is specified, then the pool uses the default value. Try to increase (e.g. 512) this value if latency is high or throughput is low. Default: 256
+
+
+<a id="nestedatt--meta--token_vault--cache--redis--sentinel"></a>
+### Nested Schema for `meta.token_vault.cache.redis.sentinel`
+
+Optional:
+
+- `master` (String) Sentinel master to use for Redis connections. Defining this value implies using Redis Sentinel.
+- `nodes` (Attributes List) Sentinel node addresses to use for Redis connections when the `redis` strategy is defined. Defining this field implies using a Redis Sentinel. The minimum length of the array is 1 element. (see [below for nested schema](#nestedatt--meta--token_vault--cache--redis--sentinel--nodes))
+- `password` (String) Sentinel password to authenticate with a Redis Sentinel instance. If undefined, no AUTH commands are sent to Redis Sentinels.
+This field is [referenceable](https://developer.konghq.com/gateway/entities/vault/#how-do-i-reference-secrets-stored-in-a-vault).
+- `role` (String) Sentinel role to use for Redis connections when the `redis` strategy is defined. Defining this value implies using Redis Sentinel. possible known values include one of ["any", "master", "slave"]
+- `username` (String) Sentinel username to authenticate with a Redis Sentinel instance. If undefined, ACL authentication won't be performed. This requires Redis v6.2.0+.
+This field is [referenceable](https://developer.konghq.com/gateway/entities/vault/#how-do-i-reference-secrets-stored-in-a-vault).
+
+<a id="nestedatt--meta--token_vault--cache--redis--sentinel--nodes"></a>
+### Nested Schema for `meta.token_vault.cache.redis.sentinel.nodes`
+
+Optional:
+
+- `host` (String) A string representing a host name, such as example.com. Default: "127.0.0.1"
+- `port` (Number) An integer representing a port number between 0 and 65535, inclusive. Default: 6379
+
+
+
+
+
+<a id="nestedatt--meta--token_vault--credential"></a>
+### Nested Schema for `meta.token_vault.credential`
+
+Optional:
+
+- `inbound` (Attributes) (see [below for nested schema](#nestedatt--meta--token_vault--credential--inbound))
+- `outbound` (Attributes) (see [below for nested schema](#nestedatt--meta--token_vault--credential--outbound))
+
+<a id="nestedatt--meta--token_vault--credential--inbound"></a>
+### Nested Schema for `meta.token_vault.credential.inbound`
+
+Optional:
+
+- `location` (String) Whether the credential travels in a header, the request body, or the query string. Defaults to `header`. possible known values include one of ["header", "body", "query"]
+- `name` (String) Name of the header, query parameter, or body field carrying the credential. Defaults to
+`Authorization` for a header, `access_token` otherwise.
+- `prefix` (String) String prepended verbatim to the credential value. Defaults to `Bearer ` (with its trailing
+space) for a header, and to no prefix otherwise. Set it to an empty string when the provider
+expects the raw credential.
+
+
+<a id="nestedatt--meta--token_vault--credential--outbound"></a>
+### Nested Schema for `meta.token_vault.credential.outbound`
+
+Optional:
+
+- `location` (String) Whether the credential travels in a header, the request body, or the query string. Defaults to `header`. possible known values include one of ["header", "body", "query"]
+- `name` (String) Name of the header, query parameter, or body field carrying the credential. Defaults to
+`Authorization` for a header, `access_token` otherwise.
+- `prefix` (String) String prepended verbatim to the credential value. Defaults to `Bearer ` (with its trailing
+space) for a header, and to no prefix otherwise. Set it to an empty string when the provider
+expects the raw credential.
+
+
+
+<a id="nestedatt--meta--token_vault--storage"></a>
+### Nested Schema for `meta.token_vault.storage`
+
+Read-Only:
+
+- `current_version` (String) The version of the encryption key used to encrypt new tokens.
+- `directory` (String) The name of the directory in which tokens are stored.
+- `keys` (Attributes List) The encryption keys used to protect stored tokens. Keep previous versions in the list so existing tokens can still be decrypted. (see [below for nested schema](#nestedatt--meta--token_vault--storage--keys))
+
+<a id="nestedatt--meta--token_vault--storage--keys"></a>
+### Nested Schema for `meta.token_vault.storage.keys`
+
+Read-Only:
+
+- `key` (String) A [vault reference](https://developer.konghq.com/gateway/entities/vault/#how-do-i-reference-secrets-stored-in-a-vault) to the encryption key. A literal key value is rejected.
+- `version` (String) The identifier of this key version.
+
+
+
+
+
 <a id="nestedatt--mistral"></a>
 ### Nested Schema for `mistral`
 
@@ -7530,6 +8457,323 @@ Read-Only:
 
 <a id="nestedatt--sagemaker--token_vault--storage--keys"></a>
 ### Nested Schema for `sagemaker.token_vault.storage.keys`
+
+Read-Only:
+
+- `key` (String) A [vault reference](https://developer.konghq.com/gateway/entities/vault/#how-do-i-reference-secrets-stored-in-a-vault) to the encryption key. A literal key value is rejected.
+- `version` (String) The identifier of this key version.
+
+
+
+
+
+<a id="nestedatt--togetherai"></a>
+### Nested Schema for `togetherai`
+
+Required:
+
+- `config` (Attributes) Configuration for the model provider. (see [below for nested schema](#nestedatt--togetherai--config))
+- `display_name` (String) The display name for this model provider instance.
+- `name` (String) A user-defined unique identifier for this model provider instance, used as a stable human-readable reference. This value is immutable after creation.
+
+Optional:
+
+- `datastores` (Attributes List) The Token Vault Datastore holding this entity's credential storage: the directory credentials
+are written to, and the encryption keys that seal them. Required when `token_vault` is set
+(on an auth strategy, when its credential manager is enabled), and the referenced Datastore
+must have type `token-vault`. Only one Datastore can be referenced.
+
+**Requires a minimum runtime version of `2.3`**. (see [below for nested schema](#nestedatt--togetherai--datastores))
+- `labels` (Map of String) Public labels store information about an entity that can be used for filtering a list of objects.
+
+Public labels are intended to store **PUBLIC** metadata. 
+
+Keys must be of length 1-63 characters, and cannot start with "kong", "konnect", "mesh", "kic", or "_".
+- `managed_by` (Map of String) Stores information about what manages this entity, such as the tool or system responsible for its lifecycle (for example, `terraform`).
+
+Keys must be 1–63 characters long, start and end with an alphanumeric character, and may contain dashes (`-`), underscores (`_`), and dots (`.`).
+Values must be 1–127 characters long and must not be empty.
+Keys and values must not contain spaces or control characters.
+- `token_vault` (Attributes) Resolves an upstream credential per request via Kong's Token Vault instead of sending a static
+credential. The directory credentials live in, and the keys that encrypt them, come from the
+`token-vault` Datastore this entity references, and are returned read-only in `storage`.
+
+Callers must enroll with the configured Token Vault provider before the credential can be
+resolved. Until enrollment completes, an MCP Server serves virtual `authenticate` and
+`check_authentication_status` tools that guide the caller through the enrollment flow.
+
+**Requires a minimum runtime version of `2.3`**. (see [below for nested schema](#nestedatt--togetherai--token_vault))
+
+Read-Only:
+
+- `created_at` (String) An ISO-8601 timestamp representation of entity creation date.
+- `id` (String) Contains a unique identifier used for this resource.
+- `updated_at` (String) An ISO-8601 timestamp representation of entity update date.
+
+<a id="nestedatt--togetherai--config"></a>
+### Nested Schema for `togetherai.config`
+
+Required:
+
+- `auth` (Attributes) Basic auth config for an upstream model provider. (see [below for nested schema](#nestedatt--togetherai--config--auth))
+
+<a id="nestedatt--togetherai--config--auth"></a>
+### Nested Schema for `togetherai.config.auth`
+
+Optional:
+
+- `headers` (Attributes List) (see [below for nested schema](#nestedatt--togetherai--config--auth--headers))
+- `params` (Attributes List) (see [below for nested schema](#nestedatt--togetherai--config--auth--params))
+
+<a id="nestedatt--togetherai--config--auth--headers"></a>
+### Nested Schema for `togetherai.config.auth.headers`
+
+Optional:
+
+- `name` (String) The name of the header used for authentication.
+This field is [referenceable](https://developer.konghq.com/gateway/entities/vault/#how-do-i-reference-secrets-stored-in-a-vault).
+Not Null
+- `value` (String) The auth header value for ‘header_name’, for example ‘Bearer key...’.
+This field is [referenceable](https://developer.konghq.com/gateway/entities/vault/#how-do-i-reference-secrets-stored-in-a-vault).
+
+
+<a id="nestedatt--togetherai--config--auth--params"></a>
+### Nested Schema for `togetherai.config.auth.params`
+
+Optional:
+
+- `location` (String) Specify whether the param name and value options go in a query string, or the POST form/JSON body. possible known values include one of ["body", "query"]; Not Null
+- `name` (String) This field is [referenceable](https://developer.konghq.com/gateway/entities/vault/#how-do-i-reference-secrets-stored-in-a-vault). Not Null
+- `value` (String) This field is [referenceable](https://developer.konghq.com/gateway/entities/vault/#how-do-i-reference-secrets-stored-in-a-vault).
+
+
+
+
+<a id="nestedatt--togetherai--datastores"></a>
+### Nested Schema for `togetherai.datastores`
+
+Optional:
+
+- `name` (String) An immutable user-defined identifier for this resource. Not Null
+
+
+<a id="nestedatt--togetherai--token_vault"></a>
+### Nested Schema for `togetherai.token_vault`
+
+Required:
+
+- `provider` (String) Name of the upstream credential provider registered in the Token Vault directory.
+
+Optional:
+
+- `cache` (Attributes) Optional best-effort cache for exchanged credentials, shared across the cluster. Losing it
+only costs a re-exchange. Credentials are encrypted with the keys held by the Token Vault
+Datastore before being cached. (see [below for nested schema](#nestedatt--togetherai--token_vault--cache))
+- `credential` (Attributes) Where the caller's subject token is read from, and where the credential the Token Vault returns
+is placed on the upstream request.
+
+Both placements default to `Authorization: Bearer <credential>` in a header, though an
+`outbound` placement left unset honours whatever the provider advertises instead. Set them for
+providers that take the credential elsewhere, such as an `x-api-key` header carrying the raw
+credential. (see [below for nested schema](#nestedatt--togetherai--token_vault--credential))
+- `subject_token_type` (String) The kind of bearer token the caller presents, which the Token Vault exchanges for the
+upstream credential. Omit it unless the request shape makes the token type ambiguous: it is
+otherwise resolved from the request, and failing that from the token's shape (a JWS is an
+`access_token`, anything else an `api_key`).
+possible known values include one of ["access_token", "api_key"]
+
+Read-Only:
+
+- `storage` (Attributes) Read-only. The directory and encryption key versions this entity's credentials are stored
+with, resolved from the `token-vault` Datastore referenced in `datastores`; change them on
+the Datastore. (see [below for nested schema](#nestedatt--togetherai--token_vault--storage))
+
+<a id="nestedatt--togetherai--token_vault--cache"></a>
+### Nested Schema for `togetherai.token_vault.cache`
+
+Optional:
+
+- `redis` (Attributes) Config for connecting to a Cloud Provider's Redis instance. (see [below for nested schema](#nestedatt--togetherai--token_vault--cache--redis))
+
+<a id="nestedatt--togetherai--token_vault--cache--redis"></a>
+### Nested Schema for `togetherai.token_vault.cache.redis`
+
+Optional:
+
+- `cloud_authentication` (Attributes) Auth related config for connecting to a Cloud Provider's Redis instance. (see [below for nested schema](#nestedatt--togetherai--token_vault--cache--redis--cloud_authentication))
+- `cluster` (Attributes) Cluster configuration for the Redis connection. (see [below for nested schema](#nestedatt--togetherai--token_vault--cache--redis--cluster))
+- `connect_timeout` (Number) An integer representing a timeout in milliseconds. Must be between 0 and 2^31-2. Default: 2000
+- `connection_is_proxied` (Boolean) If the connection to Redis is proxied (e.g. Envoy), set it `true`. Set the `host` and `port` to point to the proxy address. Default: false
+- `database` (Number) Database to use for the Redis connection when using the `redis` strategy. Default: 0
+- `host` (String) A string representing a host name, such as example.com.
+This field is [referenceable](https://developer.konghq.com/gateway/entities/vault/#how-do-i-reference-secrets-stored-in-a-vault).
+Default: "127.0.0.1"
+- `keepalive` (Attributes) Keepalive configuration for the Redis connection. (see [below for nested schema](#nestedatt--togetherai--token_vault--cache--redis--keepalive))
+- `password` (String) Password to use for Redis connections. If undefined, no AUTH commands are sent to Redis.
+This field is [referenceable](https://developer.konghq.com/gateway/entities/vault/#how-do-i-reference-secrets-stored-in-a-vault).
+- `port` (String) An integer representing a port number between 0 and 65535, inclusive.
+This field is [referenceable](https://developer.konghq.com/gateway/entities/vault/#how-do-i-reference-secrets-stored-in-a-vault).
+Default: "6379"
+- `read_timeout` (Number) An integer representing a timeout in milliseconds. Must be between 0 and 2^31-2. Default: 2000
+- `send_timeout` (Number) An integer representing a timeout in milliseconds. Must be between 0 and 2^31-2. Default: 2000
+- `sentinel` (Attributes) Configuration for Redis Sentinel. (see [below for nested schema](#nestedatt--togetherai--token_vault--cache--redis--sentinel))
+- `server_name` (String) A string representing an SNI (server name indication) value for TLS.
+This field is [referenceable](https://developer.konghq.com/gateway/entities/vault/#how-do-i-reference-secrets-stored-in-a-vault).
+- `ssl` (Boolean) If set to true, uses SSL to connect to Redis. Default: true
+- `ssl_verify` (Boolean) If set to true, verifies the validity of the server SSL certificate. If setting this parameter, also configure `lua_ssl_trusted_certificate` in `kong.conf` to specify the CA (or server) certificate used by your Redis server. You may also need to configure `lua_ssl_verify_depth` accordingly. Default: true
+- `username` (String) Username to use for Redis connections. If undefined, ACL authentication won't be performed. This requires Redis v6.0.0+. To be compatible with Redis v5.x.y, you can set it to `default`.
+This field is [referenceable](https://developer.konghq.com/gateway/entities/vault/#how-do-i-reference-secrets-stored-in-a-vault).
+
+<a id="nestedatt--togetherai--token_vault--cache--redis--cloud_authentication"></a>
+### Nested Schema for `togetherai.token_vault.cache.redis.cloud_authentication`
+
+Optional:
+
+- `aws` (Attributes) AWS specific configs for connecting to a Cloud Provider's redis instance. (see [below for nested schema](#nestedatt--togetherai--token_vault--cache--redis--cloud_authentication--aws))
+- `azure` (Attributes) Azure specific configs for connecting to a Cloud Provider's redis instance. (see [below for nested schema](#nestedatt--togetherai--token_vault--cache--redis--cloud_authentication--azure))
+- `gcp` (Attributes) GCP specific configs for connecting to a Cloud Provider's redis instance. (see [below for nested schema](#nestedatt--togetherai--token_vault--cache--redis--cloud_authentication--gcp))
+
+<a id="nestedatt--togetherai--token_vault--cache--redis--cloud_authentication--aws"></a>
+### Nested Schema for `togetherai.token_vault.cache.redis.cloud_authentication.aws`
+
+Optional:
+
+- `access_key_id` (String) AWS Access Key ID to be used for authentication.
+This field is [referenceable](https://developer.konghq.com/gateway/entities/vault/#how-do-i-reference-secrets-stored-in-a-vault).
+- `assume_role_arn` (String) The ARN of the IAM role to assume for generating ElastiCache IAM authentication tokens.
+This field is [referenceable](https://developer.konghq.com/gateway/entities/vault/#how-do-i-reference-secrets-stored-in-a-vault).
+- `cache_name` (String) The name of the AWS Elasticache cluster.
+This field is [referenceable](https://developer.konghq.com/gateway/entities/vault/#how-do-i-reference-secrets-stored-in-a-vault).
+- `is_serverless` (Boolean) This flag specifies whether the cluster is serverless. Default: true
+- `region` (String) The region of the AWS ElastiCache cluster.
+This field is [referenceable](https://developer.konghq.com/gateway/entities/vault/#how-do-i-reference-secrets-stored-in-a-vault).
+- `role_session_name` (String) The session name for the temporary credentials when assuming the IAM role.
+This field is [referenceable](https://developer.konghq.com/gateway/entities/vault/#how-do-i-reference-secrets-stored-in-a-vault).
+- `secret_access_key` (String) AWS Secret Access Key.
+This field is [referenceable](https://developer.konghq.com/gateway/entities/vault/#how-do-i-reference-secrets-stored-in-a-vault).
+
+
+<a id="nestedatt--togetherai--token_vault--cache--redis--cloud_authentication--azure"></a>
+### Nested Schema for `togetherai.token_vault.cache.redis.cloud_authentication.azure`
+
+Optional:
+
+- `client_id` (String) Azure Client ID.
+This field is [referenceable](https://developer.konghq.com/gateway/entities/vault/#how-do-i-reference-secrets-stored-in-a-vault).
+- `client_secret` (String) Azure Client Secret.
+This field is [referenceable](https://developer.konghq.com/gateway/entities/vault/#how-do-i-reference-secrets-stored-in-a-vault).
+- `tenant_id` (String) Azure Tenant ID.
+This field is [referenceable](https://developer.konghq.com/gateway/entities/vault/#how-do-i-reference-secrets-stored-in-a-vault).
+
+
+<a id="nestedatt--togetherai--token_vault--cache--redis--cloud_authentication--gcp"></a>
+### Nested Schema for `togetherai.token_vault.cache.redis.cloud_authentication.gcp`
+
+Optional:
+
+- `service_account_json` (String) GCP Service Account JSON.
+This field is [referenceable](https://developer.konghq.com/gateway/entities/vault/#how-do-i-reference-secrets-stored-in-a-vault).
+
+
+
+<a id="nestedatt--togetherai--token_vault--cache--redis--cluster"></a>
+### Nested Schema for `togetherai.token_vault.cache.redis.cluster`
+
+Optional:
+
+- `max_redirections` (Number) Maximum retry attempts for redirection. Default: 5
+- `nodes` (Attributes List) Cluster addresses to use for Redis connections when the `redis` strategy is defined. Defining this field implies using a Redis Cluster. The minimum length of the array is 1 element. (see [below for nested schema](#nestedatt--togetherai--token_vault--cache--redis--cluster--nodes))
+
+<a id="nestedatt--togetherai--token_vault--cache--redis--cluster--nodes"></a>
+### Nested Schema for `togetherai.token_vault.cache.redis.cluster.nodes`
+
+Optional:
+
+- `ip` (String) A string representing a host name, such as example.com. Default: "127.0.0.1"
+- `port` (Number) An integer representing a port number between 0 and 65535, inclusive. Default: 6379
+
+
+
+<a id="nestedatt--togetherai--token_vault--cache--redis--keepalive"></a>
+### Nested Schema for `togetherai.token_vault.cache.redis.keepalive`
+
+Optional:
+
+- `backlog` (Number) Limits the total number of opened connections for a pool. If the connection pool is full, connection queues above the limit go into the backlog queue. If the backlog queue is full, subsequent connect operations fail and return `nil`. Queued operations (subject to set timeouts) resume once the number of connections in the pool is less than `pool_size`. If latency is high or throughput is low, try increasing this value. Empirically, this value is larger than `pool_size`.
+- `pool_size` (Number) The size limit for every cosocket connection pool associated with every remote server, per worker process. If neither `pool_size` nor `backlog` is specified, no pool is created. If `pool_size` isn't specified but `backlog` is specified, then the pool uses the default value. Try to increase (e.g. 512) this value if latency is high or throughput is low. Default: 256
+
+
+<a id="nestedatt--togetherai--token_vault--cache--redis--sentinel"></a>
+### Nested Schema for `togetherai.token_vault.cache.redis.sentinel`
+
+Optional:
+
+- `master` (String) Sentinel master to use for Redis connections. Defining this value implies using Redis Sentinel.
+- `nodes` (Attributes List) Sentinel node addresses to use for Redis connections when the `redis` strategy is defined. Defining this field implies using a Redis Sentinel. The minimum length of the array is 1 element. (see [below for nested schema](#nestedatt--togetherai--token_vault--cache--redis--sentinel--nodes))
+- `password` (String) Sentinel password to authenticate with a Redis Sentinel instance. If undefined, no AUTH commands are sent to Redis Sentinels.
+This field is [referenceable](https://developer.konghq.com/gateway/entities/vault/#how-do-i-reference-secrets-stored-in-a-vault).
+- `role` (String) Sentinel role to use for Redis connections when the `redis` strategy is defined. Defining this value implies using Redis Sentinel. possible known values include one of ["any", "master", "slave"]
+- `username` (String) Sentinel username to authenticate with a Redis Sentinel instance. If undefined, ACL authentication won't be performed. This requires Redis v6.2.0+.
+This field is [referenceable](https://developer.konghq.com/gateway/entities/vault/#how-do-i-reference-secrets-stored-in-a-vault).
+
+<a id="nestedatt--togetherai--token_vault--cache--redis--sentinel--nodes"></a>
+### Nested Schema for `togetherai.token_vault.cache.redis.sentinel.nodes`
+
+Optional:
+
+- `host` (String) A string representing a host name, such as example.com. Default: "127.0.0.1"
+- `port` (Number) An integer representing a port number between 0 and 65535, inclusive. Default: 6379
+
+
+
+
+
+<a id="nestedatt--togetherai--token_vault--credential"></a>
+### Nested Schema for `togetherai.token_vault.credential`
+
+Optional:
+
+- `inbound` (Attributes) (see [below for nested schema](#nestedatt--togetherai--token_vault--credential--inbound))
+- `outbound` (Attributes) (see [below for nested schema](#nestedatt--togetherai--token_vault--credential--outbound))
+
+<a id="nestedatt--togetherai--token_vault--credential--inbound"></a>
+### Nested Schema for `togetherai.token_vault.credential.inbound`
+
+Optional:
+
+- `location` (String) Whether the credential travels in a header, the request body, or the query string. Defaults to `header`. possible known values include one of ["header", "body", "query"]
+- `name` (String) Name of the header, query parameter, or body field carrying the credential. Defaults to
+`Authorization` for a header, `access_token` otherwise.
+- `prefix` (String) String prepended verbatim to the credential value. Defaults to `Bearer ` (with its trailing
+space) for a header, and to no prefix otherwise. Set it to an empty string when the provider
+expects the raw credential.
+
+
+<a id="nestedatt--togetherai--token_vault--credential--outbound"></a>
+### Nested Schema for `togetherai.token_vault.credential.outbound`
+
+Optional:
+
+- `location` (String) Whether the credential travels in a header, the request body, or the query string. Defaults to `header`. possible known values include one of ["header", "body", "query"]
+- `name` (String) Name of the header, query parameter, or body field carrying the credential. Defaults to
+`Authorization` for a header, `access_token` otherwise.
+- `prefix` (String) String prepended verbatim to the credential value. Defaults to `Bearer ` (with its trailing
+space) for a header, and to no prefix otherwise. Set it to an empty string when the provider
+expects the raw credential.
+
+
+
+<a id="nestedatt--togetherai--token_vault--storage"></a>
+### Nested Schema for `togetherai.token_vault.storage`
+
+Read-Only:
+
+- `current_version` (String) The version of the encryption key used to encrypt new tokens.
+- `directory` (String) The name of the directory in which tokens are stored.
+- `keys` (Attributes List) The encryption keys used to protect stored tokens. Keep previous versions in the list so existing tokens can still be decrypted. (see [below for nested schema](#nestedatt--togetherai--token_vault--storage--keys))
+
+<a id="nestedatt--togetherai--token_vault--storage--keys"></a>
+### Nested Schema for `togetherai.token_vault.storage.keys`
 
 Read-Only:
 

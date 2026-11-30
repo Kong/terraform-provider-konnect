@@ -1551,8 +1551,8 @@ func (r *AIGatewayModelResource) Schema(ctx context.Context, req resource.Schema
 								Computed: true,
 								Optional: true,
 								MarkdownDescription: `The maximum size, in bytes, of a request body that the gateway reads and sends to the model.` + "\n" +
-									`A request with a larger body fails. Set to 0 for no limit.        ` + "\n" +
-									`If you do not set a value, the gateway uses the request size limit that the model's providers publish, ` + "\n" +
+									`A request with a larger body fails. Set to 0 for no limit.` + "\n" +
+									`If you do not set a value, the gateway uses the request size limit that the model's providers publish,` + "\n" +
 									`with defaults to 8 MB.` + "\n" +
 									`If the targets use more than one provider, the gateway uses the highest of these limits.`,
 								Validators: []validator.Int64{
@@ -1807,12 +1807,9 @@ func (r *AIGatewayModelResource) Schema(ctx context.Context, req resource.Schema
 									Default:  stringdefault.StaticString(`semantic-balancer`),
 									MarkdownDescription: `The model feature that uses the datastore. ` + "`" + `semantic-balancer` + "`" + ` supplies the connection of the` + "\n" +
 										`model vector store.` + "\n" +
-										`Default: "semantic-balancer"; must be "semantic-balancer"`,
-									Validators: []validator.String{
-										stringvalidator.OneOf(
-											"semantic-balancer",
-										),
-									},
+										`` + "\n" +
+										`**` + "`" + `session-affinity` + "`" + ` requires a minimum runtime version of ` + "`" + `2.4` + "`" + `**.` + "\n" +
+										`possible known values include one of ["semantic-balancer", "session-affinity"]; Default: "semantic-balancer"`,
 								},
 							},
 						},
@@ -2176,6 +2173,12 @@ func (r *AIGatewayModelResource) Schema(ctx context.Context, req resource.Schema
 														float64validator.Between(0, 1),
 													},
 												},
+												"upstream_base_url": schema.StringAttribute{
+													Optional: true,
+													MarkdownDescription: `Base URL used instead of the provider's default upstream endpoint, for regional or private endpoints. It overrides only the scheme, host, and base path; the gateway appends the path of each capability the target serves, so a single target can serve several capabilities from the same base. Mutually exclusive with ` + "`" + `upstream_url` + "`" + `, which replaces the full URL. Providers without a default upstream URL ignore it.` + "\n" +
+														`` + "\n" +
+														`**Requires a minimum runtime version of ` + "`" + `2.4` + "`" + `**.`,
+												},
 												"upstream_url": schema.StringAttribute{
 													Optional:    true,
 													Description: `The upstream URL for the model endpoint.`,
@@ -2198,14 +2201,17 @@ func (r *AIGatewayModelResource) Schema(ctx context.Context, req resource.Schema
 													path.MatchRelative().AtParent().AtName("dashscope"),
 													path.MatchRelative().AtParent().AtName("databricks"),
 													path.MatchRelative().AtParent().AtName("deepseek"),
+													path.MatchRelative().AtParent().AtName("fireworks"),
 													path.MatchRelative().AtParent().AtName("gemini"),
 													path.MatchRelative().AtParent().AtName("huggingface"),
 													path.MatchRelative().AtParent().AtName("kimi"),
 													path.MatchRelative().AtParent().AtName("llama2"),
+													path.MatchRelative().AtParent().AtName("meta"),
 													path.MatchRelative().AtParent().AtName("mistral"),
 													path.MatchRelative().AtParent().AtName("ollama"),
 													path.MatchRelative().AtParent().AtName("openai"),
 													path.MatchRelative().AtParent().AtName("sagemaker"),
+													path.MatchRelative().AtParent().AtName("togetherai"),
 													path.MatchRelative().AtParent().AtName("typesafe"),
 													path.MatchRelative().AtParent().AtName("vercel"),
 													path.MatchRelative().AtParent().AtName("vllm"),
@@ -2491,6 +2497,12 @@ func (r *AIGatewayModelResource) Schema(ctx context.Context, req resource.Schema
 														float64validator.Between(0, 1),
 													},
 												},
+												"upstream_base_url": schema.StringAttribute{
+													Optional: true,
+													MarkdownDescription: `Base URL used instead of the provider's default upstream endpoint, for regional or private endpoints. It overrides only the scheme, host, and base path; the gateway appends the path of each capability the target serves, so a single target can serve several capabilities from the same base. Mutually exclusive with ` + "`" + `upstream_url` + "`" + `, which replaces the full URL. Providers without a default upstream URL ignore it.` + "\n" +
+														`` + "\n" +
+														`**Requires a minimum runtime version of ` + "`" + `2.4` + "`" + `**.`,
+												},
 												"upstream_url": schema.StringAttribute{
 													Optional:    true,
 													Description: `The upstream URL for the model endpoint.`,
@@ -2507,14 +2519,17 @@ func (r *AIGatewayModelResource) Schema(ctx context.Context, req resource.Schema
 													path.MatchRelative().AtParent().AtName("dashscope"),
 													path.MatchRelative().AtParent().AtName("databricks"),
 													path.MatchRelative().AtParent().AtName("deepseek"),
+													path.MatchRelative().AtParent().AtName("fireworks"),
 													path.MatchRelative().AtParent().AtName("gemini"),
 													path.MatchRelative().AtParent().AtName("huggingface"),
 													path.MatchRelative().AtParent().AtName("kimi"),
 													path.MatchRelative().AtParent().AtName("llama2"),
+													path.MatchRelative().AtParent().AtName("meta"),
 													path.MatchRelative().AtParent().AtName("mistral"),
 													path.MatchRelative().AtParent().AtName("ollama"),
 													path.MatchRelative().AtParent().AtName("openai"),
 													path.MatchRelative().AtParent().AtName("sagemaker"),
+													path.MatchRelative().AtParent().AtName("togetherai"),
 													path.MatchRelative().AtParent().AtName("typesafe"),
 													path.MatchRelative().AtParent().AtName("vercel"),
 													path.MatchRelative().AtParent().AtName("vllm"),
@@ -2779,6 +2794,12 @@ func (r *AIGatewayModelResource) Schema(ctx context.Context, req resource.Schema
 														float64validator.Between(0, 1),
 													},
 												},
+												"upstream_base_url": schema.StringAttribute{
+													Optional: true,
+													MarkdownDescription: `Base URL used instead of the provider's default upstream endpoint, for regional or private endpoints. It overrides only the scheme, host, and base path; the gateway appends the path of each capability the target serves, so a single target can serve several capabilities from the same base. Mutually exclusive with ` + "`" + `upstream_url` + "`" + `, which replaces the full URL. Providers without a default upstream URL ignore it.` + "\n" +
+														`` + "\n" +
+														`**Requires a minimum runtime version of ` + "`" + `2.4` + "`" + `**.`,
+												},
 												"upstream_url": schema.StringAttribute{
 													Optional:    true,
 													Description: `The upstream URL for the model endpoint.`,
@@ -2801,14 +2822,17 @@ func (r *AIGatewayModelResource) Schema(ctx context.Context, req resource.Schema
 													path.MatchRelative().AtParent().AtName("dashscope"),
 													path.MatchRelative().AtParent().AtName("databricks"),
 													path.MatchRelative().AtParent().AtName("deepseek"),
+													path.MatchRelative().AtParent().AtName("fireworks"),
 													path.MatchRelative().AtParent().AtName("gemini"),
 													path.MatchRelative().AtParent().AtName("huggingface"),
 													path.MatchRelative().AtParent().AtName("kimi"),
 													path.MatchRelative().AtParent().AtName("llama2"),
+													path.MatchRelative().AtParent().AtName("meta"),
 													path.MatchRelative().AtParent().AtName("mistral"),
 													path.MatchRelative().AtParent().AtName("ollama"),
 													path.MatchRelative().AtParent().AtName("openai"),
 													path.MatchRelative().AtParent().AtName("sagemaker"),
+													path.MatchRelative().AtParent().AtName("togetherai"),
 													path.MatchRelative().AtParent().AtName("typesafe"),
 													path.MatchRelative().AtParent().AtName("vercel"),
 													path.MatchRelative().AtParent().AtName("vllm"),
@@ -3107,6 +3131,12 @@ func (r *AIGatewayModelResource) Schema(ctx context.Context, req resource.Schema
 														float64validator.Between(0, 1),
 													},
 												},
+												"upstream_base_url": schema.StringAttribute{
+													Optional: true,
+													MarkdownDescription: `Base URL used instead of the provider's default upstream endpoint, for regional or private endpoints. It overrides only the scheme, host, and base path; the gateway appends the path of each capability the target serves, so a single target can serve several capabilities from the same base. Mutually exclusive with ` + "`" + `upstream_url` + "`" + `, which replaces the full URL. Providers without a default upstream URL ignore it.` + "\n" +
+														`` + "\n" +
+														`**Requires a minimum runtime version of ` + "`" + `2.4` + "`" + `**.`,
+												},
 												"upstream_url": schema.StringAttribute{
 													Optional:    true,
 													Description: `The upstream URL for the model endpoint.`,
@@ -3134,14 +3164,17 @@ func (r *AIGatewayModelResource) Schema(ctx context.Context, req resource.Schema
 													path.MatchRelative().AtParent().AtName("dashscope"),
 													path.MatchRelative().AtParent().AtName("databricks"),
 													path.MatchRelative().AtParent().AtName("deepseek"),
+													path.MatchRelative().AtParent().AtName("fireworks"),
 													path.MatchRelative().AtParent().AtName("gemini"),
 													path.MatchRelative().AtParent().AtName("huggingface"),
 													path.MatchRelative().AtParent().AtName("kimi"),
 													path.MatchRelative().AtParent().AtName("llama2"),
+													path.MatchRelative().AtParent().AtName("meta"),
 													path.MatchRelative().AtParent().AtName("mistral"),
 													path.MatchRelative().AtParent().AtName("ollama"),
 													path.MatchRelative().AtParent().AtName("openai"),
 													path.MatchRelative().AtParent().AtName("sagemaker"),
+													path.MatchRelative().AtParent().AtName("togetherai"),
 													path.MatchRelative().AtParent().AtName("typesafe"),
 													path.MatchRelative().AtParent().AtName("vercel"),
 													path.MatchRelative().AtParent().AtName("vllm"),
@@ -3406,6 +3439,12 @@ func (r *AIGatewayModelResource) Schema(ctx context.Context, req resource.Schema
 														float64validator.Between(0, 1),
 													},
 												},
+												"upstream_base_url": schema.StringAttribute{
+													Optional: true,
+													MarkdownDescription: `Base URL used instead of the provider's default upstream endpoint, for regional or private endpoints. It overrides only the scheme, host, and base path; the gateway appends the path of each capability the target serves, so a single target can serve several capabilities from the same base. Mutually exclusive with ` + "`" + `upstream_url` + "`" + `, which replaces the full URL. Providers without a default upstream URL ignore it.` + "\n" +
+														`` + "\n" +
+														`**Requires a minimum runtime version of ` + "`" + `2.4` + "`" + `**.`,
+												},
 												"upstream_url": schema.StringAttribute{
 													Optional:    true,
 													Description: `The upstream URL for the model endpoint.`,
@@ -3422,14 +3461,17 @@ func (r *AIGatewayModelResource) Schema(ctx context.Context, req resource.Schema
 													path.MatchRelative().AtParent().AtName("dashscope"),
 													path.MatchRelative().AtParent().AtName("databricks"),
 													path.MatchRelative().AtParent().AtName("deepseek"),
+													path.MatchRelative().AtParent().AtName("fireworks"),
 													path.MatchRelative().AtParent().AtName("gemini"),
 													path.MatchRelative().AtParent().AtName("huggingface"),
 													path.MatchRelative().AtParent().AtName("kimi"),
 													path.MatchRelative().AtParent().AtName("llama2"),
+													path.MatchRelative().AtParent().AtName("meta"),
 													path.MatchRelative().AtParent().AtName("mistral"),
 													path.MatchRelative().AtParent().AtName("ollama"),
 													path.MatchRelative().AtParent().AtName("openai"),
 													path.MatchRelative().AtParent().AtName("sagemaker"),
+													path.MatchRelative().AtParent().AtName("togetherai"),
 													path.MatchRelative().AtParent().AtName("typesafe"),
 													path.MatchRelative().AtParent().AtName("vercel"),
 													path.MatchRelative().AtParent().AtName("vllm"),
@@ -3708,6 +3750,12 @@ func (r *AIGatewayModelResource) Schema(ctx context.Context, req resource.Schema
 														float64validator.Between(0, 1),
 													},
 												},
+												"upstream_base_url": schema.StringAttribute{
+													Optional: true,
+													MarkdownDescription: `Base URL used instead of the provider's default upstream endpoint, for regional or private endpoints. It overrides only the scheme, host, and base path; the gateway appends the path of each capability the target serves, so a single target can serve several capabilities from the same base. Mutually exclusive with ` + "`" + `upstream_url` + "`" + `, which replaces the full URL. Providers without a default upstream URL ignore it.` + "\n" +
+														`` + "\n" +
+														`**Requires a minimum runtime version of ` + "`" + `2.4` + "`" + `**.`,
+												},
 												"upstream_url": schema.StringAttribute{
 													Optional:    true,
 													Description: `The upstream URL for the model endpoint.`,
@@ -3730,14 +3778,17 @@ func (r *AIGatewayModelResource) Schema(ctx context.Context, req resource.Schema
 													path.MatchRelative().AtParent().AtName("dashscope"),
 													path.MatchRelative().AtParent().AtName("databricks"),
 													path.MatchRelative().AtParent().AtName("deepseek"),
+													path.MatchRelative().AtParent().AtName("fireworks"),
 													path.MatchRelative().AtParent().AtName("gemini"),
 													path.MatchRelative().AtParent().AtName("huggingface"),
 													path.MatchRelative().AtParent().AtName("kimi"),
 													path.MatchRelative().AtParent().AtName("llama2"),
+													path.MatchRelative().AtParent().AtName("meta"),
 													path.MatchRelative().AtParent().AtName("mistral"),
 													path.MatchRelative().AtParent().AtName("ollama"),
 													path.MatchRelative().AtParent().AtName("openai"),
 													path.MatchRelative().AtParent().AtName("sagemaker"),
+													path.MatchRelative().AtParent().AtName("togetherai"),
 													path.MatchRelative().AtParent().AtName("typesafe"),
 													path.MatchRelative().AtParent().AtName("vercel"),
 													path.MatchRelative().AtParent().AtName("vllm"),
@@ -4008,6 +4059,12 @@ func (r *AIGatewayModelResource) Schema(ctx context.Context, req resource.Schema
 														float64validator.Between(0, 1),
 													},
 												},
+												"upstream_base_url": schema.StringAttribute{
+													Optional: true,
+													MarkdownDescription: `Base URL used instead of the provider's default upstream endpoint, for regional or private endpoints. It overrides only the scheme, host, and base path; the gateway appends the path of each capability the target serves, so a single target can serve several capabilities from the same base. Mutually exclusive with ` + "`" + `upstream_url` + "`" + `, which replaces the full URL. Providers without a default upstream URL ignore it.` + "\n" +
+														`` + "\n" +
+														`**Requires a minimum runtime version of ` + "`" + `2.4` + "`" + `**.`,
+												},
 												"upstream_url": schema.StringAttribute{
 													Optional:    true,
 													Description: `The upstream URL for the model endpoint.`,
@@ -4024,14 +4081,17 @@ func (r *AIGatewayModelResource) Schema(ctx context.Context, req resource.Schema
 													path.MatchRelative().AtParent().AtName("cohere"),
 													path.MatchRelative().AtParent().AtName("databricks"),
 													path.MatchRelative().AtParent().AtName("deepseek"),
+													path.MatchRelative().AtParent().AtName("fireworks"),
 													path.MatchRelative().AtParent().AtName("gemini"),
 													path.MatchRelative().AtParent().AtName("huggingface"),
 													path.MatchRelative().AtParent().AtName("kimi"),
 													path.MatchRelative().AtParent().AtName("llama2"),
+													path.MatchRelative().AtParent().AtName("meta"),
 													path.MatchRelative().AtParent().AtName("mistral"),
 													path.MatchRelative().AtParent().AtName("ollama"),
 													path.MatchRelative().AtParent().AtName("openai"),
 													path.MatchRelative().AtParent().AtName("sagemaker"),
+													path.MatchRelative().AtParent().AtName("togetherai"),
 													path.MatchRelative().AtParent().AtName("typesafe"),
 													path.MatchRelative().AtParent().AtName("vercel"),
 													path.MatchRelative().AtParent().AtName("vllm"),
@@ -4296,6 +4356,12 @@ func (r *AIGatewayModelResource) Schema(ctx context.Context, req resource.Schema
 														float64validator.Between(0, 1),
 													},
 												},
+												"upstream_base_url": schema.StringAttribute{
+													Optional: true,
+													MarkdownDescription: `Base URL used instead of the provider's default upstream endpoint, for regional or private endpoints. It overrides only the scheme, host, and base path; the gateway appends the path of each capability the target serves, so a single target can serve several capabilities from the same base. Mutually exclusive with ` + "`" + `upstream_url` + "`" + `, which replaces the full URL. Providers without a default upstream URL ignore it.` + "\n" +
+														`` + "\n" +
+														`**Requires a minimum runtime version of ` + "`" + `2.4` + "`" + `**.`,
+												},
 												"upstream_url": schema.StringAttribute{
 													Optional:    true,
 													Description: `The upstream URL for the model endpoint.`,
@@ -4321,14 +4387,17 @@ func (r *AIGatewayModelResource) Schema(ctx context.Context, req resource.Schema
 													path.MatchRelative().AtParent().AtName("cohere"),
 													path.MatchRelative().AtParent().AtName("dashscope"),
 													path.MatchRelative().AtParent().AtName("deepseek"),
+													path.MatchRelative().AtParent().AtName("fireworks"),
 													path.MatchRelative().AtParent().AtName("gemini"),
 													path.MatchRelative().AtParent().AtName("huggingface"),
 													path.MatchRelative().AtParent().AtName("kimi"),
 													path.MatchRelative().AtParent().AtName("llama2"),
+													path.MatchRelative().AtParent().AtName("meta"),
 													path.MatchRelative().AtParent().AtName("mistral"),
 													path.MatchRelative().AtParent().AtName("ollama"),
 													path.MatchRelative().AtParent().AtName("openai"),
 													path.MatchRelative().AtParent().AtName("sagemaker"),
+													path.MatchRelative().AtParent().AtName("togetherai"),
 													path.MatchRelative().AtParent().AtName("typesafe"),
 													path.MatchRelative().AtParent().AtName("vercel"),
 													path.MatchRelative().AtParent().AtName("vllm"),
@@ -4593,6 +4662,12 @@ func (r *AIGatewayModelResource) Schema(ctx context.Context, req resource.Schema
 														float64validator.Between(0, 1),
 													},
 												},
+												"upstream_base_url": schema.StringAttribute{
+													Optional: true,
+													MarkdownDescription: `Base URL used instead of the provider's default upstream endpoint, for regional or private endpoints. It overrides only the scheme, host, and base path; the gateway appends the path of each capability the target serves, so a single target can serve several capabilities from the same base. Mutually exclusive with ` + "`" + `upstream_url` + "`" + `, which replaces the full URL. Providers without a default upstream URL ignore it.` + "\n" +
+														`` + "\n" +
+														`**Requires a minimum runtime version of ` + "`" + `2.4` + "`" + `**.`,
+												},
 												"upstream_url": schema.StringAttribute{
 													Optional:    true,
 													Description: `The upstream URL for the model endpoint.`,
@@ -4609,14 +4684,323 @@ func (r *AIGatewayModelResource) Schema(ctx context.Context, req resource.Schema
 													path.MatchRelative().AtParent().AtName("cohere"),
 													path.MatchRelative().AtParent().AtName("dashscope"),
 													path.MatchRelative().AtParent().AtName("databricks"),
+													path.MatchRelative().AtParent().AtName("fireworks"),
 													path.MatchRelative().AtParent().AtName("gemini"),
 													path.MatchRelative().AtParent().AtName("huggingface"),
 													path.MatchRelative().AtParent().AtName("kimi"),
 													path.MatchRelative().AtParent().AtName("llama2"),
+													path.MatchRelative().AtParent().AtName("meta"),
 													path.MatchRelative().AtParent().AtName("mistral"),
 													path.MatchRelative().AtParent().AtName("ollama"),
 													path.MatchRelative().AtParent().AtName("openai"),
 													path.MatchRelative().AtParent().AtName("sagemaker"),
+													path.MatchRelative().AtParent().AtName("togetherai"),
+													path.MatchRelative().AtParent().AtName("typesafe"),
+													path.MatchRelative().AtParent().AtName("vercel"),
+													path.MatchRelative().AtParent().AtName("vllm"),
+													path.MatchRelative().AtParent().AtName("xai"),
+												}...),
+											},
+										},
+										"fireworks": schema.SingleNestedAttribute{
+											Optional: true,
+											Attributes: map[string]schema.Attribute{
+												"cache_read_cost": schema.Float64Attribute{
+													Optional:    true,
+													Description: `Cost per 1M cache-read (cached) prompt tokens for billing and cost tracking.`,
+													Validators: []validator.Float64{
+														float64validator.AtLeast(0),
+													},
+												},
+												"cache_read_cost_list": schema.ListNestedAttribute{
+													Optional: true,
+													NestedObject: schema.NestedAttributeObject{
+														Validators: []validator.Object{
+															speakeasy_objectvalidators.NotNull(),
+														},
+														Attributes: map[string]schema.Attribute{
+															"cost": schema.Float64Attribute{
+																Computed:    true,
+																Optional:    true,
+																Description: `Cost per 1M tokens for this modal type. Not Null`,
+																Validators: []validator.Float64{
+																	speakeasy_float64validators.NotNull(),
+																	float64validator.AtLeast(0),
+																},
+															},
+															"modal": schema.StringAttribute{
+																Computed:    true,
+																Optional:    true,
+																Description: `The modal type this price applies to. possible known values include one of ["text", "audio", "image", "video"]; Not Null`,
+																Validators: []validator.String{
+																	speakeasy_stringvalidators.NotNull(),
+																},
+															},
+														},
+													},
+													MarkdownDescription: `Per-modality override of ` + "`" + `cache_read_cost` + "`" + `, in cost per 1M cache-read prompt tokens. Set it for models that price each modality separately.` + "\n" +
+														`` + "\n" +
+														`**Requires a minimum runtime version of ` + "`" + `2.1` + "`" + `**.`,
+												},
+												"cache_write_cost": schema.Float64Attribute{
+													Optional:    true,
+													Description: `Cost per 1M cache-write prompt tokens for billing and cost tracking.`,
+													Validators: []validator.Float64{
+														float64validator.AtLeast(0),
+													},
+												},
+												"cache_write_cost_list": schema.ListNestedAttribute{
+													Computed: true,
+													Optional: true,
+													NestedObject: schema.NestedAttributeObject{
+														Validators: []validator.Object{
+															speakeasy_objectvalidators.NotNull(),
+														},
+														Attributes: map[string]schema.Attribute{
+															"cost": schema.Float64Attribute{
+																Computed:    true,
+																Optional:    true,
+																Description: `Cost per 1M cache-write prompt tokens for this TTL. Not Null`,
+																Validators: []validator.Float64{
+																	speakeasy_float64validators.NotNull(),
+																	float64validator.AtLeast(0),
+																},
+															},
+															"ttl": schema.StringAttribute{
+																Computed:    true,
+																Optional:    true,
+																Description: `Cache TTL this price applies to, e.g. "5m" or "1h". Not Null`,
+																Validators: []validator.String{
+																	speakeasy_stringvalidators.NotNull(),
+																	stringvalidator.UTF8LengthAtLeast(1),
+																	stringvalidator.RegexMatches(regexp.MustCompile(`^[0-9]+\.?[0-9]*[hm]$`), "must match pattern "+regexp.MustCompile(`^[0-9]+\.?[0-9]*[hm]$`).String()),
+																},
+															},
+														},
+													},
+													Description: `Per-cache-TTL cache-write pricing; overrides cache_write_cost per TTL. Configure this when the upstream provider charges differently for different cache TTLs.`,
+												},
+												"context_window_factor": schema.ListNestedAttribute{
+													Computed: true,
+													Optional: true,
+													NestedObject: schema.NestedAttributeObject{
+														Validators: []validator.Object{
+															speakeasy_objectvalidators.NotNull(),
+														},
+														Attributes: map[string]schema.Attribute{
+															"above": schema.StringAttribute{
+																Computed:    true,
+																Optional:    true,
+																Description: `Input-token threshold above which the factors apply, e.g. "128k" or "1m". Not Null`,
+																Validators: []validator.String{
+																	speakeasy_stringvalidators.NotNull(),
+																	stringvalidator.UTF8LengthAtLeast(1),
+																	stringvalidator.RegexMatches(regexp.MustCompile(`^[0-9]+\.?[0-9]*[km]$`), "must match pattern "+regexp.MustCompile(`^[0-9]+\.?[0-9]*[km]$`).String()),
+																},
+															},
+															"input_factor": schema.Float64Attribute{
+																Computed:    true,
+																Optional:    true,
+																Description: `Multiplier applied to input pricing above the threshold. Not Null`,
+																Validators: []validator.Float64{
+																	speakeasy_float64validators.NotNull(),
+																	float64validator.AtLeast(0),
+																},
+															},
+															"output_factor": schema.Float64Attribute{
+																Computed:    true,
+																Optional:    true,
+																Description: `Multiplier applied to output pricing above the threshold. Not Null`,
+																Validators: []validator.Float64{
+																	speakeasy_float64validators.NotNull(),
+																	float64validator.AtLeast(0),
+																},
+															},
+														},
+													},
+													Description: `Above an input-token threshold, scale input and output pricing by the corresponding factor.`,
+												},
+												"embeddings_dimensions": schema.Int64Attribute{
+													Optional:    true,
+													Description: `The number of dimensions for embedding outputs.`,
+													Validators: []validator.Int64{
+														int64validator.Between(0, 2147483646),
+													},
+												},
+												"input_cost": schema.Float64Attribute{
+													Optional:    true,
+													Description: `Cost per 1M input tokens for billing and cost tracking.`,
+													Validators: []validator.Float64{
+														float64validator.AtLeast(0),
+													},
+												},
+												"input_cost_list": schema.ListNestedAttribute{
+													Optional: true,
+													NestedObject: schema.NestedAttributeObject{
+														Validators: []validator.Object{
+															speakeasy_objectvalidators.NotNull(),
+														},
+														Attributes: map[string]schema.Attribute{
+															"cost": schema.Float64Attribute{
+																Computed:    true,
+																Optional:    true,
+																Description: `Cost per 1M tokens for this modal type. Not Null`,
+																Validators: []validator.Float64{
+																	speakeasy_float64validators.NotNull(),
+																	float64validator.AtLeast(0),
+																},
+															},
+															"modal": schema.StringAttribute{
+																Computed:    true,
+																Optional:    true,
+																Description: `The modal type this price applies to. possible known values include one of ["text", "audio", "image", "video"]; Not Null`,
+																Validators: []validator.String{
+																	speakeasy_stringvalidators.NotNull(),
+																},
+															},
+														},
+													},
+													MarkdownDescription: `Per-modality override of ` + "`" + `input_cost` + "`" + `, in cost per 1M prompt tokens. Set it for models that price each modality separately.` + "\n" +
+														`` + "\n" +
+														`**Requires a minimum runtime version of ` + "`" + `2.1` + "`" + `**.`,
+												},
+												"max_tokens": schema.Int64Attribute{
+													Optional:    true,
+													Description: `The maximum number of tokens to generate in the response.`,
+													Validators: []validator.Int64{
+														int64validator.Between(0, 2147483646),
+													},
+												},
+												"output_cost": schema.Float64Attribute{
+													Optional:    true,
+													Description: `Cost per 1M output tokens for billing and cost tracking.`,
+													Validators: []validator.Float64{
+														float64validator.AtLeast(0),
+													},
+												},
+												"output_cost_list": schema.ListNestedAttribute{
+													Optional: true,
+													NestedObject: schema.NestedAttributeObject{
+														Validators: []validator.Object{
+															speakeasy_objectvalidators.NotNull(),
+														},
+														Attributes: map[string]schema.Attribute{
+															"cost": schema.Float64Attribute{
+																Computed:    true,
+																Optional:    true,
+																Description: `Cost per 1M tokens for this modal type. Not Null`,
+																Validators: []validator.Float64{
+																	speakeasy_float64validators.NotNull(),
+																	float64validator.AtLeast(0),
+																},
+															},
+															"modal": schema.StringAttribute{
+																Computed:    true,
+																Optional:    true,
+																Description: `The modal type this price applies to. possible known values include one of ["text", "audio", "image", "video"]; Not Null`,
+																Validators: []validator.String{
+																	speakeasy_stringvalidators.NotNull(),
+																},
+															},
+														},
+													},
+													MarkdownDescription: `Per-modality override of ` + "`" + `output_cost` + "`" + `, in cost per 1M output tokens. Set it for models that price each modality separately.` + "\n" +
+														`` + "\n" +
+														`**Requires a minimum runtime version of ` + "`" + `2.1` + "`" + `**.`,
+												},
+												"service_tier_factor": schema.ListNestedAttribute{
+													Computed: true,
+													Optional: true,
+													NestedObject: schema.NestedAttributeObject{
+														Validators: []validator.Object{
+															speakeasy_objectvalidators.NotNull(),
+														},
+														Attributes: map[string]schema.Attribute{
+															"factor": schema.Float64Attribute{
+																Computed:    true,
+																Optional:    true,
+																Description: `Multiplier applied to the whole request for this service tier. Not Null`,
+																Validators: []validator.Float64{
+																	speakeasy_float64validators.NotNull(),
+																	float64validator.AtLeast(0),
+																},
+															},
+															"tier": schema.StringAttribute{
+																Computed:    true,
+																Optional:    true,
+																Description: `Matched case-insensitively as a substring of the vendor's reported service tier (e.g. "priority", "flex", "throughput"). When more than one entry matches, the longest (most specific) tier wins; array order does not matter. Not Null`,
+																Validators: []validator.String{
+																	speakeasy_stringvalidators.NotNull(),
+																	stringvalidator.UTF8LengthAtLeast(1),
+																},
+															},
+														},
+													},
+													Description: `Multiplier applied to the whole request for a service tier. The default factor is 1.0 when no tier matches.`,
+												},
+												"temperature": schema.Float64Attribute{
+													Optional:    true,
+													Description: `Controls randomness in the model output. Higher values produce more varied responses.`,
+													Validators: []validator.Float64{
+														float64validator.Between(0, 5),
+													},
+												},
+												"top_k": schema.Int64Attribute{
+													Optional:    true,
+													Description: `Limits the number of highest-probability tokens considered during generation.`,
+													Validators: []validator.Int64{
+														int64validator.Between(0, 500),
+													},
+												},
+												"top_p": schema.Float64Attribute{
+													Optional:    true,
+													Description: `Nucleus sampling probability mass. Tokens with cumulative probability up to top_p are considered.`,
+													Validators: []validator.Float64{
+														float64validator.Between(0, 1),
+													},
+												},
+												"upstream_base_url": schema.StringAttribute{
+													Optional: true,
+													MarkdownDescription: `Base URL used instead of the provider's default upstream endpoint, for regional or private endpoints. It overrides only the scheme, host, and base path; the gateway appends the path of each capability the target serves, so a single target can serve several capabilities from the same base. Mutually exclusive with ` + "`" + `upstream_url` + "`" + `, which replaces the full URL. Providers without a default upstream URL ignore it.` + "\n" +
+														`` + "\n" +
+														`**Requires a minimum runtime version of ` + "`" + `2.4` + "`" + `**.`,
+												},
+												"upstream_url": schema.StringAttribute{
+													Optional:    true,
+													Description: `The upstream URL for the model endpoint.`,
+												},
+											},
+											MarkdownDescription: `Fireworks AI-specific configuration for a model. Requests are sent to the Fireworks` + "\n" +
+												`inference API at ` + "`" + `https://api.fireworks.ai/inference/v1` + "`" + ` by default, and the target ` + "`" + `name` + "`" + `` + "\n" +
+												`is the Fireworks model ID, passed through as-is (for example,` + "\n" +
+												`` + "`" + `accounts/fireworks/models/llama-v3p1-70b-instruct` + "`" + `). Use the ` + "`" + `openai` + "`" + ` format for the` + "\n" +
+												`Chat Completions, Completions, Responses, Embeddings, Rerank, and Decisions APIs, and the` + "\n" +
+												`` + "`" + `anthropic` + "`" + ` format for the Messages API. To keep traffic in the US-only region, set` + "\n" +
+												`` + "`" + `upstream_url` + "`" + ` to ` + "`" + `https://us.api.fireworks.ai/inference/v1` + "`" + `. Upstream errors, including` + "\n" +
+												`` + "`" + `max_tokens` + "`" + ` truncation behavior, are returned as produced by Fireworks.` + "\n" +
+												`` + "\n" +
+												`**Requires a minimum runtime version of ` + "`" + `2.4` + "`" + `**.`,
+											Validators: []validator.Object{
+												objectvalidator.ConflictsWith(path.Expressions{
+													path.MatchRelative().AtParent().AtName("anthropic"),
+													path.MatchRelative().AtParent().AtName("azure"),
+													path.MatchRelative().AtParent().AtName("baseten"),
+													path.MatchRelative().AtParent().AtName("bedrock"),
+													path.MatchRelative().AtParent().AtName("cerebras"),
+													path.MatchRelative().AtParent().AtName("cohere"),
+													path.MatchRelative().AtParent().AtName("dashscope"),
+													path.MatchRelative().AtParent().AtName("databricks"),
+													path.MatchRelative().AtParent().AtName("deepseek"),
+													path.MatchRelative().AtParent().AtName("gemini"),
+													path.MatchRelative().AtParent().AtName("huggingface"),
+													path.MatchRelative().AtParent().AtName("kimi"),
+													path.MatchRelative().AtParent().AtName("llama2"),
+													path.MatchRelative().AtParent().AtName("meta"),
+													path.MatchRelative().AtParent().AtName("mistral"),
+													path.MatchRelative().AtParent().AtName("ollama"),
+													path.MatchRelative().AtParent().AtName("openai"),
+													path.MatchRelative().AtParent().AtName("sagemaker"),
+													path.MatchRelative().AtParent().AtName("togetherai"),
 													path.MatchRelative().AtParent().AtName("typesafe"),
 													path.MatchRelative().AtParent().AtName("vercel"),
 													path.MatchRelative().AtParent().AtName("vllm"),
@@ -4915,6 +5299,12 @@ func (r *AIGatewayModelResource) Schema(ctx context.Context, req resource.Schema
 														float64validator.Between(0, 1),
 													},
 												},
+												"upstream_base_url": schema.StringAttribute{
+													Optional: true,
+													MarkdownDescription: `Base URL used instead of the provider's default upstream endpoint, for regional or private endpoints. It overrides only the scheme, host, and base path; the gateway appends the path of each capability the target serves, so a single target can serve several capabilities from the same base. Mutually exclusive with ` + "`" + `upstream_url` + "`" + `, which replaces the full URL. Providers without a default upstream URL ignore it.` + "\n" +
+														`` + "\n" +
+														`**Requires a minimum runtime version of ` + "`" + `2.4` + "`" + `**.`,
+												},
 												"upstream_url": schema.StringAttribute{
 													Optional:    true,
 													Description: `The upstream URL for the model endpoint.`,
@@ -4932,13 +5322,16 @@ func (r *AIGatewayModelResource) Schema(ctx context.Context, req resource.Schema
 													path.MatchRelative().AtParent().AtName("dashscope"),
 													path.MatchRelative().AtParent().AtName("databricks"),
 													path.MatchRelative().AtParent().AtName("deepseek"),
+													path.MatchRelative().AtParent().AtName("fireworks"),
 													path.MatchRelative().AtParent().AtName("huggingface"),
 													path.MatchRelative().AtParent().AtName("kimi"),
 													path.MatchRelative().AtParent().AtName("llama2"),
+													path.MatchRelative().AtParent().AtName("meta"),
 													path.MatchRelative().AtParent().AtName("mistral"),
 													path.MatchRelative().AtParent().AtName("ollama"),
 													path.MatchRelative().AtParent().AtName("openai"),
 													path.MatchRelative().AtParent().AtName("sagemaker"),
+													path.MatchRelative().AtParent().AtName("togetherai"),
 													path.MatchRelative().AtParent().AtName("typesafe"),
 													path.MatchRelative().AtParent().AtName("vercel"),
 													path.MatchRelative().AtParent().AtName("vllm"),
@@ -5203,6 +5596,12 @@ func (r *AIGatewayModelResource) Schema(ctx context.Context, req resource.Schema
 														float64validator.Between(0, 1),
 													},
 												},
+												"upstream_base_url": schema.StringAttribute{
+													Optional: true,
+													MarkdownDescription: `Base URL used instead of the provider's default upstream endpoint, for regional or private endpoints. It overrides only the scheme, host, and base path; the gateway appends the path of each capability the target serves, so a single target can serve several capabilities from the same base. Mutually exclusive with ` + "`" + `upstream_url` + "`" + `, which replaces the full URL. Providers without a default upstream URL ignore it.` + "\n" +
+														`` + "\n" +
+														`**Requires a minimum runtime version of ` + "`" + `2.4` + "`" + `**.`,
+												},
 												"upstream_url": schema.StringAttribute{
 													Optional:    true,
 													Description: `The upstream URL for the model endpoint.`,
@@ -5232,13 +5631,16 @@ func (r *AIGatewayModelResource) Schema(ctx context.Context, req resource.Schema
 													path.MatchRelative().AtParent().AtName("dashscope"),
 													path.MatchRelative().AtParent().AtName("databricks"),
 													path.MatchRelative().AtParent().AtName("deepseek"),
+													path.MatchRelative().AtParent().AtName("fireworks"),
 													path.MatchRelative().AtParent().AtName("gemini"),
 													path.MatchRelative().AtParent().AtName("kimi"),
 													path.MatchRelative().AtParent().AtName("llama2"),
+													path.MatchRelative().AtParent().AtName("meta"),
 													path.MatchRelative().AtParent().AtName("mistral"),
 													path.MatchRelative().AtParent().AtName("ollama"),
 													path.MatchRelative().AtParent().AtName("openai"),
 													path.MatchRelative().AtParent().AtName("sagemaker"),
+													path.MatchRelative().AtParent().AtName("togetherai"),
 													path.MatchRelative().AtParent().AtName("typesafe"),
 													path.MatchRelative().AtParent().AtName("vercel"),
 													path.MatchRelative().AtParent().AtName("vllm"),
@@ -5511,6 +5913,12 @@ func (r *AIGatewayModelResource) Schema(ctx context.Context, req resource.Schema
 														float64validator.Between(0, 1),
 													},
 												},
+												"upstream_base_url": schema.StringAttribute{
+													Optional: true,
+													MarkdownDescription: `Base URL used instead of the provider's default upstream endpoint, for regional or private endpoints. It overrides only the scheme, host, and base path; the gateway appends the path of each capability the target serves, so a single target can serve several capabilities from the same base. Mutually exclusive with ` + "`" + `upstream_url` + "`" + `, which replaces the full URL. Providers without a default upstream URL ignore it.` + "\n" +
+														`` + "\n" +
+														`**Requires a minimum runtime version of ` + "`" + `2.4` + "`" + `**.`,
+												},
 												"upstream_url": schema.StringAttribute{
 													Optional:    true,
 													Description: `The upstream URL for the model endpoint.`,
@@ -5528,13 +5936,16 @@ func (r *AIGatewayModelResource) Schema(ctx context.Context, req resource.Schema
 													path.MatchRelative().AtParent().AtName("dashscope"),
 													path.MatchRelative().AtParent().AtName("databricks"),
 													path.MatchRelative().AtParent().AtName("deepseek"),
+													path.MatchRelative().AtParent().AtName("fireworks"),
 													path.MatchRelative().AtParent().AtName("gemini"),
 													path.MatchRelative().AtParent().AtName("huggingface"),
 													path.MatchRelative().AtParent().AtName("llama2"),
+													path.MatchRelative().AtParent().AtName("meta"),
 													path.MatchRelative().AtParent().AtName("mistral"),
 													path.MatchRelative().AtParent().AtName("ollama"),
 													path.MatchRelative().AtParent().AtName("openai"),
 													path.MatchRelative().AtParent().AtName("sagemaker"),
+													path.MatchRelative().AtParent().AtName("togetherai"),
 													path.MatchRelative().AtParent().AtName("typesafe"),
 													path.MatchRelative().AtParent().AtName("vercel"),
 													path.MatchRelative().AtParent().AtName("vllm"),
@@ -5807,6 +6218,12 @@ func (r *AIGatewayModelResource) Schema(ctx context.Context, req resource.Schema
 														float64validator.Between(0, 1),
 													},
 												},
+												"upstream_base_url": schema.StringAttribute{
+													Optional: true,
+													MarkdownDescription: `Base URL used instead of the provider's default upstream endpoint, for regional or private endpoints. It overrides only the scheme, host, and base path; the gateway appends the path of each capability the target serves, so a single target can serve several capabilities from the same base. Mutually exclusive with ` + "`" + `upstream_url` + "`" + `, which replaces the full URL. Providers without a default upstream URL ignore it.` + "\n" +
+														`` + "\n" +
+														`**Requires a minimum runtime version of ` + "`" + `2.4` + "`" + `**.`,
+												},
 												"upstream_url": schema.StringAttribute{
 													Optional:    true,
 													Description: `The upstream URL for the model endpoint. Not Null`,
@@ -5833,13 +6250,322 @@ func (r *AIGatewayModelResource) Schema(ctx context.Context, req resource.Schema
 													path.MatchRelative().AtParent().AtName("dashscope"),
 													path.MatchRelative().AtParent().AtName("databricks"),
 													path.MatchRelative().AtParent().AtName("deepseek"),
+													path.MatchRelative().AtParent().AtName("fireworks"),
 													path.MatchRelative().AtParent().AtName("gemini"),
 													path.MatchRelative().AtParent().AtName("huggingface"),
 													path.MatchRelative().AtParent().AtName("kimi"),
+													path.MatchRelative().AtParent().AtName("meta"),
 													path.MatchRelative().AtParent().AtName("mistral"),
 													path.MatchRelative().AtParent().AtName("ollama"),
 													path.MatchRelative().AtParent().AtName("openai"),
 													path.MatchRelative().AtParent().AtName("sagemaker"),
+													path.MatchRelative().AtParent().AtName("togetherai"),
+													path.MatchRelative().AtParent().AtName("typesafe"),
+													path.MatchRelative().AtParent().AtName("vercel"),
+													path.MatchRelative().AtParent().AtName("vllm"),
+													path.MatchRelative().AtParent().AtName("xai"),
+												}...),
+											},
+										},
+										"meta": schema.SingleNestedAttribute{
+											Optional: true,
+											Attributes: map[string]schema.Attribute{
+												"cache_read_cost": schema.Float64Attribute{
+													Optional:    true,
+													Description: `Cost per 1M cache-read (cached) prompt tokens for billing and cost tracking.`,
+													Validators: []validator.Float64{
+														float64validator.AtLeast(0),
+													},
+												},
+												"cache_read_cost_list": schema.ListNestedAttribute{
+													Optional: true,
+													NestedObject: schema.NestedAttributeObject{
+														Validators: []validator.Object{
+															speakeasy_objectvalidators.NotNull(),
+														},
+														Attributes: map[string]schema.Attribute{
+															"cost": schema.Float64Attribute{
+																Computed:    true,
+																Optional:    true,
+																Description: `Cost per 1M tokens for this modal type. Not Null`,
+																Validators: []validator.Float64{
+																	speakeasy_float64validators.NotNull(),
+																	float64validator.AtLeast(0),
+																},
+															},
+															"modal": schema.StringAttribute{
+																Computed:    true,
+																Optional:    true,
+																Description: `The modal type this price applies to. possible known values include one of ["text", "audio", "image", "video"]; Not Null`,
+																Validators: []validator.String{
+																	speakeasy_stringvalidators.NotNull(),
+																},
+															},
+														},
+													},
+													MarkdownDescription: `Per-modality override of ` + "`" + `cache_read_cost` + "`" + `, in cost per 1M cache-read prompt tokens. Set it for models that price each modality separately.` + "\n" +
+														`` + "\n" +
+														`**Requires a minimum runtime version of ` + "`" + `2.1` + "`" + `**.`,
+												},
+												"cache_write_cost": schema.Float64Attribute{
+													Optional:    true,
+													Description: `Cost per 1M cache-write prompt tokens for billing and cost tracking.`,
+													Validators: []validator.Float64{
+														float64validator.AtLeast(0),
+													},
+												},
+												"cache_write_cost_list": schema.ListNestedAttribute{
+													Computed: true,
+													Optional: true,
+													NestedObject: schema.NestedAttributeObject{
+														Validators: []validator.Object{
+															speakeasy_objectvalidators.NotNull(),
+														},
+														Attributes: map[string]schema.Attribute{
+															"cost": schema.Float64Attribute{
+																Computed:    true,
+																Optional:    true,
+																Description: `Cost per 1M cache-write prompt tokens for this TTL. Not Null`,
+																Validators: []validator.Float64{
+																	speakeasy_float64validators.NotNull(),
+																	float64validator.AtLeast(0),
+																},
+															},
+															"ttl": schema.StringAttribute{
+																Computed:    true,
+																Optional:    true,
+																Description: `Cache TTL this price applies to, e.g. "5m" or "1h". Not Null`,
+																Validators: []validator.String{
+																	speakeasy_stringvalidators.NotNull(),
+																	stringvalidator.UTF8LengthAtLeast(1),
+																	stringvalidator.RegexMatches(regexp.MustCompile(`^[0-9]+\.?[0-9]*[hm]$`), "must match pattern "+regexp.MustCompile(`^[0-9]+\.?[0-9]*[hm]$`).String()),
+																},
+															},
+														},
+													},
+													Description: `Per-cache-TTL cache-write pricing; overrides cache_write_cost per TTL. Configure this when the upstream provider charges differently for different cache TTLs.`,
+												},
+												"context_window_factor": schema.ListNestedAttribute{
+													Computed: true,
+													Optional: true,
+													NestedObject: schema.NestedAttributeObject{
+														Validators: []validator.Object{
+															speakeasy_objectvalidators.NotNull(),
+														},
+														Attributes: map[string]schema.Attribute{
+															"above": schema.StringAttribute{
+																Computed:    true,
+																Optional:    true,
+																Description: `Input-token threshold above which the factors apply, e.g. "128k" or "1m". Not Null`,
+																Validators: []validator.String{
+																	speakeasy_stringvalidators.NotNull(),
+																	stringvalidator.UTF8LengthAtLeast(1),
+																	stringvalidator.RegexMatches(regexp.MustCompile(`^[0-9]+\.?[0-9]*[km]$`), "must match pattern "+regexp.MustCompile(`^[0-9]+\.?[0-9]*[km]$`).String()),
+																},
+															},
+															"input_factor": schema.Float64Attribute{
+																Computed:    true,
+																Optional:    true,
+																Description: `Multiplier applied to input pricing above the threshold. Not Null`,
+																Validators: []validator.Float64{
+																	speakeasy_float64validators.NotNull(),
+																	float64validator.AtLeast(0),
+																},
+															},
+															"output_factor": schema.Float64Attribute{
+																Computed:    true,
+																Optional:    true,
+																Description: `Multiplier applied to output pricing above the threshold. Not Null`,
+																Validators: []validator.Float64{
+																	speakeasy_float64validators.NotNull(),
+																	float64validator.AtLeast(0),
+																},
+															},
+														},
+													},
+													Description: `Above an input-token threshold, scale input and output pricing by the corresponding factor.`,
+												},
+												"embeddings_dimensions": schema.Int64Attribute{
+													Optional:    true,
+													Description: `The number of dimensions for embedding outputs.`,
+													Validators: []validator.Int64{
+														int64validator.Between(0, 2147483646),
+													},
+												},
+												"input_cost": schema.Float64Attribute{
+													Optional:    true,
+													Description: `Cost per 1M input tokens for billing and cost tracking.`,
+													Validators: []validator.Float64{
+														float64validator.AtLeast(0),
+													},
+												},
+												"input_cost_list": schema.ListNestedAttribute{
+													Optional: true,
+													NestedObject: schema.NestedAttributeObject{
+														Validators: []validator.Object{
+															speakeasy_objectvalidators.NotNull(),
+														},
+														Attributes: map[string]schema.Attribute{
+															"cost": schema.Float64Attribute{
+																Computed:    true,
+																Optional:    true,
+																Description: `Cost per 1M tokens for this modal type. Not Null`,
+																Validators: []validator.Float64{
+																	speakeasy_float64validators.NotNull(),
+																	float64validator.AtLeast(0),
+																},
+															},
+															"modal": schema.StringAttribute{
+																Computed:    true,
+																Optional:    true,
+																Description: `The modal type this price applies to. possible known values include one of ["text", "audio", "image", "video"]; Not Null`,
+																Validators: []validator.String{
+																	speakeasy_stringvalidators.NotNull(),
+																},
+															},
+														},
+													},
+													MarkdownDescription: `Per-modality override of ` + "`" + `input_cost` + "`" + `, in cost per 1M prompt tokens. Set it for models that price each modality separately.` + "\n" +
+														`` + "\n" +
+														`**Requires a minimum runtime version of ` + "`" + `2.1` + "`" + `**.`,
+												},
+												"max_tokens": schema.Int64Attribute{
+													Optional:    true,
+													Description: `The maximum number of tokens to generate in the response.`,
+													Validators: []validator.Int64{
+														int64validator.Between(0, 2147483646),
+													},
+												},
+												"output_cost": schema.Float64Attribute{
+													Optional:    true,
+													Description: `Cost per 1M output tokens for billing and cost tracking.`,
+													Validators: []validator.Float64{
+														float64validator.AtLeast(0),
+													},
+												},
+												"output_cost_list": schema.ListNestedAttribute{
+													Optional: true,
+													NestedObject: schema.NestedAttributeObject{
+														Validators: []validator.Object{
+															speakeasy_objectvalidators.NotNull(),
+														},
+														Attributes: map[string]schema.Attribute{
+															"cost": schema.Float64Attribute{
+																Computed:    true,
+																Optional:    true,
+																Description: `Cost per 1M tokens for this modal type. Not Null`,
+																Validators: []validator.Float64{
+																	speakeasy_float64validators.NotNull(),
+																	float64validator.AtLeast(0),
+																},
+															},
+															"modal": schema.StringAttribute{
+																Computed:    true,
+																Optional:    true,
+																Description: `The modal type this price applies to. possible known values include one of ["text", "audio", "image", "video"]; Not Null`,
+																Validators: []validator.String{
+																	speakeasy_stringvalidators.NotNull(),
+																},
+															},
+														},
+													},
+													MarkdownDescription: `Per-modality override of ` + "`" + `output_cost` + "`" + `, in cost per 1M output tokens. Set it for models that price each modality separately.` + "\n" +
+														`` + "\n" +
+														`**Requires a minimum runtime version of ` + "`" + `2.1` + "`" + `**.`,
+												},
+												"service_tier_factor": schema.ListNestedAttribute{
+													Computed: true,
+													Optional: true,
+													NestedObject: schema.NestedAttributeObject{
+														Validators: []validator.Object{
+															speakeasy_objectvalidators.NotNull(),
+														},
+														Attributes: map[string]schema.Attribute{
+															"factor": schema.Float64Attribute{
+																Computed:    true,
+																Optional:    true,
+																Description: `Multiplier applied to the whole request for this service tier. Not Null`,
+																Validators: []validator.Float64{
+																	speakeasy_float64validators.NotNull(),
+																	float64validator.AtLeast(0),
+																},
+															},
+															"tier": schema.StringAttribute{
+																Computed:    true,
+																Optional:    true,
+																Description: `Matched case-insensitively as a substring of the vendor's reported service tier (e.g. "priority", "flex", "throughput"). When more than one entry matches, the longest (most specific) tier wins; array order does not matter. Not Null`,
+																Validators: []validator.String{
+																	speakeasy_stringvalidators.NotNull(),
+																	stringvalidator.UTF8LengthAtLeast(1),
+																},
+															},
+														},
+													},
+													Description: `Multiplier applied to the whole request for a service tier. The default factor is 1.0 when no tier matches.`,
+												},
+												"temperature": schema.Float64Attribute{
+													Optional:    true,
+													Description: `Controls randomness in the model output. Higher values produce more varied responses.`,
+													Validators: []validator.Float64{
+														float64validator.Between(0, 5),
+													},
+												},
+												"top_k": schema.Int64Attribute{
+													Optional:    true,
+													Description: `Limits the number of highest-probability tokens considered during generation.`,
+													Validators: []validator.Int64{
+														int64validator.Between(0, 500),
+													},
+												},
+												"top_p": schema.Float64Attribute{
+													Optional:    true,
+													Description: `Nucleus sampling probability mass. Tokens with cumulative probability up to top_p are considered.`,
+													Validators: []validator.Float64{
+														float64validator.Between(0, 1),
+													},
+												},
+												"upstream_base_url": schema.StringAttribute{
+													Optional: true,
+													MarkdownDescription: `Base URL used instead of the provider's default upstream endpoint, for regional or private endpoints. It overrides only the scheme, host, and base path; the gateway appends the path of each capability the target serves, so a single target can serve several capabilities from the same base. Mutually exclusive with ` + "`" + `upstream_url` + "`" + `, which replaces the full URL. Providers without a default upstream URL ignore it.` + "\n" +
+														`` + "\n" +
+														`**Requires a minimum runtime version of ` + "`" + `2.4` + "`" + `**.`,
+												},
+												"upstream_url": schema.StringAttribute{
+													Optional:    true,
+													Description: `The upstream URL for the model endpoint.`,
+												},
+											},
+											MarkdownDescription: `Meta-specific configuration for a model served by Meta's hosted Model API. Requests are` + "\n" +
+												`sent to ` + "`" + `https://api.meta.ai/v1` + "`" + ` by default, and the target ` + "`" + `name` + "`" + ` is the Meta model ID` + "\n" +
+												`(for example, ` + "`" + `muse-spark-1.3` + "`" + `). Model IDs are passed through as-is, including` + "\n" +
+												`` + "`" + `-contributor` + "`" + ` variants, which permit Meta to train on submitted prompts; choose them` + "\n" +
+												`deliberately. Use the ` + "`" + `openai` + "`" + ` format for the Chat Completions and Responses APIs and the` + "\n" +
+												`` + "`" + `anthropic` + "`" + ` format for the Messages API. Self-hosted open-weight models (such as Muse Glimmer)` + "\n" +
+												`should use the ` + "`" + `ollama` + "`" + ` provider, or the ` + "`" + `openai` + "`" + ` provider with ` + "`" + `upstream_url` + "`" + ` set on the` + "\n" +
+												`target (or the ` + "`" + `vllm` + "`" + ` provider); the ` + "`" + `llama2` + "`" + ` provider is deprecated.` + "\n" +
+												`` + "\n" +
+												`**Requires a minimum runtime version of ` + "`" + `2.4` + "`" + `**.`,
+											Validators: []validator.Object{
+												objectvalidator.ConflictsWith(path.Expressions{
+													path.MatchRelative().AtParent().AtName("anthropic"),
+													path.MatchRelative().AtParent().AtName("azure"),
+													path.MatchRelative().AtParent().AtName("baseten"),
+													path.MatchRelative().AtParent().AtName("bedrock"),
+													path.MatchRelative().AtParent().AtName("cerebras"),
+													path.MatchRelative().AtParent().AtName("cohere"),
+													path.MatchRelative().AtParent().AtName("dashscope"),
+													path.MatchRelative().AtParent().AtName("databricks"),
+													path.MatchRelative().AtParent().AtName("deepseek"),
+													path.MatchRelative().AtParent().AtName("fireworks"),
+													path.MatchRelative().AtParent().AtName("gemini"),
+													path.MatchRelative().AtParent().AtName("huggingface"),
+													path.MatchRelative().AtParent().AtName("kimi"),
+													path.MatchRelative().AtParent().AtName("llama2"),
+													path.MatchRelative().AtParent().AtName("mistral"),
+													path.MatchRelative().AtParent().AtName("ollama"),
+													path.MatchRelative().AtParent().AtName("openai"),
+													path.MatchRelative().AtParent().AtName("sagemaker"),
+													path.MatchRelative().AtParent().AtName("togetherai"),
 													path.MatchRelative().AtParent().AtName("typesafe"),
 													path.MatchRelative().AtParent().AtName("vercel"),
 													path.MatchRelative().AtParent().AtName("vllm"),
@@ -6112,6 +6838,12 @@ func (r *AIGatewayModelResource) Schema(ctx context.Context, req resource.Schema
 														float64validator.Between(0, 1),
 													},
 												},
+												"upstream_base_url": schema.StringAttribute{
+													Optional: true,
+													MarkdownDescription: `Base URL used instead of the provider's default upstream endpoint, for regional or private endpoints. It overrides only the scheme, host, and base path; the gateway appends the path of each capability the target serves, so a single target can serve several capabilities from the same base. Mutually exclusive with ` + "`" + `upstream_url` + "`" + `, which replaces the full URL. Providers without a default upstream URL ignore it.` + "\n" +
+														`` + "\n" +
+														`**Requires a minimum runtime version of ` + "`" + `2.4` + "`" + `**.`,
+												},
 												"upstream_url": schema.StringAttribute{
 													Optional:    true,
 													Description: `The upstream URL for the model endpoint.`,
@@ -6129,13 +6861,16 @@ func (r *AIGatewayModelResource) Schema(ctx context.Context, req resource.Schema
 													path.MatchRelative().AtParent().AtName("dashscope"),
 													path.MatchRelative().AtParent().AtName("databricks"),
 													path.MatchRelative().AtParent().AtName("deepseek"),
+													path.MatchRelative().AtParent().AtName("fireworks"),
 													path.MatchRelative().AtParent().AtName("gemini"),
 													path.MatchRelative().AtParent().AtName("huggingface"),
 													path.MatchRelative().AtParent().AtName("kimi"),
 													path.MatchRelative().AtParent().AtName("llama2"),
+													path.MatchRelative().AtParent().AtName("meta"),
 													path.MatchRelative().AtParent().AtName("ollama"),
 													path.MatchRelative().AtParent().AtName("openai"),
 													path.MatchRelative().AtParent().AtName("sagemaker"),
+													path.MatchRelative().AtParent().AtName("togetherai"),
 													path.MatchRelative().AtParent().AtName("typesafe"),
 													path.MatchRelative().AtParent().AtName("vercel"),
 													path.MatchRelative().AtParent().AtName("vllm"),
@@ -6400,6 +7135,12 @@ func (r *AIGatewayModelResource) Schema(ctx context.Context, req resource.Schema
 														float64validator.Between(0, 1),
 													},
 												},
+												"upstream_base_url": schema.StringAttribute{
+													Optional: true,
+													MarkdownDescription: `Base URL used instead of the provider's default upstream endpoint, for regional or private endpoints. It overrides only the scheme, host, and base path; the gateway appends the path of each capability the target serves, so a single target can serve several capabilities from the same base. Mutually exclusive with ` + "`" + `upstream_url` + "`" + `, which replaces the full URL. Providers without a default upstream URL ignore it.` + "\n" +
+														`` + "\n" +
+														`**Requires a minimum runtime version of ` + "`" + `2.4` + "`" + `**.`,
+												},
 												"upstream_url": schema.StringAttribute{
 													Optional:    true,
 													Description: `The upstream URL for the model endpoint.`,
@@ -6417,13 +7158,16 @@ func (r *AIGatewayModelResource) Schema(ctx context.Context, req resource.Schema
 													path.MatchRelative().AtParent().AtName("dashscope"),
 													path.MatchRelative().AtParent().AtName("databricks"),
 													path.MatchRelative().AtParent().AtName("deepseek"),
+													path.MatchRelative().AtParent().AtName("fireworks"),
 													path.MatchRelative().AtParent().AtName("gemini"),
 													path.MatchRelative().AtParent().AtName("huggingface"),
 													path.MatchRelative().AtParent().AtName("kimi"),
 													path.MatchRelative().AtParent().AtName("llama2"),
+													path.MatchRelative().AtParent().AtName("meta"),
 													path.MatchRelative().AtParent().AtName("mistral"),
 													path.MatchRelative().AtParent().AtName("openai"),
 													path.MatchRelative().AtParent().AtName("sagemaker"),
+													path.MatchRelative().AtParent().AtName("togetherai"),
 													path.MatchRelative().AtParent().AtName("typesafe"),
 													path.MatchRelative().AtParent().AtName("vercel"),
 													path.MatchRelative().AtParent().AtName("vllm"),
@@ -6688,6 +7432,12 @@ func (r *AIGatewayModelResource) Schema(ctx context.Context, req resource.Schema
 														float64validator.Between(0, 1),
 													},
 												},
+												"upstream_base_url": schema.StringAttribute{
+													Optional: true,
+													MarkdownDescription: `Base URL used instead of the provider's default upstream endpoint, for regional or private endpoints. It overrides only the scheme, host, and base path; the gateway appends the path of each capability the target serves, so a single target can serve several capabilities from the same base. Mutually exclusive with ` + "`" + `upstream_url` + "`" + `, which replaces the full URL. Providers without a default upstream URL ignore it.` + "\n" +
+														`` + "\n" +
+														`**Requires a minimum runtime version of ` + "`" + `2.4` + "`" + `**.`,
+												},
 												"upstream_url": schema.StringAttribute{
 													Optional:    true,
 													Description: `The upstream URL for the model endpoint.`,
@@ -6705,13 +7455,16 @@ func (r *AIGatewayModelResource) Schema(ctx context.Context, req resource.Schema
 													path.MatchRelative().AtParent().AtName("dashscope"),
 													path.MatchRelative().AtParent().AtName("databricks"),
 													path.MatchRelative().AtParent().AtName("deepseek"),
+													path.MatchRelative().AtParent().AtName("fireworks"),
 													path.MatchRelative().AtParent().AtName("gemini"),
 													path.MatchRelative().AtParent().AtName("huggingface"),
 													path.MatchRelative().AtParent().AtName("kimi"),
 													path.MatchRelative().AtParent().AtName("llama2"),
+													path.MatchRelative().AtParent().AtName("meta"),
 													path.MatchRelative().AtParent().AtName("mistral"),
 													path.MatchRelative().AtParent().AtName("ollama"),
 													path.MatchRelative().AtParent().AtName("sagemaker"),
+													path.MatchRelative().AtParent().AtName("togetherai"),
 													path.MatchRelative().AtParent().AtName("typesafe"),
 													path.MatchRelative().AtParent().AtName("vercel"),
 													path.MatchRelative().AtParent().AtName("vllm"),
@@ -7014,6 +7767,12 @@ func (r *AIGatewayModelResource) Schema(ctx context.Context, req resource.Schema
 														float64validator.Between(0, 1),
 													},
 												},
+												"upstream_base_url": schema.StringAttribute{
+													Optional: true,
+													MarkdownDescription: `Base URL used instead of the provider's default upstream endpoint, for regional or private endpoints. It overrides only the scheme, host, and base path; the gateway appends the path of each capability the target serves, so a single target can serve several capabilities from the same base. Mutually exclusive with ` + "`" + `upstream_url` + "`" + `, which replaces the full URL. Providers without a default upstream URL ignore it.` + "\n" +
+														`` + "\n" +
+														`**Requires a minimum runtime version of ` + "`" + `2.4` + "`" + `**.`,
+												},
 												"upstream_url": schema.StringAttribute{
 													Optional:    true,
 													Description: `The upstream URL for the model endpoint.`,
@@ -7031,13 +7790,318 @@ func (r *AIGatewayModelResource) Schema(ctx context.Context, req resource.Schema
 													path.MatchRelative().AtParent().AtName("dashscope"),
 													path.MatchRelative().AtParent().AtName("databricks"),
 													path.MatchRelative().AtParent().AtName("deepseek"),
+													path.MatchRelative().AtParent().AtName("fireworks"),
 													path.MatchRelative().AtParent().AtName("gemini"),
 													path.MatchRelative().AtParent().AtName("huggingface"),
 													path.MatchRelative().AtParent().AtName("kimi"),
 													path.MatchRelative().AtParent().AtName("llama2"),
+													path.MatchRelative().AtParent().AtName("meta"),
 													path.MatchRelative().AtParent().AtName("mistral"),
 													path.MatchRelative().AtParent().AtName("ollama"),
 													path.MatchRelative().AtParent().AtName("openai"),
+													path.MatchRelative().AtParent().AtName("togetherai"),
+													path.MatchRelative().AtParent().AtName("typesafe"),
+													path.MatchRelative().AtParent().AtName("vercel"),
+													path.MatchRelative().AtParent().AtName("vllm"),
+													path.MatchRelative().AtParent().AtName("xai"),
+												}...),
+											},
+										},
+										"togetherai": schema.SingleNestedAttribute{
+											Optional: true,
+											Attributes: map[string]schema.Attribute{
+												"cache_read_cost": schema.Float64Attribute{
+													Optional:    true,
+													Description: `Cost per 1M cache-read (cached) prompt tokens for billing and cost tracking.`,
+													Validators: []validator.Float64{
+														float64validator.AtLeast(0),
+													},
+												},
+												"cache_read_cost_list": schema.ListNestedAttribute{
+													Optional: true,
+													NestedObject: schema.NestedAttributeObject{
+														Validators: []validator.Object{
+															speakeasy_objectvalidators.NotNull(),
+														},
+														Attributes: map[string]schema.Attribute{
+															"cost": schema.Float64Attribute{
+																Computed:    true,
+																Optional:    true,
+																Description: `Cost per 1M tokens for this modal type. Not Null`,
+																Validators: []validator.Float64{
+																	speakeasy_float64validators.NotNull(),
+																	float64validator.AtLeast(0),
+																},
+															},
+															"modal": schema.StringAttribute{
+																Computed:    true,
+																Optional:    true,
+																Description: `The modal type this price applies to. possible known values include one of ["text", "audio", "image", "video"]; Not Null`,
+																Validators: []validator.String{
+																	speakeasy_stringvalidators.NotNull(),
+																},
+															},
+														},
+													},
+													MarkdownDescription: `Per-modality override of ` + "`" + `cache_read_cost` + "`" + `, in cost per 1M cache-read prompt tokens. Set it for models that price each modality separately.` + "\n" +
+														`` + "\n" +
+														`**Requires a minimum runtime version of ` + "`" + `2.1` + "`" + `**.`,
+												},
+												"cache_write_cost": schema.Float64Attribute{
+													Optional:    true,
+													Description: `Cost per 1M cache-write prompt tokens for billing and cost tracking.`,
+													Validators: []validator.Float64{
+														float64validator.AtLeast(0),
+													},
+												},
+												"cache_write_cost_list": schema.ListNestedAttribute{
+													Computed: true,
+													Optional: true,
+													NestedObject: schema.NestedAttributeObject{
+														Validators: []validator.Object{
+															speakeasy_objectvalidators.NotNull(),
+														},
+														Attributes: map[string]schema.Attribute{
+															"cost": schema.Float64Attribute{
+																Computed:    true,
+																Optional:    true,
+																Description: `Cost per 1M cache-write prompt tokens for this TTL. Not Null`,
+																Validators: []validator.Float64{
+																	speakeasy_float64validators.NotNull(),
+																	float64validator.AtLeast(0),
+																},
+															},
+															"ttl": schema.StringAttribute{
+																Computed:    true,
+																Optional:    true,
+																Description: `Cache TTL this price applies to, e.g. "5m" or "1h". Not Null`,
+																Validators: []validator.String{
+																	speakeasy_stringvalidators.NotNull(),
+																	stringvalidator.UTF8LengthAtLeast(1),
+																	stringvalidator.RegexMatches(regexp.MustCompile(`^[0-9]+\.?[0-9]*[hm]$`), "must match pattern "+regexp.MustCompile(`^[0-9]+\.?[0-9]*[hm]$`).String()),
+																},
+															},
+														},
+													},
+													Description: `Per-cache-TTL cache-write pricing; overrides cache_write_cost per TTL. Configure this when the upstream provider charges differently for different cache TTLs.`,
+												},
+												"context_window_factor": schema.ListNestedAttribute{
+													Computed: true,
+													Optional: true,
+													NestedObject: schema.NestedAttributeObject{
+														Validators: []validator.Object{
+															speakeasy_objectvalidators.NotNull(),
+														},
+														Attributes: map[string]schema.Attribute{
+															"above": schema.StringAttribute{
+																Computed:    true,
+																Optional:    true,
+																Description: `Input-token threshold above which the factors apply, e.g. "128k" or "1m". Not Null`,
+																Validators: []validator.String{
+																	speakeasy_stringvalidators.NotNull(),
+																	stringvalidator.UTF8LengthAtLeast(1),
+																	stringvalidator.RegexMatches(regexp.MustCompile(`^[0-9]+\.?[0-9]*[km]$`), "must match pattern "+regexp.MustCompile(`^[0-9]+\.?[0-9]*[km]$`).String()),
+																},
+															},
+															"input_factor": schema.Float64Attribute{
+																Computed:    true,
+																Optional:    true,
+																Description: `Multiplier applied to input pricing above the threshold. Not Null`,
+																Validators: []validator.Float64{
+																	speakeasy_float64validators.NotNull(),
+																	float64validator.AtLeast(0),
+																},
+															},
+															"output_factor": schema.Float64Attribute{
+																Computed:    true,
+																Optional:    true,
+																Description: `Multiplier applied to output pricing above the threshold. Not Null`,
+																Validators: []validator.Float64{
+																	speakeasy_float64validators.NotNull(),
+																	float64validator.AtLeast(0),
+																},
+															},
+														},
+													},
+													Description: `Above an input-token threshold, scale input and output pricing by the corresponding factor.`,
+												},
+												"embeddings_dimensions": schema.Int64Attribute{
+													Optional:    true,
+													Description: `The number of dimensions for embedding outputs.`,
+													Validators: []validator.Int64{
+														int64validator.Between(0, 2147483646),
+													},
+												},
+												"input_cost": schema.Float64Attribute{
+													Optional:    true,
+													Description: `Cost per 1M input tokens for billing and cost tracking.`,
+													Validators: []validator.Float64{
+														float64validator.AtLeast(0),
+													},
+												},
+												"input_cost_list": schema.ListNestedAttribute{
+													Optional: true,
+													NestedObject: schema.NestedAttributeObject{
+														Validators: []validator.Object{
+															speakeasy_objectvalidators.NotNull(),
+														},
+														Attributes: map[string]schema.Attribute{
+															"cost": schema.Float64Attribute{
+																Computed:    true,
+																Optional:    true,
+																Description: `Cost per 1M tokens for this modal type. Not Null`,
+																Validators: []validator.Float64{
+																	speakeasy_float64validators.NotNull(),
+																	float64validator.AtLeast(0),
+																},
+															},
+															"modal": schema.StringAttribute{
+																Computed:    true,
+																Optional:    true,
+																Description: `The modal type this price applies to. possible known values include one of ["text", "audio", "image", "video"]; Not Null`,
+																Validators: []validator.String{
+																	speakeasy_stringvalidators.NotNull(),
+																},
+															},
+														},
+													},
+													MarkdownDescription: `Per-modality override of ` + "`" + `input_cost` + "`" + `, in cost per 1M prompt tokens. Set it for models that price each modality separately.` + "\n" +
+														`` + "\n" +
+														`**Requires a minimum runtime version of ` + "`" + `2.1` + "`" + `**.`,
+												},
+												"max_tokens": schema.Int64Attribute{
+													Optional:    true,
+													Description: `The maximum number of tokens to generate in the response.`,
+													Validators: []validator.Int64{
+														int64validator.Between(0, 2147483646),
+													},
+												},
+												"output_cost": schema.Float64Attribute{
+													Optional:    true,
+													Description: `Cost per 1M output tokens for billing and cost tracking.`,
+													Validators: []validator.Float64{
+														float64validator.AtLeast(0),
+													},
+												},
+												"output_cost_list": schema.ListNestedAttribute{
+													Optional: true,
+													NestedObject: schema.NestedAttributeObject{
+														Validators: []validator.Object{
+															speakeasy_objectvalidators.NotNull(),
+														},
+														Attributes: map[string]schema.Attribute{
+															"cost": schema.Float64Attribute{
+																Computed:    true,
+																Optional:    true,
+																Description: `Cost per 1M tokens for this modal type. Not Null`,
+																Validators: []validator.Float64{
+																	speakeasy_float64validators.NotNull(),
+																	float64validator.AtLeast(0),
+																},
+															},
+															"modal": schema.StringAttribute{
+																Computed:    true,
+																Optional:    true,
+																Description: `The modal type this price applies to. possible known values include one of ["text", "audio", "image", "video"]; Not Null`,
+																Validators: []validator.String{
+																	speakeasy_stringvalidators.NotNull(),
+																},
+															},
+														},
+													},
+													MarkdownDescription: `Per-modality override of ` + "`" + `output_cost` + "`" + `, in cost per 1M output tokens. Set it for models that price each modality separately.` + "\n" +
+														`` + "\n" +
+														`**Requires a minimum runtime version of ` + "`" + `2.1` + "`" + `**.`,
+												},
+												"service_tier_factor": schema.ListNestedAttribute{
+													Computed: true,
+													Optional: true,
+													NestedObject: schema.NestedAttributeObject{
+														Validators: []validator.Object{
+															speakeasy_objectvalidators.NotNull(),
+														},
+														Attributes: map[string]schema.Attribute{
+															"factor": schema.Float64Attribute{
+																Computed:    true,
+																Optional:    true,
+																Description: `Multiplier applied to the whole request for this service tier. Not Null`,
+																Validators: []validator.Float64{
+																	speakeasy_float64validators.NotNull(),
+																	float64validator.AtLeast(0),
+																},
+															},
+															"tier": schema.StringAttribute{
+																Computed:    true,
+																Optional:    true,
+																Description: `Matched case-insensitively as a substring of the vendor's reported service tier (e.g. "priority", "flex", "throughput"). When more than one entry matches, the longest (most specific) tier wins; array order does not matter. Not Null`,
+																Validators: []validator.String{
+																	speakeasy_stringvalidators.NotNull(),
+																	stringvalidator.UTF8LengthAtLeast(1),
+																},
+															},
+														},
+													},
+													Description: `Multiplier applied to the whole request for a service tier. The default factor is 1.0 when no tier matches.`,
+												},
+												"temperature": schema.Float64Attribute{
+													Optional:    true,
+													Description: `Controls randomness in the model output. Higher values produce more varied responses.`,
+													Validators: []validator.Float64{
+														float64validator.Between(0, 5),
+													},
+												},
+												"top_k": schema.Int64Attribute{
+													Optional:    true,
+													Description: `Limits the number of highest-probability tokens considered during generation.`,
+													Validators: []validator.Int64{
+														int64validator.Between(0, 500),
+													},
+												},
+												"top_p": schema.Float64Attribute{
+													Optional:    true,
+													Description: `Nucleus sampling probability mass. Tokens with cumulative probability up to top_p are considered.`,
+													Validators: []validator.Float64{
+														float64validator.Between(0, 1),
+													},
+												},
+												"upstream_base_url": schema.StringAttribute{
+													Optional: true,
+													MarkdownDescription: `Base URL used instead of the provider's default upstream endpoint, for regional or private endpoints. It overrides only the scheme, host, and base path; the gateway appends the path of each capability the target serves, so a single target can serve several capabilities from the same base. Mutually exclusive with ` + "`" + `upstream_url` + "`" + `, which replaces the full URL. Providers without a default upstream URL ignore it.` + "\n" +
+														`` + "\n" +
+														`**Requires a minimum runtime version of ` + "`" + `2.4` + "`" + `**.`,
+												},
+												"upstream_url": schema.StringAttribute{
+													Optional:    true,
+													Description: `The upstream URL for the model endpoint.`,
+												},
+											},
+											MarkdownDescription: `Together AI-specific configuration for a model. Together AI is fully OpenAI-compatible:` + "\n" +
+												`requests are sent to ` + "`" + `https://api.together.xyz/v1` + "`" + ` by default using the ` + "`" + `openai` + "`" + ` format,` + "\n" +
+												`and the target ` + "`" + `name` + "`" + ` is the Together model ID, passed through as-is (for example,` + "\n" +
+												`` + "`" + `meta-llama/Llama-3.3-70B-Instruct-Turbo` + "`" + `). Override the base URL with ` + "`" + `upstream_url` + "`" + `.` + "\n" +
+												`` + "\n" +
+												`**Requires a minimum runtime version of ` + "`" + `2.4` + "`" + `**.`,
+											Validators: []validator.Object{
+												objectvalidator.ConflictsWith(path.Expressions{
+													path.MatchRelative().AtParent().AtName("anthropic"),
+													path.MatchRelative().AtParent().AtName("azure"),
+													path.MatchRelative().AtParent().AtName("baseten"),
+													path.MatchRelative().AtParent().AtName("bedrock"),
+													path.MatchRelative().AtParent().AtName("cerebras"),
+													path.MatchRelative().AtParent().AtName("cohere"),
+													path.MatchRelative().AtParent().AtName("dashscope"),
+													path.MatchRelative().AtParent().AtName("databricks"),
+													path.MatchRelative().AtParent().AtName("deepseek"),
+													path.MatchRelative().AtParent().AtName("fireworks"),
+													path.MatchRelative().AtParent().AtName("gemini"),
+													path.MatchRelative().AtParent().AtName("huggingface"),
+													path.MatchRelative().AtParent().AtName("kimi"),
+													path.MatchRelative().AtParent().AtName("llama2"),
+													path.MatchRelative().AtParent().AtName("meta"),
+													path.MatchRelative().AtParent().AtName("mistral"),
+													path.MatchRelative().AtParent().AtName("ollama"),
+													path.MatchRelative().AtParent().AtName("openai"),
+													path.MatchRelative().AtParent().AtName("sagemaker"),
 													path.MatchRelative().AtParent().AtName("typesafe"),
 													path.MatchRelative().AtParent().AtName("vercel"),
 													path.MatchRelative().AtParent().AtName("vllm"),
@@ -7062,6 +8126,12 @@ func (r *AIGatewayModelResource) Schema(ctx context.Context, req resource.Schema
 														float64validator.AtLeast(0),
 													},
 												},
+												"upstream_base_url": schema.StringAttribute{
+													Optional: true,
+													MarkdownDescription: `Base URL used instead of the default Typesafe endpoint. The gateway appends the forwarded request path to this base URL. Mutually exclusive with ` + "`" + `upstream_url` + "`" + `.` + "\n" +
+														`` + "\n" +
+														`**Requires a minimum runtime version of ` + "`" + `2.4` + "`" + `**.`,
+												},
 												"upstream_url": schema.StringAttribute{
 													Optional:    true,
 													Description: `The upstream URL for the model endpoint.`,
@@ -7081,14 +8151,17 @@ func (r *AIGatewayModelResource) Schema(ctx context.Context, req resource.Schema
 													path.MatchRelative().AtParent().AtName("dashscope"),
 													path.MatchRelative().AtParent().AtName("databricks"),
 													path.MatchRelative().AtParent().AtName("deepseek"),
+													path.MatchRelative().AtParent().AtName("fireworks"),
 													path.MatchRelative().AtParent().AtName("gemini"),
 													path.MatchRelative().AtParent().AtName("huggingface"),
 													path.MatchRelative().AtParent().AtName("kimi"),
 													path.MatchRelative().AtParent().AtName("llama2"),
+													path.MatchRelative().AtParent().AtName("meta"),
 													path.MatchRelative().AtParent().AtName("mistral"),
 													path.MatchRelative().AtParent().AtName("ollama"),
 													path.MatchRelative().AtParent().AtName("openai"),
 													path.MatchRelative().AtParent().AtName("sagemaker"),
+													path.MatchRelative().AtParent().AtName("togetherai"),
 													path.MatchRelative().AtParent().AtName("vercel"),
 													path.MatchRelative().AtParent().AtName("vllm"),
 													path.MatchRelative().AtParent().AtName("xai"),
@@ -7352,6 +8425,12 @@ func (r *AIGatewayModelResource) Schema(ctx context.Context, req resource.Schema
 														float64validator.Between(0, 1),
 													},
 												},
+												"upstream_base_url": schema.StringAttribute{
+													Optional: true,
+													MarkdownDescription: `Base URL used instead of the provider's default upstream endpoint, for regional or private endpoints. It overrides only the scheme, host, and base path; the gateway appends the path of each capability the target serves, so a single target can serve several capabilities from the same base. Mutually exclusive with ` + "`" + `upstream_url` + "`" + `, which replaces the full URL. Providers without a default upstream URL ignore it.` + "\n" +
+														`` + "\n" +
+														`**Requires a minimum runtime version of ` + "`" + `2.4` + "`" + `**.`,
+												},
 												"upstream_url": schema.StringAttribute{
 													Optional:    true,
 													Description: `The upstream URL for the model endpoint.`,
@@ -7369,14 +8448,17 @@ func (r *AIGatewayModelResource) Schema(ctx context.Context, req resource.Schema
 													path.MatchRelative().AtParent().AtName("dashscope"),
 													path.MatchRelative().AtParent().AtName("databricks"),
 													path.MatchRelative().AtParent().AtName("deepseek"),
+													path.MatchRelative().AtParent().AtName("fireworks"),
 													path.MatchRelative().AtParent().AtName("gemini"),
 													path.MatchRelative().AtParent().AtName("huggingface"),
 													path.MatchRelative().AtParent().AtName("kimi"),
 													path.MatchRelative().AtParent().AtName("llama2"),
+													path.MatchRelative().AtParent().AtName("meta"),
 													path.MatchRelative().AtParent().AtName("mistral"),
 													path.MatchRelative().AtParent().AtName("ollama"),
 													path.MatchRelative().AtParent().AtName("openai"),
 													path.MatchRelative().AtParent().AtName("sagemaker"),
+													path.MatchRelative().AtParent().AtName("togetherai"),
 													path.MatchRelative().AtParent().AtName("typesafe"),
 													path.MatchRelative().AtParent().AtName("vllm"),
 													path.MatchRelative().AtParent().AtName("xai"),
@@ -7640,6 +8722,12 @@ func (r *AIGatewayModelResource) Schema(ctx context.Context, req resource.Schema
 														float64validator.Between(0, 1),
 													},
 												},
+												"upstream_base_url": schema.StringAttribute{
+													Optional: true,
+													MarkdownDescription: `Base URL used instead of the provider's default upstream endpoint, for regional or private endpoints. It overrides only the scheme, host, and base path; the gateway appends the path of each capability the target serves, so a single target can serve several capabilities from the same base. Mutually exclusive with ` + "`" + `upstream_url` + "`" + `, which replaces the full URL. Providers without a default upstream URL ignore it.` + "\n" +
+														`` + "\n" +
+														`**Requires a minimum runtime version of ` + "`" + `2.4` + "`" + `**.`,
+												},
 												"upstream_url": schema.StringAttribute{
 													Optional:    true,
 													Description: `The upstream URL for the model endpoint. Not Null`,
@@ -7661,14 +8749,17 @@ func (r *AIGatewayModelResource) Schema(ctx context.Context, req resource.Schema
 													path.MatchRelative().AtParent().AtName("dashscope"),
 													path.MatchRelative().AtParent().AtName("databricks"),
 													path.MatchRelative().AtParent().AtName("deepseek"),
+													path.MatchRelative().AtParent().AtName("fireworks"),
 													path.MatchRelative().AtParent().AtName("gemini"),
 													path.MatchRelative().AtParent().AtName("huggingface"),
 													path.MatchRelative().AtParent().AtName("kimi"),
 													path.MatchRelative().AtParent().AtName("llama2"),
+													path.MatchRelative().AtParent().AtName("meta"),
 													path.MatchRelative().AtParent().AtName("mistral"),
 													path.MatchRelative().AtParent().AtName("ollama"),
 													path.MatchRelative().AtParent().AtName("openai"),
 													path.MatchRelative().AtParent().AtName("sagemaker"),
+													path.MatchRelative().AtParent().AtName("togetherai"),
 													path.MatchRelative().AtParent().AtName("typesafe"),
 													path.MatchRelative().AtParent().AtName("vercel"),
 													path.MatchRelative().AtParent().AtName("xai"),
@@ -7932,6 +9023,12 @@ func (r *AIGatewayModelResource) Schema(ctx context.Context, req resource.Schema
 														float64validator.Between(0, 1),
 													},
 												},
+												"upstream_base_url": schema.StringAttribute{
+													Optional: true,
+													MarkdownDescription: `Base URL used instead of the provider's default upstream endpoint, for regional or private endpoints. It overrides only the scheme, host, and base path; the gateway appends the path of each capability the target serves, so a single target can serve several capabilities from the same base. Mutually exclusive with ` + "`" + `upstream_url` + "`" + `, which replaces the full URL. Providers without a default upstream URL ignore it.` + "\n" +
+														`` + "\n" +
+														`**Requires a minimum runtime version of ` + "`" + `2.4` + "`" + `**.`,
+												},
 												"upstream_url": schema.StringAttribute{
 													Optional:    true,
 													Description: `The upstream URL for the model endpoint.`,
@@ -7949,14 +9046,17 @@ func (r *AIGatewayModelResource) Schema(ctx context.Context, req resource.Schema
 													path.MatchRelative().AtParent().AtName("dashscope"),
 													path.MatchRelative().AtParent().AtName("databricks"),
 													path.MatchRelative().AtParent().AtName("deepseek"),
+													path.MatchRelative().AtParent().AtName("fireworks"),
 													path.MatchRelative().AtParent().AtName("gemini"),
 													path.MatchRelative().AtParent().AtName("huggingface"),
 													path.MatchRelative().AtParent().AtName("kimi"),
 													path.MatchRelative().AtParent().AtName("llama2"),
+													path.MatchRelative().AtParent().AtName("meta"),
 													path.MatchRelative().AtParent().AtName("mistral"),
 													path.MatchRelative().AtParent().AtName("ollama"),
 													path.MatchRelative().AtParent().AtName("openai"),
 													path.MatchRelative().AtParent().AtName("sagemaker"),
+													path.MatchRelative().AtParent().AtName("togetherai"),
 													path.MatchRelative().AtParent().AtName("typesafe"),
 													path.MatchRelative().AtParent().AtName("vercel"),
 													path.MatchRelative().AtParent().AtName("vllm"),
@@ -9531,8 +10631,8 @@ func (r *AIGatewayModelResource) Schema(ctx context.Context, req resource.Schema
 								Computed: true,
 								Optional: true,
 								MarkdownDescription: `The maximum size, in bytes, of a request body that the gateway reads and sends to the model.` + "\n" +
-									`A request with a larger body fails. Set to 0 for no limit.        ` + "\n" +
-									`If you do not set a value, the gateway uses the request size limit that the model's providers publish, ` + "\n" +
+									`A request with a larger body fails. Set to 0 for no limit.` + "\n" +
+									`If you do not set a value, the gateway uses the request size limit that the model's providers publish,` + "\n" +
 									`with defaults to 8 MB.` + "\n" +
 									`If the targets use more than one provider, the gateway uses the highest of these limits.`,
 								Validators: []validator.Int64{
@@ -9799,12 +10899,9 @@ func (r *AIGatewayModelResource) Schema(ctx context.Context, req resource.Schema
 									Default:  stringdefault.StaticString(`semantic-balancer`),
 									MarkdownDescription: `The model feature that uses the datastore. ` + "`" + `semantic-balancer` + "`" + ` supplies the connection of the` + "\n" +
 										`model vector store.` + "\n" +
-										`Default: "semantic-balancer"; must be "semantic-balancer"`,
-									Validators: []validator.String{
-										stringvalidator.OneOf(
-											"semantic-balancer",
-										),
-									},
+										`` + "\n" +
+										`**` + "`" + `session-affinity` + "`" + ` requires a minimum runtime version of ` + "`" + `2.4` + "`" + `**.` + "\n" +
+										`possible known values include one of ["semantic-balancer", "session-affinity"]; Default: "semantic-balancer"`,
 								},
 							},
 						},
@@ -10168,6 +11265,12 @@ func (r *AIGatewayModelResource) Schema(ctx context.Context, req resource.Schema
 														float64validator.Between(0, 1),
 													},
 												},
+												"upstream_base_url": schema.StringAttribute{
+													Optional: true,
+													MarkdownDescription: `Base URL used instead of the provider's default upstream endpoint, for regional or private endpoints. It overrides only the scheme, host, and base path; the gateway appends the path of each capability the target serves, so a single target can serve several capabilities from the same base. Mutually exclusive with ` + "`" + `upstream_url` + "`" + `, which replaces the full URL. Providers without a default upstream URL ignore it.` + "\n" +
+														`` + "\n" +
+														`**Requires a minimum runtime version of ` + "`" + `2.4` + "`" + `**.`,
+												},
 												"upstream_url": schema.StringAttribute{
 													Optional:    true,
 													Description: `The upstream URL for the model endpoint.`,
@@ -10190,14 +11293,17 @@ func (r *AIGatewayModelResource) Schema(ctx context.Context, req resource.Schema
 													path.MatchRelative().AtParent().AtName("dashscope"),
 													path.MatchRelative().AtParent().AtName("databricks"),
 													path.MatchRelative().AtParent().AtName("deepseek"),
+													path.MatchRelative().AtParent().AtName("fireworks"),
 													path.MatchRelative().AtParent().AtName("gemini"),
 													path.MatchRelative().AtParent().AtName("huggingface"),
 													path.MatchRelative().AtParent().AtName("kimi"),
 													path.MatchRelative().AtParent().AtName("llama2"),
+													path.MatchRelative().AtParent().AtName("meta"),
 													path.MatchRelative().AtParent().AtName("mistral"),
 													path.MatchRelative().AtParent().AtName("ollama"),
 													path.MatchRelative().AtParent().AtName("openai"),
 													path.MatchRelative().AtParent().AtName("sagemaker"),
+													path.MatchRelative().AtParent().AtName("togetherai"),
 													path.MatchRelative().AtParent().AtName("typesafe"),
 													path.MatchRelative().AtParent().AtName("vercel"),
 													path.MatchRelative().AtParent().AtName("vllm"),
@@ -10483,6 +11589,12 @@ func (r *AIGatewayModelResource) Schema(ctx context.Context, req resource.Schema
 														float64validator.Between(0, 1),
 													},
 												},
+												"upstream_base_url": schema.StringAttribute{
+													Optional: true,
+													MarkdownDescription: `Base URL used instead of the provider's default upstream endpoint, for regional or private endpoints. It overrides only the scheme, host, and base path; the gateway appends the path of each capability the target serves, so a single target can serve several capabilities from the same base. Mutually exclusive with ` + "`" + `upstream_url` + "`" + `, which replaces the full URL. Providers without a default upstream URL ignore it.` + "\n" +
+														`` + "\n" +
+														`**Requires a minimum runtime version of ` + "`" + `2.4` + "`" + `**.`,
+												},
 												"upstream_url": schema.StringAttribute{
 													Optional:    true,
 													Description: `The upstream URL for the model endpoint.`,
@@ -10499,14 +11611,17 @@ func (r *AIGatewayModelResource) Schema(ctx context.Context, req resource.Schema
 													path.MatchRelative().AtParent().AtName("dashscope"),
 													path.MatchRelative().AtParent().AtName("databricks"),
 													path.MatchRelative().AtParent().AtName("deepseek"),
+													path.MatchRelative().AtParent().AtName("fireworks"),
 													path.MatchRelative().AtParent().AtName("gemini"),
 													path.MatchRelative().AtParent().AtName("huggingface"),
 													path.MatchRelative().AtParent().AtName("kimi"),
 													path.MatchRelative().AtParent().AtName("llama2"),
+													path.MatchRelative().AtParent().AtName("meta"),
 													path.MatchRelative().AtParent().AtName("mistral"),
 													path.MatchRelative().AtParent().AtName("ollama"),
 													path.MatchRelative().AtParent().AtName("openai"),
 													path.MatchRelative().AtParent().AtName("sagemaker"),
+													path.MatchRelative().AtParent().AtName("togetherai"),
 													path.MatchRelative().AtParent().AtName("typesafe"),
 													path.MatchRelative().AtParent().AtName("vercel"),
 													path.MatchRelative().AtParent().AtName("vllm"),
@@ -10771,6 +11886,12 @@ func (r *AIGatewayModelResource) Schema(ctx context.Context, req resource.Schema
 														float64validator.Between(0, 1),
 													},
 												},
+												"upstream_base_url": schema.StringAttribute{
+													Optional: true,
+													MarkdownDescription: `Base URL used instead of the provider's default upstream endpoint, for regional or private endpoints. It overrides only the scheme, host, and base path; the gateway appends the path of each capability the target serves, so a single target can serve several capabilities from the same base. Mutually exclusive with ` + "`" + `upstream_url` + "`" + `, which replaces the full URL. Providers without a default upstream URL ignore it.` + "\n" +
+														`` + "\n" +
+														`**Requires a minimum runtime version of ` + "`" + `2.4` + "`" + `**.`,
+												},
 												"upstream_url": schema.StringAttribute{
 													Optional:    true,
 													Description: `The upstream URL for the model endpoint.`,
@@ -10793,14 +11914,17 @@ func (r *AIGatewayModelResource) Schema(ctx context.Context, req resource.Schema
 													path.MatchRelative().AtParent().AtName("dashscope"),
 													path.MatchRelative().AtParent().AtName("databricks"),
 													path.MatchRelative().AtParent().AtName("deepseek"),
+													path.MatchRelative().AtParent().AtName("fireworks"),
 													path.MatchRelative().AtParent().AtName("gemini"),
 													path.MatchRelative().AtParent().AtName("huggingface"),
 													path.MatchRelative().AtParent().AtName("kimi"),
 													path.MatchRelative().AtParent().AtName("llama2"),
+													path.MatchRelative().AtParent().AtName("meta"),
 													path.MatchRelative().AtParent().AtName("mistral"),
 													path.MatchRelative().AtParent().AtName("ollama"),
 													path.MatchRelative().AtParent().AtName("openai"),
 													path.MatchRelative().AtParent().AtName("sagemaker"),
+													path.MatchRelative().AtParent().AtName("togetherai"),
 													path.MatchRelative().AtParent().AtName("typesafe"),
 													path.MatchRelative().AtParent().AtName("vercel"),
 													path.MatchRelative().AtParent().AtName("vllm"),
@@ -11099,6 +12223,12 @@ func (r *AIGatewayModelResource) Schema(ctx context.Context, req resource.Schema
 														float64validator.Between(0, 1),
 													},
 												},
+												"upstream_base_url": schema.StringAttribute{
+													Optional: true,
+													MarkdownDescription: `Base URL used instead of the provider's default upstream endpoint, for regional or private endpoints. It overrides only the scheme, host, and base path; the gateway appends the path of each capability the target serves, so a single target can serve several capabilities from the same base. Mutually exclusive with ` + "`" + `upstream_url` + "`" + `, which replaces the full URL. Providers without a default upstream URL ignore it.` + "\n" +
+														`` + "\n" +
+														`**Requires a minimum runtime version of ` + "`" + `2.4` + "`" + `**.`,
+												},
 												"upstream_url": schema.StringAttribute{
 													Optional:    true,
 													Description: `The upstream URL for the model endpoint.`,
@@ -11126,14 +12256,17 @@ func (r *AIGatewayModelResource) Schema(ctx context.Context, req resource.Schema
 													path.MatchRelative().AtParent().AtName("dashscope"),
 													path.MatchRelative().AtParent().AtName("databricks"),
 													path.MatchRelative().AtParent().AtName("deepseek"),
+													path.MatchRelative().AtParent().AtName("fireworks"),
 													path.MatchRelative().AtParent().AtName("gemini"),
 													path.MatchRelative().AtParent().AtName("huggingface"),
 													path.MatchRelative().AtParent().AtName("kimi"),
 													path.MatchRelative().AtParent().AtName("llama2"),
+													path.MatchRelative().AtParent().AtName("meta"),
 													path.MatchRelative().AtParent().AtName("mistral"),
 													path.MatchRelative().AtParent().AtName("ollama"),
 													path.MatchRelative().AtParent().AtName("openai"),
 													path.MatchRelative().AtParent().AtName("sagemaker"),
+													path.MatchRelative().AtParent().AtName("togetherai"),
 													path.MatchRelative().AtParent().AtName("typesafe"),
 													path.MatchRelative().AtParent().AtName("vercel"),
 													path.MatchRelative().AtParent().AtName("vllm"),
@@ -11398,6 +12531,12 @@ func (r *AIGatewayModelResource) Schema(ctx context.Context, req resource.Schema
 														float64validator.Between(0, 1),
 													},
 												},
+												"upstream_base_url": schema.StringAttribute{
+													Optional: true,
+													MarkdownDescription: `Base URL used instead of the provider's default upstream endpoint, for regional or private endpoints. It overrides only the scheme, host, and base path; the gateway appends the path of each capability the target serves, so a single target can serve several capabilities from the same base. Mutually exclusive with ` + "`" + `upstream_url` + "`" + `, which replaces the full URL. Providers without a default upstream URL ignore it.` + "\n" +
+														`` + "\n" +
+														`**Requires a minimum runtime version of ` + "`" + `2.4` + "`" + `**.`,
+												},
 												"upstream_url": schema.StringAttribute{
 													Optional:    true,
 													Description: `The upstream URL for the model endpoint.`,
@@ -11414,14 +12553,17 @@ func (r *AIGatewayModelResource) Schema(ctx context.Context, req resource.Schema
 													path.MatchRelative().AtParent().AtName("dashscope"),
 													path.MatchRelative().AtParent().AtName("databricks"),
 													path.MatchRelative().AtParent().AtName("deepseek"),
+													path.MatchRelative().AtParent().AtName("fireworks"),
 													path.MatchRelative().AtParent().AtName("gemini"),
 													path.MatchRelative().AtParent().AtName("huggingface"),
 													path.MatchRelative().AtParent().AtName("kimi"),
 													path.MatchRelative().AtParent().AtName("llama2"),
+													path.MatchRelative().AtParent().AtName("meta"),
 													path.MatchRelative().AtParent().AtName("mistral"),
 													path.MatchRelative().AtParent().AtName("ollama"),
 													path.MatchRelative().AtParent().AtName("openai"),
 													path.MatchRelative().AtParent().AtName("sagemaker"),
+													path.MatchRelative().AtParent().AtName("togetherai"),
 													path.MatchRelative().AtParent().AtName("typesafe"),
 													path.MatchRelative().AtParent().AtName("vercel"),
 													path.MatchRelative().AtParent().AtName("vllm"),
@@ -11700,6 +12842,12 @@ func (r *AIGatewayModelResource) Schema(ctx context.Context, req resource.Schema
 														float64validator.Between(0, 1),
 													},
 												},
+												"upstream_base_url": schema.StringAttribute{
+													Optional: true,
+													MarkdownDescription: `Base URL used instead of the provider's default upstream endpoint, for regional or private endpoints. It overrides only the scheme, host, and base path; the gateway appends the path of each capability the target serves, so a single target can serve several capabilities from the same base. Mutually exclusive with ` + "`" + `upstream_url` + "`" + `, which replaces the full URL. Providers without a default upstream URL ignore it.` + "\n" +
+														`` + "\n" +
+														`**Requires a minimum runtime version of ` + "`" + `2.4` + "`" + `**.`,
+												},
 												"upstream_url": schema.StringAttribute{
 													Optional:    true,
 													Description: `The upstream URL for the model endpoint.`,
@@ -11722,14 +12870,17 @@ func (r *AIGatewayModelResource) Schema(ctx context.Context, req resource.Schema
 													path.MatchRelative().AtParent().AtName("dashscope"),
 													path.MatchRelative().AtParent().AtName("databricks"),
 													path.MatchRelative().AtParent().AtName("deepseek"),
+													path.MatchRelative().AtParent().AtName("fireworks"),
 													path.MatchRelative().AtParent().AtName("gemini"),
 													path.MatchRelative().AtParent().AtName("huggingface"),
 													path.MatchRelative().AtParent().AtName("kimi"),
 													path.MatchRelative().AtParent().AtName("llama2"),
+													path.MatchRelative().AtParent().AtName("meta"),
 													path.MatchRelative().AtParent().AtName("mistral"),
 													path.MatchRelative().AtParent().AtName("ollama"),
 													path.MatchRelative().AtParent().AtName("openai"),
 													path.MatchRelative().AtParent().AtName("sagemaker"),
+													path.MatchRelative().AtParent().AtName("togetherai"),
 													path.MatchRelative().AtParent().AtName("typesafe"),
 													path.MatchRelative().AtParent().AtName("vercel"),
 													path.MatchRelative().AtParent().AtName("vllm"),
@@ -12000,6 +13151,12 @@ func (r *AIGatewayModelResource) Schema(ctx context.Context, req resource.Schema
 														float64validator.Between(0, 1),
 													},
 												},
+												"upstream_base_url": schema.StringAttribute{
+													Optional: true,
+													MarkdownDescription: `Base URL used instead of the provider's default upstream endpoint, for regional or private endpoints. It overrides only the scheme, host, and base path; the gateway appends the path of each capability the target serves, so a single target can serve several capabilities from the same base. Mutually exclusive with ` + "`" + `upstream_url` + "`" + `, which replaces the full URL. Providers without a default upstream URL ignore it.` + "\n" +
+														`` + "\n" +
+														`**Requires a minimum runtime version of ` + "`" + `2.4` + "`" + `**.`,
+												},
 												"upstream_url": schema.StringAttribute{
 													Optional:    true,
 													Description: `The upstream URL for the model endpoint.`,
@@ -12016,14 +13173,17 @@ func (r *AIGatewayModelResource) Schema(ctx context.Context, req resource.Schema
 													path.MatchRelative().AtParent().AtName("cohere"),
 													path.MatchRelative().AtParent().AtName("databricks"),
 													path.MatchRelative().AtParent().AtName("deepseek"),
+													path.MatchRelative().AtParent().AtName("fireworks"),
 													path.MatchRelative().AtParent().AtName("gemini"),
 													path.MatchRelative().AtParent().AtName("huggingface"),
 													path.MatchRelative().AtParent().AtName("kimi"),
 													path.MatchRelative().AtParent().AtName("llama2"),
+													path.MatchRelative().AtParent().AtName("meta"),
 													path.MatchRelative().AtParent().AtName("mistral"),
 													path.MatchRelative().AtParent().AtName("ollama"),
 													path.MatchRelative().AtParent().AtName("openai"),
 													path.MatchRelative().AtParent().AtName("sagemaker"),
+													path.MatchRelative().AtParent().AtName("togetherai"),
 													path.MatchRelative().AtParent().AtName("typesafe"),
 													path.MatchRelative().AtParent().AtName("vercel"),
 													path.MatchRelative().AtParent().AtName("vllm"),
@@ -12288,6 +13448,12 @@ func (r *AIGatewayModelResource) Schema(ctx context.Context, req resource.Schema
 														float64validator.Between(0, 1),
 													},
 												},
+												"upstream_base_url": schema.StringAttribute{
+													Optional: true,
+													MarkdownDescription: `Base URL used instead of the provider's default upstream endpoint, for regional or private endpoints. It overrides only the scheme, host, and base path; the gateway appends the path of each capability the target serves, so a single target can serve several capabilities from the same base. Mutually exclusive with ` + "`" + `upstream_url` + "`" + `, which replaces the full URL. Providers without a default upstream URL ignore it.` + "\n" +
+														`` + "\n" +
+														`**Requires a minimum runtime version of ` + "`" + `2.4` + "`" + `**.`,
+												},
 												"upstream_url": schema.StringAttribute{
 													Optional:    true,
 													Description: `The upstream URL for the model endpoint.`,
@@ -12313,14 +13479,17 @@ func (r *AIGatewayModelResource) Schema(ctx context.Context, req resource.Schema
 													path.MatchRelative().AtParent().AtName("cohere"),
 													path.MatchRelative().AtParent().AtName("dashscope"),
 													path.MatchRelative().AtParent().AtName("deepseek"),
+													path.MatchRelative().AtParent().AtName("fireworks"),
 													path.MatchRelative().AtParent().AtName("gemini"),
 													path.MatchRelative().AtParent().AtName("huggingface"),
 													path.MatchRelative().AtParent().AtName("kimi"),
 													path.MatchRelative().AtParent().AtName("llama2"),
+													path.MatchRelative().AtParent().AtName("meta"),
 													path.MatchRelative().AtParent().AtName("mistral"),
 													path.MatchRelative().AtParent().AtName("ollama"),
 													path.MatchRelative().AtParent().AtName("openai"),
 													path.MatchRelative().AtParent().AtName("sagemaker"),
+													path.MatchRelative().AtParent().AtName("togetherai"),
 													path.MatchRelative().AtParent().AtName("typesafe"),
 													path.MatchRelative().AtParent().AtName("vercel"),
 													path.MatchRelative().AtParent().AtName("vllm"),
@@ -12585,6 +13754,12 @@ func (r *AIGatewayModelResource) Schema(ctx context.Context, req resource.Schema
 														float64validator.Between(0, 1),
 													},
 												},
+												"upstream_base_url": schema.StringAttribute{
+													Optional: true,
+													MarkdownDescription: `Base URL used instead of the provider's default upstream endpoint, for regional or private endpoints. It overrides only the scheme, host, and base path; the gateway appends the path of each capability the target serves, so a single target can serve several capabilities from the same base. Mutually exclusive with ` + "`" + `upstream_url` + "`" + `, which replaces the full URL. Providers without a default upstream URL ignore it.` + "\n" +
+														`` + "\n" +
+														`**Requires a minimum runtime version of ` + "`" + `2.4` + "`" + `**.`,
+												},
 												"upstream_url": schema.StringAttribute{
 													Optional:    true,
 													Description: `The upstream URL for the model endpoint.`,
@@ -12601,14 +13776,323 @@ func (r *AIGatewayModelResource) Schema(ctx context.Context, req resource.Schema
 													path.MatchRelative().AtParent().AtName("cohere"),
 													path.MatchRelative().AtParent().AtName("dashscope"),
 													path.MatchRelative().AtParent().AtName("databricks"),
+													path.MatchRelative().AtParent().AtName("fireworks"),
 													path.MatchRelative().AtParent().AtName("gemini"),
 													path.MatchRelative().AtParent().AtName("huggingface"),
 													path.MatchRelative().AtParent().AtName("kimi"),
 													path.MatchRelative().AtParent().AtName("llama2"),
+													path.MatchRelative().AtParent().AtName("meta"),
 													path.MatchRelative().AtParent().AtName("mistral"),
 													path.MatchRelative().AtParent().AtName("ollama"),
 													path.MatchRelative().AtParent().AtName("openai"),
 													path.MatchRelative().AtParent().AtName("sagemaker"),
+													path.MatchRelative().AtParent().AtName("togetherai"),
+													path.MatchRelative().AtParent().AtName("typesafe"),
+													path.MatchRelative().AtParent().AtName("vercel"),
+													path.MatchRelative().AtParent().AtName("vllm"),
+													path.MatchRelative().AtParent().AtName("xai"),
+												}...),
+											},
+										},
+										"fireworks": schema.SingleNestedAttribute{
+											Optional: true,
+											Attributes: map[string]schema.Attribute{
+												"cache_read_cost": schema.Float64Attribute{
+													Optional:    true,
+													Description: `Cost per 1M cache-read (cached) prompt tokens for billing and cost tracking.`,
+													Validators: []validator.Float64{
+														float64validator.AtLeast(0),
+													},
+												},
+												"cache_read_cost_list": schema.ListNestedAttribute{
+													Optional: true,
+													NestedObject: schema.NestedAttributeObject{
+														Validators: []validator.Object{
+															speakeasy_objectvalidators.NotNull(),
+														},
+														Attributes: map[string]schema.Attribute{
+															"cost": schema.Float64Attribute{
+																Computed:    true,
+																Optional:    true,
+																Description: `Cost per 1M tokens for this modal type. Not Null`,
+																Validators: []validator.Float64{
+																	speakeasy_float64validators.NotNull(),
+																	float64validator.AtLeast(0),
+																},
+															},
+															"modal": schema.StringAttribute{
+																Computed:    true,
+																Optional:    true,
+																Description: `The modal type this price applies to. possible known values include one of ["text", "audio", "image", "video"]; Not Null`,
+																Validators: []validator.String{
+																	speakeasy_stringvalidators.NotNull(),
+																},
+															},
+														},
+													},
+													MarkdownDescription: `Per-modality override of ` + "`" + `cache_read_cost` + "`" + `, in cost per 1M cache-read prompt tokens. Set it for models that price each modality separately.` + "\n" +
+														`` + "\n" +
+														`**Requires a minimum runtime version of ` + "`" + `2.1` + "`" + `**.`,
+												},
+												"cache_write_cost": schema.Float64Attribute{
+													Optional:    true,
+													Description: `Cost per 1M cache-write prompt tokens for billing and cost tracking.`,
+													Validators: []validator.Float64{
+														float64validator.AtLeast(0),
+													},
+												},
+												"cache_write_cost_list": schema.ListNestedAttribute{
+													Computed: true,
+													Optional: true,
+													NestedObject: schema.NestedAttributeObject{
+														Validators: []validator.Object{
+															speakeasy_objectvalidators.NotNull(),
+														},
+														Attributes: map[string]schema.Attribute{
+															"cost": schema.Float64Attribute{
+																Computed:    true,
+																Optional:    true,
+																Description: `Cost per 1M cache-write prompt tokens for this TTL. Not Null`,
+																Validators: []validator.Float64{
+																	speakeasy_float64validators.NotNull(),
+																	float64validator.AtLeast(0),
+																},
+															},
+															"ttl": schema.StringAttribute{
+																Computed:    true,
+																Optional:    true,
+																Description: `Cache TTL this price applies to, e.g. "5m" or "1h". Not Null`,
+																Validators: []validator.String{
+																	speakeasy_stringvalidators.NotNull(),
+																	stringvalidator.UTF8LengthAtLeast(1),
+																	stringvalidator.RegexMatches(regexp.MustCompile(`^[0-9]+\.?[0-9]*[hm]$`), "must match pattern "+regexp.MustCompile(`^[0-9]+\.?[0-9]*[hm]$`).String()),
+																},
+															},
+														},
+													},
+													Description: `Per-cache-TTL cache-write pricing; overrides cache_write_cost per TTL. Configure this when the upstream provider charges differently for different cache TTLs.`,
+												},
+												"context_window_factor": schema.ListNestedAttribute{
+													Computed: true,
+													Optional: true,
+													NestedObject: schema.NestedAttributeObject{
+														Validators: []validator.Object{
+															speakeasy_objectvalidators.NotNull(),
+														},
+														Attributes: map[string]schema.Attribute{
+															"above": schema.StringAttribute{
+																Computed:    true,
+																Optional:    true,
+																Description: `Input-token threshold above which the factors apply, e.g. "128k" or "1m". Not Null`,
+																Validators: []validator.String{
+																	speakeasy_stringvalidators.NotNull(),
+																	stringvalidator.UTF8LengthAtLeast(1),
+																	stringvalidator.RegexMatches(regexp.MustCompile(`^[0-9]+\.?[0-9]*[km]$`), "must match pattern "+regexp.MustCompile(`^[0-9]+\.?[0-9]*[km]$`).String()),
+																},
+															},
+															"input_factor": schema.Float64Attribute{
+																Computed:    true,
+																Optional:    true,
+																Description: `Multiplier applied to input pricing above the threshold. Not Null`,
+																Validators: []validator.Float64{
+																	speakeasy_float64validators.NotNull(),
+																	float64validator.AtLeast(0),
+																},
+															},
+															"output_factor": schema.Float64Attribute{
+																Computed:    true,
+																Optional:    true,
+																Description: `Multiplier applied to output pricing above the threshold. Not Null`,
+																Validators: []validator.Float64{
+																	speakeasy_float64validators.NotNull(),
+																	float64validator.AtLeast(0),
+																},
+															},
+														},
+													},
+													Description: `Above an input-token threshold, scale input and output pricing by the corresponding factor.`,
+												},
+												"embeddings_dimensions": schema.Int64Attribute{
+													Optional:    true,
+													Description: `The number of dimensions for embedding outputs.`,
+													Validators: []validator.Int64{
+														int64validator.Between(0, 2147483646),
+													},
+												},
+												"input_cost": schema.Float64Attribute{
+													Optional:    true,
+													Description: `Cost per 1M input tokens for billing and cost tracking.`,
+													Validators: []validator.Float64{
+														float64validator.AtLeast(0),
+													},
+												},
+												"input_cost_list": schema.ListNestedAttribute{
+													Optional: true,
+													NestedObject: schema.NestedAttributeObject{
+														Validators: []validator.Object{
+															speakeasy_objectvalidators.NotNull(),
+														},
+														Attributes: map[string]schema.Attribute{
+															"cost": schema.Float64Attribute{
+																Computed:    true,
+																Optional:    true,
+																Description: `Cost per 1M tokens for this modal type. Not Null`,
+																Validators: []validator.Float64{
+																	speakeasy_float64validators.NotNull(),
+																	float64validator.AtLeast(0),
+																},
+															},
+															"modal": schema.StringAttribute{
+																Computed:    true,
+																Optional:    true,
+																Description: `The modal type this price applies to. possible known values include one of ["text", "audio", "image", "video"]; Not Null`,
+																Validators: []validator.String{
+																	speakeasy_stringvalidators.NotNull(),
+																},
+															},
+														},
+													},
+													MarkdownDescription: `Per-modality override of ` + "`" + `input_cost` + "`" + `, in cost per 1M prompt tokens. Set it for models that price each modality separately.` + "\n" +
+														`` + "\n" +
+														`**Requires a minimum runtime version of ` + "`" + `2.1` + "`" + `**.`,
+												},
+												"max_tokens": schema.Int64Attribute{
+													Optional:    true,
+													Description: `The maximum number of tokens to generate in the response.`,
+													Validators: []validator.Int64{
+														int64validator.Between(0, 2147483646),
+													},
+												},
+												"output_cost": schema.Float64Attribute{
+													Optional:    true,
+													Description: `Cost per 1M output tokens for billing and cost tracking.`,
+													Validators: []validator.Float64{
+														float64validator.AtLeast(0),
+													},
+												},
+												"output_cost_list": schema.ListNestedAttribute{
+													Optional: true,
+													NestedObject: schema.NestedAttributeObject{
+														Validators: []validator.Object{
+															speakeasy_objectvalidators.NotNull(),
+														},
+														Attributes: map[string]schema.Attribute{
+															"cost": schema.Float64Attribute{
+																Computed:    true,
+																Optional:    true,
+																Description: `Cost per 1M tokens for this modal type. Not Null`,
+																Validators: []validator.Float64{
+																	speakeasy_float64validators.NotNull(),
+																	float64validator.AtLeast(0),
+																},
+															},
+															"modal": schema.StringAttribute{
+																Computed:    true,
+																Optional:    true,
+																Description: `The modal type this price applies to. possible known values include one of ["text", "audio", "image", "video"]; Not Null`,
+																Validators: []validator.String{
+																	speakeasy_stringvalidators.NotNull(),
+																},
+															},
+														},
+													},
+													MarkdownDescription: `Per-modality override of ` + "`" + `output_cost` + "`" + `, in cost per 1M output tokens. Set it for models that price each modality separately.` + "\n" +
+														`` + "\n" +
+														`**Requires a minimum runtime version of ` + "`" + `2.1` + "`" + `**.`,
+												},
+												"service_tier_factor": schema.ListNestedAttribute{
+													Computed: true,
+													Optional: true,
+													NestedObject: schema.NestedAttributeObject{
+														Validators: []validator.Object{
+															speakeasy_objectvalidators.NotNull(),
+														},
+														Attributes: map[string]schema.Attribute{
+															"factor": schema.Float64Attribute{
+																Computed:    true,
+																Optional:    true,
+																Description: `Multiplier applied to the whole request for this service tier. Not Null`,
+																Validators: []validator.Float64{
+																	speakeasy_float64validators.NotNull(),
+																	float64validator.AtLeast(0),
+																},
+															},
+															"tier": schema.StringAttribute{
+																Computed:    true,
+																Optional:    true,
+																Description: `Matched case-insensitively as a substring of the vendor's reported service tier (e.g. "priority", "flex", "throughput"). When more than one entry matches, the longest (most specific) tier wins; array order does not matter. Not Null`,
+																Validators: []validator.String{
+																	speakeasy_stringvalidators.NotNull(),
+																	stringvalidator.UTF8LengthAtLeast(1),
+																},
+															},
+														},
+													},
+													Description: `Multiplier applied to the whole request for a service tier. The default factor is 1.0 when no tier matches.`,
+												},
+												"temperature": schema.Float64Attribute{
+													Optional:    true,
+													Description: `Controls randomness in the model output. Higher values produce more varied responses.`,
+													Validators: []validator.Float64{
+														float64validator.Between(0, 5),
+													},
+												},
+												"top_k": schema.Int64Attribute{
+													Optional:    true,
+													Description: `Limits the number of highest-probability tokens considered during generation.`,
+													Validators: []validator.Int64{
+														int64validator.Between(0, 500),
+													},
+												},
+												"top_p": schema.Float64Attribute{
+													Optional:    true,
+													Description: `Nucleus sampling probability mass. Tokens with cumulative probability up to top_p are considered.`,
+													Validators: []validator.Float64{
+														float64validator.Between(0, 1),
+													},
+												},
+												"upstream_base_url": schema.StringAttribute{
+													Optional: true,
+													MarkdownDescription: `Base URL used instead of the provider's default upstream endpoint, for regional or private endpoints. It overrides only the scheme, host, and base path; the gateway appends the path of each capability the target serves, so a single target can serve several capabilities from the same base. Mutually exclusive with ` + "`" + `upstream_url` + "`" + `, which replaces the full URL. Providers without a default upstream URL ignore it.` + "\n" +
+														`` + "\n" +
+														`**Requires a minimum runtime version of ` + "`" + `2.4` + "`" + `**.`,
+												},
+												"upstream_url": schema.StringAttribute{
+													Optional:    true,
+													Description: `The upstream URL for the model endpoint.`,
+												},
+											},
+											MarkdownDescription: `Fireworks AI-specific configuration for a model. Requests are sent to the Fireworks` + "\n" +
+												`inference API at ` + "`" + `https://api.fireworks.ai/inference/v1` + "`" + ` by default, and the target ` + "`" + `name` + "`" + `` + "\n" +
+												`is the Fireworks model ID, passed through as-is (for example,` + "\n" +
+												`` + "`" + `accounts/fireworks/models/llama-v3p1-70b-instruct` + "`" + `). Use the ` + "`" + `openai` + "`" + ` format for the` + "\n" +
+												`Chat Completions, Completions, Responses, Embeddings, Rerank, and Decisions APIs, and the` + "\n" +
+												`` + "`" + `anthropic` + "`" + ` format for the Messages API. To keep traffic in the US-only region, set` + "\n" +
+												`` + "`" + `upstream_url` + "`" + ` to ` + "`" + `https://us.api.fireworks.ai/inference/v1` + "`" + `. Upstream errors, including` + "\n" +
+												`` + "`" + `max_tokens` + "`" + ` truncation behavior, are returned as produced by Fireworks.` + "\n" +
+												`` + "\n" +
+												`**Requires a minimum runtime version of ` + "`" + `2.4` + "`" + `**.`,
+											Validators: []validator.Object{
+												objectvalidator.ConflictsWith(path.Expressions{
+													path.MatchRelative().AtParent().AtName("anthropic"),
+													path.MatchRelative().AtParent().AtName("azure"),
+													path.MatchRelative().AtParent().AtName("baseten"),
+													path.MatchRelative().AtParent().AtName("bedrock"),
+													path.MatchRelative().AtParent().AtName("cerebras"),
+													path.MatchRelative().AtParent().AtName("cohere"),
+													path.MatchRelative().AtParent().AtName("dashscope"),
+													path.MatchRelative().AtParent().AtName("databricks"),
+													path.MatchRelative().AtParent().AtName("deepseek"),
+													path.MatchRelative().AtParent().AtName("gemini"),
+													path.MatchRelative().AtParent().AtName("huggingface"),
+													path.MatchRelative().AtParent().AtName("kimi"),
+													path.MatchRelative().AtParent().AtName("llama2"),
+													path.MatchRelative().AtParent().AtName("meta"),
+													path.MatchRelative().AtParent().AtName("mistral"),
+													path.MatchRelative().AtParent().AtName("ollama"),
+													path.MatchRelative().AtParent().AtName("openai"),
+													path.MatchRelative().AtParent().AtName("sagemaker"),
+													path.MatchRelative().AtParent().AtName("togetherai"),
 													path.MatchRelative().AtParent().AtName("typesafe"),
 													path.MatchRelative().AtParent().AtName("vercel"),
 													path.MatchRelative().AtParent().AtName("vllm"),
@@ -12907,6 +14391,12 @@ func (r *AIGatewayModelResource) Schema(ctx context.Context, req resource.Schema
 														float64validator.Between(0, 1),
 													},
 												},
+												"upstream_base_url": schema.StringAttribute{
+													Optional: true,
+													MarkdownDescription: `Base URL used instead of the provider's default upstream endpoint, for regional or private endpoints. It overrides only the scheme, host, and base path; the gateway appends the path of each capability the target serves, so a single target can serve several capabilities from the same base. Mutually exclusive with ` + "`" + `upstream_url` + "`" + `, which replaces the full URL. Providers without a default upstream URL ignore it.` + "\n" +
+														`` + "\n" +
+														`**Requires a minimum runtime version of ` + "`" + `2.4` + "`" + `**.`,
+												},
 												"upstream_url": schema.StringAttribute{
 													Optional:    true,
 													Description: `The upstream URL for the model endpoint.`,
@@ -12924,13 +14414,16 @@ func (r *AIGatewayModelResource) Schema(ctx context.Context, req resource.Schema
 													path.MatchRelative().AtParent().AtName("dashscope"),
 													path.MatchRelative().AtParent().AtName("databricks"),
 													path.MatchRelative().AtParent().AtName("deepseek"),
+													path.MatchRelative().AtParent().AtName("fireworks"),
 													path.MatchRelative().AtParent().AtName("huggingface"),
 													path.MatchRelative().AtParent().AtName("kimi"),
 													path.MatchRelative().AtParent().AtName("llama2"),
+													path.MatchRelative().AtParent().AtName("meta"),
 													path.MatchRelative().AtParent().AtName("mistral"),
 													path.MatchRelative().AtParent().AtName("ollama"),
 													path.MatchRelative().AtParent().AtName("openai"),
 													path.MatchRelative().AtParent().AtName("sagemaker"),
+													path.MatchRelative().AtParent().AtName("togetherai"),
 													path.MatchRelative().AtParent().AtName("typesafe"),
 													path.MatchRelative().AtParent().AtName("vercel"),
 													path.MatchRelative().AtParent().AtName("vllm"),
@@ -13195,6 +14688,12 @@ func (r *AIGatewayModelResource) Schema(ctx context.Context, req resource.Schema
 														float64validator.Between(0, 1),
 													},
 												},
+												"upstream_base_url": schema.StringAttribute{
+													Optional: true,
+													MarkdownDescription: `Base URL used instead of the provider's default upstream endpoint, for regional or private endpoints. It overrides only the scheme, host, and base path; the gateway appends the path of each capability the target serves, so a single target can serve several capabilities from the same base. Mutually exclusive with ` + "`" + `upstream_url` + "`" + `, which replaces the full URL. Providers without a default upstream URL ignore it.` + "\n" +
+														`` + "\n" +
+														`**Requires a minimum runtime version of ` + "`" + `2.4` + "`" + `**.`,
+												},
 												"upstream_url": schema.StringAttribute{
 													Optional:    true,
 													Description: `The upstream URL for the model endpoint.`,
@@ -13224,13 +14723,16 @@ func (r *AIGatewayModelResource) Schema(ctx context.Context, req resource.Schema
 													path.MatchRelative().AtParent().AtName("dashscope"),
 													path.MatchRelative().AtParent().AtName("databricks"),
 													path.MatchRelative().AtParent().AtName("deepseek"),
+													path.MatchRelative().AtParent().AtName("fireworks"),
 													path.MatchRelative().AtParent().AtName("gemini"),
 													path.MatchRelative().AtParent().AtName("kimi"),
 													path.MatchRelative().AtParent().AtName("llama2"),
+													path.MatchRelative().AtParent().AtName("meta"),
 													path.MatchRelative().AtParent().AtName("mistral"),
 													path.MatchRelative().AtParent().AtName("ollama"),
 													path.MatchRelative().AtParent().AtName("openai"),
 													path.MatchRelative().AtParent().AtName("sagemaker"),
+													path.MatchRelative().AtParent().AtName("togetherai"),
 													path.MatchRelative().AtParent().AtName("typesafe"),
 													path.MatchRelative().AtParent().AtName("vercel"),
 													path.MatchRelative().AtParent().AtName("vllm"),
@@ -13503,6 +15005,12 @@ func (r *AIGatewayModelResource) Schema(ctx context.Context, req resource.Schema
 														float64validator.Between(0, 1),
 													},
 												},
+												"upstream_base_url": schema.StringAttribute{
+													Optional: true,
+													MarkdownDescription: `Base URL used instead of the provider's default upstream endpoint, for regional or private endpoints. It overrides only the scheme, host, and base path; the gateway appends the path of each capability the target serves, so a single target can serve several capabilities from the same base. Mutually exclusive with ` + "`" + `upstream_url` + "`" + `, which replaces the full URL. Providers without a default upstream URL ignore it.` + "\n" +
+														`` + "\n" +
+														`**Requires a minimum runtime version of ` + "`" + `2.4` + "`" + `**.`,
+												},
 												"upstream_url": schema.StringAttribute{
 													Optional:    true,
 													Description: `The upstream URL for the model endpoint.`,
@@ -13520,13 +15028,16 @@ func (r *AIGatewayModelResource) Schema(ctx context.Context, req resource.Schema
 													path.MatchRelative().AtParent().AtName("dashscope"),
 													path.MatchRelative().AtParent().AtName("databricks"),
 													path.MatchRelative().AtParent().AtName("deepseek"),
+													path.MatchRelative().AtParent().AtName("fireworks"),
 													path.MatchRelative().AtParent().AtName("gemini"),
 													path.MatchRelative().AtParent().AtName("huggingface"),
 													path.MatchRelative().AtParent().AtName("llama2"),
+													path.MatchRelative().AtParent().AtName("meta"),
 													path.MatchRelative().AtParent().AtName("mistral"),
 													path.MatchRelative().AtParent().AtName("ollama"),
 													path.MatchRelative().AtParent().AtName("openai"),
 													path.MatchRelative().AtParent().AtName("sagemaker"),
+													path.MatchRelative().AtParent().AtName("togetherai"),
 													path.MatchRelative().AtParent().AtName("typesafe"),
 													path.MatchRelative().AtParent().AtName("vercel"),
 													path.MatchRelative().AtParent().AtName("vllm"),
@@ -13799,6 +15310,12 @@ func (r *AIGatewayModelResource) Schema(ctx context.Context, req resource.Schema
 														float64validator.Between(0, 1),
 													},
 												},
+												"upstream_base_url": schema.StringAttribute{
+													Optional: true,
+													MarkdownDescription: `Base URL used instead of the provider's default upstream endpoint, for regional or private endpoints. It overrides only the scheme, host, and base path; the gateway appends the path of each capability the target serves, so a single target can serve several capabilities from the same base. Mutually exclusive with ` + "`" + `upstream_url` + "`" + `, which replaces the full URL. Providers without a default upstream URL ignore it.` + "\n" +
+														`` + "\n" +
+														`**Requires a minimum runtime version of ` + "`" + `2.4` + "`" + `**.`,
+												},
 												"upstream_url": schema.StringAttribute{
 													Optional:    true,
 													Description: `The upstream URL for the model endpoint. Not Null`,
@@ -13825,13 +15342,322 @@ func (r *AIGatewayModelResource) Schema(ctx context.Context, req resource.Schema
 													path.MatchRelative().AtParent().AtName("dashscope"),
 													path.MatchRelative().AtParent().AtName("databricks"),
 													path.MatchRelative().AtParent().AtName("deepseek"),
+													path.MatchRelative().AtParent().AtName("fireworks"),
 													path.MatchRelative().AtParent().AtName("gemini"),
 													path.MatchRelative().AtParent().AtName("huggingface"),
 													path.MatchRelative().AtParent().AtName("kimi"),
+													path.MatchRelative().AtParent().AtName("meta"),
 													path.MatchRelative().AtParent().AtName("mistral"),
 													path.MatchRelative().AtParent().AtName("ollama"),
 													path.MatchRelative().AtParent().AtName("openai"),
 													path.MatchRelative().AtParent().AtName("sagemaker"),
+													path.MatchRelative().AtParent().AtName("togetherai"),
+													path.MatchRelative().AtParent().AtName("typesafe"),
+													path.MatchRelative().AtParent().AtName("vercel"),
+													path.MatchRelative().AtParent().AtName("vllm"),
+													path.MatchRelative().AtParent().AtName("xai"),
+												}...),
+											},
+										},
+										"meta": schema.SingleNestedAttribute{
+											Optional: true,
+											Attributes: map[string]schema.Attribute{
+												"cache_read_cost": schema.Float64Attribute{
+													Optional:    true,
+													Description: `Cost per 1M cache-read (cached) prompt tokens for billing and cost tracking.`,
+													Validators: []validator.Float64{
+														float64validator.AtLeast(0),
+													},
+												},
+												"cache_read_cost_list": schema.ListNestedAttribute{
+													Optional: true,
+													NestedObject: schema.NestedAttributeObject{
+														Validators: []validator.Object{
+															speakeasy_objectvalidators.NotNull(),
+														},
+														Attributes: map[string]schema.Attribute{
+															"cost": schema.Float64Attribute{
+																Computed:    true,
+																Optional:    true,
+																Description: `Cost per 1M tokens for this modal type. Not Null`,
+																Validators: []validator.Float64{
+																	speakeasy_float64validators.NotNull(),
+																	float64validator.AtLeast(0),
+																},
+															},
+															"modal": schema.StringAttribute{
+																Computed:    true,
+																Optional:    true,
+																Description: `The modal type this price applies to. possible known values include one of ["text", "audio", "image", "video"]; Not Null`,
+																Validators: []validator.String{
+																	speakeasy_stringvalidators.NotNull(),
+																},
+															},
+														},
+													},
+													MarkdownDescription: `Per-modality override of ` + "`" + `cache_read_cost` + "`" + `, in cost per 1M cache-read prompt tokens. Set it for models that price each modality separately.` + "\n" +
+														`` + "\n" +
+														`**Requires a minimum runtime version of ` + "`" + `2.1` + "`" + `**.`,
+												},
+												"cache_write_cost": schema.Float64Attribute{
+													Optional:    true,
+													Description: `Cost per 1M cache-write prompt tokens for billing and cost tracking.`,
+													Validators: []validator.Float64{
+														float64validator.AtLeast(0),
+													},
+												},
+												"cache_write_cost_list": schema.ListNestedAttribute{
+													Computed: true,
+													Optional: true,
+													NestedObject: schema.NestedAttributeObject{
+														Validators: []validator.Object{
+															speakeasy_objectvalidators.NotNull(),
+														},
+														Attributes: map[string]schema.Attribute{
+															"cost": schema.Float64Attribute{
+																Computed:    true,
+																Optional:    true,
+																Description: `Cost per 1M cache-write prompt tokens for this TTL. Not Null`,
+																Validators: []validator.Float64{
+																	speakeasy_float64validators.NotNull(),
+																	float64validator.AtLeast(0),
+																},
+															},
+															"ttl": schema.StringAttribute{
+																Computed:    true,
+																Optional:    true,
+																Description: `Cache TTL this price applies to, e.g. "5m" or "1h". Not Null`,
+																Validators: []validator.String{
+																	speakeasy_stringvalidators.NotNull(),
+																	stringvalidator.UTF8LengthAtLeast(1),
+																	stringvalidator.RegexMatches(regexp.MustCompile(`^[0-9]+\.?[0-9]*[hm]$`), "must match pattern "+regexp.MustCompile(`^[0-9]+\.?[0-9]*[hm]$`).String()),
+																},
+															},
+														},
+													},
+													Description: `Per-cache-TTL cache-write pricing; overrides cache_write_cost per TTL. Configure this when the upstream provider charges differently for different cache TTLs.`,
+												},
+												"context_window_factor": schema.ListNestedAttribute{
+													Computed: true,
+													Optional: true,
+													NestedObject: schema.NestedAttributeObject{
+														Validators: []validator.Object{
+															speakeasy_objectvalidators.NotNull(),
+														},
+														Attributes: map[string]schema.Attribute{
+															"above": schema.StringAttribute{
+																Computed:    true,
+																Optional:    true,
+																Description: `Input-token threshold above which the factors apply, e.g. "128k" or "1m". Not Null`,
+																Validators: []validator.String{
+																	speakeasy_stringvalidators.NotNull(),
+																	stringvalidator.UTF8LengthAtLeast(1),
+																	stringvalidator.RegexMatches(regexp.MustCompile(`^[0-9]+\.?[0-9]*[km]$`), "must match pattern "+regexp.MustCompile(`^[0-9]+\.?[0-9]*[km]$`).String()),
+																},
+															},
+															"input_factor": schema.Float64Attribute{
+																Computed:    true,
+																Optional:    true,
+																Description: `Multiplier applied to input pricing above the threshold. Not Null`,
+																Validators: []validator.Float64{
+																	speakeasy_float64validators.NotNull(),
+																	float64validator.AtLeast(0),
+																},
+															},
+															"output_factor": schema.Float64Attribute{
+																Computed:    true,
+																Optional:    true,
+																Description: `Multiplier applied to output pricing above the threshold. Not Null`,
+																Validators: []validator.Float64{
+																	speakeasy_float64validators.NotNull(),
+																	float64validator.AtLeast(0),
+																},
+															},
+														},
+													},
+													Description: `Above an input-token threshold, scale input and output pricing by the corresponding factor.`,
+												},
+												"embeddings_dimensions": schema.Int64Attribute{
+													Optional:    true,
+													Description: `The number of dimensions for embedding outputs.`,
+													Validators: []validator.Int64{
+														int64validator.Between(0, 2147483646),
+													},
+												},
+												"input_cost": schema.Float64Attribute{
+													Optional:    true,
+													Description: `Cost per 1M input tokens for billing and cost tracking.`,
+													Validators: []validator.Float64{
+														float64validator.AtLeast(0),
+													},
+												},
+												"input_cost_list": schema.ListNestedAttribute{
+													Optional: true,
+													NestedObject: schema.NestedAttributeObject{
+														Validators: []validator.Object{
+															speakeasy_objectvalidators.NotNull(),
+														},
+														Attributes: map[string]schema.Attribute{
+															"cost": schema.Float64Attribute{
+																Computed:    true,
+																Optional:    true,
+																Description: `Cost per 1M tokens for this modal type. Not Null`,
+																Validators: []validator.Float64{
+																	speakeasy_float64validators.NotNull(),
+																	float64validator.AtLeast(0),
+																},
+															},
+															"modal": schema.StringAttribute{
+																Computed:    true,
+																Optional:    true,
+																Description: `The modal type this price applies to. possible known values include one of ["text", "audio", "image", "video"]; Not Null`,
+																Validators: []validator.String{
+																	speakeasy_stringvalidators.NotNull(),
+																},
+															},
+														},
+													},
+													MarkdownDescription: `Per-modality override of ` + "`" + `input_cost` + "`" + `, in cost per 1M prompt tokens. Set it for models that price each modality separately.` + "\n" +
+														`` + "\n" +
+														`**Requires a minimum runtime version of ` + "`" + `2.1` + "`" + `**.`,
+												},
+												"max_tokens": schema.Int64Attribute{
+													Optional:    true,
+													Description: `The maximum number of tokens to generate in the response.`,
+													Validators: []validator.Int64{
+														int64validator.Between(0, 2147483646),
+													},
+												},
+												"output_cost": schema.Float64Attribute{
+													Optional:    true,
+													Description: `Cost per 1M output tokens for billing and cost tracking.`,
+													Validators: []validator.Float64{
+														float64validator.AtLeast(0),
+													},
+												},
+												"output_cost_list": schema.ListNestedAttribute{
+													Optional: true,
+													NestedObject: schema.NestedAttributeObject{
+														Validators: []validator.Object{
+															speakeasy_objectvalidators.NotNull(),
+														},
+														Attributes: map[string]schema.Attribute{
+															"cost": schema.Float64Attribute{
+																Computed:    true,
+																Optional:    true,
+																Description: `Cost per 1M tokens for this modal type. Not Null`,
+																Validators: []validator.Float64{
+																	speakeasy_float64validators.NotNull(),
+																	float64validator.AtLeast(0),
+																},
+															},
+															"modal": schema.StringAttribute{
+																Computed:    true,
+																Optional:    true,
+																Description: `The modal type this price applies to. possible known values include one of ["text", "audio", "image", "video"]; Not Null`,
+																Validators: []validator.String{
+																	speakeasy_stringvalidators.NotNull(),
+																},
+															},
+														},
+													},
+													MarkdownDescription: `Per-modality override of ` + "`" + `output_cost` + "`" + `, in cost per 1M output tokens. Set it for models that price each modality separately.` + "\n" +
+														`` + "\n" +
+														`**Requires a minimum runtime version of ` + "`" + `2.1` + "`" + `**.`,
+												},
+												"service_tier_factor": schema.ListNestedAttribute{
+													Computed: true,
+													Optional: true,
+													NestedObject: schema.NestedAttributeObject{
+														Validators: []validator.Object{
+															speakeasy_objectvalidators.NotNull(),
+														},
+														Attributes: map[string]schema.Attribute{
+															"factor": schema.Float64Attribute{
+																Computed:    true,
+																Optional:    true,
+																Description: `Multiplier applied to the whole request for this service tier. Not Null`,
+																Validators: []validator.Float64{
+																	speakeasy_float64validators.NotNull(),
+																	float64validator.AtLeast(0),
+																},
+															},
+															"tier": schema.StringAttribute{
+																Computed:    true,
+																Optional:    true,
+																Description: `Matched case-insensitively as a substring of the vendor's reported service tier (e.g. "priority", "flex", "throughput"). When more than one entry matches, the longest (most specific) tier wins; array order does not matter. Not Null`,
+																Validators: []validator.String{
+																	speakeasy_stringvalidators.NotNull(),
+																	stringvalidator.UTF8LengthAtLeast(1),
+																},
+															},
+														},
+													},
+													Description: `Multiplier applied to the whole request for a service tier. The default factor is 1.0 when no tier matches.`,
+												},
+												"temperature": schema.Float64Attribute{
+													Optional:    true,
+													Description: `Controls randomness in the model output. Higher values produce more varied responses.`,
+													Validators: []validator.Float64{
+														float64validator.Between(0, 5),
+													},
+												},
+												"top_k": schema.Int64Attribute{
+													Optional:    true,
+													Description: `Limits the number of highest-probability tokens considered during generation.`,
+													Validators: []validator.Int64{
+														int64validator.Between(0, 500),
+													},
+												},
+												"top_p": schema.Float64Attribute{
+													Optional:    true,
+													Description: `Nucleus sampling probability mass. Tokens with cumulative probability up to top_p are considered.`,
+													Validators: []validator.Float64{
+														float64validator.Between(0, 1),
+													},
+												},
+												"upstream_base_url": schema.StringAttribute{
+													Optional: true,
+													MarkdownDescription: `Base URL used instead of the provider's default upstream endpoint, for regional or private endpoints. It overrides only the scheme, host, and base path; the gateway appends the path of each capability the target serves, so a single target can serve several capabilities from the same base. Mutually exclusive with ` + "`" + `upstream_url` + "`" + `, which replaces the full URL. Providers without a default upstream URL ignore it.` + "\n" +
+														`` + "\n" +
+														`**Requires a minimum runtime version of ` + "`" + `2.4` + "`" + `**.`,
+												},
+												"upstream_url": schema.StringAttribute{
+													Optional:    true,
+													Description: `The upstream URL for the model endpoint.`,
+												},
+											},
+											MarkdownDescription: `Meta-specific configuration for a model served by Meta's hosted Model API. Requests are` + "\n" +
+												`sent to ` + "`" + `https://api.meta.ai/v1` + "`" + ` by default, and the target ` + "`" + `name` + "`" + ` is the Meta model ID` + "\n" +
+												`(for example, ` + "`" + `muse-spark-1.3` + "`" + `). Model IDs are passed through as-is, including` + "\n" +
+												`` + "`" + `-contributor` + "`" + ` variants, which permit Meta to train on submitted prompts; choose them` + "\n" +
+												`deliberately. Use the ` + "`" + `openai` + "`" + ` format for the Chat Completions and Responses APIs and the` + "\n" +
+												`` + "`" + `anthropic` + "`" + ` format for the Messages API. Self-hosted open-weight models (such as Muse Glimmer)` + "\n" +
+												`should use the ` + "`" + `ollama` + "`" + ` provider, or the ` + "`" + `openai` + "`" + ` provider with ` + "`" + `upstream_url` + "`" + ` set on the` + "\n" +
+												`target (or the ` + "`" + `vllm` + "`" + ` provider); the ` + "`" + `llama2` + "`" + ` provider is deprecated.` + "\n" +
+												`` + "\n" +
+												`**Requires a minimum runtime version of ` + "`" + `2.4` + "`" + `**.`,
+											Validators: []validator.Object{
+												objectvalidator.ConflictsWith(path.Expressions{
+													path.MatchRelative().AtParent().AtName("anthropic"),
+													path.MatchRelative().AtParent().AtName("azure"),
+													path.MatchRelative().AtParent().AtName("baseten"),
+													path.MatchRelative().AtParent().AtName("bedrock"),
+													path.MatchRelative().AtParent().AtName("cerebras"),
+													path.MatchRelative().AtParent().AtName("cohere"),
+													path.MatchRelative().AtParent().AtName("dashscope"),
+													path.MatchRelative().AtParent().AtName("databricks"),
+													path.MatchRelative().AtParent().AtName("deepseek"),
+													path.MatchRelative().AtParent().AtName("fireworks"),
+													path.MatchRelative().AtParent().AtName("gemini"),
+													path.MatchRelative().AtParent().AtName("huggingface"),
+													path.MatchRelative().AtParent().AtName("kimi"),
+													path.MatchRelative().AtParent().AtName("llama2"),
+													path.MatchRelative().AtParent().AtName("mistral"),
+													path.MatchRelative().AtParent().AtName("ollama"),
+													path.MatchRelative().AtParent().AtName("openai"),
+													path.MatchRelative().AtParent().AtName("sagemaker"),
+													path.MatchRelative().AtParent().AtName("togetherai"),
 													path.MatchRelative().AtParent().AtName("typesafe"),
 													path.MatchRelative().AtParent().AtName("vercel"),
 													path.MatchRelative().AtParent().AtName("vllm"),
@@ -14104,6 +15930,12 @@ func (r *AIGatewayModelResource) Schema(ctx context.Context, req resource.Schema
 														float64validator.Between(0, 1),
 													},
 												},
+												"upstream_base_url": schema.StringAttribute{
+													Optional: true,
+													MarkdownDescription: `Base URL used instead of the provider's default upstream endpoint, for regional or private endpoints. It overrides only the scheme, host, and base path; the gateway appends the path of each capability the target serves, so a single target can serve several capabilities from the same base. Mutually exclusive with ` + "`" + `upstream_url` + "`" + `, which replaces the full URL. Providers without a default upstream URL ignore it.` + "\n" +
+														`` + "\n" +
+														`**Requires a minimum runtime version of ` + "`" + `2.4` + "`" + `**.`,
+												},
 												"upstream_url": schema.StringAttribute{
 													Optional:    true,
 													Description: `The upstream URL for the model endpoint.`,
@@ -14121,13 +15953,16 @@ func (r *AIGatewayModelResource) Schema(ctx context.Context, req resource.Schema
 													path.MatchRelative().AtParent().AtName("dashscope"),
 													path.MatchRelative().AtParent().AtName("databricks"),
 													path.MatchRelative().AtParent().AtName("deepseek"),
+													path.MatchRelative().AtParent().AtName("fireworks"),
 													path.MatchRelative().AtParent().AtName("gemini"),
 													path.MatchRelative().AtParent().AtName("huggingface"),
 													path.MatchRelative().AtParent().AtName("kimi"),
 													path.MatchRelative().AtParent().AtName("llama2"),
+													path.MatchRelative().AtParent().AtName("meta"),
 													path.MatchRelative().AtParent().AtName("ollama"),
 													path.MatchRelative().AtParent().AtName("openai"),
 													path.MatchRelative().AtParent().AtName("sagemaker"),
+													path.MatchRelative().AtParent().AtName("togetherai"),
 													path.MatchRelative().AtParent().AtName("typesafe"),
 													path.MatchRelative().AtParent().AtName("vercel"),
 													path.MatchRelative().AtParent().AtName("vllm"),
@@ -14392,6 +16227,12 @@ func (r *AIGatewayModelResource) Schema(ctx context.Context, req resource.Schema
 														float64validator.Between(0, 1),
 													},
 												},
+												"upstream_base_url": schema.StringAttribute{
+													Optional: true,
+													MarkdownDescription: `Base URL used instead of the provider's default upstream endpoint, for regional or private endpoints. It overrides only the scheme, host, and base path; the gateway appends the path of each capability the target serves, so a single target can serve several capabilities from the same base. Mutually exclusive with ` + "`" + `upstream_url` + "`" + `, which replaces the full URL. Providers without a default upstream URL ignore it.` + "\n" +
+														`` + "\n" +
+														`**Requires a minimum runtime version of ` + "`" + `2.4` + "`" + `**.`,
+												},
 												"upstream_url": schema.StringAttribute{
 													Optional:    true,
 													Description: `The upstream URL for the model endpoint.`,
@@ -14409,13 +16250,16 @@ func (r *AIGatewayModelResource) Schema(ctx context.Context, req resource.Schema
 													path.MatchRelative().AtParent().AtName("dashscope"),
 													path.MatchRelative().AtParent().AtName("databricks"),
 													path.MatchRelative().AtParent().AtName("deepseek"),
+													path.MatchRelative().AtParent().AtName("fireworks"),
 													path.MatchRelative().AtParent().AtName("gemini"),
 													path.MatchRelative().AtParent().AtName("huggingface"),
 													path.MatchRelative().AtParent().AtName("kimi"),
 													path.MatchRelative().AtParent().AtName("llama2"),
+													path.MatchRelative().AtParent().AtName("meta"),
 													path.MatchRelative().AtParent().AtName("mistral"),
 													path.MatchRelative().AtParent().AtName("openai"),
 													path.MatchRelative().AtParent().AtName("sagemaker"),
+													path.MatchRelative().AtParent().AtName("togetherai"),
 													path.MatchRelative().AtParent().AtName("typesafe"),
 													path.MatchRelative().AtParent().AtName("vercel"),
 													path.MatchRelative().AtParent().AtName("vllm"),
@@ -14680,6 +16524,12 @@ func (r *AIGatewayModelResource) Schema(ctx context.Context, req resource.Schema
 														float64validator.Between(0, 1),
 													},
 												},
+												"upstream_base_url": schema.StringAttribute{
+													Optional: true,
+													MarkdownDescription: `Base URL used instead of the provider's default upstream endpoint, for regional or private endpoints. It overrides only the scheme, host, and base path; the gateway appends the path of each capability the target serves, so a single target can serve several capabilities from the same base. Mutually exclusive with ` + "`" + `upstream_url` + "`" + `, which replaces the full URL. Providers without a default upstream URL ignore it.` + "\n" +
+														`` + "\n" +
+														`**Requires a minimum runtime version of ` + "`" + `2.4` + "`" + `**.`,
+												},
 												"upstream_url": schema.StringAttribute{
 													Optional:    true,
 													Description: `The upstream URL for the model endpoint.`,
@@ -14697,13 +16547,16 @@ func (r *AIGatewayModelResource) Schema(ctx context.Context, req resource.Schema
 													path.MatchRelative().AtParent().AtName("dashscope"),
 													path.MatchRelative().AtParent().AtName("databricks"),
 													path.MatchRelative().AtParent().AtName("deepseek"),
+													path.MatchRelative().AtParent().AtName("fireworks"),
 													path.MatchRelative().AtParent().AtName("gemini"),
 													path.MatchRelative().AtParent().AtName("huggingface"),
 													path.MatchRelative().AtParent().AtName("kimi"),
 													path.MatchRelative().AtParent().AtName("llama2"),
+													path.MatchRelative().AtParent().AtName("meta"),
 													path.MatchRelative().AtParent().AtName("mistral"),
 													path.MatchRelative().AtParent().AtName("ollama"),
 													path.MatchRelative().AtParent().AtName("sagemaker"),
+													path.MatchRelative().AtParent().AtName("togetherai"),
 													path.MatchRelative().AtParent().AtName("typesafe"),
 													path.MatchRelative().AtParent().AtName("vercel"),
 													path.MatchRelative().AtParent().AtName("vllm"),
@@ -15006,6 +16859,12 @@ func (r *AIGatewayModelResource) Schema(ctx context.Context, req resource.Schema
 														float64validator.Between(0, 1),
 													},
 												},
+												"upstream_base_url": schema.StringAttribute{
+													Optional: true,
+													MarkdownDescription: `Base URL used instead of the provider's default upstream endpoint, for regional or private endpoints. It overrides only the scheme, host, and base path; the gateway appends the path of each capability the target serves, so a single target can serve several capabilities from the same base. Mutually exclusive with ` + "`" + `upstream_url` + "`" + `, which replaces the full URL. Providers without a default upstream URL ignore it.` + "\n" +
+														`` + "\n" +
+														`**Requires a minimum runtime version of ` + "`" + `2.4` + "`" + `**.`,
+												},
 												"upstream_url": schema.StringAttribute{
 													Optional:    true,
 													Description: `The upstream URL for the model endpoint.`,
@@ -15023,13 +16882,318 @@ func (r *AIGatewayModelResource) Schema(ctx context.Context, req resource.Schema
 													path.MatchRelative().AtParent().AtName("dashscope"),
 													path.MatchRelative().AtParent().AtName("databricks"),
 													path.MatchRelative().AtParent().AtName("deepseek"),
+													path.MatchRelative().AtParent().AtName("fireworks"),
 													path.MatchRelative().AtParent().AtName("gemini"),
 													path.MatchRelative().AtParent().AtName("huggingface"),
 													path.MatchRelative().AtParent().AtName("kimi"),
 													path.MatchRelative().AtParent().AtName("llama2"),
+													path.MatchRelative().AtParent().AtName("meta"),
 													path.MatchRelative().AtParent().AtName("mistral"),
 													path.MatchRelative().AtParent().AtName("ollama"),
 													path.MatchRelative().AtParent().AtName("openai"),
+													path.MatchRelative().AtParent().AtName("togetherai"),
+													path.MatchRelative().AtParent().AtName("typesafe"),
+													path.MatchRelative().AtParent().AtName("vercel"),
+													path.MatchRelative().AtParent().AtName("vllm"),
+													path.MatchRelative().AtParent().AtName("xai"),
+												}...),
+											},
+										},
+										"togetherai": schema.SingleNestedAttribute{
+											Optional: true,
+											Attributes: map[string]schema.Attribute{
+												"cache_read_cost": schema.Float64Attribute{
+													Optional:    true,
+													Description: `Cost per 1M cache-read (cached) prompt tokens for billing and cost tracking.`,
+													Validators: []validator.Float64{
+														float64validator.AtLeast(0),
+													},
+												},
+												"cache_read_cost_list": schema.ListNestedAttribute{
+													Optional: true,
+													NestedObject: schema.NestedAttributeObject{
+														Validators: []validator.Object{
+															speakeasy_objectvalidators.NotNull(),
+														},
+														Attributes: map[string]schema.Attribute{
+															"cost": schema.Float64Attribute{
+																Computed:    true,
+																Optional:    true,
+																Description: `Cost per 1M tokens for this modal type. Not Null`,
+																Validators: []validator.Float64{
+																	speakeasy_float64validators.NotNull(),
+																	float64validator.AtLeast(0),
+																},
+															},
+															"modal": schema.StringAttribute{
+																Computed:    true,
+																Optional:    true,
+																Description: `The modal type this price applies to. possible known values include one of ["text", "audio", "image", "video"]; Not Null`,
+																Validators: []validator.String{
+																	speakeasy_stringvalidators.NotNull(),
+																},
+															},
+														},
+													},
+													MarkdownDescription: `Per-modality override of ` + "`" + `cache_read_cost` + "`" + `, in cost per 1M cache-read prompt tokens. Set it for models that price each modality separately.` + "\n" +
+														`` + "\n" +
+														`**Requires a minimum runtime version of ` + "`" + `2.1` + "`" + `**.`,
+												},
+												"cache_write_cost": schema.Float64Attribute{
+													Optional:    true,
+													Description: `Cost per 1M cache-write prompt tokens for billing and cost tracking.`,
+													Validators: []validator.Float64{
+														float64validator.AtLeast(0),
+													},
+												},
+												"cache_write_cost_list": schema.ListNestedAttribute{
+													Computed: true,
+													Optional: true,
+													NestedObject: schema.NestedAttributeObject{
+														Validators: []validator.Object{
+															speakeasy_objectvalidators.NotNull(),
+														},
+														Attributes: map[string]schema.Attribute{
+															"cost": schema.Float64Attribute{
+																Computed:    true,
+																Optional:    true,
+																Description: `Cost per 1M cache-write prompt tokens for this TTL. Not Null`,
+																Validators: []validator.Float64{
+																	speakeasy_float64validators.NotNull(),
+																	float64validator.AtLeast(0),
+																},
+															},
+															"ttl": schema.StringAttribute{
+																Computed:    true,
+																Optional:    true,
+																Description: `Cache TTL this price applies to, e.g. "5m" or "1h". Not Null`,
+																Validators: []validator.String{
+																	speakeasy_stringvalidators.NotNull(),
+																	stringvalidator.UTF8LengthAtLeast(1),
+																	stringvalidator.RegexMatches(regexp.MustCompile(`^[0-9]+\.?[0-9]*[hm]$`), "must match pattern "+regexp.MustCompile(`^[0-9]+\.?[0-9]*[hm]$`).String()),
+																},
+															},
+														},
+													},
+													Description: `Per-cache-TTL cache-write pricing; overrides cache_write_cost per TTL. Configure this when the upstream provider charges differently for different cache TTLs.`,
+												},
+												"context_window_factor": schema.ListNestedAttribute{
+													Computed: true,
+													Optional: true,
+													NestedObject: schema.NestedAttributeObject{
+														Validators: []validator.Object{
+															speakeasy_objectvalidators.NotNull(),
+														},
+														Attributes: map[string]schema.Attribute{
+															"above": schema.StringAttribute{
+																Computed:    true,
+																Optional:    true,
+																Description: `Input-token threshold above which the factors apply, e.g. "128k" or "1m". Not Null`,
+																Validators: []validator.String{
+																	speakeasy_stringvalidators.NotNull(),
+																	stringvalidator.UTF8LengthAtLeast(1),
+																	stringvalidator.RegexMatches(regexp.MustCompile(`^[0-9]+\.?[0-9]*[km]$`), "must match pattern "+regexp.MustCompile(`^[0-9]+\.?[0-9]*[km]$`).String()),
+																},
+															},
+															"input_factor": schema.Float64Attribute{
+																Computed:    true,
+																Optional:    true,
+																Description: `Multiplier applied to input pricing above the threshold. Not Null`,
+																Validators: []validator.Float64{
+																	speakeasy_float64validators.NotNull(),
+																	float64validator.AtLeast(0),
+																},
+															},
+															"output_factor": schema.Float64Attribute{
+																Computed:    true,
+																Optional:    true,
+																Description: `Multiplier applied to output pricing above the threshold. Not Null`,
+																Validators: []validator.Float64{
+																	speakeasy_float64validators.NotNull(),
+																	float64validator.AtLeast(0),
+																},
+															},
+														},
+													},
+													Description: `Above an input-token threshold, scale input and output pricing by the corresponding factor.`,
+												},
+												"embeddings_dimensions": schema.Int64Attribute{
+													Optional:    true,
+													Description: `The number of dimensions for embedding outputs.`,
+													Validators: []validator.Int64{
+														int64validator.Between(0, 2147483646),
+													},
+												},
+												"input_cost": schema.Float64Attribute{
+													Optional:    true,
+													Description: `Cost per 1M input tokens for billing and cost tracking.`,
+													Validators: []validator.Float64{
+														float64validator.AtLeast(0),
+													},
+												},
+												"input_cost_list": schema.ListNestedAttribute{
+													Optional: true,
+													NestedObject: schema.NestedAttributeObject{
+														Validators: []validator.Object{
+															speakeasy_objectvalidators.NotNull(),
+														},
+														Attributes: map[string]schema.Attribute{
+															"cost": schema.Float64Attribute{
+																Computed:    true,
+																Optional:    true,
+																Description: `Cost per 1M tokens for this modal type. Not Null`,
+																Validators: []validator.Float64{
+																	speakeasy_float64validators.NotNull(),
+																	float64validator.AtLeast(0),
+																},
+															},
+															"modal": schema.StringAttribute{
+																Computed:    true,
+																Optional:    true,
+																Description: `The modal type this price applies to. possible known values include one of ["text", "audio", "image", "video"]; Not Null`,
+																Validators: []validator.String{
+																	speakeasy_stringvalidators.NotNull(),
+																},
+															},
+														},
+													},
+													MarkdownDescription: `Per-modality override of ` + "`" + `input_cost` + "`" + `, in cost per 1M prompt tokens. Set it for models that price each modality separately.` + "\n" +
+														`` + "\n" +
+														`**Requires a minimum runtime version of ` + "`" + `2.1` + "`" + `**.`,
+												},
+												"max_tokens": schema.Int64Attribute{
+													Optional:    true,
+													Description: `The maximum number of tokens to generate in the response.`,
+													Validators: []validator.Int64{
+														int64validator.Between(0, 2147483646),
+													},
+												},
+												"output_cost": schema.Float64Attribute{
+													Optional:    true,
+													Description: `Cost per 1M output tokens for billing and cost tracking.`,
+													Validators: []validator.Float64{
+														float64validator.AtLeast(0),
+													},
+												},
+												"output_cost_list": schema.ListNestedAttribute{
+													Optional: true,
+													NestedObject: schema.NestedAttributeObject{
+														Validators: []validator.Object{
+															speakeasy_objectvalidators.NotNull(),
+														},
+														Attributes: map[string]schema.Attribute{
+															"cost": schema.Float64Attribute{
+																Computed:    true,
+																Optional:    true,
+																Description: `Cost per 1M tokens for this modal type. Not Null`,
+																Validators: []validator.Float64{
+																	speakeasy_float64validators.NotNull(),
+																	float64validator.AtLeast(0),
+																},
+															},
+															"modal": schema.StringAttribute{
+																Computed:    true,
+																Optional:    true,
+																Description: `The modal type this price applies to. possible known values include one of ["text", "audio", "image", "video"]; Not Null`,
+																Validators: []validator.String{
+																	speakeasy_stringvalidators.NotNull(),
+																},
+															},
+														},
+													},
+													MarkdownDescription: `Per-modality override of ` + "`" + `output_cost` + "`" + `, in cost per 1M output tokens. Set it for models that price each modality separately.` + "\n" +
+														`` + "\n" +
+														`**Requires a minimum runtime version of ` + "`" + `2.1` + "`" + `**.`,
+												},
+												"service_tier_factor": schema.ListNestedAttribute{
+													Computed: true,
+													Optional: true,
+													NestedObject: schema.NestedAttributeObject{
+														Validators: []validator.Object{
+															speakeasy_objectvalidators.NotNull(),
+														},
+														Attributes: map[string]schema.Attribute{
+															"factor": schema.Float64Attribute{
+																Computed:    true,
+																Optional:    true,
+																Description: `Multiplier applied to the whole request for this service tier. Not Null`,
+																Validators: []validator.Float64{
+																	speakeasy_float64validators.NotNull(),
+																	float64validator.AtLeast(0),
+																},
+															},
+															"tier": schema.StringAttribute{
+																Computed:    true,
+																Optional:    true,
+																Description: `Matched case-insensitively as a substring of the vendor's reported service tier (e.g. "priority", "flex", "throughput"). When more than one entry matches, the longest (most specific) tier wins; array order does not matter. Not Null`,
+																Validators: []validator.String{
+																	speakeasy_stringvalidators.NotNull(),
+																	stringvalidator.UTF8LengthAtLeast(1),
+																},
+															},
+														},
+													},
+													Description: `Multiplier applied to the whole request for a service tier. The default factor is 1.0 when no tier matches.`,
+												},
+												"temperature": schema.Float64Attribute{
+													Optional:    true,
+													Description: `Controls randomness in the model output. Higher values produce more varied responses.`,
+													Validators: []validator.Float64{
+														float64validator.Between(0, 5),
+													},
+												},
+												"top_k": schema.Int64Attribute{
+													Optional:    true,
+													Description: `Limits the number of highest-probability tokens considered during generation.`,
+													Validators: []validator.Int64{
+														int64validator.Between(0, 500),
+													},
+												},
+												"top_p": schema.Float64Attribute{
+													Optional:    true,
+													Description: `Nucleus sampling probability mass. Tokens with cumulative probability up to top_p are considered.`,
+													Validators: []validator.Float64{
+														float64validator.Between(0, 1),
+													},
+												},
+												"upstream_base_url": schema.StringAttribute{
+													Optional: true,
+													MarkdownDescription: `Base URL used instead of the provider's default upstream endpoint, for regional or private endpoints. It overrides only the scheme, host, and base path; the gateway appends the path of each capability the target serves, so a single target can serve several capabilities from the same base. Mutually exclusive with ` + "`" + `upstream_url` + "`" + `, which replaces the full URL. Providers without a default upstream URL ignore it.` + "\n" +
+														`` + "\n" +
+														`**Requires a minimum runtime version of ` + "`" + `2.4` + "`" + `**.`,
+												},
+												"upstream_url": schema.StringAttribute{
+													Optional:    true,
+													Description: `The upstream URL for the model endpoint.`,
+												},
+											},
+											MarkdownDescription: `Together AI-specific configuration for a model. Together AI is fully OpenAI-compatible:` + "\n" +
+												`requests are sent to ` + "`" + `https://api.together.xyz/v1` + "`" + ` by default using the ` + "`" + `openai` + "`" + ` format,` + "\n" +
+												`and the target ` + "`" + `name` + "`" + ` is the Together model ID, passed through as-is (for example,` + "\n" +
+												`` + "`" + `meta-llama/Llama-3.3-70B-Instruct-Turbo` + "`" + `). Override the base URL with ` + "`" + `upstream_url` + "`" + `.` + "\n" +
+												`` + "\n" +
+												`**Requires a minimum runtime version of ` + "`" + `2.4` + "`" + `**.`,
+											Validators: []validator.Object{
+												objectvalidator.ConflictsWith(path.Expressions{
+													path.MatchRelative().AtParent().AtName("anthropic"),
+													path.MatchRelative().AtParent().AtName("azure"),
+													path.MatchRelative().AtParent().AtName("baseten"),
+													path.MatchRelative().AtParent().AtName("bedrock"),
+													path.MatchRelative().AtParent().AtName("cerebras"),
+													path.MatchRelative().AtParent().AtName("cohere"),
+													path.MatchRelative().AtParent().AtName("dashscope"),
+													path.MatchRelative().AtParent().AtName("databricks"),
+													path.MatchRelative().AtParent().AtName("deepseek"),
+													path.MatchRelative().AtParent().AtName("fireworks"),
+													path.MatchRelative().AtParent().AtName("gemini"),
+													path.MatchRelative().AtParent().AtName("huggingface"),
+													path.MatchRelative().AtParent().AtName("kimi"),
+													path.MatchRelative().AtParent().AtName("llama2"),
+													path.MatchRelative().AtParent().AtName("meta"),
+													path.MatchRelative().AtParent().AtName("mistral"),
+													path.MatchRelative().AtParent().AtName("ollama"),
+													path.MatchRelative().AtParent().AtName("openai"),
+													path.MatchRelative().AtParent().AtName("sagemaker"),
 													path.MatchRelative().AtParent().AtName("typesafe"),
 													path.MatchRelative().AtParent().AtName("vercel"),
 													path.MatchRelative().AtParent().AtName("vllm"),
@@ -15054,6 +17218,12 @@ func (r *AIGatewayModelResource) Schema(ctx context.Context, req resource.Schema
 														float64validator.AtLeast(0),
 													},
 												},
+												"upstream_base_url": schema.StringAttribute{
+													Optional: true,
+													MarkdownDescription: `Base URL used instead of the default Typesafe endpoint. The gateway appends the forwarded request path to this base URL. Mutually exclusive with ` + "`" + `upstream_url` + "`" + `.` + "\n" +
+														`` + "\n" +
+														`**Requires a minimum runtime version of ` + "`" + `2.4` + "`" + `**.`,
+												},
 												"upstream_url": schema.StringAttribute{
 													Optional:    true,
 													Description: `The upstream URL for the model endpoint.`,
@@ -15073,14 +17243,17 @@ func (r *AIGatewayModelResource) Schema(ctx context.Context, req resource.Schema
 													path.MatchRelative().AtParent().AtName("dashscope"),
 													path.MatchRelative().AtParent().AtName("databricks"),
 													path.MatchRelative().AtParent().AtName("deepseek"),
+													path.MatchRelative().AtParent().AtName("fireworks"),
 													path.MatchRelative().AtParent().AtName("gemini"),
 													path.MatchRelative().AtParent().AtName("huggingface"),
 													path.MatchRelative().AtParent().AtName("kimi"),
 													path.MatchRelative().AtParent().AtName("llama2"),
+													path.MatchRelative().AtParent().AtName("meta"),
 													path.MatchRelative().AtParent().AtName("mistral"),
 													path.MatchRelative().AtParent().AtName("ollama"),
 													path.MatchRelative().AtParent().AtName("openai"),
 													path.MatchRelative().AtParent().AtName("sagemaker"),
+													path.MatchRelative().AtParent().AtName("togetherai"),
 													path.MatchRelative().AtParent().AtName("vercel"),
 													path.MatchRelative().AtParent().AtName("vllm"),
 													path.MatchRelative().AtParent().AtName("xai"),
@@ -15344,6 +17517,12 @@ func (r *AIGatewayModelResource) Schema(ctx context.Context, req resource.Schema
 														float64validator.Between(0, 1),
 													},
 												},
+												"upstream_base_url": schema.StringAttribute{
+													Optional: true,
+													MarkdownDescription: `Base URL used instead of the provider's default upstream endpoint, for regional or private endpoints. It overrides only the scheme, host, and base path; the gateway appends the path of each capability the target serves, so a single target can serve several capabilities from the same base. Mutually exclusive with ` + "`" + `upstream_url` + "`" + `, which replaces the full URL. Providers without a default upstream URL ignore it.` + "\n" +
+														`` + "\n" +
+														`**Requires a minimum runtime version of ` + "`" + `2.4` + "`" + `**.`,
+												},
 												"upstream_url": schema.StringAttribute{
 													Optional:    true,
 													Description: `The upstream URL for the model endpoint.`,
@@ -15361,14 +17540,17 @@ func (r *AIGatewayModelResource) Schema(ctx context.Context, req resource.Schema
 													path.MatchRelative().AtParent().AtName("dashscope"),
 													path.MatchRelative().AtParent().AtName("databricks"),
 													path.MatchRelative().AtParent().AtName("deepseek"),
+													path.MatchRelative().AtParent().AtName("fireworks"),
 													path.MatchRelative().AtParent().AtName("gemini"),
 													path.MatchRelative().AtParent().AtName("huggingface"),
 													path.MatchRelative().AtParent().AtName("kimi"),
 													path.MatchRelative().AtParent().AtName("llama2"),
+													path.MatchRelative().AtParent().AtName("meta"),
 													path.MatchRelative().AtParent().AtName("mistral"),
 													path.MatchRelative().AtParent().AtName("ollama"),
 													path.MatchRelative().AtParent().AtName("openai"),
 													path.MatchRelative().AtParent().AtName("sagemaker"),
+													path.MatchRelative().AtParent().AtName("togetherai"),
 													path.MatchRelative().AtParent().AtName("typesafe"),
 													path.MatchRelative().AtParent().AtName("vllm"),
 													path.MatchRelative().AtParent().AtName("xai"),
@@ -15632,6 +17814,12 @@ func (r *AIGatewayModelResource) Schema(ctx context.Context, req resource.Schema
 														float64validator.Between(0, 1),
 													},
 												},
+												"upstream_base_url": schema.StringAttribute{
+													Optional: true,
+													MarkdownDescription: `Base URL used instead of the provider's default upstream endpoint, for regional or private endpoints. It overrides only the scheme, host, and base path; the gateway appends the path of each capability the target serves, so a single target can serve several capabilities from the same base. Mutually exclusive with ` + "`" + `upstream_url` + "`" + `, which replaces the full URL. Providers without a default upstream URL ignore it.` + "\n" +
+														`` + "\n" +
+														`**Requires a minimum runtime version of ` + "`" + `2.4` + "`" + `**.`,
+												},
 												"upstream_url": schema.StringAttribute{
 													Optional:    true,
 													Description: `The upstream URL for the model endpoint. Not Null`,
@@ -15653,14 +17841,17 @@ func (r *AIGatewayModelResource) Schema(ctx context.Context, req resource.Schema
 													path.MatchRelative().AtParent().AtName("dashscope"),
 													path.MatchRelative().AtParent().AtName("databricks"),
 													path.MatchRelative().AtParent().AtName("deepseek"),
+													path.MatchRelative().AtParent().AtName("fireworks"),
 													path.MatchRelative().AtParent().AtName("gemini"),
 													path.MatchRelative().AtParent().AtName("huggingface"),
 													path.MatchRelative().AtParent().AtName("kimi"),
 													path.MatchRelative().AtParent().AtName("llama2"),
+													path.MatchRelative().AtParent().AtName("meta"),
 													path.MatchRelative().AtParent().AtName("mistral"),
 													path.MatchRelative().AtParent().AtName("ollama"),
 													path.MatchRelative().AtParent().AtName("openai"),
 													path.MatchRelative().AtParent().AtName("sagemaker"),
+													path.MatchRelative().AtParent().AtName("togetherai"),
 													path.MatchRelative().AtParent().AtName("typesafe"),
 													path.MatchRelative().AtParent().AtName("vercel"),
 													path.MatchRelative().AtParent().AtName("xai"),
@@ -15924,6 +18115,12 @@ func (r *AIGatewayModelResource) Schema(ctx context.Context, req resource.Schema
 														float64validator.Between(0, 1),
 													},
 												},
+												"upstream_base_url": schema.StringAttribute{
+													Optional: true,
+													MarkdownDescription: `Base URL used instead of the provider's default upstream endpoint, for regional or private endpoints. It overrides only the scheme, host, and base path; the gateway appends the path of each capability the target serves, so a single target can serve several capabilities from the same base. Mutually exclusive with ` + "`" + `upstream_url` + "`" + `, which replaces the full URL. Providers without a default upstream URL ignore it.` + "\n" +
+														`` + "\n" +
+														`**Requires a minimum runtime version of ` + "`" + `2.4` + "`" + `**.`,
+												},
 												"upstream_url": schema.StringAttribute{
 													Optional:    true,
 													Description: `The upstream URL for the model endpoint.`,
@@ -15941,14 +18138,17 @@ func (r *AIGatewayModelResource) Schema(ctx context.Context, req resource.Schema
 													path.MatchRelative().AtParent().AtName("dashscope"),
 													path.MatchRelative().AtParent().AtName("databricks"),
 													path.MatchRelative().AtParent().AtName("deepseek"),
+													path.MatchRelative().AtParent().AtName("fireworks"),
 													path.MatchRelative().AtParent().AtName("gemini"),
 													path.MatchRelative().AtParent().AtName("huggingface"),
 													path.MatchRelative().AtParent().AtName("kimi"),
 													path.MatchRelative().AtParent().AtName("llama2"),
+													path.MatchRelative().AtParent().AtName("meta"),
 													path.MatchRelative().AtParent().AtName("mistral"),
 													path.MatchRelative().AtParent().AtName("ollama"),
 													path.MatchRelative().AtParent().AtName("openai"),
 													path.MatchRelative().AtParent().AtName("sagemaker"),
+													path.MatchRelative().AtParent().AtName("togetherai"),
 													path.MatchRelative().AtParent().AtName("typesafe"),
 													path.MatchRelative().AtParent().AtName("vercel"),
 													path.MatchRelative().AtParent().AtName("vllm"),
