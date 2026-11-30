@@ -50949,13 +50949,19 @@ components:
         name:
           $ref: '#/components/schemas/AIGatewayDatastoreName'
         purpose:
-          description: |
+          description: |-
             The model feature that uses the datastore. `semantic-balancer` supplies the connection of the
             model vector store.
+
+            **`session-affinity` requires a minimum runtime version of `2.4`**.
           type: string
           default: semantic-balancer
           enum:
             - semantic-balancer
+            - session-affinity
+          x-enum-min-runtime-version:
+            session-affinity: '2.4'
+          x-speakeasy-unknown-values: allow
       additionalProperties: false
       required:
         - name
@@ -50989,6 +50995,8 @@ components:
 
         Data planes older than this version still connect for topology visibility.
 
+        Can only be set when deployment_type is `hybrid`. For `managed` and `serverless` deployments, Konnect manages this value and it is read-only.
+
         When not specified, the latest generally available runtime version is used.
 
         When runtime_auto_upgrade is enabled (the default), this value is raised automatically to track the minimum runtime version reported across connected data planes, so any value set here may be superseded as the fleet upgrades.
@@ -51001,6 +51009,8 @@ components:
 
         It may be lowered only when no configuration already stored uses a feature that requires a runtime version above the requested one. Otherwise the request is rejected, naming the entities and fields that stand in the way so that they can be removed or downgraded first.
 
+        Can only be set when the AI Gateway's deployment_type is `hybrid`. For `managed` and `serverless` deployments, Konnect manages this value and requests that include it are rejected.
+
         When not specified, the minimum runtime version is left unchanged.
 
         When runtime_auto_upgrade is enabled (the default), this value is raised automatically to track the minimum runtime version reported across connected data planes, so any value set here may be superseded as the fleet upgrades.
@@ -51008,7 +51018,10 @@ components:
       example: '2.0'
       pattern: ^\d+\.\d+$
     AIGatewayRuntimeAutoUpgrade:
-      description: Whether the control plane should automatically raise min_runtime_version to match the DP fleet's minimum runtime version (the lowest AI Gateway runtime version reported across all connected data planes) as that value increases.
+      description: |-
+        Whether the control plane should automatically raise min_runtime_version to match the DP fleet's minimum runtime version (the lowest AI Gateway runtime version reported across all connected data planes) as that value increases.
+
+        Can only be set when deployment_type is `hybrid`. For `managed` and `serverless` deployments, Konnect manages runtime upgrades and this value is read-only.
       type: boolean
       default: true
     CreateAIGatewayRequest:
@@ -51973,13 +51986,14 @@ components:
         max_request_body_size:
           description: |
             The maximum size, in bytes, of a request body that the gateway reads and sends to the model.
-            A request with a larger body fails. Set to 0 for no limit.        
-            If you do not set a value, the gateway uses the request size limit that the model's providers publish, 
+            A request with a larger body fails. Set to 0 for no limit.
+            If you do not set a value, the gateway uses the request size limit that the model's providers publish,
             with defaults to 8 MB.
             If the targets use more than one provider, the gateway uses the highest of these limits.
           type: integer
           minimum: 0
           x-speakeasy-param-computed: true
+          x-terraform-no-default-null: true
         model:
           type: object
           default:
@@ -52016,13 +52030,14 @@ components:
         max_request_body_size:
           description: |
             The maximum size, in bytes, of a request body that the gateway reads and sends to the model.
-            A request with a larger body fails. Set to 0 for no limit.        
-            If you do not set a value, the gateway uses the request size limit that the model's providers publish, 
+            A request with a larger body fails. Set to 0 for no limit.
+            If you do not set a value, the gateway uses the request size limit that the model's providers publish,
             with defaults to 8 MB.
             If the targets use more than one provider, the gateway uses the highest of these limits.
           type: integer
           minimum: 0
           x-speakeasy-param-computed: true
+          x-terraform-no-default-null: true
         balancer:
           $ref: '#/components/schemas/AIGatewayModelBalancerConfig'
         proxy:
@@ -52165,6 +52180,76 @@ components:
         - $ref: '#/components/schemas/AIGatewayModelBalancerPriorityConfig'
         - $ref: '#/components/schemas/AIGatewayModelBalancerRoundRobinConfig'
         - $ref: '#/components/schemas/AIGatewayModelBalancerSemanticConfig'
+    AIGatewayFailoverCriteria:
+      description: 'Specifies in which cases an upstream response should be failover to the next target. Each option in the array is equivalent to the function of https://nginx.org/en/docs/http/ngx_http_proxy_module.html#proxy_next_upstream'
+      type: array
+      items:
+        type: string
+        enum:
+          - error
+          - http_400
+          - http_401
+          - http_402
+          - http_403
+          - http_404
+          - http_405
+          - http_408
+          - http_409
+          - http_413
+          - http_415
+          - http_422
+          - http_429
+          - http_500
+          - http_502
+          - http_503
+          - http_504
+          - http_522
+          - http_529
+          - http_5xx
+          - invalid_header
+          - non_idempotent
+          - timeout
+        x-enum-min-runtime-version:
+          http_400: '2.3'
+          http_401: '2.3'
+          http_402: '2.3'
+          http_405: '2.3'
+          http_408: '2.3'
+          http_409: '2.3'
+          http_413: '2.3'
+          http_415: '2.3'
+          http_422: '2.3'
+          http_522: '2.3'
+          http_529: '2.3'
+          http_5xx: '2.3'
+        description: |-
+          **`http_400` requires a minimum runtime version of `2.3`**.
+
+          **`http_401` requires a minimum runtime version of `2.3`**.
+
+          **`http_402` requires a minimum runtime version of `2.3`**.
+
+          **`http_405` requires a minimum runtime version of `2.3`**.
+
+          **`http_408` requires a minimum runtime version of `2.3`**.
+
+          **`http_409` requires a minimum runtime version of `2.3`**.
+
+          **`http_413` requires a minimum runtime version of `2.3`**.
+
+          **`http_415` requires a minimum runtime version of `2.3`**.
+
+          **`http_422` requires a minimum runtime version of `2.3`**.
+
+          **`http_522` requires a minimum runtime version of `2.3`**.
+
+          **`http_529` requires a minimum runtime version of `2.3`**.
+
+          **`http_5xx` requires a minimum runtime version of `2.3`**.
+        x-speakeasy-unknown-values: allow
+      default:
+        - error
+        - timeout
     AIGatewayModelBalancerConsistentHashingConfig:
       type: object
       properties:
@@ -52180,75 +52265,7 @@ components:
           maximum: 2147483646
           minimum: 1
         failover_criteria:
-          description: 'Specifies in which cases an upstream response should be failover to the next target. Each option in the array is equivalent to the function of https://nginx.org/en/docs/http/ngx_http_proxy_module.html#proxy_next_upstream'
-          type: array
-          items:
-            type: string
-            enum:
-              - error
-              - http_400
-              - http_401
-              - http_402
-              - http_403
-              - http_404
-              - http_405
-              - http_408
-              - http_409
-              - http_413
-              - http_415
-              - http_422
-              - http_429
-              - http_500
-              - http_502
-              - http_503
-              - http_504
-              - http_522
-              - http_529
-              - http_5xx
-              - invalid_header
-              - non_idempotent
-              - timeout
-            x-enum-min-runtime-version:
-              http_400: '2.3'
-              http_401: '2.3'
-              http_402: '2.3'
-              http_405: '2.3'
-              http_408: '2.3'
-              http_409: '2.3'
-              http_413: '2.3'
-              http_415: '2.3'
-              http_422: '2.3'
-              http_522: '2.3'
-              http_529: '2.3'
-              http_5xx: '2.3'
-            description: |-
-              **`http_400` requires a minimum runtime version of `2.3`**.
-
-              **`http_401` requires a minimum runtime version of `2.3`**.
-
-              **`http_402` requires a minimum runtime version of `2.3`**.
-
-              **`http_405` requires a minimum runtime version of `2.3`**.
-
-              **`http_408` requires a minimum runtime version of `2.3`**.
-
-              **`http_409` requires a minimum runtime version of `2.3`**.
-
-              **`http_413` requires a minimum runtime version of `2.3`**.
-
-              **`http_415` requires a minimum runtime version of `2.3`**.
-
-              **`http_422` requires a minimum runtime version of `2.3`**.
-
-              **`http_522` requires a minimum runtime version of `2.3`**.
-
-              **`http_529` requires a minimum runtime version of `2.3`**.
-
-              **`http_5xx` requires a minimum runtime version of `2.3`**.
-            x-speakeasy-unknown-values: allow
-          default:
-            - error
-            - timeout
+          $ref: '#/components/schemas/AIGatewayFailoverCriteria'
         max_fails:
           description: 'Number of unsuccessful attempts to communicate with a target that should occur in the duration defined by `fail_timeout` before the target is considered unavailable. The zero value disables the circuit breaker. What is considered an unsuccessful attempt is defined by `failover_criteria`. Note the cases of `error`, `timeout` and `invalid_header` are always considered unsuccessful attempts, while the cases of `http_403` and `http_404` are never considered unsuccessful attempts.'
           type: integer
@@ -52302,75 +52319,7 @@ components:
           maximum: 2147483646
           minimum: 1
         failover_criteria:
-          description: 'Specifies in which cases an upstream response should be failover to the next target. Each option in the array is equivalent to the function of https://nginx.org/en/docs/http/ngx_http_proxy_module.html#proxy_next_upstream'
-          type: array
-          items:
-            type: string
-            enum:
-              - error
-              - http_400
-              - http_401
-              - http_402
-              - http_403
-              - http_404
-              - http_405
-              - http_408
-              - http_409
-              - http_413
-              - http_415
-              - http_422
-              - http_429
-              - http_500
-              - http_502
-              - http_503
-              - http_504
-              - http_522
-              - http_529
-              - http_5xx
-              - invalid_header
-              - non_idempotent
-              - timeout
-            x-enum-min-runtime-version:
-              http_400: '2.3'
-              http_401: '2.3'
-              http_402: '2.3'
-              http_405: '2.3'
-              http_408: '2.3'
-              http_409: '2.3'
-              http_413: '2.3'
-              http_415: '2.3'
-              http_422: '2.3'
-              http_522: '2.3'
-              http_529: '2.3'
-              http_5xx: '2.3'
-            description: |-
-              **`http_400` requires a minimum runtime version of `2.3`**.
-
-              **`http_401` requires a minimum runtime version of `2.3`**.
-
-              **`http_402` requires a minimum runtime version of `2.3`**.
-
-              **`http_405` requires a minimum runtime version of `2.3`**.
-
-              **`http_408` requires a minimum runtime version of `2.3`**.
-
-              **`http_409` requires a minimum runtime version of `2.3`**.
-
-              **`http_413` requires a minimum runtime version of `2.3`**.
-
-              **`http_415` requires a minimum runtime version of `2.3`**.
-
-              **`http_422` requires a minimum runtime version of `2.3`**.
-
-              **`http_522` requires a minimum runtime version of `2.3`**.
-
-              **`http_529` requires a minimum runtime version of `2.3`**.
-
-              **`http_5xx` requires a minimum runtime version of `2.3`**.
-            x-speakeasy-unknown-values: allow
-          default:
-            - error
-            - timeout
+          $ref: '#/components/schemas/AIGatewayFailoverCriteria'
         max_fails:
           description: 'Number of unsuccessful attempts to communicate with a target that should occur in the duration defined by `fail_timeout` before the target is considered unavailable. The zero value disables the circuit breaker. What is considered an unsuccessful attempt is defined by `failover_criteria`. Note the cases of `error`, `timeout` and `invalid_header` are always considered unsuccessful attempts, while the cases of `http_403` and `http_404` are never considered unsuccessful attempts.'
           type: integer
@@ -52420,75 +52369,7 @@ components:
           maximum: 2147483646
           minimum: 1
         failover_criteria:
-          description: 'Specifies in which cases an upstream response should be failover to the next target. Each option in the array is equivalent to the function of https://nginx.org/en/docs/http/ngx_http_proxy_module.html#proxy_next_upstream'
-          type: array
-          items:
-            type: string
-            enum:
-              - error
-              - http_400
-              - http_401
-              - http_402
-              - http_403
-              - http_404
-              - http_405
-              - http_408
-              - http_409
-              - http_413
-              - http_415
-              - http_422
-              - http_429
-              - http_500
-              - http_502
-              - http_503
-              - http_504
-              - http_522
-              - http_529
-              - http_5xx
-              - invalid_header
-              - non_idempotent
-              - timeout
-            x-enum-min-runtime-version:
-              http_400: '2.3'
-              http_401: '2.3'
-              http_402: '2.3'
-              http_405: '2.3'
-              http_408: '2.3'
-              http_409: '2.3'
-              http_413: '2.3'
-              http_415: '2.3'
-              http_422: '2.3'
-              http_522: '2.3'
-              http_529: '2.3'
-              http_5xx: '2.3'
-            description: |-
-              **`http_400` requires a minimum runtime version of `2.3`**.
-
-              **`http_401` requires a minimum runtime version of `2.3`**.
-
-              **`http_402` requires a minimum runtime version of `2.3`**.
-
-              **`http_405` requires a minimum runtime version of `2.3`**.
-
-              **`http_408` requires a minimum runtime version of `2.3`**.
-
-              **`http_409` requires a minimum runtime version of `2.3`**.
-
-              **`http_413` requires a minimum runtime version of `2.3`**.
-
-              **`http_415` requires a minimum runtime version of `2.3`**.
-
-              **`http_422` requires a minimum runtime version of `2.3`**.
-
-              **`http_522` requires a minimum runtime version of `2.3`**.
-
-              **`http_529` requires a minimum runtime version of `2.3`**.
-
-              **`http_5xx` requires a minimum runtime version of `2.3`**.
-            x-speakeasy-unknown-values: allow
-          default:
-            - error
-            - timeout
+          $ref: '#/components/schemas/AIGatewayFailoverCriteria'
         max_fails:
           description: 'Number of unsuccessful attempts to communicate with a target that should occur in the duration defined by `fail_timeout` before the target is considered unavailable. The zero value disables the circuit breaker. What is considered an unsuccessful attempt is defined by `failover_criteria`. Note the cases of `error`, `timeout` and `invalid_header` are always considered unsuccessful attempts, while the cases of `http_403` and `http_404` are never considered unsuccessful attempts.'
           type: integer
@@ -52547,75 +52428,7 @@ components:
           maximum: 2147483646
           minimum: 1
         failover_criteria:
-          description: 'Specifies in which cases an upstream response should be failover to the next target. Each option in the array is equivalent to the function of https://nginx.org/en/docs/http/ngx_http_proxy_module.html#proxy_next_upstream'
-          type: array
-          items:
-            type: string
-            enum:
-              - error
-              - http_400
-              - http_401
-              - http_402
-              - http_403
-              - http_404
-              - http_405
-              - http_408
-              - http_409
-              - http_413
-              - http_415
-              - http_422
-              - http_429
-              - http_500
-              - http_502
-              - http_503
-              - http_504
-              - http_522
-              - http_529
-              - http_5xx
-              - invalid_header
-              - non_idempotent
-              - timeout
-            x-enum-min-runtime-version:
-              http_400: '2.3'
-              http_401: '2.3'
-              http_402: '2.3'
-              http_405: '2.3'
-              http_408: '2.3'
-              http_409: '2.3'
-              http_413: '2.3'
-              http_415: '2.3'
-              http_422: '2.3'
-              http_522: '2.3'
-              http_529: '2.3'
-              http_5xx: '2.3'
-            description: |-
-              **`http_400` requires a minimum runtime version of `2.3`**.
-
-              **`http_401` requires a minimum runtime version of `2.3`**.
-
-              **`http_402` requires a minimum runtime version of `2.3`**.
-
-              **`http_405` requires a minimum runtime version of `2.3`**.
-
-              **`http_408` requires a minimum runtime version of `2.3`**.
-
-              **`http_409` requires a minimum runtime version of `2.3`**.
-
-              **`http_413` requires a minimum runtime version of `2.3`**.
-
-              **`http_415` requires a minimum runtime version of `2.3`**.
-
-              **`http_422` requires a minimum runtime version of `2.3`**.
-
-              **`http_522` requires a minimum runtime version of `2.3`**.
-
-              **`http_529` requires a minimum runtime version of `2.3`**.
-
-              **`http_5xx` requires a minimum runtime version of `2.3`**.
-            x-speakeasy-unknown-values: allow
-          default:
-            - error
-            - timeout
+          $ref: '#/components/schemas/AIGatewayFailoverCriteria'
         max_fails:
           description: 'Number of unsuccessful attempts to communicate with a target that should occur in the duration defined by `fail_timeout` before the target is considered unavailable. The zero value disables the circuit breaker. What is considered an unsuccessful attempt is defined by `failover_criteria`. Note the cases of `error`, `timeout` and `invalid_header` are always considered unsuccessful attempts, while the cases of `http_403` and `http_404` are never considered unsuccessful attempts.'
           type: integer
@@ -52677,75 +52490,7 @@ components:
           maximum: 2147483646
           minimum: 1
         failover_criteria:
-          description: 'Specifies in which cases an upstream response should be failover to the next target. Each option in the array is equivalent to the function of https://nginx.org/en/docs/http/ngx_http_proxy_module.html#proxy_next_upstream'
-          type: array
-          items:
-            type: string
-            enum:
-              - error
-              - http_400
-              - http_401
-              - http_402
-              - http_403
-              - http_404
-              - http_405
-              - http_408
-              - http_409
-              - http_413
-              - http_415
-              - http_422
-              - http_429
-              - http_500
-              - http_502
-              - http_503
-              - http_504
-              - http_522
-              - http_529
-              - http_5xx
-              - invalid_header
-              - non_idempotent
-              - timeout
-            x-enum-min-runtime-version:
-              http_400: '2.3'
-              http_401: '2.3'
-              http_402: '2.3'
-              http_405: '2.3'
-              http_408: '2.3'
-              http_409: '2.3'
-              http_413: '2.3'
-              http_415: '2.3'
-              http_422: '2.3'
-              http_522: '2.3'
-              http_529: '2.3'
-              http_5xx: '2.3'
-            description: |-
-              **`http_400` requires a minimum runtime version of `2.3`**.
-
-              **`http_401` requires a minimum runtime version of `2.3`**.
-
-              **`http_402` requires a minimum runtime version of `2.3`**.
-
-              **`http_405` requires a minimum runtime version of `2.3`**.
-
-              **`http_408` requires a minimum runtime version of `2.3`**.
-
-              **`http_409` requires a minimum runtime version of `2.3`**.
-
-              **`http_413` requires a minimum runtime version of `2.3`**.
-
-              **`http_415` requires a minimum runtime version of `2.3`**.
-
-              **`http_422` requires a minimum runtime version of `2.3`**.
-
-              **`http_522` requires a minimum runtime version of `2.3`**.
-
-              **`http_529` requires a minimum runtime version of `2.3`**.
-
-              **`http_5xx` requires a minimum runtime version of `2.3`**.
-            x-speakeasy-unknown-values: allow
-          default:
-            - error
-            - timeout
+          $ref: '#/components/schemas/AIGatewayFailoverCriteria'
         max_fails:
           description: 'Number of unsuccessful attempts to communicate with a target that should occur in the duration defined by `fail_timeout` before the target is considered unavailable. The zero value disables the circuit breaker. What is considered an unsuccessful attempt is defined by `failover_criteria`. Note the cases of `error`, `timeout` and `invalid_header` are always considered unsuccessful attempts, while the cases of `http_403` and `http_404` are never considered unsuccessful attempts.'
           type: integer
@@ -52795,75 +52540,7 @@ components:
           maximum: 2147483646
           minimum: 1
         failover_criteria:
-          description: 'Specifies in which cases an upstream response should be failover to the next target. Each option in the array is equivalent to the function of https://nginx.org/en/docs/http/ngx_http_proxy_module.html#proxy_next_upstream'
-          type: array
-          items:
-            type: string
-            enum:
-              - error
-              - http_400
-              - http_401
-              - http_402
-              - http_403
-              - http_404
-              - http_405
-              - http_408
-              - http_409
-              - http_413
-              - http_415
-              - http_422
-              - http_429
-              - http_500
-              - http_502
-              - http_503
-              - http_504
-              - http_522
-              - http_529
-              - http_5xx
-              - invalid_header
-              - non_idempotent
-              - timeout
-            x-enum-min-runtime-version:
-              http_400: '2.3'
-              http_401: '2.3'
-              http_402: '2.3'
-              http_405: '2.3'
-              http_408: '2.3'
-              http_409: '2.3'
-              http_413: '2.3'
-              http_415: '2.3'
-              http_422: '2.3'
-              http_522: '2.3'
-              http_529: '2.3'
-              http_5xx: '2.3'
-            description: |-
-              **`http_400` requires a minimum runtime version of `2.3`**.
-
-              **`http_401` requires a minimum runtime version of `2.3`**.
-
-              **`http_402` requires a minimum runtime version of `2.3`**.
-
-              **`http_405` requires a minimum runtime version of `2.3`**.
-
-              **`http_408` requires a minimum runtime version of `2.3`**.
-
-              **`http_409` requires a minimum runtime version of `2.3`**.
-
-              **`http_413` requires a minimum runtime version of `2.3`**.
-
-              **`http_415` requires a minimum runtime version of `2.3`**.
-
-              **`http_422` requires a minimum runtime version of `2.3`**.
-
-              **`http_522` requires a minimum runtime version of `2.3`**.
-
-              **`http_529` requires a minimum runtime version of `2.3`**.
-
-              **`http_5xx` requires a minimum runtime version of `2.3`**.
-            x-speakeasy-unknown-values: allow
-          default:
-            - error
-            - timeout
+          $ref: '#/components/schemas/AIGatewayFailoverCriteria'
         max_fails:
           description: 'Number of unsuccessful attempts to communicate with a target that should occur in the duration defined by `fail_timeout` before the target is considered unavailable. The zero value disables the circuit breaker. What is considered an unsuccessful attempt is defined by `failover_criteria`. Note the cases of `error`, `timeout` and `invalid_header` are always considered unsuccessful attempts, while the cases of `http_403` and `http_404` are never considered unsuccessful attempts.'
           type: integer
@@ -52913,75 +52590,7 @@ components:
           maximum: 2147483646
           minimum: 1
         failover_criteria:
-          description: 'Specifies in which cases an upstream response should be failover to the next target. Each option in the array is equivalent to the function of https://nginx.org/en/docs/http/ngx_http_proxy_module.html#proxy_next_upstream'
-          type: array
-          items:
-            type: string
-            enum:
-              - error
-              - http_400
-              - http_401
-              - http_402
-              - http_403
-              - http_404
-              - http_405
-              - http_408
-              - http_409
-              - http_413
-              - http_415
-              - http_422
-              - http_429
-              - http_500
-              - http_502
-              - http_503
-              - http_504
-              - http_522
-              - http_529
-              - http_5xx
-              - invalid_header
-              - non_idempotent
-              - timeout
-            x-enum-min-runtime-version:
-              http_400: '2.3'
-              http_401: '2.3'
-              http_402: '2.3'
-              http_405: '2.3'
-              http_408: '2.3'
-              http_409: '2.3'
-              http_413: '2.3'
-              http_415: '2.3'
-              http_422: '2.3'
-              http_522: '2.3'
-              http_529: '2.3'
-              http_5xx: '2.3'
-            description: |-
-              **`http_400` requires a minimum runtime version of `2.3`**.
-
-              **`http_401` requires a minimum runtime version of `2.3`**.
-
-              **`http_402` requires a minimum runtime version of `2.3`**.
-
-              **`http_405` requires a minimum runtime version of `2.3`**.
-
-              **`http_408` requires a minimum runtime version of `2.3`**.
-
-              **`http_409` requires a minimum runtime version of `2.3`**.
-
-              **`http_413` requires a minimum runtime version of `2.3`**.
-
-              **`http_415` requires a minimum runtime version of `2.3`**.
-
-              **`http_422` requires a minimum runtime version of `2.3`**.
-
-              **`http_522` requires a minimum runtime version of `2.3`**.
-
-              **`http_529` requires a minimum runtime version of `2.3`**.
-
-              **`http_5xx` requires a minimum runtime version of `2.3`**.
-            x-speakeasy-unknown-values: allow
-          default:
-            - error
-            - timeout
+          $ref: '#/components/schemas/AIGatewayFailoverCriteria'
         max_fails:
           description: 'Number of unsuccessful attempts to communicate with a target that should occur in the duration defined by `fail_timeout` before the target is considered unavailable. The zero value disables the circuit breaker. What is considered an unsuccessful attempt is defined by `failover_criteria`. Note the cases of `error`, `timeout` and `invalid_header` are always considered unsuccessful attempts, while the cases of `http_403` and `http_404` are never considered unsuccessful attempts.'
           type: integer
@@ -53629,10 +53238,12 @@ components:
           dashscope: '#/components/schemas/AIGatewayTargetDashscopeConfig'
           databricks: '#/components/schemas/AIGatewayTargetDatabricksConfig'
           deepseek: '#/components/schemas/AIGatewayTargetDeepseekConfig'
+          fireworks: '#/components/schemas/AIGatewayTargetFireworksConfig'
           gemini: '#/components/schemas/AIGatewayTargetGeminiConfig'
           huggingface: '#/components/schemas/AIGatewayTargetHuggingfaceConfig'
           kimi: '#/components/schemas/AIGatewayTargetKimiConfig'
           llama2: '#/components/schemas/AIGatewayTargetLlama2Config'
+          meta: '#/components/schemas/AIGatewayTargetMetaConfig'
           mistral: '#/components/schemas/AIGatewayTargetMistralConfig'
           ollama: '#/components/schemas/AIGatewayTargetOllamaConfig'
           openai: '#/components/schemas/AIGatewayTargetOpenaiConfig'
@@ -53640,6 +53251,7 @@ components:
           vllm: '#/components/schemas/AIGatewayTargetVllmConfig'
           xai: '#/components/schemas/AIGatewayTargetXaiConfig'
           sagemaker: '#/components/schemas/AIGatewayTargetSagemakerConfig'
+          togetherai: '#/components/schemas/AIGatewayTargetTogetheraiConfig'
           typesafe: '#/components/schemas/AIGatewayTargetTypesafeConfig'
       oneOf:
         - $ref: '#/components/schemas/AIGatewayTargetAnthropicConfig'
@@ -53651,10 +53263,12 @@ components:
         - $ref: '#/components/schemas/AIGatewayTargetDashscopeConfig'
         - $ref: '#/components/schemas/AIGatewayTargetDatabricksConfig'
         - $ref: '#/components/schemas/AIGatewayTargetDeepseekConfig'
+        - $ref: '#/components/schemas/AIGatewayTargetFireworksConfig'
         - $ref: '#/components/schemas/AIGatewayTargetGeminiConfig'
         - $ref: '#/components/schemas/AIGatewayTargetHuggingfaceConfig'
         - $ref: '#/components/schemas/AIGatewayTargetKimiConfig'
         - $ref: '#/components/schemas/AIGatewayTargetLlama2Config'
+        - $ref: '#/components/schemas/AIGatewayTargetMetaConfig'
         - $ref: '#/components/schemas/AIGatewayTargetMistralConfig'
         - $ref: '#/components/schemas/AIGatewayTargetOllamaConfig'
         - $ref: '#/components/schemas/AIGatewayTargetOpenaiConfig'
@@ -53662,6 +53276,7 @@ components:
         - $ref: '#/components/schemas/AIGatewayTargetVllmConfig'
         - $ref: '#/components/schemas/AIGatewayTargetXaiConfig'
         - $ref: '#/components/schemas/AIGatewayTargetSagemakerConfig'
+        - $ref: '#/components/schemas/AIGatewayTargetTogetheraiConfig'
         - $ref: '#/components/schemas/AIGatewayTargetTypesafeConfig'
     AIGatewayCacheWriteCost:
       type: object
@@ -53854,6 +53469,15 @@ components:
           type: string
           format: uri
           x-speakeasy-param-computed: false
+        upstream_base_url:
+          description: |-
+            Base URL used instead of the provider's default upstream endpoint, for regional or private endpoints. It overrides only the scheme, host, and base path; the gateway appends the path of each capability the target serves, so a single target can serve several capabilities from the same base. Mutually exclusive with `upstream_url`, which replaces the full URL. Providers without a default upstream URL ignore it.
+
+            **Requires a minimum runtime version of `2.4`**.
+          type: string
+          format: uri
+          x-min-runtime-version: '2.4'
+          x-speakeasy-param-computed: false
         type:
           type: string
           const: anthropic
@@ -53974,6 +53598,15 @@ components:
           description: The upstream URL for the model endpoint.
           type: string
           format: uri
+          x-speakeasy-param-computed: false
+        upstream_base_url:
+          description: |-
+            Base URL used instead of the provider's default upstream endpoint, for regional or private endpoints. It overrides only the scheme, host, and base path; the gateway appends the path of each capability the target serves, so a single target can serve several capabilities from the same base. Mutually exclusive with `upstream_url`, which replaces the full URL. Providers without a default upstream URL ignore it.
+
+            **Requires a minimum runtime version of `2.4`**.
+          type: string
+          format: uri
+          x-min-runtime-version: '2.4'
           x-speakeasy-param-computed: false
         type:
           type: string
@@ -54121,6 +53754,15 @@ components:
           type: string
           format: uri
           x-speakeasy-param-computed: false
+        upstream_base_url:
+          description: |-
+            Base URL used instead of the provider's default upstream endpoint, for regional or private endpoints. It overrides only the scheme, host, and base path; the gateway appends the path of each capability the target serves, so a single target can serve several capabilities from the same base. Mutually exclusive with `upstream_url`, which replaces the full URL. Providers without a default upstream URL ignore it.
+
+            **Requires a minimum runtime version of `2.4`**.
+          type: string
+          format: uri
+          x-min-runtime-version: '2.4'
+          x-speakeasy-param-computed: false
         type:
           type: string
           const: baseten
@@ -54239,6 +53881,15 @@ components:
           description: The upstream URL for the model endpoint.
           type: string
           format: uri
+          x-speakeasy-param-computed: false
+        upstream_base_url:
+          description: |-
+            Base URL used instead of the provider's default upstream endpoint, for regional or private endpoints. It overrides only the scheme, host, and base path; the gateway appends the path of each capability the target serves, so a single target can serve several capabilities from the same base. Mutually exclusive with `upstream_url`, which replaces the full URL. Providers without a default upstream URL ignore it.
+
+            **Requires a minimum runtime version of `2.4`**.
+          type: string
+          format: uri
+          x-min-runtime-version: '2.4'
           x-speakeasy-param-computed: false
         type:
           type: string
@@ -54410,6 +54061,15 @@ components:
           type: string
           format: uri
           x-speakeasy-param-computed: false
+        upstream_base_url:
+          description: |-
+            Base URL used instead of the provider's default upstream endpoint, for regional or private endpoints. It overrides only the scheme, host, and base path; the gateway appends the path of each capability the target serves, so a single target can serve several capabilities from the same base. Mutually exclusive with `upstream_url`, which replaces the full URL. Providers without a default upstream URL ignore it.
+
+            **Requires a minimum runtime version of `2.4`**.
+          type: string
+          format: uri
+          x-min-runtime-version: '2.4'
+          x-speakeasy-param-computed: false
         type:
           type: string
           const: cerebras
@@ -54526,6 +54186,15 @@ components:
           description: The upstream URL for the model endpoint.
           type: string
           format: uri
+          x-speakeasy-param-computed: false
+        upstream_base_url:
+          description: |-
+            Base URL used instead of the provider's default upstream endpoint, for regional or private endpoints. It overrides only the scheme, host, and base path; the gateway appends the path of each capability the target serves, so a single target can serve several capabilities from the same base. Mutually exclusive with `upstream_url`, which replaces the full URL. Providers without a default upstream URL ignore it.
+
+            **Requires a minimum runtime version of `2.4`**.
+          type: string
+          format: uri
+          x-min-runtime-version: '2.4'
           x-speakeasy-param-computed: false
         type:
           type: string
@@ -54669,6 +54338,15 @@ components:
           type: string
           format: uri
           x-speakeasy-param-computed: false
+        upstream_base_url:
+          description: |-
+            Base URL used instead of the provider's default upstream endpoint, for regional or private endpoints. It overrides only the scheme, host, and base path; the gateway appends the path of each capability the target serves, so a single target can serve several capabilities from the same base. Mutually exclusive with `upstream_url`, which replaces the full URL. Providers without a default upstream URL ignore it.
+
+            **Requires a minimum runtime version of `2.4`**.
+          type: string
+          format: uri
+          x-min-runtime-version: '2.4'
+          x-speakeasy-param-computed: false
         type:
           type: string
           const: dashscope
@@ -54789,6 +54467,15 @@ components:
           description: The upstream URL for the model endpoint.
           type: string
           format: uri
+          x-speakeasy-param-computed: false
+        upstream_base_url:
+          description: |-
+            Base URL used instead of the provider's default upstream endpoint, for regional or private endpoints. It overrides only the scheme, host, and base path; the gateway appends the path of each capability the target serves, so a single target can serve several capabilities from the same base. Mutually exclusive with `upstream_url`, which replaces the full URL. Providers without a default upstream URL ignore it.
+
+            **Requires a minimum runtime version of `2.4`**.
+          type: string
+          format: uri
+          x-min-runtime-version: '2.4'
           x-speakeasy-param-computed: false
         type:
           type: string
@@ -54912,11 +54599,158 @@ components:
           type: string
           format: uri
           x-speakeasy-param-computed: false
+        upstream_base_url:
+          description: |-
+            Base URL used instead of the provider's default upstream endpoint, for regional or private endpoints. It overrides only the scheme, host, and base path; the gateway appends the path of each capability the target serves, so a single target can serve several capabilities from the same base. Mutually exclusive with `upstream_url`, which replaces the full URL. Providers without a default upstream URL ignore it.
+
+            **Requires a minimum runtime version of `2.4`**.
+          type: string
+          format: uri
+          x-min-runtime-version: '2.4'
+          x-speakeasy-param-computed: false
         type:
           type: string
           const: deepseek
       required:
         - type
+    AIGatewayTargetFireworksConfig:
+      description: |-
+        Fireworks AI-specific configuration for a model. Requests are sent to the Fireworks
+        inference API at `https://api.fireworks.ai/inference/v1` by default, and the target `name`
+        is the Fireworks model ID, passed through as-is (for example,
+        `accounts/fireworks/models/llama-v3p1-70b-instruct`). Use the `openai` format for the
+        Chat Completions, Completions, Responses, Embeddings, Rerank, and Decisions APIs, and the
+        `anthropic` format for the Messages API. To keep traffic in the US-only region, set
+        `upstream_url` to `https://us.api.fireworks.ai/inference/v1`. Upstream errors, including
+        `max_tokens` truncation behavior, are returned as produced by Fireworks.
+
+        **Requires a minimum runtime version of `2.4`**.
+      type: object
+      properties:
+        embeddings_dimensions:
+          description: The number of dimensions for embedding outputs.
+          type: integer
+          exclusiveMinimum: true
+          maximum: 2147483646
+          minimum: 0
+          x-speakeasy-param-computed: false
+        max_tokens:
+          description: The maximum number of tokens to generate in the response.
+          type: integer
+          maximum: 2147483646
+          minimum: 0
+          x-speakeasy-param-computed: false
+        input_cost:
+          description: Cost per 1M input tokens for billing and cost tracking.
+          type: number
+          exclusiveMinimum: true
+          minimum: 0
+          x-speakeasy-param-computed: false
+        output_cost:
+          description: Cost per 1M output tokens for billing and cost tracking.
+          type: number
+          minimum: 0
+          x-speakeasy-param-computed: false
+        cache_read_cost:
+          description: Cost per 1M cache-read (cached) prompt tokens for billing and cost tracking.
+          type: number
+          minimum: 0
+          x-speakeasy-param-computed: false
+        cache_write_cost:
+          description: Cost per 1M cache-write prompt tokens for billing and cost tracking.
+          type: number
+          minimum: 0
+          x-speakeasy-param-computed: false
+        input_cost_list:
+          description: |-
+            Per-modality override of `input_cost`, in cost per 1M prompt tokens. Set it for models that price each modality separately.
+
+            **Requires a minimum runtime version of `2.1`**.
+          type: array
+          items:
+            $ref: '#/components/schemas/AIGatewayModalCostList'
+          nullable: true
+          x-min-runtime-version: '2.1'
+          x-speakeasy-param-computed: false
+        output_cost_list:
+          description: |-
+            Per-modality override of `output_cost`, in cost per 1M output tokens. Set it for models that price each modality separately.
+
+            **Requires a minimum runtime version of `2.1`**.
+          type: array
+          items:
+            $ref: '#/components/schemas/AIGatewayModalCostList'
+          nullable: true
+          x-min-runtime-version: '2.1'
+          x-speakeasy-param-computed: false
+        cache_read_cost_list:
+          description: |-
+            Per-modality override of `cache_read_cost`, in cost per 1M cache-read prompt tokens. Set it for models that price each modality separately.
+
+            **Requires a minimum runtime version of `2.1`**.
+          type: array
+          items:
+            $ref: '#/components/schemas/AIGatewayModalCostList'
+          nullable: true
+          x-min-runtime-version: '2.1'
+          x-speakeasy-param-computed: false
+        cache_write_cost_list:
+          description: Per-cache-TTL cache-write pricing; overrides cache_write_cost per TTL. Configure this when the upstream provider charges differently for different cache TTLs.
+          type: array
+          items:
+            $ref: '#/components/schemas/AIGatewayCacheWriteCost'
+          x-speakeasy-param-computed: true
+        context_window_factor:
+          description: 'Above an input-token threshold, scale input and output pricing by the corresponding factor.'
+          type: array
+          items:
+            $ref: '#/components/schemas/AIGatewayContextWindowFactor'
+          x-speakeasy-param-computed: true
+        service_tier_factor:
+          description: Multiplier applied to the whole request for a service tier. The default factor is 1.0 when no tier matches.
+          type: array
+          items:
+            $ref: '#/components/schemas/AIGatewayServiceTierFactor'
+          x-speakeasy-param-computed: true
+        temperature:
+          description: Controls randomness in the model output. Higher values produce more varied responses.
+          type: number
+          maximum: 5
+          minimum: 0
+          x-speakeasy-param-computed: false
+        top_k:
+          description: Limits the number of highest-probability tokens considered during generation.
+          type: integer
+          maximum: 500
+          minimum: 0
+          x-speakeasy-param-computed: false
+        top_p:
+          description: Nucleus sampling probability mass. Tokens with cumulative probability up to top_p are considered.
+          type: number
+          maximum: 1
+          minimum: 0
+          x-speakeasy-param-computed: false
+        upstream_url:
+          description: The upstream URL for the model endpoint.
+          type: string
+          format: uri
+          x-speakeasy-param-computed: false
+        upstream_base_url:
+          description: |-
+            Base URL used instead of the provider's default upstream endpoint, for regional or private endpoints. It overrides only the scheme, host, and base path; the gateway appends the path of each capability the target serves, so a single target can serve several capabilities from the same base. Mutually exclusive with `upstream_url`, which replaces the full URL. Providers without a default upstream URL ignore it.
+
+            **Requires a minimum runtime version of `2.4`**.
+          type: string
+          format: uri
+          x-min-runtime-version: '2.4'
+          x-speakeasy-param-computed: false
+        type:
+          type: string
+          const: fireworks
+      required:
+        - type
+      x-min-runtime-version: '2.4'
+      x-speakeasy-param-computed: false
     AIGatewayTargetGeminiConfig:
       description: Google Gemini-specific configuration for a model.
       type: object
@@ -55028,6 +54862,15 @@ components:
           description: The upstream URL for the model endpoint.
           type: string
           format: uri
+          x-speakeasy-param-computed: false
+        upstream_base_url:
+          description: |-
+            Base URL used instead of the provider's default upstream endpoint, for regional or private endpoints. It overrides only the scheme, host, and base path; the gateway appends the path of each capability the target serves, so a single target can serve several capabilities from the same base. Mutually exclusive with `upstream_url`, which replaces the full URL. Providers without a default upstream URL ignore it.
+
+            **Requires a minimum runtime version of `2.4`**.
+          type: string
+          format: uri
+          x-min-runtime-version: '2.4'
           x-speakeasy-param-computed: false
         type:
           type: string
@@ -55147,6 +54990,15 @@ components:
           description: The upstream URL for the model endpoint.
           type: string
           format: uri
+          x-speakeasy-param-computed: false
+        upstream_base_url:
+          description: |-
+            Base URL used instead of the provider's default upstream endpoint, for regional or private endpoints. It overrides only the scheme, host, and base path; the gateway appends the path of each capability the target serves, so a single target can serve several capabilities from the same base. Mutually exclusive with `upstream_url`, which replaces the full URL. Providers without a default upstream URL ignore it.
+
+            **Requires a minimum runtime version of `2.4`**.
+          type: string
+          format: uri
+          x-min-runtime-version: '2.4'
           x-speakeasy-param-computed: false
         type:
           type: string
@@ -55272,6 +55124,15 @@ components:
           description: The upstream URL for the model endpoint.
           type: string
           format: uri
+          x-speakeasy-param-computed: false
+        upstream_base_url:
+          description: |-
+            Base URL used instead of the provider's default upstream endpoint, for regional or private endpoints. It overrides only the scheme, host, and base path; the gateway appends the path of each capability the target serves, so a single target can serve several capabilities from the same base. Mutually exclusive with `upstream_url`, which replaces the full URL. Providers without a default upstream URL ignore it.
+
+            **Requires a minimum runtime version of `2.4`**.
+          type: string
+          format: uri
+          x-min-runtime-version: '2.4'
           x-speakeasy-param-computed: false
         type:
           type: string
@@ -55402,6 +55263,15 @@ components:
           format: uri
           minLength: 1
           x-speakeasy-param-computed: false
+        upstream_base_url:
+          description: |-
+            Base URL used instead of the provider's default upstream endpoint, for regional or private endpoints. It overrides only the scheme, host, and base path; the gateway appends the path of each capability the target serves, so a single target can serve several capabilities from the same base. Mutually exclusive with `upstream_url`, which replaces the full URL. Providers without a default upstream URL ignore it.
+
+            **Requires a minimum runtime version of `2.4`**.
+          type: string
+          format: uri
+          x-min-runtime-version: '2.4'
+          x-speakeasy-param-computed: false
         type:
           type: string
           const: llama2
@@ -55418,6 +55288,144 @@ components:
         - type
         - format
         - upstream_url
+    AIGatewayTargetMetaConfig:
+      description: |-
+        Meta-specific configuration for a model served by Meta's hosted Model API. Requests are
+        sent to `https://api.meta.ai/v1` by default, and the target `name` is the Meta model ID
+        (for example, `muse-spark-1.3`). Model IDs are passed through as-is, including
+        `-contributor` variants, which permit Meta to train on submitted prompts; choose them
+        deliberately. Use the `openai` format for the Chat Completions and Responses APIs and the
+        `anthropic` format for the Messages API. Self-hosted open-weight models (such as Muse Glimmer)
+        should use the `ollama` provider, or the `openai` provider with `upstream_url` set on the
+        target (or the `vllm` provider); the `llama2` provider is deprecated.
+
+        **Requires a minimum runtime version of `2.4`**.
+      type: object
+      properties:
+        embeddings_dimensions:
+          description: The number of dimensions for embedding outputs.
+          type: integer
+          exclusiveMinimum: true
+          maximum: 2147483646
+          minimum: 0
+          x-speakeasy-param-computed: false
+        max_tokens:
+          description: The maximum number of tokens to generate in the response.
+          type: integer
+          maximum: 2147483646
+          minimum: 0
+          x-speakeasy-param-computed: false
+        input_cost:
+          description: Cost per 1M input tokens for billing and cost tracking.
+          type: number
+          exclusiveMinimum: true
+          minimum: 0
+          x-speakeasy-param-computed: false
+        output_cost:
+          description: Cost per 1M output tokens for billing and cost tracking.
+          type: number
+          minimum: 0
+          x-speakeasy-param-computed: false
+        cache_read_cost:
+          description: Cost per 1M cache-read (cached) prompt tokens for billing and cost tracking.
+          type: number
+          minimum: 0
+          x-speakeasy-param-computed: false
+        cache_write_cost:
+          description: Cost per 1M cache-write prompt tokens for billing and cost tracking.
+          type: number
+          minimum: 0
+          x-speakeasy-param-computed: false
+        input_cost_list:
+          description: |-
+            Per-modality override of `input_cost`, in cost per 1M prompt tokens. Set it for models that price each modality separately.
+
+            **Requires a minimum runtime version of `2.1`**.
+          type: array
+          items:
+            $ref: '#/components/schemas/AIGatewayModalCostList'
+          nullable: true
+          x-min-runtime-version: '2.1'
+          x-speakeasy-param-computed: false
+        output_cost_list:
+          description: |-
+            Per-modality override of `output_cost`, in cost per 1M output tokens. Set it for models that price each modality separately.
+
+            **Requires a minimum runtime version of `2.1`**.
+          type: array
+          items:
+            $ref: '#/components/schemas/AIGatewayModalCostList'
+          nullable: true
+          x-min-runtime-version: '2.1'
+          x-speakeasy-param-computed: false
+        cache_read_cost_list:
+          description: |-
+            Per-modality override of `cache_read_cost`, in cost per 1M cache-read prompt tokens. Set it for models that price each modality separately.
+
+            **Requires a minimum runtime version of `2.1`**.
+          type: array
+          items:
+            $ref: '#/components/schemas/AIGatewayModalCostList'
+          nullable: true
+          x-min-runtime-version: '2.1'
+          x-speakeasy-param-computed: false
+        cache_write_cost_list:
+          description: Per-cache-TTL cache-write pricing; overrides cache_write_cost per TTL. Configure this when the upstream provider charges differently for different cache TTLs.
+          type: array
+          items:
+            $ref: '#/components/schemas/AIGatewayCacheWriteCost'
+          x-speakeasy-param-computed: true
+        context_window_factor:
+          description: 'Above an input-token threshold, scale input and output pricing by the corresponding factor.'
+          type: array
+          items:
+            $ref: '#/components/schemas/AIGatewayContextWindowFactor'
+          x-speakeasy-param-computed: true
+        service_tier_factor:
+          description: Multiplier applied to the whole request for a service tier. The default factor is 1.0 when no tier matches.
+          type: array
+          items:
+            $ref: '#/components/schemas/AIGatewayServiceTierFactor'
+          x-speakeasy-param-computed: true
+        temperature:
+          description: Controls randomness in the model output. Higher values produce more varied responses.
+          type: number
+          maximum: 5
+          minimum: 0
+          x-speakeasy-param-computed: false
+        top_k:
+          description: Limits the number of highest-probability tokens considered during generation.
+          type: integer
+          maximum: 500
+          minimum: 0
+          x-speakeasy-param-computed: false
+        top_p:
+          description: Nucleus sampling probability mass. Tokens with cumulative probability up to top_p are considered.
+          type: number
+          maximum: 1
+          minimum: 0
+          x-speakeasy-param-computed: false
+        upstream_url:
+          description: The upstream URL for the model endpoint.
+          type: string
+          format: uri
+          x-speakeasy-param-computed: false
+        upstream_base_url:
+          description: |-
+            Base URL used instead of the provider's default upstream endpoint, for regional or private endpoints. It overrides only the scheme, host, and base path; the gateway appends the path of each capability the target serves, so a single target can serve several capabilities from the same base. Mutually exclusive with `upstream_url`, which replaces the full URL. Providers without a default upstream URL ignore it.
+
+            **Requires a minimum runtime version of `2.4`**.
+          type: string
+          format: uri
+          x-min-runtime-version: '2.4'
+          x-speakeasy-param-computed: false
+        type:
+          type: string
+          const: meta
+      required:
+        - type
+      x-min-runtime-version: '2.4'
+      x-speakeasy-param-computed: false
     AIGatewayTargetMistralConfig:
       description: Mistral-specific configuration for a model.
       type: object
@@ -55529,6 +55537,15 @@ components:
           description: The upstream URL for the model endpoint.
           type: string
           format: uri
+          x-speakeasy-param-computed: false
+        upstream_base_url:
+          description: |-
+            Base URL used instead of the provider's default upstream endpoint, for regional or private endpoints. It overrides only the scheme, host, and base path; the gateway appends the path of each capability the target serves, so a single target can serve several capabilities from the same base. Mutually exclusive with `upstream_url`, which replaces the full URL. Providers without a default upstream URL ignore it.
+
+            **Requires a minimum runtime version of `2.4`**.
+          type: string
+          format: uri
+          x-min-runtime-version: '2.4'
           x-speakeasy-param-computed: false
         type:
           type: string
@@ -55655,6 +55672,15 @@ components:
           type: string
           format: uri
           x-speakeasy-param-computed: false
+        upstream_base_url:
+          description: |-
+            Base URL used instead of the provider's default upstream endpoint, for regional or private endpoints. It overrides only the scheme, host, and base path; the gateway appends the path of each capability the target serves, so a single target can serve several capabilities from the same base. Mutually exclusive with `upstream_url`, which replaces the full URL. Providers without a default upstream URL ignore it.
+
+            **Requires a minimum runtime version of `2.4`**.
+          type: string
+          format: uri
+          x-min-runtime-version: '2.4'
+          x-speakeasy-param-computed: false
         type:
           type: string
           const: ollama
@@ -55772,6 +55798,15 @@ components:
           type: string
           format: uri
           x-speakeasy-param-computed: false
+        upstream_base_url:
+          description: |-
+            Base URL used instead of the provider's default upstream endpoint, for regional or private endpoints. It overrides only the scheme, host, and base path; the gateway appends the path of each capability the target serves, so a single target can serve several capabilities from the same base. Mutually exclusive with `upstream_url`, which replaces the full URL. Providers without a default upstream URL ignore it.
+
+            **Requires a minimum runtime version of `2.4`**.
+          type: string
+          format: uri
+          x-min-runtime-version: '2.4'
+          x-speakeasy-param-computed: false
         type:
           type: string
           const: openai
@@ -55888,6 +55923,15 @@ components:
           description: The upstream URL for the model endpoint.
           type: string
           format: uri
+          x-speakeasy-param-computed: false
+        upstream_base_url:
+          description: |-
+            Base URL used instead of the provider's default upstream endpoint, for regional or private endpoints. It overrides only the scheme, host, and base path; the gateway appends the path of each capability the target serves, so a single target can serve several capabilities from the same base. Mutually exclusive with `upstream_url`, which replaces the full URL. Providers without a default upstream URL ignore it.
+
+            **Requires a minimum runtime version of `2.4`**.
+          type: string
+          format: uri
+          x-min-runtime-version: '2.4'
           x-speakeasy-param-computed: false
         type:
           type: string
@@ -56007,6 +56051,15 @@ components:
           format: uri
           minLength: 1
           x-speakeasy-param-computed: false
+        upstream_base_url:
+          description: |-
+            Base URL used instead of the provider's default upstream endpoint, for regional or private endpoints. It overrides only the scheme, host, and base path; the gateway appends the path of each capability the target serves, so a single target can serve several capabilities from the same base. Mutually exclusive with `upstream_url`, which replaces the full URL. Providers without a default upstream URL ignore it.
+
+            **Requires a minimum runtime version of `2.4`**.
+          type: string
+          format: uri
+          x-min-runtime-version: '2.4'
+          x-speakeasy-param-computed: false
         type:
           type: string
           const: vllm
@@ -56125,6 +56178,15 @@ components:
           type: string
           format: uri
           x-speakeasy-param-computed: false
+        upstream_base_url:
+          description: |-
+            Base URL used instead of the provider's default upstream endpoint, for regional or private endpoints. It overrides only the scheme, host, and base path; the gateway appends the path of each capability the target serves, so a single target can serve several capabilities from the same base. Mutually exclusive with `upstream_url`, which replaces the full URL. Providers without a default upstream URL ignore it.
+
+            **Requires a minimum runtime version of `2.4`**.
+          type: string
+          format: uri
+          x-min-runtime-version: '2.4'
+          x-speakeasy-param-computed: false
         type:
           type: string
           const: xai
@@ -56242,6 +56304,15 @@ components:
           type: string
           format: uri
           x-speakeasy-param-computed: false
+        upstream_base_url:
+          description: |-
+            Base URL used instead of the provider's default upstream endpoint, for regional or private endpoints. It overrides only the scheme, host, and base path; the gateway appends the path of each capability the target serves, so a single target can serve several capabilities from the same base. Mutually exclusive with `upstream_url`, which replaces the full URL. Providers without a default upstream URL ignore it.
+
+            **Requires a minimum runtime version of `2.4`**.
+          type: string
+          format: uri
+          x-min-runtime-version: '2.4'
+          x-speakeasy-param-computed: false
         type:
           type: string
           const: sagemaker
@@ -56295,6 +56366,140 @@ components:
       required:
         - type
       x-terraform-no-default-null: true
+    AIGatewayTargetTogetheraiConfig:
+      description: |-
+        Together AI-specific configuration for a model. Together AI is fully OpenAI-compatible:
+        requests are sent to `https://api.together.xyz/v1` by default using the `openai` format,
+        and the target `name` is the Together model ID, passed through as-is (for example,
+        `meta-llama/Llama-3.3-70B-Instruct-Turbo`). Override the base URL with `upstream_url`.
+
+        **Requires a minimum runtime version of `2.4`**.
+      type: object
+      properties:
+        embeddings_dimensions:
+          description: The number of dimensions for embedding outputs.
+          type: integer
+          exclusiveMinimum: true
+          maximum: 2147483646
+          minimum: 0
+          x-speakeasy-param-computed: false
+        max_tokens:
+          description: The maximum number of tokens to generate in the response.
+          type: integer
+          maximum: 2147483646
+          minimum: 0
+          x-speakeasy-param-computed: false
+        input_cost:
+          description: Cost per 1M input tokens for billing and cost tracking.
+          type: number
+          exclusiveMinimum: true
+          minimum: 0
+          x-speakeasy-param-computed: false
+        output_cost:
+          description: Cost per 1M output tokens for billing and cost tracking.
+          type: number
+          minimum: 0
+          x-speakeasy-param-computed: false
+        cache_read_cost:
+          description: Cost per 1M cache-read (cached) prompt tokens for billing and cost tracking.
+          type: number
+          minimum: 0
+          x-speakeasy-param-computed: false
+        cache_write_cost:
+          description: Cost per 1M cache-write prompt tokens for billing and cost tracking.
+          type: number
+          minimum: 0
+          x-speakeasy-param-computed: false
+        input_cost_list:
+          description: |-
+            Per-modality override of `input_cost`, in cost per 1M prompt tokens. Set it for models that price each modality separately.
+
+            **Requires a minimum runtime version of `2.1`**.
+          type: array
+          items:
+            $ref: '#/components/schemas/AIGatewayModalCostList'
+          nullable: true
+          x-min-runtime-version: '2.1'
+          x-speakeasy-param-computed: false
+        output_cost_list:
+          description: |-
+            Per-modality override of `output_cost`, in cost per 1M output tokens. Set it for models that price each modality separately.
+
+            **Requires a minimum runtime version of `2.1`**.
+          type: array
+          items:
+            $ref: '#/components/schemas/AIGatewayModalCostList'
+          nullable: true
+          x-min-runtime-version: '2.1'
+          x-speakeasy-param-computed: false
+        cache_read_cost_list:
+          description: |-
+            Per-modality override of `cache_read_cost`, in cost per 1M cache-read prompt tokens. Set it for models that price each modality separately.
+
+            **Requires a minimum runtime version of `2.1`**.
+          type: array
+          items:
+            $ref: '#/components/schemas/AIGatewayModalCostList'
+          nullable: true
+          x-min-runtime-version: '2.1'
+          x-speakeasy-param-computed: false
+        cache_write_cost_list:
+          description: Per-cache-TTL cache-write pricing; overrides cache_write_cost per TTL. Configure this when the upstream provider charges differently for different cache TTLs.
+          type: array
+          items:
+            $ref: '#/components/schemas/AIGatewayCacheWriteCost'
+          x-speakeasy-param-computed: true
+        context_window_factor:
+          description: 'Above an input-token threshold, scale input and output pricing by the corresponding factor.'
+          type: array
+          items:
+            $ref: '#/components/schemas/AIGatewayContextWindowFactor'
+          x-speakeasy-param-computed: true
+        service_tier_factor:
+          description: Multiplier applied to the whole request for a service tier. The default factor is 1.0 when no tier matches.
+          type: array
+          items:
+            $ref: '#/components/schemas/AIGatewayServiceTierFactor'
+          x-speakeasy-param-computed: true
+        temperature:
+          description: Controls randomness in the model output. Higher values produce more varied responses.
+          type: number
+          maximum: 5
+          minimum: 0
+          x-speakeasy-param-computed: false
+        top_k:
+          description: Limits the number of highest-probability tokens considered during generation.
+          type: integer
+          maximum: 500
+          minimum: 0
+          x-speakeasy-param-computed: false
+        top_p:
+          description: Nucleus sampling probability mass. Tokens with cumulative probability up to top_p are considered.
+          type: number
+          maximum: 1
+          minimum: 0
+          x-speakeasy-param-computed: false
+        upstream_url:
+          description: The upstream URL for the model endpoint.
+          type: string
+          format: uri
+          x-speakeasy-param-computed: false
+        upstream_base_url:
+          description: |-
+            Base URL used instead of the provider's default upstream endpoint, for regional or private endpoints. It overrides only the scheme, host, and base path; the gateway appends the path of each capability the target serves, so a single target can serve several capabilities from the same base. Mutually exclusive with `upstream_url`, which replaces the full URL. Providers without a default upstream URL ignore it.
+
+            **Requires a minimum runtime version of `2.4`**.
+          type: string
+          format: uri
+          x-min-runtime-version: '2.4'
+          x-speakeasy-param-computed: false
+        type:
+          type: string
+          const: togetherai
+      required:
+        - type
+      x-min-runtime-version: '2.4'
+      x-speakeasy-param-computed: false
     AIGatewayTargetTypesafeConfig:
       description: |-
         Typesafe-specific configuration for a model.
@@ -56320,6 +56525,15 @@ components:
           description: The upstream URL for the model endpoint.
           type: string
           format: uri
+          x-speakeasy-param-computed: false
+        upstream_base_url:
+          description: |-
+            Base URL used instead of the default Typesafe endpoint. The gateway appends the forwarded request path to this base URL. Mutually exclusive with `upstream_url`.
+
+            **Requires a minimum runtime version of `2.4`**.
+          type: string
+          format: uri
+          x-min-runtime-version: '2.4'
           x-speakeasy-param-computed: false
       required:
         - type
@@ -59301,9 +59515,50 @@ components:
               type: string
               format: uri
               example: 'https://booking-agent.internal.kongair.com'
-              default: null
               minLength: 1
               nullable: true
+              x-speakeasy-param-computed: false
+              x-terraform-no-default-null: true
+            targets:
+              description: |-
+                List of targets the upstream load balances requests across.
+                Replaces `url`: set exactly one of `url` or `targets`.
+
+                **Requires a minimum runtime version of `2.4`**.
+              type: array
+              items:
+                $ref: '#/components/schemas/AIGatewayUpstreamTarget'
+              minItems: 1
+              nullable: true
+              x-min-runtime-version: '2.4'
+              x-speakeasy-param-computed: false
+            balancer:
+              description: |-
+                Load balancing configuration for `targets`. Only valid with `targets`.
+
+                **Requires a minimum runtime version of `2.4`**.
+              allOf:
+                - $ref: '#/components/schemas/AIGatewayUpstreamBalancerConfig'
+              x-min-runtime-version: '2.4'
+              x-speakeasy-param-computed: false
+            protocol:
+              description: |-
+                The protocol used to reach the `targets`. Only valid with `targets`. If unset, the gateway uses `https`.
+
+                **Requires a minimum runtime version of `2.4`**.
+              allOf:
+                - $ref: '#/components/schemas/AIGatewayUpstreamProtocol'
+              x-min-runtime-version: '2.4'
+              x-speakeasy-param-computed: false
+            path:
+              description: |-
+                The path prefix of requests sent to the `targets`. Only valid with `targets`.
+
+                **Requires a minimum runtime version of `2.4`**.
+              type: string
+              example: /a2a
+              pattern: ^/
+              x-min-runtime-version: '2.4'
               x-speakeasy-param-computed: false
             upstream:
               $ref: '#/components/schemas/AIGatewayUpstreamConfig'
@@ -59418,9 +59673,50 @@ components:
               type: string
               format: uri
               example: 'https://booking-agent.internal.kongair.com'
-              default: null
               minLength: 1
               nullable: true
+              x-speakeasy-param-computed: false
+              x-terraform-no-default-null: true
+            targets:
+              description: |-
+                List of targets the upstream load balances requests across.
+                Replaces `url`: set exactly one of `url` or `targets`.
+
+                **Requires a minimum runtime version of `2.4`**.
+              type: array
+              items:
+                $ref: '#/components/schemas/AIGatewayUpstreamTarget'
+              minItems: 1
+              nullable: true
+              x-min-runtime-version: '2.4'
+              x-speakeasy-param-computed: false
+            balancer:
+              description: |-
+                Load balancing configuration for `targets`. Only valid with `targets`.
+
+                **Requires a minimum runtime version of `2.4`**.
+              allOf:
+                - $ref: '#/components/schemas/AIGatewayUpstreamBalancerConfig'
+              x-min-runtime-version: '2.4'
+              x-speakeasy-param-computed: false
+            protocol:
+              description: |-
+                The protocol used to reach the `targets`. Only valid with `targets`. If unset, the gateway uses `https`.
+
+                **Requires a minimum runtime version of `2.4`**.
+              allOf:
+                - $ref: '#/components/schemas/AIGatewayUpstreamProtocol'
+              x-min-runtime-version: '2.4'
+              x-speakeasy-param-computed: false
+            path:
+              description: |-
+                The path prefix of requests sent to the `targets`. Only valid with `targets`.
+
+                **Requires a minimum runtime version of `2.4`**.
+              type: string
+              example: /a2a
+              pattern: ^/
+              x-min-runtime-version: '2.4'
               x-speakeasy-param-computed: false
             upstream:
               $ref: '#/components/schemas/AIGatewayUpstreamConfig'
@@ -59535,9 +59831,50 @@ components:
               type: string
               format: uri
               example: 'https://booking-agent.internal.kongair.com'
-              default: null
               minLength: 1
               nullable: true
+              x-speakeasy-param-computed: false
+              x-terraform-no-default-null: true
+            targets:
+              description: |-
+                List of targets the upstream load balances requests across.
+                Replaces `url`: set exactly one of `url` or `targets`.
+
+                **Requires a minimum runtime version of `2.4`**.
+              type: array
+              items:
+                $ref: '#/components/schemas/AIGatewayUpstreamTarget'
+              minItems: 1
+              nullable: true
+              x-min-runtime-version: '2.4'
+              x-speakeasy-param-computed: false
+            balancer:
+              description: |-
+                Load balancing configuration for `targets`. Only valid with `targets`.
+
+                **Requires a minimum runtime version of `2.4`**.
+              allOf:
+                - $ref: '#/components/schemas/AIGatewayUpstreamBalancerConfig'
+              x-min-runtime-version: '2.4'
+              x-speakeasy-param-computed: false
+            protocol:
+              description: |-
+                The protocol used to reach the `targets`. Only valid with `targets`. If unset, the gateway uses `https`.
+
+                **Requires a minimum runtime version of `2.4`**.
+              allOf:
+                - $ref: '#/components/schemas/AIGatewayUpstreamProtocol'
+              x-min-runtime-version: '2.4'
+              x-speakeasy-param-computed: false
+            path:
+              description: |-
+                The path prefix of requests sent to the `targets`. Only valid with `targets`.
+
+                **Requires a minimum runtime version of `2.4`**.
+              type: string
+              example: /a2a
+              pattern: ^/
+              x-min-runtime-version: '2.4'
               x-speakeasy-param-computed: false
             upstream:
               $ref: '#/components/schemas/AIGatewayUpstreamConfig'
@@ -60046,6 +60383,48 @@ components:
               example: 'https://mcp.internal.kongair.com'
               minLength: 1
               nullable: true
+              x-speakeasy-param-computed: false
+              x-terraform-no-default-null: true
+            targets:
+              description: |-
+                List of targets the upstream load balances requests across.
+                Replaces `url`: set exactly one of `url` or `targets`.
+
+                **Requires a minimum runtime version of `2.4`**.
+              type: array
+              items:
+                $ref: '#/components/schemas/AIGatewayUpstreamTarget'
+              minItems: 1
+              nullable: true
+              x-min-runtime-version: '2.4'
+              x-speakeasy-param-computed: false
+            balancer:
+              description: |-
+                Load balancing configuration for `targets`. Only valid with `targets`.
+
+                **Requires a minimum runtime version of `2.4`**.
+              allOf:
+                - $ref: '#/components/schemas/AIGatewayUpstreamBalancerConfig'
+              x-min-runtime-version: '2.4'
+              x-speakeasy-param-computed: false
+            protocol:
+              description: |-
+                The protocol used to reach the `targets`. Only valid with `targets`. If unset, the gateway uses `https`.
+
+                **Requires a minimum runtime version of `2.4`**.
+              allOf:
+                - $ref: '#/components/schemas/AIGatewayUpstreamProtocol'
+              x-min-runtime-version: '2.4'
+              x-speakeasy-param-computed: false
+            path:
+              description: |-
+                The path prefix of requests sent to the `targets`. Only valid with `targets`.
+
+                **Requires a minimum runtime version of `2.4`**.
+              type: string
+              example: /mcp
+              pattern: ^/
+              x-min-runtime-version: '2.4'
               x-speakeasy-param-computed: false
             certificates:
               description: |
@@ -61426,9 +61805,50 @@ components:
           type: string
           format: uri
           example: 'https://mcp.internal.kongair.com'
-          default: null
           minLength: 1
           nullable: true
+          x-speakeasy-param-computed: false
+          x-terraform-no-default-null: true
+        targets:
+          description: |-
+            List of targets the upstream load balances requests across.
+            Replaces `url`: set exactly one of `url` or `targets`.
+
+            **Requires a minimum runtime version of `2.4`**.
+          type: array
+          items:
+            $ref: '#/components/schemas/AIGatewayUpstreamTarget'
+          minItems: 1
+          nullable: true
+          x-min-runtime-version: '2.4'
+          x-speakeasy-param-computed: false
+        balancer:
+          description: |-
+            Load balancing configuration for `targets`. Only valid with `targets`.
+
+            **Requires a minimum runtime version of `2.4`**.
+          allOf:
+            - $ref: '#/components/schemas/AIGatewayUpstreamBalancerConfig'
+          x-min-runtime-version: '2.4'
+          x-speakeasy-param-computed: false
+        protocol:
+          description: |-
+            The protocol used to reach the `targets`. Only valid with `targets`. If unset, the gateway uses `https`.
+
+            **Requires a minimum runtime version of `2.4`**.
+          allOf:
+            - $ref: '#/components/schemas/AIGatewayUpstreamProtocol'
+          x-min-runtime-version: '2.4'
+          x-speakeasy-param-computed: false
+        path:
+          description: |-
+            The path prefix of requests sent to the `targets`. Only valid with `targets`.
+
+            **Requires a minimum runtime version of `2.4`**.
+          type: string
+          example: /mcp
+          pattern: ^/
+          x-min-runtime-version: '2.4'
           x-speakeasy-param-computed: false
         upstream:
           $ref: '#/components/schemas/AIGatewayMCPServerUpstreamConfig'
@@ -61561,9 +61981,50 @@ components:
           type: string
           format: uri
           example: 'https://mcp.internal.kongair.com'
-          default: null
           minLength: 1
           nullable: true
+          x-speakeasy-param-computed: false
+          x-terraform-no-default-null: true
+        targets:
+          description: |-
+            List of targets the upstream load balances requests across.
+            Replaces `url`: set exactly one of `url` or `targets`.
+
+            **Requires a minimum runtime version of `2.4`**.
+          type: array
+          items:
+            $ref: '#/components/schemas/AIGatewayUpstreamTarget'
+          minItems: 1
+          nullable: true
+          x-min-runtime-version: '2.4'
+          x-speakeasy-param-computed: false
+        balancer:
+          description: |-
+            Load balancing configuration for `targets`. Only valid with `targets`.
+
+            **Requires a minimum runtime version of `2.4`**.
+          allOf:
+            - $ref: '#/components/schemas/AIGatewayUpstreamBalancerConfig'
+          x-min-runtime-version: '2.4'
+          x-speakeasy-param-computed: false
+        protocol:
+          description: |-
+            The protocol used to reach the `targets`. Only valid with `targets`. If unset, the gateway uses `https`.
+
+            **Requires a minimum runtime version of `2.4`**.
+          allOf:
+            - $ref: '#/components/schemas/AIGatewayUpstreamProtocol'
+          x-min-runtime-version: '2.4'
+          x-speakeasy-param-computed: false
+        path:
+          description: |-
+            The path prefix of requests sent to the `targets`. Only valid with `targets`.
+
+            **Requires a minimum runtime version of `2.4`**.
+          type: string
+          example: /mcp
+          pattern: ^/
+          x-min-runtime-version: '2.4'
           x-speakeasy-param-computed: false
         certificates:
           description: |
@@ -61643,9 +62104,50 @@ components:
           type: string
           format: uri
           example: 'https://mcp.internal.kongair.com'
-          default: null
           minLength: 1
           nullable: true
+          x-speakeasy-param-computed: false
+          x-terraform-no-default-null: true
+        targets:
+          description: |-
+            List of targets the upstream load balances requests across.
+            Replaces `url`: set exactly one of `url` or `targets`.
+
+            **Requires a minimum runtime version of `2.4`**.
+          type: array
+          items:
+            $ref: '#/components/schemas/AIGatewayUpstreamTarget'
+          minItems: 1
+          nullable: true
+          x-min-runtime-version: '2.4'
+          x-speakeasy-param-computed: false
+        balancer:
+          description: |-
+            Load balancing configuration for `targets`. Only valid with `targets`.
+
+            **Requires a minimum runtime version of `2.4`**.
+          allOf:
+            - $ref: '#/components/schemas/AIGatewayUpstreamBalancerConfig'
+          x-min-runtime-version: '2.4'
+          x-speakeasy-param-computed: false
+        protocol:
+          description: |-
+            The protocol used to reach the `targets`. Only valid with `targets`. If unset, the gateway uses `https`.
+
+            **Requires a minimum runtime version of `2.4`**.
+          allOf:
+            - $ref: '#/components/schemas/AIGatewayUpstreamProtocol'
+          x-min-runtime-version: '2.4'
+          x-speakeasy-param-computed: false
+        path:
+          description: |-
+            The path prefix of requests sent to the `targets`. Only valid with `targets`.
+
+            **Requires a minimum runtime version of `2.4`**.
+          type: string
+          example: /mcp
+          pattern: ^/
+          x-min-runtime-version: '2.4'
           x-speakeasy-param-computed: false
         certificates:
           description: |
@@ -62124,6 +62626,48 @@ components:
               example: 'https://mcp.internal.kongair.com'
               minLength: 1
               nullable: true
+              x-speakeasy-param-computed: false
+              x-terraform-no-default-null: true
+            targets:
+              description: |-
+                List of targets the upstream load balances requests across.
+                Replaces `url`: set exactly one of `url` or `targets`.
+
+                **Requires a minimum runtime version of `2.4`**.
+              type: array
+              items:
+                $ref: '#/components/schemas/AIGatewayUpstreamTarget'
+              minItems: 1
+              nullable: true
+              x-min-runtime-version: '2.4'
+              x-speakeasy-param-computed: false
+            balancer:
+              description: |-
+                Load balancing configuration for `targets`. Only valid with `targets`.
+
+                **Requires a minimum runtime version of `2.4`**.
+              allOf:
+                - $ref: '#/components/schemas/AIGatewayUpstreamBalancerConfig'
+              x-min-runtime-version: '2.4'
+              x-speakeasy-param-computed: false
+            protocol:
+              description: |-
+                The protocol used to reach the `targets`. Only valid with `targets`. If unset, the gateway uses `https`.
+
+                **Requires a minimum runtime version of `2.4`**.
+              allOf:
+                - $ref: '#/components/schemas/AIGatewayUpstreamProtocol'
+              x-min-runtime-version: '2.4'
+              x-speakeasy-param-computed: false
+            path:
+              description: |-
+                The path prefix of requests sent to the `targets`. Only valid with `targets`.
+
+                **Requires a minimum runtime version of `2.4`**.
+              type: string
+              example: /mcp
+              pattern: ^/
+              x-min-runtime-version: '2.4'
               x-speakeasy-param-computed: false
             certificates:
               description: |
@@ -62665,7 +63209,23 @@ components:
         managed_by:
           $ref: '#/components/schemas/ManagedBy'
         datastores:
-          $ref: '#/components/schemas/AIGatewayTokenVaultDatastores'
+          description: |-
+            The Datastores this auth strategy references. At most one datastore of each supported type
+            can be specified (`token-vault` or `redis-ee`). A `token-vault` Datastore holds the credential
+            storage and is required when `token_vault` is set.
+
+            **Requires a minimum runtime version of `2.3`**.
+          type: array
+          items:
+            $ref: '#/components/schemas/AIGatewayDatastoreRef'
+          example:
+            - name: vault-konnect-prod
+            - name: shared-redis
+          maxItems: 2
+          minItems: 1
+          nullable: true
+          x-min-runtime-version: '2.3'
+          x-speakeasy-param-computed: false
         type:
           type: string
           const: key-auth
@@ -62755,6 +63315,24 @@ components:
               description: 'A boolean value that indicates whether the plugin should run (and try to authenticate) on `OPTIONS` preflight requests. If set to `false`, then `OPTIONS` requests are always allowed.'
               type: boolean
               default: true
+            principals_cache:
+              description: |-
+                Shared Redis cache for Kong Identity principal lookups.
+
+                **Requires a minimum runtime version of `2.4`**.
+              type: object
+              additionalProperties: false
+              properties:
+                pepper:
+                  description: |
+                    The secret key for the HMAC-SHA256 that names the entries in the shared principal cache.
+                  type: string
+                  nullable: true
+                  writeOnly: true
+                  x-encrypted: true
+                  x-speakeasy-param-computed: false
+              x-min-runtime-version: '2.4'
+              x-speakeasy-param-computed: false
           x-speakeasy-param-computed: true
           x-terraform-no-default-null: true
       required:
@@ -62782,7 +63360,23 @@ components:
         managed_by:
           $ref: '#/components/schemas/ManagedBy'
         datastores:
-          $ref: '#/components/schemas/AIGatewayTokenVaultDatastores'
+          description: |-
+            The Datastores this auth strategy references. At most one datastore of each supported type
+            can be specified (`token-vault` or `redis-ee`). A `token-vault` Datastore holds the credential
+            storage and is required when `token_vault` is set.
+
+            **Requires a minimum runtime version of `2.3`**.
+          type: array
+          items:
+            $ref: '#/components/schemas/AIGatewayDatastoreRef'
+          example:
+            - name: vault-konnect-prod
+            - name: shared-redis
+          maxItems: 2
+          minItems: 1
+          nullable: true
+          x-min-runtime-version: '2.3'
+          x-speakeasy-param-computed: false
         type:
           type: string
           const: openid-connect
@@ -65322,6 +65916,24 @@ components:
               default:
                 - sub
               x-speakeasy-param-computed: true
+            principals_cache:
+              description: |-
+                Shared Redis cache for Kong Identity principal lookups.
+
+                **Requires a minimum runtime version of `2.4`**.
+              type: object
+              additionalProperties: false
+              properties:
+                pepper:
+                  description: |
+                    The secret key for the HMAC-SHA256 that names the entries in the shared principal cache.
+                  type: string
+                  nullable: true
+                  writeOnly: true
+                  x-encrypted: true
+                  x-speakeasy-param-computed: false
+              x-min-runtime-version: '2.4'
+              x-speakeasy-param-computed: false
           required:
             - issuer
             - cache_tokens_salt
@@ -65626,6 +66238,49 @@ components:
         - display_name
         - name
         - config
+    AIGatewayModelProviderFireworks:
+      description: |
+        Configuration for an upstream model provider.
+      type: object
+      properties:
+        type:
+          type: string
+          const: fireworks
+        display_name:
+          description: The display name for this model provider instance.
+          type: string
+          example: Azure AI SE
+          maxLength: 256
+          minLength: 1
+        name:
+          description: 'A user-defined unique identifier for this model provider instance, used as a stable human-readable reference. This value is immutable after creation.'
+          example: azure-ai-se
+          allOf:
+            - $ref: '#/components/schemas/AIGatewayEntityIdentifier'
+        labels:
+          $ref: '#/components/schemas/PublicLabels'
+        managed_by:
+          $ref: '#/components/schemas/ManagedBy'
+        datastores:
+          $ref: '#/components/schemas/AIGatewayTokenVaultDatastores'
+        token_vault:
+          $ref: '#/components/schemas/AIGatewayTokenVault'
+        config:
+          description: Configuration for the model provider.
+          type: object
+          additionalProperties: false
+          properties:
+            auth:
+              $ref: '#/components/schemas/AIGatewayModelProviderConfigAuthBasic'
+          required:
+            - auth
+      required:
+        - type
+        - display_name
+        - name
+        - config
+      x-min-runtime-version: '2.4'
+      x-speakeasy-param-computed: false
     AIGatewayModelProviderHuggingface:
       description: |
         Configuration for an upstream model provider.
@@ -65755,6 +66410,49 @@ components:
         - display_name
         - name
         - config
+    AIGatewayModelProviderMeta:
+      description: |
+        Configuration for an upstream model provider.
+      type: object
+      properties:
+        type:
+          type: string
+          const: meta
+        display_name:
+          description: The display name for this model provider instance.
+          type: string
+          example: Azure AI SE
+          maxLength: 256
+          minLength: 1
+        name:
+          description: 'A user-defined unique identifier for this model provider instance, used as a stable human-readable reference. This value is immutable after creation.'
+          example: azure-ai-se
+          allOf:
+            - $ref: '#/components/schemas/AIGatewayEntityIdentifier'
+        labels:
+          $ref: '#/components/schemas/PublicLabels'
+        managed_by:
+          $ref: '#/components/schemas/ManagedBy'
+        datastores:
+          $ref: '#/components/schemas/AIGatewayTokenVaultDatastores'
+        token_vault:
+          $ref: '#/components/schemas/AIGatewayTokenVault'
+        config:
+          description: Configuration for the model provider.
+          type: object
+          additionalProperties: false
+          properties:
+            auth:
+              $ref: '#/components/schemas/AIGatewayModelProviderConfigAuthBasic'
+          required:
+            - auth
+      required:
+        - type
+        - display_name
+        - name
+        - config
+      x-min-runtime-version: '2.4'
+      x-speakeasy-param-computed: false
     AIGatewayModelProviderMistral:
       description: |
         Configuration for an upstream model provider.
@@ -66001,6 +66699,49 @@ components:
         - display_name
         - name
         - config
+    AIGatewayModelProviderTogetherai:
+      description: |
+        Configuration for an upstream model provider.
+      type: object
+      properties:
+        type:
+          type: string
+          const: togetherai
+        display_name:
+          description: The display name for this model provider instance.
+          type: string
+          example: Azure AI SE
+          maxLength: 256
+          minLength: 1
+        name:
+          description: 'A user-defined unique identifier for this model provider instance, used as a stable human-readable reference. This value is immutable after creation.'
+          example: azure-ai-se
+          allOf:
+            - $ref: '#/components/schemas/AIGatewayEntityIdentifier'
+        labels:
+          $ref: '#/components/schemas/PublicLabels'
+        managed_by:
+          $ref: '#/components/schemas/ManagedBy'
+        datastores:
+          $ref: '#/components/schemas/AIGatewayTokenVaultDatastores'
+        token_vault:
+          $ref: '#/components/schemas/AIGatewayTokenVault'
+        config:
+          description: Configuration for the model provider.
+          type: object
+          additionalProperties: false
+          properties:
+            auth:
+              $ref: '#/components/schemas/AIGatewayModelProviderConfigAuthBasic'
+          required:
+            - auth
+      required:
+        - type
+        - display_name
+        - name
+        - config
+      x-min-runtime-version: '2.4'
+      x-speakeasy-param-computed: false
     AIGatewayModelProviderTypesafe:
       description: |
         Configuration for an upstream model provider.
@@ -66219,6 +66960,30 @@ components:
       required:
         - type
       title: AIGatewayModelProviderConfigAuthAWS
+    AIGatewayUpstreamTarget:
+      description: A target is an ip address/hostname with a port that identifies an instance of a backend service. Every agent can have many targets.
+      type: object
+      properties:
+        address:
+          description: 'The target address (ip or hostname) and port. If the hostname resolves to an SRV record, the `port` value will be overridden by the value from the DNS record. Each address must be unique within the agent.'
+          type: string
+          example: 'booking-agent-1.internal.kongair.com:443'
+          minLength: 1
+        failover:
+          description: 'Whether to use this target only as backup or not. A failover target receives traffic only when all other targets are unhealthy, or when a request has failed on all of them. The gateway checks the health of each target with active and passive health checks. Failover targets are not supported with the `consistent-hashing` algorithm, and at least one target must not be a failover target.'
+          type: boolean
+          default: false
+          nullable: true
+        weight:
+          description: 'The weight this target gets within the upstream loadbalancer (`0`-`65535`). If the hostname resolves to an SRV record, the `weight` value will be overridden by the value from the DNS record.'
+          type: integer
+          default: 100
+          maximum: 65535
+          minimum: 0
+          nullable: true
+      additionalProperties: false
+      required:
+        - address
     AIGatewayUpstreamConfig:
       description: 'Configuration applied when proxying to the upstream service, including authentication.'
       type: object
@@ -66232,19 +66997,38 @@ components:
           oneOf:
             - $ref: '#/components/schemas/AIGatewayUpstreamAuthAWS'
       additionalProperties: false
-    AIGatewayMCPServerUpstreamConfig:
-      description: 'Configuration applied when proxying to the upstream service, including authentication.'
+    AIGatewayUpstreamProtocol:
+      type: string
+      enum:
+        - http
+        - https
+      x-speakeasy-unknown-values: allow
+    AIGatewayUpstreamBalancerConfig:
+      description: Load balancing configuration used to distribute requests across the upstream targets.
       type: object
       properties:
-        auth:
-          description: Authentication to use when proxying to the upstream service.
-          discriminator:
-            propertyName: type
-            mapping:
-              aws: '#/components/schemas/AIGatewayUpstreamAuthAWS'
-          oneOf:
-            - $ref: '#/components/schemas/AIGatewayUpstreamAuthAWS'
+        algorithm:
+          type: string
+          enum:
+            - consistent-hashing
+            - least-connections
+            - lowest-latency
+            - round-robin
+          x-speakeasy-unknown-values: allow
+        hash_on_header:
+          description: |-
+            The request header whose value selects the target. Requests without the header all hash to the same target.
+
+            Required if `algorithm` is `consistent-hashing`.
+          type: string
+          example: X-Session-ID
+          minLength: 1
+          nullable: true
+          x-speakeasy-param-computed: false
       additionalProperties: false
+      required:
+        - algorithm
+      x-terraform-no-default-null: true
     AIGatewayUpstreamAuthAWS:
       description: |
         AWS IAM (SigV4) authentication for the upstream service.
@@ -66767,10 +67551,12 @@ components:
           dashscope: '#/components/schemas/AIGatewayModelProviderDashscope'
           databricks: '#/components/schemas/AIGatewayModelProviderDatabricks'
           deepseek: '#/components/schemas/AIGatewayModelProviderDeepseek'
+          fireworks: '#/components/schemas/AIGatewayModelProviderFireworks'
           gemini: '#/components/schemas/AIGatewayModelProviderGemini'
           huggingface: '#/components/schemas/AIGatewayModelProviderHuggingface'
           kimi: '#/components/schemas/AIGatewayModelProviderKimi'
           llama2: '#/components/schemas/AIGatewayModelProviderLlama2'
+          meta: '#/components/schemas/AIGatewayModelProviderMeta'
           mistral: '#/components/schemas/AIGatewayModelProviderMistral'
           ollama: '#/components/schemas/AIGatewayModelProviderOllama'
           openai: '#/components/schemas/AIGatewayModelProviderOpenai'
@@ -66778,6 +67564,7 @@ components:
           vllm: '#/components/schemas/AIGatewayModelProviderVllm'
           xai: '#/components/schemas/AIGatewayModelProviderXai'
           sagemaker: '#/components/schemas/AIGatewayModelProviderSagemaker'
+          togetherai: '#/components/schemas/AIGatewayModelProviderTogetherai'
           typesafe: '#/components/schemas/AIGatewayModelProviderTypesafe'
       oneOf:
         - $ref: '#/components/schemas/AIGatewayModelProviderAnthropic'
@@ -66789,10 +67576,12 @@ components:
         - $ref: '#/components/schemas/AIGatewayModelProviderDashscope'
         - $ref: '#/components/schemas/AIGatewayModelProviderDatabricks'
         - $ref: '#/components/schemas/AIGatewayModelProviderDeepseek'
+        - $ref: '#/components/schemas/AIGatewayModelProviderFireworks'
         - $ref: '#/components/schemas/AIGatewayModelProviderGemini'
         - $ref: '#/components/schemas/AIGatewayModelProviderHuggingface'
         - $ref: '#/components/schemas/AIGatewayModelProviderKimi'
         - $ref: '#/components/schemas/AIGatewayModelProviderLlama2'
+        - $ref: '#/components/schemas/AIGatewayModelProviderMeta'
         - $ref: '#/components/schemas/AIGatewayModelProviderMistral'
         - $ref: '#/components/schemas/AIGatewayModelProviderOllama'
         - $ref: '#/components/schemas/AIGatewayModelProviderOpenai'
@@ -66800,6 +67589,7 @@ components:
         - $ref: '#/components/schemas/AIGatewayModelProviderVllm'
         - $ref: '#/components/schemas/AIGatewayModelProviderXai'
         - $ref: '#/components/schemas/AIGatewayModelProviderSagemaker'
+        - $ref: '#/components/schemas/AIGatewayModelProviderTogetherai'
         - $ref: '#/components/schemas/AIGatewayModelProviderTypesafe'
     UpdateAIGatewayModelProviderRequest:
       discriminator:
@@ -66814,10 +67604,12 @@ components:
           dashscope: '#/components/schemas/AIGatewayModelProviderDashscope'
           databricks: '#/components/schemas/AIGatewayModelProviderDatabricks'
           deepseek: '#/components/schemas/AIGatewayModelProviderDeepseek'
+          fireworks: '#/components/schemas/AIGatewayModelProviderFireworks'
           gemini: '#/components/schemas/AIGatewayModelProviderGemini'
           huggingface: '#/components/schemas/AIGatewayModelProviderHuggingface'
           kimi: '#/components/schemas/AIGatewayModelProviderKimi'
           llama2: '#/components/schemas/AIGatewayModelProviderLlama2'
+          meta: '#/components/schemas/AIGatewayModelProviderMeta'
           mistral: '#/components/schemas/AIGatewayModelProviderMistral'
           ollama: '#/components/schemas/AIGatewayModelProviderOllama'
           openai: '#/components/schemas/AIGatewayModelProviderOpenai'
@@ -66825,6 +67617,7 @@ components:
           vllm: '#/components/schemas/AIGatewayModelProviderVllm'
           xai: '#/components/schemas/AIGatewayModelProviderXai'
           sagemaker: '#/components/schemas/AIGatewayModelProviderSagemaker'
+          togetherai: '#/components/schemas/AIGatewayModelProviderTogetherai'
           typesafe: '#/components/schemas/AIGatewayModelProviderTypesafe'
       oneOf:
         - $ref: '#/components/schemas/AIGatewayModelProviderAnthropic'
@@ -66836,10 +67629,12 @@ components:
         - $ref: '#/components/schemas/AIGatewayModelProviderDashscope'
         - $ref: '#/components/schemas/AIGatewayModelProviderDatabricks'
         - $ref: '#/components/schemas/AIGatewayModelProviderDeepseek'
+        - $ref: '#/components/schemas/AIGatewayModelProviderFireworks'
         - $ref: '#/components/schemas/AIGatewayModelProviderGemini'
         - $ref: '#/components/schemas/AIGatewayModelProviderHuggingface'
         - $ref: '#/components/schemas/AIGatewayModelProviderKimi'
         - $ref: '#/components/schemas/AIGatewayModelProviderLlama2'
+        - $ref: '#/components/schemas/AIGatewayModelProviderMeta'
         - $ref: '#/components/schemas/AIGatewayModelProviderMistral'
         - $ref: '#/components/schemas/AIGatewayModelProviderOllama'
         - $ref: '#/components/schemas/AIGatewayModelProviderOpenai'
@@ -66847,6 +67642,7 @@ components:
         - $ref: '#/components/schemas/AIGatewayModelProviderVllm'
         - $ref: '#/components/schemas/AIGatewayModelProviderXai'
         - $ref: '#/components/schemas/AIGatewayModelProviderSagemaker'
+        - $ref: '#/components/schemas/AIGatewayModelProviderTogetherai'
         - $ref: '#/components/schemas/AIGatewayModelProviderTypesafe'
     AIGatewayModelProvider:
       type: object
@@ -66869,10 +67665,12 @@ components:
           dashscope: '#/components/schemas/AIGatewayModelProviderDashscope'
           databricks: '#/components/schemas/AIGatewayModelProviderDatabricks'
           deepseek: '#/components/schemas/AIGatewayModelProviderDeepseek'
+          fireworks: '#/components/schemas/AIGatewayModelProviderFireworks'
           gemini: '#/components/schemas/AIGatewayModelProviderGemini'
           huggingface: '#/components/schemas/AIGatewayModelProviderHuggingface'
           kimi: '#/components/schemas/AIGatewayModelProviderKimi'
           llama2: '#/components/schemas/AIGatewayModelProviderLlama2'
+          meta: '#/components/schemas/AIGatewayModelProviderMeta'
           mistral: '#/components/schemas/AIGatewayModelProviderMistral'
           ollama: '#/components/schemas/AIGatewayModelProviderOllama'
           openai: '#/components/schemas/AIGatewayModelProviderOpenai'
@@ -66880,6 +67678,7 @@ components:
           vllm: '#/components/schemas/AIGatewayModelProviderVllm'
           xai: '#/components/schemas/AIGatewayModelProviderXai'
           sagemaker: '#/components/schemas/AIGatewayModelProviderSagemaker'
+          togetherai: '#/components/schemas/AIGatewayModelProviderTogetherai'
           typesafe: '#/components/schemas/AIGatewayModelProviderTypesafe'
       oneOf:
         - $ref: '#/components/schemas/AIGatewayModelProviderAnthropic'
@@ -66891,10 +67690,12 @@ components:
         - $ref: '#/components/schemas/AIGatewayModelProviderDashscope'
         - $ref: '#/components/schemas/AIGatewayModelProviderDatabricks'
         - $ref: '#/components/schemas/AIGatewayModelProviderDeepseek'
+        - $ref: '#/components/schemas/AIGatewayModelProviderFireworks'
         - $ref: '#/components/schemas/AIGatewayModelProviderGemini'
         - $ref: '#/components/schemas/AIGatewayModelProviderHuggingface'
         - $ref: '#/components/schemas/AIGatewayModelProviderKimi'
         - $ref: '#/components/schemas/AIGatewayModelProviderLlama2'
+        - $ref: '#/components/schemas/AIGatewayModelProviderMeta'
         - $ref: '#/components/schemas/AIGatewayModelProviderMistral'
         - $ref: '#/components/schemas/AIGatewayModelProviderOllama'
         - $ref: '#/components/schemas/AIGatewayModelProviderOpenai'
@@ -66902,6 +67703,7 @@ components:
         - $ref: '#/components/schemas/AIGatewayModelProviderVllm'
         - $ref: '#/components/schemas/AIGatewayModelProviderXai'
         - $ref: '#/components/schemas/AIGatewayModelProviderSagemaker'
+        - $ref: '#/components/schemas/AIGatewayModelProviderTogetherai'
         - $ref: '#/components/schemas/AIGatewayModelProviderTypesafe'
       required:
         - id
@@ -66954,7 +67756,23 @@ components:
         managed_by:
           $ref: '#/components/schemas/ManagedBy'
         datastores:
-          $ref: '#/components/schemas/AIGatewayTokenVaultDatastores'
+          description: |-
+            The Datastores this auth strategy references. At most one datastore of each supported type
+            can be specified (`token-vault` or `redis-ee`). A `token-vault` Datastore holds the credential
+            storage and is required when `token_vault` is set.
+
+            **Requires a minimum runtime version of `2.3`**.
+          type: array
+          items:
+            $ref: '#/components/schemas/AIGatewayDatastoreRef'
+          example:
+            - name: vault-konnect-prod
+            - name: shared-redis
+          maxItems: 2
+          minItems: 1
+          nullable: true
+          x-min-runtime-version: '2.3'
+          x-speakeasy-param-computed: false
         type:
           type: string
           const: key-auth
@@ -67044,6 +67862,24 @@ components:
               description: 'A boolean value that indicates whether the plugin should run (and try to authenticate) on `OPTIONS` preflight requests. If set to `false`, then `OPTIONS` requests are always allowed.'
               type: boolean
               default: true
+            principals_cache:
+              description: |-
+                Shared Redis cache for Kong Identity principal lookups.
+
+                **Requires a minimum runtime version of `2.4`**.
+              type: object
+              additionalProperties: false
+              properties:
+                pepper:
+                  description: |
+                    The secret key for the HMAC-SHA256 that names the entries in the shared principal cache.
+                  type: string
+                  nullable: true
+                  writeOnly: true
+                  x-encrypted: true
+                  x-speakeasy-param-computed: false
+              x-min-runtime-version: '2.4'
+              x-speakeasy-param-computed: false
           x-speakeasy-param-computed: true
           x-terraform-no-default-null: true
         id:
@@ -67080,7 +67916,23 @@ components:
         managed_by:
           $ref: '#/components/schemas/ManagedBy'
         datastores:
-          $ref: '#/components/schemas/AIGatewayTokenVaultDatastores'
+          description: |-
+            The Datastores this auth strategy references. At most one datastore of each supported type
+            can be specified (`token-vault` or `redis-ee`). A `token-vault` Datastore holds the credential
+            storage and is required when `token_vault` is set.
+
+            **Requires a minimum runtime version of `2.3`**.
+          type: array
+          items:
+            $ref: '#/components/schemas/AIGatewayDatastoreRef'
+          example:
+            - name: vault-konnect-prod
+            - name: shared-redis
+          maxItems: 2
+          minItems: 1
+          nullable: true
+          x-min-runtime-version: '2.3'
+          x-speakeasy-param-computed: false
         type:
           type: string
           const: openid-connect
@@ -69620,6 +70472,24 @@ components:
               default:
                 - sub
               x-speakeasy-param-computed: true
+            principals_cache:
+              description: |-
+                Shared Redis cache for Kong Identity principal lookups.
+
+                **Requires a minimum runtime version of `2.4`**.
+              type: object
+              additionalProperties: false
+              properties:
+                pepper:
+                  description: |
+                    The secret key for the HMAC-SHA256 that names the entries in the shared principal cache.
+                  type: string
+                  nullable: true
+                  writeOnly: true
+                  x-encrypted: true
+                  x-speakeasy-param-computed: false
+              x-min-runtime-version: '2.4'
+              x-speakeasy-param-computed: false
           required:
             - issuer
             - cache_tokens_salt
@@ -116945,6 +117815,8 @@ components:
         - provider_type
       x-speakeasy-transform-to-api:
         jq: del(.provider_type)
+    AIGatewayMCPServerUpstreamConfig:
+      $ref: '#/components/schemas/AIGatewayUpstreamConfig'
   requestBodies:
     GroupMembershipAdd:
       content:
