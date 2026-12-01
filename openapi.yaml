@@ -7314,6 +7314,394 @@ paths:
           $ref: '#/components/responses/HTTP401Error'
       tags:
         - Plugins
+  '/v2/control-planes/{controlPlaneId}/core-entities/{workspace}/plugins/{PluginId}#ACL':
+    delete:
+      x-speakeasy-entity-operation:
+        terraform-datasource: null
+        terraform-resource: GatewayPluginACL#delete
+      operationId: delete-acl-plugin
+      summary: Delete a ACL plugin in a workspace
+      description: Delete a ACL plugin in a workspace
+      parameters:
+        - $ref: '#/components/parameters/Workspace'
+      responses:
+        '204':
+          description: Successfully deleted Plugin or the resource didn't exist
+        '401':
+          $ref: '#/components/responses/HTTP401Error'
+      tags:
+        - Plugins
+    get:
+      x-speakeasy-entity-operation:
+        terraform-datasource: null
+        terraform-resource: GatewayPluginACL#read
+      operationId: get-acl-plugin
+      summary: Get a ACL plugin in a workspace
+      description: Get a ACL plugin in a workspace
+      parameters:
+        - $ref: '#/components/parameters/Workspace'
+      responses:
+        '200':
+          description: ACL plugin
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ACLPlugin'
+        '401':
+          $ref: '#/components/responses/HTTP401Error'
+        '404':
+          description: Resource does not exist
+      tags:
+        - Plugins
+    parameters:
+      - $ref: '#/components/parameters/PluginId'
+      - $ref: '#/components/parameters/controlPlaneId'
+    put:
+      x-speakeasy-entity-operation:
+        terraform-datasource: null
+        terraform-resource: GatewayPluginACL#update
+      operationId: update-acl-plugin
+      summary: Update a ACL plugin in a workspace
+      description: Update a ACL plugin in a workspace
+      parameters:
+        - $ref: '#/components/parameters/Workspace'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/ACLPlugin'
+      responses:
+        '200':
+          description: ACL plugin
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ACLPlugin'
+        '401':
+          $ref: '#/components/responses/HTTP401Error'
+      tags:
+        - Plugins
+  '/v2/control-planes/{controlPlaneId}/core-entities/{workspace}/plugins/{PluginId}#RateLimiting':
+    delete:
+      x-speakeasy-entity-operation:
+        terraform-datasource: null
+        terraform-resource: GatewayPluginRateLimiting#delete
+      operationId: delete-ratelimiting-plugin
+      summary: Delete a RateLimiting plugin in a workspace
+      description: Delete a RateLimiting plugin in a workspace
+      parameters:
+        - $ref: '#/components/parameters/Workspace'
+      responses:
+        '204':
+          description: Successfully deleted Plugin or the resource didn't exist
+        '401':
+          $ref: '#/components/responses/HTTP401Error'
+      tags:
+        - Plugins
+    get:
+      x-speakeasy-entity-operation:
+        terraform-datasource: null
+        terraform-resource: GatewayPluginRateLimiting#read
+      operationId: get-ratelimiting-plugin
+      summary: Get a RateLimiting plugin in a workspace
+      description: Get a RateLimiting plugin in a workspace
+      parameters:
+        - $ref: '#/components/parameters/Workspace'
+      responses:
+        '200':
+          description: RateLimiting plugin
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/RateLimitingPlugin'
+        '401':
+          $ref: '#/components/responses/HTTP401Error'
+        '404':
+          description: Resource does not exist
+      tags:
+        - Plugins
+    parameters:
+      - $ref: '#/components/parameters/PluginId'
+      - $ref: '#/components/parameters/controlPlaneId'
+    put:
+      x-speakeasy-entity-operation:
+        terraform-datasource: null
+        terraform-resource: GatewayPluginRateLimiting#update
+      operationId: update-ratelimiting-plugin
+      summary: Update a RateLimiting plugin in a workspace
+      description: Update a RateLimiting plugin in a workspace
+      parameters:
+        - $ref: '#/components/parameters/Workspace'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/RateLimitingPlugin'
+      responses:
+        '200':
+          description: RateLimiting plugin
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/RateLimitingPlugin'
+        '401':
+          $ref: '#/components/responses/HTTP401Error'
+      tags:
+        - Plugins
+  '/v2/control-planes/{controlPlaneId}/core-entities/{workspace}/plugins/{PluginId}#RateLimitingAdvanced':
+    delete:
+      x-speakeasy-entity-operation:
+        terraform-datasource: null
+        terraform-resource: GatewayPluginRateLimitingAdvanced#delete
+      operationId: delete-ratelimitingadvanced-plugin
+      summary: Delete a RateLimitingAdvanced plugin in a workspace
+      description: Delete a RateLimitingAdvanced plugin in a workspace
+      parameters:
+        - $ref: '#/components/parameters/Workspace'
+      responses:
+        '204':
+          description: Successfully deleted Plugin or the resource didn't exist
+        '401':
+          $ref: '#/components/responses/HTTP401Error'
+      tags:
+        - Plugins
+    get:
+      x-speakeasy-entity-operation:
+        terraform-datasource: null
+        terraform-resource: GatewayPluginRateLimitingAdvanced#read
+      operationId: get-ratelimitingadvanced-plugin
+      summary: Get a RateLimitingAdvanced plugin in a workspace
+      description: Get a RateLimitingAdvanced plugin in a workspace
+      parameters:
+        - $ref: '#/components/parameters/Workspace'
+      responses:
+        '200':
+          description: RateLimitingAdvanced plugin
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/RateLimitingAdvancedPlugin'
+        '401':
+          $ref: '#/components/responses/HTTP401Error'
+        '404':
+          description: Resource does not exist
+      tags:
+        - Plugins
+    parameters:
+      - $ref: '#/components/parameters/PluginId'
+      - $ref: '#/components/parameters/controlPlaneId'
+    put:
+      x-speakeasy-entity-operation:
+        terraform-datasource: null
+        terraform-resource: GatewayPluginRateLimitingAdvanced#update
+      operationId: update-ratelimitingadvanced-plugin
+      summary: Update a RateLimitingAdvanced plugin in a workspace
+      description: Update a RateLimitingAdvanced plugin in a workspace
+      parameters:
+        - $ref: '#/components/parameters/Workspace'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/RateLimitingAdvancedPlugin'
+      responses:
+        '200':
+          description: RateLimitingAdvanced plugin
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/RateLimitingAdvancedPlugin'
+        '401':
+          $ref: '#/components/responses/HTTP401Error'
+      tags:
+        - Plugins
+  '/v2/control-planes/{controlPlaneId}/core-entities/{workspace}/plugins/{PluginId}#RequestTransformer':
+    delete:
+      x-speakeasy-entity-operation:
+        terraform-datasource: null
+        terraform-resource: GatewayPluginRequestTransformer#delete
+      operationId: delete-requesttransformer-plugin
+      summary: Delete a RequestTransformer plugin in a workspace
+      description: Delete a RequestTransformer plugin in a workspace
+      parameters:
+        - $ref: '#/components/parameters/Workspace'
+      responses:
+        '204':
+          description: Successfully deleted Plugin or the resource didn't exist
+        '401':
+          $ref: '#/components/responses/HTTP401Error'
+      tags:
+        - Plugins
+    get:
+      x-speakeasy-entity-operation:
+        terraform-datasource: null
+        terraform-resource: GatewayPluginRequestTransformer#read
+      operationId: get-requesttransformer-plugin
+      summary: Get a RequestTransformer plugin in a workspace
+      description: Get a RequestTransformer plugin in a workspace
+      parameters:
+        - $ref: '#/components/parameters/Workspace'
+      responses:
+        '200':
+          description: RequestTransformer plugin
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/RequestTransformerPlugin'
+        '401':
+          $ref: '#/components/responses/HTTP401Error'
+        '404':
+          description: Resource does not exist
+      tags:
+        - Plugins
+    parameters:
+      - $ref: '#/components/parameters/PluginId'
+      - $ref: '#/components/parameters/controlPlaneId'
+    put:
+      x-speakeasy-entity-operation:
+        terraform-datasource: null
+        terraform-resource: GatewayPluginRequestTransformer#update
+      operationId: update-requesttransformer-plugin
+      summary: Update a RequestTransformer plugin in a workspace
+      description: Update a RequestTransformer plugin in a workspace
+      parameters:
+        - $ref: '#/components/parameters/Workspace'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/RequestTransformerPlugin'
+      responses:
+        '200':
+          description: RequestTransformer plugin
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/RequestTransformerPlugin'
+        '401':
+          $ref: '#/components/responses/HTTP401Error'
+      tags:
+        - Plugins
+  '/v2/control-planes/{controlPlaneId}/core-entities/{workspace}/plugins#ACL':
+    parameters:
+      - $ref: '#/components/parameters/controlPlaneId'
+    post:
+      x-speakeasy-entity-operation:
+        terraform-datasource: null
+        terraform-resource: GatewayPluginACL#create
+      operationId: create-acl-plugin
+      summary: Create a ACL plugin in a workspace
+      description: Create a ACL plugin in a workspace
+      parameters:
+        - $ref: '#/components/parameters/Workspace'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/ACLPlugin'
+      responses:
+        '201':
+          description: Created ACL plugin
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ACLPlugin'
+        '401':
+          $ref: '#/components/responses/HTTP401Error'
+      tags:
+        - Plugins
+  '/v2/control-planes/{controlPlaneId}/core-entities/{workspace}/plugins#RateLimiting':
+    parameters:
+      - $ref: '#/components/parameters/controlPlaneId'
+    post:
+      x-speakeasy-entity-operation:
+        terraform-datasource: null
+        terraform-resource: GatewayPluginRateLimiting#create
+      operationId: create-ratelimiting-plugin
+      summary: Create a RateLimiting plugin in a workspace
+      description: Create a RateLimiting plugin in a workspace
+      parameters:
+        - $ref: '#/components/parameters/Workspace'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/RateLimitingPlugin'
+      responses:
+        '201':
+          description: Created RateLimiting plugin
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/RateLimitingPlugin'
+        '401':
+          $ref: '#/components/responses/HTTP401Error'
+      tags:
+        - Plugins
+  '/v2/control-planes/{controlPlaneId}/core-entities/{workspace}/plugins#RateLimitingAdvanced':
+    parameters:
+      - $ref: '#/components/parameters/controlPlaneId'
+    post:
+      x-speakeasy-entity-operation:
+        terraform-datasource: null
+        terraform-resource: GatewayPluginRateLimitingAdvanced#create
+      operationId: create-ratelimitingadvanced-plugin
+      summary: Create a RateLimitingAdvanced plugin in a workspace
+      description: Create a RateLimitingAdvanced plugin in a workspace
+      parameters:
+        - $ref: '#/components/parameters/Workspace'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/RateLimitingAdvancedPlugin'
+      responses:
+        '201':
+          description: Created RateLimitingAdvanced plugin
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/RateLimitingAdvancedPlugin'
+        '401':
+          $ref: '#/components/responses/HTTP401Error'
+      tags:
+        - Plugins
+  '/v2/control-planes/{controlPlaneId}/core-entities/{workspace}/plugins#RequestTransformer':
+    parameters:
+      - $ref: '#/components/parameters/controlPlaneId'
+    post:
+      x-speakeasy-entity-operation:
+        terraform-datasource: null
+        terraform-resource: GatewayPluginRequestTransformer#create
+      operationId: create-requesttransformer-plugin
+      summary: Create a RequestTransformer plugin in a workspace
+      description: Create a RequestTransformer plugin in a workspace
+      parameters:
+        - $ref: '#/components/parameters/Workspace'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/RequestTransformerPlugin'
+      responses:
+        '201':
+          description: Created RequestTransformer plugin
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/RequestTransformerPlugin'
+        '401':
+          $ref: '#/components/responses/HTTP401Error'
+      tags:
+        - Plugins
   '/v2/control-planes/{controlPlaneId}/core-entities/{workspace}/routes':
     parameters:
       - $ref: '#/components/parameters/controlPlaneId'
@@ -46118,6 +46506,109 @@ components:
       additionalProperties: false
       required:
         - group
+    ACLPlugin:
+      allOf:
+        - $ref: '#/components/schemas/PluginBase'
+        - $ref: '#/components/schemas/ACLPluginConfig'
+    ACLPluginConfig:
+      x-speakeasy-entity: GatewayPluginACL
+      properties:
+        config:
+          type: object
+          default: null
+          nullable: true
+          properties:
+            allow:
+              description: 'Arbitrary group names that are allowed to consume the service or route. Exactly one of `config.allow`, `config.deny`, `config.allow_when`, or `config.deny_when` must be specified.'
+              type: array
+              items:
+                type: string
+              default: null
+              nullable: true
+              x-speakeasy-param-computed: false
+            allow_when:
+              description: 'Allow the request if it matches any of these CEL boolean expressions evaluated against the request context (consumer, principal, HTTP attributes, consumer groups, etc.). Exactly one of `config.allow`, `config.deny`, `config.allow_when`, or `config.deny_when` must be specified.'
+              type: array
+              items:
+                maxLength: 1024
+                minLength: 1
+                type: string
+              default: null
+              nullable: true
+              x-speakeasy-param-computed: false
+            always_use_authenticated_groups:
+              description: 'If enabled (`true`), the authenticated groups will always be used even when an authenticated consumer already exists. If the authenticated groups don''t exist, it will fallback to use the groups associated with the consumer. By default the authenticated groups will only be used when there is no consumer or the consumer is anonymous. This option is ignored when `allow_when` or `deny_when` is effective.'
+              type: boolean
+              default: false
+            deny:
+              description: 'Arbitrary group names that are not allowed to consume the service or route. Exactly one of `config.allow`, `config.deny`, `config.allow_when`, or `config.deny_when` must be specified.'
+              type: array
+              items:
+                type: string
+              default: null
+              nullable: true
+              x-speakeasy-param-computed: false
+            deny_when:
+              description: 'Deny the request if it matches any of these CEL boolean expressions evaluated against the request context (consumer, principal, HTTP attributes, consumer groups, etc.). Exactly one of `config.allow`, `config.deny`, `config.allow_when`, or `config.deny_when` must be specified.'
+              type: array
+              items:
+                maxLength: 1024
+                minLength: 1
+                type: string
+              default: null
+              nullable: true
+              x-speakeasy-param-computed: false
+            hide_groups_header:
+              description: 'If enabled (`true`), prevents the `X-Consumer-Groups` header from being sent in the request to the upstream service. This header is not set when allow_when or deny_when is used.'
+              type: boolean
+              default: false
+            include_consumer_groups:
+              description: 'If enabled (`true`), allows the consumer-groups to be used in the `allow|deny` fields. This option is ignored when `allow_when` or `deny_when` is used.'
+              type: boolean
+              default: false
+          x-speakeasy-param-computed: false
+        name:
+          const: acl
+        protocols:
+          description: 'A list of the request protocols that will trigger this plugin. The default value, as well as the possible values allowed on this field, may change depending on the plugin type. For example, plugins that only work in stream mode will only support tcp and tls.'
+          type: array
+          items:
+            enum:
+              - grpc
+              - grpcs
+              - http
+              - https
+              - ws
+              - wss
+            type: string
+            x-speakeasy-unknown-values: allow
+          format: set
+          default:
+            - grpc
+            - grpcs
+            - http
+            - https
+        route:
+          description: 'If set, the plugin will only activate when receiving requests via the specified route. Leave unset for the plugin to activate regardless of the route being used.'
+          type: object
+          default: null
+          additionalProperties: false
+          nullable: true
+          properties:
+            id:
+              type: string
+          x-speakeasy-param-computed: false
+        service:
+          description: 'If set, the plugin will only activate when receiving requests via one of the routes belonging to the specified Service. Leave unset for the plugin to activate regardless of the Service being matched.'
+          type: object
+          default: null
+          additionalProperties: false
+          nullable: true
+          properties:
+            id:
+              type: string
+          x-speakeasy-param-computed: false
+      x-speakeasy-entity-version: 1
     ACLWithoutParents:
       x-speakeasy-entity: GatewayACL
       type: object
@@ -49856,6 +50347,1439 @@ components:
       additionalProperties: false
       required:
         - name
+    PluginBase:
+      description: 'A Plugin entity represents a plugin configuration that will be executed during the HTTP request/response lifecycle. It is how you can add functionalities to Services that run behind Kong, like Authentication or Rate Limiting for example. You can find more information about how to install and what values each plugin takes by visiting the [Kong Hub](https://docs.konghq.com/hub/). When adding a Plugin Configuration to a Service, every request made by a client to that Service will run said Plugin. If a Plugin needs to be tuned to different values for some specific Consumers, you can do so by creating a separate plugin instance that specifies both the Service and the Consumer, through the `service` and `consumer` fields.'
+      type: object
+      properties:
+        condition:
+          description: 'An expression used for conditional control over plugin execution. If the expression evaluates to `true` during the request flow, the plugin is executed; otherwise, it is skipped.'
+          type: string
+          default: null
+          maxLength: 1024
+          nullable: true
+          x-speakeasy-param-computed: false
+        created_at:
+          description: Unix epoch when the resource was created.
+          type: integer
+          nullable: true
+          readOnly: true
+          x-speakeasy-param-suppress-computed-diff: true
+        enabled:
+          description: Whether the plugin is applied.
+          type: boolean
+          default: true
+          nullable: true
+        id:
+          description: A string representing a UUID (universally unique identifier).
+          type: string
+          minLength: 1
+          nullable: true
+          readOnly: true
+          x-speakeasy-param-suppress-computed-diff: true
+        instance_name:
+          description: A unique string representing a UTF-8 encoded name.
+          type: string
+          default: null
+          nullable: true
+          x-speakeasy-param-computed: false
+        name:
+          description: 'The name of the Plugin that''s going to be added. Currently, the Plugin must be installed in every Kong instance separately.'
+          type: string
+          minLength: 1
+        ordering:
+          type: object
+          default: null
+          nullable: true
+          properties:
+            after:
+              type: object
+              nullable: false
+              properties:
+                access:
+                  type: array
+                  items:
+                    type: string
+                  nullable: false
+            before:
+              type: object
+              nullable: false
+              properties:
+                access:
+                  type: array
+                  items:
+                    type: string
+                  nullable: false
+          x-speakeasy-param-computed: false
+        partials:
+          description: A list of partials to be used by the plugin.
+          type: array
+          items:
+            properties:
+              id:
+                description: A string representing a UUID (universally unique identifier).
+                type: string
+                minLength: 1
+              name:
+                description: A unique string representing a UTF-8 encoded name.
+                type: string
+                x-speakeasy-param-computed: true
+              path:
+                type: string
+                x-speakeasy-param-computed: true
+            type: object
+            required:
+              - path
+              - path
+          default: null
+          nullable: true
+          x-speakeasy-param-computed: false
+        tags:
+          description: An optional set of strings associated with the Plugin for grouping and filtering.
+          type: array
+          items:
+            description: A string representing a tag.
+            type: string
+          default: null
+          nullable: true
+          x-speakeasy-param-computed: false
+        updated_at:
+          description: Unix epoch when the resource was last updated.
+          type: integer
+          nullable: true
+          readOnly: true
+          x-speakeasy-param-suppress-computed-diff: true
+      additionalProperties: false
+      required:
+        - name
+    RateLimitingAdvancedPlugin:
+      allOf:
+        - $ref: '#/components/schemas/PluginBase'
+        - $ref: '#/components/schemas/RateLimitingAdvancedPluginConfig'
+    RateLimitingAdvancedPluginConfig:
+      x-speakeasy-entity: GatewayPluginRateLimitingAdvanced
+      properties:
+        config:
+          type: object
+          properties:
+            compound_identifier:
+              description: 'Similar to `identifer`, but supports combining multiple items. The priority of `compound_identifier` is higher than `identifier`, which means if `compound_identifer` is set, it will be used, otherwise `identifier` will be used.'
+              type: array
+              items:
+                enum:
+                  - consumer
+                  - consumer-group
+                  - credential
+                  - header
+                  - ip
+                  - path
+                  - principal
+                  - route
+                  - service
+                type: string
+                x-speakeasy-unknown-values: allow
+              default: null
+              nullable: true
+              x-speakeasy-param-computed: false
+            consumer_groups:
+              description: List of consumer groups allowed to override the rate limiting settings for the given Route or Service. Required if `enforce_consumer_groups` is set to `true`.
+              type: array
+              items:
+                type: string
+              default: null
+              nullable: true
+              x-speakeasy-param-computed: false
+            counter_key:
+              description: 'The key used to identify the counter for rate limiting. This can be based on consumer attributes such as `consumer.id`, `consumer.username`, or `consumer.custom_id`. Only applicable when `identifier` is set to `consumer`.'
+              type: string
+              enum:
+                - consumer.custom_id
+                - consumer.id
+                - consumer.username
+              x-speakeasy-unknown-values: allow
+            custom_key:
+              description: 'Overrides the computed rate-limiting key with a literal value for this request, regardless of `identifier` or `compound_identifier`.'
+              type: string
+              default: null
+              minLength: 1
+              nullable: true
+              x-speakeasy-param-computed: false
+            dictionary_name:
+              description: 'The shared dictionary where counters are stored. When the plugin is configured to synchronize counter data externally (that is `config.strategy` is `cluster` or `redis` and `config.sync_rate` isn''t `-1`), this dictionary serves as a buffer to populate counters in the data store on each synchronization cycle.'
+              type: string
+              default: kong_rate_limiting_counters
+            disable_penalty:
+              description: 'If set to `true`, this doesn''t count denied requests (status = `429`). If set to `false`, all requests, including denied ones, are counted. This parameter only affects the `sliding` window_type.'
+              type: boolean
+              default: false
+            enforce_consumer_groups:
+              description: 'Determines if consumer groups are allowed to override the rate limiting settings for the given Route or Service. Flipping `enforce_consumer_groups` from `true` to `false` disables the group override, but does not clear the list of consumer groups. You can then flip `enforce_consumer_groups` to `true` to re-enforce the groups.'
+              type: boolean
+              default: false
+            error_code:
+              description: Set a custom error code to return when the rate limit is exceeded.
+              type: number
+              default: 429
+            error_message:
+              description: Set a custom error message to return when the rate limit is exceeded.
+              type: string
+              default: API rate limit exceeded
+            header_name:
+              description: A string representing an HTTP header name.
+              type: string
+              default: null
+              nullable: true
+              x-speakeasy-param-computed: false
+            hide_client_headers:
+              description: Optionally hide informative response headers that would otherwise provide information about the current status of limits and counters.
+              type: boolean
+              default: false
+            identifier:
+              description: 'The type of identifier used to generate the rate limit key. Defines the scope used to increment the rate limiting counters. Note if `identifier` is `consumer-group`, the plugin must be applied on a consumer group entity. Because a consumer may belong to multiple consumer groups, the plugin needs to know explicitly which consumer group to limit the rate.'
+              type: string
+              default: consumer
+              enum:
+                - consumer
+                - consumer-group
+                - credential
+                - header
+                - ip
+                - path
+                - principal
+                - route
+                - service
+              x-speakeasy-unknown-values: allow
+            limit:
+              description: One or more requests-per-window limits to apply. There must be a matching number of window limits and sizes specified.
+              type: array
+              items:
+                type: number
+            lock_dictionary_name:
+              description: The shared dictionary where concurrency control locks are stored. The default shared dictionary is `kong_locks`. The shared dictionary should be declare in nginx-kong.conf.
+              type: string
+              default: kong_locks
+            namespace:
+              description: 'Specifies the rate-limiting namespace for this plugin instance. A namespace acts as a logical grouping for configuration and counter data used by the rate-limiting algorithm. Namespaces define how and where counter data is stored and synchronized. When multiple plugin instances share the same namespace, they also share the same rate-limiting counters and synchronization configuration. Conversely, using different namespaces ensures that each plugin instance maintains its own independent counters.'
+              type: string
+              default: null
+              nullable: true
+              x-speakeasy-param-computed: false
+            path:
+              description: 'A string representing a URL path, such as /path/to/resource. Must start with a forward slash (/) and must not contain empty segments (i.e., two consecutive forward slashes).'
+              type: string
+              default: null
+              nullable: true
+              x-speakeasy-param-computed: false
+            redis:
+              type: object
+              properties:
+                cloud_authentication:
+                  description: Cloud auth related configs for connecting to a Cloud Provider's Redis instance.
+                  type: object
+                  default: null
+                  nullable: true
+                  properties:
+                    auth_provider:
+                      description: Auth providers to be used to authenticate to a Cloud Provider's Redis instance.
+                      type: string
+                      enum:
+                        - aws
+                        - azure
+                        - gcp
+                        - oauth
+                      x-referenceable: true
+                      x-speakeasy-unknown-values: allow
+                    aws_access_key_id:
+                      description: AWS Access Key ID to be used for authentication when `auth_provider` is set to `aws`.
+                      type: string
+                      default: null
+                      nullable: true
+                      x-encrypted: true
+                      x-referenceable: true
+                      x-speakeasy-param-computed: false
+                    aws_assume_role_arn:
+                      description: The ARN of the IAM role to assume for generating ElastiCache IAM authentication tokens.
+                      type: string
+                      default: null
+                      nullable: true
+                      x-encrypted: true
+                      x-referenceable: true
+                      x-speakeasy-param-computed: false
+                    aws_cache_name:
+                      description: The name of the AWS Elasticache cluster when `auth_provider` is set to `aws`.
+                      type: string
+                      default: null
+                      nullable: true
+                      x-referenceable: true
+                      x-speakeasy-param-computed: false
+                    aws_is_serverless:
+                      description: This flag specifies whether the cluster is serverless when auth_provider is set to `aws`.
+                      type: boolean
+                      default: true
+                    aws_region:
+                      description: The region of the AWS ElastiCache cluster when `auth_provider` is set to `aws`.
+                      type: string
+                      default: null
+                      nullable: true
+                      x-referenceable: true
+                      x-speakeasy-param-computed: false
+                    aws_role_session_name:
+                      description: The session name for the temporary credentials when assuming the IAM role.
+                      type: string
+                      default: null
+                      nullable: true
+                      x-encrypted: true
+                      x-referenceable: true
+                      x-speakeasy-param-computed: false
+                    aws_secret_access_key:
+                      description: AWS Secret Access Key to be used for authentication when `auth_provider` is set to `aws`.
+                      type: string
+                      default: null
+                      nullable: true
+                      x-encrypted: true
+                      x-referenceable: true
+                      x-speakeasy-param-computed: false
+                    azure_client_id:
+                      description: Azure Client ID to be used for authentication when `auth_provider` is set to `azure`.
+                      type: string
+                      default: null
+                      nullable: true
+                      x-encrypted: true
+                      x-referenceable: true
+                      x-speakeasy-param-computed: false
+                    azure_client_secret:
+                      description: Azure Client Secret to be used for authentication when `auth_provider` is set to `azure`.
+                      type: string
+                      default: null
+                      nullable: true
+                      x-encrypted: true
+                      x-referenceable: true
+                      x-speakeasy-param-computed: false
+                    azure_tenant_id:
+                      description: Azure Tenant ID to be used for authentication when `auth_provider` is set to `azure`.
+                      type: string
+                      default: null
+                      nullable: true
+                      x-encrypted: true
+                      x-referenceable: true
+                      x-speakeasy-param-computed: false
+                    gcp_service_account_json:
+                      description: GCP Service Account JSON to be used for authentication when `auth_provider` is set to `gcp`.
+                      type: string
+                      default: null
+                      nullable: true
+                      x-encrypted: true
+                      x-referenceable: true
+                      x-speakeasy-param-computed: false
+                    oauth:
+                      description: OAuth 2.0 client configuration used to authenticate to Redis when `auth_provider` is set to `oauth`.
+                      type: object
+                      default: null
+                      nullable: true
+                      properties:
+                        auth_method:
+                          description: Client authentication method used against the token endpoint.
+                          type: string
+                          default: client_secret_post
+                          enum:
+                            - client_secret_basic
+                            - client_secret_jwt
+                            - client_secret_post
+                          x-speakeasy-unknown-values: allow
+                        client_id:
+                          description: OAuth 2.0 client ID.
+                          type: string
+                          default: null
+                          nullable: true
+                          x-referenceable: true
+                          x-speakeasy-param-computed: false
+                        client_secret:
+                          description: OAuth 2.0 client secret.
+                          type: string
+                          default: null
+                          nullable: true
+                          x-encrypted: true
+                          x-referenceable: true
+                          x-speakeasy-param-computed: false
+                        client_secret_jwt_alg:
+                          description: Signing algorithm used for `client_secret_jwt` client authentication.
+                          type: string
+                          default: HS512
+                          enum:
+                            - HS256
+                            - HS512
+                          x-speakeasy-unknown-values: allow
+                        grant_type:
+                          description: OAuth 2.0 grant type used to request access tokens.
+                          type: string
+                          default: client_credentials
+                          enum:
+                            - client_credentials
+                            - password
+                          x-speakeasy-unknown-values: allow
+                        password:
+                          description: 'Resource owner password, used with the `password` grant type.'
+                          type: string
+                          default: null
+                          nullable: true
+                          x-encrypted: true
+                          x-referenceable: true
+                          x-speakeasy-param-computed: false
+                        redis_username:
+                          description: Static Redis ACL username sent with `AUTH <username> <token>`.
+                          type: string
+                          default: null
+                          nullable: true
+                          x-referenceable: true
+                          x-speakeasy-param-computed: false
+                        redis_username_claim:
+                          description: 'JWT claim in the access token used to derive the Redis ACL username (for example, `oid` for Microsoft Entra ID).'
+                          type: string
+                          default: null
+                          nullable: true
+                          x-speakeasy-param-computed: false
+                        scopes:
+                          description: OAuth 2.0 scopes to request.
+                          type: array
+                          items:
+                            type: string
+                          default: []
+                        ssl_verify:
+                          description: Whether to verify the TLS certificate of the token endpoint.
+                          type: boolean
+                          default: true
+                        timeout:
+                          description: 'Timeout, in milliseconds, for requests to the token endpoint.'
+                          type: integer
+                          default: 10000
+                          maximum: 2147483646
+                          minimum: 0
+                        token_endpoint:
+                          description: OAuth 2.0 token endpoint URL used to request access tokens.
+                          type: string
+                          default: null
+                          nullable: true
+                          x-speakeasy-param-computed: false
+                        token_headers:
+                          description: Additional HTTP headers to send with the token request.
+                          type: object
+                          default: null
+                          additionalProperties:
+                            type: string
+                          nullable: true
+                          x-speakeasy-param-computed: false
+                        token_post_args:
+                          description: Additional POST body arguments to send with the token request.
+                          type: object
+                          default: null
+                          additionalProperties:
+                            type: string
+                          nullable: true
+                          x-speakeasy-param-computed: false
+                        username:
+                          description: 'Resource owner username, used with the `password` grant type.'
+                          type: string
+                          default: null
+                          nullable: true
+                          x-referenceable: true
+                          x-speakeasy-param-computed: false
+                      x-speakeasy-param-computed: false
+                  x-speakeasy-param-computed: false
+                cluster_max_redirections:
+                  description: Maximum retry attempts for redirection.
+                  type: integer
+                  default: 5
+                cluster_nodes:
+                  description: Cluster addresses to use for Redis connections when the `redis` strategy is defined. Defining this field implies using a Redis Cluster. The minimum length of the array is 1 element.
+                  type: array
+                  items:
+                    properties:
+                      ip:
+                        description: 'A string representing a host name, such as example.com.'
+                        type: string
+                        default: 127.0.0.1
+                      port:
+                        description: 'An integer representing a port number between 0 and 65535, inclusive.'
+                        type: integer
+                        default: 6379
+                        maximum: 65535
+                        minimum: 0
+                    type: object
+                  default: null
+                  minItems: 1
+                  nullable: true
+                  x-speakeasy-param-computed: false
+                connect_timeout:
+                  description: An integer representing a timeout in milliseconds. Must be between 0 and 2^31-2.
+                  type: integer
+                  default: 2000
+                  maximum: 2147483646
+                  minimum: 0
+                connection_is_proxied:
+                  description: 'If the connection to Redis is proxied (e.g. Envoy), set it `true`. Set the `host` and `port` to point to the proxy address.'
+                  type: boolean
+                  default: false
+                database:
+                  description: Database to use for the Redis connection when using the `redis` strategy
+                  type: integer
+                  default: 0
+                host:
+                  description: 'A string representing a host name, such as example.com.'
+                  type: string
+                  default: 127.0.0.1
+                  x-referenceable: true
+                keepalive_backlog:
+                  description: 'Limits the total number of opened connections for a pool. If the connection pool is full, connection queues above the limit go into the backlog queue. If the backlog queue is full, subsequent connect operations fail and return `nil`. Queued operations (subject to set timeouts) resume once the number of connections in the pool is less than `keepalive_pool_size`. If latency is high or throughput is low, try increasing this value. Empirically, this value is larger than `keepalive_pool_size`.'
+                  type: integer
+                  default: null
+                  maximum: 2147483646
+                  minimum: 0
+                  nullable: true
+                  x-speakeasy-param-computed: false
+                keepalive_pool_size:
+                  description: 'The size limit for every cosocket connection pool associated with every remote server, per worker process. If neither `keepalive_pool_size` nor `keepalive_backlog` is specified, no pool is created. If `keepalive_pool_size` isn''t specified but `keepalive_backlog` is specified, then the pool uses the default value. Try to increase (e.g. 512) this value if latency is high or throughput is low.'
+                  type: integer
+                  default: 256
+                  maximum: 2147483646
+                  minimum: 1
+                password:
+                  description: 'Password to use for Redis connections. If undefined, no AUTH commands are sent to Redis.'
+                  type: string
+                  default: null
+                  nullable: true
+                  x-encrypted: true
+                  x-referenceable: true
+                  x-speakeasy-param-computed: false
+                port:
+                  description: 'An integer representing a port number between 0 and 65535, inclusive.'
+                  type: string
+                  default: '6379'
+                  maximum: 65535
+                  minimum: 0
+                  x-referenceable: true
+                read_timeout:
+                  description: An integer representing a timeout in milliseconds. Must be between 0 and 2^31-2.
+                  type: integer
+                  default: 2000
+                  maximum: 2147483646
+                  minimum: 0
+                redis_proxy_type:
+                  description: 'If the `connection_is_proxied` is enabled, this field indicates the proxy type and version you are using. For example, you can enable this optioin when you want authentication between Kong and Envoy proxy.'
+                  type: string
+                  enum:
+                    - envoy_v1.31
+                send_timeout:
+                  description: An integer representing a timeout in milliseconds. Must be between 0 and 2^31-2.
+                  type: integer
+                  default: 2000
+                  maximum: 2147483646
+                  minimum: 0
+                sentinel_master:
+                  description: Sentinel master to use for Redis connections. Defining this value implies using Redis Sentinel.
+                  type: string
+                  default: null
+                  nullable: true
+                  x-speakeasy-param-computed: false
+                sentinel_nodes:
+                  description: Sentinel node addresses to use for Redis connections when the `redis` strategy is defined. Defining this field implies using a Redis Sentinel. The minimum length of the array is 1 element.
+                  type: array
+                  items:
+                    properties:
+                      host:
+                        description: 'A string representing a host name, such as example.com.'
+                        type: string
+                        default: 127.0.0.1
+                      port:
+                        description: 'An integer representing a port number between 0 and 65535, inclusive.'
+                        type: integer
+                        default: 6379
+                        maximum: 65535
+                        minimum: 0
+                    type: object
+                  default: null
+                  minItems: 1
+                  nullable: true
+                  x-speakeasy-param-computed: false
+                sentinel_password:
+                  description: 'Sentinel password to authenticate with a Redis Sentinel instance. If undefined, no AUTH commands are sent to Redis Sentinels.'
+                  type: string
+                  default: null
+                  nullable: true
+                  x-encrypted: true
+                  x-referenceable: true
+                  x-speakeasy-param-computed: false
+                sentinel_role:
+                  description: Sentinel role to use for Redis connections when the `redis` strategy is defined. Defining this value implies using Redis Sentinel.
+                  type: string
+                  enum:
+                    - any
+                    - master
+                    - slave
+                  x-speakeasy-unknown-values: allow
+                sentinel_username:
+                  description: 'Sentinel username to authenticate with a Redis Sentinel instance. If undefined, ACL authentication won''t be performed. This requires Redis v6.2.0+.'
+                  type: string
+                  default: null
+                  nullable: true
+                  x-referenceable: true
+                  x-speakeasy-param-computed: false
+                server_name:
+                  description: A string representing an SNI (server name indication) value for TLS.
+                  type: string
+                  default: null
+                  nullable: true
+                  x-referenceable: true
+                  x-speakeasy-param-computed: false
+                ssl:
+                  description: 'If set to true, uses SSL to connect to Redis.'
+                  type: boolean
+                  default: false
+                ssl_verify:
+                  description: 'If set to true, verifies the validity of the server SSL certificate. If setting this parameter, also configure `lua_ssl_trusted_certificate` in `kong.conf` to specify the CA (or server) certificate used by your Redis server. You may also need to configure `lua_ssl_verify_depth` accordingly.'
+                  type: boolean
+                  default: false
+                username:
+                  description: 'Username to use for Redis connections. If undefined, ACL authentication won''t be performed. This requires Redis v6.0.0+. To be compatible with Redis v5.x.y, you can set it to `default`.'
+                  type: string
+                  default: null
+                  nullable: true
+                  x-referenceable: true
+                  x-speakeasy-param-computed: false
+              x-speakeasy-param-computed: true
+              x-speakeasy-transform-from-api:
+                jq: |
+                  if has("port") then .port |= if type == "number" then tostring else . end else . end
+              x-speakeasy-transform-to-api:
+                jq: |
+                  if has("port") then if (.port | type) == "string" and (.port | test("^[0-9]+$")) then .port |= tonumber else . end else . end
+            retry_after_jitter_max:
+              description: 'The upper bound of a jitter (random delay) in seconds to be added to the `Retry-After` header of denied requests (status = `429`) in order to prevent all the clients from coming back at the same time. The lower bound of the jitter is `0`; in this case, the `Retry-After` header is equal to the `RateLimit-Reset` header.'
+              type: number
+              default: 0
+            strategy:
+              description: 'The rate-limiting strategy to use for retrieving and incrementing the limits. Available values are: `local`, `redis` and `cluster`.'
+              type: string
+              default: local
+              enum:
+                - cluster
+                - local
+                - redis
+              x-speakeasy-unknown-values: allow
+            sync_rate:
+              description: How often to sync counter data to the central data store. A value of 0 results in synchronous behavior; a value of -1 ignores sync behavior entirely and only stores counters in node memory. A value greater than 0 will sync the counters in the specified number of seconds. The minimum allowed interval is 0.02 seconds (20ms).
+              type: number
+              default: null
+              nullable: true
+              x-speakeasy-param-computed: false
+            throttling:
+              type: object
+              default: null
+              nullable: true
+              properties:
+                enabled:
+                  description: Determines if the throttling feature is enabled or not
+                  type: boolean
+                  default: false
+                interval:
+                  description: The period between two successive retries for an individual request (in seconds)
+                  type: number
+                  default: 5
+                  maximum: 1000000
+                  minimum: 1
+                queue_limit:
+                  description: The maximum number of requests allowed for throttling
+                  type: number
+                  default: 5
+                  maximum: 1000000
+                  minimum: 1
+                retry_times:
+                  description: The maximum number of retries for an individual request
+                  type: number
+                  default: 3
+                  maximum: 1000000
+                  minimum: 1
+              x-speakeasy-param-computed: false
+            window_size:
+              description: One or more window sizes to apply a limit to (defined in seconds). There must be a matching number of window limits and sizes specified.
+              type: array
+              items:
+                type: number
+            window_type:
+              description: 'Sets the time window type to either `sliding` (default) or `fixed`. Sliding windows apply the rate limiting logic while taking into account previous hit rates (from the window that immediately precedes the current) using a dynamic weight. Fixed windows consist of buckets that are statically assigned to a definitive time range, each request is mapped to only one fixed window based on its timestamp and will affect only that window''s counters.'
+              type: string
+              default: sliding
+              enum:
+                - fixed
+                - sliding
+              x-speakeasy-unknown-values: allow
+          required:
+            - limit
+            - window_size
+        consumer:
+          description: 'If set, the plugin will activate only for requests where the specified has been authenticated. (Note that some plugins can not be restricted to consumers this way.). Leave unset for the plugin to activate regardless of the authenticated Consumer.'
+          type: object
+          default: null
+          additionalProperties: false
+          nullable: true
+          properties:
+            id:
+              type: string
+          x-speakeasy-param-computed: false
+        consumer_group:
+          description: 'If set, the plugin will activate only for requests where the specified consumer group has been authenticated. (Note that some plugins can not be restricted to consumers groups this way.). Leave unset for the plugin to activate regardless of the authenticated Consumer Groups'
+          type: object
+          default: null
+          additionalProperties: false
+          nullable: true
+          properties:
+            id:
+              type: string
+          x-speakeasy-param-computed: false
+        expressions:
+          type: object
+          properties:
+            custom_key:
+              type: string
+              default: null
+              maxLength: 1024
+              nullable: true
+              x-speakeasy-param-computed: false
+            limit:
+              type: array
+              items:
+                maxLength: 1024
+                type: string
+              default: null
+              nullable: true
+              x-speakeasy-param-computed: false
+          x-speakeasy-param-computed: true
+        name:
+          const: rate-limiting-advanced
+        protocols:
+          description: A set of strings representing HTTP protocols.
+          type: array
+          items:
+            enum:
+              - grpc
+              - grpcs
+              - http
+              - https
+            type: string
+            x-speakeasy-unknown-values: allow
+          format: set
+          default:
+            - grpc
+            - grpcs
+            - http
+            - https
+        route:
+          description: 'If set, the plugin will only activate when receiving requests via the specified route. Leave unset for the plugin to activate regardless of the route being used.'
+          type: object
+          default: null
+          additionalProperties: false
+          nullable: true
+          properties:
+            id:
+              type: string
+          x-speakeasy-param-computed: false
+        service:
+          description: 'If set, the plugin will only activate when receiving requests via one of the routes belonging to the specified Service. Leave unset for the plugin to activate regardless of the Service being matched.'
+          type: object
+          default: null
+          additionalProperties: false
+          nullable: true
+          properties:
+            id:
+              type: string
+          x-speakeasy-param-computed: false
+      required:
+        - config
+      x-speakeasy-entity-version: 1
+      x-supported-partials:
+        - name: redis-ee
+          paths:
+            - config.redis
+    RateLimitingPlugin:
+      allOf:
+        - $ref: '#/components/schemas/PluginBase'
+        - $ref: '#/components/schemas/RateLimitingPluginConfig'
+    RateLimitingPluginConfig:
+      x-speakeasy-entity: GatewayPluginRateLimiting
+      properties:
+        config:
+          type: object
+          default: null
+          nullable: true
+          properties:
+            custom_key:
+              description: 'Overrides the computed rate-limiting key with a literal value for this request, regardless of `limit_by`.'
+              type: string
+              default: null
+              minLength: 1
+              nullable: true
+              x-speakeasy-param-computed: false
+            day:
+              description: The number of HTTP requests that can be made per day.
+              type: number
+              default: null
+              nullable: true
+              x-speakeasy-param-computed: false
+            error_code:
+              description: Set a custom error code to return when the rate limit is exceeded.
+              type: number
+              default: 429
+            error_message:
+              description: Set a custom error message to return when the rate limit is exceeded.
+              type: string
+              default: API rate limit exceeded
+            fault_tolerant:
+              description: 'A boolean value that determines if the requests should be proxied even if Kong has troubles connecting a third-party data store. If `true`, requests will be proxied anyway, effectively disabling the rate-limiting function until the data store is working again. If `false`, then the clients will see `500` errors.'
+              type: boolean
+              default: true
+            header_name:
+              description: A string representing an HTTP header name.
+              type: string
+              default: null
+              nullable: true
+              x-speakeasy-param-computed: false
+            hide_client_headers:
+              description: Optionally hide informative response headers.
+              type: boolean
+              default: false
+            hour:
+              description: The number of HTTP requests that can be made per hour.
+              type: number
+              default: null
+              nullable: true
+              x-speakeasy-param-computed: false
+            limit_by:
+              description: The entity that is used when aggregating the limits.
+              type: string
+              default: consumer
+              enum:
+                - consumer
+                - consumer-group
+                - credential
+                - header
+                - ip
+                - path
+                - principal
+                - service
+              x-speakeasy-unknown-values: allow
+            minute:
+              description: The number of HTTP requests that can be made per minute.
+              type: number
+              default: null
+              nullable: true
+              x-speakeasy-param-computed: false
+            month:
+              description: The number of HTTP requests that can be made per month.
+              type: number
+              default: null
+              nullable: true
+              x-speakeasy-param-computed: false
+            path:
+              description: 'A string representing a URL path, such as /path/to/resource. Must start with a forward slash (/) and must not contain empty segments (i.e., two consecutive forward slashes).'
+              type: string
+              default: null
+              nullable: true
+              x-speakeasy-param-computed: false
+            policy:
+              description: The rate-limiting policies to use for retrieving and incrementing the limits.
+              type: string
+              default: local
+              enum:
+                - cluster
+                - local
+                - redis
+              x-speakeasy-unknown-values: allow
+            redis:
+              description: Redis configuration
+              type: object
+              properties:
+                cloud_authentication:
+                  description: Cloud auth related configs for connecting to a Cloud Provider's Redis instance.
+                  type: object
+                  default: null
+                  nullable: true
+                  properties:
+                    auth_provider:
+                      description: Auth providers to be used to authenticate to a Cloud Provider's Redis instance.
+                      type: string
+                      enum:
+                        - aws
+                        - azure
+                        - gcp
+                        - oauth
+                      x-referenceable: true
+                      x-speakeasy-unknown-values: allow
+                    aws_access_key_id:
+                      description: AWS Access Key ID to be used for authentication when `auth_provider` is set to `aws`.
+                      type: string
+                      default: null
+                      nullable: true
+                      x-encrypted: true
+                      x-referenceable: true
+                      x-speakeasy-param-computed: false
+                    aws_assume_role_arn:
+                      description: The ARN of the IAM role to assume for generating ElastiCache IAM authentication tokens.
+                      type: string
+                      default: null
+                      nullable: true
+                      x-encrypted: true
+                      x-referenceable: true
+                      x-speakeasy-param-computed: false
+                    aws_cache_name:
+                      description: The name of the AWS Elasticache cluster when `auth_provider` is set to `aws`.
+                      type: string
+                      default: null
+                      nullable: true
+                      x-referenceable: true
+                      x-speakeasy-param-computed: false
+                    aws_is_serverless:
+                      description: This flag specifies whether the cluster is serverless when auth_provider is set to `aws`.
+                      type: boolean
+                      default: true
+                    aws_region:
+                      description: The region of the AWS ElastiCache cluster when `auth_provider` is set to `aws`.
+                      type: string
+                      default: null
+                      nullable: true
+                      x-referenceable: true
+                      x-speakeasy-param-computed: false
+                    aws_role_session_name:
+                      description: The session name for the temporary credentials when assuming the IAM role.
+                      type: string
+                      default: null
+                      nullable: true
+                      x-encrypted: true
+                      x-referenceable: true
+                      x-speakeasy-param-computed: false
+                    aws_secret_access_key:
+                      description: AWS Secret Access Key to be used for authentication when `auth_provider` is set to `aws`.
+                      type: string
+                      default: null
+                      nullable: true
+                      x-encrypted: true
+                      x-referenceable: true
+                      x-speakeasy-param-computed: false
+                    azure_client_id:
+                      description: Azure Client ID to be used for authentication when `auth_provider` is set to `azure`.
+                      type: string
+                      default: null
+                      nullable: true
+                      x-encrypted: true
+                      x-referenceable: true
+                      x-speakeasy-param-computed: false
+                    azure_client_secret:
+                      description: Azure Client Secret to be used for authentication when `auth_provider` is set to `azure`.
+                      type: string
+                      default: null
+                      nullable: true
+                      x-encrypted: true
+                      x-referenceable: true
+                      x-speakeasy-param-computed: false
+                    azure_tenant_id:
+                      description: Azure Tenant ID to be used for authentication when `auth_provider` is set to `azure`.
+                      type: string
+                      default: null
+                      nullable: true
+                      x-encrypted: true
+                      x-referenceable: true
+                      x-speakeasy-param-computed: false
+                    gcp_service_account_json:
+                      description: GCP Service Account JSON to be used for authentication when `auth_provider` is set to `gcp`.
+                      type: string
+                      default: null
+                      nullable: true
+                      x-encrypted: true
+                      x-referenceable: true
+                      x-speakeasy-param-computed: false
+                    oauth:
+                      description: OAuth 2.0 client configuration used to authenticate to Redis when `auth_provider` is set to `oauth`.
+                      type: object
+                      default: null
+                      nullable: true
+                      properties:
+                        auth_method:
+                          description: Client authentication method used against the token endpoint.
+                          type: string
+                          default: client_secret_post
+                          enum:
+                            - client_secret_basic
+                            - client_secret_jwt
+                            - client_secret_post
+                          x-speakeasy-unknown-values: allow
+                        client_id:
+                          description: OAuth 2.0 client ID.
+                          type: string
+                          default: null
+                          nullable: true
+                          x-referenceable: true
+                          x-speakeasy-param-computed: false
+                        client_secret:
+                          description: OAuth 2.0 client secret.
+                          type: string
+                          default: null
+                          nullable: true
+                          x-encrypted: true
+                          x-referenceable: true
+                          x-speakeasy-param-computed: false
+                        client_secret_jwt_alg:
+                          description: Signing algorithm used for `client_secret_jwt` client authentication.
+                          type: string
+                          default: HS512
+                          enum:
+                            - HS256
+                            - HS512
+                          x-speakeasy-unknown-values: allow
+                        grant_type:
+                          description: OAuth 2.0 grant type used to request access tokens.
+                          type: string
+                          default: client_credentials
+                          enum:
+                            - client_credentials
+                            - password
+                          x-speakeasy-unknown-values: allow
+                        password:
+                          description: 'Resource owner password, used with the `password` grant type.'
+                          type: string
+                          default: null
+                          nullable: true
+                          x-encrypted: true
+                          x-referenceable: true
+                          x-speakeasy-param-computed: false
+                        redis_username:
+                          description: Static Redis ACL username sent with `AUTH <username> <token>`.
+                          type: string
+                          default: null
+                          nullable: true
+                          x-referenceable: true
+                          x-speakeasy-param-computed: false
+                        redis_username_claim:
+                          description: 'JWT claim in the access token used to derive the Redis ACL username (for example, `oid` for Microsoft Entra ID).'
+                          type: string
+                          default: null
+                          nullable: true
+                          x-speakeasy-param-computed: false
+                        scopes:
+                          description: OAuth 2.0 scopes to request.
+                          type: array
+                          items:
+                            type: string
+                          default: []
+                        ssl_verify:
+                          description: Whether to verify the TLS certificate of the token endpoint.
+                          type: boolean
+                          default: true
+                        timeout:
+                          description: 'Timeout, in milliseconds, for requests to the token endpoint.'
+                          type: number
+                          default: 10000
+                        token_endpoint:
+                          description: OAuth 2.0 token endpoint URL used to request access tokens.
+                          type: string
+                          default: null
+                          nullable: true
+                          x-speakeasy-param-computed: false
+                        token_headers:
+                          description: Additional HTTP headers to send with the token request.
+                          type: object
+                          default: null
+                          additionalProperties:
+                            type: string
+                          nullable: true
+                          x-speakeasy-param-computed: false
+                        token_post_args:
+                          description: Additional POST body arguments to send with the token request.
+                          type: object
+                          default: null
+                          additionalProperties:
+                            type: string
+                          nullable: true
+                          x-speakeasy-param-computed: false
+                        username:
+                          description: 'Resource owner username, used with the `password` grant type.'
+                          type: string
+                          default: null
+                          nullable: true
+                          x-referenceable: true
+                          x-speakeasy-param-computed: false
+                      x-speakeasy-param-computed: false
+                  x-speakeasy-param-computed: false
+                database:
+                  description: Database to use for the Redis connection when using the `redis` strategy
+                  type: integer
+                  default: 0
+                host:
+                  description: 'A string representing a host name, such as example.com.'
+                  type: string
+                  default: null
+                  nullable: true
+                  x-referenceable: true
+                  x-speakeasy-param-computed: false
+                password:
+                  description: 'Password to use for Redis connections. If undefined, no AUTH commands are sent to Redis.'
+                  type: string
+                  default: null
+                  nullable: true
+                  x-encrypted: true
+                  x-referenceable: true
+                  x-speakeasy-param-computed: false
+                port:
+                  description: 'An integer representing a port number between 0 and 65535, inclusive.'
+                  type: string
+                  default: '6379'
+                  maximum: 65535
+                  minimum: 0
+                  x-referenceable: true
+                server_name:
+                  description: A string representing an SNI (server name indication) value for TLS.
+                  type: string
+                  default: null
+                  nullable: true
+                  x-referenceable: true
+                  x-speakeasy-param-computed: false
+                ssl:
+                  description: 'If set to true, uses SSL to connect to Redis.'
+                  type: boolean
+                  default: false
+                ssl_verify:
+                  description: 'If set to true, verifies the validity of the server SSL certificate. If setting this parameter, also configure `lua_ssl_trusted_certificate` in `kong.conf` to specify the CA (or server) certificate used by your Redis server. You may also need to configure `lua_ssl_verify_depth` accordingly.'
+                  type: boolean
+                  default: false
+                timeout:
+                  description: An integer representing a timeout in milliseconds. Must be between 0 and 2^31-2.
+                  type: integer
+                  default: 2000
+                  maximum: 2147483646
+                  minimum: 0
+                username:
+                  description: 'Username to use for Redis connections. If undefined, ACL authentication won''t be performed. This requires Redis v6.0.0+. To be compatible with Redis v5.x.y, you can set it to `default`.'
+                  type: string
+                  default: null
+                  nullable: true
+                  x-referenceable: true
+                  x-speakeasy-param-computed: false
+              x-speakeasy-param-computed: true
+              x-speakeasy-transform-from-api:
+                jq: |
+                  if has("port") then .port |= if type == "number" then tostring else . end else . end
+              x-speakeasy-transform-to-api:
+                jq: |
+                  if has("port") then if (.port | type) == "string" and (.port | test("^[0-9]+$")) then .port |= tonumber else . end else . end
+            second:
+              description: The number of HTTP requests that can be made per second.
+              type: number
+              default: null
+              nullable: true
+              x-speakeasy-param-computed: false
+            sync_rate:
+              description: How often to sync counter data to the central data store. A value of -1 results in synchronous behavior.
+              type: number
+              default: -1
+            year:
+              description: The number of HTTP requests that can be made per year.
+              type: number
+              default: null
+              nullable: true
+              x-speakeasy-param-computed: false
+          x-speakeasy-param-computed: false
+        consumer:
+          description: 'If set, the plugin will activate only for requests where the specified has been authenticated. (Note that some plugins can not be restricted to consumers this way.). Leave unset for the plugin to activate regardless of the authenticated Consumer.'
+          type: object
+          default: null
+          additionalProperties: false
+          nullable: true
+          properties:
+            id:
+              type: string
+          x-speakeasy-param-computed: false
+        consumer_group:
+          description: 'If set, the plugin will activate only for requests where the specified consumer group has been authenticated. (Note that some plugins can not be restricted to consumers groups this way.). Leave unset for the plugin to activate regardless of the authenticated Consumer Groups'
+          type: object
+          default: null
+          additionalProperties: false
+          nullable: true
+          properties:
+            id:
+              type: string
+          x-speakeasy-param-computed: false
+        expressions:
+          type: object
+          properties:
+            custom_key:
+              type: string
+              default: null
+              maxLength: 1024
+              nullable: true
+              x-speakeasy-param-computed: false
+            day:
+              type: string
+              default: null
+              maxLength: 1024
+              nullable: true
+              x-speakeasy-param-computed: false
+            hour:
+              type: string
+              default: null
+              maxLength: 1024
+              nullable: true
+              x-speakeasy-param-computed: false
+            minute:
+              type: string
+              default: null
+              maxLength: 1024
+              nullable: true
+              x-speakeasy-param-computed: false
+            month:
+              type: string
+              default: null
+              maxLength: 1024
+              nullable: true
+              x-speakeasy-param-computed: false
+            second:
+              type: string
+              default: null
+              maxLength: 1024
+              nullable: true
+              x-speakeasy-param-computed: false
+            year:
+              type: string
+              default: null
+              maxLength: 1024
+              nullable: true
+              x-speakeasy-param-computed: false
+          x-speakeasy-param-computed: true
+        name:
+          const: rate-limiting
+        protocols:
+          description: A set of strings representing HTTP protocols.
+          type: array
+          items:
+            enum:
+              - grpc
+              - grpcs
+              - http
+              - https
+            type: string
+            x-speakeasy-unknown-values: allow
+          format: set
+          default:
+            - grpc
+            - grpcs
+            - http
+            - https
+        route:
+          description: 'If set, the plugin will only activate when receiving requests via the specified route. Leave unset for the plugin to activate regardless of the route being used.'
+          type: object
+          default: null
+          additionalProperties: false
+          nullable: true
+          properties:
+            id:
+              type: string
+          x-speakeasy-param-computed: false
+        service:
+          description: 'If set, the plugin will only activate when receiving requests via one of the routes belonging to the specified Service. Leave unset for the plugin to activate regardless of the Service being matched.'
+          type: object
+          default: null
+          additionalProperties: false
+          nullable: true
+          properties:
+            id:
+              type: string
+          x-speakeasy-param-computed: false
+      x-speakeasy-entity-version: 1
+      x-supported-partials:
+        - name: redis-ce
+          paths:
+            - config.redis
+    RequestTransformerPlugin:
+      allOf:
+        - $ref: '#/components/schemas/PluginBase'
+        - $ref: '#/components/schemas/RequestTransformerPluginConfig'
+    RequestTransformerPluginConfig:
+      x-speakeasy-entity: GatewayPluginRequestTransformer
+      properties:
+        config:
+          type: object
+          default: null
+          nullable: true
+          properties:
+            add:
+              type: object
+              properties:
+                body:
+                  type: array
+                  items:
+                    type: string
+                  default: []
+                headers:
+                  type: array
+                  items:
+                    type: string
+                  default: []
+                querystring:
+                  type: array
+                  items:
+                    type: string
+                  default: []
+              x-speakeasy-param-computed: true
+            append:
+              type: object
+              properties:
+                body:
+                  type: array
+                  items:
+                    type: string
+                  default: []
+                headers:
+                  type: array
+                  items:
+                    type: string
+                  default: []
+                querystring:
+                  type: array
+                  items:
+                    type: string
+                  default: []
+              x-speakeasy-param-computed: true
+            http_method:
+              description: 'A string representing an HTTP method, such as GET, POST, PUT, or DELETE. The string must contain only uppercase letters.'
+              type: string
+              default: null
+              nullable: true
+              x-speakeasy-param-computed: false
+            remove:
+              type: object
+              properties:
+                body:
+                  type: array
+                  items:
+                    type: string
+                  default: []
+                headers:
+                  type: array
+                  items:
+                    type: string
+                  default: []
+                querystring:
+                  type: array
+                  items:
+                    type: string
+                  default: []
+              x-speakeasy-param-computed: true
+            rename:
+              type: object
+              properties:
+                body:
+                  type: array
+                  items:
+                    type: string
+                  default: []
+                headers:
+                  type: array
+                  items:
+                    type: string
+                  default: []
+                querystring:
+                  type: array
+                  items:
+                    type: string
+                  default: []
+              x-speakeasy-param-computed: true
+            replace:
+              type: object
+              properties:
+                body:
+                  type: array
+                  items:
+                    type: string
+                  default: []
+                headers:
+                  type: array
+                  items:
+                    type: string
+                  default: []
+                querystring:
+                  type: array
+                  items:
+                    type: string
+                  default: []
+                uri:
+                  type: string
+                  default: null
+                  nullable: true
+                  x-speakeasy-param-computed: false
+              x-speakeasy-param-computed: true
+          x-speakeasy-param-computed: false
+        consumer:
+          description: 'If set, the plugin will activate only for requests where the specified has been authenticated. (Note that some plugins can not be restricted to consumers this way.). Leave unset for the plugin to activate regardless of the authenticated Consumer.'
+          type: object
+          default: null
+          additionalProperties: false
+          nullable: true
+          properties:
+            id:
+              type: string
+          x-speakeasy-param-computed: false
+        consumer_group:
+          description: 'If set, the plugin will activate only for requests where the specified consumer group has been authenticated. (Note that some plugins can not be restricted to consumers groups this way.). Leave unset for the plugin to activate regardless of the authenticated Consumer Groups'
+          type: object
+          default: null
+          additionalProperties: false
+          nullable: true
+          properties:
+            id:
+              type: string
+          x-speakeasy-param-computed: false
+        name:
+          const: request-transformer
+        protocols:
+          description: A set of strings representing protocols.
+          type: array
+          items:
+            description: 'A string representing a protocol, such as HTTP or HTTPS.'
+            enum:
+              - grpc
+              - grpcs
+              - http
+              - https
+              - tcp
+              - tls
+              - tls_passthrough
+              - udp
+              - ws
+              - wss
+            type: string
+            x-speakeasy-unknown-values: allow
+          format: set
+          default:
+            - grpc
+            - grpcs
+            - http
+            - https
+        route:
+          description: 'If set, the plugin will only activate when receiving requests via the specified route. Leave unset for the plugin to activate regardless of the route being used.'
+          type: object
+          default: null
+          additionalProperties: false
+          nullable: true
+          properties:
+            id:
+              type: string
+          x-speakeasy-param-computed: false
+        service:
+          description: 'If set, the plugin will only activate when receiving requests via one of the routes belonging to the specified Service. Leave unset for the plugin to activate regardless of the Service being matched.'
+          type: object
+          default: null
+          additionalProperties: false
+          nullable: true
+          properties:
+            id:
+              type: string
+          x-speakeasy-param-computed: false
+      x-speakeasy-entity-version: 1
     RouteExpression:
       x-speakeasy-entity: GatewayRouteExpression
       description: 'Route entities define rules to match client requests. Each Route is associated with a Service, and a Service may have multiple Routes associated to it. Every request matching a given Route will be proxied to its associated Service. The combination of Routes and Services (and the separation of concerns between them) offers a powerful routing mechanism with which it is possible to define fine-grained entry-points in Kong leading to different upstream services of your infrastructure. You need at least one matching rule that applies to the protocol being matched by the Route.'
