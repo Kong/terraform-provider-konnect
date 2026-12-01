@@ -23,30 +23,6 @@ resource "konnect_gateway_service" "exampleorg" {
   control_plane_id = konnect_gateway_control_plane.tfdemo.id
 }
 
-resource "konnect_gateway_plugin_acl" "my_acl" {
-  enabled = true
-
-  config = {
-    include_consumer_groups = true
-    allow                   = ["dev", "admin"]
-  }
-
-  control_plane_id = konnect_gateway_control_plane.tfdemo.id
-}
-
-resource "konnect_gateway_plugin_request_transformer" "my_request_transformer" {
-  enabled = true
-
-  config = {
-    add = {
-      headers = ["New-Header:Header Value"]
-    }
-    http_method = "GET"
-  }
-
-  control_plane_id = konnect_gateway_control_plane.tfdemo.id
-}
-
 resource "konnect_gateway_partial" "custom_plugin_redis_ce" {
   redis_ce = {
     name = "custom-plugin-redis-ce-partial"
