@@ -5,6 +5,11 @@ resource "konnect_identity_directory" "my_identitydirectory" {
   vault_enabled = true
 }
 
+data "konnect_identity_directory" "existing" {
+  name       = konnect_identity_directory.my_identitydirectory.name
+  depends_on = [konnect_identity_directory.my_identitydirectory]
+}
+
 resource "konnect_identity_group" "my_identitygroup" {
   directory_id = konnect_identity_directory.my_identitydirectory.id
   name         = "tftestgroup"

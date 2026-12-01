@@ -33,7 +33,10 @@ generation:
 terraform:
   version: 3.30.0
   additionalActions: []
-  additionalDataSources: []
+  additionalDataSources:
+    - importAlias: custom
+      importLocation: github.com/kong/terraform-provider-konnect/v3/src
+      datasource: custom.NewIdentityDirectoryDataSource
   additionalDependencies:
     github.com/Kong/shared-speakeasy/hclbuilder: v0.0.1
     github.com/hashicorp/terraform-plugin-testing: v1.16.0
