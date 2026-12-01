@@ -1,5 +1,10 @@
 # Changelog
 
+## Unreleased
+
+### Features
+* Add `konnect_identity_directory` data source to look up existing Identity directories by exact name without managing their lifecycle.
+
 ## 3.30.0
 > Released 2026/11/25
 

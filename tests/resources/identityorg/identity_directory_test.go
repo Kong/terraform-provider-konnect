@@ -20,6 +20,10 @@ func TestIdentityDirectory(t *testing.T) {
 					ConfigDirectory: config.TestNameDirectory(),
 					Check: resource.ComposeAggregateTestCheckFunc(
 						resource.TestCheckResourceAttr("konnect_identity_directory.my_identitydirectory", "name", "tf-test-identity-directory"),
+						resource.TestCheckResourceAttrPair(
+							"data.konnect_identity_directory.existing", "id",
+							"konnect_identity_directory.my_identitydirectory", "id",
+						),
 						resource.TestCheckResourceAttr("konnect_identity_group.my_identitygroup", "name", "tftestgroup"),
 						resource.TestCheckResourceAttr("konnect_identity_principal.my_identityprincipal", "display_name", "TF Test Principal"),
 						resource.TestCheckResourceAttrPair(
@@ -43,6 +47,10 @@ func TestIdentityDirectory(t *testing.T) {
 					ConfigDirectory: config.TestStepDirectory(),
 					Check: resource.ComposeAggregateTestCheckFunc(
 						resource.TestCheckResourceAttr("konnect_identity_directory.my_identitydirectory", "description", "TF test directory updated"),
+						resource.TestCheckResourceAttrPair(
+							"data.konnect_identity_directory.existing", "description",
+							"konnect_identity_directory.my_identitydirectory", "description",
+						),
 						resource.TestCheckResourceAttr("konnect_identity_group.my_identitygroup", "description", "TF test group updated"),
 						resource.TestCheckResourceAttr("konnect_identity_principal.my_identityprincipal", "description", "TF test principal updated"),
 						resource.TestCheckResourceAttr("konnect_identity_trusted_idp.my_identitytrustedidp", "display_name", "TF Test Trusted IdP Updated"),

@@ -47,6 +47,17 @@ The `openapi.yaml` file in this repository is generated from Kong's platform-api
 
 Please raise an issue if you have suggested changes to `openapi.yaml`.
 
+The Identity directory data source is registered through `additionalDataSources`
+in `gen.yaml`, with its implementation in `src/identity_directory_data_source.go`.
+The checked-in provider registration mirrors that configuration. Its SDK extension
+in `internal/sdk/identity_directory_lookup.go` implements the public
+[`ListKongDirectories` operation](https://github.com/Kong/sdk-konnect-go/blob/9a352e476cd78d68cc673eef5805ee35329b477d/docs/sdks/kongidentitydirectories/README.md#listkongdirectories),
+which is not yet included in this repository's generated specification. When that
+operation is synchronized from platform-api, replace the extension with the
+generated SDK method while retaining the data source's all-pages, exact-one-match
+semantics. Run `go test ./src ./internal/sdk ./internal/provider` for local checks
+that do not require a live Konnect organization.
+
 ## Automated Testing
 
 ### Acceptance tests  

@@ -448,6 +448,7 @@ func (p *KonnectProvider) Resources(ctx context.Context) []func() resource.Resou
 
 func (p *KonnectProvider) DataSources(ctx context.Context) []func() datasource.DataSource {
 	return []func() datasource.DataSource{
+		custom.NewIdentityDirectoryDataSource,
 		NewCloudGatewayNetworkDataSource,
 		NewCloudGatewayProviderAccountListDataSource,
 		NewGatewayControlPlaneDataSource,
