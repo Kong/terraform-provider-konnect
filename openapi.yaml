@@ -6,6 +6,7 @@ info:
   contact:
     name: Kong
     url: 'https://cloud.konghq.com'
+    email: support@konghq.com
   x-extensions-note: |
     Entities and properties may be annotated with `x-min-runtime-version`, the
     earliest AI Gateway runtime version (major and minor) that supports them. A
@@ -18,6 +19,9 @@ info:
     `info.x-latest-public-runtime-version` is not generally available yet and
     will be excluded from publicly available deliverables, exactly as if it were
     marked `x-internal`.
+  license:
+    name: Apache 2.0
+    url: 'https://www.apache.org/licenses/LICENSE-2.0.html'
 servers:
   - url: 'https://global.api.konghq.com'
   - url: 'https://us.api.konghq.com'
@@ -4772,6 +4776,203 @@ paths:
           $ref: '#/components/responses/ServiceUnavailable'
       tags:
         - Control Planes
+  '/v2/control-planes/{controlPlaneId}/core-entities/{workspace}/plugins/{PluginId}#Ace':
+    delete:
+      x-speakeasy-entity-operation:
+        terraform-datasource: null
+        terraform-resource: GatewayPluginAce#delete
+      operationId: delete-ace-plugin
+      summary: Delete a Ace plugin in a workspace
+      description: Delete a Ace plugin in a workspace
+      parameters:
+        - $ref: '#/components/parameters/Workspace'
+      responses:
+        '204':
+          description: Successfully deleted Plugin or the resource didn't exist
+        '401':
+          $ref: '#/components/responses/HTTP401Error'
+      tags:
+        - Plugins
+    get:
+      x-speakeasy-entity-operation:
+        terraform-datasource: null
+        terraform-resource: GatewayPluginAce#read
+      operationId: get-ace-plugin
+      summary: Get a Ace plugin in a workspace
+      description: Get a Ace plugin in a workspace
+      parameters:
+        - $ref: '#/components/parameters/Workspace'
+      responses:
+        '200':
+          description: Ace plugin
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/AcePlugin'
+        '401':
+          $ref: '#/components/responses/HTTP401Error'
+        '404':
+          description: Resource does not exist
+      tags:
+        - Plugins
+    parameters:
+      - $ref: '#/components/parameters/PluginId'
+      - $ref: '#/components/parameters/controlPlaneId'
+    put:
+      x-speakeasy-entity-operation:
+        terraform-datasource: null
+        terraform-resource: GatewayPluginAce#update
+      operationId: update-ace-plugin
+      summary: Update a Ace plugin in a workspace
+      description: Update a Ace plugin in a workspace
+      parameters:
+        - $ref: '#/components/parameters/Workspace'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/AcePlugin'
+      responses:
+        '200':
+          description: Ace plugin
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/AcePlugin'
+        '401':
+          $ref: '#/components/responses/HTTP401Error'
+      tags:
+        - Plugins
+  '/v2/control-planes/{controlPlaneId}/core-entities/{workspace}/plugins#Ace':
+    parameters:
+      - $ref: '#/components/parameters/controlPlaneId'
+    post:
+      x-speakeasy-entity-operation:
+        terraform-datasource: null
+        terraform-resource: GatewayPluginAce#create
+      operationId: create-ace-plugin
+      summary: Create a Ace plugin in a workspace
+      description: Create a Ace plugin in a workspace
+      parameters:
+        - $ref: '#/components/parameters/Workspace'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/AcePlugin'
+      responses:
+        '201':
+          description: Created Ace plugin
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/AcePlugin'
+        '401':
+          $ref: '#/components/responses/HTTP401Error'
+      tags:
+        - Plugins
+  '/v2/control-planes/{controlPlaneId}/core-entities/{workspace}/services':
+    parameters:
+      - $ref: '#/components/parameters/controlPlaneId'
+    post:
+      x-speakeasy-entity-operation:
+        terraform-datasource: null
+        terraform-resource: GatewayService#create
+      operationId: create-service
+      summary: Create a new Service in a workspace
+      description: Create a new Service in a workspace
+      parameters:
+        - $ref: '#/components/parameters/Workspace'
+      requestBody:
+        description: Description of the new Service for creation
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/ServiceRequest'
+      responses:
+        '201':
+          description: Successfully created Service
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Service'
+        '401':
+          $ref: '#/components/responses/HTTP401Error'
+      tags:
+        - Services
+  '/v2/control-planes/{controlPlaneId}/core-entities/{workspace}/services/{ServiceId}':
+    delete:
+      x-speakeasy-entity-operation:
+        terraform-datasource: null
+        terraform-resource: GatewayService#delete
+      operationId: delete-service
+      summary: Delete a Service in a workspace
+      description: Delete a Service in a workspace
+      parameters:
+        - $ref: '#/components/parameters/ServiceId'
+        - $ref: '#/components/parameters/Workspace'
+      responses:
+        '204':
+          description: Successfully deleted Service or the resource didn't exist
+        '401':
+          $ref: '#/components/responses/HTTP401Error'
+      tags:
+        - Services
+    get:
+      x-speakeasy-entity-operation:
+        terraform-datasource: null
+        terraform-resource: GatewayService#read
+      operationId: get-service
+      summary: Get a Service in a workspace
+      description: Get a Service using ID or name in a workspace.
+      parameters:
+        - $ref: '#/components/parameters/Workspace'
+      responses:
+        '200':
+          description: Successfully fetched Service
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Service'
+        '401':
+          $ref: '#/components/responses/HTTP401Error'
+        '404':
+          description: Resource does not exist
+      tags:
+        - Services
+    parameters:
+      - $ref: '#/components/parameters/ServiceId'
+      - $ref: '#/components/parameters/controlPlaneId'
+    put:
+      x-speakeasy-entity-operation:
+        terraform-datasource: null
+        terraform-resource: GatewayService#update
+      operationId: upsert-service
+      summary: Upsert a Service in a workspace
+      description: Create or Update Service using ID or name in a workspace.
+      parameters:
+        - $ref: '#/components/parameters/Workspace'
+      requestBody:
+        description: Description of the Service
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/ServiceRequest'
+      responses:
+        '200':
+          description: Successfully upserted Service
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Service'
+        '401':
+          $ref: '#/components/responses/HTTP401Error'
+      tags:
+        - Services
   /v2/dcr-providers:
     post:
       x-speakeasy-entity-operation:
@@ -7632,6 +7833,16 @@ components:
       schema:
         $ref: '#/components/schemas/ControlPlaneFilterParameters'
       style: deepObject
+    controlPlaneId:
+      x-speakeasy-param-force-new: true
+      name: controlPlaneId
+      in: path
+      required: true
+      schema:
+        type: string
+        format: uuid
+        example: 9524ec7d-36d9-465d-a8c5-83a3c9390458
+      description: The UUID of your control plane. This variable is available in the Konnect manager.
     ControlPlanePageNumber:
       name: 'page[number]'
       description: Determines which page of the entities to retrieve.
@@ -7749,6 +7960,15 @@ components:
         type: integer
         example: 100
       x-speakeasy-terraform-ignore: true
+    PluginId:
+      description: ID of the Plugin to lookup
+      example: 3473c251-5b6c-4f45-b1ff-7ede735a366d
+      in: path
+      name: PluginId
+      required: true
+      schema:
+        type: string
+      x-speakeasy-match: id
     PortalId:
       schema:
         type: string
@@ -7776,6 +7996,15 @@ components:
       schema:
         type: string
         format: uuid
+      x-speakeasy-match: id
+    ServiceId:
+      description: ID of the Service to lookup
+      example: 7fca84d6-7d37-4a74-a7b0-93e576089a41
+      in: path
+      name: ServiceId
+      required: true
+      schema:
+        type: string
       x-speakeasy-match: id
     SnippetId:
       schema:
@@ -7860,6 +8089,16 @@ components:
       in: path
       required: true
       x-speakeasy-match: id
+    Workspace:
+      description: The name of the workspace
+      in: path
+      name: workspace
+      required: true
+      schema:
+        type: string
+        example: team-payments
+        default: default
+      x-speakeasy-param-force-new: true
   schemas:
     ControlPlaneSortQuery:
       type: string
@@ -9722,7 +9961,9 @@ components:
       description: The name of the font to render in the browser.
       type: string
       example: Roboto
+      default: ''
       enum:
+        - ''
         - Roboto
         - Inter
         - Open Sans
@@ -9768,10 +10009,13 @@ components:
       properties:
         logo:
           $ref: '#/components/schemas/V2AppearanceImage'
+          x-gen-optional-computed: true
         favicon:
           $ref: '#/components/schemas/V2AppearanceImage'
+          x-gen-optional-computed: true
         catalog_cover:
           $ref: '#/components/schemas/V2AppearanceImage'
+          x-gen-optional-computed: true
       example:
         logo:
           data: 'data:image/png;base64,bmljZV9sb29raW5nX3BpY3R1cmU='
@@ -10149,6 +10393,7 @@ components:
       description: The name of the font to render in the browser.
       type: string
       example: Roboto
+      default: ''
       enum:
         - ''
         - Roboto
@@ -12806,6 +13051,9 @@ components:
       description: The configuration data for creating an OIDC authentication integration.
       type: object
       properties:
+        type:
+          type: string
+          const: oidc
         issuer_url:
           $ref: '#/components/schemas/OIDCIdentityProviderIssuer'
         client_id:
@@ -12823,43 +13071,25 @@ components:
         - client_secret
       title: Create OIDC Identity Provider Config
       x-speakeasy-name-override: OIDCIdentityProviderConfig
-    schemas-PortalSAMLIdentityProviderConfig:
-      description: The identity provider that contains configuration data for the SAML authentication integration.
+    CreateSAMLIdentityProviderConfig:
+      description: Configuration for a SAML identity provider create request.
       type: object
       properties:
+        type:
+          type: string
+          const: saml
         idp_metadata_url:
           $ref: '#/components/schemas/SAMLIdentityProviderMetadataURL'
         idp_metadata_xml:
-          description: 'The identity provider''s SAML metadata. If the identity provider supports a metadata URL, you can use the idp_metadata_url field instead.'
           type: string
           default: ''
-        sp_metadata_url:
-          type: string
-          format: path
-          example: /api/v2/developer/authenticate/saml/metadata
-          readOnly: true
-          x-speakeasy-param-suppress-computed-diff: true
-        sp_entity_id:
-          description: The entity ID of the service provider (SP).
-          type: string
-          example: 'https://cloud.konghq.com/sp/00000000-0000-0000-0000-000000000000'
-          readOnly: true
-          x-speakeasy-param-suppress-computed-diff: true
-        callback_url:
-          description: The path URL where the SAML identity provider sends authentication responses after successful login attempts.
-          type: string
-          format: path
-          example: /api/v2/developer/authenticate/saml/acs
-          readOnly: true
-          x-speakeasy-param-suppress-computed-diff: true
       additionalProperties: false
-      title: Portal SAML Identity Provider Config
-      x-speakeasy-name-override: SAMLIdentityProviderConfig
+      title: Create SAML Identity Provider Config
     PortalCreateIdentityProviderConfig:
       description: The configuration data for creating an authentication integration.
       oneOf:
         - $ref: '#/components/schemas/CreateOIDCIdentityProviderConfig'
-        - $ref: '#/components/schemas/schemas-PortalSAMLIdentityProviderConfig'
+        - $ref: '#/components/schemas/CreateSAMLIdentityProviderConfig'
       title: Portal Create Identity Provider Config
     PortalCreateIdentityProvider:
       description: The identity provider that contains configuration data for creating an authentication integration.
@@ -12872,6 +13102,9 @@ components:
         config:
           $ref: '#/components/schemas/PortalCreateIdentityProviderConfig'
       title: Portal Identity Provider
+      x-declarative-transform-to-api:
+        jq: |
+          .type = .config.type | del(.config.type)
     UpdateIdentityProviderEnabled:
       description: |
         Indicates whether the identity provider is enabled.
@@ -13026,6 +13259,9 @@ components:
       additionalProperties: false
       minProperties: 1
       title: Portal Identity Provider
+      x-declarative-transform-to-api:
+        jq: |
+          del(.config.type)
     PortalAllowedIPs:
       description: The list of allowed ips for the portal.
       type: array
@@ -13484,6 +13720,7 @@ components:
         - $ref: '#/components/schemas/CustomFormSelectFieldInput'
         - $ref: '#/components/schemas/CustomFormCheckboxFieldInput'
         - $ref: '#/components/schemas/CustomFormSubmitFieldInput'
+      x-declarative-json: unstructured
     CustomFormFieldBuiltIn:
       description: |
         Marks a field that comes with the form by default.
@@ -14171,6 +14408,7 @@ components:
           $ref: '#/components/schemas/ApiDocumentStatus'
         parent_document_id:
           $ref: '#/components/schemas/ApiDocumentParentDocumentId'
+          x-gen-optional-computed: true
         created_at:
           $ref: '#/components/schemas/CreatedAt'
         updated_at:
@@ -14728,6 +14966,7 @@ components:
           format: uuid
           default: ''
           nullable: true
+          x-gen-optional-computed: true
         title:
           type: string
         slug:
@@ -14762,8 +15001,7 @@ components:
       x-declarative-transform-from-api:
         jq: |
           . + {
-            content: (.content | @base64),
-            parent_document_id: (if .parent_document_id == "" then null else .parent_document_id end)
+            content: (.content | @base64)
           }
     AuthStrategySyncError:
       type: object
@@ -14993,9 +15231,8 @@ components:
           description: The description of the API product.
           type: string
           example: Text describing the API product
-          default: null
+          default: ''
           nullable: true
-          x-speakeasy-param-computed: false
         labels:
           $ref: '#/components/schemas/LabelsUpdate'
         public_labels:
@@ -15093,6 +15330,7 @@ components:
           example: dd4e1b98-3629-4dd3-acc0-759a726ffee2
           default: null
           nullable: true
+          x-gen-optional-computed: true
           x-speakeasy-param-computed: false
         slug:
           description: document slug. must be unique accross documents belonging to an api product
@@ -15630,6 +15868,7 @@ components:
       properties:
         provider_type:
           type: string
+          default: auth0
           const: auth0
         dcr_config:
           $ref: '#/components/schemas/CreateDcrConfigAuth0InRequest'
@@ -15644,6 +15883,7 @@ components:
         labels:
           default: {}
           $ref: '#/components/schemas/Labels'
+          x-gen-optional-computed: true
       required:
         - provider_type
         - dcr_config
@@ -15656,6 +15896,7 @@ components:
       properties:
         provider_type:
           type: string
+          default: azureAd
           const: azureAd
         dcr_config:
           $ref: '#/components/schemas/CreateDcrConfigAzureAdInRequest'
@@ -15670,6 +15911,7 @@ components:
         labels:
           default: {}
           $ref: '#/components/schemas/Labels'
+          x-gen-optional-computed: true
       required:
         - provider_type
         - dcr_config
@@ -15682,6 +15924,7 @@ components:
       properties:
         provider_type:
           type: string
+          default: curity
           const: curity
         dcr_config:
           $ref: '#/components/schemas/CreateDcrConfigCurityInRequest'
@@ -15696,6 +15939,7 @@ components:
         labels:
           default: {}
           $ref: '#/components/schemas/Labels'
+          x-gen-optional-computed: true
       required:
         - provider_type
         - dcr_config
@@ -15708,6 +15952,7 @@ components:
       properties:
         provider_type:
           type: string
+          default: okta
           const: okta
         dcr_config:
           $ref: '#/components/schemas/CreateDcrConfigOktaInRequest'
@@ -15722,6 +15967,7 @@ components:
         labels:
           default: {}
           $ref: '#/components/schemas/Labels'
+          x-gen-optional-computed: true
       required:
         - provider_type
         - dcr_config
@@ -15734,6 +15980,7 @@ components:
       properties:
         provider_type:
           type: string
+          default: kongIdentity
           const: kongIdentity
         dcr_config:
           $ref: '#/components/schemas/CreateDcrConfigKongIdentityInRequest'
@@ -15748,6 +15995,7 @@ components:
         labels:
           default: {}
           $ref: '#/components/schemas/Labels'
+          x-gen-optional-computed: true
       required:
         - provider_type
         - name
@@ -15759,6 +16007,7 @@ components:
       properties:
         provider_type:
           type: string
+          default: http
           const: http
         dcr_config:
           $ref: '#/components/schemas/CreateDcrConfigHttpInRequest'
@@ -15773,6 +16022,7 @@ components:
         labels:
           default: {}
           $ref: '#/components/schemas/Labels'
+          x-gen-optional-computed: true
       required:
         - provider_type
         - dcr_config
@@ -38006,6 +38256,958 @@ components:
         - identifier
         - transport
       title: MCPPackage
+    AcePlugin:
+      allOf:
+        - $ref: '#/components/schemas/PluginBase'
+        - $ref: '#/components/schemas/AcePluginConfig'
+    AcePluginConfig:
+      x-speakeasy-entity: GatewayPluginAce
+      properties:
+        config:
+          type: object
+          default: null
+          nullable: true
+          properties:
+            anonymous:
+              description: 'An optional string (consumer UUID or username) value to use as an `anonymous` consumer if authentication fails. If empty (default null), the request will fail with an authentication failure `4xx`. When set, the plugin will skip ACE processing for requests that are already authenticated by other plugins with higher priority.'
+              type: string
+              default: null
+              nullable: true
+              x-speakeasy-param-computed: false
+            match_policy:
+              description: 'Determines how the ACE plugin will behave when a request doesn''t match an existing operation from an API or API package in Dev Portal. The `required` setting requires every incoming request to match a defined operation. If a request doesn''t match, ACE rejects the request outright with a 404. The `if_present` setting makes the ACE plugin only engage with a request when it matches an operation, allowing a request to still be processed by other plugins with a lower priority than ACE.'
+              type: string
+              default: if_present
+              enum:
+                - if_present
+                - required
+              x-speakeasy-unknown-values: allow
+            rate_limiting:
+              type: object
+              default: null
+              nullable: true
+              properties:
+                redis:
+                  type: object
+                  default: null
+                  nullable: true
+                  properties:
+                    cloud_authentication:
+                      description: Cloud auth related configs for connecting to a Cloud Provider's Redis instance.
+                      type: object
+                      default: null
+                      nullable: true
+                      properties:
+                        auth_provider:
+                          description: Auth providers to be used to authenticate to a Cloud Provider's Redis instance.
+                          type: string
+                          enum:
+                            - aws
+                            - azure
+                            - gcp
+                            - oauth
+                          x-referenceable: true
+                          x-speakeasy-unknown-values: allow
+                        aws_access_key_id:
+                          description: AWS Access Key ID to be used for authentication when `auth_provider` is set to `aws`.
+                          type: string
+                          default: null
+                          nullable: true
+                          x-encrypted: true
+                          x-referenceable: true
+                          x-speakeasy-param-computed: false
+                        aws_assume_role_arn:
+                          description: The ARN of the IAM role to assume for generating ElastiCache IAM authentication tokens.
+                          type: string
+                          default: null
+                          nullable: true
+                          x-encrypted: true
+                          x-referenceable: true
+                          x-speakeasy-param-computed: false
+                        aws_cache_name:
+                          description: The name of the AWS Elasticache cluster when `auth_provider` is set to `aws`.
+                          type: string
+                          default: null
+                          nullable: true
+                          x-referenceable: true
+                          x-speakeasy-param-computed: false
+                        aws_is_serverless:
+                          description: This flag specifies whether the cluster is serverless when auth_provider is set to `aws`.
+                          type: boolean
+                          default: true
+                        aws_region:
+                          description: The region of the AWS ElastiCache cluster when `auth_provider` is set to `aws`.
+                          type: string
+                          default: null
+                          nullable: true
+                          x-referenceable: true
+                          x-speakeasy-param-computed: false
+                        aws_role_session_name:
+                          description: The session name for the temporary credentials when assuming the IAM role.
+                          type: string
+                          default: null
+                          nullable: true
+                          x-encrypted: true
+                          x-referenceable: true
+                          x-speakeasy-param-computed: false
+                        aws_secret_access_key:
+                          description: AWS Secret Access Key to be used for authentication when `auth_provider` is set to `aws`.
+                          type: string
+                          default: null
+                          nullable: true
+                          x-encrypted: true
+                          x-referenceable: true
+                          x-speakeasy-param-computed: false
+                        azure_client_id:
+                          description: Azure Client ID to be used for authentication when `auth_provider` is set to `azure`.
+                          type: string
+                          default: null
+                          nullable: true
+                          x-encrypted: true
+                          x-referenceable: true
+                          x-speakeasy-param-computed: false
+                        azure_client_secret:
+                          description: Azure Client Secret to be used for authentication when `auth_provider` is set to `azure`.
+                          type: string
+                          default: null
+                          nullable: true
+                          x-encrypted: true
+                          x-referenceable: true
+                          x-speakeasy-param-computed: false
+                        azure_tenant_id:
+                          description: Azure Tenant ID to be used for authentication when `auth_provider` is set to `azure`.
+                          type: string
+                          default: null
+                          nullable: true
+                          x-encrypted: true
+                          x-referenceable: true
+                          x-speakeasy-param-computed: false
+                        gcp_service_account_json:
+                          description: GCP Service Account JSON to be used for authentication when `auth_provider` is set to `gcp`.
+                          type: string
+                          default: null
+                          nullable: true
+                          x-encrypted: true
+                          x-referenceable: true
+                          x-speakeasy-param-computed: false
+                        oauth:
+                          description: OAuth 2.0 client configuration used to authenticate to Redis when `auth_provider` is set to `oauth`.
+                          type: object
+                          default: null
+                          nullable: true
+                          properties:
+                            auth_method:
+                              description: Client authentication method used against the token endpoint.
+                              type: string
+                              default: client_secret_post
+                              enum:
+                                - client_secret_basic
+                                - client_secret_jwt
+                                - client_secret_post
+                              x-speakeasy-unknown-values: allow
+                            client_id:
+                              description: OAuth 2.0 client ID.
+                              type: string
+                              default: null
+                              nullable: true
+                              x-referenceable: true
+                              x-speakeasy-param-computed: false
+                            client_secret:
+                              description: OAuth 2.0 client secret.
+                              type: string
+                              default: null
+                              nullable: true
+                              x-encrypted: true
+                              x-referenceable: true
+                              x-speakeasy-param-computed: false
+                            client_secret_jwt_alg:
+                              description: Signing algorithm used for `client_secret_jwt` client authentication.
+                              type: string
+                              default: HS512
+                              enum:
+                                - HS256
+                                - HS512
+                              x-speakeasy-unknown-values: allow
+                            grant_type:
+                              description: OAuth 2.0 grant type used to request access tokens.
+                              type: string
+                              default: client_credentials
+                              enum:
+                                - client_credentials
+                                - password
+                              x-speakeasy-unknown-values: allow
+                            password:
+                              description: 'Resource owner password, used with the `password` grant type.'
+                              type: string
+                              default: null
+                              nullable: true
+                              x-encrypted: true
+                              x-referenceable: true
+                              x-speakeasy-param-computed: false
+                            redis_username:
+                              description: Static Redis ACL username sent with `AUTH <username> <token>`.
+                              type: string
+                              default: null
+                              nullable: true
+                              x-referenceable: true
+                              x-speakeasy-param-computed: false
+                            redis_username_claim:
+                              description: 'JWT claim in the access token used to derive the Redis ACL username (for example, `oid` for Microsoft Entra ID).'
+                              type: string
+                              default: null
+                              nullable: true
+                              x-speakeasy-param-computed: false
+                            scopes:
+                              description: OAuth 2.0 scopes to request.
+                              type: array
+                              items:
+                                type: string
+                              default: []
+                            ssl_verify:
+                              description: Whether to verify the TLS certificate of the token endpoint.
+                              type: boolean
+                              default: true
+                            timeout:
+                              description: 'Timeout, in milliseconds, for requests to the token endpoint.'
+                              type: integer
+                              default: 10000
+                              maximum: 2147483646
+                              minimum: 0
+                            token_endpoint:
+                              description: OAuth 2.0 token endpoint URL used to request access tokens.
+                              type: string
+                              default: null
+                              nullable: true
+                              x-speakeasy-param-computed: false
+                            token_headers:
+                              description: Additional HTTP headers to send with the token request.
+                              type: object
+                              default: null
+                              additionalProperties:
+                                type: string
+                              nullable: true
+                              x-speakeasy-param-computed: false
+                            token_post_args:
+                              description: Additional POST body arguments to send with the token request.
+                              type: object
+                              default: null
+                              additionalProperties:
+                                type: string
+                              nullable: true
+                              x-speakeasy-param-computed: false
+                            username:
+                              description: 'Resource owner username, used with the `password` grant type.'
+                              type: string
+                              default: null
+                              nullable: true
+                              x-referenceable: true
+                              x-speakeasy-param-computed: false
+                          x-speakeasy-param-computed: false
+                      x-speakeasy-param-computed: false
+                    cluster_max_redirections:
+                      description: Maximum retry attempts for redirection.
+                      type: integer
+                      default: 5
+                    cluster_nodes:
+                      description: Cluster addresses to use for Redis connections when the `redis` strategy is defined. Defining this field implies using a Redis Cluster. The minimum length of the array is 1 element.
+                      type: array
+                      items:
+                        properties:
+                          ip:
+                            description: 'A string representing a host name, such as example.com.'
+                            type: string
+                            default: 127.0.0.1
+                          port:
+                            description: 'An integer representing a port number between 0 and 65535, inclusive.'
+                            type: integer
+                            default: 6379
+                            maximum: 65535
+                            minimum: 0
+                        type: object
+                      default: null
+                      minItems: 1
+                      nullable: true
+                      x-speakeasy-param-computed: false
+                    connect_timeout:
+                      description: An integer representing a timeout in milliseconds. Must be between 0 and 2^31-2.
+                      type: integer
+                      default: 2000
+                      maximum: 2147483646
+                      minimum: 0
+                    connection_is_proxied:
+                      description: 'If the connection to Redis is proxied (e.g. Envoy), set it `true`. Set the `host` and `port` to point to the proxy address.'
+                      type: boolean
+                      default: false
+                    database:
+                      description: Database to use for the Redis connection when using the `redis` strategy
+                      type: integer
+                      default: 0
+                    host:
+                      description: 'A string representing a host name, such as example.com.'
+                      type: string
+                      default: 127.0.0.1
+                      x-referenceable: true
+                    keepalive_backlog:
+                      description: 'Limits the total number of opened connections for a pool. If the connection pool is full, connection queues above the limit go into the backlog queue. If the backlog queue is full, subsequent connect operations fail and return `nil`. Queued operations (subject to set timeouts) resume once the number of connections in the pool is less than `keepalive_pool_size`. If latency is high or throughput is low, try increasing this value. Empirically, this value is larger than `keepalive_pool_size`.'
+                      type: integer
+                      default: null
+                      maximum: 2147483646
+                      minimum: 0
+                      nullable: true
+                      x-speakeasy-param-computed: false
+                    keepalive_pool_size:
+                      description: 'The size limit for every cosocket connection pool associated with every remote server, per worker process. If neither `keepalive_pool_size` nor `keepalive_backlog` is specified, no pool is created. If `keepalive_pool_size` isn''t specified but `keepalive_backlog` is specified, then the pool uses the default value. Try to increase (e.g. 512) this value if latency is high or throughput is low.'
+                      type: integer
+                      default: 256
+                      maximum: 2147483646
+                      minimum: 1
+                    password:
+                      description: 'Password to use for Redis connections. If undefined, no AUTH commands are sent to Redis.'
+                      type: string
+                      default: null
+                      nullable: true
+                      x-encrypted: true
+                      x-referenceable: true
+                      x-speakeasy-param-computed: false
+                    port:
+                      description: 'An integer representing a port number between 0 and 65535, inclusive.'
+                      type: string
+                      default: '6379'
+                      maximum: 65535
+                      minimum: 0
+                      x-referenceable: true
+                    read_timeout:
+                      description: An integer representing a timeout in milliseconds. Must be between 0 and 2^31-2.
+                      type: integer
+                      default: 2000
+                      maximum: 2147483646
+                      minimum: 0
+                    send_timeout:
+                      description: An integer representing a timeout in milliseconds. Must be between 0 and 2^31-2.
+                      type: integer
+                      default: 2000
+                      maximum: 2147483646
+                      minimum: 0
+                    sentinel_master:
+                      description: Sentinel master to use for Redis connections. Defining this value implies using Redis Sentinel.
+                      type: string
+                      default: null
+                      nullable: true
+                      x-speakeasy-param-computed: false
+                    sentinel_nodes:
+                      description: Sentinel node addresses to use for Redis connections when the `redis` strategy is defined. Defining this field implies using a Redis Sentinel. The minimum length of the array is 1 element.
+                      type: array
+                      items:
+                        properties:
+                          host:
+                            description: 'A string representing a host name, such as example.com.'
+                            type: string
+                            default: 127.0.0.1
+                          port:
+                            description: 'An integer representing a port number between 0 and 65535, inclusive.'
+                            type: integer
+                            default: 6379
+                            maximum: 65535
+                            minimum: 0
+                        type: object
+                      default: null
+                      minItems: 1
+                      nullable: true
+                      x-speakeasy-param-computed: false
+                    sentinel_password:
+                      description: 'Sentinel password to authenticate with a Redis Sentinel instance. If undefined, no AUTH commands are sent to Redis Sentinels.'
+                      type: string
+                      default: null
+                      nullable: true
+                      x-encrypted: true
+                      x-referenceable: true
+                      x-speakeasy-param-computed: false
+                    sentinel_role:
+                      description: Sentinel role to use for Redis connections when the `redis` strategy is defined. Defining this value implies using Redis Sentinel.
+                      type: string
+                      enum:
+                        - any
+                        - master
+                        - slave
+                      x-speakeasy-unknown-values: allow
+                    sentinel_username:
+                      description: 'Sentinel username to authenticate with a Redis Sentinel instance. If undefined, ACL authentication won''t be performed. This requires Redis v6.2.0+.'
+                      type: string
+                      default: null
+                      nullable: true
+                      x-referenceable: true
+                      x-speakeasy-param-computed: false
+                    server_name:
+                      description: A string representing an SNI (server name indication) value for TLS.
+                      type: string
+                      default: null
+                      nullable: true
+                      x-referenceable: true
+                      x-speakeasy-param-computed: false
+                    ssl:
+                      description: 'If set to true, uses SSL to connect to Redis.'
+                      type: boolean
+                      default: false
+                    ssl_verify:
+                      description: 'If set to true, verifies the validity of the server SSL certificate. If setting this parameter, also configure `lua_ssl_trusted_certificate` in `kong.conf` to specify the CA (or server) certificate used by your Redis server. You may also need to configure `lua_ssl_verify_depth` accordingly.'
+                      type: boolean
+                      default: false
+                    username:
+                      description: 'Username to use for Redis connections. If undefined, ACL authentication won''t be performed. This requires Redis v6.0.0+. To be compatible with Redis v5.x.y, you can set it to `default`.'
+                      type: string
+                      default: null
+                      nullable: true
+                      x-referenceable: true
+                      x-speakeasy-param-computed: false
+                  x-speakeasy-param-computed: false
+                  x-speakeasy-transform-from-api:
+                    jq: |
+                      if has("port") then .port |= if type == "number" then tostring else . end else . end
+                  x-speakeasy-transform-to-api:
+                    jq: |
+                      if has("port") then if (.port | type) == "string" and (.port | test("^[0-9]+$")) then .port |= tonumber else . end else . end
+                sync_rate:
+                  description: 'How often to sync counter data to the central data store. A value of 0 results in synchronous behavior (counter synchronization happens in each request''s context and contributes directly to the latency of the request). A value greater than 0 results in asynchronous behavior and specifies the interval (in seconds) for synchronizing counters. The minimum allowed interval is 0.02 seconds (20ms). If omitted, the plugin ignores sync behavior entirely and only stores counters in node memory.'
+                  type: number
+                  default: null
+                  maximum: 3600
+                  minimum: 0
+                  nullable: true
+                  x-speakeasy-param-computed: false
+              x-speakeasy-param-computed: false
+          x-speakeasy-param-computed: false
+        name:
+          const: ace
+        protocols:
+          description: A set of strings representing HTTP protocols.
+          type: array
+          items:
+            enum:
+              - grpc
+              - grpcs
+              - http
+              - https
+            type: string
+            x-speakeasy-unknown-values: allow
+          format: set
+          default:
+            - grpc
+            - grpcs
+            - http
+            - https
+        route:
+          description: 'If set, the plugin will only activate when receiving requests via the specified route. Leave unset for the plugin to activate regardless of the route being used.'
+          type: object
+          default: null
+          additionalProperties: false
+          nullable: true
+          properties:
+            id:
+              type: string
+          x-speakeasy-param-computed: false
+        service:
+          description: 'If set, the plugin will only activate when receiving requests via one of the routes belonging to the specified Service. Leave unset for the plugin to activate regardless of the Service being matched.'
+          type: object
+          default: null
+          additionalProperties: false
+          nullable: true
+          properties:
+            id:
+              type: string
+          x-speakeasy-param-computed: false
+      x-speakeasy-entity-version: 1
+      x-supported-partials:
+        - name: redis-ee
+          paths:
+            - config.rate_limiting.redis
+    GatewayUnauthorizedError:
+      type: object
+      properties:
+        message:
+          type: string
+        status:
+          type: integer
+      required:
+        - message
+        - status
+    PluginBase:
+      description: 'A Plugin entity represents a plugin configuration that will be executed during the HTTP request/response lifecycle. It is how you can add functionalities to Services that run behind Kong, like Authentication or Rate Limiting for example. You can find more information about how to install and what values each plugin takes by visiting the [Kong Hub](https://docs.konghq.com/hub/). When adding a Plugin Configuration to a Service, every request made by a client to that Service will run said Plugin. If a Plugin needs to be tuned to different values for some specific Consumers, you can do so by creating a separate plugin instance that specifies both the Service and the Consumer, through the `service` and `consumer` fields.'
+      type: object
+      properties:
+        condition:
+          description: 'An expression used for conditional control over plugin execution. If the expression evaluates to `true` during the request flow, the plugin is executed; otherwise, it is skipped.'
+          type: string
+          default: null
+          maxLength: 1024
+          nullable: true
+          x-speakeasy-param-computed: false
+        created_at:
+          description: Unix epoch when the resource was created.
+          type: integer
+          nullable: true
+          readOnly: true
+          x-speakeasy-param-suppress-computed-diff: true
+        enabled:
+          description: Whether the plugin is applied.
+          type: boolean
+          default: true
+          nullable: true
+        id:
+          description: A string representing a UUID (universally unique identifier).
+          type: string
+          minLength: 1
+          nullable: true
+          readOnly: true
+          x-speakeasy-param-suppress-computed-diff: true
+        instance_name:
+          description: A unique string representing a UTF-8 encoded name.
+          type: string
+          default: null
+          nullable: true
+          x-speakeasy-param-computed: false
+        name:
+          description: 'The name of the Plugin that''s going to be added. Currently, the Plugin must be installed in every Kong instance separately.'
+          type: string
+          minLength: 1
+        ordering:
+          type: object
+          default: null
+          nullable: true
+          properties:
+            after:
+              type: object
+              nullable: false
+              properties:
+                access:
+                  type: array
+                  items:
+                    type: string
+                  nullable: false
+            before:
+              type: object
+              nullable: false
+              properties:
+                access:
+                  type: array
+                  items:
+                    type: string
+                  nullable: false
+          x-speakeasy-param-computed: false
+        partials:
+          description: A list of partials to be used by the plugin.
+          type: array
+          items:
+            properties:
+              id:
+                description: A string representing a UUID (universally unique identifier).
+                type: string
+                minLength: 1
+              name:
+                description: A unique string representing a UTF-8 encoded name.
+                type: string
+                x-speakeasy-param-computed: true
+              path:
+                type: string
+                x-speakeasy-param-computed: true
+            type: object
+            required:
+              - path
+              - path
+          default: null
+          nullable: true
+          x-speakeasy-param-computed: false
+        tags:
+          description: An optional set of strings associated with the Plugin for grouping and filtering.
+          type: array
+          items:
+            description: A string representing a tag.
+            type: string
+          default: null
+          nullable: true
+          x-speakeasy-param-computed: false
+        updated_at:
+          description: Unix epoch when the resource was last updated.
+          type: integer
+          nullable: true
+          readOnly: true
+          x-speakeasy-param-suppress-computed-diff: true
+      additionalProperties: false
+      required:
+        - name
+    Service:
+      x-speakeasy-entity: GatewayService
+      description: 'Service entities, as the name implies, are abstractions of each of your own upstream services. Examples of Services would be a data transformation microservice, a billing API, etc. The main attribute of a Service is its URL (where Kong should proxy traffic to), which can be set as a single string or by specifying its `protocol`, `host`, `port` and `path` individually. Services are associated to Routes (a Service can have many Routes associated with it). Routes are entry-points in Kong and define rules to match client requests. Once a Route is matched, Kong proxies the request to its associated Service. See the [Proxy Reference][proxy-reference] for a detailed explanation of how Kong proxies traffic.'
+      type: object
+      properties:
+        ca_certificates:
+          description: 'Array of `CA Certificate` object UUIDs that are used to build the trust store while verifying upstream server''s TLS certificate. If set to `null` when Nginx default is respected. If default CA list in Nginx are not specified and TLS verification is enabled, then handshake with upstream server will always fail (because no CA are trusted).'
+          type: array
+          items:
+            type: string
+          default: null
+          nullable: true
+          x-speakeasy-param-computed: false
+        client_certificate:
+          description: Certificate to be used as client certificate while TLS handshaking to the upstream server.
+          type: object
+          default: null
+          nullable: true
+          properties:
+            id:
+              type: string
+          x-foreign: true
+          x-speakeasy-param-computed: false
+        connect_timeout:
+          description: The timeout in milliseconds for establishing a connection to the upstream server.
+          type: integer
+          default: 60000
+          maximum: 2147483646
+          minimum: 1
+          nullable: true
+        created_at:
+          description: Unix epoch when the resource was created.
+          type: integer
+          nullable: true
+          readOnly: true
+          x-speakeasy-param-suppress-computed-diff: true
+        enabled:
+          description: 'Whether the Service is active. If set to `false`, the proxy behavior will be as if any routes attached to it do not exist (404). Default: `true`.'
+          type: boolean
+          default: true
+          nullable: true
+        host:
+          description: The host of the upstream server. Note that the host value is case sensitive.
+          type: string
+        id:
+          description: A string representing a UUID (universally unique identifier).
+          type: string
+          minLength: 1
+          nullable: true
+          readOnly: true
+          x-speakeasy-param-suppress-computed-diff: true
+        name:
+          description: The Service name.
+          type: string
+          default: null
+          nullable: true
+          x-speakeasy-param-computed: false
+        path:
+          description: The path to be used in requests to the upstream server.
+          type: string
+          default: null
+          nullable: true
+          x-speakeasy-param-computed: false
+        port:
+          description: The upstream server port.
+          type: integer
+          default: 80
+          maximum: 65535
+          minimum: 0
+          nullable: true
+        protocol:
+          description: The protocol used to communicate with the upstream.
+          type: string
+          default: http
+          enum:
+            - grpc
+            - grpcs
+            - http
+            - https
+            - tcp
+            - tls
+            - tls_passthrough
+            - udp
+            - ws
+            - wss
+          nullable: true
+          x-speakeasy-unknown-values: allow
+        read_timeout:
+          description: The timeout in milliseconds between two successive read operations for transmitting a request to the upstream server.
+          type: integer
+          default: 60000
+          maximum: 2147483646
+          minimum: 1
+          nullable: true
+        retries:
+          description: The number of retries to execute upon failure to proxy.
+          type: integer
+          default: 5
+          maximum: 32767
+          minimum: 0
+          nullable: true
+        tags:
+          description: An optional set of strings associated with the Service for grouping and filtering.
+          type: array
+          items:
+            description: A string representing a tag.
+            type: string
+          default: null
+          nullable: true
+          x-speakeasy-param-computed: false
+        tls_sans:
+          description: Additional Subject Alternative Names that can be matched on Upstream server's TLS certificate (in addition to `host`).
+          type: object
+          default: null
+          nullable: true
+          properties:
+            dnsnames:
+              description: A dnsName for TLS verification.
+              type: array
+              items:
+                description: A string representing an SNI (server name indication) value for TLS.
+                type: string
+              default: null
+              nullable: true
+              x-speakeasy-param-computed: false
+            uris:
+              description: An URI for TLS verification.
+              type: array
+              items:
+                description: 'A string representing a URL, such as https://example.com/path/to/resource?q=search.'
+                type: string
+              default: null
+              nullable: true
+              x-speakeasy-param-computed: false
+          x-speakeasy-param-computed: false
+        tls_verify:
+          description: 'Whether to enable verification of upstream server TLS certificate. If set to `null`, then the Nginx default is respected.'
+          type: boolean
+          default: null
+          nullable: true
+          x-speakeasy-param-computed: false
+        tls_verify_depth:
+          description: 'Maximum depth of chain while verifying Upstream server''s TLS certificate. If set to `null`, then the Nginx default is respected.'
+          type: integer
+          default: null
+          maximum: 64
+          minimum: 0
+          nullable: true
+          x-speakeasy-param-computed: false
+        updated_at:
+          description: Unix epoch when the resource was last updated.
+          type: integer
+          nullable: true
+          readOnly: true
+          x-speakeasy-param-suppress-computed-diff: true
+        url:
+          description: 'Helper field to set `protocol`, `host`, `port` and `path` using a URL. This field is write-only and is not returned in responses.'
+          type: string
+          default: null
+          nullable: true
+          writeOnly: true
+          x-speakeasy-ignore: true
+          x-speakeasy-param-computed: false
+        write_timeout:
+          description: The timeout in milliseconds between two successive write operations for transmitting a request to the upstream server.
+          type: integer
+          default: 60000
+          maximum: 2147483646
+          minimum: 1
+          nullable: true
+      example:
+        host: example.internal
+        id: 49fd316e-c457-481c-9fc7-8079153e4f3c
+        name: example-service
+        path: /
+        port: 80
+        protocol: http
+      additionalProperties: false
+      required:
+        - host
+      x-speakeasy-entity-version: 1
+    ServiceRequest:
+      type: object
+      properties:
+        ca_certificates:
+          description: 'Array of `CA Certificate` object UUIDs that are used to build the trust store while verifying upstream server''s TLS certificate. If set to `null` when Nginx default is respected. If default CA list in Nginx are not specified and TLS verification is enabled, then handshake with upstream server will always fail (because no CA are trusted).'
+          type: array
+          items:
+            type: string
+          default: null
+          nullable: true
+          x-speakeasy-param-computed: false
+        client_certificate:
+          description: Certificate to be used as client certificate while TLS handshaking to the upstream server.
+          type: object
+          default: null
+          nullable: true
+          properties:
+            id:
+              type: string
+          x-foreign: true
+          x-speakeasy-param-computed: false
+        connect_timeout:
+          description: The timeout in milliseconds for establishing a connection to the upstream server.
+          type: integer
+          default: 60000
+          maximum: 2147483646
+          minimum: 1
+          nullable: true
+        created_at:
+          description: Unix epoch when the resource was created.
+          type: integer
+          nullable: true
+          readOnly: true
+          x-speakeasy-param-suppress-computed-diff: true
+        description:
+          description: 'User-defined entity description. Konnect only field, not synced to the Gateway.'
+          type: string
+          default: null
+          nullable: true
+          x-speakeasy-param-computed: false
+        enabled:
+          description: 'Whether the Service is active. If set to `false`, the proxy behavior will be as if any routes attached to it do not exist (404). Default: `true`.'
+          type: boolean
+          default: true
+          nullable: true
+        host:
+          description: The host of the upstream server. Note that the host value is case sensitive.
+          type: string
+          default: null
+          nullable: true
+          x-speakeasy-param-computed: false
+        id:
+          description: A string representing a UUID (universally unique identifier).
+          type: string
+          minLength: 1
+          nullable: true
+          readOnly: true
+          x-speakeasy-param-suppress-computed-diff: true
+        managed_by:
+          description: |-
+            Stores information about what manages this entity, such as the tool or system responsible for its lifecycle (for example, `terraform`).
+
+            Keys must be 1–63 characters long and start with an alphanumeric character.
+          type: object
+          default: null
+          additionalProperties:
+            maxLength: 63
+            minLength: 1
+            pattern: '^[a-z0-9A-Z]{1}([a-z0-9A-Z-._]*[a-z0-9A-Z]+)?$'
+            type: string
+          maxProperties: 5
+          nullable: true
+          x-speakeasy-param-computed: false
+        name:
+          description: The Service name.
+          type: string
+          default: null
+          nullable: true
+          x-speakeasy-param-computed: false
+        path:
+          description: The path to be used in requests to the upstream server.
+          type: string
+          default: null
+          nullable: true
+          x-speakeasy-param-computed: false
+        port:
+          description: The upstream server port.
+          type: integer
+          default: 80
+          maximum: 65535
+          minimum: 0
+          nullable: true
+        protocol:
+          description: The protocol used to communicate with the upstream.
+          type: string
+          default: http
+          enum:
+            - grpc
+            - grpcs
+            - http
+            - https
+            - tcp
+            - tls
+            - tls_passthrough
+            - udp
+            - ws
+            - wss
+          nullable: true
+          x-speakeasy-unknown-values: allow
+        read_timeout:
+          description: The timeout in milliseconds between two successive read operations for transmitting a request to the upstream server.
+          type: integer
+          default: 60000
+          maximum: 2147483646
+          minimum: 1
+          nullable: true
+        retries:
+          description: The number of retries to execute upon failure to proxy.
+          type: integer
+          default: 5
+          maximum: 32767
+          minimum: 0
+          nullable: true
+        tags:
+          description: An optional set of strings associated with the Service for grouping and filtering.
+          type: array
+          items:
+            description: A string representing a tag.
+            type: string
+          default: null
+          nullable: true
+          x-speakeasy-param-computed: false
+        tls_sans:
+          description: Additional Subject Alternative Names that can be matched on Upstream server's TLS certificate (in addition to `host`).
+          type: object
+          default: null
+          nullable: true
+          properties:
+            dnsnames:
+              description: A dnsName for TLS verification.
+              type: array
+              items:
+                description: A string representing an SNI (server name indication) value for TLS.
+                type: string
+              default: null
+              nullable: true
+              x-speakeasy-param-computed: false
+            uris:
+              description: An URI for TLS verification.
+              type: array
+              items:
+                description: 'A string representing a URL, such as https://example.com/path/to/resource?q=search.'
+                type: string
+              default: null
+              nullable: true
+              x-speakeasy-param-computed: false
+          x-speakeasy-param-computed: false
+        tls_verify:
+          description: 'Whether to enable verification of upstream server TLS certificate. If set to `null`, then the Nginx default is respected.'
+          type: boolean
+          default: null
+          nullable: true
+          x-speakeasy-param-computed: false
+        tls_verify_depth:
+          description: 'Maximum depth of chain while verifying Upstream server''s TLS certificate. If set to `null`, then the Nginx default is respected.'
+          type: integer
+          default: null
+          maximum: 64
+          minimum: 0
+          nullable: true
+          x-speakeasy-param-computed: false
+        updated_at:
+          description: Unix epoch when the resource was last updated.
+          type: integer
+          nullable: true
+          readOnly: true
+          x-speakeasy-param-suppress-computed-diff: true
+        url:
+          description: 'Helper field to set `protocol`, `host`, `port` and `path` using a URL. This field is write-only and is not returned in responses.'
+          type: string
+          default: null
+          nullable: true
+          writeOnly: true
+          x-speakeasy-param-computed: false
+        write_timeout:
+          description: The timeout in milliseconds between two successive write operations for transmitting a request to the upstream server.
+          type: integer
+          default: 60000
+          maximum: 2147483646
+          minimum: 1
+          nullable: true
+      additionalProperties: false
+      x-flatten-allOf: true
     PortalFormResponse:
       description: 'A custom form configured for a developer portal, including its fields.'
       type: object
@@ -39289,6 +40491,7 @@ components:
                 $ref: '#/components/schemas/ApiDocumentStatus'
               parent_document_id:
                 $ref: '#/components/schemas/ApiDocumentParentDocumentId'
+                x-gen-optional-computed: true
               created_at:
                 $ref: '#/components/schemas/CreatedAt'
               updated_at:
@@ -40391,6 +41594,7 @@ components:
                 $ref: '#/components/schemas/ApiDocumentStatus'
               parent_document_id:
                 $ref: '#/components/schemas/ApiDocumentParentDocumentId'
+                x-gen-optional-computed: true
               created_at:
                 $ref: '#/components/schemas/CreatedAt'
               updated_at:
@@ -41178,16 +42382,18 @@ components:
         application/json:
           schema:
             $ref: '#/components/schemas/CatalogMCPImplementation'
+    HTTP401Error:
+      description: Unauthorized
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/GatewayUnauthorizedError'
   securitySchemes:
     personalAccessToken:
       type: http
       scheme: bearer
       bearerFormat: Token
-      description: |
-        The personal access token is meant to be used as an alternative to basic-auth when accessing Konnect via APIs.
-        You can generate a Personal Access Token (PAT) from the [personal access token page](https://cloud.konghq.com/global/account/tokens/) in the Konnect dashboard.
-        The PAT token must be passed in the header of a request, for example:
-        `curl -X GET 'https://global.api.konghq.com/v2/users/' --header 'Authorization: Bearer kpat_xgfT...'`
+      description: The personal access token is meant to be used as an alternative to basic-auth when accessing Konnect via APIs. You can generate a Personal Access Token (PAT) from the personal access token page in the Konnect dashboard.
     systemAccountAccessToken:
       type: http
       scheme: bearer
@@ -41201,8 +42407,7 @@ components:
       type: http
       scheme: bearer
       bearerFormat: JWT
-      description: |
-        The Konnect access token is meant to be used by the Konnect dashboard and the decK CLI authenticate with.
+      description: The Konnect access token is meant to be used by the Konnect dashboard and the decK CLI to authenticate with.
 tags:
   - name: Control Planes
   - name: Control Plane Groups
@@ -41358,6 +42563,116 @@ tags:
     description: Manage an MCP's version.
   - name: Catalog MCP Implementations
     description: Link an MCP to an AI Gateway MCP.
+  - description: DP Certificates
+    name: DP Certificates
+  - description: Custom Plugin Schemas
+    name: Custom Plugin Schemas
+  - description: Config Stores
+    name: Config Stores
+  - description: Config Store Secrets
+    name: Config Store Secrets
+  - name: ACLs
+  - name: API-keys
+  - name: Basic-auth credentials
+  - description: |-
+      A CA certificate object represents a trusted certificate authority.
+      These objects are used by Kong Gateway to verify the validity of a client or server certificate.
+    name: CA Certificates
+  - description: |
+      A certificate object represents a public certificate, and can be optionally paired with the corresponding private key. These objects are used by Kong Gateway to handle SSL/TLS termination for encrypted requests, or for use as a trusted CA store when validating peer certificate of client/service.
+      <br><br>
+      Certificates are optionally associated with SNI objects to tie a cert/key pair to one or more hostnames.
+      <br><br>
+      If intermediate certificates are required in addition to the main certificate, they should be concatenated together into one string.
+    name: Certificates
+  - name: Cloned Plugins
+  - description: |-
+      Consumer groups enable the organization and categorization of consumers (users or applications) within an API ecosystem.
+      By grouping consumers together, you eliminate the need to manage them individually, providing a scalable, efficient approach to managing configurations.
+    name: Consumer Groups
+  - description: |
+      The consumer object represents a consumer - or a user - of a service.
+      You can either rely on Kong Gateway as the primary datastore, or you can map the consumer list with your database to keep consistency between Kong Gateway and your existing primary datastore.
+    name: Consumers
+  - name: CustomPlugins
+  - name: GraphQL Cost Decorations
+  - name: HMAC-auth credentials
+  - name: JWTs
+  - description: |
+      A JSON Web key set. Key sets are the preferred way to expose keys to plugins because they tell the plugin where to look for keys or have a scoping mechanism to restrict plugins to specific keys.
+    name: KeySets
+  - description: |
+      A key object holds a representation of asymmetric keys in various formats. When Kong Gateway or a Kong plugin requires a specific public or private key to perform certain operations, it can use this entity.
+    name: Keys
+  - name: MTLS-auth credentials
+  - description: 'Some entities in Kong Gateway share common configuration settings that often need to be repeated. For example, multiple plugins that connect to Redis may require the same connection settings. Without Partials, you would need to replicate this configuration across all plugins. If the settings change, you would need to update each plugin individually.'
+    name: Partials
+  - description: |-
+      A plugin entity represents a plugin configuration that will be executed during the HTTP request/response lifecycle. Plugins let you add functionality to services that run behind a Kong Gateway instance, like authentication or rate limiting.
+      You can find more information about available plugins and which values each plugin accepts at the [Plugin Hub](https://developer.konghq.com/plugins/).
+      <br><br>
+      When adding a plugin configuration to a service, the plugin will run on every request made by a client to that service. If a plugin needs to be tuned to different values for some specific consumers, you can do so by creating a separate plugin instance that specifies both the service and the consumer, through the service and consumer fields.
+    name: Plugins
+  - description: |
+      Route entities define rules to match client requests. Each route is associated with a service, and a service may have multiple routes associated to it. Every request matching a given route will be proxied to the associated service. You need at least one matching rule that applies to the protocol being matched by the route.
+      <br><br>
+      The combination of routes and services, and the separation of concerns between them, offers a powerful routing mechanism with which it is possible to define fine-grained entrypoints in Kong Gateway leading to different upstream services of your infrastructure.
+      <br><br>
+      Depending on the protocol, one of the following attributes must be set:
+      <br>
+
+      - `http`: At least one of `methods`, `hosts`, `headers`, or `paths`
+      - `https`: At least one of `methods`, `hosts`, `headers`, `paths`, or `snis`
+      - `tcp`: At least one of `sources` or `destinations`
+      - `tls`: at least one of `sources`, `destinations`, or `snis`
+      - `tls_passthrough`: set `snis`
+      - `grpc`: At least one of `hosts`, `headers`, or `paths`
+      - `grpcs`: At least one of `hosts`, `headers`, `paths`, or `snis`
+      - `ws`: At least one of `hosts`, `headers`, or `paths`
+      - `wss`: At least one of `hosts`, `headers`, `paths`, or `snis`
+        <br>
+        A route can't have both `tls` and `tls_passthrough` protocols at same time.
+        <br><br>
+        Learn more about the router:
+      - [Configure routes using expressions](https://developer.konghq.com/gateway/routing/expressions/)
+    name: Routes
+  - description: |-
+      An SNI object represents a many-to-one mapping of hostnames to a certificate.
+      <br><br>
+      A certificate object can have many hostnames associated with it. When Kong Gateway receives an SSL request, it uses the SNI field in the Client Hello to look up the certificate object based on the SNI associated with the certificate.
+    name: SNIs
+  - description: |
+      Service entities are abstractions of your microservice interfaces or formal APIs. For example, a service could be a data transformation microservice or a billing API.
+      <br><br>
+      The main attribute of a service is the destination URL for proxying traffic. This URL can be set as a single string or by specifying its protocol, host, port and path individually.
+      <br><br>
+      Services are associated to routes, and a single service can have many routes associated with it. Routes are entrypoints in Kong Gateway which define rules to match client requests. Once a route is matched, Kong Gateway proxies the request to its associated service. See the [Route documentation](https://developer.konghq.com/gateway/entities/route/) for a detailed explanation of how Kong proxies traffic.
+      <br><br>
+      Services can be both [tagged and filtered by tags](https://developer.konghq.com/admin-api/).
+    name: Services
+  - description: |
+      A target is an IP address or hostname with a port that identifies an instance of a backend service. Every upstream can have many targets, and the targets can be dynamically added, modified, or deleted. Changes take effect on the fly.
+      <br><br>
+      To disable a target, post a new one with `weight=0`, or use the `DELETE` method to accomplish the same.
+    name: Targets
+  - description: |-
+      The upstream object represents a virtual hostname and can be used to load balance incoming requests over multiple services (targets).
+      <br><br>
+      An upstream also includes a [health checker](https://developer.konghq.com/gateway/traffic-control/health-checks-circuit-breakers/), which can enable and disable targets based on their ability or inability to serve requests.
+      The configuration for the health checker is stored in the upstream object, and applies to all of its targets.
+    name: Upstreams
+  - description: |
+      Vault objects are used to configure different vault connectors for [managing secrets](https://developer.konghq.com/gateway/secrets-management/).
+      Configuring a vault lets you reference secrets from other entities.
+      This allows for a proper separation of secrets and configuration and prevents secret sprawl.
+      <br><br>
+      For example, you could store a certificate and a key in a vault, then reference them from a certificate entity. This way, the certificate and key are not stored in the entity directly and are more secure.
+      <br><br>
+      Secrets rotation can be managed using [TTLs](https://developer.konghq.com/gateway/entities/vault/).
+    name: Vaults
+externalDocs:
+  description: Documentation for Kong Gateway and its APIs
+  url: 'https://developer.konghq.com'
 security:
   - personalAccessToken: []
   - systemAccountAccessToken: []
