@@ -12,6 +12,7 @@ import (
 	"github.com/hashicorp/terraform-plugin-framework/resource"
 	"github.com/hashicorp/terraform-plugin-framework/resource/schema"
 	"github.com/hashicorp/terraform-plugin-framework/resource/schema/planmodifier"
+	"github.com/hashicorp/terraform-plugin-framework/resource/schema/stringplanmodifier"
 	"github.com/hashicorp/terraform-plugin-framework/schema/validator"
 	"github.com/hashicorp/terraform-plugin-framework/types"
 	"github.com/hashicorp/terraform-plugin-framework/types/basetypes"
@@ -81,8 +82,11 @@ func (r *OrgNotificationSubscriptionResource) Schema(ctx context.Context, req re
 				Description: `Entity IDs for which notifications are sent. Use ` + "`" + `*` + "`" + ` for all entities.`,
 			},
 			"event_type": schema.StringAttribute{
-				Required:    true,
-				Description: `Formatted string ID of the notification event.`,
+				Required: true,
+				PlanModifiers: []planmodifier.String{
+					stringplanmodifier.RequiresReplaceIfConfigured(),
+				},
+				Description: `Formatted string ID of the notification event. Requires replacement if changed.`,
 			},
 			"id": schema.StringAttribute{
 				Computed:    true,

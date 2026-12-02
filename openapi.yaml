@@ -29089,6 +29089,7 @@ components:
         type: string
         example: invoice-ready
       x-speakeasy-param-computed: false
+      x-speakeasy-param-force-new: true
     ExpandPartials:
       description: Expand partials for the plugin.
       example: true
