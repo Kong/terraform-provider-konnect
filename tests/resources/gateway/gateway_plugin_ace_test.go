@@ -9,7 +9,6 @@ import (
 
 func TestGatewayPluginAce(t *testing.T) {
 	t.Parallel()
-	t.Skip("ACE plugin is behind a feature flag")
 
 	t.Run("smoke", func(t *testing.T) {
 		resource.Test(t, resource.TestCase{

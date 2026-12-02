@@ -12,7 +12,7 @@ import (
 
 func TestCloudGatewayNetwork(t *testing.T) {
 	t.Run("data source with name filter", func(t *testing.T) {
-		t.Skip("CGW tests can not be run in CI due to long-running resource creation/deletion. This test has been run manually")
+		t.Skip("Cloud Gateway Network acceptance test is run manually")
 		resource.Test(t, resource.TestCase{
 			ProtoV6ProviderFactories: providerFactory,
 			Steps: []resource.TestStep{
