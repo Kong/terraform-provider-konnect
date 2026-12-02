@@ -6,30 +6,7 @@ import (
 	"github.com/kong/terraform-provider-konnect/v3/internal/sdk/internal/utils"
 )
 
-// LatencyStrategy - What metrics to use for latency. Available values are: `tpot` (time-per-output-token) and `e2e`.
-type LatencyStrategy string
-
-const (
-	LatencyStrategyE2e  LatencyStrategy = "e2e"
-	LatencyStrategyTpot LatencyStrategy = "tpot"
-)
-
-func (e LatencyStrategy) ToPointer() *LatencyStrategy {
-	return &e
-}
-
-// IsExact returns true if the value matches a known enum value, false otherwise.
-func (e *LatencyStrategy) IsExact() bool {
-	if e != nil {
-		switch *e {
-		case "e2e", "tpot":
-			return true
-		}
-	}
-	return false
-}
-
-type AIGatewayModelBalancerLowestLatencyConfig struct {
+type AIGatewayModelBalancerPriorityConfigOutput struct {
 	ConnectTimeout *int64 `default:"60000" json:"connect_timeout"`
 	// The period of time (in milliseconds) the target will be considered unavailable after the number of unsuccessful attempts reaches `max_fails`.
 	FailTimeout *int64 `default:"10000" json:"fail_timeout"`
@@ -44,85 +21,90 @@ type AIGatewayModelBalancerLowestLatencyConfig struct {
 	Slots        *int64 `default:"10000" json:"slots"`
 	WriteTimeout *int64 `default:"60000" json:"write_timeout"`
 	//lint:ignore U1000 accessed via reflection for JSON marshaling
-	algorithm string `const:"lowest-latency" json:"algorithm"`
-	// What metrics to use for latency. Available values are: `tpot` (time-per-output-token) and `e2e`.
-	LatencyStrategy *LatencyStrategy `default:"tpot" json:"latency_strategy"`
+	algorithm string `const:"priority" json:"algorithm"`
+	// Sends later requests in a conversation to the target that served the earlier turn, if that
+	// target can still take the request. This improves reuse of the provider's prompt cache.
+	// Requests are matched by conversation content and provider response IDs, not by a session
+	// header. Requests with the same conversation content can go to the same target. If the
+	// preferred target is not available, the balancer algorithm picks the target.
+	//
+	SessionAffinity *AIGatewayModelBalancerSessionAffinityOutput `json:"session_affinity,omitempty"`
 }
 
-func (a AIGatewayModelBalancerLowestLatencyConfig) MarshalJSON() ([]byte, error) {
+func (a AIGatewayModelBalancerPriorityConfigOutput) MarshalJSON() ([]byte, error) {
 	return utils.MarshalJSON(a, "", false)
 }
 
-func (a *AIGatewayModelBalancerLowestLatencyConfig) UnmarshalJSON(data []byte) error {
+func (a *AIGatewayModelBalancerPriorityConfigOutput) UnmarshalJSON(data []byte) error {
 	if err := utils.UnmarshalJSON(data, &a, "", false, []string{"algorithm"}); err != nil {
 		return err
 	}
 	return nil
 }
 
-func (a *AIGatewayModelBalancerLowestLatencyConfig) GetConnectTimeout() *int64 {
+func (a *AIGatewayModelBalancerPriorityConfigOutput) GetConnectTimeout() *int64 {
 	if a == nil {
 		return nil
 	}
 	return a.ConnectTimeout
 }
 
-func (a *AIGatewayModelBalancerLowestLatencyConfig) GetFailTimeout() *int64 {
+func (a *AIGatewayModelBalancerPriorityConfigOutput) GetFailTimeout() *int64 {
 	if a == nil {
 		return nil
 	}
 	return a.FailTimeout
 }
 
-func (a *AIGatewayModelBalancerLowestLatencyConfig) GetFailoverCriteria() []AIGatewayFailoverCriteria {
+func (a *AIGatewayModelBalancerPriorityConfigOutput) GetFailoverCriteria() []AIGatewayFailoverCriteria {
 	if a == nil {
 		return nil
 	}
 	return a.FailoverCriteria
 }
 
-func (a *AIGatewayModelBalancerLowestLatencyConfig) GetMaxFails() *int64 {
+func (a *AIGatewayModelBalancerPriorityConfigOutput) GetMaxFails() *int64 {
 	if a == nil {
 		return nil
 	}
 	return a.MaxFails
 }
 
-func (a *AIGatewayModelBalancerLowestLatencyConfig) GetReadTimeout() *int64 {
+func (a *AIGatewayModelBalancerPriorityConfigOutput) GetReadTimeout() *int64 {
 	if a == nil {
 		return nil
 	}
 	return a.ReadTimeout
 }
 
-func (a *AIGatewayModelBalancerLowestLatencyConfig) GetRetries() *int64 {
+func (a *AIGatewayModelBalancerPriorityConfigOutput) GetRetries() *int64 {
 	if a == nil {
 		return nil
 	}
 	return a.Retries
 }
 
-func (a *AIGatewayModelBalancerLowestLatencyConfig) GetSlots() *int64 {
+func (a *AIGatewayModelBalancerPriorityConfigOutput) GetSlots() *int64 {
 	if a == nil {
 		return nil
 	}
 	return a.Slots
 }
 
-func (a *AIGatewayModelBalancerLowestLatencyConfig) GetWriteTimeout() *int64 {
+func (a *AIGatewayModelBalancerPriorityConfigOutput) GetWriteTimeout() *int64 {
 	if a == nil {
 		return nil
 	}
 	return a.WriteTimeout
 }
 
-func (a *AIGatewayModelBalancerLowestLatencyConfig) GetAlgorithm() string {
-	return "lowest-latency"
+func (a *AIGatewayModelBalancerPriorityConfigOutput) GetAlgorithm() string {
+	return "priority"
 }
 
-func (a *AIGatewayModelBalancerLowestLatencyConfig) GetLatencyStrategy() *LatencyStrategy {
+func (a *AIGatewayModelBalancerPriorityConfigOutput) GetSessionAffinity() *AIGatewayModelBalancerSessionAffinityOutput {
 	if a == nil {
 		return nil
 	}
-	return a.LatencyStrategy
+	return a.SessionAffinity
 }

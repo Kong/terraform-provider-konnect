@@ -131,7 +131,7 @@ func (r *AIGatewayModelProviderResourceModel) RefreshFromSharedAIGatewayModelPro
 						r.Anthropic.TokenVault.Cache.Redis = &tfTypes.AIGatewayRedisCloudConfiguration{}
 						if resp.AIGatewayModelProviderAIGatewayModelProviderAnthropic.TokenVault.Cache.Redis.CloudAuthentication != nil {
 							cloudAuthenticationPriorData := redisPriorData.CloudAuthentication
-							r.Anthropic.TokenVault.Cache.Redis.CloudAuthentication = &tfTypes.CloudAuthentication{}
+							r.Anthropic.TokenVault.Cache.Redis.CloudAuthentication = &tfTypes.AIGatewayRedisCloudAuthentication{}
 							if resp.AIGatewayModelProviderAIGatewayModelProviderAnthropic.TokenVault.Cache.Redis.CloudAuthentication.AIGatewayRedisAWSAuthenticationOutput != nil {
 								var awsPriorData *tfTypes.AIGatewayRedisAWSAuthentication
 								if cloudAuthenticationPriorData != nil {
@@ -177,10 +177,10 @@ func (r *AIGatewayModelProviderResourceModel) RefreshFromSharedAIGatewayModelPro
 							r.Anthropic.TokenVault.Cache.Redis.Cluster = &tfTypes.Cluster{}
 							r.Anthropic.TokenVault.Cache.Redis.Cluster.MaxRedirections = types.Int64PointerValue(resp.AIGatewayModelProviderAIGatewayModelProviderAnthropic.TokenVault.Cache.Redis.Cluster.MaxRedirections)
 							if resp.AIGatewayModelProviderAIGatewayModelProviderAnthropic.TokenVault.Cache.Redis.Cluster.Nodes != nil {
-								r.Anthropic.TokenVault.Cache.Redis.Cluster.Nodes = []tfTypes.AIGatewayAuthStrategyOpenIDConnectConfigClusterNodes{}
+								r.Anthropic.TokenVault.Cache.Redis.Cluster.Nodes = []tfTypes.AIGatewayAuthStrategyKeyAuthClusterNodes{}
 
 								for _, nodesItem := range resp.AIGatewayModelProviderAIGatewayModelProviderAnthropic.TokenVault.Cache.Redis.Cluster.Nodes {
-									var nodes tfTypes.AIGatewayAuthStrategyOpenIDConnectConfigClusterNodes
+									var nodes tfTypes.AIGatewayAuthStrategyKeyAuthClusterNodes
 
 									nodes.IP = types.StringPointerValue(nodesItem.IP)
 									nodes.Port = types.Int64PointerValue(nodesItem.Port)
@@ -212,10 +212,10 @@ func (r *AIGatewayModelProviderResourceModel) RefreshFromSharedAIGatewayModelPro
 							r.Anthropic.TokenVault.Cache.Redis.Sentinel = &tfTypes.Sentinel{}
 							r.Anthropic.TokenVault.Cache.Redis.Sentinel.Master = types.StringPointerValue(resp.AIGatewayModelProviderAIGatewayModelProviderAnthropic.TokenVault.Cache.Redis.Sentinel.Master)
 							if resp.AIGatewayModelProviderAIGatewayModelProviderAnthropic.TokenVault.Cache.Redis.Sentinel.Nodes != nil {
-								r.Anthropic.TokenVault.Cache.Redis.Sentinel.Nodes = []tfTypes.AIGatewayAuthStrategyOpenIDConnectConfigSentinelNodes{}
+								r.Anthropic.TokenVault.Cache.Redis.Sentinel.Nodes = []tfTypes.AIGatewayAuthStrategyKeyAuthSentinelNodes{}
 
 								for _, nodesItem1 := range resp.AIGatewayModelProviderAIGatewayModelProviderAnthropic.TokenVault.Cache.Redis.Sentinel.Nodes {
-									var nodes1 tfTypes.AIGatewayAuthStrategyOpenIDConnectConfigSentinelNodes
+									var nodes1 tfTypes.AIGatewayAuthStrategyKeyAuthSentinelNodes
 
 									nodes1.Host = types.StringPointerValue(nodesItem1.Host)
 									nodes1.Port = types.Int64PointerValue(nodesItem1.Port)
@@ -442,7 +442,7 @@ func (r *AIGatewayModelProviderResourceModel) RefreshFromSharedAIGatewayModelPro
 						r.Azure.TokenVault.Cache.Redis = &tfTypes.AIGatewayRedisCloudConfiguration{}
 						if resp.AIGatewayModelProviderAIGatewayModelProviderAzure.TokenVault.Cache.Redis.CloudAuthentication != nil {
 							cloudAuthenticationPriorData1 := redisPriorData1.CloudAuthentication
-							r.Azure.TokenVault.Cache.Redis.CloudAuthentication = &tfTypes.CloudAuthentication{}
+							r.Azure.TokenVault.Cache.Redis.CloudAuthentication = &tfTypes.AIGatewayRedisCloudAuthentication{}
 							if resp.AIGatewayModelProviderAIGatewayModelProviderAzure.TokenVault.Cache.Redis.CloudAuthentication.AIGatewayRedisAWSAuthenticationOutput != nil {
 								var awsPriorData1 *tfTypes.AIGatewayRedisAWSAuthentication
 								if cloudAuthenticationPriorData1 != nil {
@@ -488,10 +488,10 @@ func (r *AIGatewayModelProviderResourceModel) RefreshFromSharedAIGatewayModelPro
 							r.Azure.TokenVault.Cache.Redis.Cluster = &tfTypes.Cluster{}
 							r.Azure.TokenVault.Cache.Redis.Cluster.MaxRedirections = types.Int64PointerValue(resp.AIGatewayModelProviderAIGatewayModelProviderAzure.TokenVault.Cache.Redis.Cluster.MaxRedirections)
 							if resp.AIGatewayModelProviderAIGatewayModelProviderAzure.TokenVault.Cache.Redis.Cluster.Nodes != nil {
-								r.Azure.TokenVault.Cache.Redis.Cluster.Nodes = []tfTypes.AIGatewayAuthStrategyOpenIDConnectConfigClusterNodes{}
+								r.Azure.TokenVault.Cache.Redis.Cluster.Nodes = []tfTypes.AIGatewayAuthStrategyKeyAuthClusterNodes{}
 
 								for _, nodesItem2 := range resp.AIGatewayModelProviderAIGatewayModelProviderAzure.TokenVault.Cache.Redis.Cluster.Nodes {
-									var nodes2 tfTypes.AIGatewayAuthStrategyOpenIDConnectConfigClusterNodes
+									var nodes2 tfTypes.AIGatewayAuthStrategyKeyAuthClusterNodes
 
 									nodes2.IP = types.StringPointerValue(nodesItem2.IP)
 									nodes2.Port = types.Int64PointerValue(nodesItem2.Port)
@@ -523,10 +523,10 @@ func (r *AIGatewayModelProviderResourceModel) RefreshFromSharedAIGatewayModelPro
 							r.Azure.TokenVault.Cache.Redis.Sentinel = &tfTypes.Sentinel{}
 							r.Azure.TokenVault.Cache.Redis.Sentinel.Master = types.StringPointerValue(resp.AIGatewayModelProviderAIGatewayModelProviderAzure.TokenVault.Cache.Redis.Sentinel.Master)
 							if resp.AIGatewayModelProviderAIGatewayModelProviderAzure.TokenVault.Cache.Redis.Sentinel.Nodes != nil {
-								r.Azure.TokenVault.Cache.Redis.Sentinel.Nodes = []tfTypes.AIGatewayAuthStrategyOpenIDConnectConfigSentinelNodes{}
+								r.Azure.TokenVault.Cache.Redis.Sentinel.Nodes = []tfTypes.AIGatewayAuthStrategyKeyAuthSentinelNodes{}
 
 								for _, nodesItem3 := range resp.AIGatewayModelProviderAIGatewayModelProviderAzure.TokenVault.Cache.Redis.Sentinel.Nodes {
-									var nodes3 tfTypes.AIGatewayAuthStrategyOpenIDConnectConfigSentinelNodes
+									var nodes3 tfTypes.AIGatewayAuthStrategyKeyAuthSentinelNodes
 
 									nodes3.Host = types.StringPointerValue(nodesItem3.Host)
 									nodes3.Port = types.Int64PointerValue(nodesItem3.Port)
@@ -721,7 +721,7 @@ func (r *AIGatewayModelProviderResourceModel) RefreshFromSharedAIGatewayModelPro
 						r.Baseten.TokenVault.Cache.Redis = &tfTypes.AIGatewayRedisCloudConfiguration{}
 						if resp.AIGatewayModelProviderAIGatewayModelProviderBaseten.TokenVault.Cache.Redis.CloudAuthentication != nil {
 							cloudAuthenticationPriorData2 := redisPriorData2.CloudAuthentication
-							r.Baseten.TokenVault.Cache.Redis.CloudAuthentication = &tfTypes.CloudAuthentication{}
+							r.Baseten.TokenVault.Cache.Redis.CloudAuthentication = &tfTypes.AIGatewayRedisCloudAuthentication{}
 							if resp.AIGatewayModelProviderAIGatewayModelProviderBaseten.TokenVault.Cache.Redis.CloudAuthentication.AIGatewayRedisAWSAuthenticationOutput != nil {
 								var awsPriorData2 *tfTypes.AIGatewayRedisAWSAuthentication
 								if cloudAuthenticationPriorData2 != nil {
@@ -767,10 +767,10 @@ func (r *AIGatewayModelProviderResourceModel) RefreshFromSharedAIGatewayModelPro
 							r.Baseten.TokenVault.Cache.Redis.Cluster = &tfTypes.Cluster{}
 							r.Baseten.TokenVault.Cache.Redis.Cluster.MaxRedirections = types.Int64PointerValue(resp.AIGatewayModelProviderAIGatewayModelProviderBaseten.TokenVault.Cache.Redis.Cluster.MaxRedirections)
 							if resp.AIGatewayModelProviderAIGatewayModelProviderBaseten.TokenVault.Cache.Redis.Cluster.Nodes != nil {
-								r.Baseten.TokenVault.Cache.Redis.Cluster.Nodes = []tfTypes.AIGatewayAuthStrategyOpenIDConnectConfigClusterNodes{}
+								r.Baseten.TokenVault.Cache.Redis.Cluster.Nodes = []tfTypes.AIGatewayAuthStrategyKeyAuthClusterNodes{}
 
 								for _, nodesItem4 := range resp.AIGatewayModelProviderAIGatewayModelProviderBaseten.TokenVault.Cache.Redis.Cluster.Nodes {
-									var nodes4 tfTypes.AIGatewayAuthStrategyOpenIDConnectConfigClusterNodes
+									var nodes4 tfTypes.AIGatewayAuthStrategyKeyAuthClusterNodes
 
 									nodes4.IP = types.StringPointerValue(nodesItem4.IP)
 									nodes4.Port = types.Int64PointerValue(nodesItem4.Port)
@@ -802,10 +802,10 @@ func (r *AIGatewayModelProviderResourceModel) RefreshFromSharedAIGatewayModelPro
 							r.Baseten.TokenVault.Cache.Redis.Sentinel = &tfTypes.Sentinel{}
 							r.Baseten.TokenVault.Cache.Redis.Sentinel.Master = types.StringPointerValue(resp.AIGatewayModelProviderAIGatewayModelProviderBaseten.TokenVault.Cache.Redis.Sentinel.Master)
 							if resp.AIGatewayModelProviderAIGatewayModelProviderBaseten.TokenVault.Cache.Redis.Sentinel.Nodes != nil {
-								r.Baseten.TokenVault.Cache.Redis.Sentinel.Nodes = []tfTypes.AIGatewayAuthStrategyOpenIDConnectConfigSentinelNodes{}
+								r.Baseten.TokenVault.Cache.Redis.Sentinel.Nodes = []tfTypes.AIGatewayAuthStrategyKeyAuthSentinelNodes{}
 
 								for _, nodesItem5 := range resp.AIGatewayModelProviderAIGatewayModelProviderBaseten.TokenVault.Cache.Redis.Sentinel.Nodes {
-									var nodes5 tfTypes.AIGatewayAuthStrategyOpenIDConnectConfigSentinelNodes
+									var nodes5 tfTypes.AIGatewayAuthStrategyKeyAuthSentinelNodes
 
 									nodes5.Host = types.StringPointerValue(nodesItem5.Host)
 									nodes5.Port = types.Int64PointerValue(nodesItem5.Port)
@@ -1022,7 +1022,7 @@ func (r *AIGatewayModelProviderResourceModel) RefreshFromSharedAIGatewayModelPro
 						r.Bedrock.TokenVault.Cache.Redis = &tfTypes.AIGatewayRedisCloudConfiguration{}
 						if resp.AIGatewayModelProviderAIGatewayModelProviderBedrock.TokenVault.Cache.Redis.CloudAuthentication != nil {
 							cloudAuthenticationPriorData3 := redisPriorData3.CloudAuthentication
-							r.Bedrock.TokenVault.Cache.Redis.CloudAuthentication = &tfTypes.CloudAuthentication{}
+							r.Bedrock.TokenVault.Cache.Redis.CloudAuthentication = &tfTypes.AIGatewayRedisCloudAuthentication{}
 							if resp.AIGatewayModelProviderAIGatewayModelProviderBedrock.TokenVault.Cache.Redis.CloudAuthentication.AIGatewayRedisAWSAuthenticationOutput != nil {
 								var awsPriorData4 *tfTypes.AIGatewayRedisAWSAuthentication
 								if cloudAuthenticationPriorData3 != nil {
@@ -1068,10 +1068,10 @@ func (r *AIGatewayModelProviderResourceModel) RefreshFromSharedAIGatewayModelPro
 							r.Bedrock.TokenVault.Cache.Redis.Cluster = &tfTypes.Cluster{}
 							r.Bedrock.TokenVault.Cache.Redis.Cluster.MaxRedirections = types.Int64PointerValue(resp.AIGatewayModelProviderAIGatewayModelProviderBedrock.TokenVault.Cache.Redis.Cluster.MaxRedirections)
 							if resp.AIGatewayModelProviderAIGatewayModelProviderBedrock.TokenVault.Cache.Redis.Cluster.Nodes != nil {
-								r.Bedrock.TokenVault.Cache.Redis.Cluster.Nodes = []tfTypes.AIGatewayAuthStrategyOpenIDConnectConfigClusterNodes{}
+								r.Bedrock.TokenVault.Cache.Redis.Cluster.Nodes = []tfTypes.AIGatewayAuthStrategyKeyAuthClusterNodes{}
 
 								for _, nodesItem6 := range resp.AIGatewayModelProviderAIGatewayModelProviderBedrock.TokenVault.Cache.Redis.Cluster.Nodes {
-									var nodes6 tfTypes.AIGatewayAuthStrategyOpenIDConnectConfigClusterNodes
+									var nodes6 tfTypes.AIGatewayAuthStrategyKeyAuthClusterNodes
 
 									nodes6.IP = types.StringPointerValue(nodesItem6.IP)
 									nodes6.Port = types.Int64PointerValue(nodesItem6.Port)
@@ -1103,10 +1103,10 @@ func (r *AIGatewayModelProviderResourceModel) RefreshFromSharedAIGatewayModelPro
 							r.Bedrock.TokenVault.Cache.Redis.Sentinel = &tfTypes.Sentinel{}
 							r.Bedrock.TokenVault.Cache.Redis.Sentinel.Master = types.StringPointerValue(resp.AIGatewayModelProviderAIGatewayModelProviderBedrock.TokenVault.Cache.Redis.Sentinel.Master)
 							if resp.AIGatewayModelProviderAIGatewayModelProviderBedrock.TokenVault.Cache.Redis.Sentinel.Nodes != nil {
-								r.Bedrock.TokenVault.Cache.Redis.Sentinel.Nodes = []tfTypes.AIGatewayAuthStrategyOpenIDConnectConfigSentinelNodes{}
+								r.Bedrock.TokenVault.Cache.Redis.Sentinel.Nodes = []tfTypes.AIGatewayAuthStrategyKeyAuthSentinelNodes{}
 
 								for _, nodesItem7 := range resp.AIGatewayModelProviderAIGatewayModelProviderBedrock.TokenVault.Cache.Redis.Sentinel.Nodes {
-									var nodes7 tfTypes.AIGatewayAuthStrategyOpenIDConnectConfigSentinelNodes
+									var nodes7 tfTypes.AIGatewayAuthStrategyKeyAuthSentinelNodes
 
 									nodes7.Host = types.StringPointerValue(nodesItem7.Host)
 									nodes7.Port = types.Int64PointerValue(nodesItem7.Port)
@@ -1301,7 +1301,7 @@ func (r *AIGatewayModelProviderResourceModel) RefreshFromSharedAIGatewayModelPro
 						r.Cerebras.TokenVault.Cache.Redis = &tfTypes.AIGatewayRedisCloudConfiguration{}
 						if resp.AIGatewayModelProviderAIGatewayModelProviderCerebras.TokenVault.Cache.Redis.CloudAuthentication != nil {
 							cloudAuthenticationPriorData4 := redisPriorData4.CloudAuthentication
-							r.Cerebras.TokenVault.Cache.Redis.CloudAuthentication = &tfTypes.CloudAuthentication{}
+							r.Cerebras.TokenVault.Cache.Redis.CloudAuthentication = &tfTypes.AIGatewayRedisCloudAuthentication{}
 							if resp.AIGatewayModelProviderAIGatewayModelProviderCerebras.TokenVault.Cache.Redis.CloudAuthentication.AIGatewayRedisAWSAuthenticationOutput != nil {
 								var awsPriorData5 *tfTypes.AIGatewayRedisAWSAuthentication
 								if cloudAuthenticationPriorData4 != nil {
@@ -1347,10 +1347,10 @@ func (r *AIGatewayModelProviderResourceModel) RefreshFromSharedAIGatewayModelPro
 							r.Cerebras.TokenVault.Cache.Redis.Cluster = &tfTypes.Cluster{}
 							r.Cerebras.TokenVault.Cache.Redis.Cluster.MaxRedirections = types.Int64PointerValue(resp.AIGatewayModelProviderAIGatewayModelProviderCerebras.TokenVault.Cache.Redis.Cluster.MaxRedirections)
 							if resp.AIGatewayModelProviderAIGatewayModelProviderCerebras.TokenVault.Cache.Redis.Cluster.Nodes != nil {
-								r.Cerebras.TokenVault.Cache.Redis.Cluster.Nodes = []tfTypes.AIGatewayAuthStrategyOpenIDConnectConfigClusterNodes{}
+								r.Cerebras.TokenVault.Cache.Redis.Cluster.Nodes = []tfTypes.AIGatewayAuthStrategyKeyAuthClusterNodes{}
 
 								for _, nodesItem8 := range resp.AIGatewayModelProviderAIGatewayModelProviderCerebras.TokenVault.Cache.Redis.Cluster.Nodes {
-									var nodes8 tfTypes.AIGatewayAuthStrategyOpenIDConnectConfigClusterNodes
+									var nodes8 tfTypes.AIGatewayAuthStrategyKeyAuthClusterNodes
 
 									nodes8.IP = types.StringPointerValue(nodesItem8.IP)
 									nodes8.Port = types.Int64PointerValue(nodesItem8.Port)
@@ -1382,10 +1382,10 @@ func (r *AIGatewayModelProviderResourceModel) RefreshFromSharedAIGatewayModelPro
 							r.Cerebras.TokenVault.Cache.Redis.Sentinel = &tfTypes.Sentinel{}
 							r.Cerebras.TokenVault.Cache.Redis.Sentinel.Master = types.StringPointerValue(resp.AIGatewayModelProviderAIGatewayModelProviderCerebras.TokenVault.Cache.Redis.Sentinel.Master)
 							if resp.AIGatewayModelProviderAIGatewayModelProviderCerebras.TokenVault.Cache.Redis.Sentinel.Nodes != nil {
-								r.Cerebras.TokenVault.Cache.Redis.Sentinel.Nodes = []tfTypes.AIGatewayAuthStrategyOpenIDConnectConfigSentinelNodes{}
+								r.Cerebras.TokenVault.Cache.Redis.Sentinel.Nodes = []tfTypes.AIGatewayAuthStrategyKeyAuthSentinelNodes{}
 
 								for _, nodesItem9 := range resp.AIGatewayModelProviderAIGatewayModelProviderCerebras.TokenVault.Cache.Redis.Sentinel.Nodes {
-									var nodes9 tfTypes.AIGatewayAuthStrategyOpenIDConnectConfigSentinelNodes
+									var nodes9 tfTypes.AIGatewayAuthStrategyKeyAuthSentinelNodes
 
 									nodes9.Host = types.StringPointerValue(nodesItem9.Host)
 									nodes9.Port = types.Int64PointerValue(nodesItem9.Port)
@@ -1580,7 +1580,7 @@ func (r *AIGatewayModelProviderResourceModel) RefreshFromSharedAIGatewayModelPro
 						r.Cohere.TokenVault.Cache.Redis = &tfTypes.AIGatewayRedisCloudConfiguration{}
 						if resp.AIGatewayModelProviderAIGatewayModelProviderCohere.TokenVault.Cache.Redis.CloudAuthentication != nil {
 							cloudAuthenticationPriorData5 := redisPriorData5.CloudAuthentication
-							r.Cohere.TokenVault.Cache.Redis.CloudAuthentication = &tfTypes.CloudAuthentication{}
+							r.Cohere.TokenVault.Cache.Redis.CloudAuthentication = &tfTypes.AIGatewayRedisCloudAuthentication{}
 							if resp.AIGatewayModelProviderAIGatewayModelProviderCohere.TokenVault.Cache.Redis.CloudAuthentication.AIGatewayRedisAWSAuthenticationOutput != nil {
 								var awsPriorData6 *tfTypes.AIGatewayRedisAWSAuthentication
 								if cloudAuthenticationPriorData5 != nil {
@@ -1626,10 +1626,10 @@ func (r *AIGatewayModelProviderResourceModel) RefreshFromSharedAIGatewayModelPro
 							r.Cohere.TokenVault.Cache.Redis.Cluster = &tfTypes.Cluster{}
 							r.Cohere.TokenVault.Cache.Redis.Cluster.MaxRedirections = types.Int64PointerValue(resp.AIGatewayModelProviderAIGatewayModelProviderCohere.TokenVault.Cache.Redis.Cluster.MaxRedirections)
 							if resp.AIGatewayModelProviderAIGatewayModelProviderCohere.TokenVault.Cache.Redis.Cluster.Nodes != nil {
-								r.Cohere.TokenVault.Cache.Redis.Cluster.Nodes = []tfTypes.AIGatewayAuthStrategyOpenIDConnectConfigClusterNodes{}
+								r.Cohere.TokenVault.Cache.Redis.Cluster.Nodes = []tfTypes.AIGatewayAuthStrategyKeyAuthClusterNodes{}
 
 								for _, nodesItem10 := range resp.AIGatewayModelProviderAIGatewayModelProviderCohere.TokenVault.Cache.Redis.Cluster.Nodes {
-									var nodes10 tfTypes.AIGatewayAuthStrategyOpenIDConnectConfigClusterNodes
+									var nodes10 tfTypes.AIGatewayAuthStrategyKeyAuthClusterNodes
 
 									nodes10.IP = types.StringPointerValue(nodesItem10.IP)
 									nodes10.Port = types.Int64PointerValue(nodesItem10.Port)
@@ -1661,10 +1661,10 @@ func (r *AIGatewayModelProviderResourceModel) RefreshFromSharedAIGatewayModelPro
 							r.Cohere.TokenVault.Cache.Redis.Sentinel = &tfTypes.Sentinel{}
 							r.Cohere.TokenVault.Cache.Redis.Sentinel.Master = types.StringPointerValue(resp.AIGatewayModelProviderAIGatewayModelProviderCohere.TokenVault.Cache.Redis.Sentinel.Master)
 							if resp.AIGatewayModelProviderAIGatewayModelProviderCohere.TokenVault.Cache.Redis.Sentinel.Nodes != nil {
-								r.Cohere.TokenVault.Cache.Redis.Sentinel.Nodes = []tfTypes.AIGatewayAuthStrategyOpenIDConnectConfigSentinelNodes{}
+								r.Cohere.TokenVault.Cache.Redis.Sentinel.Nodes = []tfTypes.AIGatewayAuthStrategyKeyAuthSentinelNodes{}
 
 								for _, nodesItem11 := range resp.AIGatewayModelProviderAIGatewayModelProviderCohere.TokenVault.Cache.Redis.Sentinel.Nodes {
-									var nodes11 tfTypes.AIGatewayAuthStrategyOpenIDConnectConfigSentinelNodes
+									var nodes11 tfTypes.AIGatewayAuthStrategyKeyAuthSentinelNodes
 
 									nodes11.Host = types.StringPointerValue(nodesItem11.Host)
 									nodes11.Port = types.Int64PointerValue(nodesItem11.Port)
@@ -1859,7 +1859,7 @@ func (r *AIGatewayModelProviderResourceModel) RefreshFromSharedAIGatewayModelPro
 						r.Dashscope.TokenVault.Cache.Redis = &tfTypes.AIGatewayRedisCloudConfiguration{}
 						if resp.AIGatewayModelProviderAIGatewayModelProviderDashscope.TokenVault.Cache.Redis.CloudAuthentication != nil {
 							cloudAuthenticationPriorData6 := redisPriorData6.CloudAuthentication
-							r.Dashscope.TokenVault.Cache.Redis.CloudAuthentication = &tfTypes.CloudAuthentication{}
+							r.Dashscope.TokenVault.Cache.Redis.CloudAuthentication = &tfTypes.AIGatewayRedisCloudAuthentication{}
 							if resp.AIGatewayModelProviderAIGatewayModelProviderDashscope.TokenVault.Cache.Redis.CloudAuthentication.AIGatewayRedisAWSAuthenticationOutput != nil {
 								var awsPriorData7 *tfTypes.AIGatewayRedisAWSAuthentication
 								if cloudAuthenticationPriorData6 != nil {
@@ -1905,10 +1905,10 @@ func (r *AIGatewayModelProviderResourceModel) RefreshFromSharedAIGatewayModelPro
 							r.Dashscope.TokenVault.Cache.Redis.Cluster = &tfTypes.Cluster{}
 							r.Dashscope.TokenVault.Cache.Redis.Cluster.MaxRedirections = types.Int64PointerValue(resp.AIGatewayModelProviderAIGatewayModelProviderDashscope.TokenVault.Cache.Redis.Cluster.MaxRedirections)
 							if resp.AIGatewayModelProviderAIGatewayModelProviderDashscope.TokenVault.Cache.Redis.Cluster.Nodes != nil {
-								r.Dashscope.TokenVault.Cache.Redis.Cluster.Nodes = []tfTypes.AIGatewayAuthStrategyOpenIDConnectConfigClusterNodes{}
+								r.Dashscope.TokenVault.Cache.Redis.Cluster.Nodes = []tfTypes.AIGatewayAuthStrategyKeyAuthClusterNodes{}
 
 								for _, nodesItem12 := range resp.AIGatewayModelProviderAIGatewayModelProviderDashscope.TokenVault.Cache.Redis.Cluster.Nodes {
-									var nodes12 tfTypes.AIGatewayAuthStrategyOpenIDConnectConfigClusterNodes
+									var nodes12 tfTypes.AIGatewayAuthStrategyKeyAuthClusterNodes
 
 									nodes12.IP = types.StringPointerValue(nodesItem12.IP)
 									nodes12.Port = types.Int64PointerValue(nodesItem12.Port)
@@ -1940,10 +1940,10 @@ func (r *AIGatewayModelProviderResourceModel) RefreshFromSharedAIGatewayModelPro
 							r.Dashscope.TokenVault.Cache.Redis.Sentinel = &tfTypes.Sentinel{}
 							r.Dashscope.TokenVault.Cache.Redis.Sentinel.Master = types.StringPointerValue(resp.AIGatewayModelProviderAIGatewayModelProviderDashscope.TokenVault.Cache.Redis.Sentinel.Master)
 							if resp.AIGatewayModelProviderAIGatewayModelProviderDashscope.TokenVault.Cache.Redis.Sentinel.Nodes != nil {
-								r.Dashscope.TokenVault.Cache.Redis.Sentinel.Nodes = []tfTypes.AIGatewayAuthStrategyOpenIDConnectConfigSentinelNodes{}
+								r.Dashscope.TokenVault.Cache.Redis.Sentinel.Nodes = []tfTypes.AIGatewayAuthStrategyKeyAuthSentinelNodes{}
 
 								for _, nodesItem13 := range resp.AIGatewayModelProviderAIGatewayModelProviderDashscope.TokenVault.Cache.Redis.Sentinel.Nodes {
-									var nodes13 tfTypes.AIGatewayAuthStrategyOpenIDConnectConfigSentinelNodes
+									var nodes13 tfTypes.AIGatewayAuthStrategyKeyAuthSentinelNodes
 
 									nodes13.Host = types.StringPointerValue(nodesItem13.Host)
 									nodes13.Port = types.Int64PointerValue(nodesItem13.Port)
@@ -2138,7 +2138,7 @@ func (r *AIGatewayModelProviderResourceModel) RefreshFromSharedAIGatewayModelPro
 						r.Databricks.TokenVault.Cache.Redis = &tfTypes.AIGatewayRedisCloudConfiguration{}
 						if resp.AIGatewayModelProviderAIGatewayModelProviderDatabricks.TokenVault.Cache.Redis.CloudAuthentication != nil {
 							cloudAuthenticationPriorData7 := redisPriorData7.CloudAuthentication
-							r.Databricks.TokenVault.Cache.Redis.CloudAuthentication = &tfTypes.CloudAuthentication{}
+							r.Databricks.TokenVault.Cache.Redis.CloudAuthentication = &tfTypes.AIGatewayRedisCloudAuthentication{}
 							if resp.AIGatewayModelProviderAIGatewayModelProviderDatabricks.TokenVault.Cache.Redis.CloudAuthentication.AIGatewayRedisAWSAuthenticationOutput != nil {
 								var awsPriorData8 *tfTypes.AIGatewayRedisAWSAuthentication
 								if cloudAuthenticationPriorData7 != nil {
@@ -2184,10 +2184,10 @@ func (r *AIGatewayModelProviderResourceModel) RefreshFromSharedAIGatewayModelPro
 							r.Databricks.TokenVault.Cache.Redis.Cluster = &tfTypes.Cluster{}
 							r.Databricks.TokenVault.Cache.Redis.Cluster.MaxRedirections = types.Int64PointerValue(resp.AIGatewayModelProviderAIGatewayModelProviderDatabricks.TokenVault.Cache.Redis.Cluster.MaxRedirections)
 							if resp.AIGatewayModelProviderAIGatewayModelProviderDatabricks.TokenVault.Cache.Redis.Cluster.Nodes != nil {
-								r.Databricks.TokenVault.Cache.Redis.Cluster.Nodes = []tfTypes.AIGatewayAuthStrategyOpenIDConnectConfigClusterNodes{}
+								r.Databricks.TokenVault.Cache.Redis.Cluster.Nodes = []tfTypes.AIGatewayAuthStrategyKeyAuthClusterNodes{}
 
 								for _, nodesItem14 := range resp.AIGatewayModelProviderAIGatewayModelProviderDatabricks.TokenVault.Cache.Redis.Cluster.Nodes {
-									var nodes14 tfTypes.AIGatewayAuthStrategyOpenIDConnectConfigClusterNodes
+									var nodes14 tfTypes.AIGatewayAuthStrategyKeyAuthClusterNodes
 
 									nodes14.IP = types.StringPointerValue(nodesItem14.IP)
 									nodes14.Port = types.Int64PointerValue(nodesItem14.Port)
@@ -2219,10 +2219,10 @@ func (r *AIGatewayModelProviderResourceModel) RefreshFromSharedAIGatewayModelPro
 							r.Databricks.TokenVault.Cache.Redis.Sentinel = &tfTypes.Sentinel{}
 							r.Databricks.TokenVault.Cache.Redis.Sentinel.Master = types.StringPointerValue(resp.AIGatewayModelProviderAIGatewayModelProviderDatabricks.TokenVault.Cache.Redis.Sentinel.Master)
 							if resp.AIGatewayModelProviderAIGatewayModelProviderDatabricks.TokenVault.Cache.Redis.Sentinel.Nodes != nil {
-								r.Databricks.TokenVault.Cache.Redis.Sentinel.Nodes = []tfTypes.AIGatewayAuthStrategyOpenIDConnectConfigSentinelNodes{}
+								r.Databricks.TokenVault.Cache.Redis.Sentinel.Nodes = []tfTypes.AIGatewayAuthStrategyKeyAuthSentinelNodes{}
 
 								for _, nodesItem15 := range resp.AIGatewayModelProviderAIGatewayModelProviderDatabricks.TokenVault.Cache.Redis.Sentinel.Nodes {
-									var nodes15 tfTypes.AIGatewayAuthStrategyOpenIDConnectConfigSentinelNodes
+									var nodes15 tfTypes.AIGatewayAuthStrategyKeyAuthSentinelNodes
 
 									nodes15.Host = types.StringPointerValue(nodesItem15.Host)
 									nodes15.Port = types.Int64PointerValue(nodesItem15.Port)
@@ -2417,7 +2417,7 @@ func (r *AIGatewayModelProviderResourceModel) RefreshFromSharedAIGatewayModelPro
 						r.Deepseek.TokenVault.Cache.Redis = &tfTypes.AIGatewayRedisCloudConfiguration{}
 						if resp.AIGatewayModelProviderAIGatewayModelProviderDeepseek.TokenVault.Cache.Redis.CloudAuthentication != nil {
 							cloudAuthenticationPriorData8 := redisPriorData8.CloudAuthentication
-							r.Deepseek.TokenVault.Cache.Redis.CloudAuthentication = &tfTypes.CloudAuthentication{}
+							r.Deepseek.TokenVault.Cache.Redis.CloudAuthentication = &tfTypes.AIGatewayRedisCloudAuthentication{}
 							if resp.AIGatewayModelProviderAIGatewayModelProviderDeepseek.TokenVault.Cache.Redis.CloudAuthentication.AIGatewayRedisAWSAuthenticationOutput != nil {
 								var awsPriorData9 *tfTypes.AIGatewayRedisAWSAuthentication
 								if cloudAuthenticationPriorData8 != nil {
@@ -2463,10 +2463,10 @@ func (r *AIGatewayModelProviderResourceModel) RefreshFromSharedAIGatewayModelPro
 							r.Deepseek.TokenVault.Cache.Redis.Cluster = &tfTypes.Cluster{}
 							r.Deepseek.TokenVault.Cache.Redis.Cluster.MaxRedirections = types.Int64PointerValue(resp.AIGatewayModelProviderAIGatewayModelProviderDeepseek.TokenVault.Cache.Redis.Cluster.MaxRedirections)
 							if resp.AIGatewayModelProviderAIGatewayModelProviderDeepseek.TokenVault.Cache.Redis.Cluster.Nodes != nil {
-								r.Deepseek.TokenVault.Cache.Redis.Cluster.Nodes = []tfTypes.AIGatewayAuthStrategyOpenIDConnectConfigClusterNodes{}
+								r.Deepseek.TokenVault.Cache.Redis.Cluster.Nodes = []tfTypes.AIGatewayAuthStrategyKeyAuthClusterNodes{}
 
 								for _, nodesItem16 := range resp.AIGatewayModelProviderAIGatewayModelProviderDeepseek.TokenVault.Cache.Redis.Cluster.Nodes {
-									var nodes16 tfTypes.AIGatewayAuthStrategyOpenIDConnectConfigClusterNodes
+									var nodes16 tfTypes.AIGatewayAuthStrategyKeyAuthClusterNodes
 
 									nodes16.IP = types.StringPointerValue(nodesItem16.IP)
 									nodes16.Port = types.Int64PointerValue(nodesItem16.Port)
@@ -2498,10 +2498,10 @@ func (r *AIGatewayModelProviderResourceModel) RefreshFromSharedAIGatewayModelPro
 							r.Deepseek.TokenVault.Cache.Redis.Sentinel = &tfTypes.Sentinel{}
 							r.Deepseek.TokenVault.Cache.Redis.Sentinel.Master = types.StringPointerValue(resp.AIGatewayModelProviderAIGatewayModelProviderDeepseek.TokenVault.Cache.Redis.Sentinel.Master)
 							if resp.AIGatewayModelProviderAIGatewayModelProviderDeepseek.TokenVault.Cache.Redis.Sentinel.Nodes != nil {
-								r.Deepseek.TokenVault.Cache.Redis.Sentinel.Nodes = []tfTypes.AIGatewayAuthStrategyOpenIDConnectConfigSentinelNodes{}
+								r.Deepseek.TokenVault.Cache.Redis.Sentinel.Nodes = []tfTypes.AIGatewayAuthStrategyKeyAuthSentinelNodes{}
 
 								for _, nodesItem17 := range resp.AIGatewayModelProviderAIGatewayModelProviderDeepseek.TokenVault.Cache.Redis.Sentinel.Nodes {
-									var nodes17 tfTypes.AIGatewayAuthStrategyOpenIDConnectConfigSentinelNodes
+									var nodes17 tfTypes.AIGatewayAuthStrategyKeyAuthSentinelNodes
 
 									nodes17.Host = types.StringPointerValue(nodesItem17.Host)
 									nodes17.Port = types.Int64PointerValue(nodesItem17.Port)
@@ -2696,7 +2696,7 @@ func (r *AIGatewayModelProviderResourceModel) RefreshFromSharedAIGatewayModelPro
 						r.Fireworks.TokenVault.Cache.Redis = &tfTypes.AIGatewayRedisCloudConfiguration{}
 						if resp.AIGatewayModelProviderAIGatewayModelProviderFireworks.TokenVault.Cache.Redis.CloudAuthentication != nil {
 							cloudAuthenticationPriorData9 := redisPriorData9.CloudAuthentication
-							r.Fireworks.TokenVault.Cache.Redis.CloudAuthentication = &tfTypes.CloudAuthentication{}
+							r.Fireworks.TokenVault.Cache.Redis.CloudAuthentication = &tfTypes.AIGatewayRedisCloudAuthentication{}
 							if resp.AIGatewayModelProviderAIGatewayModelProviderFireworks.TokenVault.Cache.Redis.CloudAuthentication.AIGatewayRedisAWSAuthenticationOutput != nil {
 								var awsPriorData10 *tfTypes.AIGatewayRedisAWSAuthentication
 								if cloudAuthenticationPriorData9 != nil {
@@ -2742,10 +2742,10 @@ func (r *AIGatewayModelProviderResourceModel) RefreshFromSharedAIGatewayModelPro
 							r.Fireworks.TokenVault.Cache.Redis.Cluster = &tfTypes.Cluster{}
 							r.Fireworks.TokenVault.Cache.Redis.Cluster.MaxRedirections = types.Int64PointerValue(resp.AIGatewayModelProviderAIGatewayModelProviderFireworks.TokenVault.Cache.Redis.Cluster.MaxRedirections)
 							if resp.AIGatewayModelProviderAIGatewayModelProviderFireworks.TokenVault.Cache.Redis.Cluster.Nodes != nil {
-								r.Fireworks.TokenVault.Cache.Redis.Cluster.Nodes = []tfTypes.AIGatewayAuthStrategyOpenIDConnectConfigClusterNodes{}
+								r.Fireworks.TokenVault.Cache.Redis.Cluster.Nodes = []tfTypes.AIGatewayAuthStrategyKeyAuthClusterNodes{}
 
 								for _, nodesItem18 := range resp.AIGatewayModelProviderAIGatewayModelProviderFireworks.TokenVault.Cache.Redis.Cluster.Nodes {
-									var nodes18 tfTypes.AIGatewayAuthStrategyOpenIDConnectConfigClusterNodes
+									var nodes18 tfTypes.AIGatewayAuthStrategyKeyAuthClusterNodes
 
 									nodes18.IP = types.StringPointerValue(nodesItem18.IP)
 									nodes18.Port = types.Int64PointerValue(nodesItem18.Port)
@@ -2777,10 +2777,10 @@ func (r *AIGatewayModelProviderResourceModel) RefreshFromSharedAIGatewayModelPro
 							r.Fireworks.TokenVault.Cache.Redis.Sentinel = &tfTypes.Sentinel{}
 							r.Fireworks.TokenVault.Cache.Redis.Sentinel.Master = types.StringPointerValue(resp.AIGatewayModelProviderAIGatewayModelProviderFireworks.TokenVault.Cache.Redis.Sentinel.Master)
 							if resp.AIGatewayModelProviderAIGatewayModelProviderFireworks.TokenVault.Cache.Redis.Sentinel.Nodes != nil {
-								r.Fireworks.TokenVault.Cache.Redis.Sentinel.Nodes = []tfTypes.AIGatewayAuthStrategyOpenIDConnectConfigSentinelNodes{}
+								r.Fireworks.TokenVault.Cache.Redis.Sentinel.Nodes = []tfTypes.AIGatewayAuthStrategyKeyAuthSentinelNodes{}
 
 								for _, nodesItem19 := range resp.AIGatewayModelProviderAIGatewayModelProviderFireworks.TokenVault.Cache.Redis.Sentinel.Nodes {
-									var nodes19 tfTypes.AIGatewayAuthStrategyOpenIDConnectConfigSentinelNodes
+									var nodes19 tfTypes.AIGatewayAuthStrategyKeyAuthSentinelNodes
 
 									nodes19.Host = types.StringPointerValue(nodesItem19.Host)
 									nodes19.Port = types.Int64PointerValue(nodesItem19.Port)
@@ -3027,7 +3027,7 @@ func (r *AIGatewayModelProviderResourceModel) RefreshFromSharedAIGatewayModelPro
 						r.Gemini.TokenVault.Cache.Redis = &tfTypes.AIGatewayRedisCloudConfiguration{}
 						if resp.AIGatewayModelProviderAIGatewayModelProviderGemini.TokenVault.Cache.Redis.CloudAuthentication != nil {
 							cloudAuthenticationPriorData10 := redisPriorData10.CloudAuthentication
-							r.Gemini.TokenVault.Cache.Redis.CloudAuthentication = &tfTypes.CloudAuthentication{}
+							r.Gemini.TokenVault.Cache.Redis.CloudAuthentication = &tfTypes.AIGatewayRedisCloudAuthentication{}
 							if resp.AIGatewayModelProviderAIGatewayModelProviderGemini.TokenVault.Cache.Redis.CloudAuthentication.AIGatewayRedisAWSAuthenticationOutput != nil {
 								var awsPriorData12 *tfTypes.AIGatewayRedisAWSAuthentication
 								if cloudAuthenticationPriorData10 != nil {
@@ -3073,10 +3073,10 @@ func (r *AIGatewayModelProviderResourceModel) RefreshFromSharedAIGatewayModelPro
 							r.Gemini.TokenVault.Cache.Redis.Cluster = &tfTypes.Cluster{}
 							r.Gemini.TokenVault.Cache.Redis.Cluster.MaxRedirections = types.Int64PointerValue(resp.AIGatewayModelProviderAIGatewayModelProviderGemini.TokenVault.Cache.Redis.Cluster.MaxRedirections)
 							if resp.AIGatewayModelProviderAIGatewayModelProviderGemini.TokenVault.Cache.Redis.Cluster.Nodes != nil {
-								r.Gemini.TokenVault.Cache.Redis.Cluster.Nodes = []tfTypes.AIGatewayAuthStrategyOpenIDConnectConfigClusterNodes{}
+								r.Gemini.TokenVault.Cache.Redis.Cluster.Nodes = []tfTypes.AIGatewayAuthStrategyKeyAuthClusterNodes{}
 
 								for _, nodesItem20 := range resp.AIGatewayModelProviderAIGatewayModelProviderGemini.TokenVault.Cache.Redis.Cluster.Nodes {
-									var nodes20 tfTypes.AIGatewayAuthStrategyOpenIDConnectConfigClusterNodes
+									var nodes20 tfTypes.AIGatewayAuthStrategyKeyAuthClusterNodes
 
 									nodes20.IP = types.StringPointerValue(nodesItem20.IP)
 									nodes20.Port = types.Int64PointerValue(nodesItem20.Port)
@@ -3108,10 +3108,10 @@ func (r *AIGatewayModelProviderResourceModel) RefreshFromSharedAIGatewayModelPro
 							r.Gemini.TokenVault.Cache.Redis.Sentinel = &tfTypes.Sentinel{}
 							r.Gemini.TokenVault.Cache.Redis.Sentinel.Master = types.StringPointerValue(resp.AIGatewayModelProviderAIGatewayModelProviderGemini.TokenVault.Cache.Redis.Sentinel.Master)
 							if resp.AIGatewayModelProviderAIGatewayModelProviderGemini.TokenVault.Cache.Redis.Sentinel.Nodes != nil {
-								r.Gemini.TokenVault.Cache.Redis.Sentinel.Nodes = []tfTypes.AIGatewayAuthStrategyOpenIDConnectConfigSentinelNodes{}
+								r.Gemini.TokenVault.Cache.Redis.Sentinel.Nodes = []tfTypes.AIGatewayAuthStrategyKeyAuthSentinelNodes{}
 
 								for _, nodesItem21 := range resp.AIGatewayModelProviderAIGatewayModelProviderGemini.TokenVault.Cache.Redis.Sentinel.Nodes {
-									var nodes21 tfTypes.AIGatewayAuthStrategyOpenIDConnectConfigSentinelNodes
+									var nodes21 tfTypes.AIGatewayAuthStrategyKeyAuthSentinelNodes
 
 									nodes21.Host = types.StringPointerValue(nodesItem21.Host)
 									nodes21.Port = types.Int64PointerValue(nodesItem21.Port)
@@ -3306,7 +3306,7 @@ func (r *AIGatewayModelProviderResourceModel) RefreshFromSharedAIGatewayModelPro
 						r.Huggingface.TokenVault.Cache.Redis = &tfTypes.AIGatewayRedisCloudConfiguration{}
 						if resp.AIGatewayModelProviderAIGatewayModelProviderHuggingface.TokenVault.Cache.Redis.CloudAuthentication != nil {
 							cloudAuthenticationPriorData11 := redisPriorData11.CloudAuthentication
-							r.Huggingface.TokenVault.Cache.Redis.CloudAuthentication = &tfTypes.CloudAuthentication{}
+							r.Huggingface.TokenVault.Cache.Redis.CloudAuthentication = &tfTypes.AIGatewayRedisCloudAuthentication{}
 							if resp.AIGatewayModelProviderAIGatewayModelProviderHuggingface.TokenVault.Cache.Redis.CloudAuthentication.AIGatewayRedisAWSAuthenticationOutput != nil {
 								var awsPriorData13 *tfTypes.AIGatewayRedisAWSAuthentication
 								if cloudAuthenticationPriorData11 != nil {
@@ -3352,10 +3352,10 @@ func (r *AIGatewayModelProviderResourceModel) RefreshFromSharedAIGatewayModelPro
 							r.Huggingface.TokenVault.Cache.Redis.Cluster = &tfTypes.Cluster{}
 							r.Huggingface.TokenVault.Cache.Redis.Cluster.MaxRedirections = types.Int64PointerValue(resp.AIGatewayModelProviderAIGatewayModelProviderHuggingface.TokenVault.Cache.Redis.Cluster.MaxRedirections)
 							if resp.AIGatewayModelProviderAIGatewayModelProviderHuggingface.TokenVault.Cache.Redis.Cluster.Nodes != nil {
-								r.Huggingface.TokenVault.Cache.Redis.Cluster.Nodes = []tfTypes.AIGatewayAuthStrategyOpenIDConnectConfigClusterNodes{}
+								r.Huggingface.TokenVault.Cache.Redis.Cluster.Nodes = []tfTypes.AIGatewayAuthStrategyKeyAuthClusterNodes{}
 
 								for _, nodesItem22 := range resp.AIGatewayModelProviderAIGatewayModelProviderHuggingface.TokenVault.Cache.Redis.Cluster.Nodes {
-									var nodes22 tfTypes.AIGatewayAuthStrategyOpenIDConnectConfigClusterNodes
+									var nodes22 tfTypes.AIGatewayAuthStrategyKeyAuthClusterNodes
 
 									nodes22.IP = types.StringPointerValue(nodesItem22.IP)
 									nodes22.Port = types.Int64PointerValue(nodesItem22.Port)
@@ -3387,10 +3387,10 @@ func (r *AIGatewayModelProviderResourceModel) RefreshFromSharedAIGatewayModelPro
 							r.Huggingface.TokenVault.Cache.Redis.Sentinel = &tfTypes.Sentinel{}
 							r.Huggingface.TokenVault.Cache.Redis.Sentinel.Master = types.StringPointerValue(resp.AIGatewayModelProviderAIGatewayModelProviderHuggingface.TokenVault.Cache.Redis.Sentinel.Master)
 							if resp.AIGatewayModelProviderAIGatewayModelProviderHuggingface.TokenVault.Cache.Redis.Sentinel.Nodes != nil {
-								r.Huggingface.TokenVault.Cache.Redis.Sentinel.Nodes = []tfTypes.AIGatewayAuthStrategyOpenIDConnectConfigSentinelNodes{}
+								r.Huggingface.TokenVault.Cache.Redis.Sentinel.Nodes = []tfTypes.AIGatewayAuthStrategyKeyAuthSentinelNodes{}
 
 								for _, nodesItem23 := range resp.AIGatewayModelProviderAIGatewayModelProviderHuggingface.TokenVault.Cache.Redis.Sentinel.Nodes {
-									var nodes23 tfTypes.AIGatewayAuthStrategyOpenIDConnectConfigSentinelNodes
+									var nodes23 tfTypes.AIGatewayAuthStrategyKeyAuthSentinelNodes
 
 									nodes23.Host = types.StringPointerValue(nodesItem23.Host)
 									nodes23.Port = types.Int64PointerValue(nodesItem23.Port)
@@ -3585,7 +3585,7 @@ func (r *AIGatewayModelProviderResourceModel) RefreshFromSharedAIGatewayModelPro
 						r.Kimi.TokenVault.Cache.Redis = &tfTypes.AIGatewayRedisCloudConfiguration{}
 						if resp.AIGatewayModelProviderAIGatewayModelProviderKimi.TokenVault.Cache.Redis.CloudAuthentication != nil {
 							cloudAuthenticationPriorData12 := redisPriorData12.CloudAuthentication
-							r.Kimi.TokenVault.Cache.Redis.CloudAuthentication = &tfTypes.CloudAuthentication{}
+							r.Kimi.TokenVault.Cache.Redis.CloudAuthentication = &tfTypes.AIGatewayRedisCloudAuthentication{}
 							if resp.AIGatewayModelProviderAIGatewayModelProviderKimi.TokenVault.Cache.Redis.CloudAuthentication.AIGatewayRedisAWSAuthenticationOutput != nil {
 								var awsPriorData14 *tfTypes.AIGatewayRedisAWSAuthentication
 								if cloudAuthenticationPriorData12 != nil {
@@ -3631,10 +3631,10 @@ func (r *AIGatewayModelProviderResourceModel) RefreshFromSharedAIGatewayModelPro
 							r.Kimi.TokenVault.Cache.Redis.Cluster = &tfTypes.Cluster{}
 							r.Kimi.TokenVault.Cache.Redis.Cluster.MaxRedirections = types.Int64PointerValue(resp.AIGatewayModelProviderAIGatewayModelProviderKimi.TokenVault.Cache.Redis.Cluster.MaxRedirections)
 							if resp.AIGatewayModelProviderAIGatewayModelProviderKimi.TokenVault.Cache.Redis.Cluster.Nodes != nil {
-								r.Kimi.TokenVault.Cache.Redis.Cluster.Nodes = []tfTypes.AIGatewayAuthStrategyOpenIDConnectConfigClusterNodes{}
+								r.Kimi.TokenVault.Cache.Redis.Cluster.Nodes = []tfTypes.AIGatewayAuthStrategyKeyAuthClusterNodes{}
 
 								for _, nodesItem24 := range resp.AIGatewayModelProviderAIGatewayModelProviderKimi.TokenVault.Cache.Redis.Cluster.Nodes {
-									var nodes24 tfTypes.AIGatewayAuthStrategyOpenIDConnectConfigClusterNodes
+									var nodes24 tfTypes.AIGatewayAuthStrategyKeyAuthClusterNodes
 
 									nodes24.IP = types.StringPointerValue(nodesItem24.IP)
 									nodes24.Port = types.Int64PointerValue(nodesItem24.Port)
@@ -3666,10 +3666,10 @@ func (r *AIGatewayModelProviderResourceModel) RefreshFromSharedAIGatewayModelPro
 							r.Kimi.TokenVault.Cache.Redis.Sentinel = &tfTypes.Sentinel{}
 							r.Kimi.TokenVault.Cache.Redis.Sentinel.Master = types.StringPointerValue(resp.AIGatewayModelProviderAIGatewayModelProviderKimi.TokenVault.Cache.Redis.Sentinel.Master)
 							if resp.AIGatewayModelProviderAIGatewayModelProviderKimi.TokenVault.Cache.Redis.Sentinel.Nodes != nil {
-								r.Kimi.TokenVault.Cache.Redis.Sentinel.Nodes = []tfTypes.AIGatewayAuthStrategyOpenIDConnectConfigSentinelNodes{}
+								r.Kimi.TokenVault.Cache.Redis.Sentinel.Nodes = []tfTypes.AIGatewayAuthStrategyKeyAuthSentinelNodes{}
 
 								for _, nodesItem25 := range resp.AIGatewayModelProviderAIGatewayModelProviderKimi.TokenVault.Cache.Redis.Sentinel.Nodes {
-									var nodes25 tfTypes.AIGatewayAuthStrategyOpenIDConnectConfigSentinelNodes
+									var nodes25 tfTypes.AIGatewayAuthStrategyKeyAuthSentinelNodes
 
 									nodes25.Host = types.StringPointerValue(nodesItem25.Host)
 									nodes25.Port = types.Int64PointerValue(nodesItem25.Port)
@@ -3864,7 +3864,7 @@ func (r *AIGatewayModelProviderResourceModel) RefreshFromSharedAIGatewayModelPro
 						r.Llama2.TokenVault.Cache.Redis = &tfTypes.AIGatewayRedisCloudConfiguration{}
 						if resp.AIGatewayModelProviderAIGatewayModelProviderLlama2.TokenVault.Cache.Redis.CloudAuthentication != nil {
 							cloudAuthenticationPriorData13 := redisPriorData13.CloudAuthentication
-							r.Llama2.TokenVault.Cache.Redis.CloudAuthentication = &tfTypes.CloudAuthentication{}
+							r.Llama2.TokenVault.Cache.Redis.CloudAuthentication = &tfTypes.AIGatewayRedisCloudAuthentication{}
 							if resp.AIGatewayModelProviderAIGatewayModelProviderLlama2.TokenVault.Cache.Redis.CloudAuthentication.AIGatewayRedisAWSAuthenticationOutput != nil {
 								var awsPriorData15 *tfTypes.AIGatewayRedisAWSAuthentication
 								if cloudAuthenticationPriorData13 != nil {
@@ -3910,10 +3910,10 @@ func (r *AIGatewayModelProviderResourceModel) RefreshFromSharedAIGatewayModelPro
 							r.Llama2.TokenVault.Cache.Redis.Cluster = &tfTypes.Cluster{}
 							r.Llama2.TokenVault.Cache.Redis.Cluster.MaxRedirections = types.Int64PointerValue(resp.AIGatewayModelProviderAIGatewayModelProviderLlama2.TokenVault.Cache.Redis.Cluster.MaxRedirections)
 							if resp.AIGatewayModelProviderAIGatewayModelProviderLlama2.TokenVault.Cache.Redis.Cluster.Nodes != nil {
-								r.Llama2.TokenVault.Cache.Redis.Cluster.Nodes = []tfTypes.AIGatewayAuthStrategyOpenIDConnectConfigClusterNodes{}
+								r.Llama2.TokenVault.Cache.Redis.Cluster.Nodes = []tfTypes.AIGatewayAuthStrategyKeyAuthClusterNodes{}
 
 								for _, nodesItem26 := range resp.AIGatewayModelProviderAIGatewayModelProviderLlama2.TokenVault.Cache.Redis.Cluster.Nodes {
-									var nodes26 tfTypes.AIGatewayAuthStrategyOpenIDConnectConfigClusterNodes
+									var nodes26 tfTypes.AIGatewayAuthStrategyKeyAuthClusterNodes
 
 									nodes26.IP = types.StringPointerValue(nodesItem26.IP)
 									nodes26.Port = types.Int64PointerValue(nodesItem26.Port)
@@ -3945,10 +3945,10 @@ func (r *AIGatewayModelProviderResourceModel) RefreshFromSharedAIGatewayModelPro
 							r.Llama2.TokenVault.Cache.Redis.Sentinel = &tfTypes.Sentinel{}
 							r.Llama2.TokenVault.Cache.Redis.Sentinel.Master = types.StringPointerValue(resp.AIGatewayModelProviderAIGatewayModelProviderLlama2.TokenVault.Cache.Redis.Sentinel.Master)
 							if resp.AIGatewayModelProviderAIGatewayModelProviderLlama2.TokenVault.Cache.Redis.Sentinel.Nodes != nil {
-								r.Llama2.TokenVault.Cache.Redis.Sentinel.Nodes = []tfTypes.AIGatewayAuthStrategyOpenIDConnectConfigSentinelNodes{}
+								r.Llama2.TokenVault.Cache.Redis.Sentinel.Nodes = []tfTypes.AIGatewayAuthStrategyKeyAuthSentinelNodes{}
 
 								for _, nodesItem27 := range resp.AIGatewayModelProviderAIGatewayModelProviderLlama2.TokenVault.Cache.Redis.Sentinel.Nodes {
-									var nodes27 tfTypes.AIGatewayAuthStrategyOpenIDConnectConfigSentinelNodes
+									var nodes27 tfTypes.AIGatewayAuthStrategyKeyAuthSentinelNodes
 
 									nodes27.Host = types.StringPointerValue(nodesItem27.Host)
 									nodes27.Port = types.Int64PointerValue(nodesItem27.Port)
@@ -4143,7 +4143,7 @@ func (r *AIGatewayModelProviderResourceModel) RefreshFromSharedAIGatewayModelPro
 						r.Meta.TokenVault.Cache.Redis = &tfTypes.AIGatewayRedisCloudConfiguration{}
 						if resp.AIGatewayModelProviderAIGatewayModelProviderMeta.TokenVault.Cache.Redis.CloudAuthentication != nil {
 							cloudAuthenticationPriorData14 := redisPriorData14.CloudAuthentication
-							r.Meta.TokenVault.Cache.Redis.CloudAuthentication = &tfTypes.CloudAuthentication{}
+							r.Meta.TokenVault.Cache.Redis.CloudAuthentication = &tfTypes.AIGatewayRedisCloudAuthentication{}
 							if resp.AIGatewayModelProviderAIGatewayModelProviderMeta.TokenVault.Cache.Redis.CloudAuthentication.AIGatewayRedisAWSAuthenticationOutput != nil {
 								var awsPriorData16 *tfTypes.AIGatewayRedisAWSAuthentication
 								if cloudAuthenticationPriorData14 != nil {
@@ -4189,10 +4189,10 @@ func (r *AIGatewayModelProviderResourceModel) RefreshFromSharedAIGatewayModelPro
 							r.Meta.TokenVault.Cache.Redis.Cluster = &tfTypes.Cluster{}
 							r.Meta.TokenVault.Cache.Redis.Cluster.MaxRedirections = types.Int64PointerValue(resp.AIGatewayModelProviderAIGatewayModelProviderMeta.TokenVault.Cache.Redis.Cluster.MaxRedirections)
 							if resp.AIGatewayModelProviderAIGatewayModelProviderMeta.TokenVault.Cache.Redis.Cluster.Nodes != nil {
-								r.Meta.TokenVault.Cache.Redis.Cluster.Nodes = []tfTypes.AIGatewayAuthStrategyOpenIDConnectConfigClusterNodes{}
+								r.Meta.TokenVault.Cache.Redis.Cluster.Nodes = []tfTypes.AIGatewayAuthStrategyKeyAuthClusterNodes{}
 
 								for _, nodesItem28 := range resp.AIGatewayModelProviderAIGatewayModelProviderMeta.TokenVault.Cache.Redis.Cluster.Nodes {
-									var nodes28 tfTypes.AIGatewayAuthStrategyOpenIDConnectConfigClusterNodes
+									var nodes28 tfTypes.AIGatewayAuthStrategyKeyAuthClusterNodes
 
 									nodes28.IP = types.StringPointerValue(nodesItem28.IP)
 									nodes28.Port = types.Int64PointerValue(nodesItem28.Port)
@@ -4224,10 +4224,10 @@ func (r *AIGatewayModelProviderResourceModel) RefreshFromSharedAIGatewayModelPro
 							r.Meta.TokenVault.Cache.Redis.Sentinel = &tfTypes.Sentinel{}
 							r.Meta.TokenVault.Cache.Redis.Sentinel.Master = types.StringPointerValue(resp.AIGatewayModelProviderAIGatewayModelProviderMeta.TokenVault.Cache.Redis.Sentinel.Master)
 							if resp.AIGatewayModelProviderAIGatewayModelProviderMeta.TokenVault.Cache.Redis.Sentinel.Nodes != nil {
-								r.Meta.TokenVault.Cache.Redis.Sentinel.Nodes = []tfTypes.AIGatewayAuthStrategyOpenIDConnectConfigSentinelNodes{}
+								r.Meta.TokenVault.Cache.Redis.Sentinel.Nodes = []tfTypes.AIGatewayAuthStrategyKeyAuthSentinelNodes{}
 
 								for _, nodesItem29 := range resp.AIGatewayModelProviderAIGatewayModelProviderMeta.TokenVault.Cache.Redis.Sentinel.Nodes {
-									var nodes29 tfTypes.AIGatewayAuthStrategyOpenIDConnectConfigSentinelNodes
+									var nodes29 tfTypes.AIGatewayAuthStrategyKeyAuthSentinelNodes
 
 									nodes29.Host = types.StringPointerValue(nodesItem29.Host)
 									nodes29.Port = types.Int64PointerValue(nodesItem29.Port)
@@ -4422,7 +4422,7 @@ func (r *AIGatewayModelProviderResourceModel) RefreshFromSharedAIGatewayModelPro
 						r.Mistral.TokenVault.Cache.Redis = &tfTypes.AIGatewayRedisCloudConfiguration{}
 						if resp.AIGatewayModelProviderAIGatewayModelProviderMistral.TokenVault.Cache.Redis.CloudAuthentication != nil {
 							cloudAuthenticationPriorData15 := redisPriorData15.CloudAuthentication
-							r.Mistral.TokenVault.Cache.Redis.CloudAuthentication = &tfTypes.CloudAuthentication{}
+							r.Mistral.TokenVault.Cache.Redis.CloudAuthentication = &tfTypes.AIGatewayRedisCloudAuthentication{}
 							if resp.AIGatewayModelProviderAIGatewayModelProviderMistral.TokenVault.Cache.Redis.CloudAuthentication.AIGatewayRedisAWSAuthenticationOutput != nil {
 								var awsPriorData17 *tfTypes.AIGatewayRedisAWSAuthentication
 								if cloudAuthenticationPriorData15 != nil {
@@ -4468,10 +4468,10 @@ func (r *AIGatewayModelProviderResourceModel) RefreshFromSharedAIGatewayModelPro
 							r.Mistral.TokenVault.Cache.Redis.Cluster = &tfTypes.Cluster{}
 							r.Mistral.TokenVault.Cache.Redis.Cluster.MaxRedirections = types.Int64PointerValue(resp.AIGatewayModelProviderAIGatewayModelProviderMistral.TokenVault.Cache.Redis.Cluster.MaxRedirections)
 							if resp.AIGatewayModelProviderAIGatewayModelProviderMistral.TokenVault.Cache.Redis.Cluster.Nodes != nil {
-								r.Mistral.TokenVault.Cache.Redis.Cluster.Nodes = []tfTypes.AIGatewayAuthStrategyOpenIDConnectConfigClusterNodes{}
+								r.Mistral.TokenVault.Cache.Redis.Cluster.Nodes = []tfTypes.AIGatewayAuthStrategyKeyAuthClusterNodes{}
 
 								for _, nodesItem30 := range resp.AIGatewayModelProviderAIGatewayModelProviderMistral.TokenVault.Cache.Redis.Cluster.Nodes {
-									var nodes30 tfTypes.AIGatewayAuthStrategyOpenIDConnectConfigClusterNodes
+									var nodes30 tfTypes.AIGatewayAuthStrategyKeyAuthClusterNodes
 
 									nodes30.IP = types.StringPointerValue(nodesItem30.IP)
 									nodes30.Port = types.Int64PointerValue(nodesItem30.Port)
@@ -4503,10 +4503,10 @@ func (r *AIGatewayModelProviderResourceModel) RefreshFromSharedAIGatewayModelPro
 							r.Mistral.TokenVault.Cache.Redis.Sentinel = &tfTypes.Sentinel{}
 							r.Mistral.TokenVault.Cache.Redis.Sentinel.Master = types.StringPointerValue(resp.AIGatewayModelProviderAIGatewayModelProviderMistral.TokenVault.Cache.Redis.Sentinel.Master)
 							if resp.AIGatewayModelProviderAIGatewayModelProviderMistral.TokenVault.Cache.Redis.Sentinel.Nodes != nil {
-								r.Mistral.TokenVault.Cache.Redis.Sentinel.Nodes = []tfTypes.AIGatewayAuthStrategyOpenIDConnectConfigSentinelNodes{}
+								r.Mistral.TokenVault.Cache.Redis.Sentinel.Nodes = []tfTypes.AIGatewayAuthStrategyKeyAuthSentinelNodes{}
 
 								for _, nodesItem31 := range resp.AIGatewayModelProviderAIGatewayModelProviderMistral.TokenVault.Cache.Redis.Sentinel.Nodes {
-									var nodes31 tfTypes.AIGatewayAuthStrategyOpenIDConnectConfigSentinelNodes
+									var nodes31 tfTypes.AIGatewayAuthStrategyKeyAuthSentinelNodes
 
 									nodes31.Host = types.StringPointerValue(nodesItem31.Host)
 									nodes31.Port = types.Int64PointerValue(nodesItem31.Port)
@@ -4701,7 +4701,7 @@ func (r *AIGatewayModelProviderResourceModel) RefreshFromSharedAIGatewayModelPro
 						r.Ollama.TokenVault.Cache.Redis = &tfTypes.AIGatewayRedisCloudConfiguration{}
 						if resp.AIGatewayModelProviderAIGatewayModelProviderOllama.TokenVault.Cache.Redis.CloudAuthentication != nil {
 							cloudAuthenticationPriorData16 := redisPriorData16.CloudAuthentication
-							r.Ollama.TokenVault.Cache.Redis.CloudAuthentication = &tfTypes.CloudAuthentication{}
+							r.Ollama.TokenVault.Cache.Redis.CloudAuthentication = &tfTypes.AIGatewayRedisCloudAuthentication{}
 							if resp.AIGatewayModelProviderAIGatewayModelProviderOllama.TokenVault.Cache.Redis.CloudAuthentication.AIGatewayRedisAWSAuthenticationOutput != nil {
 								var awsPriorData18 *tfTypes.AIGatewayRedisAWSAuthentication
 								if cloudAuthenticationPriorData16 != nil {
@@ -4747,10 +4747,10 @@ func (r *AIGatewayModelProviderResourceModel) RefreshFromSharedAIGatewayModelPro
 							r.Ollama.TokenVault.Cache.Redis.Cluster = &tfTypes.Cluster{}
 							r.Ollama.TokenVault.Cache.Redis.Cluster.MaxRedirections = types.Int64PointerValue(resp.AIGatewayModelProviderAIGatewayModelProviderOllama.TokenVault.Cache.Redis.Cluster.MaxRedirections)
 							if resp.AIGatewayModelProviderAIGatewayModelProviderOllama.TokenVault.Cache.Redis.Cluster.Nodes != nil {
-								r.Ollama.TokenVault.Cache.Redis.Cluster.Nodes = []tfTypes.AIGatewayAuthStrategyOpenIDConnectConfigClusterNodes{}
+								r.Ollama.TokenVault.Cache.Redis.Cluster.Nodes = []tfTypes.AIGatewayAuthStrategyKeyAuthClusterNodes{}
 
 								for _, nodesItem32 := range resp.AIGatewayModelProviderAIGatewayModelProviderOllama.TokenVault.Cache.Redis.Cluster.Nodes {
-									var nodes32 tfTypes.AIGatewayAuthStrategyOpenIDConnectConfigClusterNodes
+									var nodes32 tfTypes.AIGatewayAuthStrategyKeyAuthClusterNodes
 
 									nodes32.IP = types.StringPointerValue(nodesItem32.IP)
 									nodes32.Port = types.Int64PointerValue(nodesItem32.Port)
@@ -4782,10 +4782,10 @@ func (r *AIGatewayModelProviderResourceModel) RefreshFromSharedAIGatewayModelPro
 							r.Ollama.TokenVault.Cache.Redis.Sentinel = &tfTypes.Sentinel{}
 							r.Ollama.TokenVault.Cache.Redis.Sentinel.Master = types.StringPointerValue(resp.AIGatewayModelProviderAIGatewayModelProviderOllama.TokenVault.Cache.Redis.Sentinel.Master)
 							if resp.AIGatewayModelProviderAIGatewayModelProviderOllama.TokenVault.Cache.Redis.Sentinel.Nodes != nil {
-								r.Ollama.TokenVault.Cache.Redis.Sentinel.Nodes = []tfTypes.AIGatewayAuthStrategyOpenIDConnectConfigSentinelNodes{}
+								r.Ollama.TokenVault.Cache.Redis.Sentinel.Nodes = []tfTypes.AIGatewayAuthStrategyKeyAuthSentinelNodes{}
 
 								for _, nodesItem33 := range resp.AIGatewayModelProviderAIGatewayModelProviderOllama.TokenVault.Cache.Redis.Sentinel.Nodes {
-									var nodes33 tfTypes.AIGatewayAuthStrategyOpenIDConnectConfigSentinelNodes
+									var nodes33 tfTypes.AIGatewayAuthStrategyKeyAuthSentinelNodes
 
 									nodes33.Host = types.StringPointerValue(nodesItem33.Host)
 									nodes33.Port = types.Int64PointerValue(nodesItem33.Port)
@@ -4980,7 +4980,7 @@ func (r *AIGatewayModelProviderResourceModel) RefreshFromSharedAIGatewayModelPro
 						r.Openai.TokenVault.Cache.Redis = &tfTypes.AIGatewayRedisCloudConfiguration{}
 						if resp.AIGatewayModelProviderAIGatewayModelProviderOpenai.TokenVault.Cache.Redis.CloudAuthentication != nil {
 							cloudAuthenticationPriorData17 := redisPriorData17.CloudAuthentication
-							r.Openai.TokenVault.Cache.Redis.CloudAuthentication = &tfTypes.CloudAuthentication{}
+							r.Openai.TokenVault.Cache.Redis.CloudAuthentication = &tfTypes.AIGatewayRedisCloudAuthentication{}
 							if resp.AIGatewayModelProviderAIGatewayModelProviderOpenai.TokenVault.Cache.Redis.CloudAuthentication.AIGatewayRedisAWSAuthenticationOutput != nil {
 								var awsPriorData19 *tfTypes.AIGatewayRedisAWSAuthentication
 								if cloudAuthenticationPriorData17 != nil {
@@ -5026,10 +5026,10 @@ func (r *AIGatewayModelProviderResourceModel) RefreshFromSharedAIGatewayModelPro
 							r.Openai.TokenVault.Cache.Redis.Cluster = &tfTypes.Cluster{}
 							r.Openai.TokenVault.Cache.Redis.Cluster.MaxRedirections = types.Int64PointerValue(resp.AIGatewayModelProviderAIGatewayModelProviderOpenai.TokenVault.Cache.Redis.Cluster.MaxRedirections)
 							if resp.AIGatewayModelProviderAIGatewayModelProviderOpenai.TokenVault.Cache.Redis.Cluster.Nodes != nil {
-								r.Openai.TokenVault.Cache.Redis.Cluster.Nodes = []tfTypes.AIGatewayAuthStrategyOpenIDConnectConfigClusterNodes{}
+								r.Openai.TokenVault.Cache.Redis.Cluster.Nodes = []tfTypes.AIGatewayAuthStrategyKeyAuthClusterNodes{}
 
 								for _, nodesItem34 := range resp.AIGatewayModelProviderAIGatewayModelProviderOpenai.TokenVault.Cache.Redis.Cluster.Nodes {
-									var nodes34 tfTypes.AIGatewayAuthStrategyOpenIDConnectConfigClusterNodes
+									var nodes34 tfTypes.AIGatewayAuthStrategyKeyAuthClusterNodes
 
 									nodes34.IP = types.StringPointerValue(nodesItem34.IP)
 									nodes34.Port = types.Int64PointerValue(nodesItem34.Port)
@@ -5061,10 +5061,10 @@ func (r *AIGatewayModelProviderResourceModel) RefreshFromSharedAIGatewayModelPro
 							r.Openai.TokenVault.Cache.Redis.Sentinel = &tfTypes.Sentinel{}
 							r.Openai.TokenVault.Cache.Redis.Sentinel.Master = types.StringPointerValue(resp.AIGatewayModelProviderAIGatewayModelProviderOpenai.TokenVault.Cache.Redis.Sentinel.Master)
 							if resp.AIGatewayModelProviderAIGatewayModelProviderOpenai.TokenVault.Cache.Redis.Sentinel.Nodes != nil {
-								r.Openai.TokenVault.Cache.Redis.Sentinel.Nodes = []tfTypes.AIGatewayAuthStrategyOpenIDConnectConfigSentinelNodes{}
+								r.Openai.TokenVault.Cache.Redis.Sentinel.Nodes = []tfTypes.AIGatewayAuthStrategyKeyAuthSentinelNodes{}
 
 								for _, nodesItem35 := range resp.AIGatewayModelProviderAIGatewayModelProviderOpenai.TokenVault.Cache.Redis.Sentinel.Nodes {
-									var nodes35 tfTypes.AIGatewayAuthStrategyOpenIDConnectConfigSentinelNodes
+									var nodes35 tfTypes.AIGatewayAuthStrategyKeyAuthSentinelNodes
 
 									nodes35.Host = types.StringPointerValue(nodesItem35.Host)
 									nodes35.Port = types.Int64PointerValue(nodesItem35.Port)
@@ -5287,7 +5287,7 @@ func (r *AIGatewayModelProviderResourceModel) RefreshFromSharedAIGatewayModelPro
 						r.Sagemaker.TokenVault.Cache.Redis = &tfTypes.AIGatewayRedisCloudConfiguration{}
 						if resp.AIGatewayModelProviderAIGatewayModelProviderSagemaker.TokenVault.Cache.Redis.CloudAuthentication != nil {
 							cloudAuthenticationPriorData18 := redisPriorData18.CloudAuthentication
-							r.Sagemaker.TokenVault.Cache.Redis.CloudAuthentication = &tfTypes.CloudAuthentication{}
+							r.Sagemaker.TokenVault.Cache.Redis.CloudAuthentication = &tfTypes.AIGatewayRedisCloudAuthentication{}
 							if resp.AIGatewayModelProviderAIGatewayModelProviderSagemaker.TokenVault.Cache.Redis.CloudAuthentication.AIGatewayRedisAWSAuthenticationOutput != nil {
 								var awsPriorData21 *tfTypes.AIGatewayRedisAWSAuthentication
 								if cloudAuthenticationPriorData18 != nil {
@@ -5333,10 +5333,10 @@ func (r *AIGatewayModelProviderResourceModel) RefreshFromSharedAIGatewayModelPro
 							r.Sagemaker.TokenVault.Cache.Redis.Cluster = &tfTypes.Cluster{}
 							r.Sagemaker.TokenVault.Cache.Redis.Cluster.MaxRedirections = types.Int64PointerValue(resp.AIGatewayModelProviderAIGatewayModelProviderSagemaker.TokenVault.Cache.Redis.Cluster.MaxRedirections)
 							if resp.AIGatewayModelProviderAIGatewayModelProviderSagemaker.TokenVault.Cache.Redis.Cluster.Nodes != nil {
-								r.Sagemaker.TokenVault.Cache.Redis.Cluster.Nodes = []tfTypes.AIGatewayAuthStrategyOpenIDConnectConfigClusterNodes{}
+								r.Sagemaker.TokenVault.Cache.Redis.Cluster.Nodes = []tfTypes.AIGatewayAuthStrategyKeyAuthClusterNodes{}
 
 								for _, nodesItem36 := range resp.AIGatewayModelProviderAIGatewayModelProviderSagemaker.TokenVault.Cache.Redis.Cluster.Nodes {
-									var nodes36 tfTypes.AIGatewayAuthStrategyOpenIDConnectConfigClusterNodes
+									var nodes36 tfTypes.AIGatewayAuthStrategyKeyAuthClusterNodes
 
 									nodes36.IP = types.StringPointerValue(nodesItem36.IP)
 									nodes36.Port = types.Int64PointerValue(nodesItem36.Port)
@@ -5368,10 +5368,10 @@ func (r *AIGatewayModelProviderResourceModel) RefreshFromSharedAIGatewayModelPro
 							r.Sagemaker.TokenVault.Cache.Redis.Sentinel = &tfTypes.Sentinel{}
 							r.Sagemaker.TokenVault.Cache.Redis.Sentinel.Master = types.StringPointerValue(resp.AIGatewayModelProviderAIGatewayModelProviderSagemaker.TokenVault.Cache.Redis.Sentinel.Master)
 							if resp.AIGatewayModelProviderAIGatewayModelProviderSagemaker.TokenVault.Cache.Redis.Sentinel.Nodes != nil {
-								r.Sagemaker.TokenVault.Cache.Redis.Sentinel.Nodes = []tfTypes.AIGatewayAuthStrategyOpenIDConnectConfigSentinelNodes{}
+								r.Sagemaker.TokenVault.Cache.Redis.Sentinel.Nodes = []tfTypes.AIGatewayAuthStrategyKeyAuthSentinelNodes{}
 
 								for _, nodesItem37 := range resp.AIGatewayModelProviderAIGatewayModelProviderSagemaker.TokenVault.Cache.Redis.Sentinel.Nodes {
-									var nodes37 tfTypes.AIGatewayAuthStrategyOpenIDConnectConfigSentinelNodes
+									var nodes37 tfTypes.AIGatewayAuthStrategyKeyAuthSentinelNodes
 
 									nodes37.Host = types.StringPointerValue(nodesItem37.Host)
 									nodes37.Port = types.Int64PointerValue(nodesItem37.Port)
@@ -5566,7 +5566,7 @@ func (r *AIGatewayModelProviderResourceModel) RefreshFromSharedAIGatewayModelPro
 						r.Togetherai.TokenVault.Cache.Redis = &tfTypes.AIGatewayRedisCloudConfiguration{}
 						if resp.AIGatewayModelProviderAIGatewayModelProviderTogetherai.TokenVault.Cache.Redis.CloudAuthentication != nil {
 							cloudAuthenticationPriorData19 := redisPriorData19.CloudAuthentication
-							r.Togetherai.TokenVault.Cache.Redis.CloudAuthentication = &tfTypes.CloudAuthentication{}
+							r.Togetherai.TokenVault.Cache.Redis.CloudAuthentication = &tfTypes.AIGatewayRedisCloudAuthentication{}
 							if resp.AIGatewayModelProviderAIGatewayModelProviderTogetherai.TokenVault.Cache.Redis.CloudAuthentication.AIGatewayRedisAWSAuthenticationOutput != nil {
 								var awsPriorData22 *tfTypes.AIGatewayRedisAWSAuthentication
 								if cloudAuthenticationPriorData19 != nil {
@@ -5612,10 +5612,10 @@ func (r *AIGatewayModelProviderResourceModel) RefreshFromSharedAIGatewayModelPro
 							r.Togetherai.TokenVault.Cache.Redis.Cluster = &tfTypes.Cluster{}
 							r.Togetherai.TokenVault.Cache.Redis.Cluster.MaxRedirections = types.Int64PointerValue(resp.AIGatewayModelProviderAIGatewayModelProviderTogetherai.TokenVault.Cache.Redis.Cluster.MaxRedirections)
 							if resp.AIGatewayModelProviderAIGatewayModelProviderTogetherai.TokenVault.Cache.Redis.Cluster.Nodes != nil {
-								r.Togetherai.TokenVault.Cache.Redis.Cluster.Nodes = []tfTypes.AIGatewayAuthStrategyOpenIDConnectConfigClusterNodes{}
+								r.Togetherai.TokenVault.Cache.Redis.Cluster.Nodes = []tfTypes.AIGatewayAuthStrategyKeyAuthClusterNodes{}
 
 								for _, nodesItem38 := range resp.AIGatewayModelProviderAIGatewayModelProviderTogetherai.TokenVault.Cache.Redis.Cluster.Nodes {
-									var nodes38 tfTypes.AIGatewayAuthStrategyOpenIDConnectConfigClusterNodes
+									var nodes38 tfTypes.AIGatewayAuthStrategyKeyAuthClusterNodes
 
 									nodes38.IP = types.StringPointerValue(nodesItem38.IP)
 									nodes38.Port = types.Int64PointerValue(nodesItem38.Port)
@@ -5647,10 +5647,10 @@ func (r *AIGatewayModelProviderResourceModel) RefreshFromSharedAIGatewayModelPro
 							r.Togetherai.TokenVault.Cache.Redis.Sentinel = &tfTypes.Sentinel{}
 							r.Togetherai.TokenVault.Cache.Redis.Sentinel.Master = types.StringPointerValue(resp.AIGatewayModelProviderAIGatewayModelProviderTogetherai.TokenVault.Cache.Redis.Sentinel.Master)
 							if resp.AIGatewayModelProviderAIGatewayModelProviderTogetherai.TokenVault.Cache.Redis.Sentinel.Nodes != nil {
-								r.Togetherai.TokenVault.Cache.Redis.Sentinel.Nodes = []tfTypes.AIGatewayAuthStrategyOpenIDConnectConfigSentinelNodes{}
+								r.Togetherai.TokenVault.Cache.Redis.Sentinel.Nodes = []tfTypes.AIGatewayAuthStrategyKeyAuthSentinelNodes{}
 
 								for _, nodesItem39 := range resp.AIGatewayModelProviderAIGatewayModelProviderTogetherai.TokenVault.Cache.Redis.Sentinel.Nodes {
-									var nodes39 tfTypes.AIGatewayAuthStrategyOpenIDConnectConfigSentinelNodes
+									var nodes39 tfTypes.AIGatewayAuthStrategyKeyAuthSentinelNodes
 
 									nodes39.Host = types.StringPointerValue(nodesItem39.Host)
 									nodes39.Port = types.Int64PointerValue(nodesItem39.Port)
@@ -5845,7 +5845,7 @@ func (r *AIGatewayModelProviderResourceModel) RefreshFromSharedAIGatewayModelPro
 						r.Typesafe.TokenVault.Cache.Redis = &tfTypes.AIGatewayRedisCloudConfiguration{}
 						if resp.AIGatewayModelProviderAIGatewayModelProviderTypesafe.TokenVault.Cache.Redis.CloudAuthentication != nil {
 							cloudAuthenticationPriorData20 := redisPriorData20.CloudAuthentication
-							r.Typesafe.TokenVault.Cache.Redis.CloudAuthentication = &tfTypes.CloudAuthentication{}
+							r.Typesafe.TokenVault.Cache.Redis.CloudAuthentication = &tfTypes.AIGatewayRedisCloudAuthentication{}
 							if resp.AIGatewayModelProviderAIGatewayModelProviderTypesafe.TokenVault.Cache.Redis.CloudAuthentication.AIGatewayRedisAWSAuthenticationOutput != nil {
 								var awsPriorData23 *tfTypes.AIGatewayRedisAWSAuthentication
 								if cloudAuthenticationPriorData20 != nil {
@@ -5891,10 +5891,10 @@ func (r *AIGatewayModelProviderResourceModel) RefreshFromSharedAIGatewayModelPro
 							r.Typesafe.TokenVault.Cache.Redis.Cluster = &tfTypes.Cluster{}
 							r.Typesafe.TokenVault.Cache.Redis.Cluster.MaxRedirections = types.Int64PointerValue(resp.AIGatewayModelProviderAIGatewayModelProviderTypesafe.TokenVault.Cache.Redis.Cluster.MaxRedirections)
 							if resp.AIGatewayModelProviderAIGatewayModelProviderTypesafe.TokenVault.Cache.Redis.Cluster.Nodes != nil {
-								r.Typesafe.TokenVault.Cache.Redis.Cluster.Nodes = []tfTypes.AIGatewayAuthStrategyOpenIDConnectConfigClusterNodes{}
+								r.Typesafe.TokenVault.Cache.Redis.Cluster.Nodes = []tfTypes.AIGatewayAuthStrategyKeyAuthClusterNodes{}
 
 								for _, nodesItem40 := range resp.AIGatewayModelProviderAIGatewayModelProviderTypesafe.TokenVault.Cache.Redis.Cluster.Nodes {
-									var nodes40 tfTypes.AIGatewayAuthStrategyOpenIDConnectConfigClusterNodes
+									var nodes40 tfTypes.AIGatewayAuthStrategyKeyAuthClusterNodes
 
 									nodes40.IP = types.StringPointerValue(nodesItem40.IP)
 									nodes40.Port = types.Int64PointerValue(nodesItem40.Port)
@@ -5926,10 +5926,10 @@ func (r *AIGatewayModelProviderResourceModel) RefreshFromSharedAIGatewayModelPro
 							r.Typesafe.TokenVault.Cache.Redis.Sentinel = &tfTypes.Sentinel{}
 							r.Typesafe.TokenVault.Cache.Redis.Sentinel.Master = types.StringPointerValue(resp.AIGatewayModelProviderAIGatewayModelProviderTypesafe.TokenVault.Cache.Redis.Sentinel.Master)
 							if resp.AIGatewayModelProviderAIGatewayModelProviderTypesafe.TokenVault.Cache.Redis.Sentinel.Nodes != nil {
-								r.Typesafe.TokenVault.Cache.Redis.Sentinel.Nodes = []tfTypes.AIGatewayAuthStrategyOpenIDConnectConfigSentinelNodes{}
+								r.Typesafe.TokenVault.Cache.Redis.Sentinel.Nodes = []tfTypes.AIGatewayAuthStrategyKeyAuthSentinelNodes{}
 
 								for _, nodesItem41 := range resp.AIGatewayModelProviderAIGatewayModelProviderTypesafe.TokenVault.Cache.Redis.Sentinel.Nodes {
-									var nodes41 tfTypes.AIGatewayAuthStrategyOpenIDConnectConfigSentinelNodes
+									var nodes41 tfTypes.AIGatewayAuthStrategyKeyAuthSentinelNodes
 
 									nodes41.Host = types.StringPointerValue(nodesItem41.Host)
 									nodes41.Port = types.Int64PointerValue(nodesItem41.Port)
@@ -6124,7 +6124,7 @@ func (r *AIGatewayModelProviderResourceModel) RefreshFromSharedAIGatewayModelPro
 						r.Vercel.TokenVault.Cache.Redis = &tfTypes.AIGatewayRedisCloudConfiguration{}
 						if resp.AIGatewayModelProviderAIGatewayModelProviderVercel.TokenVault.Cache.Redis.CloudAuthentication != nil {
 							cloudAuthenticationPriorData21 := redisPriorData21.CloudAuthentication
-							r.Vercel.TokenVault.Cache.Redis.CloudAuthentication = &tfTypes.CloudAuthentication{}
+							r.Vercel.TokenVault.Cache.Redis.CloudAuthentication = &tfTypes.AIGatewayRedisCloudAuthentication{}
 							if resp.AIGatewayModelProviderAIGatewayModelProviderVercel.TokenVault.Cache.Redis.CloudAuthentication.AIGatewayRedisAWSAuthenticationOutput != nil {
 								var awsPriorData24 *tfTypes.AIGatewayRedisAWSAuthentication
 								if cloudAuthenticationPriorData21 != nil {
@@ -6170,10 +6170,10 @@ func (r *AIGatewayModelProviderResourceModel) RefreshFromSharedAIGatewayModelPro
 							r.Vercel.TokenVault.Cache.Redis.Cluster = &tfTypes.Cluster{}
 							r.Vercel.TokenVault.Cache.Redis.Cluster.MaxRedirections = types.Int64PointerValue(resp.AIGatewayModelProviderAIGatewayModelProviderVercel.TokenVault.Cache.Redis.Cluster.MaxRedirections)
 							if resp.AIGatewayModelProviderAIGatewayModelProviderVercel.TokenVault.Cache.Redis.Cluster.Nodes != nil {
-								r.Vercel.TokenVault.Cache.Redis.Cluster.Nodes = []tfTypes.AIGatewayAuthStrategyOpenIDConnectConfigClusterNodes{}
+								r.Vercel.TokenVault.Cache.Redis.Cluster.Nodes = []tfTypes.AIGatewayAuthStrategyKeyAuthClusterNodes{}
 
 								for _, nodesItem42 := range resp.AIGatewayModelProviderAIGatewayModelProviderVercel.TokenVault.Cache.Redis.Cluster.Nodes {
-									var nodes42 tfTypes.AIGatewayAuthStrategyOpenIDConnectConfigClusterNodes
+									var nodes42 tfTypes.AIGatewayAuthStrategyKeyAuthClusterNodes
 
 									nodes42.IP = types.StringPointerValue(nodesItem42.IP)
 									nodes42.Port = types.Int64PointerValue(nodesItem42.Port)
@@ -6205,10 +6205,10 @@ func (r *AIGatewayModelProviderResourceModel) RefreshFromSharedAIGatewayModelPro
 							r.Vercel.TokenVault.Cache.Redis.Sentinel = &tfTypes.Sentinel{}
 							r.Vercel.TokenVault.Cache.Redis.Sentinel.Master = types.StringPointerValue(resp.AIGatewayModelProviderAIGatewayModelProviderVercel.TokenVault.Cache.Redis.Sentinel.Master)
 							if resp.AIGatewayModelProviderAIGatewayModelProviderVercel.TokenVault.Cache.Redis.Sentinel.Nodes != nil {
-								r.Vercel.TokenVault.Cache.Redis.Sentinel.Nodes = []tfTypes.AIGatewayAuthStrategyOpenIDConnectConfigSentinelNodes{}
+								r.Vercel.TokenVault.Cache.Redis.Sentinel.Nodes = []tfTypes.AIGatewayAuthStrategyKeyAuthSentinelNodes{}
 
 								for _, nodesItem43 := range resp.AIGatewayModelProviderAIGatewayModelProviderVercel.TokenVault.Cache.Redis.Sentinel.Nodes {
-									var nodes43 tfTypes.AIGatewayAuthStrategyOpenIDConnectConfigSentinelNodes
+									var nodes43 tfTypes.AIGatewayAuthStrategyKeyAuthSentinelNodes
 
 									nodes43.Host = types.StringPointerValue(nodesItem43.Host)
 									nodes43.Port = types.Int64PointerValue(nodesItem43.Port)
@@ -6403,7 +6403,7 @@ func (r *AIGatewayModelProviderResourceModel) RefreshFromSharedAIGatewayModelPro
 						r.Vllm.TokenVault.Cache.Redis = &tfTypes.AIGatewayRedisCloudConfiguration{}
 						if resp.AIGatewayModelProviderAIGatewayModelProviderVllm.TokenVault.Cache.Redis.CloudAuthentication != nil {
 							cloudAuthenticationPriorData22 := redisPriorData22.CloudAuthentication
-							r.Vllm.TokenVault.Cache.Redis.CloudAuthentication = &tfTypes.CloudAuthentication{}
+							r.Vllm.TokenVault.Cache.Redis.CloudAuthentication = &tfTypes.AIGatewayRedisCloudAuthentication{}
 							if resp.AIGatewayModelProviderAIGatewayModelProviderVllm.TokenVault.Cache.Redis.CloudAuthentication.AIGatewayRedisAWSAuthenticationOutput != nil {
 								var awsPriorData25 *tfTypes.AIGatewayRedisAWSAuthentication
 								if cloudAuthenticationPriorData22 != nil {
@@ -6449,10 +6449,10 @@ func (r *AIGatewayModelProviderResourceModel) RefreshFromSharedAIGatewayModelPro
 							r.Vllm.TokenVault.Cache.Redis.Cluster = &tfTypes.Cluster{}
 							r.Vllm.TokenVault.Cache.Redis.Cluster.MaxRedirections = types.Int64PointerValue(resp.AIGatewayModelProviderAIGatewayModelProviderVllm.TokenVault.Cache.Redis.Cluster.MaxRedirections)
 							if resp.AIGatewayModelProviderAIGatewayModelProviderVllm.TokenVault.Cache.Redis.Cluster.Nodes != nil {
-								r.Vllm.TokenVault.Cache.Redis.Cluster.Nodes = []tfTypes.AIGatewayAuthStrategyOpenIDConnectConfigClusterNodes{}
+								r.Vllm.TokenVault.Cache.Redis.Cluster.Nodes = []tfTypes.AIGatewayAuthStrategyKeyAuthClusterNodes{}
 
 								for _, nodesItem44 := range resp.AIGatewayModelProviderAIGatewayModelProviderVllm.TokenVault.Cache.Redis.Cluster.Nodes {
-									var nodes44 tfTypes.AIGatewayAuthStrategyOpenIDConnectConfigClusterNodes
+									var nodes44 tfTypes.AIGatewayAuthStrategyKeyAuthClusterNodes
 
 									nodes44.IP = types.StringPointerValue(nodesItem44.IP)
 									nodes44.Port = types.Int64PointerValue(nodesItem44.Port)
@@ -6484,10 +6484,10 @@ func (r *AIGatewayModelProviderResourceModel) RefreshFromSharedAIGatewayModelPro
 							r.Vllm.TokenVault.Cache.Redis.Sentinel = &tfTypes.Sentinel{}
 							r.Vllm.TokenVault.Cache.Redis.Sentinel.Master = types.StringPointerValue(resp.AIGatewayModelProviderAIGatewayModelProviderVllm.TokenVault.Cache.Redis.Sentinel.Master)
 							if resp.AIGatewayModelProviderAIGatewayModelProviderVllm.TokenVault.Cache.Redis.Sentinel.Nodes != nil {
-								r.Vllm.TokenVault.Cache.Redis.Sentinel.Nodes = []tfTypes.AIGatewayAuthStrategyOpenIDConnectConfigSentinelNodes{}
+								r.Vllm.TokenVault.Cache.Redis.Sentinel.Nodes = []tfTypes.AIGatewayAuthStrategyKeyAuthSentinelNodes{}
 
 								for _, nodesItem45 := range resp.AIGatewayModelProviderAIGatewayModelProviderVllm.TokenVault.Cache.Redis.Sentinel.Nodes {
-									var nodes45 tfTypes.AIGatewayAuthStrategyOpenIDConnectConfigSentinelNodes
+									var nodes45 tfTypes.AIGatewayAuthStrategyKeyAuthSentinelNodes
 
 									nodes45.Host = types.StringPointerValue(nodesItem45.Host)
 									nodes45.Port = types.Int64PointerValue(nodesItem45.Port)
@@ -6682,7 +6682,7 @@ func (r *AIGatewayModelProviderResourceModel) RefreshFromSharedAIGatewayModelPro
 						r.Xai.TokenVault.Cache.Redis = &tfTypes.AIGatewayRedisCloudConfiguration{}
 						if resp.AIGatewayModelProviderAIGatewayModelProviderXai.TokenVault.Cache.Redis.CloudAuthentication != nil {
 							cloudAuthenticationPriorData23 := redisPriorData23.CloudAuthentication
-							r.Xai.TokenVault.Cache.Redis.CloudAuthentication = &tfTypes.CloudAuthentication{}
+							r.Xai.TokenVault.Cache.Redis.CloudAuthentication = &tfTypes.AIGatewayRedisCloudAuthentication{}
 							if resp.AIGatewayModelProviderAIGatewayModelProviderXai.TokenVault.Cache.Redis.CloudAuthentication.AIGatewayRedisAWSAuthenticationOutput != nil {
 								var awsPriorData26 *tfTypes.AIGatewayRedisAWSAuthentication
 								if cloudAuthenticationPriorData23 != nil {
@@ -6728,10 +6728,10 @@ func (r *AIGatewayModelProviderResourceModel) RefreshFromSharedAIGatewayModelPro
 							r.Xai.TokenVault.Cache.Redis.Cluster = &tfTypes.Cluster{}
 							r.Xai.TokenVault.Cache.Redis.Cluster.MaxRedirections = types.Int64PointerValue(resp.AIGatewayModelProviderAIGatewayModelProviderXai.TokenVault.Cache.Redis.Cluster.MaxRedirections)
 							if resp.AIGatewayModelProviderAIGatewayModelProviderXai.TokenVault.Cache.Redis.Cluster.Nodes != nil {
-								r.Xai.TokenVault.Cache.Redis.Cluster.Nodes = []tfTypes.AIGatewayAuthStrategyOpenIDConnectConfigClusterNodes{}
+								r.Xai.TokenVault.Cache.Redis.Cluster.Nodes = []tfTypes.AIGatewayAuthStrategyKeyAuthClusterNodes{}
 
 								for _, nodesItem46 := range resp.AIGatewayModelProviderAIGatewayModelProviderXai.TokenVault.Cache.Redis.Cluster.Nodes {
-									var nodes46 tfTypes.AIGatewayAuthStrategyOpenIDConnectConfigClusterNodes
+									var nodes46 tfTypes.AIGatewayAuthStrategyKeyAuthClusterNodes
 
 									nodes46.IP = types.StringPointerValue(nodesItem46.IP)
 									nodes46.Port = types.Int64PointerValue(nodesItem46.Port)
@@ -6763,10 +6763,10 @@ func (r *AIGatewayModelProviderResourceModel) RefreshFromSharedAIGatewayModelPro
 							r.Xai.TokenVault.Cache.Redis.Sentinel = &tfTypes.Sentinel{}
 							r.Xai.TokenVault.Cache.Redis.Sentinel.Master = types.StringPointerValue(resp.AIGatewayModelProviderAIGatewayModelProviderXai.TokenVault.Cache.Redis.Sentinel.Master)
 							if resp.AIGatewayModelProviderAIGatewayModelProviderXai.TokenVault.Cache.Redis.Sentinel.Nodes != nil {
-								r.Xai.TokenVault.Cache.Redis.Sentinel.Nodes = []tfTypes.AIGatewayAuthStrategyOpenIDConnectConfigSentinelNodes{}
+								r.Xai.TokenVault.Cache.Redis.Sentinel.Nodes = []tfTypes.AIGatewayAuthStrategyKeyAuthSentinelNodes{}
 
 								for _, nodesItem47 := range resp.AIGatewayModelProviderAIGatewayModelProviderXai.TokenVault.Cache.Redis.Sentinel.Nodes {
-									var nodes47 tfTypes.AIGatewayAuthStrategyOpenIDConnectConfigSentinelNodes
+									var nodes47 tfTypes.AIGatewayAuthStrategyKeyAuthSentinelNodes
 
 									nodes47.Host = types.StringPointerValue(nodesItem47.Host)
 									nodes47.Port = types.Int64PointerValue(nodesItem47.Port)
@@ -7043,116 +7043,6 @@ func (r *AIGatewayModelProviderResourceModel) ToSharedCreateAIGatewayModelProvid
 			if r.Anthropic.TokenVault.Cache != nil {
 				var redis *shared.AIGatewayRedisCloudConfiguration
 				if r.Anthropic.TokenVault.Cache.Redis != nil {
-					var cloudAuthentication *shared.CloudAuthentication
-					if r.Anthropic.TokenVault.Cache.Redis.CloudAuthentication != nil {
-						var aiGatewayRedisAWSAuthentication *shared.AIGatewayRedisAWSAuthentication
-						if r.Anthropic.TokenVault.Cache.Redis.CloudAuthentication.Aws != nil {
-							accessKeyID := new(string)
-							if !r.Anthropic.TokenVault.Cache.Redis.CloudAuthentication.Aws.AccessKeyID.IsUnknown() && !r.Anthropic.TokenVault.Cache.Redis.CloudAuthentication.Aws.AccessKeyID.IsNull() {
-								*accessKeyID = r.Anthropic.TokenVault.Cache.Redis.CloudAuthentication.Aws.AccessKeyID.ValueString()
-							} else {
-								accessKeyID = nil
-							}
-							assumeRoleArn := new(string)
-							if !r.Anthropic.TokenVault.Cache.Redis.CloudAuthentication.Aws.AssumeRoleArn.IsUnknown() && !r.Anthropic.TokenVault.Cache.Redis.CloudAuthentication.Aws.AssumeRoleArn.IsNull() {
-								*assumeRoleArn = r.Anthropic.TokenVault.Cache.Redis.CloudAuthentication.Aws.AssumeRoleArn.ValueString()
-							} else {
-								assumeRoleArn = nil
-							}
-							cacheName := new(string)
-							if !r.Anthropic.TokenVault.Cache.Redis.CloudAuthentication.Aws.CacheName.IsUnknown() && !r.Anthropic.TokenVault.Cache.Redis.CloudAuthentication.Aws.CacheName.IsNull() {
-								*cacheName = r.Anthropic.TokenVault.Cache.Redis.CloudAuthentication.Aws.CacheName.ValueString()
-							} else {
-								cacheName = nil
-							}
-							isServerless := new(bool)
-							if !r.Anthropic.TokenVault.Cache.Redis.CloudAuthentication.Aws.IsServerless.IsUnknown() && !r.Anthropic.TokenVault.Cache.Redis.CloudAuthentication.Aws.IsServerless.IsNull() {
-								*isServerless = r.Anthropic.TokenVault.Cache.Redis.CloudAuthentication.Aws.IsServerless.ValueBool()
-							} else {
-								isServerless = nil
-							}
-							region := new(string)
-							if !r.Anthropic.TokenVault.Cache.Redis.CloudAuthentication.Aws.Region.IsUnknown() && !r.Anthropic.TokenVault.Cache.Redis.CloudAuthentication.Aws.Region.IsNull() {
-								*region = r.Anthropic.TokenVault.Cache.Redis.CloudAuthentication.Aws.Region.ValueString()
-							} else {
-								region = nil
-							}
-							roleSessionName := new(string)
-							if !r.Anthropic.TokenVault.Cache.Redis.CloudAuthentication.Aws.RoleSessionName.IsUnknown() && !r.Anthropic.TokenVault.Cache.Redis.CloudAuthentication.Aws.RoleSessionName.IsNull() {
-								*roleSessionName = r.Anthropic.TokenVault.Cache.Redis.CloudAuthentication.Aws.RoleSessionName.ValueString()
-							} else {
-								roleSessionName = nil
-							}
-							secretAccessKey := new(string)
-							if !r.Anthropic.TokenVault.Cache.Redis.CloudAuthentication.Aws.SecretAccessKey.IsUnknown() && !r.Anthropic.TokenVault.Cache.Redis.CloudAuthentication.Aws.SecretAccessKey.IsNull() {
-								*secretAccessKey = r.Anthropic.TokenVault.Cache.Redis.CloudAuthentication.Aws.SecretAccessKey.ValueString()
-							} else {
-								secretAccessKey = nil
-							}
-							aiGatewayRedisAWSAuthentication = &shared.AIGatewayRedisAWSAuthentication{
-								AccessKeyID:     accessKeyID,
-								AssumeRoleArn:   assumeRoleArn,
-								CacheName:       cacheName,
-								IsServerless:    isServerless,
-								Region:          region,
-								RoleSessionName: roleSessionName,
-								SecretAccessKey: secretAccessKey,
-							}
-						}
-						if aiGatewayRedisAWSAuthentication != nil {
-							cloudAuthentication = &shared.CloudAuthentication{
-								AIGatewayRedisAWSAuthentication: aiGatewayRedisAWSAuthentication,
-							}
-						}
-						var aiGatewayRedisAzureAuthentication *shared.AIGatewayRedisAzureAuthentication
-						if r.Anthropic.TokenVault.Cache.Redis.CloudAuthentication.Azure != nil {
-							clientID := new(string)
-							if !r.Anthropic.TokenVault.Cache.Redis.CloudAuthentication.Azure.ClientID.IsUnknown() && !r.Anthropic.TokenVault.Cache.Redis.CloudAuthentication.Azure.ClientID.IsNull() {
-								*clientID = r.Anthropic.TokenVault.Cache.Redis.CloudAuthentication.Azure.ClientID.ValueString()
-							} else {
-								clientID = nil
-							}
-							clientSecret := new(string)
-							if !r.Anthropic.TokenVault.Cache.Redis.CloudAuthentication.Azure.ClientSecret.IsUnknown() && !r.Anthropic.TokenVault.Cache.Redis.CloudAuthentication.Azure.ClientSecret.IsNull() {
-								*clientSecret = r.Anthropic.TokenVault.Cache.Redis.CloudAuthentication.Azure.ClientSecret.ValueString()
-							} else {
-								clientSecret = nil
-							}
-							tenantID := new(string)
-							if !r.Anthropic.TokenVault.Cache.Redis.CloudAuthentication.Azure.TenantID.IsUnknown() && !r.Anthropic.TokenVault.Cache.Redis.CloudAuthentication.Azure.TenantID.IsNull() {
-								*tenantID = r.Anthropic.TokenVault.Cache.Redis.CloudAuthentication.Azure.TenantID.ValueString()
-							} else {
-								tenantID = nil
-							}
-							aiGatewayRedisAzureAuthentication = &shared.AIGatewayRedisAzureAuthentication{
-								ClientID:     clientID,
-								ClientSecret: clientSecret,
-								TenantID:     tenantID,
-							}
-						}
-						if aiGatewayRedisAzureAuthentication != nil {
-							cloudAuthentication = &shared.CloudAuthentication{
-								AIGatewayRedisAzureAuthentication: aiGatewayRedisAzureAuthentication,
-							}
-						}
-						var aiGatewayRedisGCPAuthentication *shared.AIGatewayRedisGCPAuthentication
-						if r.Anthropic.TokenVault.Cache.Redis.CloudAuthentication.Gcp != nil {
-							serviceAccountJSON := new(string)
-							if !r.Anthropic.TokenVault.Cache.Redis.CloudAuthentication.Gcp.ServiceAccountJSON.IsUnknown() && !r.Anthropic.TokenVault.Cache.Redis.CloudAuthentication.Gcp.ServiceAccountJSON.IsNull() {
-								*serviceAccountJSON = r.Anthropic.TokenVault.Cache.Redis.CloudAuthentication.Gcp.ServiceAccountJSON.ValueString()
-							} else {
-								serviceAccountJSON = nil
-							}
-							aiGatewayRedisGCPAuthentication = &shared.AIGatewayRedisGCPAuthentication{
-								ServiceAccountJSON: serviceAccountJSON,
-							}
-						}
-						if aiGatewayRedisGCPAuthentication != nil {
-							cloudAuthentication = &shared.CloudAuthentication{
-								AIGatewayRedisGCPAuthentication: aiGatewayRedisGCPAuthentication,
-							}
-						}
-					}
 					var cluster *shared.Cluster
 					if r.Anthropic.TokenVault.Cache.Redis.Cluster != nil {
 						maxRedirections := new(int64)
@@ -7335,8 +7225,117 @@ func (r *AIGatewayModelProviderResourceModel) ToSharedCreateAIGatewayModelProvid
 					} else {
 						username1 = nil
 					}
+					var cloudAuthentication *shared.AIGatewayRedisCloudAuthentication
+					if r.Anthropic.TokenVault.Cache.Redis.CloudAuthentication != nil {
+						var aiGatewayRedisAWSAuthentication *shared.AIGatewayRedisAWSAuthentication
+						if r.Anthropic.TokenVault.Cache.Redis.CloudAuthentication.Aws != nil {
+							accessKeyID := new(string)
+							if !r.Anthropic.TokenVault.Cache.Redis.CloudAuthentication.Aws.AccessKeyID.IsUnknown() && !r.Anthropic.TokenVault.Cache.Redis.CloudAuthentication.Aws.AccessKeyID.IsNull() {
+								*accessKeyID = r.Anthropic.TokenVault.Cache.Redis.CloudAuthentication.Aws.AccessKeyID.ValueString()
+							} else {
+								accessKeyID = nil
+							}
+							assumeRoleArn := new(string)
+							if !r.Anthropic.TokenVault.Cache.Redis.CloudAuthentication.Aws.AssumeRoleArn.IsUnknown() && !r.Anthropic.TokenVault.Cache.Redis.CloudAuthentication.Aws.AssumeRoleArn.IsNull() {
+								*assumeRoleArn = r.Anthropic.TokenVault.Cache.Redis.CloudAuthentication.Aws.AssumeRoleArn.ValueString()
+							} else {
+								assumeRoleArn = nil
+							}
+							cacheName := new(string)
+							if !r.Anthropic.TokenVault.Cache.Redis.CloudAuthentication.Aws.CacheName.IsUnknown() && !r.Anthropic.TokenVault.Cache.Redis.CloudAuthentication.Aws.CacheName.IsNull() {
+								*cacheName = r.Anthropic.TokenVault.Cache.Redis.CloudAuthentication.Aws.CacheName.ValueString()
+							} else {
+								cacheName = nil
+							}
+							isServerless := new(bool)
+							if !r.Anthropic.TokenVault.Cache.Redis.CloudAuthentication.Aws.IsServerless.IsUnknown() && !r.Anthropic.TokenVault.Cache.Redis.CloudAuthentication.Aws.IsServerless.IsNull() {
+								*isServerless = r.Anthropic.TokenVault.Cache.Redis.CloudAuthentication.Aws.IsServerless.ValueBool()
+							} else {
+								isServerless = nil
+							}
+							region := new(string)
+							if !r.Anthropic.TokenVault.Cache.Redis.CloudAuthentication.Aws.Region.IsUnknown() && !r.Anthropic.TokenVault.Cache.Redis.CloudAuthentication.Aws.Region.IsNull() {
+								*region = r.Anthropic.TokenVault.Cache.Redis.CloudAuthentication.Aws.Region.ValueString()
+							} else {
+								region = nil
+							}
+							roleSessionName := new(string)
+							if !r.Anthropic.TokenVault.Cache.Redis.CloudAuthentication.Aws.RoleSessionName.IsUnknown() && !r.Anthropic.TokenVault.Cache.Redis.CloudAuthentication.Aws.RoleSessionName.IsNull() {
+								*roleSessionName = r.Anthropic.TokenVault.Cache.Redis.CloudAuthentication.Aws.RoleSessionName.ValueString()
+							} else {
+								roleSessionName = nil
+							}
+							secretAccessKey := new(string)
+							if !r.Anthropic.TokenVault.Cache.Redis.CloudAuthentication.Aws.SecretAccessKey.IsUnknown() && !r.Anthropic.TokenVault.Cache.Redis.CloudAuthentication.Aws.SecretAccessKey.IsNull() {
+								*secretAccessKey = r.Anthropic.TokenVault.Cache.Redis.CloudAuthentication.Aws.SecretAccessKey.ValueString()
+							} else {
+								secretAccessKey = nil
+							}
+							aiGatewayRedisAWSAuthentication = &shared.AIGatewayRedisAWSAuthentication{
+								AccessKeyID:     accessKeyID,
+								AssumeRoleArn:   assumeRoleArn,
+								CacheName:       cacheName,
+								IsServerless:    isServerless,
+								Region:          region,
+								RoleSessionName: roleSessionName,
+								SecretAccessKey: secretAccessKey,
+							}
+						}
+						if aiGatewayRedisAWSAuthentication != nil {
+							cloudAuthentication = &shared.AIGatewayRedisCloudAuthentication{
+								AIGatewayRedisAWSAuthentication: aiGatewayRedisAWSAuthentication,
+							}
+						}
+						var aiGatewayRedisAzureAuthentication *shared.AIGatewayRedisAzureAuthentication
+						if r.Anthropic.TokenVault.Cache.Redis.CloudAuthentication.Azure != nil {
+							clientID := new(string)
+							if !r.Anthropic.TokenVault.Cache.Redis.CloudAuthentication.Azure.ClientID.IsUnknown() && !r.Anthropic.TokenVault.Cache.Redis.CloudAuthentication.Azure.ClientID.IsNull() {
+								*clientID = r.Anthropic.TokenVault.Cache.Redis.CloudAuthentication.Azure.ClientID.ValueString()
+							} else {
+								clientID = nil
+							}
+							clientSecret := new(string)
+							if !r.Anthropic.TokenVault.Cache.Redis.CloudAuthentication.Azure.ClientSecret.IsUnknown() && !r.Anthropic.TokenVault.Cache.Redis.CloudAuthentication.Azure.ClientSecret.IsNull() {
+								*clientSecret = r.Anthropic.TokenVault.Cache.Redis.CloudAuthentication.Azure.ClientSecret.ValueString()
+							} else {
+								clientSecret = nil
+							}
+							tenantID := new(string)
+							if !r.Anthropic.TokenVault.Cache.Redis.CloudAuthentication.Azure.TenantID.IsUnknown() && !r.Anthropic.TokenVault.Cache.Redis.CloudAuthentication.Azure.TenantID.IsNull() {
+								*tenantID = r.Anthropic.TokenVault.Cache.Redis.CloudAuthentication.Azure.TenantID.ValueString()
+							} else {
+								tenantID = nil
+							}
+							aiGatewayRedisAzureAuthentication = &shared.AIGatewayRedisAzureAuthentication{
+								ClientID:     clientID,
+								ClientSecret: clientSecret,
+								TenantID:     tenantID,
+							}
+						}
+						if aiGatewayRedisAzureAuthentication != nil {
+							cloudAuthentication = &shared.AIGatewayRedisCloudAuthentication{
+								AIGatewayRedisAzureAuthentication: aiGatewayRedisAzureAuthentication,
+							}
+						}
+						var aiGatewayRedisGCPAuthentication *shared.AIGatewayRedisGCPAuthentication
+						if r.Anthropic.TokenVault.Cache.Redis.CloudAuthentication.Gcp != nil {
+							serviceAccountJSON := new(string)
+							if !r.Anthropic.TokenVault.Cache.Redis.CloudAuthentication.Gcp.ServiceAccountJSON.IsUnknown() && !r.Anthropic.TokenVault.Cache.Redis.CloudAuthentication.Gcp.ServiceAccountJSON.IsNull() {
+								*serviceAccountJSON = r.Anthropic.TokenVault.Cache.Redis.CloudAuthentication.Gcp.ServiceAccountJSON.ValueString()
+							} else {
+								serviceAccountJSON = nil
+							}
+							aiGatewayRedisGCPAuthentication = &shared.AIGatewayRedisGCPAuthentication{
+								ServiceAccountJSON: serviceAccountJSON,
+							}
+						}
+						if aiGatewayRedisGCPAuthentication != nil {
+							cloudAuthentication = &shared.AIGatewayRedisCloudAuthentication{
+								AIGatewayRedisGCPAuthentication: aiGatewayRedisGCPAuthentication,
+							}
+						}
+					}
 					redis = &shared.AIGatewayRedisCloudConfiguration{
-						CloudAuthentication: cloudAuthentication,
 						Cluster:             cluster,
 						ConnectTimeout:      connectTimeout,
 						ConnectionIsProxied: connectionIsProxied,
@@ -7352,6 +7351,7 @@ func (r *AIGatewayModelProviderResourceModel) ToSharedCreateAIGatewayModelProvid
 						Ssl:                 ssl,
 						SslVerify:           sslVerify,
 						Username:            username1,
+						CloudAuthentication: cloudAuthentication,
 					}
 				}
 				cache = &shared.Cache{
@@ -7529,116 +7529,6 @@ func (r *AIGatewayModelProviderResourceModel) ToSharedCreateAIGatewayModelProvid
 			if r.Azure.TokenVault.Cache != nil {
 				var redis1 *shared.AIGatewayRedisCloudConfiguration
 				if r.Azure.TokenVault.Cache.Redis != nil {
-					var cloudAuthentication1 *shared.CloudAuthentication
-					if r.Azure.TokenVault.Cache.Redis.CloudAuthentication != nil {
-						var aiGatewayRedisAWSAuthentication1 *shared.AIGatewayRedisAWSAuthentication
-						if r.Azure.TokenVault.Cache.Redis.CloudAuthentication.Aws != nil {
-							accessKeyId1 := new(string)
-							if !r.Azure.TokenVault.Cache.Redis.CloudAuthentication.Aws.AccessKeyID.IsUnknown() && !r.Azure.TokenVault.Cache.Redis.CloudAuthentication.Aws.AccessKeyID.IsNull() {
-								*accessKeyId1 = r.Azure.TokenVault.Cache.Redis.CloudAuthentication.Aws.AccessKeyID.ValueString()
-							} else {
-								accessKeyId1 = nil
-							}
-							assumeRoleArn1 := new(string)
-							if !r.Azure.TokenVault.Cache.Redis.CloudAuthentication.Aws.AssumeRoleArn.IsUnknown() && !r.Azure.TokenVault.Cache.Redis.CloudAuthentication.Aws.AssumeRoleArn.IsNull() {
-								*assumeRoleArn1 = r.Azure.TokenVault.Cache.Redis.CloudAuthentication.Aws.AssumeRoleArn.ValueString()
-							} else {
-								assumeRoleArn1 = nil
-							}
-							cacheName1 := new(string)
-							if !r.Azure.TokenVault.Cache.Redis.CloudAuthentication.Aws.CacheName.IsUnknown() && !r.Azure.TokenVault.Cache.Redis.CloudAuthentication.Aws.CacheName.IsNull() {
-								*cacheName1 = r.Azure.TokenVault.Cache.Redis.CloudAuthentication.Aws.CacheName.ValueString()
-							} else {
-								cacheName1 = nil
-							}
-							isServerless1 := new(bool)
-							if !r.Azure.TokenVault.Cache.Redis.CloudAuthentication.Aws.IsServerless.IsUnknown() && !r.Azure.TokenVault.Cache.Redis.CloudAuthentication.Aws.IsServerless.IsNull() {
-								*isServerless1 = r.Azure.TokenVault.Cache.Redis.CloudAuthentication.Aws.IsServerless.ValueBool()
-							} else {
-								isServerless1 = nil
-							}
-							region1 := new(string)
-							if !r.Azure.TokenVault.Cache.Redis.CloudAuthentication.Aws.Region.IsUnknown() && !r.Azure.TokenVault.Cache.Redis.CloudAuthentication.Aws.Region.IsNull() {
-								*region1 = r.Azure.TokenVault.Cache.Redis.CloudAuthentication.Aws.Region.ValueString()
-							} else {
-								region1 = nil
-							}
-							roleSessionName1 := new(string)
-							if !r.Azure.TokenVault.Cache.Redis.CloudAuthentication.Aws.RoleSessionName.IsUnknown() && !r.Azure.TokenVault.Cache.Redis.CloudAuthentication.Aws.RoleSessionName.IsNull() {
-								*roleSessionName1 = r.Azure.TokenVault.Cache.Redis.CloudAuthentication.Aws.RoleSessionName.ValueString()
-							} else {
-								roleSessionName1 = nil
-							}
-							secretAccessKey1 := new(string)
-							if !r.Azure.TokenVault.Cache.Redis.CloudAuthentication.Aws.SecretAccessKey.IsUnknown() && !r.Azure.TokenVault.Cache.Redis.CloudAuthentication.Aws.SecretAccessKey.IsNull() {
-								*secretAccessKey1 = r.Azure.TokenVault.Cache.Redis.CloudAuthentication.Aws.SecretAccessKey.ValueString()
-							} else {
-								secretAccessKey1 = nil
-							}
-							aiGatewayRedisAWSAuthentication1 = &shared.AIGatewayRedisAWSAuthentication{
-								AccessKeyID:     accessKeyId1,
-								AssumeRoleArn:   assumeRoleArn1,
-								CacheName:       cacheName1,
-								IsServerless:    isServerless1,
-								Region:          region1,
-								RoleSessionName: roleSessionName1,
-								SecretAccessKey: secretAccessKey1,
-							}
-						}
-						if aiGatewayRedisAWSAuthentication1 != nil {
-							cloudAuthentication1 = &shared.CloudAuthentication{
-								AIGatewayRedisAWSAuthentication: aiGatewayRedisAWSAuthentication1,
-							}
-						}
-						var aiGatewayRedisAzureAuthentication1 *shared.AIGatewayRedisAzureAuthentication
-						if r.Azure.TokenVault.Cache.Redis.CloudAuthentication.Azure != nil {
-							clientId1 := new(string)
-							if !r.Azure.TokenVault.Cache.Redis.CloudAuthentication.Azure.ClientID.IsUnknown() && !r.Azure.TokenVault.Cache.Redis.CloudAuthentication.Azure.ClientID.IsNull() {
-								*clientId1 = r.Azure.TokenVault.Cache.Redis.CloudAuthentication.Azure.ClientID.ValueString()
-							} else {
-								clientId1 = nil
-							}
-							clientSecret1 := new(string)
-							if !r.Azure.TokenVault.Cache.Redis.CloudAuthentication.Azure.ClientSecret.IsUnknown() && !r.Azure.TokenVault.Cache.Redis.CloudAuthentication.Azure.ClientSecret.IsNull() {
-								*clientSecret1 = r.Azure.TokenVault.Cache.Redis.CloudAuthentication.Azure.ClientSecret.ValueString()
-							} else {
-								clientSecret1 = nil
-							}
-							tenantId1 := new(string)
-							if !r.Azure.TokenVault.Cache.Redis.CloudAuthentication.Azure.TenantID.IsUnknown() && !r.Azure.TokenVault.Cache.Redis.CloudAuthentication.Azure.TenantID.IsNull() {
-								*tenantId1 = r.Azure.TokenVault.Cache.Redis.CloudAuthentication.Azure.TenantID.ValueString()
-							} else {
-								tenantId1 = nil
-							}
-							aiGatewayRedisAzureAuthentication1 = &shared.AIGatewayRedisAzureAuthentication{
-								ClientID:     clientId1,
-								ClientSecret: clientSecret1,
-								TenantID:     tenantId1,
-							}
-						}
-						if aiGatewayRedisAzureAuthentication1 != nil {
-							cloudAuthentication1 = &shared.CloudAuthentication{
-								AIGatewayRedisAzureAuthentication: aiGatewayRedisAzureAuthentication1,
-							}
-						}
-						var aiGatewayRedisGCPAuthentication1 *shared.AIGatewayRedisGCPAuthentication
-						if r.Azure.TokenVault.Cache.Redis.CloudAuthentication.Gcp != nil {
-							serviceAccountJson1 := new(string)
-							if !r.Azure.TokenVault.Cache.Redis.CloudAuthentication.Gcp.ServiceAccountJSON.IsUnknown() && !r.Azure.TokenVault.Cache.Redis.CloudAuthentication.Gcp.ServiceAccountJSON.IsNull() {
-								*serviceAccountJson1 = r.Azure.TokenVault.Cache.Redis.CloudAuthentication.Gcp.ServiceAccountJSON.ValueString()
-							} else {
-								serviceAccountJson1 = nil
-							}
-							aiGatewayRedisGCPAuthentication1 = &shared.AIGatewayRedisGCPAuthentication{
-								ServiceAccountJSON: serviceAccountJson1,
-							}
-						}
-						if aiGatewayRedisGCPAuthentication1 != nil {
-							cloudAuthentication1 = &shared.CloudAuthentication{
-								AIGatewayRedisGCPAuthentication: aiGatewayRedisGCPAuthentication1,
-							}
-						}
-					}
 					var cluster1 *shared.Cluster
 					if r.Azure.TokenVault.Cache.Redis.Cluster != nil {
 						maxRedirections1 := new(int64)
@@ -7821,8 +7711,117 @@ func (r *AIGatewayModelProviderResourceModel) ToSharedCreateAIGatewayModelProvid
 					} else {
 						username3 = nil
 					}
+					var cloudAuthentication1 *shared.AIGatewayRedisCloudAuthentication
+					if r.Azure.TokenVault.Cache.Redis.CloudAuthentication != nil {
+						var aiGatewayRedisAWSAuthentication1 *shared.AIGatewayRedisAWSAuthentication
+						if r.Azure.TokenVault.Cache.Redis.CloudAuthentication.Aws != nil {
+							accessKeyId1 := new(string)
+							if !r.Azure.TokenVault.Cache.Redis.CloudAuthentication.Aws.AccessKeyID.IsUnknown() && !r.Azure.TokenVault.Cache.Redis.CloudAuthentication.Aws.AccessKeyID.IsNull() {
+								*accessKeyId1 = r.Azure.TokenVault.Cache.Redis.CloudAuthentication.Aws.AccessKeyID.ValueString()
+							} else {
+								accessKeyId1 = nil
+							}
+							assumeRoleArn1 := new(string)
+							if !r.Azure.TokenVault.Cache.Redis.CloudAuthentication.Aws.AssumeRoleArn.IsUnknown() && !r.Azure.TokenVault.Cache.Redis.CloudAuthentication.Aws.AssumeRoleArn.IsNull() {
+								*assumeRoleArn1 = r.Azure.TokenVault.Cache.Redis.CloudAuthentication.Aws.AssumeRoleArn.ValueString()
+							} else {
+								assumeRoleArn1 = nil
+							}
+							cacheName1 := new(string)
+							if !r.Azure.TokenVault.Cache.Redis.CloudAuthentication.Aws.CacheName.IsUnknown() && !r.Azure.TokenVault.Cache.Redis.CloudAuthentication.Aws.CacheName.IsNull() {
+								*cacheName1 = r.Azure.TokenVault.Cache.Redis.CloudAuthentication.Aws.CacheName.ValueString()
+							} else {
+								cacheName1 = nil
+							}
+							isServerless1 := new(bool)
+							if !r.Azure.TokenVault.Cache.Redis.CloudAuthentication.Aws.IsServerless.IsUnknown() && !r.Azure.TokenVault.Cache.Redis.CloudAuthentication.Aws.IsServerless.IsNull() {
+								*isServerless1 = r.Azure.TokenVault.Cache.Redis.CloudAuthentication.Aws.IsServerless.ValueBool()
+							} else {
+								isServerless1 = nil
+							}
+							region1 := new(string)
+							if !r.Azure.TokenVault.Cache.Redis.CloudAuthentication.Aws.Region.IsUnknown() && !r.Azure.TokenVault.Cache.Redis.CloudAuthentication.Aws.Region.IsNull() {
+								*region1 = r.Azure.TokenVault.Cache.Redis.CloudAuthentication.Aws.Region.ValueString()
+							} else {
+								region1 = nil
+							}
+							roleSessionName1 := new(string)
+							if !r.Azure.TokenVault.Cache.Redis.CloudAuthentication.Aws.RoleSessionName.IsUnknown() && !r.Azure.TokenVault.Cache.Redis.CloudAuthentication.Aws.RoleSessionName.IsNull() {
+								*roleSessionName1 = r.Azure.TokenVault.Cache.Redis.CloudAuthentication.Aws.RoleSessionName.ValueString()
+							} else {
+								roleSessionName1 = nil
+							}
+							secretAccessKey1 := new(string)
+							if !r.Azure.TokenVault.Cache.Redis.CloudAuthentication.Aws.SecretAccessKey.IsUnknown() && !r.Azure.TokenVault.Cache.Redis.CloudAuthentication.Aws.SecretAccessKey.IsNull() {
+								*secretAccessKey1 = r.Azure.TokenVault.Cache.Redis.CloudAuthentication.Aws.SecretAccessKey.ValueString()
+							} else {
+								secretAccessKey1 = nil
+							}
+							aiGatewayRedisAWSAuthentication1 = &shared.AIGatewayRedisAWSAuthentication{
+								AccessKeyID:     accessKeyId1,
+								AssumeRoleArn:   assumeRoleArn1,
+								CacheName:       cacheName1,
+								IsServerless:    isServerless1,
+								Region:          region1,
+								RoleSessionName: roleSessionName1,
+								SecretAccessKey: secretAccessKey1,
+							}
+						}
+						if aiGatewayRedisAWSAuthentication1 != nil {
+							cloudAuthentication1 = &shared.AIGatewayRedisCloudAuthentication{
+								AIGatewayRedisAWSAuthentication: aiGatewayRedisAWSAuthentication1,
+							}
+						}
+						var aiGatewayRedisAzureAuthentication1 *shared.AIGatewayRedisAzureAuthentication
+						if r.Azure.TokenVault.Cache.Redis.CloudAuthentication.Azure != nil {
+							clientId1 := new(string)
+							if !r.Azure.TokenVault.Cache.Redis.CloudAuthentication.Azure.ClientID.IsUnknown() && !r.Azure.TokenVault.Cache.Redis.CloudAuthentication.Azure.ClientID.IsNull() {
+								*clientId1 = r.Azure.TokenVault.Cache.Redis.CloudAuthentication.Azure.ClientID.ValueString()
+							} else {
+								clientId1 = nil
+							}
+							clientSecret1 := new(string)
+							if !r.Azure.TokenVault.Cache.Redis.CloudAuthentication.Azure.ClientSecret.IsUnknown() && !r.Azure.TokenVault.Cache.Redis.CloudAuthentication.Azure.ClientSecret.IsNull() {
+								*clientSecret1 = r.Azure.TokenVault.Cache.Redis.CloudAuthentication.Azure.ClientSecret.ValueString()
+							} else {
+								clientSecret1 = nil
+							}
+							tenantId1 := new(string)
+							if !r.Azure.TokenVault.Cache.Redis.CloudAuthentication.Azure.TenantID.IsUnknown() && !r.Azure.TokenVault.Cache.Redis.CloudAuthentication.Azure.TenantID.IsNull() {
+								*tenantId1 = r.Azure.TokenVault.Cache.Redis.CloudAuthentication.Azure.TenantID.ValueString()
+							} else {
+								tenantId1 = nil
+							}
+							aiGatewayRedisAzureAuthentication1 = &shared.AIGatewayRedisAzureAuthentication{
+								ClientID:     clientId1,
+								ClientSecret: clientSecret1,
+								TenantID:     tenantId1,
+							}
+						}
+						if aiGatewayRedisAzureAuthentication1 != nil {
+							cloudAuthentication1 = &shared.AIGatewayRedisCloudAuthentication{
+								AIGatewayRedisAzureAuthentication: aiGatewayRedisAzureAuthentication1,
+							}
+						}
+						var aiGatewayRedisGCPAuthentication1 *shared.AIGatewayRedisGCPAuthentication
+						if r.Azure.TokenVault.Cache.Redis.CloudAuthentication.Gcp != nil {
+							serviceAccountJson1 := new(string)
+							if !r.Azure.TokenVault.Cache.Redis.CloudAuthentication.Gcp.ServiceAccountJSON.IsUnknown() && !r.Azure.TokenVault.Cache.Redis.CloudAuthentication.Gcp.ServiceAccountJSON.IsNull() {
+								*serviceAccountJson1 = r.Azure.TokenVault.Cache.Redis.CloudAuthentication.Gcp.ServiceAccountJSON.ValueString()
+							} else {
+								serviceAccountJson1 = nil
+							}
+							aiGatewayRedisGCPAuthentication1 = &shared.AIGatewayRedisGCPAuthentication{
+								ServiceAccountJSON: serviceAccountJson1,
+							}
+						}
+						if aiGatewayRedisGCPAuthentication1 != nil {
+							cloudAuthentication1 = &shared.AIGatewayRedisCloudAuthentication{
+								AIGatewayRedisGCPAuthentication: aiGatewayRedisGCPAuthentication1,
+							}
+						}
+					}
 					redis1 = &shared.AIGatewayRedisCloudConfiguration{
-						CloudAuthentication: cloudAuthentication1,
 						Cluster:             cluster1,
 						ConnectTimeout:      connectTimeout1,
 						ConnectionIsProxied: connectionIsProxied1,
@@ -7838,6 +7837,7 @@ func (r *AIGatewayModelProviderResourceModel) ToSharedCreateAIGatewayModelProvid
 						Ssl:                 ssl1,
 						SslVerify:           sslVerify1,
 						Username:            username3,
+						CloudAuthentication: cloudAuthentication1,
 					}
 				}
 				cache1 = &shared.Cache{
@@ -8093,116 +8093,6 @@ func (r *AIGatewayModelProviderResourceModel) ToSharedCreateAIGatewayModelProvid
 			if r.Baseten.TokenVault.Cache != nil {
 				var redis2 *shared.AIGatewayRedisCloudConfiguration
 				if r.Baseten.TokenVault.Cache.Redis != nil {
-					var cloudAuthentication2 *shared.CloudAuthentication
-					if r.Baseten.TokenVault.Cache.Redis.CloudAuthentication != nil {
-						var aiGatewayRedisAWSAuthentication2 *shared.AIGatewayRedisAWSAuthentication
-						if r.Baseten.TokenVault.Cache.Redis.CloudAuthentication.Aws != nil {
-							accessKeyId2 := new(string)
-							if !r.Baseten.TokenVault.Cache.Redis.CloudAuthentication.Aws.AccessKeyID.IsUnknown() && !r.Baseten.TokenVault.Cache.Redis.CloudAuthentication.Aws.AccessKeyID.IsNull() {
-								*accessKeyId2 = r.Baseten.TokenVault.Cache.Redis.CloudAuthentication.Aws.AccessKeyID.ValueString()
-							} else {
-								accessKeyId2 = nil
-							}
-							assumeRoleArn2 := new(string)
-							if !r.Baseten.TokenVault.Cache.Redis.CloudAuthentication.Aws.AssumeRoleArn.IsUnknown() && !r.Baseten.TokenVault.Cache.Redis.CloudAuthentication.Aws.AssumeRoleArn.IsNull() {
-								*assumeRoleArn2 = r.Baseten.TokenVault.Cache.Redis.CloudAuthentication.Aws.AssumeRoleArn.ValueString()
-							} else {
-								assumeRoleArn2 = nil
-							}
-							cacheName2 := new(string)
-							if !r.Baseten.TokenVault.Cache.Redis.CloudAuthentication.Aws.CacheName.IsUnknown() && !r.Baseten.TokenVault.Cache.Redis.CloudAuthentication.Aws.CacheName.IsNull() {
-								*cacheName2 = r.Baseten.TokenVault.Cache.Redis.CloudAuthentication.Aws.CacheName.ValueString()
-							} else {
-								cacheName2 = nil
-							}
-							isServerless2 := new(bool)
-							if !r.Baseten.TokenVault.Cache.Redis.CloudAuthentication.Aws.IsServerless.IsUnknown() && !r.Baseten.TokenVault.Cache.Redis.CloudAuthentication.Aws.IsServerless.IsNull() {
-								*isServerless2 = r.Baseten.TokenVault.Cache.Redis.CloudAuthentication.Aws.IsServerless.ValueBool()
-							} else {
-								isServerless2 = nil
-							}
-							region2 := new(string)
-							if !r.Baseten.TokenVault.Cache.Redis.CloudAuthentication.Aws.Region.IsUnknown() && !r.Baseten.TokenVault.Cache.Redis.CloudAuthentication.Aws.Region.IsNull() {
-								*region2 = r.Baseten.TokenVault.Cache.Redis.CloudAuthentication.Aws.Region.ValueString()
-							} else {
-								region2 = nil
-							}
-							roleSessionName2 := new(string)
-							if !r.Baseten.TokenVault.Cache.Redis.CloudAuthentication.Aws.RoleSessionName.IsUnknown() && !r.Baseten.TokenVault.Cache.Redis.CloudAuthentication.Aws.RoleSessionName.IsNull() {
-								*roleSessionName2 = r.Baseten.TokenVault.Cache.Redis.CloudAuthentication.Aws.RoleSessionName.ValueString()
-							} else {
-								roleSessionName2 = nil
-							}
-							secretAccessKey2 := new(string)
-							if !r.Baseten.TokenVault.Cache.Redis.CloudAuthentication.Aws.SecretAccessKey.IsUnknown() && !r.Baseten.TokenVault.Cache.Redis.CloudAuthentication.Aws.SecretAccessKey.IsNull() {
-								*secretAccessKey2 = r.Baseten.TokenVault.Cache.Redis.CloudAuthentication.Aws.SecretAccessKey.ValueString()
-							} else {
-								secretAccessKey2 = nil
-							}
-							aiGatewayRedisAWSAuthentication2 = &shared.AIGatewayRedisAWSAuthentication{
-								AccessKeyID:     accessKeyId2,
-								AssumeRoleArn:   assumeRoleArn2,
-								CacheName:       cacheName2,
-								IsServerless:    isServerless2,
-								Region:          region2,
-								RoleSessionName: roleSessionName2,
-								SecretAccessKey: secretAccessKey2,
-							}
-						}
-						if aiGatewayRedisAWSAuthentication2 != nil {
-							cloudAuthentication2 = &shared.CloudAuthentication{
-								AIGatewayRedisAWSAuthentication: aiGatewayRedisAWSAuthentication2,
-							}
-						}
-						var aiGatewayRedisAzureAuthentication2 *shared.AIGatewayRedisAzureAuthentication
-						if r.Baseten.TokenVault.Cache.Redis.CloudAuthentication.Azure != nil {
-							clientId3 := new(string)
-							if !r.Baseten.TokenVault.Cache.Redis.CloudAuthentication.Azure.ClientID.IsUnknown() && !r.Baseten.TokenVault.Cache.Redis.CloudAuthentication.Azure.ClientID.IsNull() {
-								*clientId3 = r.Baseten.TokenVault.Cache.Redis.CloudAuthentication.Azure.ClientID.ValueString()
-							} else {
-								clientId3 = nil
-							}
-							clientSecret3 := new(string)
-							if !r.Baseten.TokenVault.Cache.Redis.CloudAuthentication.Azure.ClientSecret.IsUnknown() && !r.Baseten.TokenVault.Cache.Redis.CloudAuthentication.Azure.ClientSecret.IsNull() {
-								*clientSecret3 = r.Baseten.TokenVault.Cache.Redis.CloudAuthentication.Azure.ClientSecret.ValueString()
-							} else {
-								clientSecret3 = nil
-							}
-							tenantId3 := new(string)
-							if !r.Baseten.TokenVault.Cache.Redis.CloudAuthentication.Azure.TenantID.IsUnknown() && !r.Baseten.TokenVault.Cache.Redis.CloudAuthentication.Azure.TenantID.IsNull() {
-								*tenantId3 = r.Baseten.TokenVault.Cache.Redis.CloudAuthentication.Azure.TenantID.ValueString()
-							} else {
-								tenantId3 = nil
-							}
-							aiGatewayRedisAzureAuthentication2 = &shared.AIGatewayRedisAzureAuthentication{
-								ClientID:     clientId3,
-								ClientSecret: clientSecret3,
-								TenantID:     tenantId3,
-							}
-						}
-						if aiGatewayRedisAzureAuthentication2 != nil {
-							cloudAuthentication2 = &shared.CloudAuthentication{
-								AIGatewayRedisAzureAuthentication: aiGatewayRedisAzureAuthentication2,
-							}
-						}
-						var aiGatewayRedisGCPAuthentication2 *shared.AIGatewayRedisGCPAuthentication
-						if r.Baseten.TokenVault.Cache.Redis.CloudAuthentication.Gcp != nil {
-							serviceAccountJson2 := new(string)
-							if !r.Baseten.TokenVault.Cache.Redis.CloudAuthentication.Gcp.ServiceAccountJSON.IsUnknown() && !r.Baseten.TokenVault.Cache.Redis.CloudAuthentication.Gcp.ServiceAccountJSON.IsNull() {
-								*serviceAccountJson2 = r.Baseten.TokenVault.Cache.Redis.CloudAuthentication.Gcp.ServiceAccountJSON.ValueString()
-							} else {
-								serviceAccountJson2 = nil
-							}
-							aiGatewayRedisGCPAuthentication2 = &shared.AIGatewayRedisGCPAuthentication{
-								ServiceAccountJSON: serviceAccountJson2,
-							}
-						}
-						if aiGatewayRedisGCPAuthentication2 != nil {
-							cloudAuthentication2 = &shared.CloudAuthentication{
-								AIGatewayRedisGCPAuthentication: aiGatewayRedisGCPAuthentication2,
-							}
-						}
-					}
 					var cluster2 *shared.Cluster
 					if r.Baseten.TokenVault.Cache.Redis.Cluster != nil {
 						maxRedirections2 := new(int64)
@@ -8385,8 +8275,117 @@ func (r *AIGatewayModelProviderResourceModel) ToSharedCreateAIGatewayModelProvid
 					} else {
 						username5 = nil
 					}
+					var cloudAuthentication2 *shared.AIGatewayRedisCloudAuthentication
+					if r.Baseten.TokenVault.Cache.Redis.CloudAuthentication != nil {
+						var aiGatewayRedisAWSAuthentication2 *shared.AIGatewayRedisAWSAuthentication
+						if r.Baseten.TokenVault.Cache.Redis.CloudAuthentication.Aws != nil {
+							accessKeyId2 := new(string)
+							if !r.Baseten.TokenVault.Cache.Redis.CloudAuthentication.Aws.AccessKeyID.IsUnknown() && !r.Baseten.TokenVault.Cache.Redis.CloudAuthentication.Aws.AccessKeyID.IsNull() {
+								*accessKeyId2 = r.Baseten.TokenVault.Cache.Redis.CloudAuthentication.Aws.AccessKeyID.ValueString()
+							} else {
+								accessKeyId2 = nil
+							}
+							assumeRoleArn2 := new(string)
+							if !r.Baseten.TokenVault.Cache.Redis.CloudAuthentication.Aws.AssumeRoleArn.IsUnknown() && !r.Baseten.TokenVault.Cache.Redis.CloudAuthentication.Aws.AssumeRoleArn.IsNull() {
+								*assumeRoleArn2 = r.Baseten.TokenVault.Cache.Redis.CloudAuthentication.Aws.AssumeRoleArn.ValueString()
+							} else {
+								assumeRoleArn2 = nil
+							}
+							cacheName2 := new(string)
+							if !r.Baseten.TokenVault.Cache.Redis.CloudAuthentication.Aws.CacheName.IsUnknown() && !r.Baseten.TokenVault.Cache.Redis.CloudAuthentication.Aws.CacheName.IsNull() {
+								*cacheName2 = r.Baseten.TokenVault.Cache.Redis.CloudAuthentication.Aws.CacheName.ValueString()
+							} else {
+								cacheName2 = nil
+							}
+							isServerless2 := new(bool)
+							if !r.Baseten.TokenVault.Cache.Redis.CloudAuthentication.Aws.IsServerless.IsUnknown() && !r.Baseten.TokenVault.Cache.Redis.CloudAuthentication.Aws.IsServerless.IsNull() {
+								*isServerless2 = r.Baseten.TokenVault.Cache.Redis.CloudAuthentication.Aws.IsServerless.ValueBool()
+							} else {
+								isServerless2 = nil
+							}
+							region2 := new(string)
+							if !r.Baseten.TokenVault.Cache.Redis.CloudAuthentication.Aws.Region.IsUnknown() && !r.Baseten.TokenVault.Cache.Redis.CloudAuthentication.Aws.Region.IsNull() {
+								*region2 = r.Baseten.TokenVault.Cache.Redis.CloudAuthentication.Aws.Region.ValueString()
+							} else {
+								region2 = nil
+							}
+							roleSessionName2 := new(string)
+							if !r.Baseten.TokenVault.Cache.Redis.CloudAuthentication.Aws.RoleSessionName.IsUnknown() && !r.Baseten.TokenVault.Cache.Redis.CloudAuthentication.Aws.RoleSessionName.IsNull() {
+								*roleSessionName2 = r.Baseten.TokenVault.Cache.Redis.CloudAuthentication.Aws.RoleSessionName.ValueString()
+							} else {
+								roleSessionName2 = nil
+							}
+							secretAccessKey2 := new(string)
+							if !r.Baseten.TokenVault.Cache.Redis.CloudAuthentication.Aws.SecretAccessKey.IsUnknown() && !r.Baseten.TokenVault.Cache.Redis.CloudAuthentication.Aws.SecretAccessKey.IsNull() {
+								*secretAccessKey2 = r.Baseten.TokenVault.Cache.Redis.CloudAuthentication.Aws.SecretAccessKey.ValueString()
+							} else {
+								secretAccessKey2 = nil
+							}
+							aiGatewayRedisAWSAuthentication2 = &shared.AIGatewayRedisAWSAuthentication{
+								AccessKeyID:     accessKeyId2,
+								AssumeRoleArn:   assumeRoleArn2,
+								CacheName:       cacheName2,
+								IsServerless:    isServerless2,
+								Region:          region2,
+								RoleSessionName: roleSessionName2,
+								SecretAccessKey: secretAccessKey2,
+							}
+						}
+						if aiGatewayRedisAWSAuthentication2 != nil {
+							cloudAuthentication2 = &shared.AIGatewayRedisCloudAuthentication{
+								AIGatewayRedisAWSAuthentication: aiGatewayRedisAWSAuthentication2,
+							}
+						}
+						var aiGatewayRedisAzureAuthentication2 *shared.AIGatewayRedisAzureAuthentication
+						if r.Baseten.TokenVault.Cache.Redis.CloudAuthentication.Azure != nil {
+							clientId3 := new(string)
+							if !r.Baseten.TokenVault.Cache.Redis.CloudAuthentication.Azure.ClientID.IsUnknown() && !r.Baseten.TokenVault.Cache.Redis.CloudAuthentication.Azure.ClientID.IsNull() {
+								*clientId3 = r.Baseten.TokenVault.Cache.Redis.CloudAuthentication.Azure.ClientID.ValueString()
+							} else {
+								clientId3 = nil
+							}
+							clientSecret3 := new(string)
+							if !r.Baseten.TokenVault.Cache.Redis.CloudAuthentication.Azure.ClientSecret.IsUnknown() && !r.Baseten.TokenVault.Cache.Redis.CloudAuthentication.Azure.ClientSecret.IsNull() {
+								*clientSecret3 = r.Baseten.TokenVault.Cache.Redis.CloudAuthentication.Azure.ClientSecret.ValueString()
+							} else {
+								clientSecret3 = nil
+							}
+							tenantId3 := new(string)
+							if !r.Baseten.TokenVault.Cache.Redis.CloudAuthentication.Azure.TenantID.IsUnknown() && !r.Baseten.TokenVault.Cache.Redis.CloudAuthentication.Azure.TenantID.IsNull() {
+								*tenantId3 = r.Baseten.TokenVault.Cache.Redis.CloudAuthentication.Azure.TenantID.ValueString()
+							} else {
+								tenantId3 = nil
+							}
+							aiGatewayRedisAzureAuthentication2 = &shared.AIGatewayRedisAzureAuthentication{
+								ClientID:     clientId3,
+								ClientSecret: clientSecret3,
+								TenantID:     tenantId3,
+							}
+						}
+						if aiGatewayRedisAzureAuthentication2 != nil {
+							cloudAuthentication2 = &shared.AIGatewayRedisCloudAuthentication{
+								AIGatewayRedisAzureAuthentication: aiGatewayRedisAzureAuthentication2,
+							}
+						}
+						var aiGatewayRedisGCPAuthentication2 *shared.AIGatewayRedisGCPAuthentication
+						if r.Baseten.TokenVault.Cache.Redis.CloudAuthentication.Gcp != nil {
+							serviceAccountJson2 := new(string)
+							if !r.Baseten.TokenVault.Cache.Redis.CloudAuthentication.Gcp.ServiceAccountJSON.IsUnknown() && !r.Baseten.TokenVault.Cache.Redis.CloudAuthentication.Gcp.ServiceAccountJSON.IsNull() {
+								*serviceAccountJson2 = r.Baseten.TokenVault.Cache.Redis.CloudAuthentication.Gcp.ServiceAccountJSON.ValueString()
+							} else {
+								serviceAccountJson2 = nil
+							}
+							aiGatewayRedisGCPAuthentication2 = &shared.AIGatewayRedisGCPAuthentication{
+								ServiceAccountJSON: serviceAccountJson2,
+							}
+						}
+						if aiGatewayRedisGCPAuthentication2 != nil {
+							cloudAuthentication2 = &shared.AIGatewayRedisCloudAuthentication{
+								AIGatewayRedisGCPAuthentication: aiGatewayRedisGCPAuthentication2,
+							}
+						}
+					}
 					redis2 = &shared.AIGatewayRedisCloudConfiguration{
-						CloudAuthentication: cloudAuthentication2,
 						Cluster:             cluster2,
 						ConnectTimeout:      connectTimeout2,
 						ConnectionIsProxied: connectionIsProxied2,
@@ -8402,6 +8401,7 @@ func (r *AIGatewayModelProviderResourceModel) ToSharedCreateAIGatewayModelProvid
 						Ssl:                 ssl2,
 						SslVerify:           sslVerify2,
 						Username:            username5,
+						CloudAuthentication: cloudAuthentication2,
 					}
 				}
 				cache2 = &shared.Cache{
@@ -8579,116 +8579,6 @@ func (r *AIGatewayModelProviderResourceModel) ToSharedCreateAIGatewayModelProvid
 			if r.Bedrock.TokenVault.Cache != nil {
 				var redis3 *shared.AIGatewayRedisCloudConfiguration
 				if r.Bedrock.TokenVault.Cache.Redis != nil {
-					var cloudAuthentication3 *shared.CloudAuthentication
-					if r.Bedrock.TokenVault.Cache.Redis.CloudAuthentication != nil {
-						var aiGatewayRedisAWSAuthentication3 *shared.AIGatewayRedisAWSAuthentication
-						if r.Bedrock.TokenVault.Cache.Redis.CloudAuthentication.Aws != nil {
-							accessKeyId3 := new(string)
-							if !r.Bedrock.TokenVault.Cache.Redis.CloudAuthentication.Aws.AccessKeyID.IsUnknown() && !r.Bedrock.TokenVault.Cache.Redis.CloudAuthentication.Aws.AccessKeyID.IsNull() {
-								*accessKeyId3 = r.Bedrock.TokenVault.Cache.Redis.CloudAuthentication.Aws.AccessKeyID.ValueString()
-							} else {
-								accessKeyId3 = nil
-							}
-							assumeRoleArn3 := new(string)
-							if !r.Bedrock.TokenVault.Cache.Redis.CloudAuthentication.Aws.AssumeRoleArn.IsUnknown() && !r.Bedrock.TokenVault.Cache.Redis.CloudAuthentication.Aws.AssumeRoleArn.IsNull() {
-								*assumeRoleArn3 = r.Bedrock.TokenVault.Cache.Redis.CloudAuthentication.Aws.AssumeRoleArn.ValueString()
-							} else {
-								assumeRoleArn3 = nil
-							}
-							cacheName3 := new(string)
-							if !r.Bedrock.TokenVault.Cache.Redis.CloudAuthentication.Aws.CacheName.IsUnknown() && !r.Bedrock.TokenVault.Cache.Redis.CloudAuthentication.Aws.CacheName.IsNull() {
-								*cacheName3 = r.Bedrock.TokenVault.Cache.Redis.CloudAuthentication.Aws.CacheName.ValueString()
-							} else {
-								cacheName3 = nil
-							}
-							isServerless3 := new(bool)
-							if !r.Bedrock.TokenVault.Cache.Redis.CloudAuthentication.Aws.IsServerless.IsUnknown() && !r.Bedrock.TokenVault.Cache.Redis.CloudAuthentication.Aws.IsServerless.IsNull() {
-								*isServerless3 = r.Bedrock.TokenVault.Cache.Redis.CloudAuthentication.Aws.IsServerless.ValueBool()
-							} else {
-								isServerless3 = nil
-							}
-							region3 := new(string)
-							if !r.Bedrock.TokenVault.Cache.Redis.CloudAuthentication.Aws.Region.IsUnknown() && !r.Bedrock.TokenVault.Cache.Redis.CloudAuthentication.Aws.Region.IsNull() {
-								*region3 = r.Bedrock.TokenVault.Cache.Redis.CloudAuthentication.Aws.Region.ValueString()
-							} else {
-								region3 = nil
-							}
-							roleSessionName3 := new(string)
-							if !r.Bedrock.TokenVault.Cache.Redis.CloudAuthentication.Aws.RoleSessionName.IsUnknown() && !r.Bedrock.TokenVault.Cache.Redis.CloudAuthentication.Aws.RoleSessionName.IsNull() {
-								*roleSessionName3 = r.Bedrock.TokenVault.Cache.Redis.CloudAuthentication.Aws.RoleSessionName.ValueString()
-							} else {
-								roleSessionName3 = nil
-							}
-							secretAccessKey3 := new(string)
-							if !r.Bedrock.TokenVault.Cache.Redis.CloudAuthentication.Aws.SecretAccessKey.IsUnknown() && !r.Bedrock.TokenVault.Cache.Redis.CloudAuthentication.Aws.SecretAccessKey.IsNull() {
-								*secretAccessKey3 = r.Bedrock.TokenVault.Cache.Redis.CloudAuthentication.Aws.SecretAccessKey.ValueString()
-							} else {
-								secretAccessKey3 = nil
-							}
-							aiGatewayRedisAWSAuthentication3 = &shared.AIGatewayRedisAWSAuthentication{
-								AccessKeyID:     accessKeyId3,
-								AssumeRoleArn:   assumeRoleArn3,
-								CacheName:       cacheName3,
-								IsServerless:    isServerless3,
-								Region:          region3,
-								RoleSessionName: roleSessionName3,
-								SecretAccessKey: secretAccessKey3,
-							}
-						}
-						if aiGatewayRedisAWSAuthentication3 != nil {
-							cloudAuthentication3 = &shared.CloudAuthentication{
-								AIGatewayRedisAWSAuthentication: aiGatewayRedisAWSAuthentication3,
-							}
-						}
-						var aiGatewayRedisAzureAuthentication3 *shared.AIGatewayRedisAzureAuthentication
-						if r.Bedrock.TokenVault.Cache.Redis.CloudAuthentication.Azure != nil {
-							clientId4 := new(string)
-							if !r.Bedrock.TokenVault.Cache.Redis.CloudAuthentication.Azure.ClientID.IsUnknown() && !r.Bedrock.TokenVault.Cache.Redis.CloudAuthentication.Azure.ClientID.IsNull() {
-								*clientId4 = r.Bedrock.TokenVault.Cache.Redis.CloudAuthentication.Azure.ClientID.ValueString()
-							} else {
-								clientId4 = nil
-							}
-							clientSecret4 := new(string)
-							if !r.Bedrock.TokenVault.Cache.Redis.CloudAuthentication.Azure.ClientSecret.IsUnknown() && !r.Bedrock.TokenVault.Cache.Redis.CloudAuthentication.Azure.ClientSecret.IsNull() {
-								*clientSecret4 = r.Bedrock.TokenVault.Cache.Redis.CloudAuthentication.Azure.ClientSecret.ValueString()
-							} else {
-								clientSecret4 = nil
-							}
-							tenantId4 := new(string)
-							if !r.Bedrock.TokenVault.Cache.Redis.CloudAuthentication.Azure.TenantID.IsUnknown() && !r.Bedrock.TokenVault.Cache.Redis.CloudAuthentication.Azure.TenantID.IsNull() {
-								*tenantId4 = r.Bedrock.TokenVault.Cache.Redis.CloudAuthentication.Azure.TenantID.ValueString()
-							} else {
-								tenantId4 = nil
-							}
-							aiGatewayRedisAzureAuthentication3 = &shared.AIGatewayRedisAzureAuthentication{
-								ClientID:     clientId4,
-								ClientSecret: clientSecret4,
-								TenantID:     tenantId4,
-							}
-						}
-						if aiGatewayRedisAzureAuthentication3 != nil {
-							cloudAuthentication3 = &shared.CloudAuthentication{
-								AIGatewayRedisAzureAuthentication: aiGatewayRedisAzureAuthentication3,
-							}
-						}
-						var aiGatewayRedisGCPAuthentication3 *shared.AIGatewayRedisGCPAuthentication
-						if r.Bedrock.TokenVault.Cache.Redis.CloudAuthentication.Gcp != nil {
-							serviceAccountJson3 := new(string)
-							if !r.Bedrock.TokenVault.Cache.Redis.CloudAuthentication.Gcp.ServiceAccountJSON.IsUnknown() && !r.Bedrock.TokenVault.Cache.Redis.CloudAuthentication.Gcp.ServiceAccountJSON.IsNull() {
-								*serviceAccountJson3 = r.Bedrock.TokenVault.Cache.Redis.CloudAuthentication.Gcp.ServiceAccountJSON.ValueString()
-							} else {
-								serviceAccountJson3 = nil
-							}
-							aiGatewayRedisGCPAuthentication3 = &shared.AIGatewayRedisGCPAuthentication{
-								ServiceAccountJSON: serviceAccountJson3,
-							}
-						}
-						if aiGatewayRedisGCPAuthentication3 != nil {
-							cloudAuthentication3 = &shared.CloudAuthentication{
-								AIGatewayRedisGCPAuthentication: aiGatewayRedisGCPAuthentication3,
-							}
-						}
-					}
 					var cluster3 *shared.Cluster
 					if r.Bedrock.TokenVault.Cache.Redis.Cluster != nil {
 						maxRedirections3 := new(int64)
@@ -8871,8 +8761,117 @@ func (r *AIGatewayModelProviderResourceModel) ToSharedCreateAIGatewayModelProvid
 					} else {
 						username7 = nil
 					}
+					var cloudAuthentication3 *shared.AIGatewayRedisCloudAuthentication
+					if r.Bedrock.TokenVault.Cache.Redis.CloudAuthentication != nil {
+						var aiGatewayRedisAWSAuthentication3 *shared.AIGatewayRedisAWSAuthentication
+						if r.Bedrock.TokenVault.Cache.Redis.CloudAuthentication.Aws != nil {
+							accessKeyId3 := new(string)
+							if !r.Bedrock.TokenVault.Cache.Redis.CloudAuthentication.Aws.AccessKeyID.IsUnknown() && !r.Bedrock.TokenVault.Cache.Redis.CloudAuthentication.Aws.AccessKeyID.IsNull() {
+								*accessKeyId3 = r.Bedrock.TokenVault.Cache.Redis.CloudAuthentication.Aws.AccessKeyID.ValueString()
+							} else {
+								accessKeyId3 = nil
+							}
+							assumeRoleArn3 := new(string)
+							if !r.Bedrock.TokenVault.Cache.Redis.CloudAuthentication.Aws.AssumeRoleArn.IsUnknown() && !r.Bedrock.TokenVault.Cache.Redis.CloudAuthentication.Aws.AssumeRoleArn.IsNull() {
+								*assumeRoleArn3 = r.Bedrock.TokenVault.Cache.Redis.CloudAuthentication.Aws.AssumeRoleArn.ValueString()
+							} else {
+								assumeRoleArn3 = nil
+							}
+							cacheName3 := new(string)
+							if !r.Bedrock.TokenVault.Cache.Redis.CloudAuthentication.Aws.CacheName.IsUnknown() && !r.Bedrock.TokenVault.Cache.Redis.CloudAuthentication.Aws.CacheName.IsNull() {
+								*cacheName3 = r.Bedrock.TokenVault.Cache.Redis.CloudAuthentication.Aws.CacheName.ValueString()
+							} else {
+								cacheName3 = nil
+							}
+							isServerless3 := new(bool)
+							if !r.Bedrock.TokenVault.Cache.Redis.CloudAuthentication.Aws.IsServerless.IsUnknown() && !r.Bedrock.TokenVault.Cache.Redis.CloudAuthentication.Aws.IsServerless.IsNull() {
+								*isServerless3 = r.Bedrock.TokenVault.Cache.Redis.CloudAuthentication.Aws.IsServerless.ValueBool()
+							} else {
+								isServerless3 = nil
+							}
+							region3 := new(string)
+							if !r.Bedrock.TokenVault.Cache.Redis.CloudAuthentication.Aws.Region.IsUnknown() && !r.Bedrock.TokenVault.Cache.Redis.CloudAuthentication.Aws.Region.IsNull() {
+								*region3 = r.Bedrock.TokenVault.Cache.Redis.CloudAuthentication.Aws.Region.ValueString()
+							} else {
+								region3 = nil
+							}
+							roleSessionName3 := new(string)
+							if !r.Bedrock.TokenVault.Cache.Redis.CloudAuthentication.Aws.RoleSessionName.IsUnknown() && !r.Bedrock.TokenVault.Cache.Redis.CloudAuthentication.Aws.RoleSessionName.IsNull() {
+								*roleSessionName3 = r.Bedrock.TokenVault.Cache.Redis.CloudAuthentication.Aws.RoleSessionName.ValueString()
+							} else {
+								roleSessionName3 = nil
+							}
+							secretAccessKey3 := new(string)
+							if !r.Bedrock.TokenVault.Cache.Redis.CloudAuthentication.Aws.SecretAccessKey.IsUnknown() && !r.Bedrock.TokenVault.Cache.Redis.CloudAuthentication.Aws.SecretAccessKey.IsNull() {
+								*secretAccessKey3 = r.Bedrock.TokenVault.Cache.Redis.CloudAuthentication.Aws.SecretAccessKey.ValueString()
+							} else {
+								secretAccessKey3 = nil
+							}
+							aiGatewayRedisAWSAuthentication3 = &shared.AIGatewayRedisAWSAuthentication{
+								AccessKeyID:     accessKeyId3,
+								AssumeRoleArn:   assumeRoleArn3,
+								CacheName:       cacheName3,
+								IsServerless:    isServerless3,
+								Region:          region3,
+								RoleSessionName: roleSessionName3,
+								SecretAccessKey: secretAccessKey3,
+							}
+						}
+						if aiGatewayRedisAWSAuthentication3 != nil {
+							cloudAuthentication3 = &shared.AIGatewayRedisCloudAuthentication{
+								AIGatewayRedisAWSAuthentication: aiGatewayRedisAWSAuthentication3,
+							}
+						}
+						var aiGatewayRedisAzureAuthentication3 *shared.AIGatewayRedisAzureAuthentication
+						if r.Bedrock.TokenVault.Cache.Redis.CloudAuthentication.Azure != nil {
+							clientId4 := new(string)
+							if !r.Bedrock.TokenVault.Cache.Redis.CloudAuthentication.Azure.ClientID.IsUnknown() && !r.Bedrock.TokenVault.Cache.Redis.CloudAuthentication.Azure.ClientID.IsNull() {
+								*clientId4 = r.Bedrock.TokenVault.Cache.Redis.CloudAuthentication.Azure.ClientID.ValueString()
+							} else {
+								clientId4 = nil
+							}
+							clientSecret4 := new(string)
+							if !r.Bedrock.TokenVault.Cache.Redis.CloudAuthentication.Azure.ClientSecret.IsUnknown() && !r.Bedrock.TokenVault.Cache.Redis.CloudAuthentication.Azure.ClientSecret.IsNull() {
+								*clientSecret4 = r.Bedrock.TokenVault.Cache.Redis.CloudAuthentication.Azure.ClientSecret.ValueString()
+							} else {
+								clientSecret4 = nil
+							}
+							tenantId4 := new(string)
+							if !r.Bedrock.TokenVault.Cache.Redis.CloudAuthentication.Azure.TenantID.IsUnknown() && !r.Bedrock.TokenVault.Cache.Redis.CloudAuthentication.Azure.TenantID.IsNull() {
+								*tenantId4 = r.Bedrock.TokenVault.Cache.Redis.CloudAuthentication.Azure.TenantID.ValueString()
+							} else {
+								tenantId4 = nil
+							}
+							aiGatewayRedisAzureAuthentication3 = &shared.AIGatewayRedisAzureAuthentication{
+								ClientID:     clientId4,
+								ClientSecret: clientSecret4,
+								TenantID:     tenantId4,
+							}
+						}
+						if aiGatewayRedisAzureAuthentication3 != nil {
+							cloudAuthentication3 = &shared.AIGatewayRedisCloudAuthentication{
+								AIGatewayRedisAzureAuthentication: aiGatewayRedisAzureAuthentication3,
+							}
+						}
+						var aiGatewayRedisGCPAuthentication3 *shared.AIGatewayRedisGCPAuthentication
+						if r.Bedrock.TokenVault.Cache.Redis.CloudAuthentication.Gcp != nil {
+							serviceAccountJson3 := new(string)
+							if !r.Bedrock.TokenVault.Cache.Redis.CloudAuthentication.Gcp.ServiceAccountJSON.IsUnknown() && !r.Bedrock.TokenVault.Cache.Redis.CloudAuthentication.Gcp.ServiceAccountJSON.IsNull() {
+								*serviceAccountJson3 = r.Bedrock.TokenVault.Cache.Redis.CloudAuthentication.Gcp.ServiceAccountJSON.ValueString()
+							} else {
+								serviceAccountJson3 = nil
+							}
+							aiGatewayRedisGCPAuthentication3 = &shared.AIGatewayRedisGCPAuthentication{
+								ServiceAccountJSON: serviceAccountJson3,
+							}
+						}
+						if aiGatewayRedisGCPAuthentication3 != nil {
+							cloudAuthentication3 = &shared.AIGatewayRedisCloudAuthentication{
+								AIGatewayRedisGCPAuthentication: aiGatewayRedisGCPAuthentication3,
+							}
+						}
+					}
 					redis3 = &shared.AIGatewayRedisCloudConfiguration{
-						CloudAuthentication: cloudAuthentication3,
 						Cluster:             cluster3,
 						ConnectTimeout:      connectTimeout3,
 						ConnectionIsProxied: connectionIsProxied3,
@@ -8888,6 +8887,7 @@ func (r *AIGatewayModelProviderResourceModel) ToSharedCreateAIGatewayModelProvid
 						Ssl:                 ssl3,
 						SslVerify:           sslVerify3,
 						Username:            username7,
+						CloudAuthentication: cloudAuthentication3,
 					}
 				}
 				cache3 = &shared.Cache{
@@ -9133,116 +9133,6 @@ func (r *AIGatewayModelProviderResourceModel) ToSharedCreateAIGatewayModelProvid
 			if r.Cerebras.TokenVault.Cache != nil {
 				var redis4 *shared.AIGatewayRedisCloudConfiguration
 				if r.Cerebras.TokenVault.Cache.Redis != nil {
-					var cloudAuthentication4 *shared.CloudAuthentication
-					if r.Cerebras.TokenVault.Cache.Redis.CloudAuthentication != nil {
-						var aiGatewayRedisAWSAuthentication4 *shared.AIGatewayRedisAWSAuthentication
-						if r.Cerebras.TokenVault.Cache.Redis.CloudAuthentication.Aws != nil {
-							accessKeyId5 := new(string)
-							if !r.Cerebras.TokenVault.Cache.Redis.CloudAuthentication.Aws.AccessKeyID.IsUnknown() && !r.Cerebras.TokenVault.Cache.Redis.CloudAuthentication.Aws.AccessKeyID.IsNull() {
-								*accessKeyId5 = r.Cerebras.TokenVault.Cache.Redis.CloudAuthentication.Aws.AccessKeyID.ValueString()
-							} else {
-								accessKeyId5 = nil
-							}
-							assumeRoleArn5 := new(string)
-							if !r.Cerebras.TokenVault.Cache.Redis.CloudAuthentication.Aws.AssumeRoleArn.IsUnknown() && !r.Cerebras.TokenVault.Cache.Redis.CloudAuthentication.Aws.AssumeRoleArn.IsNull() {
-								*assumeRoleArn5 = r.Cerebras.TokenVault.Cache.Redis.CloudAuthentication.Aws.AssumeRoleArn.ValueString()
-							} else {
-								assumeRoleArn5 = nil
-							}
-							cacheName4 := new(string)
-							if !r.Cerebras.TokenVault.Cache.Redis.CloudAuthentication.Aws.CacheName.IsUnknown() && !r.Cerebras.TokenVault.Cache.Redis.CloudAuthentication.Aws.CacheName.IsNull() {
-								*cacheName4 = r.Cerebras.TokenVault.Cache.Redis.CloudAuthentication.Aws.CacheName.ValueString()
-							} else {
-								cacheName4 = nil
-							}
-							isServerless4 := new(bool)
-							if !r.Cerebras.TokenVault.Cache.Redis.CloudAuthentication.Aws.IsServerless.IsUnknown() && !r.Cerebras.TokenVault.Cache.Redis.CloudAuthentication.Aws.IsServerless.IsNull() {
-								*isServerless4 = r.Cerebras.TokenVault.Cache.Redis.CloudAuthentication.Aws.IsServerless.ValueBool()
-							} else {
-								isServerless4 = nil
-							}
-							region4 := new(string)
-							if !r.Cerebras.TokenVault.Cache.Redis.CloudAuthentication.Aws.Region.IsUnknown() && !r.Cerebras.TokenVault.Cache.Redis.CloudAuthentication.Aws.Region.IsNull() {
-								*region4 = r.Cerebras.TokenVault.Cache.Redis.CloudAuthentication.Aws.Region.ValueString()
-							} else {
-								region4 = nil
-							}
-							roleSessionName5 := new(string)
-							if !r.Cerebras.TokenVault.Cache.Redis.CloudAuthentication.Aws.RoleSessionName.IsUnknown() && !r.Cerebras.TokenVault.Cache.Redis.CloudAuthentication.Aws.RoleSessionName.IsNull() {
-								*roleSessionName5 = r.Cerebras.TokenVault.Cache.Redis.CloudAuthentication.Aws.RoleSessionName.ValueString()
-							} else {
-								roleSessionName5 = nil
-							}
-							secretAccessKey5 := new(string)
-							if !r.Cerebras.TokenVault.Cache.Redis.CloudAuthentication.Aws.SecretAccessKey.IsUnknown() && !r.Cerebras.TokenVault.Cache.Redis.CloudAuthentication.Aws.SecretAccessKey.IsNull() {
-								*secretAccessKey5 = r.Cerebras.TokenVault.Cache.Redis.CloudAuthentication.Aws.SecretAccessKey.ValueString()
-							} else {
-								secretAccessKey5 = nil
-							}
-							aiGatewayRedisAWSAuthentication4 = &shared.AIGatewayRedisAWSAuthentication{
-								AccessKeyID:     accessKeyId5,
-								AssumeRoleArn:   assumeRoleArn5,
-								CacheName:       cacheName4,
-								IsServerless:    isServerless4,
-								Region:          region4,
-								RoleSessionName: roleSessionName5,
-								SecretAccessKey: secretAccessKey5,
-							}
-						}
-						if aiGatewayRedisAWSAuthentication4 != nil {
-							cloudAuthentication4 = &shared.CloudAuthentication{
-								AIGatewayRedisAWSAuthentication: aiGatewayRedisAWSAuthentication4,
-							}
-						}
-						var aiGatewayRedisAzureAuthentication4 *shared.AIGatewayRedisAzureAuthentication
-						if r.Cerebras.TokenVault.Cache.Redis.CloudAuthentication.Azure != nil {
-							clientId5 := new(string)
-							if !r.Cerebras.TokenVault.Cache.Redis.CloudAuthentication.Azure.ClientID.IsUnknown() && !r.Cerebras.TokenVault.Cache.Redis.CloudAuthentication.Azure.ClientID.IsNull() {
-								*clientId5 = r.Cerebras.TokenVault.Cache.Redis.CloudAuthentication.Azure.ClientID.ValueString()
-							} else {
-								clientId5 = nil
-							}
-							clientSecret5 := new(string)
-							if !r.Cerebras.TokenVault.Cache.Redis.CloudAuthentication.Azure.ClientSecret.IsUnknown() && !r.Cerebras.TokenVault.Cache.Redis.CloudAuthentication.Azure.ClientSecret.IsNull() {
-								*clientSecret5 = r.Cerebras.TokenVault.Cache.Redis.CloudAuthentication.Azure.ClientSecret.ValueString()
-							} else {
-								clientSecret5 = nil
-							}
-							tenantId5 := new(string)
-							if !r.Cerebras.TokenVault.Cache.Redis.CloudAuthentication.Azure.TenantID.IsUnknown() && !r.Cerebras.TokenVault.Cache.Redis.CloudAuthentication.Azure.TenantID.IsNull() {
-								*tenantId5 = r.Cerebras.TokenVault.Cache.Redis.CloudAuthentication.Azure.TenantID.ValueString()
-							} else {
-								tenantId5 = nil
-							}
-							aiGatewayRedisAzureAuthentication4 = &shared.AIGatewayRedisAzureAuthentication{
-								ClientID:     clientId5,
-								ClientSecret: clientSecret5,
-								TenantID:     tenantId5,
-							}
-						}
-						if aiGatewayRedisAzureAuthentication4 != nil {
-							cloudAuthentication4 = &shared.CloudAuthentication{
-								AIGatewayRedisAzureAuthentication: aiGatewayRedisAzureAuthentication4,
-							}
-						}
-						var aiGatewayRedisGCPAuthentication4 *shared.AIGatewayRedisGCPAuthentication
-						if r.Cerebras.TokenVault.Cache.Redis.CloudAuthentication.Gcp != nil {
-							serviceAccountJson4 := new(string)
-							if !r.Cerebras.TokenVault.Cache.Redis.CloudAuthentication.Gcp.ServiceAccountJSON.IsUnknown() && !r.Cerebras.TokenVault.Cache.Redis.CloudAuthentication.Gcp.ServiceAccountJSON.IsNull() {
-								*serviceAccountJson4 = r.Cerebras.TokenVault.Cache.Redis.CloudAuthentication.Gcp.ServiceAccountJSON.ValueString()
-							} else {
-								serviceAccountJson4 = nil
-							}
-							aiGatewayRedisGCPAuthentication4 = &shared.AIGatewayRedisGCPAuthentication{
-								ServiceAccountJSON: serviceAccountJson4,
-							}
-						}
-						if aiGatewayRedisGCPAuthentication4 != nil {
-							cloudAuthentication4 = &shared.CloudAuthentication{
-								AIGatewayRedisGCPAuthentication: aiGatewayRedisGCPAuthentication4,
-							}
-						}
-					}
 					var cluster4 *shared.Cluster
 					if r.Cerebras.TokenVault.Cache.Redis.Cluster != nil {
 						maxRedirections4 := new(int64)
@@ -9425,8 +9315,117 @@ func (r *AIGatewayModelProviderResourceModel) ToSharedCreateAIGatewayModelProvid
 					} else {
 						username9 = nil
 					}
+					var cloudAuthentication4 *shared.AIGatewayRedisCloudAuthentication
+					if r.Cerebras.TokenVault.Cache.Redis.CloudAuthentication != nil {
+						var aiGatewayRedisAWSAuthentication4 *shared.AIGatewayRedisAWSAuthentication
+						if r.Cerebras.TokenVault.Cache.Redis.CloudAuthentication.Aws != nil {
+							accessKeyId5 := new(string)
+							if !r.Cerebras.TokenVault.Cache.Redis.CloudAuthentication.Aws.AccessKeyID.IsUnknown() && !r.Cerebras.TokenVault.Cache.Redis.CloudAuthentication.Aws.AccessKeyID.IsNull() {
+								*accessKeyId5 = r.Cerebras.TokenVault.Cache.Redis.CloudAuthentication.Aws.AccessKeyID.ValueString()
+							} else {
+								accessKeyId5 = nil
+							}
+							assumeRoleArn5 := new(string)
+							if !r.Cerebras.TokenVault.Cache.Redis.CloudAuthentication.Aws.AssumeRoleArn.IsUnknown() && !r.Cerebras.TokenVault.Cache.Redis.CloudAuthentication.Aws.AssumeRoleArn.IsNull() {
+								*assumeRoleArn5 = r.Cerebras.TokenVault.Cache.Redis.CloudAuthentication.Aws.AssumeRoleArn.ValueString()
+							} else {
+								assumeRoleArn5 = nil
+							}
+							cacheName4 := new(string)
+							if !r.Cerebras.TokenVault.Cache.Redis.CloudAuthentication.Aws.CacheName.IsUnknown() && !r.Cerebras.TokenVault.Cache.Redis.CloudAuthentication.Aws.CacheName.IsNull() {
+								*cacheName4 = r.Cerebras.TokenVault.Cache.Redis.CloudAuthentication.Aws.CacheName.ValueString()
+							} else {
+								cacheName4 = nil
+							}
+							isServerless4 := new(bool)
+							if !r.Cerebras.TokenVault.Cache.Redis.CloudAuthentication.Aws.IsServerless.IsUnknown() && !r.Cerebras.TokenVault.Cache.Redis.CloudAuthentication.Aws.IsServerless.IsNull() {
+								*isServerless4 = r.Cerebras.TokenVault.Cache.Redis.CloudAuthentication.Aws.IsServerless.ValueBool()
+							} else {
+								isServerless4 = nil
+							}
+							region4 := new(string)
+							if !r.Cerebras.TokenVault.Cache.Redis.CloudAuthentication.Aws.Region.IsUnknown() && !r.Cerebras.TokenVault.Cache.Redis.CloudAuthentication.Aws.Region.IsNull() {
+								*region4 = r.Cerebras.TokenVault.Cache.Redis.CloudAuthentication.Aws.Region.ValueString()
+							} else {
+								region4 = nil
+							}
+							roleSessionName5 := new(string)
+							if !r.Cerebras.TokenVault.Cache.Redis.CloudAuthentication.Aws.RoleSessionName.IsUnknown() && !r.Cerebras.TokenVault.Cache.Redis.CloudAuthentication.Aws.RoleSessionName.IsNull() {
+								*roleSessionName5 = r.Cerebras.TokenVault.Cache.Redis.CloudAuthentication.Aws.RoleSessionName.ValueString()
+							} else {
+								roleSessionName5 = nil
+							}
+							secretAccessKey5 := new(string)
+							if !r.Cerebras.TokenVault.Cache.Redis.CloudAuthentication.Aws.SecretAccessKey.IsUnknown() && !r.Cerebras.TokenVault.Cache.Redis.CloudAuthentication.Aws.SecretAccessKey.IsNull() {
+								*secretAccessKey5 = r.Cerebras.TokenVault.Cache.Redis.CloudAuthentication.Aws.SecretAccessKey.ValueString()
+							} else {
+								secretAccessKey5 = nil
+							}
+							aiGatewayRedisAWSAuthentication4 = &shared.AIGatewayRedisAWSAuthentication{
+								AccessKeyID:     accessKeyId5,
+								AssumeRoleArn:   assumeRoleArn5,
+								CacheName:       cacheName4,
+								IsServerless:    isServerless4,
+								Region:          region4,
+								RoleSessionName: roleSessionName5,
+								SecretAccessKey: secretAccessKey5,
+							}
+						}
+						if aiGatewayRedisAWSAuthentication4 != nil {
+							cloudAuthentication4 = &shared.AIGatewayRedisCloudAuthentication{
+								AIGatewayRedisAWSAuthentication: aiGatewayRedisAWSAuthentication4,
+							}
+						}
+						var aiGatewayRedisAzureAuthentication4 *shared.AIGatewayRedisAzureAuthentication
+						if r.Cerebras.TokenVault.Cache.Redis.CloudAuthentication.Azure != nil {
+							clientId5 := new(string)
+							if !r.Cerebras.TokenVault.Cache.Redis.CloudAuthentication.Azure.ClientID.IsUnknown() && !r.Cerebras.TokenVault.Cache.Redis.CloudAuthentication.Azure.ClientID.IsNull() {
+								*clientId5 = r.Cerebras.TokenVault.Cache.Redis.CloudAuthentication.Azure.ClientID.ValueString()
+							} else {
+								clientId5 = nil
+							}
+							clientSecret5 := new(string)
+							if !r.Cerebras.TokenVault.Cache.Redis.CloudAuthentication.Azure.ClientSecret.IsUnknown() && !r.Cerebras.TokenVault.Cache.Redis.CloudAuthentication.Azure.ClientSecret.IsNull() {
+								*clientSecret5 = r.Cerebras.TokenVault.Cache.Redis.CloudAuthentication.Azure.ClientSecret.ValueString()
+							} else {
+								clientSecret5 = nil
+							}
+							tenantId5 := new(string)
+							if !r.Cerebras.TokenVault.Cache.Redis.CloudAuthentication.Azure.TenantID.IsUnknown() && !r.Cerebras.TokenVault.Cache.Redis.CloudAuthentication.Azure.TenantID.IsNull() {
+								*tenantId5 = r.Cerebras.TokenVault.Cache.Redis.CloudAuthentication.Azure.TenantID.ValueString()
+							} else {
+								tenantId5 = nil
+							}
+							aiGatewayRedisAzureAuthentication4 = &shared.AIGatewayRedisAzureAuthentication{
+								ClientID:     clientId5,
+								ClientSecret: clientSecret5,
+								TenantID:     tenantId5,
+							}
+						}
+						if aiGatewayRedisAzureAuthentication4 != nil {
+							cloudAuthentication4 = &shared.AIGatewayRedisCloudAuthentication{
+								AIGatewayRedisAzureAuthentication: aiGatewayRedisAzureAuthentication4,
+							}
+						}
+						var aiGatewayRedisGCPAuthentication4 *shared.AIGatewayRedisGCPAuthentication
+						if r.Cerebras.TokenVault.Cache.Redis.CloudAuthentication.Gcp != nil {
+							serviceAccountJson4 := new(string)
+							if !r.Cerebras.TokenVault.Cache.Redis.CloudAuthentication.Gcp.ServiceAccountJSON.IsUnknown() && !r.Cerebras.TokenVault.Cache.Redis.CloudAuthentication.Gcp.ServiceAccountJSON.IsNull() {
+								*serviceAccountJson4 = r.Cerebras.TokenVault.Cache.Redis.CloudAuthentication.Gcp.ServiceAccountJSON.ValueString()
+							} else {
+								serviceAccountJson4 = nil
+							}
+							aiGatewayRedisGCPAuthentication4 = &shared.AIGatewayRedisGCPAuthentication{
+								ServiceAccountJSON: serviceAccountJson4,
+							}
+						}
+						if aiGatewayRedisGCPAuthentication4 != nil {
+							cloudAuthentication4 = &shared.AIGatewayRedisCloudAuthentication{
+								AIGatewayRedisGCPAuthentication: aiGatewayRedisGCPAuthentication4,
+							}
+						}
+					}
 					redis4 = &shared.AIGatewayRedisCloudConfiguration{
-						CloudAuthentication: cloudAuthentication4,
 						Cluster:             cluster4,
 						ConnectTimeout:      connectTimeout4,
 						ConnectionIsProxied: connectionIsProxied4,
@@ -9442,6 +9441,7 @@ func (r *AIGatewayModelProviderResourceModel) ToSharedCreateAIGatewayModelProvid
 						Ssl:                 ssl4,
 						SslVerify:           sslVerify4,
 						Username:            username9,
+						CloudAuthentication: cloudAuthentication4,
 					}
 				}
 				cache4 = &shared.Cache{
@@ -9619,116 +9619,6 @@ func (r *AIGatewayModelProviderResourceModel) ToSharedCreateAIGatewayModelProvid
 			if r.Cohere.TokenVault.Cache != nil {
 				var redis5 *shared.AIGatewayRedisCloudConfiguration
 				if r.Cohere.TokenVault.Cache.Redis != nil {
-					var cloudAuthentication5 *shared.CloudAuthentication
-					if r.Cohere.TokenVault.Cache.Redis.CloudAuthentication != nil {
-						var aiGatewayRedisAWSAuthentication5 *shared.AIGatewayRedisAWSAuthentication
-						if r.Cohere.TokenVault.Cache.Redis.CloudAuthentication.Aws != nil {
-							accessKeyId6 := new(string)
-							if !r.Cohere.TokenVault.Cache.Redis.CloudAuthentication.Aws.AccessKeyID.IsUnknown() && !r.Cohere.TokenVault.Cache.Redis.CloudAuthentication.Aws.AccessKeyID.IsNull() {
-								*accessKeyId6 = r.Cohere.TokenVault.Cache.Redis.CloudAuthentication.Aws.AccessKeyID.ValueString()
-							} else {
-								accessKeyId6 = nil
-							}
-							assumeRoleArn6 := new(string)
-							if !r.Cohere.TokenVault.Cache.Redis.CloudAuthentication.Aws.AssumeRoleArn.IsUnknown() && !r.Cohere.TokenVault.Cache.Redis.CloudAuthentication.Aws.AssumeRoleArn.IsNull() {
-								*assumeRoleArn6 = r.Cohere.TokenVault.Cache.Redis.CloudAuthentication.Aws.AssumeRoleArn.ValueString()
-							} else {
-								assumeRoleArn6 = nil
-							}
-							cacheName5 := new(string)
-							if !r.Cohere.TokenVault.Cache.Redis.CloudAuthentication.Aws.CacheName.IsUnknown() && !r.Cohere.TokenVault.Cache.Redis.CloudAuthentication.Aws.CacheName.IsNull() {
-								*cacheName5 = r.Cohere.TokenVault.Cache.Redis.CloudAuthentication.Aws.CacheName.ValueString()
-							} else {
-								cacheName5 = nil
-							}
-							isServerless5 := new(bool)
-							if !r.Cohere.TokenVault.Cache.Redis.CloudAuthentication.Aws.IsServerless.IsUnknown() && !r.Cohere.TokenVault.Cache.Redis.CloudAuthentication.Aws.IsServerless.IsNull() {
-								*isServerless5 = r.Cohere.TokenVault.Cache.Redis.CloudAuthentication.Aws.IsServerless.ValueBool()
-							} else {
-								isServerless5 = nil
-							}
-							region5 := new(string)
-							if !r.Cohere.TokenVault.Cache.Redis.CloudAuthentication.Aws.Region.IsUnknown() && !r.Cohere.TokenVault.Cache.Redis.CloudAuthentication.Aws.Region.IsNull() {
-								*region5 = r.Cohere.TokenVault.Cache.Redis.CloudAuthentication.Aws.Region.ValueString()
-							} else {
-								region5 = nil
-							}
-							roleSessionName6 := new(string)
-							if !r.Cohere.TokenVault.Cache.Redis.CloudAuthentication.Aws.RoleSessionName.IsUnknown() && !r.Cohere.TokenVault.Cache.Redis.CloudAuthentication.Aws.RoleSessionName.IsNull() {
-								*roleSessionName6 = r.Cohere.TokenVault.Cache.Redis.CloudAuthentication.Aws.RoleSessionName.ValueString()
-							} else {
-								roleSessionName6 = nil
-							}
-							secretAccessKey6 := new(string)
-							if !r.Cohere.TokenVault.Cache.Redis.CloudAuthentication.Aws.SecretAccessKey.IsUnknown() && !r.Cohere.TokenVault.Cache.Redis.CloudAuthentication.Aws.SecretAccessKey.IsNull() {
-								*secretAccessKey6 = r.Cohere.TokenVault.Cache.Redis.CloudAuthentication.Aws.SecretAccessKey.ValueString()
-							} else {
-								secretAccessKey6 = nil
-							}
-							aiGatewayRedisAWSAuthentication5 = &shared.AIGatewayRedisAWSAuthentication{
-								AccessKeyID:     accessKeyId6,
-								AssumeRoleArn:   assumeRoleArn6,
-								CacheName:       cacheName5,
-								IsServerless:    isServerless5,
-								Region:          region5,
-								RoleSessionName: roleSessionName6,
-								SecretAccessKey: secretAccessKey6,
-							}
-						}
-						if aiGatewayRedisAWSAuthentication5 != nil {
-							cloudAuthentication5 = &shared.CloudAuthentication{
-								AIGatewayRedisAWSAuthentication: aiGatewayRedisAWSAuthentication5,
-							}
-						}
-						var aiGatewayRedisAzureAuthentication5 *shared.AIGatewayRedisAzureAuthentication
-						if r.Cohere.TokenVault.Cache.Redis.CloudAuthentication.Azure != nil {
-							clientId6 := new(string)
-							if !r.Cohere.TokenVault.Cache.Redis.CloudAuthentication.Azure.ClientID.IsUnknown() && !r.Cohere.TokenVault.Cache.Redis.CloudAuthentication.Azure.ClientID.IsNull() {
-								*clientId6 = r.Cohere.TokenVault.Cache.Redis.CloudAuthentication.Azure.ClientID.ValueString()
-							} else {
-								clientId6 = nil
-							}
-							clientSecret6 := new(string)
-							if !r.Cohere.TokenVault.Cache.Redis.CloudAuthentication.Azure.ClientSecret.IsUnknown() && !r.Cohere.TokenVault.Cache.Redis.CloudAuthentication.Azure.ClientSecret.IsNull() {
-								*clientSecret6 = r.Cohere.TokenVault.Cache.Redis.CloudAuthentication.Azure.ClientSecret.ValueString()
-							} else {
-								clientSecret6 = nil
-							}
-							tenantId6 := new(string)
-							if !r.Cohere.TokenVault.Cache.Redis.CloudAuthentication.Azure.TenantID.IsUnknown() && !r.Cohere.TokenVault.Cache.Redis.CloudAuthentication.Azure.TenantID.IsNull() {
-								*tenantId6 = r.Cohere.TokenVault.Cache.Redis.CloudAuthentication.Azure.TenantID.ValueString()
-							} else {
-								tenantId6 = nil
-							}
-							aiGatewayRedisAzureAuthentication5 = &shared.AIGatewayRedisAzureAuthentication{
-								ClientID:     clientId6,
-								ClientSecret: clientSecret6,
-								TenantID:     tenantId6,
-							}
-						}
-						if aiGatewayRedisAzureAuthentication5 != nil {
-							cloudAuthentication5 = &shared.CloudAuthentication{
-								AIGatewayRedisAzureAuthentication: aiGatewayRedisAzureAuthentication5,
-							}
-						}
-						var aiGatewayRedisGCPAuthentication5 *shared.AIGatewayRedisGCPAuthentication
-						if r.Cohere.TokenVault.Cache.Redis.CloudAuthentication.Gcp != nil {
-							serviceAccountJson5 := new(string)
-							if !r.Cohere.TokenVault.Cache.Redis.CloudAuthentication.Gcp.ServiceAccountJSON.IsUnknown() && !r.Cohere.TokenVault.Cache.Redis.CloudAuthentication.Gcp.ServiceAccountJSON.IsNull() {
-								*serviceAccountJson5 = r.Cohere.TokenVault.Cache.Redis.CloudAuthentication.Gcp.ServiceAccountJSON.ValueString()
-							} else {
-								serviceAccountJson5 = nil
-							}
-							aiGatewayRedisGCPAuthentication5 = &shared.AIGatewayRedisGCPAuthentication{
-								ServiceAccountJSON: serviceAccountJson5,
-							}
-						}
-						if aiGatewayRedisGCPAuthentication5 != nil {
-							cloudAuthentication5 = &shared.CloudAuthentication{
-								AIGatewayRedisGCPAuthentication: aiGatewayRedisGCPAuthentication5,
-							}
-						}
-					}
 					var cluster5 *shared.Cluster
 					if r.Cohere.TokenVault.Cache.Redis.Cluster != nil {
 						maxRedirections5 := new(int64)
@@ -9911,8 +9801,117 @@ func (r *AIGatewayModelProviderResourceModel) ToSharedCreateAIGatewayModelProvid
 					} else {
 						username11 = nil
 					}
+					var cloudAuthentication5 *shared.AIGatewayRedisCloudAuthentication
+					if r.Cohere.TokenVault.Cache.Redis.CloudAuthentication != nil {
+						var aiGatewayRedisAWSAuthentication5 *shared.AIGatewayRedisAWSAuthentication
+						if r.Cohere.TokenVault.Cache.Redis.CloudAuthentication.Aws != nil {
+							accessKeyId6 := new(string)
+							if !r.Cohere.TokenVault.Cache.Redis.CloudAuthentication.Aws.AccessKeyID.IsUnknown() && !r.Cohere.TokenVault.Cache.Redis.CloudAuthentication.Aws.AccessKeyID.IsNull() {
+								*accessKeyId6 = r.Cohere.TokenVault.Cache.Redis.CloudAuthentication.Aws.AccessKeyID.ValueString()
+							} else {
+								accessKeyId6 = nil
+							}
+							assumeRoleArn6 := new(string)
+							if !r.Cohere.TokenVault.Cache.Redis.CloudAuthentication.Aws.AssumeRoleArn.IsUnknown() && !r.Cohere.TokenVault.Cache.Redis.CloudAuthentication.Aws.AssumeRoleArn.IsNull() {
+								*assumeRoleArn6 = r.Cohere.TokenVault.Cache.Redis.CloudAuthentication.Aws.AssumeRoleArn.ValueString()
+							} else {
+								assumeRoleArn6 = nil
+							}
+							cacheName5 := new(string)
+							if !r.Cohere.TokenVault.Cache.Redis.CloudAuthentication.Aws.CacheName.IsUnknown() && !r.Cohere.TokenVault.Cache.Redis.CloudAuthentication.Aws.CacheName.IsNull() {
+								*cacheName5 = r.Cohere.TokenVault.Cache.Redis.CloudAuthentication.Aws.CacheName.ValueString()
+							} else {
+								cacheName5 = nil
+							}
+							isServerless5 := new(bool)
+							if !r.Cohere.TokenVault.Cache.Redis.CloudAuthentication.Aws.IsServerless.IsUnknown() && !r.Cohere.TokenVault.Cache.Redis.CloudAuthentication.Aws.IsServerless.IsNull() {
+								*isServerless5 = r.Cohere.TokenVault.Cache.Redis.CloudAuthentication.Aws.IsServerless.ValueBool()
+							} else {
+								isServerless5 = nil
+							}
+							region5 := new(string)
+							if !r.Cohere.TokenVault.Cache.Redis.CloudAuthentication.Aws.Region.IsUnknown() && !r.Cohere.TokenVault.Cache.Redis.CloudAuthentication.Aws.Region.IsNull() {
+								*region5 = r.Cohere.TokenVault.Cache.Redis.CloudAuthentication.Aws.Region.ValueString()
+							} else {
+								region5 = nil
+							}
+							roleSessionName6 := new(string)
+							if !r.Cohere.TokenVault.Cache.Redis.CloudAuthentication.Aws.RoleSessionName.IsUnknown() && !r.Cohere.TokenVault.Cache.Redis.CloudAuthentication.Aws.RoleSessionName.IsNull() {
+								*roleSessionName6 = r.Cohere.TokenVault.Cache.Redis.CloudAuthentication.Aws.RoleSessionName.ValueString()
+							} else {
+								roleSessionName6 = nil
+							}
+							secretAccessKey6 := new(string)
+							if !r.Cohere.TokenVault.Cache.Redis.CloudAuthentication.Aws.SecretAccessKey.IsUnknown() && !r.Cohere.TokenVault.Cache.Redis.CloudAuthentication.Aws.SecretAccessKey.IsNull() {
+								*secretAccessKey6 = r.Cohere.TokenVault.Cache.Redis.CloudAuthentication.Aws.SecretAccessKey.ValueString()
+							} else {
+								secretAccessKey6 = nil
+							}
+							aiGatewayRedisAWSAuthentication5 = &shared.AIGatewayRedisAWSAuthentication{
+								AccessKeyID:     accessKeyId6,
+								AssumeRoleArn:   assumeRoleArn6,
+								CacheName:       cacheName5,
+								IsServerless:    isServerless5,
+								Region:          region5,
+								RoleSessionName: roleSessionName6,
+								SecretAccessKey: secretAccessKey6,
+							}
+						}
+						if aiGatewayRedisAWSAuthentication5 != nil {
+							cloudAuthentication5 = &shared.AIGatewayRedisCloudAuthentication{
+								AIGatewayRedisAWSAuthentication: aiGatewayRedisAWSAuthentication5,
+							}
+						}
+						var aiGatewayRedisAzureAuthentication5 *shared.AIGatewayRedisAzureAuthentication
+						if r.Cohere.TokenVault.Cache.Redis.CloudAuthentication.Azure != nil {
+							clientId6 := new(string)
+							if !r.Cohere.TokenVault.Cache.Redis.CloudAuthentication.Azure.ClientID.IsUnknown() && !r.Cohere.TokenVault.Cache.Redis.CloudAuthentication.Azure.ClientID.IsNull() {
+								*clientId6 = r.Cohere.TokenVault.Cache.Redis.CloudAuthentication.Azure.ClientID.ValueString()
+							} else {
+								clientId6 = nil
+							}
+							clientSecret6 := new(string)
+							if !r.Cohere.TokenVault.Cache.Redis.CloudAuthentication.Azure.ClientSecret.IsUnknown() && !r.Cohere.TokenVault.Cache.Redis.CloudAuthentication.Azure.ClientSecret.IsNull() {
+								*clientSecret6 = r.Cohere.TokenVault.Cache.Redis.CloudAuthentication.Azure.ClientSecret.ValueString()
+							} else {
+								clientSecret6 = nil
+							}
+							tenantId6 := new(string)
+							if !r.Cohere.TokenVault.Cache.Redis.CloudAuthentication.Azure.TenantID.IsUnknown() && !r.Cohere.TokenVault.Cache.Redis.CloudAuthentication.Azure.TenantID.IsNull() {
+								*tenantId6 = r.Cohere.TokenVault.Cache.Redis.CloudAuthentication.Azure.TenantID.ValueString()
+							} else {
+								tenantId6 = nil
+							}
+							aiGatewayRedisAzureAuthentication5 = &shared.AIGatewayRedisAzureAuthentication{
+								ClientID:     clientId6,
+								ClientSecret: clientSecret6,
+								TenantID:     tenantId6,
+							}
+						}
+						if aiGatewayRedisAzureAuthentication5 != nil {
+							cloudAuthentication5 = &shared.AIGatewayRedisCloudAuthentication{
+								AIGatewayRedisAzureAuthentication: aiGatewayRedisAzureAuthentication5,
+							}
+						}
+						var aiGatewayRedisGCPAuthentication5 *shared.AIGatewayRedisGCPAuthentication
+						if r.Cohere.TokenVault.Cache.Redis.CloudAuthentication.Gcp != nil {
+							serviceAccountJson5 := new(string)
+							if !r.Cohere.TokenVault.Cache.Redis.CloudAuthentication.Gcp.ServiceAccountJSON.IsUnknown() && !r.Cohere.TokenVault.Cache.Redis.CloudAuthentication.Gcp.ServiceAccountJSON.IsNull() {
+								*serviceAccountJson5 = r.Cohere.TokenVault.Cache.Redis.CloudAuthentication.Gcp.ServiceAccountJSON.ValueString()
+							} else {
+								serviceAccountJson5 = nil
+							}
+							aiGatewayRedisGCPAuthentication5 = &shared.AIGatewayRedisGCPAuthentication{
+								ServiceAccountJSON: serviceAccountJson5,
+							}
+						}
+						if aiGatewayRedisGCPAuthentication5 != nil {
+							cloudAuthentication5 = &shared.AIGatewayRedisCloudAuthentication{
+								AIGatewayRedisGCPAuthentication: aiGatewayRedisGCPAuthentication5,
+							}
+						}
+					}
 					redis5 = &shared.AIGatewayRedisCloudConfiguration{
-						CloudAuthentication: cloudAuthentication5,
 						Cluster:             cluster5,
 						ConnectTimeout:      connectTimeout5,
 						ConnectionIsProxied: connectionIsProxied5,
@@ -9928,6 +9927,7 @@ func (r *AIGatewayModelProviderResourceModel) ToSharedCreateAIGatewayModelProvid
 						Ssl:                 ssl5,
 						SslVerify:           sslVerify5,
 						Username:            username11,
+						CloudAuthentication: cloudAuthentication5,
 					}
 				}
 				cache5 = &shared.Cache{
@@ -10105,116 +10105,6 @@ func (r *AIGatewayModelProviderResourceModel) ToSharedCreateAIGatewayModelProvid
 			if r.Dashscope.TokenVault.Cache != nil {
 				var redis6 *shared.AIGatewayRedisCloudConfiguration
 				if r.Dashscope.TokenVault.Cache.Redis != nil {
-					var cloudAuthentication6 *shared.CloudAuthentication
-					if r.Dashscope.TokenVault.Cache.Redis.CloudAuthentication != nil {
-						var aiGatewayRedisAWSAuthentication6 *shared.AIGatewayRedisAWSAuthentication
-						if r.Dashscope.TokenVault.Cache.Redis.CloudAuthentication.Aws != nil {
-							accessKeyId7 := new(string)
-							if !r.Dashscope.TokenVault.Cache.Redis.CloudAuthentication.Aws.AccessKeyID.IsUnknown() && !r.Dashscope.TokenVault.Cache.Redis.CloudAuthentication.Aws.AccessKeyID.IsNull() {
-								*accessKeyId7 = r.Dashscope.TokenVault.Cache.Redis.CloudAuthentication.Aws.AccessKeyID.ValueString()
-							} else {
-								accessKeyId7 = nil
-							}
-							assumeRoleArn7 := new(string)
-							if !r.Dashscope.TokenVault.Cache.Redis.CloudAuthentication.Aws.AssumeRoleArn.IsUnknown() && !r.Dashscope.TokenVault.Cache.Redis.CloudAuthentication.Aws.AssumeRoleArn.IsNull() {
-								*assumeRoleArn7 = r.Dashscope.TokenVault.Cache.Redis.CloudAuthentication.Aws.AssumeRoleArn.ValueString()
-							} else {
-								assumeRoleArn7 = nil
-							}
-							cacheName6 := new(string)
-							if !r.Dashscope.TokenVault.Cache.Redis.CloudAuthentication.Aws.CacheName.IsUnknown() && !r.Dashscope.TokenVault.Cache.Redis.CloudAuthentication.Aws.CacheName.IsNull() {
-								*cacheName6 = r.Dashscope.TokenVault.Cache.Redis.CloudAuthentication.Aws.CacheName.ValueString()
-							} else {
-								cacheName6 = nil
-							}
-							isServerless6 := new(bool)
-							if !r.Dashscope.TokenVault.Cache.Redis.CloudAuthentication.Aws.IsServerless.IsUnknown() && !r.Dashscope.TokenVault.Cache.Redis.CloudAuthentication.Aws.IsServerless.IsNull() {
-								*isServerless6 = r.Dashscope.TokenVault.Cache.Redis.CloudAuthentication.Aws.IsServerless.ValueBool()
-							} else {
-								isServerless6 = nil
-							}
-							region6 := new(string)
-							if !r.Dashscope.TokenVault.Cache.Redis.CloudAuthentication.Aws.Region.IsUnknown() && !r.Dashscope.TokenVault.Cache.Redis.CloudAuthentication.Aws.Region.IsNull() {
-								*region6 = r.Dashscope.TokenVault.Cache.Redis.CloudAuthentication.Aws.Region.ValueString()
-							} else {
-								region6 = nil
-							}
-							roleSessionName7 := new(string)
-							if !r.Dashscope.TokenVault.Cache.Redis.CloudAuthentication.Aws.RoleSessionName.IsUnknown() && !r.Dashscope.TokenVault.Cache.Redis.CloudAuthentication.Aws.RoleSessionName.IsNull() {
-								*roleSessionName7 = r.Dashscope.TokenVault.Cache.Redis.CloudAuthentication.Aws.RoleSessionName.ValueString()
-							} else {
-								roleSessionName7 = nil
-							}
-							secretAccessKey7 := new(string)
-							if !r.Dashscope.TokenVault.Cache.Redis.CloudAuthentication.Aws.SecretAccessKey.IsUnknown() && !r.Dashscope.TokenVault.Cache.Redis.CloudAuthentication.Aws.SecretAccessKey.IsNull() {
-								*secretAccessKey7 = r.Dashscope.TokenVault.Cache.Redis.CloudAuthentication.Aws.SecretAccessKey.ValueString()
-							} else {
-								secretAccessKey7 = nil
-							}
-							aiGatewayRedisAWSAuthentication6 = &shared.AIGatewayRedisAWSAuthentication{
-								AccessKeyID:     accessKeyId7,
-								AssumeRoleArn:   assumeRoleArn7,
-								CacheName:       cacheName6,
-								IsServerless:    isServerless6,
-								Region:          region6,
-								RoleSessionName: roleSessionName7,
-								SecretAccessKey: secretAccessKey7,
-							}
-						}
-						if aiGatewayRedisAWSAuthentication6 != nil {
-							cloudAuthentication6 = &shared.CloudAuthentication{
-								AIGatewayRedisAWSAuthentication: aiGatewayRedisAWSAuthentication6,
-							}
-						}
-						var aiGatewayRedisAzureAuthentication6 *shared.AIGatewayRedisAzureAuthentication
-						if r.Dashscope.TokenVault.Cache.Redis.CloudAuthentication.Azure != nil {
-							clientId7 := new(string)
-							if !r.Dashscope.TokenVault.Cache.Redis.CloudAuthentication.Azure.ClientID.IsUnknown() && !r.Dashscope.TokenVault.Cache.Redis.CloudAuthentication.Azure.ClientID.IsNull() {
-								*clientId7 = r.Dashscope.TokenVault.Cache.Redis.CloudAuthentication.Azure.ClientID.ValueString()
-							} else {
-								clientId7 = nil
-							}
-							clientSecret7 := new(string)
-							if !r.Dashscope.TokenVault.Cache.Redis.CloudAuthentication.Azure.ClientSecret.IsUnknown() && !r.Dashscope.TokenVault.Cache.Redis.CloudAuthentication.Azure.ClientSecret.IsNull() {
-								*clientSecret7 = r.Dashscope.TokenVault.Cache.Redis.CloudAuthentication.Azure.ClientSecret.ValueString()
-							} else {
-								clientSecret7 = nil
-							}
-							tenantId7 := new(string)
-							if !r.Dashscope.TokenVault.Cache.Redis.CloudAuthentication.Azure.TenantID.IsUnknown() && !r.Dashscope.TokenVault.Cache.Redis.CloudAuthentication.Azure.TenantID.IsNull() {
-								*tenantId7 = r.Dashscope.TokenVault.Cache.Redis.CloudAuthentication.Azure.TenantID.ValueString()
-							} else {
-								tenantId7 = nil
-							}
-							aiGatewayRedisAzureAuthentication6 = &shared.AIGatewayRedisAzureAuthentication{
-								ClientID:     clientId7,
-								ClientSecret: clientSecret7,
-								TenantID:     tenantId7,
-							}
-						}
-						if aiGatewayRedisAzureAuthentication6 != nil {
-							cloudAuthentication6 = &shared.CloudAuthentication{
-								AIGatewayRedisAzureAuthentication: aiGatewayRedisAzureAuthentication6,
-							}
-						}
-						var aiGatewayRedisGCPAuthentication6 *shared.AIGatewayRedisGCPAuthentication
-						if r.Dashscope.TokenVault.Cache.Redis.CloudAuthentication.Gcp != nil {
-							serviceAccountJson6 := new(string)
-							if !r.Dashscope.TokenVault.Cache.Redis.CloudAuthentication.Gcp.ServiceAccountJSON.IsUnknown() && !r.Dashscope.TokenVault.Cache.Redis.CloudAuthentication.Gcp.ServiceAccountJSON.IsNull() {
-								*serviceAccountJson6 = r.Dashscope.TokenVault.Cache.Redis.CloudAuthentication.Gcp.ServiceAccountJSON.ValueString()
-							} else {
-								serviceAccountJson6 = nil
-							}
-							aiGatewayRedisGCPAuthentication6 = &shared.AIGatewayRedisGCPAuthentication{
-								ServiceAccountJSON: serviceAccountJson6,
-							}
-						}
-						if aiGatewayRedisGCPAuthentication6 != nil {
-							cloudAuthentication6 = &shared.CloudAuthentication{
-								AIGatewayRedisGCPAuthentication: aiGatewayRedisGCPAuthentication6,
-							}
-						}
-					}
 					var cluster6 *shared.Cluster
 					if r.Dashscope.TokenVault.Cache.Redis.Cluster != nil {
 						maxRedirections6 := new(int64)
@@ -10397,8 +10287,117 @@ func (r *AIGatewayModelProviderResourceModel) ToSharedCreateAIGatewayModelProvid
 					} else {
 						username13 = nil
 					}
+					var cloudAuthentication6 *shared.AIGatewayRedisCloudAuthentication
+					if r.Dashscope.TokenVault.Cache.Redis.CloudAuthentication != nil {
+						var aiGatewayRedisAWSAuthentication6 *shared.AIGatewayRedisAWSAuthentication
+						if r.Dashscope.TokenVault.Cache.Redis.CloudAuthentication.Aws != nil {
+							accessKeyId7 := new(string)
+							if !r.Dashscope.TokenVault.Cache.Redis.CloudAuthentication.Aws.AccessKeyID.IsUnknown() && !r.Dashscope.TokenVault.Cache.Redis.CloudAuthentication.Aws.AccessKeyID.IsNull() {
+								*accessKeyId7 = r.Dashscope.TokenVault.Cache.Redis.CloudAuthentication.Aws.AccessKeyID.ValueString()
+							} else {
+								accessKeyId7 = nil
+							}
+							assumeRoleArn7 := new(string)
+							if !r.Dashscope.TokenVault.Cache.Redis.CloudAuthentication.Aws.AssumeRoleArn.IsUnknown() && !r.Dashscope.TokenVault.Cache.Redis.CloudAuthentication.Aws.AssumeRoleArn.IsNull() {
+								*assumeRoleArn7 = r.Dashscope.TokenVault.Cache.Redis.CloudAuthentication.Aws.AssumeRoleArn.ValueString()
+							} else {
+								assumeRoleArn7 = nil
+							}
+							cacheName6 := new(string)
+							if !r.Dashscope.TokenVault.Cache.Redis.CloudAuthentication.Aws.CacheName.IsUnknown() && !r.Dashscope.TokenVault.Cache.Redis.CloudAuthentication.Aws.CacheName.IsNull() {
+								*cacheName6 = r.Dashscope.TokenVault.Cache.Redis.CloudAuthentication.Aws.CacheName.ValueString()
+							} else {
+								cacheName6 = nil
+							}
+							isServerless6 := new(bool)
+							if !r.Dashscope.TokenVault.Cache.Redis.CloudAuthentication.Aws.IsServerless.IsUnknown() && !r.Dashscope.TokenVault.Cache.Redis.CloudAuthentication.Aws.IsServerless.IsNull() {
+								*isServerless6 = r.Dashscope.TokenVault.Cache.Redis.CloudAuthentication.Aws.IsServerless.ValueBool()
+							} else {
+								isServerless6 = nil
+							}
+							region6 := new(string)
+							if !r.Dashscope.TokenVault.Cache.Redis.CloudAuthentication.Aws.Region.IsUnknown() && !r.Dashscope.TokenVault.Cache.Redis.CloudAuthentication.Aws.Region.IsNull() {
+								*region6 = r.Dashscope.TokenVault.Cache.Redis.CloudAuthentication.Aws.Region.ValueString()
+							} else {
+								region6 = nil
+							}
+							roleSessionName7 := new(string)
+							if !r.Dashscope.TokenVault.Cache.Redis.CloudAuthentication.Aws.RoleSessionName.IsUnknown() && !r.Dashscope.TokenVault.Cache.Redis.CloudAuthentication.Aws.RoleSessionName.IsNull() {
+								*roleSessionName7 = r.Dashscope.TokenVault.Cache.Redis.CloudAuthentication.Aws.RoleSessionName.ValueString()
+							} else {
+								roleSessionName7 = nil
+							}
+							secretAccessKey7 := new(string)
+							if !r.Dashscope.TokenVault.Cache.Redis.CloudAuthentication.Aws.SecretAccessKey.IsUnknown() && !r.Dashscope.TokenVault.Cache.Redis.CloudAuthentication.Aws.SecretAccessKey.IsNull() {
+								*secretAccessKey7 = r.Dashscope.TokenVault.Cache.Redis.CloudAuthentication.Aws.SecretAccessKey.ValueString()
+							} else {
+								secretAccessKey7 = nil
+							}
+							aiGatewayRedisAWSAuthentication6 = &shared.AIGatewayRedisAWSAuthentication{
+								AccessKeyID:     accessKeyId7,
+								AssumeRoleArn:   assumeRoleArn7,
+								CacheName:       cacheName6,
+								IsServerless:    isServerless6,
+								Region:          region6,
+								RoleSessionName: roleSessionName7,
+								SecretAccessKey: secretAccessKey7,
+							}
+						}
+						if aiGatewayRedisAWSAuthentication6 != nil {
+							cloudAuthentication6 = &shared.AIGatewayRedisCloudAuthentication{
+								AIGatewayRedisAWSAuthentication: aiGatewayRedisAWSAuthentication6,
+							}
+						}
+						var aiGatewayRedisAzureAuthentication6 *shared.AIGatewayRedisAzureAuthentication
+						if r.Dashscope.TokenVault.Cache.Redis.CloudAuthentication.Azure != nil {
+							clientId7 := new(string)
+							if !r.Dashscope.TokenVault.Cache.Redis.CloudAuthentication.Azure.ClientID.IsUnknown() && !r.Dashscope.TokenVault.Cache.Redis.CloudAuthentication.Azure.ClientID.IsNull() {
+								*clientId7 = r.Dashscope.TokenVault.Cache.Redis.CloudAuthentication.Azure.ClientID.ValueString()
+							} else {
+								clientId7 = nil
+							}
+							clientSecret7 := new(string)
+							if !r.Dashscope.TokenVault.Cache.Redis.CloudAuthentication.Azure.ClientSecret.IsUnknown() && !r.Dashscope.TokenVault.Cache.Redis.CloudAuthentication.Azure.ClientSecret.IsNull() {
+								*clientSecret7 = r.Dashscope.TokenVault.Cache.Redis.CloudAuthentication.Azure.ClientSecret.ValueString()
+							} else {
+								clientSecret7 = nil
+							}
+							tenantId7 := new(string)
+							if !r.Dashscope.TokenVault.Cache.Redis.CloudAuthentication.Azure.TenantID.IsUnknown() && !r.Dashscope.TokenVault.Cache.Redis.CloudAuthentication.Azure.TenantID.IsNull() {
+								*tenantId7 = r.Dashscope.TokenVault.Cache.Redis.CloudAuthentication.Azure.TenantID.ValueString()
+							} else {
+								tenantId7 = nil
+							}
+							aiGatewayRedisAzureAuthentication6 = &shared.AIGatewayRedisAzureAuthentication{
+								ClientID:     clientId7,
+								ClientSecret: clientSecret7,
+								TenantID:     tenantId7,
+							}
+						}
+						if aiGatewayRedisAzureAuthentication6 != nil {
+							cloudAuthentication6 = &shared.AIGatewayRedisCloudAuthentication{
+								AIGatewayRedisAzureAuthentication: aiGatewayRedisAzureAuthentication6,
+							}
+						}
+						var aiGatewayRedisGCPAuthentication6 *shared.AIGatewayRedisGCPAuthentication
+						if r.Dashscope.TokenVault.Cache.Redis.CloudAuthentication.Gcp != nil {
+							serviceAccountJson6 := new(string)
+							if !r.Dashscope.TokenVault.Cache.Redis.CloudAuthentication.Gcp.ServiceAccountJSON.IsUnknown() && !r.Dashscope.TokenVault.Cache.Redis.CloudAuthentication.Gcp.ServiceAccountJSON.IsNull() {
+								*serviceAccountJson6 = r.Dashscope.TokenVault.Cache.Redis.CloudAuthentication.Gcp.ServiceAccountJSON.ValueString()
+							} else {
+								serviceAccountJson6 = nil
+							}
+							aiGatewayRedisGCPAuthentication6 = &shared.AIGatewayRedisGCPAuthentication{
+								ServiceAccountJSON: serviceAccountJson6,
+							}
+						}
+						if aiGatewayRedisGCPAuthentication6 != nil {
+							cloudAuthentication6 = &shared.AIGatewayRedisCloudAuthentication{
+								AIGatewayRedisGCPAuthentication: aiGatewayRedisGCPAuthentication6,
+							}
+						}
+					}
 					redis6 = &shared.AIGatewayRedisCloudConfiguration{
-						CloudAuthentication: cloudAuthentication6,
 						Cluster:             cluster6,
 						ConnectTimeout:      connectTimeout6,
 						ConnectionIsProxied: connectionIsProxied6,
@@ -10414,6 +10413,7 @@ func (r *AIGatewayModelProviderResourceModel) ToSharedCreateAIGatewayModelProvid
 						Ssl:                 ssl6,
 						SslVerify:           sslVerify6,
 						Username:            username13,
+						CloudAuthentication: cloudAuthentication6,
 					}
 				}
 				cache6 = &shared.Cache{
@@ -10591,116 +10591,6 @@ func (r *AIGatewayModelProviderResourceModel) ToSharedCreateAIGatewayModelProvid
 			if r.Databricks.TokenVault.Cache != nil {
 				var redis7 *shared.AIGatewayRedisCloudConfiguration
 				if r.Databricks.TokenVault.Cache.Redis != nil {
-					var cloudAuthentication7 *shared.CloudAuthentication
-					if r.Databricks.TokenVault.Cache.Redis.CloudAuthentication != nil {
-						var aiGatewayRedisAWSAuthentication7 *shared.AIGatewayRedisAWSAuthentication
-						if r.Databricks.TokenVault.Cache.Redis.CloudAuthentication.Aws != nil {
-							accessKeyId8 := new(string)
-							if !r.Databricks.TokenVault.Cache.Redis.CloudAuthentication.Aws.AccessKeyID.IsUnknown() && !r.Databricks.TokenVault.Cache.Redis.CloudAuthentication.Aws.AccessKeyID.IsNull() {
-								*accessKeyId8 = r.Databricks.TokenVault.Cache.Redis.CloudAuthentication.Aws.AccessKeyID.ValueString()
-							} else {
-								accessKeyId8 = nil
-							}
-							assumeRoleArn8 := new(string)
-							if !r.Databricks.TokenVault.Cache.Redis.CloudAuthentication.Aws.AssumeRoleArn.IsUnknown() && !r.Databricks.TokenVault.Cache.Redis.CloudAuthentication.Aws.AssumeRoleArn.IsNull() {
-								*assumeRoleArn8 = r.Databricks.TokenVault.Cache.Redis.CloudAuthentication.Aws.AssumeRoleArn.ValueString()
-							} else {
-								assumeRoleArn8 = nil
-							}
-							cacheName7 := new(string)
-							if !r.Databricks.TokenVault.Cache.Redis.CloudAuthentication.Aws.CacheName.IsUnknown() && !r.Databricks.TokenVault.Cache.Redis.CloudAuthentication.Aws.CacheName.IsNull() {
-								*cacheName7 = r.Databricks.TokenVault.Cache.Redis.CloudAuthentication.Aws.CacheName.ValueString()
-							} else {
-								cacheName7 = nil
-							}
-							isServerless7 := new(bool)
-							if !r.Databricks.TokenVault.Cache.Redis.CloudAuthentication.Aws.IsServerless.IsUnknown() && !r.Databricks.TokenVault.Cache.Redis.CloudAuthentication.Aws.IsServerless.IsNull() {
-								*isServerless7 = r.Databricks.TokenVault.Cache.Redis.CloudAuthentication.Aws.IsServerless.ValueBool()
-							} else {
-								isServerless7 = nil
-							}
-							region7 := new(string)
-							if !r.Databricks.TokenVault.Cache.Redis.CloudAuthentication.Aws.Region.IsUnknown() && !r.Databricks.TokenVault.Cache.Redis.CloudAuthentication.Aws.Region.IsNull() {
-								*region7 = r.Databricks.TokenVault.Cache.Redis.CloudAuthentication.Aws.Region.ValueString()
-							} else {
-								region7 = nil
-							}
-							roleSessionName8 := new(string)
-							if !r.Databricks.TokenVault.Cache.Redis.CloudAuthentication.Aws.RoleSessionName.IsUnknown() && !r.Databricks.TokenVault.Cache.Redis.CloudAuthentication.Aws.RoleSessionName.IsNull() {
-								*roleSessionName8 = r.Databricks.TokenVault.Cache.Redis.CloudAuthentication.Aws.RoleSessionName.ValueString()
-							} else {
-								roleSessionName8 = nil
-							}
-							secretAccessKey8 := new(string)
-							if !r.Databricks.TokenVault.Cache.Redis.CloudAuthentication.Aws.SecretAccessKey.IsUnknown() && !r.Databricks.TokenVault.Cache.Redis.CloudAuthentication.Aws.SecretAccessKey.IsNull() {
-								*secretAccessKey8 = r.Databricks.TokenVault.Cache.Redis.CloudAuthentication.Aws.SecretAccessKey.ValueString()
-							} else {
-								secretAccessKey8 = nil
-							}
-							aiGatewayRedisAWSAuthentication7 = &shared.AIGatewayRedisAWSAuthentication{
-								AccessKeyID:     accessKeyId8,
-								AssumeRoleArn:   assumeRoleArn8,
-								CacheName:       cacheName7,
-								IsServerless:    isServerless7,
-								Region:          region7,
-								RoleSessionName: roleSessionName8,
-								SecretAccessKey: secretAccessKey8,
-							}
-						}
-						if aiGatewayRedisAWSAuthentication7 != nil {
-							cloudAuthentication7 = &shared.CloudAuthentication{
-								AIGatewayRedisAWSAuthentication: aiGatewayRedisAWSAuthentication7,
-							}
-						}
-						var aiGatewayRedisAzureAuthentication7 *shared.AIGatewayRedisAzureAuthentication
-						if r.Databricks.TokenVault.Cache.Redis.CloudAuthentication.Azure != nil {
-							clientId8 := new(string)
-							if !r.Databricks.TokenVault.Cache.Redis.CloudAuthentication.Azure.ClientID.IsUnknown() && !r.Databricks.TokenVault.Cache.Redis.CloudAuthentication.Azure.ClientID.IsNull() {
-								*clientId8 = r.Databricks.TokenVault.Cache.Redis.CloudAuthentication.Azure.ClientID.ValueString()
-							} else {
-								clientId8 = nil
-							}
-							clientSecret8 := new(string)
-							if !r.Databricks.TokenVault.Cache.Redis.CloudAuthentication.Azure.ClientSecret.IsUnknown() && !r.Databricks.TokenVault.Cache.Redis.CloudAuthentication.Azure.ClientSecret.IsNull() {
-								*clientSecret8 = r.Databricks.TokenVault.Cache.Redis.CloudAuthentication.Azure.ClientSecret.ValueString()
-							} else {
-								clientSecret8 = nil
-							}
-							tenantId8 := new(string)
-							if !r.Databricks.TokenVault.Cache.Redis.CloudAuthentication.Azure.TenantID.IsUnknown() && !r.Databricks.TokenVault.Cache.Redis.CloudAuthentication.Azure.TenantID.IsNull() {
-								*tenantId8 = r.Databricks.TokenVault.Cache.Redis.CloudAuthentication.Azure.TenantID.ValueString()
-							} else {
-								tenantId8 = nil
-							}
-							aiGatewayRedisAzureAuthentication7 = &shared.AIGatewayRedisAzureAuthentication{
-								ClientID:     clientId8,
-								ClientSecret: clientSecret8,
-								TenantID:     tenantId8,
-							}
-						}
-						if aiGatewayRedisAzureAuthentication7 != nil {
-							cloudAuthentication7 = &shared.CloudAuthentication{
-								AIGatewayRedisAzureAuthentication: aiGatewayRedisAzureAuthentication7,
-							}
-						}
-						var aiGatewayRedisGCPAuthentication7 *shared.AIGatewayRedisGCPAuthentication
-						if r.Databricks.TokenVault.Cache.Redis.CloudAuthentication.Gcp != nil {
-							serviceAccountJson7 := new(string)
-							if !r.Databricks.TokenVault.Cache.Redis.CloudAuthentication.Gcp.ServiceAccountJSON.IsUnknown() && !r.Databricks.TokenVault.Cache.Redis.CloudAuthentication.Gcp.ServiceAccountJSON.IsNull() {
-								*serviceAccountJson7 = r.Databricks.TokenVault.Cache.Redis.CloudAuthentication.Gcp.ServiceAccountJSON.ValueString()
-							} else {
-								serviceAccountJson7 = nil
-							}
-							aiGatewayRedisGCPAuthentication7 = &shared.AIGatewayRedisGCPAuthentication{
-								ServiceAccountJSON: serviceAccountJson7,
-							}
-						}
-						if aiGatewayRedisGCPAuthentication7 != nil {
-							cloudAuthentication7 = &shared.CloudAuthentication{
-								AIGatewayRedisGCPAuthentication: aiGatewayRedisGCPAuthentication7,
-							}
-						}
-					}
 					var cluster7 *shared.Cluster
 					if r.Databricks.TokenVault.Cache.Redis.Cluster != nil {
 						maxRedirections7 := new(int64)
@@ -10883,8 +10773,117 @@ func (r *AIGatewayModelProviderResourceModel) ToSharedCreateAIGatewayModelProvid
 					} else {
 						username15 = nil
 					}
+					var cloudAuthentication7 *shared.AIGatewayRedisCloudAuthentication
+					if r.Databricks.TokenVault.Cache.Redis.CloudAuthentication != nil {
+						var aiGatewayRedisAWSAuthentication7 *shared.AIGatewayRedisAWSAuthentication
+						if r.Databricks.TokenVault.Cache.Redis.CloudAuthentication.Aws != nil {
+							accessKeyId8 := new(string)
+							if !r.Databricks.TokenVault.Cache.Redis.CloudAuthentication.Aws.AccessKeyID.IsUnknown() && !r.Databricks.TokenVault.Cache.Redis.CloudAuthentication.Aws.AccessKeyID.IsNull() {
+								*accessKeyId8 = r.Databricks.TokenVault.Cache.Redis.CloudAuthentication.Aws.AccessKeyID.ValueString()
+							} else {
+								accessKeyId8 = nil
+							}
+							assumeRoleArn8 := new(string)
+							if !r.Databricks.TokenVault.Cache.Redis.CloudAuthentication.Aws.AssumeRoleArn.IsUnknown() && !r.Databricks.TokenVault.Cache.Redis.CloudAuthentication.Aws.AssumeRoleArn.IsNull() {
+								*assumeRoleArn8 = r.Databricks.TokenVault.Cache.Redis.CloudAuthentication.Aws.AssumeRoleArn.ValueString()
+							} else {
+								assumeRoleArn8 = nil
+							}
+							cacheName7 := new(string)
+							if !r.Databricks.TokenVault.Cache.Redis.CloudAuthentication.Aws.CacheName.IsUnknown() && !r.Databricks.TokenVault.Cache.Redis.CloudAuthentication.Aws.CacheName.IsNull() {
+								*cacheName7 = r.Databricks.TokenVault.Cache.Redis.CloudAuthentication.Aws.CacheName.ValueString()
+							} else {
+								cacheName7 = nil
+							}
+							isServerless7 := new(bool)
+							if !r.Databricks.TokenVault.Cache.Redis.CloudAuthentication.Aws.IsServerless.IsUnknown() && !r.Databricks.TokenVault.Cache.Redis.CloudAuthentication.Aws.IsServerless.IsNull() {
+								*isServerless7 = r.Databricks.TokenVault.Cache.Redis.CloudAuthentication.Aws.IsServerless.ValueBool()
+							} else {
+								isServerless7 = nil
+							}
+							region7 := new(string)
+							if !r.Databricks.TokenVault.Cache.Redis.CloudAuthentication.Aws.Region.IsUnknown() && !r.Databricks.TokenVault.Cache.Redis.CloudAuthentication.Aws.Region.IsNull() {
+								*region7 = r.Databricks.TokenVault.Cache.Redis.CloudAuthentication.Aws.Region.ValueString()
+							} else {
+								region7 = nil
+							}
+							roleSessionName8 := new(string)
+							if !r.Databricks.TokenVault.Cache.Redis.CloudAuthentication.Aws.RoleSessionName.IsUnknown() && !r.Databricks.TokenVault.Cache.Redis.CloudAuthentication.Aws.RoleSessionName.IsNull() {
+								*roleSessionName8 = r.Databricks.TokenVault.Cache.Redis.CloudAuthentication.Aws.RoleSessionName.ValueString()
+							} else {
+								roleSessionName8 = nil
+							}
+							secretAccessKey8 := new(string)
+							if !r.Databricks.TokenVault.Cache.Redis.CloudAuthentication.Aws.SecretAccessKey.IsUnknown() && !r.Databricks.TokenVault.Cache.Redis.CloudAuthentication.Aws.SecretAccessKey.IsNull() {
+								*secretAccessKey8 = r.Databricks.TokenVault.Cache.Redis.CloudAuthentication.Aws.SecretAccessKey.ValueString()
+							} else {
+								secretAccessKey8 = nil
+							}
+							aiGatewayRedisAWSAuthentication7 = &shared.AIGatewayRedisAWSAuthentication{
+								AccessKeyID:     accessKeyId8,
+								AssumeRoleArn:   assumeRoleArn8,
+								CacheName:       cacheName7,
+								IsServerless:    isServerless7,
+								Region:          region7,
+								RoleSessionName: roleSessionName8,
+								SecretAccessKey: secretAccessKey8,
+							}
+						}
+						if aiGatewayRedisAWSAuthentication7 != nil {
+							cloudAuthentication7 = &shared.AIGatewayRedisCloudAuthentication{
+								AIGatewayRedisAWSAuthentication: aiGatewayRedisAWSAuthentication7,
+							}
+						}
+						var aiGatewayRedisAzureAuthentication7 *shared.AIGatewayRedisAzureAuthentication
+						if r.Databricks.TokenVault.Cache.Redis.CloudAuthentication.Azure != nil {
+							clientId8 := new(string)
+							if !r.Databricks.TokenVault.Cache.Redis.CloudAuthentication.Azure.ClientID.IsUnknown() && !r.Databricks.TokenVault.Cache.Redis.CloudAuthentication.Azure.ClientID.IsNull() {
+								*clientId8 = r.Databricks.TokenVault.Cache.Redis.CloudAuthentication.Azure.ClientID.ValueString()
+							} else {
+								clientId8 = nil
+							}
+							clientSecret8 := new(string)
+							if !r.Databricks.TokenVault.Cache.Redis.CloudAuthentication.Azure.ClientSecret.IsUnknown() && !r.Databricks.TokenVault.Cache.Redis.CloudAuthentication.Azure.ClientSecret.IsNull() {
+								*clientSecret8 = r.Databricks.TokenVault.Cache.Redis.CloudAuthentication.Azure.ClientSecret.ValueString()
+							} else {
+								clientSecret8 = nil
+							}
+							tenantId8 := new(string)
+							if !r.Databricks.TokenVault.Cache.Redis.CloudAuthentication.Azure.TenantID.IsUnknown() && !r.Databricks.TokenVault.Cache.Redis.CloudAuthentication.Azure.TenantID.IsNull() {
+								*tenantId8 = r.Databricks.TokenVault.Cache.Redis.CloudAuthentication.Azure.TenantID.ValueString()
+							} else {
+								tenantId8 = nil
+							}
+							aiGatewayRedisAzureAuthentication7 = &shared.AIGatewayRedisAzureAuthentication{
+								ClientID:     clientId8,
+								ClientSecret: clientSecret8,
+								TenantID:     tenantId8,
+							}
+						}
+						if aiGatewayRedisAzureAuthentication7 != nil {
+							cloudAuthentication7 = &shared.AIGatewayRedisCloudAuthentication{
+								AIGatewayRedisAzureAuthentication: aiGatewayRedisAzureAuthentication7,
+							}
+						}
+						var aiGatewayRedisGCPAuthentication7 *shared.AIGatewayRedisGCPAuthentication
+						if r.Databricks.TokenVault.Cache.Redis.CloudAuthentication.Gcp != nil {
+							serviceAccountJson7 := new(string)
+							if !r.Databricks.TokenVault.Cache.Redis.CloudAuthentication.Gcp.ServiceAccountJSON.IsUnknown() && !r.Databricks.TokenVault.Cache.Redis.CloudAuthentication.Gcp.ServiceAccountJSON.IsNull() {
+								*serviceAccountJson7 = r.Databricks.TokenVault.Cache.Redis.CloudAuthentication.Gcp.ServiceAccountJSON.ValueString()
+							} else {
+								serviceAccountJson7 = nil
+							}
+							aiGatewayRedisGCPAuthentication7 = &shared.AIGatewayRedisGCPAuthentication{
+								ServiceAccountJSON: serviceAccountJson7,
+							}
+						}
+						if aiGatewayRedisGCPAuthentication7 != nil {
+							cloudAuthentication7 = &shared.AIGatewayRedisCloudAuthentication{
+								AIGatewayRedisGCPAuthentication: aiGatewayRedisGCPAuthentication7,
+							}
+						}
+					}
 					redis7 = &shared.AIGatewayRedisCloudConfiguration{
-						CloudAuthentication: cloudAuthentication7,
 						Cluster:             cluster7,
 						ConnectTimeout:      connectTimeout7,
 						ConnectionIsProxied: connectionIsProxied7,
@@ -10900,6 +10899,7 @@ func (r *AIGatewayModelProviderResourceModel) ToSharedCreateAIGatewayModelProvid
 						Ssl:                 ssl7,
 						SslVerify:           sslVerify7,
 						Username:            username15,
+						CloudAuthentication: cloudAuthentication7,
 					}
 				}
 				cache7 = &shared.Cache{
@@ -11077,116 +11077,6 @@ func (r *AIGatewayModelProviderResourceModel) ToSharedCreateAIGatewayModelProvid
 			if r.Deepseek.TokenVault.Cache != nil {
 				var redis8 *shared.AIGatewayRedisCloudConfiguration
 				if r.Deepseek.TokenVault.Cache.Redis != nil {
-					var cloudAuthentication8 *shared.CloudAuthentication
-					if r.Deepseek.TokenVault.Cache.Redis.CloudAuthentication != nil {
-						var aiGatewayRedisAWSAuthentication8 *shared.AIGatewayRedisAWSAuthentication
-						if r.Deepseek.TokenVault.Cache.Redis.CloudAuthentication.Aws != nil {
-							accessKeyId9 := new(string)
-							if !r.Deepseek.TokenVault.Cache.Redis.CloudAuthentication.Aws.AccessKeyID.IsUnknown() && !r.Deepseek.TokenVault.Cache.Redis.CloudAuthentication.Aws.AccessKeyID.IsNull() {
-								*accessKeyId9 = r.Deepseek.TokenVault.Cache.Redis.CloudAuthentication.Aws.AccessKeyID.ValueString()
-							} else {
-								accessKeyId9 = nil
-							}
-							assumeRoleArn9 := new(string)
-							if !r.Deepseek.TokenVault.Cache.Redis.CloudAuthentication.Aws.AssumeRoleArn.IsUnknown() && !r.Deepseek.TokenVault.Cache.Redis.CloudAuthentication.Aws.AssumeRoleArn.IsNull() {
-								*assumeRoleArn9 = r.Deepseek.TokenVault.Cache.Redis.CloudAuthentication.Aws.AssumeRoleArn.ValueString()
-							} else {
-								assumeRoleArn9 = nil
-							}
-							cacheName8 := new(string)
-							if !r.Deepseek.TokenVault.Cache.Redis.CloudAuthentication.Aws.CacheName.IsUnknown() && !r.Deepseek.TokenVault.Cache.Redis.CloudAuthentication.Aws.CacheName.IsNull() {
-								*cacheName8 = r.Deepseek.TokenVault.Cache.Redis.CloudAuthentication.Aws.CacheName.ValueString()
-							} else {
-								cacheName8 = nil
-							}
-							isServerless8 := new(bool)
-							if !r.Deepseek.TokenVault.Cache.Redis.CloudAuthentication.Aws.IsServerless.IsUnknown() && !r.Deepseek.TokenVault.Cache.Redis.CloudAuthentication.Aws.IsServerless.IsNull() {
-								*isServerless8 = r.Deepseek.TokenVault.Cache.Redis.CloudAuthentication.Aws.IsServerless.ValueBool()
-							} else {
-								isServerless8 = nil
-							}
-							region8 := new(string)
-							if !r.Deepseek.TokenVault.Cache.Redis.CloudAuthentication.Aws.Region.IsUnknown() && !r.Deepseek.TokenVault.Cache.Redis.CloudAuthentication.Aws.Region.IsNull() {
-								*region8 = r.Deepseek.TokenVault.Cache.Redis.CloudAuthentication.Aws.Region.ValueString()
-							} else {
-								region8 = nil
-							}
-							roleSessionName9 := new(string)
-							if !r.Deepseek.TokenVault.Cache.Redis.CloudAuthentication.Aws.RoleSessionName.IsUnknown() && !r.Deepseek.TokenVault.Cache.Redis.CloudAuthentication.Aws.RoleSessionName.IsNull() {
-								*roleSessionName9 = r.Deepseek.TokenVault.Cache.Redis.CloudAuthentication.Aws.RoleSessionName.ValueString()
-							} else {
-								roleSessionName9 = nil
-							}
-							secretAccessKey9 := new(string)
-							if !r.Deepseek.TokenVault.Cache.Redis.CloudAuthentication.Aws.SecretAccessKey.IsUnknown() && !r.Deepseek.TokenVault.Cache.Redis.CloudAuthentication.Aws.SecretAccessKey.IsNull() {
-								*secretAccessKey9 = r.Deepseek.TokenVault.Cache.Redis.CloudAuthentication.Aws.SecretAccessKey.ValueString()
-							} else {
-								secretAccessKey9 = nil
-							}
-							aiGatewayRedisAWSAuthentication8 = &shared.AIGatewayRedisAWSAuthentication{
-								AccessKeyID:     accessKeyId9,
-								AssumeRoleArn:   assumeRoleArn9,
-								CacheName:       cacheName8,
-								IsServerless:    isServerless8,
-								Region:          region8,
-								RoleSessionName: roleSessionName9,
-								SecretAccessKey: secretAccessKey9,
-							}
-						}
-						if aiGatewayRedisAWSAuthentication8 != nil {
-							cloudAuthentication8 = &shared.CloudAuthentication{
-								AIGatewayRedisAWSAuthentication: aiGatewayRedisAWSAuthentication8,
-							}
-						}
-						var aiGatewayRedisAzureAuthentication8 *shared.AIGatewayRedisAzureAuthentication
-						if r.Deepseek.TokenVault.Cache.Redis.CloudAuthentication.Azure != nil {
-							clientId9 := new(string)
-							if !r.Deepseek.TokenVault.Cache.Redis.CloudAuthentication.Azure.ClientID.IsUnknown() && !r.Deepseek.TokenVault.Cache.Redis.CloudAuthentication.Azure.ClientID.IsNull() {
-								*clientId9 = r.Deepseek.TokenVault.Cache.Redis.CloudAuthentication.Azure.ClientID.ValueString()
-							} else {
-								clientId9 = nil
-							}
-							clientSecret9 := new(string)
-							if !r.Deepseek.TokenVault.Cache.Redis.CloudAuthentication.Azure.ClientSecret.IsUnknown() && !r.Deepseek.TokenVault.Cache.Redis.CloudAuthentication.Azure.ClientSecret.IsNull() {
-								*clientSecret9 = r.Deepseek.TokenVault.Cache.Redis.CloudAuthentication.Azure.ClientSecret.ValueString()
-							} else {
-								clientSecret9 = nil
-							}
-							tenantId9 := new(string)
-							if !r.Deepseek.TokenVault.Cache.Redis.CloudAuthentication.Azure.TenantID.IsUnknown() && !r.Deepseek.TokenVault.Cache.Redis.CloudAuthentication.Azure.TenantID.IsNull() {
-								*tenantId9 = r.Deepseek.TokenVault.Cache.Redis.CloudAuthentication.Azure.TenantID.ValueString()
-							} else {
-								tenantId9 = nil
-							}
-							aiGatewayRedisAzureAuthentication8 = &shared.AIGatewayRedisAzureAuthentication{
-								ClientID:     clientId9,
-								ClientSecret: clientSecret9,
-								TenantID:     tenantId9,
-							}
-						}
-						if aiGatewayRedisAzureAuthentication8 != nil {
-							cloudAuthentication8 = &shared.CloudAuthentication{
-								AIGatewayRedisAzureAuthentication: aiGatewayRedisAzureAuthentication8,
-							}
-						}
-						var aiGatewayRedisGCPAuthentication8 *shared.AIGatewayRedisGCPAuthentication
-						if r.Deepseek.TokenVault.Cache.Redis.CloudAuthentication.Gcp != nil {
-							serviceAccountJson8 := new(string)
-							if !r.Deepseek.TokenVault.Cache.Redis.CloudAuthentication.Gcp.ServiceAccountJSON.IsUnknown() && !r.Deepseek.TokenVault.Cache.Redis.CloudAuthentication.Gcp.ServiceAccountJSON.IsNull() {
-								*serviceAccountJson8 = r.Deepseek.TokenVault.Cache.Redis.CloudAuthentication.Gcp.ServiceAccountJSON.ValueString()
-							} else {
-								serviceAccountJson8 = nil
-							}
-							aiGatewayRedisGCPAuthentication8 = &shared.AIGatewayRedisGCPAuthentication{
-								ServiceAccountJSON: serviceAccountJson8,
-							}
-						}
-						if aiGatewayRedisGCPAuthentication8 != nil {
-							cloudAuthentication8 = &shared.CloudAuthentication{
-								AIGatewayRedisGCPAuthentication: aiGatewayRedisGCPAuthentication8,
-							}
-						}
-					}
 					var cluster8 *shared.Cluster
 					if r.Deepseek.TokenVault.Cache.Redis.Cluster != nil {
 						maxRedirections8 := new(int64)
@@ -11369,8 +11259,117 @@ func (r *AIGatewayModelProviderResourceModel) ToSharedCreateAIGatewayModelProvid
 					} else {
 						username17 = nil
 					}
+					var cloudAuthentication8 *shared.AIGatewayRedisCloudAuthentication
+					if r.Deepseek.TokenVault.Cache.Redis.CloudAuthentication != nil {
+						var aiGatewayRedisAWSAuthentication8 *shared.AIGatewayRedisAWSAuthentication
+						if r.Deepseek.TokenVault.Cache.Redis.CloudAuthentication.Aws != nil {
+							accessKeyId9 := new(string)
+							if !r.Deepseek.TokenVault.Cache.Redis.CloudAuthentication.Aws.AccessKeyID.IsUnknown() && !r.Deepseek.TokenVault.Cache.Redis.CloudAuthentication.Aws.AccessKeyID.IsNull() {
+								*accessKeyId9 = r.Deepseek.TokenVault.Cache.Redis.CloudAuthentication.Aws.AccessKeyID.ValueString()
+							} else {
+								accessKeyId9 = nil
+							}
+							assumeRoleArn9 := new(string)
+							if !r.Deepseek.TokenVault.Cache.Redis.CloudAuthentication.Aws.AssumeRoleArn.IsUnknown() && !r.Deepseek.TokenVault.Cache.Redis.CloudAuthentication.Aws.AssumeRoleArn.IsNull() {
+								*assumeRoleArn9 = r.Deepseek.TokenVault.Cache.Redis.CloudAuthentication.Aws.AssumeRoleArn.ValueString()
+							} else {
+								assumeRoleArn9 = nil
+							}
+							cacheName8 := new(string)
+							if !r.Deepseek.TokenVault.Cache.Redis.CloudAuthentication.Aws.CacheName.IsUnknown() && !r.Deepseek.TokenVault.Cache.Redis.CloudAuthentication.Aws.CacheName.IsNull() {
+								*cacheName8 = r.Deepseek.TokenVault.Cache.Redis.CloudAuthentication.Aws.CacheName.ValueString()
+							} else {
+								cacheName8 = nil
+							}
+							isServerless8 := new(bool)
+							if !r.Deepseek.TokenVault.Cache.Redis.CloudAuthentication.Aws.IsServerless.IsUnknown() && !r.Deepseek.TokenVault.Cache.Redis.CloudAuthentication.Aws.IsServerless.IsNull() {
+								*isServerless8 = r.Deepseek.TokenVault.Cache.Redis.CloudAuthentication.Aws.IsServerless.ValueBool()
+							} else {
+								isServerless8 = nil
+							}
+							region8 := new(string)
+							if !r.Deepseek.TokenVault.Cache.Redis.CloudAuthentication.Aws.Region.IsUnknown() && !r.Deepseek.TokenVault.Cache.Redis.CloudAuthentication.Aws.Region.IsNull() {
+								*region8 = r.Deepseek.TokenVault.Cache.Redis.CloudAuthentication.Aws.Region.ValueString()
+							} else {
+								region8 = nil
+							}
+							roleSessionName9 := new(string)
+							if !r.Deepseek.TokenVault.Cache.Redis.CloudAuthentication.Aws.RoleSessionName.IsUnknown() && !r.Deepseek.TokenVault.Cache.Redis.CloudAuthentication.Aws.RoleSessionName.IsNull() {
+								*roleSessionName9 = r.Deepseek.TokenVault.Cache.Redis.CloudAuthentication.Aws.RoleSessionName.ValueString()
+							} else {
+								roleSessionName9 = nil
+							}
+							secretAccessKey9 := new(string)
+							if !r.Deepseek.TokenVault.Cache.Redis.CloudAuthentication.Aws.SecretAccessKey.IsUnknown() && !r.Deepseek.TokenVault.Cache.Redis.CloudAuthentication.Aws.SecretAccessKey.IsNull() {
+								*secretAccessKey9 = r.Deepseek.TokenVault.Cache.Redis.CloudAuthentication.Aws.SecretAccessKey.ValueString()
+							} else {
+								secretAccessKey9 = nil
+							}
+							aiGatewayRedisAWSAuthentication8 = &shared.AIGatewayRedisAWSAuthentication{
+								AccessKeyID:     accessKeyId9,
+								AssumeRoleArn:   assumeRoleArn9,
+								CacheName:       cacheName8,
+								IsServerless:    isServerless8,
+								Region:          region8,
+								RoleSessionName: roleSessionName9,
+								SecretAccessKey: secretAccessKey9,
+							}
+						}
+						if aiGatewayRedisAWSAuthentication8 != nil {
+							cloudAuthentication8 = &shared.AIGatewayRedisCloudAuthentication{
+								AIGatewayRedisAWSAuthentication: aiGatewayRedisAWSAuthentication8,
+							}
+						}
+						var aiGatewayRedisAzureAuthentication8 *shared.AIGatewayRedisAzureAuthentication
+						if r.Deepseek.TokenVault.Cache.Redis.CloudAuthentication.Azure != nil {
+							clientId9 := new(string)
+							if !r.Deepseek.TokenVault.Cache.Redis.CloudAuthentication.Azure.ClientID.IsUnknown() && !r.Deepseek.TokenVault.Cache.Redis.CloudAuthentication.Azure.ClientID.IsNull() {
+								*clientId9 = r.Deepseek.TokenVault.Cache.Redis.CloudAuthentication.Azure.ClientID.ValueString()
+							} else {
+								clientId9 = nil
+							}
+							clientSecret9 := new(string)
+							if !r.Deepseek.TokenVault.Cache.Redis.CloudAuthentication.Azure.ClientSecret.IsUnknown() && !r.Deepseek.TokenVault.Cache.Redis.CloudAuthentication.Azure.ClientSecret.IsNull() {
+								*clientSecret9 = r.Deepseek.TokenVault.Cache.Redis.CloudAuthentication.Azure.ClientSecret.ValueString()
+							} else {
+								clientSecret9 = nil
+							}
+							tenantId9 := new(string)
+							if !r.Deepseek.TokenVault.Cache.Redis.CloudAuthentication.Azure.TenantID.IsUnknown() && !r.Deepseek.TokenVault.Cache.Redis.CloudAuthentication.Azure.TenantID.IsNull() {
+								*tenantId9 = r.Deepseek.TokenVault.Cache.Redis.CloudAuthentication.Azure.TenantID.ValueString()
+							} else {
+								tenantId9 = nil
+							}
+							aiGatewayRedisAzureAuthentication8 = &shared.AIGatewayRedisAzureAuthentication{
+								ClientID:     clientId9,
+								ClientSecret: clientSecret9,
+								TenantID:     tenantId9,
+							}
+						}
+						if aiGatewayRedisAzureAuthentication8 != nil {
+							cloudAuthentication8 = &shared.AIGatewayRedisCloudAuthentication{
+								AIGatewayRedisAzureAuthentication: aiGatewayRedisAzureAuthentication8,
+							}
+						}
+						var aiGatewayRedisGCPAuthentication8 *shared.AIGatewayRedisGCPAuthentication
+						if r.Deepseek.TokenVault.Cache.Redis.CloudAuthentication.Gcp != nil {
+							serviceAccountJson8 := new(string)
+							if !r.Deepseek.TokenVault.Cache.Redis.CloudAuthentication.Gcp.ServiceAccountJSON.IsUnknown() && !r.Deepseek.TokenVault.Cache.Redis.CloudAuthentication.Gcp.ServiceAccountJSON.IsNull() {
+								*serviceAccountJson8 = r.Deepseek.TokenVault.Cache.Redis.CloudAuthentication.Gcp.ServiceAccountJSON.ValueString()
+							} else {
+								serviceAccountJson8 = nil
+							}
+							aiGatewayRedisGCPAuthentication8 = &shared.AIGatewayRedisGCPAuthentication{
+								ServiceAccountJSON: serviceAccountJson8,
+							}
+						}
+						if aiGatewayRedisGCPAuthentication8 != nil {
+							cloudAuthentication8 = &shared.AIGatewayRedisCloudAuthentication{
+								AIGatewayRedisGCPAuthentication: aiGatewayRedisGCPAuthentication8,
+							}
+						}
+					}
 					redis8 = &shared.AIGatewayRedisCloudConfiguration{
-						CloudAuthentication: cloudAuthentication8,
 						Cluster:             cluster8,
 						ConnectTimeout:      connectTimeout8,
 						ConnectionIsProxied: connectionIsProxied8,
@@ -11386,6 +11385,7 @@ func (r *AIGatewayModelProviderResourceModel) ToSharedCreateAIGatewayModelProvid
 						Ssl:                 ssl8,
 						SslVerify:           sslVerify8,
 						Username:            username17,
+						CloudAuthentication: cloudAuthentication8,
 					}
 				}
 				cache8 = &shared.Cache{
@@ -11563,116 +11563,6 @@ func (r *AIGatewayModelProviderResourceModel) ToSharedCreateAIGatewayModelProvid
 			if r.Fireworks.TokenVault.Cache != nil {
 				var redis9 *shared.AIGatewayRedisCloudConfiguration
 				if r.Fireworks.TokenVault.Cache.Redis != nil {
-					var cloudAuthentication9 *shared.CloudAuthentication
-					if r.Fireworks.TokenVault.Cache.Redis.CloudAuthentication != nil {
-						var aiGatewayRedisAWSAuthentication9 *shared.AIGatewayRedisAWSAuthentication
-						if r.Fireworks.TokenVault.Cache.Redis.CloudAuthentication.Aws != nil {
-							accessKeyId10 := new(string)
-							if !r.Fireworks.TokenVault.Cache.Redis.CloudAuthentication.Aws.AccessKeyID.IsUnknown() && !r.Fireworks.TokenVault.Cache.Redis.CloudAuthentication.Aws.AccessKeyID.IsNull() {
-								*accessKeyId10 = r.Fireworks.TokenVault.Cache.Redis.CloudAuthentication.Aws.AccessKeyID.ValueString()
-							} else {
-								accessKeyId10 = nil
-							}
-							assumeRoleArn10 := new(string)
-							if !r.Fireworks.TokenVault.Cache.Redis.CloudAuthentication.Aws.AssumeRoleArn.IsUnknown() && !r.Fireworks.TokenVault.Cache.Redis.CloudAuthentication.Aws.AssumeRoleArn.IsNull() {
-								*assumeRoleArn10 = r.Fireworks.TokenVault.Cache.Redis.CloudAuthentication.Aws.AssumeRoleArn.ValueString()
-							} else {
-								assumeRoleArn10 = nil
-							}
-							cacheName9 := new(string)
-							if !r.Fireworks.TokenVault.Cache.Redis.CloudAuthentication.Aws.CacheName.IsUnknown() && !r.Fireworks.TokenVault.Cache.Redis.CloudAuthentication.Aws.CacheName.IsNull() {
-								*cacheName9 = r.Fireworks.TokenVault.Cache.Redis.CloudAuthentication.Aws.CacheName.ValueString()
-							} else {
-								cacheName9 = nil
-							}
-							isServerless9 := new(bool)
-							if !r.Fireworks.TokenVault.Cache.Redis.CloudAuthentication.Aws.IsServerless.IsUnknown() && !r.Fireworks.TokenVault.Cache.Redis.CloudAuthentication.Aws.IsServerless.IsNull() {
-								*isServerless9 = r.Fireworks.TokenVault.Cache.Redis.CloudAuthentication.Aws.IsServerless.ValueBool()
-							} else {
-								isServerless9 = nil
-							}
-							region9 := new(string)
-							if !r.Fireworks.TokenVault.Cache.Redis.CloudAuthentication.Aws.Region.IsUnknown() && !r.Fireworks.TokenVault.Cache.Redis.CloudAuthentication.Aws.Region.IsNull() {
-								*region9 = r.Fireworks.TokenVault.Cache.Redis.CloudAuthentication.Aws.Region.ValueString()
-							} else {
-								region9 = nil
-							}
-							roleSessionName10 := new(string)
-							if !r.Fireworks.TokenVault.Cache.Redis.CloudAuthentication.Aws.RoleSessionName.IsUnknown() && !r.Fireworks.TokenVault.Cache.Redis.CloudAuthentication.Aws.RoleSessionName.IsNull() {
-								*roleSessionName10 = r.Fireworks.TokenVault.Cache.Redis.CloudAuthentication.Aws.RoleSessionName.ValueString()
-							} else {
-								roleSessionName10 = nil
-							}
-							secretAccessKey10 := new(string)
-							if !r.Fireworks.TokenVault.Cache.Redis.CloudAuthentication.Aws.SecretAccessKey.IsUnknown() && !r.Fireworks.TokenVault.Cache.Redis.CloudAuthentication.Aws.SecretAccessKey.IsNull() {
-								*secretAccessKey10 = r.Fireworks.TokenVault.Cache.Redis.CloudAuthentication.Aws.SecretAccessKey.ValueString()
-							} else {
-								secretAccessKey10 = nil
-							}
-							aiGatewayRedisAWSAuthentication9 = &shared.AIGatewayRedisAWSAuthentication{
-								AccessKeyID:     accessKeyId10,
-								AssumeRoleArn:   assumeRoleArn10,
-								CacheName:       cacheName9,
-								IsServerless:    isServerless9,
-								Region:          region9,
-								RoleSessionName: roleSessionName10,
-								SecretAccessKey: secretAccessKey10,
-							}
-						}
-						if aiGatewayRedisAWSAuthentication9 != nil {
-							cloudAuthentication9 = &shared.CloudAuthentication{
-								AIGatewayRedisAWSAuthentication: aiGatewayRedisAWSAuthentication9,
-							}
-						}
-						var aiGatewayRedisAzureAuthentication9 *shared.AIGatewayRedisAzureAuthentication
-						if r.Fireworks.TokenVault.Cache.Redis.CloudAuthentication.Azure != nil {
-							clientId10 := new(string)
-							if !r.Fireworks.TokenVault.Cache.Redis.CloudAuthentication.Azure.ClientID.IsUnknown() && !r.Fireworks.TokenVault.Cache.Redis.CloudAuthentication.Azure.ClientID.IsNull() {
-								*clientId10 = r.Fireworks.TokenVault.Cache.Redis.CloudAuthentication.Azure.ClientID.ValueString()
-							} else {
-								clientId10 = nil
-							}
-							clientSecret10 := new(string)
-							if !r.Fireworks.TokenVault.Cache.Redis.CloudAuthentication.Azure.ClientSecret.IsUnknown() && !r.Fireworks.TokenVault.Cache.Redis.CloudAuthentication.Azure.ClientSecret.IsNull() {
-								*clientSecret10 = r.Fireworks.TokenVault.Cache.Redis.CloudAuthentication.Azure.ClientSecret.ValueString()
-							} else {
-								clientSecret10 = nil
-							}
-							tenantId10 := new(string)
-							if !r.Fireworks.TokenVault.Cache.Redis.CloudAuthentication.Azure.TenantID.IsUnknown() && !r.Fireworks.TokenVault.Cache.Redis.CloudAuthentication.Azure.TenantID.IsNull() {
-								*tenantId10 = r.Fireworks.TokenVault.Cache.Redis.CloudAuthentication.Azure.TenantID.ValueString()
-							} else {
-								tenantId10 = nil
-							}
-							aiGatewayRedisAzureAuthentication9 = &shared.AIGatewayRedisAzureAuthentication{
-								ClientID:     clientId10,
-								ClientSecret: clientSecret10,
-								TenantID:     tenantId10,
-							}
-						}
-						if aiGatewayRedisAzureAuthentication9 != nil {
-							cloudAuthentication9 = &shared.CloudAuthentication{
-								AIGatewayRedisAzureAuthentication: aiGatewayRedisAzureAuthentication9,
-							}
-						}
-						var aiGatewayRedisGCPAuthentication9 *shared.AIGatewayRedisGCPAuthentication
-						if r.Fireworks.TokenVault.Cache.Redis.CloudAuthentication.Gcp != nil {
-							serviceAccountJson9 := new(string)
-							if !r.Fireworks.TokenVault.Cache.Redis.CloudAuthentication.Gcp.ServiceAccountJSON.IsUnknown() && !r.Fireworks.TokenVault.Cache.Redis.CloudAuthentication.Gcp.ServiceAccountJSON.IsNull() {
-								*serviceAccountJson9 = r.Fireworks.TokenVault.Cache.Redis.CloudAuthentication.Gcp.ServiceAccountJSON.ValueString()
-							} else {
-								serviceAccountJson9 = nil
-							}
-							aiGatewayRedisGCPAuthentication9 = &shared.AIGatewayRedisGCPAuthentication{
-								ServiceAccountJSON: serviceAccountJson9,
-							}
-						}
-						if aiGatewayRedisGCPAuthentication9 != nil {
-							cloudAuthentication9 = &shared.CloudAuthentication{
-								AIGatewayRedisGCPAuthentication: aiGatewayRedisGCPAuthentication9,
-							}
-						}
-					}
 					var cluster9 *shared.Cluster
 					if r.Fireworks.TokenVault.Cache.Redis.Cluster != nil {
 						maxRedirections9 := new(int64)
@@ -11855,8 +11745,117 @@ func (r *AIGatewayModelProviderResourceModel) ToSharedCreateAIGatewayModelProvid
 					} else {
 						username19 = nil
 					}
+					var cloudAuthentication9 *shared.AIGatewayRedisCloudAuthentication
+					if r.Fireworks.TokenVault.Cache.Redis.CloudAuthentication != nil {
+						var aiGatewayRedisAWSAuthentication9 *shared.AIGatewayRedisAWSAuthentication
+						if r.Fireworks.TokenVault.Cache.Redis.CloudAuthentication.Aws != nil {
+							accessKeyId10 := new(string)
+							if !r.Fireworks.TokenVault.Cache.Redis.CloudAuthentication.Aws.AccessKeyID.IsUnknown() && !r.Fireworks.TokenVault.Cache.Redis.CloudAuthentication.Aws.AccessKeyID.IsNull() {
+								*accessKeyId10 = r.Fireworks.TokenVault.Cache.Redis.CloudAuthentication.Aws.AccessKeyID.ValueString()
+							} else {
+								accessKeyId10 = nil
+							}
+							assumeRoleArn10 := new(string)
+							if !r.Fireworks.TokenVault.Cache.Redis.CloudAuthentication.Aws.AssumeRoleArn.IsUnknown() && !r.Fireworks.TokenVault.Cache.Redis.CloudAuthentication.Aws.AssumeRoleArn.IsNull() {
+								*assumeRoleArn10 = r.Fireworks.TokenVault.Cache.Redis.CloudAuthentication.Aws.AssumeRoleArn.ValueString()
+							} else {
+								assumeRoleArn10 = nil
+							}
+							cacheName9 := new(string)
+							if !r.Fireworks.TokenVault.Cache.Redis.CloudAuthentication.Aws.CacheName.IsUnknown() && !r.Fireworks.TokenVault.Cache.Redis.CloudAuthentication.Aws.CacheName.IsNull() {
+								*cacheName9 = r.Fireworks.TokenVault.Cache.Redis.CloudAuthentication.Aws.CacheName.ValueString()
+							} else {
+								cacheName9 = nil
+							}
+							isServerless9 := new(bool)
+							if !r.Fireworks.TokenVault.Cache.Redis.CloudAuthentication.Aws.IsServerless.IsUnknown() && !r.Fireworks.TokenVault.Cache.Redis.CloudAuthentication.Aws.IsServerless.IsNull() {
+								*isServerless9 = r.Fireworks.TokenVault.Cache.Redis.CloudAuthentication.Aws.IsServerless.ValueBool()
+							} else {
+								isServerless9 = nil
+							}
+							region9 := new(string)
+							if !r.Fireworks.TokenVault.Cache.Redis.CloudAuthentication.Aws.Region.IsUnknown() && !r.Fireworks.TokenVault.Cache.Redis.CloudAuthentication.Aws.Region.IsNull() {
+								*region9 = r.Fireworks.TokenVault.Cache.Redis.CloudAuthentication.Aws.Region.ValueString()
+							} else {
+								region9 = nil
+							}
+							roleSessionName10 := new(string)
+							if !r.Fireworks.TokenVault.Cache.Redis.CloudAuthentication.Aws.RoleSessionName.IsUnknown() && !r.Fireworks.TokenVault.Cache.Redis.CloudAuthentication.Aws.RoleSessionName.IsNull() {
+								*roleSessionName10 = r.Fireworks.TokenVault.Cache.Redis.CloudAuthentication.Aws.RoleSessionName.ValueString()
+							} else {
+								roleSessionName10 = nil
+							}
+							secretAccessKey10 := new(string)
+							if !r.Fireworks.TokenVault.Cache.Redis.CloudAuthentication.Aws.SecretAccessKey.IsUnknown() && !r.Fireworks.TokenVault.Cache.Redis.CloudAuthentication.Aws.SecretAccessKey.IsNull() {
+								*secretAccessKey10 = r.Fireworks.TokenVault.Cache.Redis.CloudAuthentication.Aws.SecretAccessKey.ValueString()
+							} else {
+								secretAccessKey10 = nil
+							}
+							aiGatewayRedisAWSAuthentication9 = &shared.AIGatewayRedisAWSAuthentication{
+								AccessKeyID:     accessKeyId10,
+								AssumeRoleArn:   assumeRoleArn10,
+								CacheName:       cacheName9,
+								IsServerless:    isServerless9,
+								Region:          region9,
+								RoleSessionName: roleSessionName10,
+								SecretAccessKey: secretAccessKey10,
+							}
+						}
+						if aiGatewayRedisAWSAuthentication9 != nil {
+							cloudAuthentication9 = &shared.AIGatewayRedisCloudAuthentication{
+								AIGatewayRedisAWSAuthentication: aiGatewayRedisAWSAuthentication9,
+							}
+						}
+						var aiGatewayRedisAzureAuthentication9 *shared.AIGatewayRedisAzureAuthentication
+						if r.Fireworks.TokenVault.Cache.Redis.CloudAuthentication.Azure != nil {
+							clientId10 := new(string)
+							if !r.Fireworks.TokenVault.Cache.Redis.CloudAuthentication.Azure.ClientID.IsUnknown() && !r.Fireworks.TokenVault.Cache.Redis.CloudAuthentication.Azure.ClientID.IsNull() {
+								*clientId10 = r.Fireworks.TokenVault.Cache.Redis.CloudAuthentication.Azure.ClientID.ValueString()
+							} else {
+								clientId10 = nil
+							}
+							clientSecret10 := new(string)
+							if !r.Fireworks.TokenVault.Cache.Redis.CloudAuthentication.Azure.ClientSecret.IsUnknown() && !r.Fireworks.TokenVault.Cache.Redis.CloudAuthentication.Azure.ClientSecret.IsNull() {
+								*clientSecret10 = r.Fireworks.TokenVault.Cache.Redis.CloudAuthentication.Azure.ClientSecret.ValueString()
+							} else {
+								clientSecret10 = nil
+							}
+							tenantId10 := new(string)
+							if !r.Fireworks.TokenVault.Cache.Redis.CloudAuthentication.Azure.TenantID.IsUnknown() && !r.Fireworks.TokenVault.Cache.Redis.CloudAuthentication.Azure.TenantID.IsNull() {
+								*tenantId10 = r.Fireworks.TokenVault.Cache.Redis.CloudAuthentication.Azure.TenantID.ValueString()
+							} else {
+								tenantId10 = nil
+							}
+							aiGatewayRedisAzureAuthentication9 = &shared.AIGatewayRedisAzureAuthentication{
+								ClientID:     clientId10,
+								ClientSecret: clientSecret10,
+								TenantID:     tenantId10,
+							}
+						}
+						if aiGatewayRedisAzureAuthentication9 != nil {
+							cloudAuthentication9 = &shared.AIGatewayRedisCloudAuthentication{
+								AIGatewayRedisAzureAuthentication: aiGatewayRedisAzureAuthentication9,
+							}
+						}
+						var aiGatewayRedisGCPAuthentication9 *shared.AIGatewayRedisGCPAuthentication
+						if r.Fireworks.TokenVault.Cache.Redis.CloudAuthentication.Gcp != nil {
+							serviceAccountJson9 := new(string)
+							if !r.Fireworks.TokenVault.Cache.Redis.CloudAuthentication.Gcp.ServiceAccountJSON.IsUnknown() && !r.Fireworks.TokenVault.Cache.Redis.CloudAuthentication.Gcp.ServiceAccountJSON.IsNull() {
+								*serviceAccountJson9 = r.Fireworks.TokenVault.Cache.Redis.CloudAuthentication.Gcp.ServiceAccountJSON.ValueString()
+							} else {
+								serviceAccountJson9 = nil
+							}
+							aiGatewayRedisGCPAuthentication9 = &shared.AIGatewayRedisGCPAuthentication{
+								ServiceAccountJSON: serviceAccountJson9,
+							}
+						}
+						if aiGatewayRedisGCPAuthentication9 != nil {
+							cloudAuthentication9 = &shared.AIGatewayRedisCloudAuthentication{
+								AIGatewayRedisGCPAuthentication: aiGatewayRedisGCPAuthentication9,
+							}
+						}
+					}
 					redis9 = &shared.AIGatewayRedisCloudConfiguration{
-						CloudAuthentication: cloudAuthentication9,
 						Cluster:             cluster9,
 						ConnectTimeout:      connectTimeout9,
 						ConnectionIsProxied: connectionIsProxied9,
@@ -11872,6 +11871,7 @@ func (r *AIGatewayModelProviderResourceModel) ToSharedCreateAIGatewayModelProvid
 						Ssl:                 ssl9,
 						SslVerify:           sslVerify9,
 						Username:            username19,
+						CloudAuthentication: cloudAuthentication9,
 					}
 				}
 				cache9 = &shared.Cache{
@@ -12049,116 +12049,6 @@ func (r *AIGatewayModelProviderResourceModel) ToSharedCreateAIGatewayModelProvid
 			if r.Gemini.TokenVault.Cache != nil {
 				var redis10 *shared.AIGatewayRedisCloudConfiguration
 				if r.Gemini.TokenVault.Cache.Redis != nil {
-					var cloudAuthentication10 *shared.CloudAuthentication
-					if r.Gemini.TokenVault.Cache.Redis.CloudAuthentication != nil {
-						var aiGatewayRedisAWSAuthentication10 *shared.AIGatewayRedisAWSAuthentication
-						if r.Gemini.TokenVault.Cache.Redis.CloudAuthentication.Aws != nil {
-							accessKeyId11 := new(string)
-							if !r.Gemini.TokenVault.Cache.Redis.CloudAuthentication.Aws.AccessKeyID.IsUnknown() && !r.Gemini.TokenVault.Cache.Redis.CloudAuthentication.Aws.AccessKeyID.IsNull() {
-								*accessKeyId11 = r.Gemini.TokenVault.Cache.Redis.CloudAuthentication.Aws.AccessKeyID.ValueString()
-							} else {
-								accessKeyId11 = nil
-							}
-							assumeRoleArn11 := new(string)
-							if !r.Gemini.TokenVault.Cache.Redis.CloudAuthentication.Aws.AssumeRoleArn.IsUnknown() && !r.Gemini.TokenVault.Cache.Redis.CloudAuthentication.Aws.AssumeRoleArn.IsNull() {
-								*assumeRoleArn11 = r.Gemini.TokenVault.Cache.Redis.CloudAuthentication.Aws.AssumeRoleArn.ValueString()
-							} else {
-								assumeRoleArn11 = nil
-							}
-							cacheName10 := new(string)
-							if !r.Gemini.TokenVault.Cache.Redis.CloudAuthentication.Aws.CacheName.IsUnknown() && !r.Gemini.TokenVault.Cache.Redis.CloudAuthentication.Aws.CacheName.IsNull() {
-								*cacheName10 = r.Gemini.TokenVault.Cache.Redis.CloudAuthentication.Aws.CacheName.ValueString()
-							} else {
-								cacheName10 = nil
-							}
-							isServerless10 := new(bool)
-							if !r.Gemini.TokenVault.Cache.Redis.CloudAuthentication.Aws.IsServerless.IsUnknown() && !r.Gemini.TokenVault.Cache.Redis.CloudAuthentication.Aws.IsServerless.IsNull() {
-								*isServerless10 = r.Gemini.TokenVault.Cache.Redis.CloudAuthentication.Aws.IsServerless.ValueBool()
-							} else {
-								isServerless10 = nil
-							}
-							region10 := new(string)
-							if !r.Gemini.TokenVault.Cache.Redis.CloudAuthentication.Aws.Region.IsUnknown() && !r.Gemini.TokenVault.Cache.Redis.CloudAuthentication.Aws.Region.IsNull() {
-								*region10 = r.Gemini.TokenVault.Cache.Redis.CloudAuthentication.Aws.Region.ValueString()
-							} else {
-								region10 = nil
-							}
-							roleSessionName11 := new(string)
-							if !r.Gemini.TokenVault.Cache.Redis.CloudAuthentication.Aws.RoleSessionName.IsUnknown() && !r.Gemini.TokenVault.Cache.Redis.CloudAuthentication.Aws.RoleSessionName.IsNull() {
-								*roleSessionName11 = r.Gemini.TokenVault.Cache.Redis.CloudAuthentication.Aws.RoleSessionName.ValueString()
-							} else {
-								roleSessionName11 = nil
-							}
-							secretAccessKey11 := new(string)
-							if !r.Gemini.TokenVault.Cache.Redis.CloudAuthentication.Aws.SecretAccessKey.IsUnknown() && !r.Gemini.TokenVault.Cache.Redis.CloudAuthentication.Aws.SecretAccessKey.IsNull() {
-								*secretAccessKey11 = r.Gemini.TokenVault.Cache.Redis.CloudAuthentication.Aws.SecretAccessKey.ValueString()
-							} else {
-								secretAccessKey11 = nil
-							}
-							aiGatewayRedisAWSAuthentication10 = &shared.AIGatewayRedisAWSAuthentication{
-								AccessKeyID:     accessKeyId11,
-								AssumeRoleArn:   assumeRoleArn11,
-								CacheName:       cacheName10,
-								IsServerless:    isServerless10,
-								Region:          region10,
-								RoleSessionName: roleSessionName11,
-								SecretAccessKey: secretAccessKey11,
-							}
-						}
-						if aiGatewayRedisAWSAuthentication10 != nil {
-							cloudAuthentication10 = &shared.CloudAuthentication{
-								AIGatewayRedisAWSAuthentication: aiGatewayRedisAWSAuthentication10,
-							}
-						}
-						var aiGatewayRedisAzureAuthentication10 *shared.AIGatewayRedisAzureAuthentication
-						if r.Gemini.TokenVault.Cache.Redis.CloudAuthentication.Azure != nil {
-							clientId11 := new(string)
-							if !r.Gemini.TokenVault.Cache.Redis.CloudAuthentication.Azure.ClientID.IsUnknown() && !r.Gemini.TokenVault.Cache.Redis.CloudAuthentication.Azure.ClientID.IsNull() {
-								*clientId11 = r.Gemini.TokenVault.Cache.Redis.CloudAuthentication.Azure.ClientID.ValueString()
-							} else {
-								clientId11 = nil
-							}
-							clientSecret11 := new(string)
-							if !r.Gemini.TokenVault.Cache.Redis.CloudAuthentication.Azure.ClientSecret.IsUnknown() && !r.Gemini.TokenVault.Cache.Redis.CloudAuthentication.Azure.ClientSecret.IsNull() {
-								*clientSecret11 = r.Gemini.TokenVault.Cache.Redis.CloudAuthentication.Azure.ClientSecret.ValueString()
-							} else {
-								clientSecret11 = nil
-							}
-							tenantId11 := new(string)
-							if !r.Gemini.TokenVault.Cache.Redis.CloudAuthentication.Azure.TenantID.IsUnknown() && !r.Gemini.TokenVault.Cache.Redis.CloudAuthentication.Azure.TenantID.IsNull() {
-								*tenantId11 = r.Gemini.TokenVault.Cache.Redis.CloudAuthentication.Azure.TenantID.ValueString()
-							} else {
-								tenantId11 = nil
-							}
-							aiGatewayRedisAzureAuthentication10 = &shared.AIGatewayRedisAzureAuthentication{
-								ClientID:     clientId11,
-								ClientSecret: clientSecret11,
-								TenantID:     tenantId11,
-							}
-						}
-						if aiGatewayRedisAzureAuthentication10 != nil {
-							cloudAuthentication10 = &shared.CloudAuthentication{
-								AIGatewayRedisAzureAuthentication: aiGatewayRedisAzureAuthentication10,
-							}
-						}
-						var aiGatewayRedisGCPAuthentication10 *shared.AIGatewayRedisGCPAuthentication
-						if r.Gemini.TokenVault.Cache.Redis.CloudAuthentication.Gcp != nil {
-							serviceAccountJson10 := new(string)
-							if !r.Gemini.TokenVault.Cache.Redis.CloudAuthentication.Gcp.ServiceAccountJSON.IsUnknown() && !r.Gemini.TokenVault.Cache.Redis.CloudAuthentication.Gcp.ServiceAccountJSON.IsNull() {
-								*serviceAccountJson10 = r.Gemini.TokenVault.Cache.Redis.CloudAuthentication.Gcp.ServiceAccountJSON.ValueString()
-							} else {
-								serviceAccountJson10 = nil
-							}
-							aiGatewayRedisGCPAuthentication10 = &shared.AIGatewayRedisGCPAuthentication{
-								ServiceAccountJSON: serviceAccountJson10,
-							}
-						}
-						if aiGatewayRedisGCPAuthentication10 != nil {
-							cloudAuthentication10 = &shared.CloudAuthentication{
-								AIGatewayRedisGCPAuthentication: aiGatewayRedisGCPAuthentication10,
-							}
-						}
-					}
 					var cluster10 *shared.Cluster
 					if r.Gemini.TokenVault.Cache.Redis.Cluster != nil {
 						maxRedirections10 := new(int64)
@@ -12341,8 +12231,117 @@ func (r *AIGatewayModelProviderResourceModel) ToSharedCreateAIGatewayModelProvid
 					} else {
 						username21 = nil
 					}
+					var cloudAuthentication10 *shared.AIGatewayRedisCloudAuthentication
+					if r.Gemini.TokenVault.Cache.Redis.CloudAuthentication != nil {
+						var aiGatewayRedisAWSAuthentication10 *shared.AIGatewayRedisAWSAuthentication
+						if r.Gemini.TokenVault.Cache.Redis.CloudAuthentication.Aws != nil {
+							accessKeyId11 := new(string)
+							if !r.Gemini.TokenVault.Cache.Redis.CloudAuthentication.Aws.AccessKeyID.IsUnknown() && !r.Gemini.TokenVault.Cache.Redis.CloudAuthentication.Aws.AccessKeyID.IsNull() {
+								*accessKeyId11 = r.Gemini.TokenVault.Cache.Redis.CloudAuthentication.Aws.AccessKeyID.ValueString()
+							} else {
+								accessKeyId11 = nil
+							}
+							assumeRoleArn11 := new(string)
+							if !r.Gemini.TokenVault.Cache.Redis.CloudAuthentication.Aws.AssumeRoleArn.IsUnknown() && !r.Gemini.TokenVault.Cache.Redis.CloudAuthentication.Aws.AssumeRoleArn.IsNull() {
+								*assumeRoleArn11 = r.Gemini.TokenVault.Cache.Redis.CloudAuthentication.Aws.AssumeRoleArn.ValueString()
+							} else {
+								assumeRoleArn11 = nil
+							}
+							cacheName10 := new(string)
+							if !r.Gemini.TokenVault.Cache.Redis.CloudAuthentication.Aws.CacheName.IsUnknown() && !r.Gemini.TokenVault.Cache.Redis.CloudAuthentication.Aws.CacheName.IsNull() {
+								*cacheName10 = r.Gemini.TokenVault.Cache.Redis.CloudAuthentication.Aws.CacheName.ValueString()
+							} else {
+								cacheName10 = nil
+							}
+							isServerless10 := new(bool)
+							if !r.Gemini.TokenVault.Cache.Redis.CloudAuthentication.Aws.IsServerless.IsUnknown() && !r.Gemini.TokenVault.Cache.Redis.CloudAuthentication.Aws.IsServerless.IsNull() {
+								*isServerless10 = r.Gemini.TokenVault.Cache.Redis.CloudAuthentication.Aws.IsServerless.ValueBool()
+							} else {
+								isServerless10 = nil
+							}
+							region10 := new(string)
+							if !r.Gemini.TokenVault.Cache.Redis.CloudAuthentication.Aws.Region.IsUnknown() && !r.Gemini.TokenVault.Cache.Redis.CloudAuthentication.Aws.Region.IsNull() {
+								*region10 = r.Gemini.TokenVault.Cache.Redis.CloudAuthentication.Aws.Region.ValueString()
+							} else {
+								region10 = nil
+							}
+							roleSessionName11 := new(string)
+							if !r.Gemini.TokenVault.Cache.Redis.CloudAuthentication.Aws.RoleSessionName.IsUnknown() && !r.Gemini.TokenVault.Cache.Redis.CloudAuthentication.Aws.RoleSessionName.IsNull() {
+								*roleSessionName11 = r.Gemini.TokenVault.Cache.Redis.CloudAuthentication.Aws.RoleSessionName.ValueString()
+							} else {
+								roleSessionName11 = nil
+							}
+							secretAccessKey11 := new(string)
+							if !r.Gemini.TokenVault.Cache.Redis.CloudAuthentication.Aws.SecretAccessKey.IsUnknown() && !r.Gemini.TokenVault.Cache.Redis.CloudAuthentication.Aws.SecretAccessKey.IsNull() {
+								*secretAccessKey11 = r.Gemini.TokenVault.Cache.Redis.CloudAuthentication.Aws.SecretAccessKey.ValueString()
+							} else {
+								secretAccessKey11 = nil
+							}
+							aiGatewayRedisAWSAuthentication10 = &shared.AIGatewayRedisAWSAuthentication{
+								AccessKeyID:     accessKeyId11,
+								AssumeRoleArn:   assumeRoleArn11,
+								CacheName:       cacheName10,
+								IsServerless:    isServerless10,
+								Region:          region10,
+								RoleSessionName: roleSessionName11,
+								SecretAccessKey: secretAccessKey11,
+							}
+						}
+						if aiGatewayRedisAWSAuthentication10 != nil {
+							cloudAuthentication10 = &shared.AIGatewayRedisCloudAuthentication{
+								AIGatewayRedisAWSAuthentication: aiGatewayRedisAWSAuthentication10,
+							}
+						}
+						var aiGatewayRedisAzureAuthentication10 *shared.AIGatewayRedisAzureAuthentication
+						if r.Gemini.TokenVault.Cache.Redis.CloudAuthentication.Azure != nil {
+							clientId11 := new(string)
+							if !r.Gemini.TokenVault.Cache.Redis.CloudAuthentication.Azure.ClientID.IsUnknown() && !r.Gemini.TokenVault.Cache.Redis.CloudAuthentication.Azure.ClientID.IsNull() {
+								*clientId11 = r.Gemini.TokenVault.Cache.Redis.CloudAuthentication.Azure.ClientID.ValueString()
+							} else {
+								clientId11 = nil
+							}
+							clientSecret11 := new(string)
+							if !r.Gemini.TokenVault.Cache.Redis.CloudAuthentication.Azure.ClientSecret.IsUnknown() && !r.Gemini.TokenVault.Cache.Redis.CloudAuthentication.Azure.ClientSecret.IsNull() {
+								*clientSecret11 = r.Gemini.TokenVault.Cache.Redis.CloudAuthentication.Azure.ClientSecret.ValueString()
+							} else {
+								clientSecret11 = nil
+							}
+							tenantId11 := new(string)
+							if !r.Gemini.TokenVault.Cache.Redis.CloudAuthentication.Azure.TenantID.IsUnknown() && !r.Gemini.TokenVault.Cache.Redis.CloudAuthentication.Azure.TenantID.IsNull() {
+								*tenantId11 = r.Gemini.TokenVault.Cache.Redis.CloudAuthentication.Azure.TenantID.ValueString()
+							} else {
+								tenantId11 = nil
+							}
+							aiGatewayRedisAzureAuthentication10 = &shared.AIGatewayRedisAzureAuthentication{
+								ClientID:     clientId11,
+								ClientSecret: clientSecret11,
+								TenantID:     tenantId11,
+							}
+						}
+						if aiGatewayRedisAzureAuthentication10 != nil {
+							cloudAuthentication10 = &shared.AIGatewayRedisCloudAuthentication{
+								AIGatewayRedisAzureAuthentication: aiGatewayRedisAzureAuthentication10,
+							}
+						}
+						var aiGatewayRedisGCPAuthentication10 *shared.AIGatewayRedisGCPAuthentication
+						if r.Gemini.TokenVault.Cache.Redis.CloudAuthentication.Gcp != nil {
+							serviceAccountJson10 := new(string)
+							if !r.Gemini.TokenVault.Cache.Redis.CloudAuthentication.Gcp.ServiceAccountJSON.IsUnknown() && !r.Gemini.TokenVault.Cache.Redis.CloudAuthentication.Gcp.ServiceAccountJSON.IsNull() {
+								*serviceAccountJson10 = r.Gemini.TokenVault.Cache.Redis.CloudAuthentication.Gcp.ServiceAccountJSON.ValueString()
+							} else {
+								serviceAccountJson10 = nil
+							}
+							aiGatewayRedisGCPAuthentication10 = &shared.AIGatewayRedisGCPAuthentication{
+								ServiceAccountJSON: serviceAccountJson10,
+							}
+						}
+						if aiGatewayRedisGCPAuthentication10 != nil {
+							cloudAuthentication10 = &shared.AIGatewayRedisCloudAuthentication{
+								AIGatewayRedisGCPAuthentication: aiGatewayRedisGCPAuthentication10,
+							}
+						}
+					}
 					redis10 = &shared.AIGatewayRedisCloudConfiguration{
-						CloudAuthentication: cloudAuthentication10,
 						Cluster:             cluster10,
 						ConnectTimeout:      connectTimeout10,
 						ConnectionIsProxied: connectionIsProxied10,
@@ -12358,6 +12357,7 @@ func (r *AIGatewayModelProviderResourceModel) ToSharedCreateAIGatewayModelProvid
 						Ssl:                 ssl10,
 						SslVerify:           sslVerify10,
 						Username:            username21,
+						CloudAuthentication: cloudAuthentication10,
 					}
 				}
 				cache10 = &shared.Cache{
@@ -12660,116 +12660,6 @@ func (r *AIGatewayModelProviderResourceModel) ToSharedCreateAIGatewayModelProvid
 			if r.Huggingface.TokenVault.Cache != nil {
 				var redis11 *shared.AIGatewayRedisCloudConfiguration
 				if r.Huggingface.TokenVault.Cache.Redis != nil {
-					var cloudAuthentication11 *shared.CloudAuthentication
-					if r.Huggingface.TokenVault.Cache.Redis.CloudAuthentication != nil {
-						var aiGatewayRedisAWSAuthentication11 *shared.AIGatewayRedisAWSAuthentication
-						if r.Huggingface.TokenVault.Cache.Redis.CloudAuthentication.Aws != nil {
-							accessKeyId13 := new(string)
-							if !r.Huggingface.TokenVault.Cache.Redis.CloudAuthentication.Aws.AccessKeyID.IsUnknown() && !r.Huggingface.TokenVault.Cache.Redis.CloudAuthentication.Aws.AccessKeyID.IsNull() {
-								*accessKeyId13 = r.Huggingface.TokenVault.Cache.Redis.CloudAuthentication.Aws.AccessKeyID.ValueString()
-							} else {
-								accessKeyId13 = nil
-							}
-							assumeRoleArn13 := new(string)
-							if !r.Huggingface.TokenVault.Cache.Redis.CloudAuthentication.Aws.AssumeRoleArn.IsUnknown() && !r.Huggingface.TokenVault.Cache.Redis.CloudAuthentication.Aws.AssumeRoleArn.IsNull() {
-								*assumeRoleArn13 = r.Huggingface.TokenVault.Cache.Redis.CloudAuthentication.Aws.AssumeRoleArn.ValueString()
-							} else {
-								assumeRoleArn13 = nil
-							}
-							cacheName11 := new(string)
-							if !r.Huggingface.TokenVault.Cache.Redis.CloudAuthentication.Aws.CacheName.IsUnknown() && !r.Huggingface.TokenVault.Cache.Redis.CloudAuthentication.Aws.CacheName.IsNull() {
-								*cacheName11 = r.Huggingface.TokenVault.Cache.Redis.CloudAuthentication.Aws.CacheName.ValueString()
-							} else {
-								cacheName11 = nil
-							}
-							isServerless11 := new(bool)
-							if !r.Huggingface.TokenVault.Cache.Redis.CloudAuthentication.Aws.IsServerless.IsUnknown() && !r.Huggingface.TokenVault.Cache.Redis.CloudAuthentication.Aws.IsServerless.IsNull() {
-								*isServerless11 = r.Huggingface.TokenVault.Cache.Redis.CloudAuthentication.Aws.IsServerless.ValueBool()
-							} else {
-								isServerless11 = nil
-							}
-							region12 := new(string)
-							if !r.Huggingface.TokenVault.Cache.Redis.CloudAuthentication.Aws.Region.IsUnknown() && !r.Huggingface.TokenVault.Cache.Redis.CloudAuthentication.Aws.Region.IsNull() {
-								*region12 = r.Huggingface.TokenVault.Cache.Redis.CloudAuthentication.Aws.Region.ValueString()
-							} else {
-								region12 = nil
-							}
-							roleSessionName13 := new(string)
-							if !r.Huggingface.TokenVault.Cache.Redis.CloudAuthentication.Aws.RoleSessionName.IsUnknown() && !r.Huggingface.TokenVault.Cache.Redis.CloudAuthentication.Aws.RoleSessionName.IsNull() {
-								*roleSessionName13 = r.Huggingface.TokenVault.Cache.Redis.CloudAuthentication.Aws.RoleSessionName.ValueString()
-							} else {
-								roleSessionName13 = nil
-							}
-							secretAccessKey13 := new(string)
-							if !r.Huggingface.TokenVault.Cache.Redis.CloudAuthentication.Aws.SecretAccessKey.IsUnknown() && !r.Huggingface.TokenVault.Cache.Redis.CloudAuthentication.Aws.SecretAccessKey.IsNull() {
-								*secretAccessKey13 = r.Huggingface.TokenVault.Cache.Redis.CloudAuthentication.Aws.SecretAccessKey.ValueString()
-							} else {
-								secretAccessKey13 = nil
-							}
-							aiGatewayRedisAWSAuthentication11 = &shared.AIGatewayRedisAWSAuthentication{
-								AccessKeyID:     accessKeyId13,
-								AssumeRoleArn:   assumeRoleArn13,
-								CacheName:       cacheName11,
-								IsServerless:    isServerless11,
-								Region:          region12,
-								RoleSessionName: roleSessionName13,
-								SecretAccessKey: secretAccessKey13,
-							}
-						}
-						if aiGatewayRedisAWSAuthentication11 != nil {
-							cloudAuthentication11 = &shared.CloudAuthentication{
-								AIGatewayRedisAWSAuthentication: aiGatewayRedisAWSAuthentication11,
-							}
-						}
-						var aiGatewayRedisAzureAuthentication11 *shared.AIGatewayRedisAzureAuthentication
-						if r.Huggingface.TokenVault.Cache.Redis.CloudAuthentication.Azure != nil {
-							clientId12 := new(string)
-							if !r.Huggingface.TokenVault.Cache.Redis.CloudAuthentication.Azure.ClientID.IsUnknown() && !r.Huggingface.TokenVault.Cache.Redis.CloudAuthentication.Azure.ClientID.IsNull() {
-								*clientId12 = r.Huggingface.TokenVault.Cache.Redis.CloudAuthentication.Azure.ClientID.ValueString()
-							} else {
-								clientId12 = nil
-							}
-							clientSecret12 := new(string)
-							if !r.Huggingface.TokenVault.Cache.Redis.CloudAuthentication.Azure.ClientSecret.IsUnknown() && !r.Huggingface.TokenVault.Cache.Redis.CloudAuthentication.Azure.ClientSecret.IsNull() {
-								*clientSecret12 = r.Huggingface.TokenVault.Cache.Redis.CloudAuthentication.Azure.ClientSecret.ValueString()
-							} else {
-								clientSecret12 = nil
-							}
-							tenantId12 := new(string)
-							if !r.Huggingface.TokenVault.Cache.Redis.CloudAuthentication.Azure.TenantID.IsUnknown() && !r.Huggingface.TokenVault.Cache.Redis.CloudAuthentication.Azure.TenantID.IsNull() {
-								*tenantId12 = r.Huggingface.TokenVault.Cache.Redis.CloudAuthentication.Azure.TenantID.ValueString()
-							} else {
-								tenantId12 = nil
-							}
-							aiGatewayRedisAzureAuthentication11 = &shared.AIGatewayRedisAzureAuthentication{
-								ClientID:     clientId12,
-								ClientSecret: clientSecret12,
-								TenantID:     tenantId12,
-							}
-						}
-						if aiGatewayRedisAzureAuthentication11 != nil {
-							cloudAuthentication11 = &shared.CloudAuthentication{
-								AIGatewayRedisAzureAuthentication: aiGatewayRedisAzureAuthentication11,
-							}
-						}
-						var aiGatewayRedisGCPAuthentication11 *shared.AIGatewayRedisGCPAuthentication
-						if r.Huggingface.TokenVault.Cache.Redis.CloudAuthentication.Gcp != nil {
-							serviceAccountJson12 := new(string)
-							if !r.Huggingface.TokenVault.Cache.Redis.CloudAuthentication.Gcp.ServiceAccountJSON.IsUnknown() && !r.Huggingface.TokenVault.Cache.Redis.CloudAuthentication.Gcp.ServiceAccountJSON.IsNull() {
-								*serviceAccountJson12 = r.Huggingface.TokenVault.Cache.Redis.CloudAuthentication.Gcp.ServiceAccountJSON.ValueString()
-							} else {
-								serviceAccountJson12 = nil
-							}
-							aiGatewayRedisGCPAuthentication11 = &shared.AIGatewayRedisGCPAuthentication{
-								ServiceAccountJSON: serviceAccountJson12,
-							}
-						}
-						if aiGatewayRedisGCPAuthentication11 != nil {
-							cloudAuthentication11 = &shared.CloudAuthentication{
-								AIGatewayRedisGCPAuthentication: aiGatewayRedisGCPAuthentication11,
-							}
-						}
-					}
 					var cluster11 *shared.Cluster
 					if r.Huggingface.TokenVault.Cache.Redis.Cluster != nil {
 						maxRedirections11 := new(int64)
@@ -12952,8 +12842,117 @@ func (r *AIGatewayModelProviderResourceModel) ToSharedCreateAIGatewayModelProvid
 					} else {
 						username23 = nil
 					}
+					var cloudAuthentication11 *shared.AIGatewayRedisCloudAuthentication
+					if r.Huggingface.TokenVault.Cache.Redis.CloudAuthentication != nil {
+						var aiGatewayRedisAWSAuthentication11 *shared.AIGatewayRedisAWSAuthentication
+						if r.Huggingface.TokenVault.Cache.Redis.CloudAuthentication.Aws != nil {
+							accessKeyId13 := new(string)
+							if !r.Huggingface.TokenVault.Cache.Redis.CloudAuthentication.Aws.AccessKeyID.IsUnknown() && !r.Huggingface.TokenVault.Cache.Redis.CloudAuthentication.Aws.AccessKeyID.IsNull() {
+								*accessKeyId13 = r.Huggingface.TokenVault.Cache.Redis.CloudAuthentication.Aws.AccessKeyID.ValueString()
+							} else {
+								accessKeyId13 = nil
+							}
+							assumeRoleArn13 := new(string)
+							if !r.Huggingface.TokenVault.Cache.Redis.CloudAuthentication.Aws.AssumeRoleArn.IsUnknown() && !r.Huggingface.TokenVault.Cache.Redis.CloudAuthentication.Aws.AssumeRoleArn.IsNull() {
+								*assumeRoleArn13 = r.Huggingface.TokenVault.Cache.Redis.CloudAuthentication.Aws.AssumeRoleArn.ValueString()
+							} else {
+								assumeRoleArn13 = nil
+							}
+							cacheName11 := new(string)
+							if !r.Huggingface.TokenVault.Cache.Redis.CloudAuthentication.Aws.CacheName.IsUnknown() && !r.Huggingface.TokenVault.Cache.Redis.CloudAuthentication.Aws.CacheName.IsNull() {
+								*cacheName11 = r.Huggingface.TokenVault.Cache.Redis.CloudAuthentication.Aws.CacheName.ValueString()
+							} else {
+								cacheName11 = nil
+							}
+							isServerless11 := new(bool)
+							if !r.Huggingface.TokenVault.Cache.Redis.CloudAuthentication.Aws.IsServerless.IsUnknown() && !r.Huggingface.TokenVault.Cache.Redis.CloudAuthentication.Aws.IsServerless.IsNull() {
+								*isServerless11 = r.Huggingface.TokenVault.Cache.Redis.CloudAuthentication.Aws.IsServerless.ValueBool()
+							} else {
+								isServerless11 = nil
+							}
+							region12 := new(string)
+							if !r.Huggingface.TokenVault.Cache.Redis.CloudAuthentication.Aws.Region.IsUnknown() && !r.Huggingface.TokenVault.Cache.Redis.CloudAuthentication.Aws.Region.IsNull() {
+								*region12 = r.Huggingface.TokenVault.Cache.Redis.CloudAuthentication.Aws.Region.ValueString()
+							} else {
+								region12 = nil
+							}
+							roleSessionName13 := new(string)
+							if !r.Huggingface.TokenVault.Cache.Redis.CloudAuthentication.Aws.RoleSessionName.IsUnknown() && !r.Huggingface.TokenVault.Cache.Redis.CloudAuthentication.Aws.RoleSessionName.IsNull() {
+								*roleSessionName13 = r.Huggingface.TokenVault.Cache.Redis.CloudAuthentication.Aws.RoleSessionName.ValueString()
+							} else {
+								roleSessionName13 = nil
+							}
+							secretAccessKey13 := new(string)
+							if !r.Huggingface.TokenVault.Cache.Redis.CloudAuthentication.Aws.SecretAccessKey.IsUnknown() && !r.Huggingface.TokenVault.Cache.Redis.CloudAuthentication.Aws.SecretAccessKey.IsNull() {
+								*secretAccessKey13 = r.Huggingface.TokenVault.Cache.Redis.CloudAuthentication.Aws.SecretAccessKey.ValueString()
+							} else {
+								secretAccessKey13 = nil
+							}
+							aiGatewayRedisAWSAuthentication11 = &shared.AIGatewayRedisAWSAuthentication{
+								AccessKeyID:     accessKeyId13,
+								AssumeRoleArn:   assumeRoleArn13,
+								CacheName:       cacheName11,
+								IsServerless:    isServerless11,
+								Region:          region12,
+								RoleSessionName: roleSessionName13,
+								SecretAccessKey: secretAccessKey13,
+							}
+						}
+						if aiGatewayRedisAWSAuthentication11 != nil {
+							cloudAuthentication11 = &shared.AIGatewayRedisCloudAuthentication{
+								AIGatewayRedisAWSAuthentication: aiGatewayRedisAWSAuthentication11,
+							}
+						}
+						var aiGatewayRedisAzureAuthentication11 *shared.AIGatewayRedisAzureAuthentication
+						if r.Huggingface.TokenVault.Cache.Redis.CloudAuthentication.Azure != nil {
+							clientId12 := new(string)
+							if !r.Huggingface.TokenVault.Cache.Redis.CloudAuthentication.Azure.ClientID.IsUnknown() && !r.Huggingface.TokenVault.Cache.Redis.CloudAuthentication.Azure.ClientID.IsNull() {
+								*clientId12 = r.Huggingface.TokenVault.Cache.Redis.CloudAuthentication.Azure.ClientID.ValueString()
+							} else {
+								clientId12 = nil
+							}
+							clientSecret12 := new(string)
+							if !r.Huggingface.TokenVault.Cache.Redis.CloudAuthentication.Azure.ClientSecret.IsUnknown() && !r.Huggingface.TokenVault.Cache.Redis.CloudAuthentication.Azure.ClientSecret.IsNull() {
+								*clientSecret12 = r.Huggingface.TokenVault.Cache.Redis.CloudAuthentication.Azure.ClientSecret.ValueString()
+							} else {
+								clientSecret12 = nil
+							}
+							tenantId12 := new(string)
+							if !r.Huggingface.TokenVault.Cache.Redis.CloudAuthentication.Azure.TenantID.IsUnknown() && !r.Huggingface.TokenVault.Cache.Redis.CloudAuthentication.Azure.TenantID.IsNull() {
+								*tenantId12 = r.Huggingface.TokenVault.Cache.Redis.CloudAuthentication.Azure.TenantID.ValueString()
+							} else {
+								tenantId12 = nil
+							}
+							aiGatewayRedisAzureAuthentication11 = &shared.AIGatewayRedisAzureAuthentication{
+								ClientID:     clientId12,
+								ClientSecret: clientSecret12,
+								TenantID:     tenantId12,
+							}
+						}
+						if aiGatewayRedisAzureAuthentication11 != nil {
+							cloudAuthentication11 = &shared.AIGatewayRedisCloudAuthentication{
+								AIGatewayRedisAzureAuthentication: aiGatewayRedisAzureAuthentication11,
+							}
+						}
+						var aiGatewayRedisGCPAuthentication11 *shared.AIGatewayRedisGCPAuthentication
+						if r.Huggingface.TokenVault.Cache.Redis.CloudAuthentication.Gcp != nil {
+							serviceAccountJson12 := new(string)
+							if !r.Huggingface.TokenVault.Cache.Redis.CloudAuthentication.Gcp.ServiceAccountJSON.IsUnknown() && !r.Huggingface.TokenVault.Cache.Redis.CloudAuthentication.Gcp.ServiceAccountJSON.IsNull() {
+								*serviceAccountJson12 = r.Huggingface.TokenVault.Cache.Redis.CloudAuthentication.Gcp.ServiceAccountJSON.ValueString()
+							} else {
+								serviceAccountJson12 = nil
+							}
+							aiGatewayRedisGCPAuthentication11 = &shared.AIGatewayRedisGCPAuthentication{
+								ServiceAccountJSON: serviceAccountJson12,
+							}
+						}
+						if aiGatewayRedisGCPAuthentication11 != nil {
+							cloudAuthentication11 = &shared.AIGatewayRedisCloudAuthentication{
+								AIGatewayRedisGCPAuthentication: aiGatewayRedisGCPAuthentication11,
+							}
+						}
+					}
 					redis11 = &shared.AIGatewayRedisCloudConfiguration{
-						CloudAuthentication: cloudAuthentication11,
 						Cluster:             cluster11,
 						ConnectTimeout:      connectTimeout11,
 						ConnectionIsProxied: connectionIsProxied11,
@@ -12969,6 +12968,7 @@ func (r *AIGatewayModelProviderResourceModel) ToSharedCreateAIGatewayModelProvid
 						Ssl:                 ssl11,
 						SslVerify:           sslVerify11,
 						Username:            username23,
+						CloudAuthentication: cloudAuthentication11,
 					}
 				}
 				cache11 = &shared.Cache{
@@ -13146,116 +13146,6 @@ func (r *AIGatewayModelProviderResourceModel) ToSharedCreateAIGatewayModelProvid
 			if r.Kimi.TokenVault.Cache != nil {
 				var redis12 *shared.AIGatewayRedisCloudConfiguration
 				if r.Kimi.TokenVault.Cache.Redis != nil {
-					var cloudAuthentication12 *shared.CloudAuthentication
-					if r.Kimi.TokenVault.Cache.Redis.CloudAuthentication != nil {
-						var aiGatewayRedisAWSAuthentication12 *shared.AIGatewayRedisAWSAuthentication
-						if r.Kimi.TokenVault.Cache.Redis.CloudAuthentication.Aws != nil {
-							accessKeyId14 := new(string)
-							if !r.Kimi.TokenVault.Cache.Redis.CloudAuthentication.Aws.AccessKeyID.IsUnknown() && !r.Kimi.TokenVault.Cache.Redis.CloudAuthentication.Aws.AccessKeyID.IsNull() {
-								*accessKeyId14 = r.Kimi.TokenVault.Cache.Redis.CloudAuthentication.Aws.AccessKeyID.ValueString()
-							} else {
-								accessKeyId14 = nil
-							}
-							assumeRoleArn14 := new(string)
-							if !r.Kimi.TokenVault.Cache.Redis.CloudAuthentication.Aws.AssumeRoleArn.IsUnknown() && !r.Kimi.TokenVault.Cache.Redis.CloudAuthentication.Aws.AssumeRoleArn.IsNull() {
-								*assumeRoleArn14 = r.Kimi.TokenVault.Cache.Redis.CloudAuthentication.Aws.AssumeRoleArn.ValueString()
-							} else {
-								assumeRoleArn14 = nil
-							}
-							cacheName12 := new(string)
-							if !r.Kimi.TokenVault.Cache.Redis.CloudAuthentication.Aws.CacheName.IsUnknown() && !r.Kimi.TokenVault.Cache.Redis.CloudAuthentication.Aws.CacheName.IsNull() {
-								*cacheName12 = r.Kimi.TokenVault.Cache.Redis.CloudAuthentication.Aws.CacheName.ValueString()
-							} else {
-								cacheName12 = nil
-							}
-							isServerless12 := new(bool)
-							if !r.Kimi.TokenVault.Cache.Redis.CloudAuthentication.Aws.IsServerless.IsUnknown() && !r.Kimi.TokenVault.Cache.Redis.CloudAuthentication.Aws.IsServerless.IsNull() {
-								*isServerless12 = r.Kimi.TokenVault.Cache.Redis.CloudAuthentication.Aws.IsServerless.ValueBool()
-							} else {
-								isServerless12 = nil
-							}
-							region13 := new(string)
-							if !r.Kimi.TokenVault.Cache.Redis.CloudAuthentication.Aws.Region.IsUnknown() && !r.Kimi.TokenVault.Cache.Redis.CloudAuthentication.Aws.Region.IsNull() {
-								*region13 = r.Kimi.TokenVault.Cache.Redis.CloudAuthentication.Aws.Region.ValueString()
-							} else {
-								region13 = nil
-							}
-							roleSessionName14 := new(string)
-							if !r.Kimi.TokenVault.Cache.Redis.CloudAuthentication.Aws.RoleSessionName.IsUnknown() && !r.Kimi.TokenVault.Cache.Redis.CloudAuthentication.Aws.RoleSessionName.IsNull() {
-								*roleSessionName14 = r.Kimi.TokenVault.Cache.Redis.CloudAuthentication.Aws.RoleSessionName.ValueString()
-							} else {
-								roleSessionName14 = nil
-							}
-							secretAccessKey14 := new(string)
-							if !r.Kimi.TokenVault.Cache.Redis.CloudAuthentication.Aws.SecretAccessKey.IsUnknown() && !r.Kimi.TokenVault.Cache.Redis.CloudAuthentication.Aws.SecretAccessKey.IsNull() {
-								*secretAccessKey14 = r.Kimi.TokenVault.Cache.Redis.CloudAuthentication.Aws.SecretAccessKey.ValueString()
-							} else {
-								secretAccessKey14 = nil
-							}
-							aiGatewayRedisAWSAuthentication12 = &shared.AIGatewayRedisAWSAuthentication{
-								AccessKeyID:     accessKeyId14,
-								AssumeRoleArn:   assumeRoleArn14,
-								CacheName:       cacheName12,
-								IsServerless:    isServerless12,
-								Region:          region13,
-								RoleSessionName: roleSessionName14,
-								SecretAccessKey: secretAccessKey14,
-							}
-						}
-						if aiGatewayRedisAWSAuthentication12 != nil {
-							cloudAuthentication12 = &shared.CloudAuthentication{
-								AIGatewayRedisAWSAuthentication: aiGatewayRedisAWSAuthentication12,
-							}
-						}
-						var aiGatewayRedisAzureAuthentication12 *shared.AIGatewayRedisAzureAuthentication
-						if r.Kimi.TokenVault.Cache.Redis.CloudAuthentication.Azure != nil {
-							clientId13 := new(string)
-							if !r.Kimi.TokenVault.Cache.Redis.CloudAuthentication.Azure.ClientID.IsUnknown() && !r.Kimi.TokenVault.Cache.Redis.CloudAuthentication.Azure.ClientID.IsNull() {
-								*clientId13 = r.Kimi.TokenVault.Cache.Redis.CloudAuthentication.Azure.ClientID.ValueString()
-							} else {
-								clientId13 = nil
-							}
-							clientSecret13 := new(string)
-							if !r.Kimi.TokenVault.Cache.Redis.CloudAuthentication.Azure.ClientSecret.IsUnknown() && !r.Kimi.TokenVault.Cache.Redis.CloudAuthentication.Azure.ClientSecret.IsNull() {
-								*clientSecret13 = r.Kimi.TokenVault.Cache.Redis.CloudAuthentication.Azure.ClientSecret.ValueString()
-							} else {
-								clientSecret13 = nil
-							}
-							tenantId13 := new(string)
-							if !r.Kimi.TokenVault.Cache.Redis.CloudAuthentication.Azure.TenantID.IsUnknown() && !r.Kimi.TokenVault.Cache.Redis.CloudAuthentication.Azure.TenantID.IsNull() {
-								*tenantId13 = r.Kimi.TokenVault.Cache.Redis.CloudAuthentication.Azure.TenantID.ValueString()
-							} else {
-								tenantId13 = nil
-							}
-							aiGatewayRedisAzureAuthentication12 = &shared.AIGatewayRedisAzureAuthentication{
-								ClientID:     clientId13,
-								ClientSecret: clientSecret13,
-								TenantID:     tenantId13,
-							}
-						}
-						if aiGatewayRedisAzureAuthentication12 != nil {
-							cloudAuthentication12 = &shared.CloudAuthentication{
-								AIGatewayRedisAzureAuthentication: aiGatewayRedisAzureAuthentication12,
-							}
-						}
-						var aiGatewayRedisGCPAuthentication12 *shared.AIGatewayRedisGCPAuthentication
-						if r.Kimi.TokenVault.Cache.Redis.CloudAuthentication.Gcp != nil {
-							serviceAccountJson13 := new(string)
-							if !r.Kimi.TokenVault.Cache.Redis.CloudAuthentication.Gcp.ServiceAccountJSON.IsUnknown() && !r.Kimi.TokenVault.Cache.Redis.CloudAuthentication.Gcp.ServiceAccountJSON.IsNull() {
-								*serviceAccountJson13 = r.Kimi.TokenVault.Cache.Redis.CloudAuthentication.Gcp.ServiceAccountJSON.ValueString()
-							} else {
-								serviceAccountJson13 = nil
-							}
-							aiGatewayRedisGCPAuthentication12 = &shared.AIGatewayRedisGCPAuthentication{
-								ServiceAccountJSON: serviceAccountJson13,
-							}
-						}
-						if aiGatewayRedisGCPAuthentication12 != nil {
-							cloudAuthentication12 = &shared.CloudAuthentication{
-								AIGatewayRedisGCPAuthentication: aiGatewayRedisGCPAuthentication12,
-							}
-						}
-					}
 					var cluster12 *shared.Cluster
 					if r.Kimi.TokenVault.Cache.Redis.Cluster != nil {
 						maxRedirections12 := new(int64)
@@ -13438,8 +13328,117 @@ func (r *AIGatewayModelProviderResourceModel) ToSharedCreateAIGatewayModelProvid
 					} else {
 						username25 = nil
 					}
+					var cloudAuthentication12 *shared.AIGatewayRedisCloudAuthentication
+					if r.Kimi.TokenVault.Cache.Redis.CloudAuthentication != nil {
+						var aiGatewayRedisAWSAuthentication12 *shared.AIGatewayRedisAWSAuthentication
+						if r.Kimi.TokenVault.Cache.Redis.CloudAuthentication.Aws != nil {
+							accessKeyId14 := new(string)
+							if !r.Kimi.TokenVault.Cache.Redis.CloudAuthentication.Aws.AccessKeyID.IsUnknown() && !r.Kimi.TokenVault.Cache.Redis.CloudAuthentication.Aws.AccessKeyID.IsNull() {
+								*accessKeyId14 = r.Kimi.TokenVault.Cache.Redis.CloudAuthentication.Aws.AccessKeyID.ValueString()
+							} else {
+								accessKeyId14 = nil
+							}
+							assumeRoleArn14 := new(string)
+							if !r.Kimi.TokenVault.Cache.Redis.CloudAuthentication.Aws.AssumeRoleArn.IsUnknown() && !r.Kimi.TokenVault.Cache.Redis.CloudAuthentication.Aws.AssumeRoleArn.IsNull() {
+								*assumeRoleArn14 = r.Kimi.TokenVault.Cache.Redis.CloudAuthentication.Aws.AssumeRoleArn.ValueString()
+							} else {
+								assumeRoleArn14 = nil
+							}
+							cacheName12 := new(string)
+							if !r.Kimi.TokenVault.Cache.Redis.CloudAuthentication.Aws.CacheName.IsUnknown() && !r.Kimi.TokenVault.Cache.Redis.CloudAuthentication.Aws.CacheName.IsNull() {
+								*cacheName12 = r.Kimi.TokenVault.Cache.Redis.CloudAuthentication.Aws.CacheName.ValueString()
+							} else {
+								cacheName12 = nil
+							}
+							isServerless12 := new(bool)
+							if !r.Kimi.TokenVault.Cache.Redis.CloudAuthentication.Aws.IsServerless.IsUnknown() && !r.Kimi.TokenVault.Cache.Redis.CloudAuthentication.Aws.IsServerless.IsNull() {
+								*isServerless12 = r.Kimi.TokenVault.Cache.Redis.CloudAuthentication.Aws.IsServerless.ValueBool()
+							} else {
+								isServerless12 = nil
+							}
+							region13 := new(string)
+							if !r.Kimi.TokenVault.Cache.Redis.CloudAuthentication.Aws.Region.IsUnknown() && !r.Kimi.TokenVault.Cache.Redis.CloudAuthentication.Aws.Region.IsNull() {
+								*region13 = r.Kimi.TokenVault.Cache.Redis.CloudAuthentication.Aws.Region.ValueString()
+							} else {
+								region13 = nil
+							}
+							roleSessionName14 := new(string)
+							if !r.Kimi.TokenVault.Cache.Redis.CloudAuthentication.Aws.RoleSessionName.IsUnknown() && !r.Kimi.TokenVault.Cache.Redis.CloudAuthentication.Aws.RoleSessionName.IsNull() {
+								*roleSessionName14 = r.Kimi.TokenVault.Cache.Redis.CloudAuthentication.Aws.RoleSessionName.ValueString()
+							} else {
+								roleSessionName14 = nil
+							}
+							secretAccessKey14 := new(string)
+							if !r.Kimi.TokenVault.Cache.Redis.CloudAuthentication.Aws.SecretAccessKey.IsUnknown() && !r.Kimi.TokenVault.Cache.Redis.CloudAuthentication.Aws.SecretAccessKey.IsNull() {
+								*secretAccessKey14 = r.Kimi.TokenVault.Cache.Redis.CloudAuthentication.Aws.SecretAccessKey.ValueString()
+							} else {
+								secretAccessKey14 = nil
+							}
+							aiGatewayRedisAWSAuthentication12 = &shared.AIGatewayRedisAWSAuthentication{
+								AccessKeyID:     accessKeyId14,
+								AssumeRoleArn:   assumeRoleArn14,
+								CacheName:       cacheName12,
+								IsServerless:    isServerless12,
+								Region:          region13,
+								RoleSessionName: roleSessionName14,
+								SecretAccessKey: secretAccessKey14,
+							}
+						}
+						if aiGatewayRedisAWSAuthentication12 != nil {
+							cloudAuthentication12 = &shared.AIGatewayRedisCloudAuthentication{
+								AIGatewayRedisAWSAuthentication: aiGatewayRedisAWSAuthentication12,
+							}
+						}
+						var aiGatewayRedisAzureAuthentication12 *shared.AIGatewayRedisAzureAuthentication
+						if r.Kimi.TokenVault.Cache.Redis.CloudAuthentication.Azure != nil {
+							clientId13 := new(string)
+							if !r.Kimi.TokenVault.Cache.Redis.CloudAuthentication.Azure.ClientID.IsUnknown() && !r.Kimi.TokenVault.Cache.Redis.CloudAuthentication.Azure.ClientID.IsNull() {
+								*clientId13 = r.Kimi.TokenVault.Cache.Redis.CloudAuthentication.Azure.ClientID.ValueString()
+							} else {
+								clientId13 = nil
+							}
+							clientSecret13 := new(string)
+							if !r.Kimi.TokenVault.Cache.Redis.CloudAuthentication.Azure.ClientSecret.IsUnknown() && !r.Kimi.TokenVault.Cache.Redis.CloudAuthentication.Azure.ClientSecret.IsNull() {
+								*clientSecret13 = r.Kimi.TokenVault.Cache.Redis.CloudAuthentication.Azure.ClientSecret.ValueString()
+							} else {
+								clientSecret13 = nil
+							}
+							tenantId13 := new(string)
+							if !r.Kimi.TokenVault.Cache.Redis.CloudAuthentication.Azure.TenantID.IsUnknown() && !r.Kimi.TokenVault.Cache.Redis.CloudAuthentication.Azure.TenantID.IsNull() {
+								*tenantId13 = r.Kimi.TokenVault.Cache.Redis.CloudAuthentication.Azure.TenantID.ValueString()
+							} else {
+								tenantId13 = nil
+							}
+							aiGatewayRedisAzureAuthentication12 = &shared.AIGatewayRedisAzureAuthentication{
+								ClientID:     clientId13,
+								ClientSecret: clientSecret13,
+								TenantID:     tenantId13,
+							}
+						}
+						if aiGatewayRedisAzureAuthentication12 != nil {
+							cloudAuthentication12 = &shared.AIGatewayRedisCloudAuthentication{
+								AIGatewayRedisAzureAuthentication: aiGatewayRedisAzureAuthentication12,
+							}
+						}
+						var aiGatewayRedisGCPAuthentication12 *shared.AIGatewayRedisGCPAuthentication
+						if r.Kimi.TokenVault.Cache.Redis.CloudAuthentication.Gcp != nil {
+							serviceAccountJson13 := new(string)
+							if !r.Kimi.TokenVault.Cache.Redis.CloudAuthentication.Gcp.ServiceAccountJSON.IsUnknown() && !r.Kimi.TokenVault.Cache.Redis.CloudAuthentication.Gcp.ServiceAccountJSON.IsNull() {
+								*serviceAccountJson13 = r.Kimi.TokenVault.Cache.Redis.CloudAuthentication.Gcp.ServiceAccountJSON.ValueString()
+							} else {
+								serviceAccountJson13 = nil
+							}
+							aiGatewayRedisGCPAuthentication12 = &shared.AIGatewayRedisGCPAuthentication{
+								ServiceAccountJSON: serviceAccountJson13,
+							}
+						}
+						if aiGatewayRedisGCPAuthentication12 != nil {
+							cloudAuthentication12 = &shared.AIGatewayRedisCloudAuthentication{
+								AIGatewayRedisGCPAuthentication: aiGatewayRedisGCPAuthentication12,
+							}
+						}
+					}
 					redis12 = &shared.AIGatewayRedisCloudConfiguration{
-						CloudAuthentication: cloudAuthentication12,
 						Cluster:             cluster12,
 						ConnectTimeout:      connectTimeout12,
 						ConnectionIsProxied: connectionIsProxied12,
@@ -13455,6 +13454,7 @@ func (r *AIGatewayModelProviderResourceModel) ToSharedCreateAIGatewayModelProvid
 						Ssl:                 ssl12,
 						SslVerify:           sslVerify12,
 						Username:            username25,
+						CloudAuthentication: cloudAuthentication12,
 					}
 				}
 				cache12 = &shared.Cache{
@@ -13632,116 +13632,6 @@ func (r *AIGatewayModelProviderResourceModel) ToSharedCreateAIGatewayModelProvid
 			if r.Llama2.TokenVault.Cache != nil {
 				var redis13 *shared.AIGatewayRedisCloudConfiguration
 				if r.Llama2.TokenVault.Cache.Redis != nil {
-					var cloudAuthentication13 *shared.CloudAuthentication
-					if r.Llama2.TokenVault.Cache.Redis.CloudAuthentication != nil {
-						var aiGatewayRedisAWSAuthentication13 *shared.AIGatewayRedisAWSAuthentication
-						if r.Llama2.TokenVault.Cache.Redis.CloudAuthentication.Aws != nil {
-							accessKeyId15 := new(string)
-							if !r.Llama2.TokenVault.Cache.Redis.CloudAuthentication.Aws.AccessKeyID.IsUnknown() && !r.Llama2.TokenVault.Cache.Redis.CloudAuthentication.Aws.AccessKeyID.IsNull() {
-								*accessKeyId15 = r.Llama2.TokenVault.Cache.Redis.CloudAuthentication.Aws.AccessKeyID.ValueString()
-							} else {
-								accessKeyId15 = nil
-							}
-							assumeRoleArn15 := new(string)
-							if !r.Llama2.TokenVault.Cache.Redis.CloudAuthentication.Aws.AssumeRoleArn.IsUnknown() && !r.Llama2.TokenVault.Cache.Redis.CloudAuthentication.Aws.AssumeRoleArn.IsNull() {
-								*assumeRoleArn15 = r.Llama2.TokenVault.Cache.Redis.CloudAuthentication.Aws.AssumeRoleArn.ValueString()
-							} else {
-								assumeRoleArn15 = nil
-							}
-							cacheName13 := new(string)
-							if !r.Llama2.TokenVault.Cache.Redis.CloudAuthentication.Aws.CacheName.IsUnknown() && !r.Llama2.TokenVault.Cache.Redis.CloudAuthentication.Aws.CacheName.IsNull() {
-								*cacheName13 = r.Llama2.TokenVault.Cache.Redis.CloudAuthentication.Aws.CacheName.ValueString()
-							} else {
-								cacheName13 = nil
-							}
-							isServerless13 := new(bool)
-							if !r.Llama2.TokenVault.Cache.Redis.CloudAuthentication.Aws.IsServerless.IsUnknown() && !r.Llama2.TokenVault.Cache.Redis.CloudAuthentication.Aws.IsServerless.IsNull() {
-								*isServerless13 = r.Llama2.TokenVault.Cache.Redis.CloudAuthentication.Aws.IsServerless.ValueBool()
-							} else {
-								isServerless13 = nil
-							}
-							region14 := new(string)
-							if !r.Llama2.TokenVault.Cache.Redis.CloudAuthentication.Aws.Region.IsUnknown() && !r.Llama2.TokenVault.Cache.Redis.CloudAuthentication.Aws.Region.IsNull() {
-								*region14 = r.Llama2.TokenVault.Cache.Redis.CloudAuthentication.Aws.Region.ValueString()
-							} else {
-								region14 = nil
-							}
-							roleSessionName15 := new(string)
-							if !r.Llama2.TokenVault.Cache.Redis.CloudAuthentication.Aws.RoleSessionName.IsUnknown() && !r.Llama2.TokenVault.Cache.Redis.CloudAuthentication.Aws.RoleSessionName.IsNull() {
-								*roleSessionName15 = r.Llama2.TokenVault.Cache.Redis.CloudAuthentication.Aws.RoleSessionName.ValueString()
-							} else {
-								roleSessionName15 = nil
-							}
-							secretAccessKey15 := new(string)
-							if !r.Llama2.TokenVault.Cache.Redis.CloudAuthentication.Aws.SecretAccessKey.IsUnknown() && !r.Llama2.TokenVault.Cache.Redis.CloudAuthentication.Aws.SecretAccessKey.IsNull() {
-								*secretAccessKey15 = r.Llama2.TokenVault.Cache.Redis.CloudAuthentication.Aws.SecretAccessKey.ValueString()
-							} else {
-								secretAccessKey15 = nil
-							}
-							aiGatewayRedisAWSAuthentication13 = &shared.AIGatewayRedisAWSAuthentication{
-								AccessKeyID:     accessKeyId15,
-								AssumeRoleArn:   assumeRoleArn15,
-								CacheName:       cacheName13,
-								IsServerless:    isServerless13,
-								Region:          region14,
-								RoleSessionName: roleSessionName15,
-								SecretAccessKey: secretAccessKey15,
-							}
-						}
-						if aiGatewayRedisAWSAuthentication13 != nil {
-							cloudAuthentication13 = &shared.CloudAuthentication{
-								AIGatewayRedisAWSAuthentication: aiGatewayRedisAWSAuthentication13,
-							}
-						}
-						var aiGatewayRedisAzureAuthentication13 *shared.AIGatewayRedisAzureAuthentication
-						if r.Llama2.TokenVault.Cache.Redis.CloudAuthentication.Azure != nil {
-							clientId14 := new(string)
-							if !r.Llama2.TokenVault.Cache.Redis.CloudAuthentication.Azure.ClientID.IsUnknown() && !r.Llama2.TokenVault.Cache.Redis.CloudAuthentication.Azure.ClientID.IsNull() {
-								*clientId14 = r.Llama2.TokenVault.Cache.Redis.CloudAuthentication.Azure.ClientID.ValueString()
-							} else {
-								clientId14 = nil
-							}
-							clientSecret14 := new(string)
-							if !r.Llama2.TokenVault.Cache.Redis.CloudAuthentication.Azure.ClientSecret.IsUnknown() && !r.Llama2.TokenVault.Cache.Redis.CloudAuthentication.Azure.ClientSecret.IsNull() {
-								*clientSecret14 = r.Llama2.TokenVault.Cache.Redis.CloudAuthentication.Azure.ClientSecret.ValueString()
-							} else {
-								clientSecret14 = nil
-							}
-							tenantId14 := new(string)
-							if !r.Llama2.TokenVault.Cache.Redis.CloudAuthentication.Azure.TenantID.IsUnknown() && !r.Llama2.TokenVault.Cache.Redis.CloudAuthentication.Azure.TenantID.IsNull() {
-								*tenantId14 = r.Llama2.TokenVault.Cache.Redis.CloudAuthentication.Azure.TenantID.ValueString()
-							} else {
-								tenantId14 = nil
-							}
-							aiGatewayRedisAzureAuthentication13 = &shared.AIGatewayRedisAzureAuthentication{
-								ClientID:     clientId14,
-								ClientSecret: clientSecret14,
-								TenantID:     tenantId14,
-							}
-						}
-						if aiGatewayRedisAzureAuthentication13 != nil {
-							cloudAuthentication13 = &shared.CloudAuthentication{
-								AIGatewayRedisAzureAuthentication: aiGatewayRedisAzureAuthentication13,
-							}
-						}
-						var aiGatewayRedisGCPAuthentication13 *shared.AIGatewayRedisGCPAuthentication
-						if r.Llama2.TokenVault.Cache.Redis.CloudAuthentication.Gcp != nil {
-							serviceAccountJson14 := new(string)
-							if !r.Llama2.TokenVault.Cache.Redis.CloudAuthentication.Gcp.ServiceAccountJSON.IsUnknown() && !r.Llama2.TokenVault.Cache.Redis.CloudAuthentication.Gcp.ServiceAccountJSON.IsNull() {
-								*serviceAccountJson14 = r.Llama2.TokenVault.Cache.Redis.CloudAuthentication.Gcp.ServiceAccountJSON.ValueString()
-							} else {
-								serviceAccountJson14 = nil
-							}
-							aiGatewayRedisGCPAuthentication13 = &shared.AIGatewayRedisGCPAuthentication{
-								ServiceAccountJSON: serviceAccountJson14,
-							}
-						}
-						if aiGatewayRedisGCPAuthentication13 != nil {
-							cloudAuthentication13 = &shared.CloudAuthentication{
-								AIGatewayRedisGCPAuthentication: aiGatewayRedisGCPAuthentication13,
-							}
-						}
-					}
 					var cluster13 *shared.Cluster
 					if r.Llama2.TokenVault.Cache.Redis.Cluster != nil {
 						maxRedirections13 := new(int64)
@@ -13924,8 +13814,117 @@ func (r *AIGatewayModelProviderResourceModel) ToSharedCreateAIGatewayModelProvid
 					} else {
 						username27 = nil
 					}
+					var cloudAuthentication13 *shared.AIGatewayRedisCloudAuthentication
+					if r.Llama2.TokenVault.Cache.Redis.CloudAuthentication != nil {
+						var aiGatewayRedisAWSAuthentication13 *shared.AIGatewayRedisAWSAuthentication
+						if r.Llama2.TokenVault.Cache.Redis.CloudAuthentication.Aws != nil {
+							accessKeyId15 := new(string)
+							if !r.Llama2.TokenVault.Cache.Redis.CloudAuthentication.Aws.AccessKeyID.IsUnknown() && !r.Llama2.TokenVault.Cache.Redis.CloudAuthentication.Aws.AccessKeyID.IsNull() {
+								*accessKeyId15 = r.Llama2.TokenVault.Cache.Redis.CloudAuthentication.Aws.AccessKeyID.ValueString()
+							} else {
+								accessKeyId15 = nil
+							}
+							assumeRoleArn15 := new(string)
+							if !r.Llama2.TokenVault.Cache.Redis.CloudAuthentication.Aws.AssumeRoleArn.IsUnknown() && !r.Llama2.TokenVault.Cache.Redis.CloudAuthentication.Aws.AssumeRoleArn.IsNull() {
+								*assumeRoleArn15 = r.Llama2.TokenVault.Cache.Redis.CloudAuthentication.Aws.AssumeRoleArn.ValueString()
+							} else {
+								assumeRoleArn15 = nil
+							}
+							cacheName13 := new(string)
+							if !r.Llama2.TokenVault.Cache.Redis.CloudAuthentication.Aws.CacheName.IsUnknown() && !r.Llama2.TokenVault.Cache.Redis.CloudAuthentication.Aws.CacheName.IsNull() {
+								*cacheName13 = r.Llama2.TokenVault.Cache.Redis.CloudAuthentication.Aws.CacheName.ValueString()
+							} else {
+								cacheName13 = nil
+							}
+							isServerless13 := new(bool)
+							if !r.Llama2.TokenVault.Cache.Redis.CloudAuthentication.Aws.IsServerless.IsUnknown() && !r.Llama2.TokenVault.Cache.Redis.CloudAuthentication.Aws.IsServerless.IsNull() {
+								*isServerless13 = r.Llama2.TokenVault.Cache.Redis.CloudAuthentication.Aws.IsServerless.ValueBool()
+							} else {
+								isServerless13 = nil
+							}
+							region14 := new(string)
+							if !r.Llama2.TokenVault.Cache.Redis.CloudAuthentication.Aws.Region.IsUnknown() && !r.Llama2.TokenVault.Cache.Redis.CloudAuthentication.Aws.Region.IsNull() {
+								*region14 = r.Llama2.TokenVault.Cache.Redis.CloudAuthentication.Aws.Region.ValueString()
+							} else {
+								region14 = nil
+							}
+							roleSessionName15 := new(string)
+							if !r.Llama2.TokenVault.Cache.Redis.CloudAuthentication.Aws.RoleSessionName.IsUnknown() && !r.Llama2.TokenVault.Cache.Redis.CloudAuthentication.Aws.RoleSessionName.IsNull() {
+								*roleSessionName15 = r.Llama2.TokenVault.Cache.Redis.CloudAuthentication.Aws.RoleSessionName.ValueString()
+							} else {
+								roleSessionName15 = nil
+							}
+							secretAccessKey15 := new(string)
+							if !r.Llama2.TokenVault.Cache.Redis.CloudAuthentication.Aws.SecretAccessKey.IsUnknown() && !r.Llama2.TokenVault.Cache.Redis.CloudAuthentication.Aws.SecretAccessKey.IsNull() {
+								*secretAccessKey15 = r.Llama2.TokenVault.Cache.Redis.CloudAuthentication.Aws.SecretAccessKey.ValueString()
+							} else {
+								secretAccessKey15 = nil
+							}
+							aiGatewayRedisAWSAuthentication13 = &shared.AIGatewayRedisAWSAuthentication{
+								AccessKeyID:     accessKeyId15,
+								AssumeRoleArn:   assumeRoleArn15,
+								CacheName:       cacheName13,
+								IsServerless:    isServerless13,
+								Region:          region14,
+								RoleSessionName: roleSessionName15,
+								SecretAccessKey: secretAccessKey15,
+							}
+						}
+						if aiGatewayRedisAWSAuthentication13 != nil {
+							cloudAuthentication13 = &shared.AIGatewayRedisCloudAuthentication{
+								AIGatewayRedisAWSAuthentication: aiGatewayRedisAWSAuthentication13,
+							}
+						}
+						var aiGatewayRedisAzureAuthentication13 *shared.AIGatewayRedisAzureAuthentication
+						if r.Llama2.TokenVault.Cache.Redis.CloudAuthentication.Azure != nil {
+							clientId14 := new(string)
+							if !r.Llama2.TokenVault.Cache.Redis.CloudAuthentication.Azure.ClientID.IsUnknown() && !r.Llama2.TokenVault.Cache.Redis.CloudAuthentication.Azure.ClientID.IsNull() {
+								*clientId14 = r.Llama2.TokenVault.Cache.Redis.CloudAuthentication.Azure.ClientID.ValueString()
+							} else {
+								clientId14 = nil
+							}
+							clientSecret14 := new(string)
+							if !r.Llama2.TokenVault.Cache.Redis.CloudAuthentication.Azure.ClientSecret.IsUnknown() && !r.Llama2.TokenVault.Cache.Redis.CloudAuthentication.Azure.ClientSecret.IsNull() {
+								*clientSecret14 = r.Llama2.TokenVault.Cache.Redis.CloudAuthentication.Azure.ClientSecret.ValueString()
+							} else {
+								clientSecret14 = nil
+							}
+							tenantId14 := new(string)
+							if !r.Llama2.TokenVault.Cache.Redis.CloudAuthentication.Azure.TenantID.IsUnknown() && !r.Llama2.TokenVault.Cache.Redis.CloudAuthentication.Azure.TenantID.IsNull() {
+								*tenantId14 = r.Llama2.TokenVault.Cache.Redis.CloudAuthentication.Azure.TenantID.ValueString()
+							} else {
+								tenantId14 = nil
+							}
+							aiGatewayRedisAzureAuthentication13 = &shared.AIGatewayRedisAzureAuthentication{
+								ClientID:     clientId14,
+								ClientSecret: clientSecret14,
+								TenantID:     tenantId14,
+							}
+						}
+						if aiGatewayRedisAzureAuthentication13 != nil {
+							cloudAuthentication13 = &shared.AIGatewayRedisCloudAuthentication{
+								AIGatewayRedisAzureAuthentication: aiGatewayRedisAzureAuthentication13,
+							}
+						}
+						var aiGatewayRedisGCPAuthentication13 *shared.AIGatewayRedisGCPAuthentication
+						if r.Llama2.TokenVault.Cache.Redis.CloudAuthentication.Gcp != nil {
+							serviceAccountJson14 := new(string)
+							if !r.Llama2.TokenVault.Cache.Redis.CloudAuthentication.Gcp.ServiceAccountJSON.IsUnknown() && !r.Llama2.TokenVault.Cache.Redis.CloudAuthentication.Gcp.ServiceAccountJSON.IsNull() {
+								*serviceAccountJson14 = r.Llama2.TokenVault.Cache.Redis.CloudAuthentication.Gcp.ServiceAccountJSON.ValueString()
+							} else {
+								serviceAccountJson14 = nil
+							}
+							aiGatewayRedisGCPAuthentication13 = &shared.AIGatewayRedisGCPAuthentication{
+								ServiceAccountJSON: serviceAccountJson14,
+							}
+						}
+						if aiGatewayRedisGCPAuthentication13 != nil {
+							cloudAuthentication13 = &shared.AIGatewayRedisCloudAuthentication{
+								AIGatewayRedisGCPAuthentication: aiGatewayRedisGCPAuthentication13,
+							}
+						}
+					}
 					redis13 = &shared.AIGatewayRedisCloudConfiguration{
-						CloudAuthentication: cloudAuthentication13,
 						Cluster:             cluster13,
 						ConnectTimeout:      connectTimeout13,
 						ConnectionIsProxied: connectionIsProxied13,
@@ -13941,6 +13940,7 @@ func (r *AIGatewayModelProviderResourceModel) ToSharedCreateAIGatewayModelProvid
 						Ssl:                 ssl13,
 						SslVerify:           sslVerify13,
 						Username:            username27,
+						CloudAuthentication: cloudAuthentication13,
 					}
 				}
 				cache13 = &shared.Cache{
@@ -14118,116 +14118,6 @@ func (r *AIGatewayModelProviderResourceModel) ToSharedCreateAIGatewayModelProvid
 			if r.Meta.TokenVault.Cache != nil {
 				var redis14 *shared.AIGatewayRedisCloudConfiguration
 				if r.Meta.TokenVault.Cache.Redis != nil {
-					var cloudAuthentication14 *shared.CloudAuthentication
-					if r.Meta.TokenVault.Cache.Redis.CloudAuthentication != nil {
-						var aiGatewayRedisAWSAuthentication14 *shared.AIGatewayRedisAWSAuthentication
-						if r.Meta.TokenVault.Cache.Redis.CloudAuthentication.Aws != nil {
-							accessKeyId16 := new(string)
-							if !r.Meta.TokenVault.Cache.Redis.CloudAuthentication.Aws.AccessKeyID.IsUnknown() && !r.Meta.TokenVault.Cache.Redis.CloudAuthentication.Aws.AccessKeyID.IsNull() {
-								*accessKeyId16 = r.Meta.TokenVault.Cache.Redis.CloudAuthentication.Aws.AccessKeyID.ValueString()
-							} else {
-								accessKeyId16 = nil
-							}
-							assumeRoleArn16 := new(string)
-							if !r.Meta.TokenVault.Cache.Redis.CloudAuthentication.Aws.AssumeRoleArn.IsUnknown() && !r.Meta.TokenVault.Cache.Redis.CloudAuthentication.Aws.AssumeRoleArn.IsNull() {
-								*assumeRoleArn16 = r.Meta.TokenVault.Cache.Redis.CloudAuthentication.Aws.AssumeRoleArn.ValueString()
-							} else {
-								assumeRoleArn16 = nil
-							}
-							cacheName14 := new(string)
-							if !r.Meta.TokenVault.Cache.Redis.CloudAuthentication.Aws.CacheName.IsUnknown() && !r.Meta.TokenVault.Cache.Redis.CloudAuthentication.Aws.CacheName.IsNull() {
-								*cacheName14 = r.Meta.TokenVault.Cache.Redis.CloudAuthentication.Aws.CacheName.ValueString()
-							} else {
-								cacheName14 = nil
-							}
-							isServerless14 := new(bool)
-							if !r.Meta.TokenVault.Cache.Redis.CloudAuthentication.Aws.IsServerless.IsUnknown() && !r.Meta.TokenVault.Cache.Redis.CloudAuthentication.Aws.IsServerless.IsNull() {
-								*isServerless14 = r.Meta.TokenVault.Cache.Redis.CloudAuthentication.Aws.IsServerless.ValueBool()
-							} else {
-								isServerless14 = nil
-							}
-							region15 := new(string)
-							if !r.Meta.TokenVault.Cache.Redis.CloudAuthentication.Aws.Region.IsUnknown() && !r.Meta.TokenVault.Cache.Redis.CloudAuthentication.Aws.Region.IsNull() {
-								*region15 = r.Meta.TokenVault.Cache.Redis.CloudAuthentication.Aws.Region.ValueString()
-							} else {
-								region15 = nil
-							}
-							roleSessionName16 := new(string)
-							if !r.Meta.TokenVault.Cache.Redis.CloudAuthentication.Aws.RoleSessionName.IsUnknown() && !r.Meta.TokenVault.Cache.Redis.CloudAuthentication.Aws.RoleSessionName.IsNull() {
-								*roleSessionName16 = r.Meta.TokenVault.Cache.Redis.CloudAuthentication.Aws.RoleSessionName.ValueString()
-							} else {
-								roleSessionName16 = nil
-							}
-							secretAccessKey16 := new(string)
-							if !r.Meta.TokenVault.Cache.Redis.CloudAuthentication.Aws.SecretAccessKey.IsUnknown() && !r.Meta.TokenVault.Cache.Redis.CloudAuthentication.Aws.SecretAccessKey.IsNull() {
-								*secretAccessKey16 = r.Meta.TokenVault.Cache.Redis.CloudAuthentication.Aws.SecretAccessKey.ValueString()
-							} else {
-								secretAccessKey16 = nil
-							}
-							aiGatewayRedisAWSAuthentication14 = &shared.AIGatewayRedisAWSAuthentication{
-								AccessKeyID:     accessKeyId16,
-								AssumeRoleArn:   assumeRoleArn16,
-								CacheName:       cacheName14,
-								IsServerless:    isServerless14,
-								Region:          region15,
-								RoleSessionName: roleSessionName16,
-								SecretAccessKey: secretAccessKey16,
-							}
-						}
-						if aiGatewayRedisAWSAuthentication14 != nil {
-							cloudAuthentication14 = &shared.CloudAuthentication{
-								AIGatewayRedisAWSAuthentication: aiGatewayRedisAWSAuthentication14,
-							}
-						}
-						var aiGatewayRedisAzureAuthentication14 *shared.AIGatewayRedisAzureAuthentication
-						if r.Meta.TokenVault.Cache.Redis.CloudAuthentication.Azure != nil {
-							clientId15 := new(string)
-							if !r.Meta.TokenVault.Cache.Redis.CloudAuthentication.Azure.ClientID.IsUnknown() && !r.Meta.TokenVault.Cache.Redis.CloudAuthentication.Azure.ClientID.IsNull() {
-								*clientId15 = r.Meta.TokenVault.Cache.Redis.CloudAuthentication.Azure.ClientID.ValueString()
-							} else {
-								clientId15 = nil
-							}
-							clientSecret15 := new(string)
-							if !r.Meta.TokenVault.Cache.Redis.CloudAuthentication.Azure.ClientSecret.IsUnknown() && !r.Meta.TokenVault.Cache.Redis.CloudAuthentication.Azure.ClientSecret.IsNull() {
-								*clientSecret15 = r.Meta.TokenVault.Cache.Redis.CloudAuthentication.Azure.ClientSecret.ValueString()
-							} else {
-								clientSecret15 = nil
-							}
-							tenantId15 := new(string)
-							if !r.Meta.TokenVault.Cache.Redis.CloudAuthentication.Azure.TenantID.IsUnknown() && !r.Meta.TokenVault.Cache.Redis.CloudAuthentication.Azure.TenantID.IsNull() {
-								*tenantId15 = r.Meta.TokenVault.Cache.Redis.CloudAuthentication.Azure.TenantID.ValueString()
-							} else {
-								tenantId15 = nil
-							}
-							aiGatewayRedisAzureAuthentication14 = &shared.AIGatewayRedisAzureAuthentication{
-								ClientID:     clientId15,
-								ClientSecret: clientSecret15,
-								TenantID:     tenantId15,
-							}
-						}
-						if aiGatewayRedisAzureAuthentication14 != nil {
-							cloudAuthentication14 = &shared.CloudAuthentication{
-								AIGatewayRedisAzureAuthentication: aiGatewayRedisAzureAuthentication14,
-							}
-						}
-						var aiGatewayRedisGCPAuthentication14 *shared.AIGatewayRedisGCPAuthentication
-						if r.Meta.TokenVault.Cache.Redis.CloudAuthentication.Gcp != nil {
-							serviceAccountJson15 := new(string)
-							if !r.Meta.TokenVault.Cache.Redis.CloudAuthentication.Gcp.ServiceAccountJSON.IsUnknown() && !r.Meta.TokenVault.Cache.Redis.CloudAuthentication.Gcp.ServiceAccountJSON.IsNull() {
-								*serviceAccountJson15 = r.Meta.TokenVault.Cache.Redis.CloudAuthentication.Gcp.ServiceAccountJSON.ValueString()
-							} else {
-								serviceAccountJson15 = nil
-							}
-							aiGatewayRedisGCPAuthentication14 = &shared.AIGatewayRedisGCPAuthentication{
-								ServiceAccountJSON: serviceAccountJson15,
-							}
-						}
-						if aiGatewayRedisGCPAuthentication14 != nil {
-							cloudAuthentication14 = &shared.CloudAuthentication{
-								AIGatewayRedisGCPAuthentication: aiGatewayRedisGCPAuthentication14,
-							}
-						}
-					}
 					var cluster14 *shared.Cluster
 					if r.Meta.TokenVault.Cache.Redis.Cluster != nil {
 						maxRedirections14 := new(int64)
@@ -14410,8 +14300,117 @@ func (r *AIGatewayModelProviderResourceModel) ToSharedCreateAIGatewayModelProvid
 					} else {
 						username29 = nil
 					}
+					var cloudAuthentication14 *shared.AIGatewayRedisCloudAuthentication
+					if r.Meta.TokenVault.Cache.Redis.CloudAuthentication != nil {
+						var aiGatewayRedisAWSAuthentication14 *shared.AIGatewayRedisAWSAuthentication
+						if r.Meta.TokenVault.Cache.Redis.CloudAuthentication.Aws != nil {
+							accessKeyId16 := new(string)
+							if !r.Meta.TokenVault.Cache.Redis.CloudAuthentication.Aws.AccessKeyID.IsUnknown() && !r.Meta.TokenVault.Cache.Redis.CloudAuthentication.Aws.AccessKeyID.IsNull() {
+								*accessKeyId16 = r.Meta.TokenVault.Cache.Redis.CloudAuthentication.Aws.AccessKeyID.ValueString()
+							} else {
+								accessKeyId16 = nil
+							}
+							assumeRoleArn16 := new(string)
+							if !r.Meta.TokenVault.Cache.Redis.CloudAuthentication.Aws.AssumeRoleArn.IsUnknown() && !r.Meta.TokenVault.Cache.Redis.CloudAuthentication.Aws.AssumeRoleArn.IsNull() {
+								*assumeRoleArn16 = r.Meta.TokenVault.Cache.Redis.CloudAuthentication.Aws.AssumeRoleArn.ValueString()
+							} else {
+								assumeRoleArn16 = nil
+							}
+							cacheName14 := new(string)
+							if !r.Meta.TokenVault.Cache.Redis.CloudAuthentication.Aws.CacheName.IsUnknown() && !r.Meta.TokenVault.Cache.Redis.CloudAuthentication.Aws.CacheName.IsNull() {
+								*cacheName14 = r.Meta.TokenVault.Cache.Redis.CloudAuthentication.Aws.CacheName.ValueString()
+							} else {
+								cacheName14 = nil
+							}
+							isServerless14 := new(bool)
+							if !r.Meta.TokenVault.Cache.Redis.CloudAuthentication.Aws.IsServerless.IsUnknown() && !r.Meta.TokenVault.Cache.Redis.CloudAuthentication.Aws.IsServerless.IsNull() {
+								*isServerless14 = r.Meta.TokenVault.Cache.Redis.CloudAuthentication.Aws.IsServerless.ValueBool()
+							} else {
+								isServerless14 = nil
+							}
+							region15 := new(string)
+							if !r.Meta.TokenVault.Cache.Redis.CloudAuthentication.Aws.Region.IsUnknown() && !r.Meta.TokenVault.Cache.Redis.CloudAuthentication.Aws.Region.IsNull() {
+								*region15 = r.Meta.TokenVault.Cache.Redis.CloudAuthentication.Aws.Region.ValueString()
+							} else {
+								region15 = nil
+							}
+							roleSessionName16 := new(string)
+							if !r.Meta.TokenVault.Cache.Redis.CloudAuthentication.Aws.RoleSessionName.IsUnknown() && !r.Meta.TokenVault.Cache.Redis.CloudAuthentication.Aws.RoleSessionName.IsNull() {
+								*roleSessionName16 = r.Meta.TokenVault.Cache.Redis.CloudAuthentication.Aws.RoleSessionName.ValueString()
+							} else {
+								roleSessionName16 = nil
+							}
+							secretAccessKey16 := new(string)
+							if !r.Meta.TokenVault.Cache.Redis.CloudAuthentication.Aws.SecretAccessKey.IsUnknown() && !r.Meta.TokenVault.Cache.Redis.CloudAuthentication.Aws.SecretAccessKey.IsNull() {
+								*secretAccessKey16 = r.Meta.TokenVault.Cache.Redis.CloudAuthentication.Aws.SecretAccessKey.ValueString()
+							} else {
+								secretAccessKey16 = nil
+							}
+							aiGatewayRedisAWSAuthentication14 = &shared.AIGatewayRedisAWSAuthentication{
+								AccessKeyID:     accessKeyId16,
+								AssumeRoleArn:   assumeRoleArn16,
+								CacheName:       cacheName14,
+								IsServerless:    isServerless14,
+								Region:          region15,
+								RoleSessionName: roleSessionName16,
+								SecretAccessKey: secretAccessKey16,
+							}
+						}
+						if aiGatewayRedisAWSAuthentication14 != nil {
+							cloudAuthentication14 = &shared.AIGatewayRedisCloudAuthentication{
+								AIGatewayRedisAWSAuthentication: aiGatewayRedisAWSAuthentication14,
+							}
+						}
+						var aiGatewayRedisAzureAuthentication14 *shared.AIGatewayRedisAzureAuthentication
+						if r.Meta.TokenVault.Cache.Redis.CloudAuthentication.Azure != nil {
+							clientId15 := new(string)
+							if !r.Meta.TokenVault.Cache.Redis.CloudAuthentication.Azure.ClientID.IsUnknown() && !r.Meta.TokenVault.Cache.Redis.CloudAuthentication.Azure.ClientID.IsNull() {
+								*clientId15 = r.Meta.TokenVault.Cache.Redis.CloudAuthentication.Azure.ClientID.ValueString()
+							} else {
+								clientId15 = nil
+							}
+							clientSecret15 := new(string)
+							if !r.Meta.TokenVault.Cache.Redis.CloudAuthentication.Azure.ClientSecret.IsUnknown() && !r.Meta.TokenVault.Cache.Redis.CloudAuthentication.Azure.ClientSecret.IsNull() {
+								*clientSecret15 = r.Meta.TokenVault.Cache.Redis.CloudAuthentication.Azure.ClientSecret.ValueString()
+							} else {
+								clientSecret15 = nil
+							}
+							tenantId15 := new(string)
+							if !r.Meta.TokenVault.Cache.Redis.CloudAuthentication.Azure.TenantID.IsUnknown() && !r.Meta.TokenVault.Cache.Redis.CloudAuthentication.Azure.TenantID.IsNull() {
+								*tenantId15 = r.Meta.TokenVault.Cache.Redis.CloudAuthentication.Azure.TenantID.ValueString()
+							} else {
+								tenantId15 = nil
+							}
+							aiGatewayRedisAzureAuthentication14 = &shared.AIGatewayRedisAzureAuthentication{
+								ClientID:     clientId15,
+								ClientSecret: clientSecret15,
+								TenantID:     tenantId15,
+							}
+						}
+						if aiGatewayRedisAzureAuthentication14 != nil {
+							cloudAuthentication14 = &shared.AIGatewayRedisCloudAuthentication{
+								AIGatewayRedisAzureAuthentication: aiGatewayRedisAzureAuthentication14,
+							}
+						}
+						var aiGatewayRedisGCPAuthentication14 *shared.AIGatewayRedisGCPAuthentication
+						if r.Meta.TokenVault.Cache.Redis.CloudAuthentication.Gcp != nil {
+							serviceAccountJson15 := new(string)
+							if !r.Meta.TokenVault.Cache.Redis.CloudAuthentication.Gcp.ServiceAccountJSON.IsUnknown() && !r.Meta.TokenVault.Cache.Redis.CloudAuthentication.Gcp.ServiceAccountJSON.IsNull() {
+								*serviceAccountJson15 = r.Meta.TokenVault.Cache.Redis.CloudAuthentication.Gcp.ServiceAccountJSON.ValueString()
+							} else {
+								serviceAccountJson15 = nil
+							}
+							aiGatewayRedisGCPAuthentication14 = &shared.AIGatewayRedisGCPAuthentication{
+								ServiceAccountJSON: serviceAccountJson15,
+							}
+						}
+						if aiGatewayRedisGCPAuthentication14 != nil {
+							cloudAuthentication14 = &shared.AIGatewayRedisCloudAuthentication{
+								AIGatewayRedisGCPAuthentication: aiGatewayRedisGCPAuthentication14,
+							}
+						}
+					}
 					redis14 = &shared.AIGatewayRedisCloudConfiguration{
-						CloudAuthentication: cloudAuthentication14,
 						Cluster:             cluster14,
 						ConnectTimeout:      connectTimeout14,
 						ConnectionIsProxied: connectionIsProxied14,
@@ -14427,6 +14426,7 @@ func (r *AIGatewayModelProviderResourceModel) ToSharedCreateAIGatewayModelProvid
 						Ssl:                 ssl14,
 						SslVerify:           sslVerify14,
 						Username:            username29,
+						CloudAuthentication: cloudAuthentication14,
 					}
 				}
 				cache14 = &shared.Cache{
@@ -14604,116 +14604,6 @@ func (r *AIGatewayModelProviderResourceModel) ToSharedCreateAIGatewayModelProvid
 			if r.Mistral.TokenVault.Cache != nil {
 				var redis15 *shared.AIGatewayRedisCloudConfiguration
 				if r.Mistral.TokenVault.Cache.Redis != nil {
-					var cloudAuthentication15 *shared.CloudAuthentication
-					if r.Mistral.TokenVault.Cache.Redis.CloudAuthentication != nil {
-						var aiGatewayRedisAWSAuthentication15 *shared.AIGatewayRedisAWSAuthentication
-						if r.Mistral.TokenVault.Cache.Redis.CloudAuthentication.Aws != nil {
-							accessKeyId17 := new(string)
-							if !r.Mistral.TokenVault.Cache.Redis.CloudAuthentication.Aws.AccessKeyID.IsUnknown() && !r.Mistral.TokenVault.Cache.Redis.CloudAuthentication.Aws.AccessKeyID.IsNull() {
-								*accessKeyId17 = r.Mistral.TokenVault.Cache.Redis.CloudAuthentication.Aws.AccessKeyID.ValueString()
-							} else {
-								accessKeyId17 = nil
-							}
-							assumeRoleArn17 := new(string)
-							if !r.Mistral.TokenVault.Cache.Redis.CloudAuthentication.Aws.AssumeRoleArn.IsUnknown() && !r.Mistral.TokenVault.Cache.Redis.CloudAuthentication.Aws.AssumeRoleArn.IsNull() {
-								*assumeRoleArn17 = r.Mistral.TokenVault.Cache.Redis.CloudAuthentication.Aws.AssumeRoleArn.ValueString()
-							} else {
-								assumeRoleArn17 = nil
-							}
-							cacheName15 := new(string)
-							if !r.Mistral.TokenVault.Cache.Redis.CloudAuthentication.Aws.CacheName.IsUnknown() && !r.Mistral.TokenVault.Cache.Redis.CloudAuthentication.Aws.CacheName.IsNull() {
-								*cacheName15 = r.Mistral.TokenVault.Cache.Redis.CloudAuthentication.Aws.CacheName.ValueString()
-							} else {
-								cacheName15 = nil
-							}
-							isServerless15 := new(bool)
-							if !r.Mistral.TokenVault.Cache.Redis.CloudAuthentication.Aws.IsServerless.IsUnknown() && !r.Mistral.TokenVault.Cache.Redis.CloudAuthentication.Aws.IsServerless.IsNull() {
-								*isServerless15 = r.Mistral.TokenVault.Cache.Redis.CloudAuthentication.Aws.IsServerless.ValueBool()
-							} else {
-								isServerless15 = nil
-							}
-							region16 := new(string)
-							if !r.Mistral.TokenVault.Cache.Redis.CloudAuthentication.Aws.Region.IsUnknown() && !r.Mistral.TokenVault.Cache.Redis.CloudAuthentication.Aws.Region.IsNull() {
-								*region16 = r.Mistral.TokenVault.Cache.Redis.CloudAuthentication.Aws.Region.ValueString()
-							} else {
-								region16 = nil
-							}
-							roleSessionName17 := new(string)
-							if !r.Mistral.TokenVault.Cache.Redis.CloudAuthentication.Aws.RoleSessionName.IsUnknown() && !r.Mistral.TokenVault.Cache.Redis.CloudAuthentication.Aws.RoleSessionName.IsNull() {
-								*roleSessionName17 = r.Mistral.TokenVault.Cache.Redis.CloudAuthentication.Aws.RoleSessionName.ValueString()
-							} else {
-								roleSessionName17 = nil
-							}
-							secretAccessKey17 := new(string)
-							if !r.Mistral.TokenVault.Cache.Redis.CloudAuthentication.Aws.SecretAccessKey.IsUnknown() && !r.Mistral.TokenVault.Cache.Redis.CloudAuthentication.Aws.SecretAccessKey.IsNull() {
-								*secretAccessKey17 = r.Mistral.TokenVault.Cache.Redis.CloudAuthentication.Aws.SecretAccessKey.ValueString()
-							} else {
-								secretAccessKey17 = nil
-							}
-							aiGatewayRedisAWSAuthentication15 = &shared.AIGatewayRedisAWSAuthentication{
-								AccessKeyID:     accessKeyId17,
-								AssumeRoleArn:   assumeRoleArn17,
-								CacheName:       cacheName15,
-								IsServerless:    isServerless15,
-								Region:          region16,
-								RoleSessionName: roleSessionName17,
-								SecretAccessKey: secretAccessKey17,
-							}
-						}
-						if aiGatewayRedisAWSAuthentication15 != nil {
-							cloudAuthentication15 = &shared.CloudAuthentication{
-								AIGatewayRedisAWSAuthentication: aiGatewayRedisAWSAuthentication15,
-							}
-						}
-						var aiGatewayRedisAzureAuthentication15 *shared.AIGatewayRedisAzureAuthentication
-						if r.Mistral.TokenVault.Cache.Redis.CloudAuthentication.Azure != nil {
-							clientId16 := new(string)
-							if !r.Mistral.TokenVault.Cache.Redis.CloudAuthentication.Azure.ClientID.IsUnknown() && !r.Mistral.TokenVault.Cache.Redis.CloudAuthentication.Azure.ClientID.IsNull() {
-								*clientId16 = r.Mistral.TokenVault.Cache.Redis.CloudAuthentication.Azure.ClientID.ValueString()
-							} else {
-								clientId16 = nil
-							}
-							clientSecret16 := new(string)
-							if !r.Mistral.TokenVault.Cache.Redis.CloudAuthentication.Azure.ClientSecret.IsUnknown() && !r.Mistral.TokenVault.Cache.Redis.CloudAuthentication.Azure.ClientSecret.IsNull() {
-								*clientSecret16 = r.Mistral.TokenVault.Cache.Redis.CloudAuthentication.Azure.ClientSecret.ValueString()
-							} else {
-								clientSecret16 = nil
-							}
-							tenantId16 := new(string)
-							if !r.Mistral.TokenVault.Cache.Redis.CloudAuthentication.Azure.TenantID.IsUnknown() && !r.Mistral.TokenVault.Cache.Redis.CloudAuthentication.Azure.TenantID.IsNull() {
-								*tenantId16 = r.Mistral.TokenVault.Cache.Redis.CloudAuthentication.Azure.TenantID.ValueString()
-							} else {
-								tenantId16 = nil
-							}
-							aiGatewayRedisAzureAuthentication15 = &shared.AIGatewayRedisAzureAuthentication{
-								ClientID:     clientId16,
-								ClientSecret: clientSecret16,
-								TenantID:     tenantId16,
-							}
-						}
-						if aiGatewayRedisAzureAuthentication15 != nil {
-							cloudAuthentication15 = &shared.CloudAuthentication{
-								AIGatewayRedisAzureAuthentication: aiGatewayRedisAzureAuthentication15,
-							}
-						}
-						var aiGatewayRedisGCPAuthentication15 *shared.AIGatewayRedisGCPAuthentication
-						if r.Mistral.TokenVault.Cache.Redis.CloudAuthentication.Gcp != nil {
-							serviceAccountJson16 := new(string)
-							if !r.Mistral.TokenVault.Cache.Redis.CloudAuthentication.Gcp.ServiceAccountJSON.IsUnknown() && !r.Mistral.TokenVault.Cache.Redis.CloudAuthentication.Gcp.ServiceAccountJSON.IsNull() {
-								*serviceAccountJson16 = r.Mistral.TokenVault.Cache.Redis.CloudAuthentication.Gcp.ServiceAccountJSON.ValueString()
-							} else {
-								serviceAccountJson16 = nil
-							}
-							aiGatewayRedisGCPAuthentication15 = &shared.AIGatewayRedisGCPAuthentication{
-								ServiceAccountJSON: serviceAccountJson16,
-							}
-						}
-						if aiGatewayRedisGCPAuthentication15 != nil {
-							cloudAuthentication15 = &shared.CloudAuthentication{
-								AIGatewayRedisGCPAuthentication: aiGatewayRedisGCPAuthentication15,
-							}
-						}
-					}
 					var cluster15 *shared.Cluster
 					if r.Mistral.TokenVault.Cache.Redis.Cluster != nil {
 						maxRedirections15 := new(int64)
@@ -14896,8 +14786,117 @@ func (r *AIGatewayModelProviderResourceModel) ToSharedCreateAIGatewayModelProvid
 					} else {
 						username31 = nil
 					}
+					var cloudAuthentication15 *shared.AIGatewayRedisCloudAuthentication
+					if r.Mistral.TokenVault.Cache.Redis.CloudAuthentication != nil {
+						var aiGatewayRedisAWSAuthentication15 *shared.AIGatewayRedisAWSAuthentication
+						if r.Mistral.TokenVault.Cache.Redis.CloudAuthentication.Aws != nil {
+							accessKeyId17 := new(string)
+							if !r.Mistral.TokenVault.Cache.Redis.CloudAuthentication.Aws.AccessKeyID.IsUnknown() && !r.Mistral.TokenVault.Cache.Redis.CloudAuthentication.Aws.AccessKeyID.IsNull() {
+								*accessKeyId17 = r.Mistral.TokenVault.Cache.Redis.CloudAuthentication.Aws.AccessKeyID.ValueString()
+							} else {
+								accessKeyId17 = nil
+							}
+							assumeRoleArn17 := new(string)
+							if !r.Mistral.TokenVault.Cache.Redis.CloudAuthentication.Aws.AssumeRoleArn.IsUnknown() && !r.Mistral.TokenVault.Cache.Redis.CloudAuthentication.Aws.AssumeRoleArn.IsNull() {
+								*assumeRoleArn17 = r.Mistral.TokenVault.Cache.Redis.CloudAuthentication.Aws.AssumeRoleArn.ValueString()
+							} else {
+								assumeRoleArn17 = nil
+							}
+							cacheName15 := new(string)
+							if !r.Mistral.TokenVault.Cache.Redis.CloudAuthentication.Aws.CacheName.IsUnknown() && !r.Mistral.TokenVault.Cache.Redis.CloudAuthentication.Aws.CacheName.IsNull() {
+								*cacheName15 = r.Mistral.TokenVault.Cache.Redis.CloudAuthentication.Aws.CacheName.ValueString()
+							} else {
+								cacheName15 = nil
+							}
+							isServerless15 := new(bool)
+							if !r.Mistral.TokenVault.Cache.Redis.CloudAuthentication.Aws.IsServerless.IsUnknown() && !r.Mistral.TokenVault.Cache.Redis.CloudAuthentication.Aws.IsServerless.IsNull() {
+								*isServerless15 = r.Mistral.TokenVault.Cache.Redis.CloudAuthentication.Aws.IsServerless.ValueBool()
+							} else {
+								isServerless15 = nil
+							}
+							region16 := new(string)
+							if !r.Mistral.TokenVault.Cache.Redis.CloudAuthentication.Aws.Region.IsUnknown() && !r.Mistral.TokenVault.Cache.Redis.CloudAuthentication.Aws.Region.IsNull() {
+								*region16 = r.Mistral.TokenVault.Cache.Redis.CloudAuthentication.Aws.Region.ValueString()
+							} else {
+								region16 = nil
+							}
+							roleSessionName17 := new(string)
+							if !r.Mistral.TokenVault.Cache.Redis.CloudAuthentication.Aws.RoleSessionName.IsUnknown() && !r.Mistral.TokenVault.Cache.Redis.CloudAuthentication.Aws.RoleSessionName.IsNull() {
+								*roleSessionName17 = r.Mistral.TokenVault.Cache.Redis.CloudAuthentication.Aws.RoleSessionName.ValueString()
+							} else {
+								roleSessionName17 = nil
+							}
+							secretAccessKey17 := new(string)
+							if !r.Mistral.TokenVault.Cache.Redis.CloudAuthentication.Aws.SecretAccessKey.IsUnknown() && !r.Mistral.TokenVault.Cache.Redis.CloudAuthentication.Aws.SecretAccessKey.IsNull() {
+								*secretAccessKey17 = r.Mistral.TokenVault.Cache.Redis.CloudAuthentication.Aws.SecretAccessKey.ValueString()
+							} else {
+								secretAccessKey17 = nil
+							}
+							aiGatewayRedisAWSAuthentication15 = &shared.AIGatewayRedisAWSAuthentication{
+								AccessKeyID:     accessKeyId17,
+								AssumeRoleArn:   assumeRoleArn17,
+								CacheName:       cacheName15,
+								IsServerless:    isServerless15,
+								Region:          region16,
+								RoleSessionName: roleSessionName17,
+								SecretAccessKey: secretAccessKey17,
+							}
+						}
+						if aiGatewayRedisAWSAuthentication15 != nil {
+							cloudAuthentication15 = &shared.AIGatewayRedisCloudAuthentication{
+								AIGatewayRedisAWSAuthentication: aiGatewayRedisAWSAuthentication15,
+							}
+						}
+						var aiGatewayRedisAzureAuthentication15 *shared.AIGatewayRedisAzureAuthentication
+						if r.Mistral.TokenVault.Cache.Redis.CloudAuthentication.Azure != nil {
+							clientId16 := new(string)
+							if !r.Mistral.TokenVault.Cache.Redis.CloudAuthentication.Azure.ClientID.IsUnknown() && !r.Mistral.TokenVault.Cache.Redis.CloudAuthentication.Azure.ClientID.IsNull() {
+								*clientId16 = r.Mistral.TokenVault.Cache.Redis.CloudAuthentication.Azure.ClientID.ValueString()
+							} else {
+								clientId16 = nil
+							}
+							clientSecret16 := new(string)
+							if !r.Mistral.TokenVault.Cache.Redis.CloudAuthentication.Azure.ClientSecret.IsUnknown() && !r.Mistral.TokenVault.Cache.Redis.CloudAuthentication.Azure.ClientSecret.IsNull() {
+								*clientSecret16 = r.Mistral.TokenVault.Cache.Redis.CloudAuthentication.Azure.ClientSecret.ValueString()
+							} else {
+								clientSecret16 = nil
+							}
+							tenantId16 := new(string)
+							if !r.Mistral.TokenVault.Cache.Redis.CloudAuthentication.Azure.TenantID.IsUnknown() && !r.Mistral.TokenVault.Cache.Redis.CloudAuthentication.Azure.TenantID.IsNull() {
+								*tenantId16 = r.Mistral.TokenVault.Cache.Redis.CloudAuthentication.Azure.TenantID.ValueString()
+							} else {
+								tenantId16 = nil
+							}
+							aiGatewayRedisAzureAuthentication15 = &shared.AIGatewayRedisAzureAuthentication{
+								ClientID:     clientId16,
+								ClientSecret: clientSecret16,
+								TenantID:     tenantId16,
+							}
+						}
+						if aiGatewayRedisAzureAuthentication15 != nil {
+							cloudAuthentication15 = &shared.AIGatewayRedisCloudAuthentication{
+								AIGatewayRedisAzureAuthentication: aiGatewayRedisAzureAuthentication15,
+							}
+						}
+						var aiGatewayRedisGCPAuthentication15 *shared.AIGatewayRedisGCPAuthentication
+						if r.Mistral.TokenVault.Cache.Redis.CloudAuthentication.Gcp != nil {
+							serviceAccountJson16 := new(string)
+							if !r.Mistral.TokenVault.Cache.Redis.CloudAuthentication.Gcp.ServiceAccountJSON.IsUnknown() && !r.Mistral.TokenVault.Cache.Redis.CloudAuthentication.Gcp.ServiceAccountJSON.IsNull() {
+								*serviceAccountJson16 = r.Mistral.TokenVault.Cache.Redis.CloudAuthentication.Gcp.ServiceAccountJSON.ValueString()
+							} else {
+								serviceAccountJson16 = nil
+							}
+							aiGatewayRedisGCPAuthentication15 = &shared.AIGatewayRedisGCPAuthentication{
+								ServiceAccountJSON: serviceAccountJson16,
+							}
+						}
+						if aiGatewayRedisGCPAuthentication15 != nil {
+							cloudAuthentication15 = &shared.AIGatewayRedisCloudAuthentication{
+								AIGatewayRedisGCPAuthentication: aiGatewayRedisGCPAuthentication15,
+							}
+						}
+					}
 					redis15 = &shared.AIGatewayRedisCloudConfiguration{
-						CloudAuthentication: cloudAuthentication15,
 						Cluster:             cluster15,
 						ConnectTimeout:      connectTimeout15,
 						ConnectionIsProxied: connectionIsProxied15,
@@ -14913,6 +14912,7 @@ func (r *AIGatewayModelProviderResourceModel) ToSharedCreateAIGatewayModelProvid
 						Ssl:                 ssl15,
 						SslVerify:           sslVerify15,
 						Username:            username31,
+						CloudAuthentication: cloudAuthentication15,
 					}
 				}
 				cache15 = &shared.Cache{
@@ -15090,116 +15090,6 @@ func (r *AIGatewayModelProviderResourceModel) ToSharedCreateAIGatewayModelProvid
 			if r.Ollama.TokenVault.Cache != nil {
 				var redis16 *shared.AIGatewayRedisCloudConfiguration
 				if r.Ollama.TokenVault.Cache.Redis != nil {
-					var cloudAuthentication16 *shared.CloudAuthentication
-					if r.Ollama.TokenVault.Cache.Redis.CloudAuthentication != nil {
-						var aiGatewayRedisAWSAuthentication16 *shared.AIGatewayRedisAWSAuthentication
-						if r.Ollama.TokenVault.Cache.Redis.CloudAuthentication.Aws != nil {
-							accessKeyId18 := new(string)
-							if !r.Ollama.TokenVault.Cache.Redis.CloudAuthentication.Aws.AccessKeyID.IsUnknown() && !r.Ollama.TokenVault.Cache.Redis.CloudAuthentication.Aws.AccessKeyID.IsNull() {
-								*accessKeyId18 = r.Ollama.TokenVault.Cache.Redis.CloudAuthentication.Aws.AccessKeyID.ValueString()
-							} else {
-								accessKeyId18 = nil
-							}
-							assumeRoleArn18 := new(string)
-							if !r.Ollama.TokenVault.Cache.Redis.CloudAuthentication.Aws.AssumeRoleArn.IsUnknown() && !r.Ollama.TokenVault.Cache.Redis.CloudAuthentication.Aws.AssumeRoleArn.IsNull() {
-								*assumeRoleArn18 = r.Ollama.TokenVault.Cache.Redis.CloudAuthentication.Aws.AssumeRoleArn.ValueString()
-							} else {
-								assumeRoleArn18 = nil
-							}
-							cacheName16 := new(string)
-							if !r.Ollama.TokenVault.Cache.Redis.CloudAuthentication.Aws.CacheName.IsUnknown() && !r.Ollama.TokenVault.Cache.Redis.CloudAuthentication.Aws.CacheName.IsNull() {
-								*cacheName16 = r.Ollama.TokenVault.Cache.Redis.CloudAuthentication.Aws.CacheName.ValueString()
-							} else {
-								cacheName16 = nil
-							}
-							isServerless16 := new(bool)
-							if !r.Ollama.TokenVault.Cache.Redis.CloudAuthentication.Aws.IsServerless.IsUnknown() && !r.Ollama.TokenVault.Cache.Redis.CloudAuthentication.Aws.IsServerless.IsNull() {
-								*isServerless16 = r.Ollama.TokenVault.Cache.Redis.CloudAuthentication.Aws.IsServerless.ValueBool()
-							} else {
-								isServerless16 = nil
-							}
-							region17 := new(string)
-							if !r.Ollama.TokenVault.Cache.Redis.CloudAuthentication.Aws.Region.IsUnknown() && !r.Ollama.TokenVault.Cache.Redis.CloudAuthentication.Aws.Region.IsNull() {
-								*region17 = r.Ollama.TokenVault.Cache.Redis.CloudAuthentication.Aws.Region.ValueString()
-							} else {
-								region17 = nil
-							}
-							roleSessionName18 := new(string)
-							if !r.Ollama.TokenVault.Cache.Redis.CloudAuthentication.Aws.RoleSessionName.IsUnknown() && !r.Ollama.TokenVault.Cache.Redis.CloudAuthentication.Aws.RoleSessionName.IsNull() {
-								*roleSessionName18 = r.Ollama.TokenVault.Cache.Redis.CloudAuthentication.Aws.RoleSessionName.ValueString()
-							} else {
-								roleSessionName18 = nil
-							}
-							secretAccessKey18 := new(string)
-							if !r.Ollama.TokenVault.Cache.Redis.CloudAuthentication.Aws.SecretAccessKey.IsUnknown() && !r.Ollama.TokenVault.Cache.Redis.CloudAuthentication.Aws.SecretAccessKey.IsNull() {
-								*secretAccessKey18 = r.Ollama.TokenVault.Cache.Redis.CloudAuthentication.Aws.SecretAccessKey.ValueString()
-							} else {
-								secretAccessKey18 = nil
-							}
-							aiGatewayRedisAWSAuthentication16 = &shared.AIGatewayRedisAWSAuthentication{
-								AccessKeyID:     accessKeyId18,
-								AssumeRoleArn:   assumeRoleArn18,
-								CacheName:       cacheName16,
-								IsServerless:    isServerless16,
-								Region:          region17,
-								RoleSessionName: roleSessionName18,
-								SecretAccessKey: secretAccessKey18,
-							}
-						}
-						if aiGatewayRedisAWSAuthentication16 != nil {
-							cloudAuthentication16 = &shared.CloudAuthentication{
-								AIGatewayRedisAWSAuthentication: aiGatewayRedisAWSAuthentication16,
-							}
-						}
-						var aiGatewayRedisAzureAuthentication16 *shared.AIGatewayRedisAzureAuthentication
-						if r.Ollama.TokenVault.Cache.Redis.CloudAuthentication.Azure != nil {
-							clientId17 := new(string)
-							if !r.Ollama.TokenVault.Cache.Redis.CloudAuthentication.Azure.ClientID.IsUnknown() && !r.Ollama.TokenVault.Cache.Redis.CloudAuthentication.Azure.ClientID.IsNull() {
-								*clientId17 = r.Ollama.TokenVault.Cache.Redis.CloudAuthentication.Azure.ClientID.ValueString()
-							} else {
-								clientId17 = nil
-							}
-							clientSecret17 := new(string)
-							if !r.Ollama.TokenVault.Cache.Redis.CloudAuthentication.Azure.ClientSecret.IsUnknown() && !r.Ollama.TokenVault.Cache.Redis.CloudAuthentication.Azure.ClientSecret.IsNull() {
-								*clientSecret17 = r.Ollama.TokenVault.Cache.Redis.CloudAuthentication.Azure.ClientSecret.ValueString()
-							} else {
-								clientSecret17 = nil
-							}
-							tenantId17 := new(string)
-							if !r.Ollama.TokenVault.Cache.Redis.CloudAuthentication.Azure.TenantID.IsUnknown() && !r.Ollama.TokenVault.Cache.Redis.CloudAuthentication.Azure.TenantID.IsNull() {
-								*tenantId17 = r.Ollama.TokenVault.Cache.Redis.CloudAuthentication.Azure.TenantID.ValueString()
-							} else {
-								tenantId17 = nil
-							}
-							aiGatewayRedisAzureAuthentication16 = &shared.AIGatewayRedisAzureAuthentication{
-								ClientID:     clientId17,
-								ClientSecret: clientSecret17,
-								TenantID:     tenantId17,
-							}
-						}
-						if aiGatewayRedisAzureAuthentication16 != nil {
-							cloudAuthentication16 = &shared.CloudAuthentication{
-								AIGatewayRedisAzureAuthentication: aiGatewayRedisAzureAuthentication16,
-							}
-						}
-						var aiGatewayRedisGCPAuthentication16 *shared.AIGatewayRedisGCPAuthentication
-						if r.Ollama.TokenVault.Cache.Redis.CloudAuthentication.Gcp != nil {
-							serviceAccountJson17 := new(string)
-							if !r.Ollama.TokenVault.Cache.Redis.CloudAuthentication.Gcp.ServiceAccountJSON.IsUnknown() && !r.Ollama.TokenVault.Cache.Redis.CloudAuthentication.Gcp.ServiceAccountJSON.IsNull() {
-								*serviceAccountJson17 = r.Ollama.TokenVault.Cache.Redis.CloudAuthentication.Gcp.ServiceAccountJSON.ValueString()
-							} else {
-								serviceAccountJson17 = nil
-							}
-							aiGatewayRedisGCPAuthentication16 = &shared.AIGatewayRedisGCPAuthentication{
-								ServiceAccountJSON: serviceAccountJson17,
-							}
-						}
-						if aiGatewayRedisGCPAuthentication16 != nil {
-							cloudAuthentication16 = &shared.CloudAuthentication{
-								AIGatewayRedisGCPAuthentication: aiGatewayRedisGCPAuthentication16,
-							}
-						}
-					}
 					var cluster16 *shared.Cluster
 					if r.Ollama.TokenVault.Cache.Redis.Cluster != nil {
 						maxRedirections16 := new(int64)
@@ -15382,8 +15272,117 @@ func (r *AIGatewayModelProviderResourceModel) ToSharedCreateAIGatewayModelProvid
 					} else {
 						username33 = nil
 					}
+					var cloudAuthentication16 *shared.AIGatewayRedisCloudAuthentication
+					if r.Ollama.TokenVault.Cache.Redis.CloudAuthentication != nil {
+						var aiGatewayRedisAWSAuthentication16 *shared.AIGatewayRedisAWSAuthentication
+						if r.Ollama.TokenVault.Cache.Redis.CloudAuthentication.Aws != nil {
+							accessKeyId18 := new(string)
+							if !r.Ollama.TokenVault.Cache.Redis.CloudAuthentication.Aws.AccessKeyID.IsUnknown() && !r.Ollama.TokenVault.Cache.Redis.CloudAuthentication.Aws.AccessKeyID.IsNull() {
+								*accessKeyId18 = r.Ollama.TokenVault.Cache.Redis.CloudAuthentication.Aws.AccessKeyID.ValueString()
+							} else {
+								accessKeyId18 = nil
+							}
+							assumeRoleArn18 := new(string)
+							if !r.Ollama.TokenVault.Cache.Redis.CloudAuthentication.Aws.AssumeRoleArn.IsUnknown() && !r.Ollama.TokenVault.Cache.Redis.CloudAuthentication.Aws.AssumeRoleArn.IsNull() {
+								*assumeRoleArn18 = r.Ollama.TokenVault.Cache.Redis.CloudAuthentication.Aws.AssumeRoleArn.ValueString()
+							} else {
+								assumeRoleArn18 = nil
+							}
+							cacheName16 := new(string)
+							if !r.Ollama.TokenVault.Cache.Redis.CloudAuthentication.Aws.CacheName.IsUnknown() && !r.Ollama.TokenVault.Cache.Redis.CloudAuthentication.Aws.CacheName.IsNull() {
+								*cacheName16 = r.Ollama.TokenVault.Cache.Redis.CloudAuthentication.Aws.CacheName.ValueString()
+							} else {
+								cacheName16 = nil
+							}
+							isServerless16 := new(bool)
+							if !r.Ollama.TokenVault.Cache.Redis.CloudAuthentication.Aws.IsServerless.IsUnknown() && !r.Ollama.TokenVault.Cache.Redis.CloudAuthentication.Aws.IsServerless.IsNull() {
+								*isServerless16 = r.Ollama.TokenVault.Cache.Redis.CloudAuthentication.Aws.IsServerless.ValueBool()
+							} else {
+								isServerless16 = nil
+							}
+							region17 := new(string)
+							if !r.Ollama.TokenVault.Cache.Redis.CloudAuthentication.Aws.Region.IsUnknown() && !r.Ollama.TokenVault.Cache.Redis.CloudAuthentication.Aws.Region.IsNull() {
+								*region17 = r.Ollama.TokenVault.Cache.Redis.CloudAuthentication.Aws.Region.ValueString()
+							} else {
+								region17 = nil
+							}
+							roleSessionName18 := new(string)
+							if !r.Ollama.TokenVault.Cache.Redis.CloudAuthentication.Aws.RoleSessionName.IsUnknown() && !r.Ollama.TokenVault.Cache.Redis.CloudAuthentication.Aws.RoleSessionName.IsNull() {
+								*roleSessionName18 = r.Ollama.TokenVault.Cache.Redis.CloudAuthentication.Aws.RoleSessionName.ValueString()
+							} else {
+								roleSessionName18 = nil
+							}
+							secretAccessKey18 := new(string)
+							if !r.Ollama.TokenVault.Cache.Redis.CloudAuthentication.Aws.SecretAccessKey.IsUnknown() && !r.Ollama.TokenVault.Cache.Redis.CloudAuthentication.Aws.SecretAccessKey.IsNull() {
+								*secretAccessKey18 = r.Ollama.TokenVault.Cache.Redis.CloudAuthentication.Aws.SecretAccessKey.ValueString()
+							} else {
+								secretAccessKey18 = nil
+							}
+							aiGatewayRedisAWSAuthentication16 = &shared.AIGatewayRedisAWSAuthentication{
+								AccessKeyID:     accessKeyId18,
+								AssumeRoleArn:   assumeRoleArn18,
+								CacheName:       cacheName16,
+								IsServerless:    isServerless16,
+								Region:          region17,
+								RoleSessionName: roleSessionName18,
+								SecretAccessKey: secretAccessKey18,
+							}
+						}
+						if aiGatewayRedisAWSAuthentication16 != nil {
+							cloudAuthentication16 = &shared.AIGatewayRedisCloudAuthentication{
+								AIGatewayRedisAWSAuthentication: aiGatewayRedisAWSAuthentication16,
+							}
+						}
+						var aiGatewayRedisAzureAuthentication16 *shared.AIGatewayRedisAzureAuthentication
+						if r.Ollama.TokenVault.Cache.Redis.CloudAuthentication.Azure != nil {
+							clientId17 := new(string)
+							if !r.Ollama.TokenVault.Cache.Redis.CloudAuthentication.Azure.ClientID.IsUnknown() && !r.Ollama.TokenVault.Cache.Redis.CloudAuthentication.Azure.ClientID.IsNull() {
+								*clientId17 = r.Ollama.TokenVault.Cache.Redis.CloudAuthentication.Azure.ClientID.ValueString()
+							} else {
+								clientId17 = nil
+							}
+							clientSecret17 := new(string)
+							if !r.Ollama.TokenVault.Cache.Redis.CloudAuthentication.Azure.ClientSecret.IsUnknown() && !r.Ollama.TokenVault.Cache.Redis.CloudAuthentication.Azure.ClientSecret.IsNull() {
+								*clientSecret17 = r.Ollama.TokenVault.Cache.Redis.CloudAuthentication.Azure.ClientSecret.ValueString()
+							} else {
+								clientSecret17 = nil
+							}
+							tenantId17 := new(string)
+							if !r.Ollama.TokenVault.Cache.Redis.CloudAuthentication.Azure.TenantID.IsUnknown() && !r.Ollama.TokenVault.Cache.Redis.CloudAuthentication.Azure.TenantID.IsNull() {
+								*tenantId17 = r.Ollama.TokenVault.Cache.Redis.CloudAuthentication.Azure.TenantID.ValueString()
+							} else {
+								tenantId17 = nil
+							}
+							aiGatewayRedisAzureAuthentication16 = &shared.AIGatewayRedisAzureAuthentication{
+								ClientID:     clientId17,
+								ClientSecret: clientSecret17,
+								TenantID:     tenantId17,
+							}
+						}
+						if aiGatewayRedisAzureAuthentication16 != nil {
+							cloudAuthentication16 = &shared.AIGatewayRedisCloudAuthentication{
+								AIGatewayRedisAzureAuthentication: aiGatewayRedisAzureAuthentication16,
+							}
+						}
+						var aiGatewayRedisGCPAuthentication16 *shared.AIGatewayRedisGCPAuthentication
+						if r.Ollama.TokenVault.Cache.Redis.CloudAuthentication.Gcp != nil {
+							serviceAccountJson17 := new(string)
+							if !r.Ollama.TokenVault.Cache.Redis.CloudAuthentication.Gcp.ServiceAccountJSON.IsUnknown() && !r.Ollama.TokenVault.Cache.Redis.CloudAuthentication.Gcp.ServiceAccountJSON.IsNull() {
+								*serviceAccountJson17 = r.Ollama.TokenVault.Cache.Redis.CloudAuthentication.Gcp.ServiceAccountJSON.ValueString()
+							} else {
+								serviceAccountJson17 = nil
+							}
+							aiGatewayRedisGCPAuthentication16 = &shared.AIGatewayRedisGCPAuthentication{
+								ServiceAccountJSON: serviceAccountJson17,
+							}
+						}
+						if aiGatewayRedisGCPAuthentication16 != nil {
+							cloudAuthentication16 = &shared.AIGatewayRedisCloudAuthentication{
+								AIGatewayRedisGCPAuthentication: aiGatewayRedisGCPAuthentication16,
+							}
+						}
+					}
 					redis16 = &shared.AIGatewayRedisCloudConfiguration{
-						CloudAuthentication: cloudAuthentication16,
 						Cluster:             cluster16,
 						ConnectTimeout:      connectTimeout16,
 						ConnectionIsProxied: connectionIsProxied16,
@@ -15399,6 +15398,7 @@ func (r *AIGatewayModelProviderResourceModel) ToSharedCreateAIGatewayModelProvid
 						Ssl:                 ssl16,
 						SslVerify:           sslVerify16,
 						Username:            username33,
+						CloudAuthentication: cloudAuthentication16,
 					}
 				}
 				cache16 = &shared.Cache{
@@ -15576,116 +15576,6 @@ func (r *AIGatewayModelProviderResourceModel) ToSharedCreateAIGatewayModelProvid
 			if r.Openai.TokenVault.Cache != nil {
 				var redis17 *shared.AIGatewayRedisCloudConfiguration
 				if r.Openai.TokenVault.Cache.Redis != nil {
-					var cloudAuthentication17 *shared.CloudAuthentication
-					if r.Openai.TokenVault.Cache.Redis.CloudAuthentication != nil {
-						var aiGatewayRedisAWSAuthentication17 *shared.AIGatewayRedisAWSAuthentication
-						if r.Openai.TokenVault.Cache.Redis.CloudAuthentication.Aws != nil {
-							accessKeyId19 := new(string)
-							if !r.Openai.TokenVault.Cache.Redis.CloudAuthentication.Aws.AccessKeyID.IsUnknown() && !r.Openai.TokenVault.Cache.Redis.CloudAuthentication.Aws.AccessKeyID.IsNull() {
-								*accessKeyId19 = r.Openai.TokenVault.Cache.Redis.CloudAuthentication.Aws.AccessKeyID.ValueString()
-							} else {
-								accessKeyId19 = nil
-							}
-							assumeRoleArn19 := new(string)
-							if !r.Openai.TokenVault.Cache.Redis.CloudAuthentication.Aws.AssumeRoleArn.IsUnknown() && !r.Openai.TokenVault.Cache.Redis.CloudAuthentication.Aws.AssumeRoleArn.IsNull() {
-								*assumeRoleArn19 = r.Openai.TokenVault.Cache.Redis.CloudAuthentication.Aws.AssumeRoleArn.ValueString()
-							} else {
-								assumeRoleArn19 = nil
-							}
-							cacheName17 := new(string)
-							if !r.Openai.TokenVault.Cache.Redis.CloudAuthentication.Aws.CacheName.IsUnknown() && !r.Openai.TokenVault.Cache.Redis.CloudAuthentication.Aws.CacheName.IsNull() {
-								*cacheName17 = r.Openai.TokenVault.Cache.Redis.CloudAuthentication.Aws.CacheName.ValueString()
-							} else {
-								cacheName17 = nil
-							}
-							isServerless17 := new(bool)
-							if !r.Openai.TokenVault.Cache.Redis.CloudAuthentication.Aws.IsServerless.IsUnknown() && !r.Openai.TokenVault.Cache.Redis.CloudAuthentication.Aws.IsServerless.IsNull() {
-								*isServerless17 = r.Openai.TokenVault.Cache.Redis.CloudAuthentication.Aws.IsServerless.ValueBool()
-							} else {
-								isServerless17 = nil
-							}
-							region18 := new(string)
-							if !r.Openai.TokenVault.Cache.Redis.CloudAuthentication.Aws.Region.IsUnknown() && !r.Openai.TokenVault.Cache.Redis.CloudAuthentication.Aws.Region.IsNull() {
-								*region18 = r.Openai.TokenVault.Cache.Redis.CloudAuthentication.Aws.Region.ValueString()
-							} else {
-								region18 = nil
-							}
-							roleSessionName19 := new(string)
-							if !r.Openai.TokenVault.Cache.Redis.CloudAuthentication.Aws.RoleSessionName.IsUnknown() && !r.Openai.TokenVault.Cache.Redis.CloudAuthentication.Aws.RoleSessionName.IsNull() {
-								*roleSessionName19 = r.Openai.TokenVault.Cache.Redis.CloudAuthentication.Aws.RoleSessionName.ValueString()
-							} else {
-								roleSessionName19 = nil
-							}
-							secretAccessKey19 := new(string)
-							if !r.Openai.TokenVault.Cache.Redis.CloudAuthentication.Aws.SecretAccessKey.IsUnknown() && !r.Openai.TokenVault.Cache.Redis.CloudAuthentication.Aws.SecretAccessKey.IsNull() {
-								*secretAccessKey19 = r.Openai.TokenVault.Cache.Redis.CloudAuthentication.Aws.SecretAccessKey.ValueString()
-							} else {
-								secretAccessKey19 = nil
-							}
-							aiGatewayRedisAWSAuthentication17 = &shared.AIGatewayRedisAWSAuthentication{
-								AccessKeyID:     accessKeyId19,
-								AssumeRoleArn:   assumeRoleArn19,
-								CacheName:       cacheName17,
-								IsServerless:    isServerless17,
-								Region:          region18,
-								RoleSessionName: roleSessionName19,
-								SecretAccessKey: secretAccessKey19,
-							}
-						}
-						if aiGatewayRedisAWSAuthentication17 != nil {
-							cloudAuthentication17 = &shared.CloudAuthentication{
-								AIGatewayRedisAWSAuthentication: aiGatewayRedisAWSAuthentication17,
-							}
-						}
-						var aiGatewayRedisAzureAuthentication17 *shared.AIGatewayRedisAzureAuthentication
-						if r.Openai.TokenVault.Cache.Redis.CloudAuthentication.Azure != nil {
-							clientId18 := new(string)
-							if !r.Openai.TokenVault.Cache.Redis.CloudAuthentication.Azure.ClientID.IsUnknown() && !r.Openai.TokenVault.Cache.Redis.CloudAuthentication.Azure.ClientID.IsNull() {
-								*clientId18 = r.Openai.TokenVault.Cache.Redis.CloudAuthentication.Azure.ClientID.ValueString()
-							} else {
-								clientId18 = nil
-							}
-							clientSecret18 := new(string)
-							if !r.Openai.TokenVault.Cache.Redis.CloudAuthentication.Azure.ClientSecret.IsUnknown() && !r.Openai.TokenVault.Cache.Redis.CloudAuthentication.Azure.ClientSecret.IsNull() {
-								*clientSecret18 = r.Openai.TokenVault.Cache.Redis.CloudAuthentication.Azure.ClientSecret.ValueString()
-							} else {
-								clientSecret18 = nil
-							}
-							tenantId18 := new(string)
-							if !r.Openai.TokenVault.Cache.Redis.CloudAuthentication.Azure.TenantID.IsUnknown() && !r.Openai.TokenVault.Cache.Redis.CloudAuthentication.Azure.TenantID.IsNull() {
-								*tenantId18 = r.Openai.TokenVault.Cache.Redis.CloudAuthentication.Azure.TenantID.ValueString()
-							} else {
-								tenantId18 = nil
-							}
-							aiGatewayRedisAzureAuthentication17 = &shared.AIGatewayRedisAzureAuthentication{
-								ClientID:     clientId18,
-								ClientSecret: clientSecret18,
-								TenantID:     tenantId18,
-							}
-						}
-						if aiGatewayRedisAzureAuthentication17 != nil {
-							cloudAuthentication17 = &shared.CloudAuthentication{
-								AIGatewayRedisAzureAuthentication: aiGatewayRedisAzureAuthentication17,
-							}
-						}
-						var aiGatewayRedisGCPAuthentication17 *shared.AIGatewayRedisGCPAuthentication
-						if r.Openai.TokenVault.Cache.Redis.CloudAuthentication.Gcp != nil {
-							serviceAccountJson18 := new(string)
-							if !r.Openai.TokenVault.Cache.Redis.CloudAuthentication.Gcp.ServiceAccountJSON.IsUnknown() && !r.Openai.TokenVault.Cache.Redis.CloudAuthentication.Gcp.ServiceAccountJSON.IsNull() {
-								*serviceAccountJson18 = r.Openai.TokenVault.Cache.Redis.CloudAuthentication.Gcp.ServiceAccountJSON.ValueString()
-							} else {
-								serviceAccountJson18 = nil
-							}
-							aiGatewayRedisGCPAuthentication17 = &shared.AIGatewayRedisGCPAuthentication{
-								ServiceAccountJSON: serviceAccountJson18,
-							}
-						}
-						if aiGatewayRedisGCPAuthentication17 != nil {
-							cloudAuthentication17 = &shared.CloudAuthentication{
-								AIGatewayRedisGCPAuthentication: aiGatewayRedisGCPAuthentication17,
-							}
-						}
-					}
 					var cluster17 *shared.Cluster
 					if r.Openai.TokenVault.Cache.Redis.Cluster != nil {
 						maxRedirections17 := new(int64)
@@ -15868,8 +15758,117 @@ func (r *AIGatewayModelProviderResourceModel) ToSharedCreateAIGatewayModelProvid
 					} else {
 						username35 = nil
 					}
+					var cloudAuthentication17 *shared.AIGatewayRedisCloudAuthentication
+					if r.Openai.TokenVault.Cache.Redis.CloudAuthentication != nil {
+						var aiGatewayRedisAWSAuthentication17 *shared.AIGatewayRedisAWSAuthentication
+						if r.Openai.TokenVault.Cache.Redis.CloudAuthentication.Aws != nil {
+							accessKeyId19 := new(string)
+							if !r.Openai.TokenVault.Cache.Redis.CloudAuthentication.Aws.AccessKeyID.IsUnknown() && !r.Openai.TokenVault.Cache.Redis.CloudAuthentication.Aws.AccessKeyID.IsNull() {
+								*accessKeyId19 = r.Openai.TokenVault.Cache.Redis.CloudAuthentication.Aws.AccessKeyID.ValueString()
+							} else {
+								accessKeyId19 = nil
+							}
+							assumeRoleArn19 := new(string)
+							if !r.Openai.TokenVault.Cache.Redis.CloudAuthentication.Aws.AssumeRoleArn.IsUnknown() && !r.Openai.TokenVault.Cache.Redis.CloudAuthentication.Aws.AssumeRoleArn.IsNull() {
+								*assumeRoleArn19 = r.Openai.TokenVault.Cache.Redis.CloudAuthentication.Aws.AssumeRoleArn.ValueString()
+							} else {
+								assumeRoleArn19 = nil
+							}
+							cacheName17 := new(string)
+							if !r.Openai.TokenVault.Cache.Redis.CloudAuthentication.Aws.CacheName.IsUnknown() && !r.Openai.TokenVault.Cache.Redis.CloudAuthentication.Aws.CacheName.IsNull() {
+								*cacheName17 = r.Openai.TokenVault.Cache.Redis.CloudAuthentication.Aws.CacheName.ValueString()
+							} else {
+								cacheName17 = nil
+							}
+							isServerless17 := new(bool)
+							if !r.Openai.TokenVault.Cache.Redis.CloudAuthentication.Aws.IsServerless.IsUnknown() && !r.Openai.TokenVault.Cache.Redis.CloudAuthentication.Aws.IsServerless.IsNull() {
+								*isServerless17 = r.Openai.TokenVault.Cache.Redis.CloudAuthentication.Aws.IsServerless.ValueBool()
+							} else {
+								isServerless17 = nil
+							}
+							region18 := new(string)
+							if !r.Openai.TokenVault.Cache.Redis.CloudAuthentication.Aws.Region.IsUnknown() && !r.Openai.TokenVault.Cache.Redis.CloudAuthentication.Aws.Region.IsNull() {
+								*region18 = r.Openai.TokenVault.Cache.Redis.CloudAuthentication.Aws.Region.ValueString()
+							} else {
+								region18 = nil
+							}
+							roleSessionName19 := new(string)
+							if !r.Openai.TokenVault.Cache.Redis.CloudAuthentication.Aws.RoleSessionName.IsUnknown() && !r.Openai.TokenVault.Cache.Redis.CloudAuthentication.Aws.RoleSessionName.IsNull() {
+								*roleSessionName19 = r.Openai.TokenVault.Cache.Redis.CloudAuthentication.Aws.RoleSessionName.ValueString()
+							} else {
+								roleSessionName19 = nil
+							}
+							secretAccessKey19 := new(string)
+							if !r.Openai.TokenVault.Cache.Redis.CloudAuthentication.Aws.SecretAccessKey.IsUnknown() && !r.Openai.TokenVault.Cache.Redis.CloudAuthentication.Aws.SecretAccessKey.IsNull() {
+								*secretAccessKey19 = r.Openai.TokenVault.Cache.Redis.CloudAuthentication.Aws.SecretAccessKey.ValueString()
+							} else {
+								secretAccessKey19 = nil
+							}
+							aiGatewayRedisAWSAuthentication17 = &shared.AIGatewayRedisAWSAuthentication{
+								AccessKeyID:     accessKeyId19,
+								AssumeRoleArn:   assumeRoleArn19,
+								CacheName:       cacheName17,
+								IsServerless:    isServerless17,
+								Region:          region18,
+								RoleSessionName: roleSessionName19,
+								SecretAccessKey: secretAccessKey19,
+							}
+						}
+						if aiGatewayRedisAWSAuthentication17 != nil {
+							cloudAuthentication17 = &shared.AIGatewayRedisCloudAuthentication{
+								AIGatewayRedisAWSAuthentication: aiGatewayRedisAWSAuthentication17,
+							}
+						}
+						var aiGatewayRedisAzureAuthentication17 *shared.AIGatewayRedisAzureAuthentication
+						if r.Openai.TokenVault.Cache.Redis.CloudAuthentication.Azure != nil {
+							clientId18 := new(string)
+							if !r.Openai.TokenVault.Cache.Redis.CloudAuthentication.Azure.ClientID.IsUnknown() && !r.Openai.TokenVault.Cache.Redis.CloudAuthentication.Azure.ClientID.IsNull() {
+								*clientId18 = r.Openai.TokenVault.Cache.Redis.CloudAuthentication.Azure.ClientID.ValueString()
+							} else {
+								clientId18 = nil
+							}
+							clientSecret18 := new(string)
+							if !r.Openai.TokenVault.Cache.Redis.CloudAuthentication.Azure.ClientSecret.IsUnknown() && !r.Openai.TokenVault.Cache.Redis.CloudAuthentication.Azure.ClientSecret.IsNull() {
+								*clientSecret18 = r.Openai.TokenVault.Cache.Redis.CloudAuthentication.Azure.ClientSecret.ValueString()
+							} else {
+								clientSecret18 = nil
+							}
+							tenantId18 := new(string)
+							if !r.Openai.TokenVault.Cache.Redis.CloudAuthentication.Azure.TenantID.IsUnknown() && !r.Openai.TokenVault.Cache.Redis.CloudAuthentication.Azure.TenantID.IsNull() {
+								*tenantId18 = r.Openai.TokenVault.Cache.Redis.CloudAuthentication.Azure.TenantID.ValueString()
+							} else {
+								tenantId18 = nil
+							}
+							aiGatewayRedisAzureAuthentication17 = &shared.AIGatewayRedisAzureAuthentication{
+								ClientID:     clientId18,
+								ClientSecret: clientSecret18,
+								TenantID:     tenantId18,
+							}
+						}
+						if aiGatewayRedisAzureAuthentication17 != nil {
+							cloudAuthentication17 = &shared.AIGatewayRedisCloudAuthentication{
+								AIGatewayRedisAzureAuthentication: aiGatewayRedisAzureAuthentication17,
+							}
+						}
+						var aiGatewayRedisGCPAuthentication17 *shared.AIGatewayRedisGCPAuthentication
+						if r.Openai.TokenVault.Cache.Redis.CloudAuthentication.Gcp != nil {
+							serviceAccountJson18 := new(string)
+							if !r.Openai.TokenVault.Cache.Redis.CloudAuthentication.Gcp.ServiceAccountJSON.IsUnknown() && !r.Openai.TokenVault.Cache.Redis.CloudAuthentication.Gcp.ServiceAccountJSON.IsNull() {
+								*serviceAccountJson18 = r.Openai.TokenVault.Cache.Redis.CloudAuthentication.Gcp.ServiceAccountJSON.ValueString()
+							} else {
+								serviceAccountJson18 = nil
+							}
+							aiGatewayRedisGCPAuthentication17 = &shared.AIGatewayRedisGCPAuthentication{
+								ServiceAccountJSON: serviceAccountJson18,
+							}
+						}
+						if aiGatewayRedisGCPAuthentication17 != nil {
+							cloudAuthentication17 = &shared.AIGatewayRedisCloudAuthentication{
+								AIGatewayRedisGCPAuthentication: aiGatewayRedisGCPAuthentication17,
+							}
+						}
+					}
 					redis17 = &shared.AIGatewayRedisCloudConfiguration{
-						CloudAuthentication: cloudAuthentication17,
 						Cluster:             cluster17,
 						ConnectTimeout:      connectTimeout17,
 						ConnectionIsProxied: connectionIsProxied17,
@@ -15885,6 +15884,7 @@ func (r *AIGatewayModelProviderResourceModel) ToSharedCreateAIGatewayModelProvid
 						Ssl:                 ssl17,
 						SslVerify:           sslVerify17,
 						Username:            username35,
+						CloudAuthentication: cloudAuthentication17,
 					}
 				}
 				cache17 = &shared.Cache{
@@ -16062,116 +16062,6 @@ func (r *AIGatewayModelProviderResourceModel) ToSharedCreateAIGatewayModelProvid
 			if r.Vercel.TokenVault.Cache != nil {
 				var redis18 *shared.AIGatewayRedisCloudConfiguration
 				if r.Vercel.TokenVault.Cache.Redis != nil {
-					var cloudAuthentication18 *shared.CloudAuthentication
-					if r.Vercel.TokenVault.Cache.Redis.CloudAuthentication != nil {
-						var aiGatewayRedisAWSAuthentication18 *shared.AIGatewayRedisAWSAuthentication
-						if r.Vercel.TokenVault.Cache.Redis.CloudAuthentication.Aws != nil {
-							accessKeyId20 := new(string)
-							if !r.Vercel.TokenVault.Cache.Redis.CloudAuthentication.Aws.AccessKeyID.IsUnknown() && !r.Vercel.TokenVault.Cache.Redis.CloudAuthentication.Aws.AccessKeyID.IsNull() {
-								*accessKeyId20 = r.Vercel.TokenVault.Cache.Redis.CloudAuthentication.Aws.AccessKeyID.ValueString()
-							} else {
-								accessKeyId20 = nil
-							}
-							assumeRoleArn20 := new(string)
-							if !r.Vercel.TokenVault.Cache.Redis.CloudAuthentication.Aws.AssumeRoleArn.IsUnknown() && !r.Vercel.TokenVault.Cache.Redis.CloudAuthentication.Aws.AssumeRoleArn.IsNull() {
-								*assumeRoleArn20 = r.Vercel.TokenVault.Cache.Redis.CloudAuthentication.Aws.AssumeRoleArn.ValueString()
-							} else {
-								assumeRoleArn20 = nil
-							}
-							cacheName18 := new(string)
-							if !r.Vercel.TokenVault.Cache.Redis.CloudAuthentication.Aws.CacheName.IsUnknown() && !r.Vercel.TokenVault.Cache.Redis.CloudAuthentication.Aws.CacheName.IsNull() {
-								*cacheName18 = r.Vercel.TokenVault.Cache.Redis.CloudAuthentication.Aws.CacheName.ValueString()
-							} else {
-								cacheName18 = nil
-							}
-							isServerless18 := new(bool)
-							if !r.Vercel.TokenVault.Cache.Redis.CloudAuthentication.Aws.IsServerless.IsUnknown() && !r.Vercel.TokenVault.Cache.Redis.CloudAuthentication.Aws.IsServerless.IsNull() {
-								*isServerless18 = r.Vercel.TokenVault.Cache.Redis.CloudAuthentication.Aws.IsServerless.ValueBool()
-							} else {
-								isServerless18 = nil
-							}
-							region19 := new(string)
-							if !r.Vercel.TokenVault.Cache.Redis.CloudAuthentication.Aws.Region.IsUnknown() && !r.Vercel.TokenVault.Cache.Redis.CloudAuthentication.Aws.Region.IsNull() {
-								*region19 = r.Vercel.TokenVault.Cache.Redis.CloudAuthentication.Aws.Region.ValueString()
-							} else {
-								region19 = nil
-							}
-							roleSessionName20 := new(string)
-							if !r.Vercel.TokenVault.Cache.Redis.CloudAuthentication.Aws.RoleSessionName.IsUnknown() && !r.Vercel.TokenVault.Cache.Redis.CloudAuthentication.Aws.RoleSessionName.IsNull() {
-								*roleSessionName20 = r.Vercel.TokenVault.Cache.Redis.CloudAuthentication.Aws.RoleSessionName.ValueString()
-							} else {
-								roleSessionName20 = nil
-							}
-							secretAccessKey20 := new(string)
-							if !r.Vercel.TokenVault.Cache.Redis.CloudAuthentication.Aws.SecretAccessKey.IsUnknown() && !r.Vercel.TokenVault.Cache.Redis.CloudAuthentication.Aws.SecretAccessKey.IsNull() {
-								*secretAccessKey20 = r.Vercel.TokenVault.Cache.Redis.CloudAuthentication.Aws.SecretAccessKey.ValueString()
-							} else {
-								secretAccessKey20 = nil
-							}
-							aiGatewayRedisAWSAuthentication18 = &shared.AIGatewayRedisAWSAuthentication{
-								AccessKeyID:     accessKeyId20,
-								AssumeRoleArn:   assumeRoleArn20,
-								CacheName:       cacheName18,
-								IsServerless:    isServerless18,
-								Region:          region19,
-								RoleSessionName: roleSessionName20,
-								SecretAccessKey: secretAccessKey20,
-							}
-						}
-						if aiGatewayRedisAWSAuthentication18 != nil {
-							cloudAuthentication18 = &shared.CloudAuthentication{
-								AIGatewayRedisAWSAuthentication: aiGatewayRedisAWSAuthentication18,
-							}
-						}
-						var aiGatewayRedisAzureAuthentication18 *shared.AIGatewayRedisAzureAuthentication
-						if r.Vercel.TokenVault.Cache.Redis.CloudAuthentication.Azure != nil {
-							clientId19 := new(string)
-							if !r.Vercel.TokenVault.Cache.Redis.CloudAuthentication.Azure.ClientID.IsUnknown() && !r.Vercel.TokenVault.Cache.Redis.CloudAuthentication.Azure.ClientID.IsNull() {
-								*clientId19 = r.Vercel.TokenVault.Cache.Redis.CloudAuthentication.Azure.ClientID.ValueString()
-							} else {
-								clientId19 = nil
-							}
-							clientSecret19 := new(string)
-							if !r.Vercel.TokenVault.Cache.Redis.CloudAuthentication.Azure.ClientSecret.IsUnknown() && !r.Vercel.TokenVault.Cache.Redis.CloudAuthentication.Azure.ClientSecret.IsNull() {
-								*clientSecret19 = r.Vercel.TokenVault.Cache.Redis.CloudAuthentication.Azure.ClientSecret.ValueString()
-							} else {
-								clientSecret19 = nil
-							}
-							tenantId19 := new(string)
-							if !r.Vercel.TokenVault.Cache.Redis.CloudAuthentication.Azure.TenantID.IsUnknown() && !r.Vercel.TokenVault.Cache.Redis.CloudAuthentication.Azure.TenantID.IsNull() {
-								*tenantId19 = r.Vercel.TokenVault.Cache.Redis.CloudAuthentication.Azure.TenantID.ValueString()
-							} else {
-								tenantId19 = nil
-							}
-							aiGatewayRedisAzureAuthentication18 = &shared.AIGatewayRedisAzureAuthentication{
-								ClientID:     clientId19,
-								ClientSecret: clientSecret19,
-								TenantID:     tenantId19,
-							}
-						}
-						if aiGatewayRedisAzureAuthentication18 != nil {
-							cloudAuthentication18 = &shared.CloudAuthentication{
-								AIGatewayRedisAzureAuthentication: aiGatewayRedisAzureAuthentication18,
-							}
-						}
-						var aiGatewayRedisGCPAuthentication18 *shared.AIGatewayRedisGCPAuthentication
-						if r.Vercel.TokenVault.Cache.Redis.CloudAuthentication.Gcp != nil {
-							serviceAccountJson19 := new(string)
-							if !r.Vercel.TokenVault.Cache.Redis.CloudAuthentication.Gcp.ServiceAccountJSON.IsUnknown() && !r.Vercel.TokenVault.Cache.Redis.CloudAuthentication.Gcp.ServiceAccountJSON.IsNull() {
-								*serviceAccountJson19 = r.Vercel.TokenVault.Cache.Redis.CloudAuthentication.Gcp.ServiceAccountJSON.ValueString()
-							} else {
-								serviceAccountJson19 = nil
-							}
-							aiGatewayRedisGCPAuthentication18 = &shared.AIGatewayRedisGCPAuthentication{
-								ServiceAccountJSON: serviceAccountJson19,
-							}
-						}
-						if aiGatewayRedisGCPAuthentication18 != nil {
-							cloudAuthentication18 = &shared.CloudAuthentication{
-								AIGatewayRedisGCPAuthentication: aiGatewayRedisGCPAuthentication18,
-							}
-						}
-					}
 					var cluster18 *shared.Cluster
 					if r.Vercel.TokenVault.Cache.Redis.Cluster != nil {
 						maxRedirections18 := new(int64)
@@ -16354,8 +16244,117 @@ func (r *AIGatewayModelProviderResourceModel) ToSharedCreateAIGatewayModelProvid
 					} else {
 						username37 = nil
 					}
+					var cloudAuthentication18 *shared.AIGatewayRedisCloudAuthentication
+					if r.Vercel.TokenVault.Cache.Redis.CloudAuthentication != nil {
+						var aiGatewayRedisAWSAuthentication18 *shared.AIGatewayRedisAWSAuthentication
+						if r.Vercel.TokenVault.Cache.Redis.CloudAuthentication.Aws != nil {
+							accessKeyId20 := new(string)
+							if !r.Vercel.TokenVault.Cache.Redis.CloudAuthentication.Aws.AccessKeyID.IsUnknown() && !r.Vercel.TokenVault.Cache.Redis.CloudAuthentication.Aws.AccessKeyID.IsNull() {
+								*accessKeyId20 = r.Vercel.TokenVault.Cache.Redis.CloudAuthentication.Aws.AccessKeyID.ValueString()
+							} else {
+								accessKeyId20 = nil
+							}
+							assumeRoleArn20 := new(string)
+							if !r.Vercel.TokenVault.Cache.Redis.CloudAuthentication.Aws.AssumeRoleArn.IsUnknown() && !r.Vercel.TokenVault.Cache.Redis.CloudAuthentication.Aws.AssumeRoleArn.IsNull() {
+								*assumeRoleArn20 = r.Vercel.TokenVault.Cache.Redis.CloudAuthentication.Aws.AssumeRoleArn.ValueString()
+							} else {
+								assumeRoleArn20 = nil
+							}
+							cacheName18 := new(string)
+							if !r.Vercel.TokenVault.Cache.Redis.CloudAuthentication.Aws.CacheName.IsUnknown() && !r.Vercel.TokenVault.Cache.Redis.CloudAuthentication.Aws.CacheName.IsNull() {
+								*cacheName18 = r.Vercel.TokenVault.Cache.Redis.CloudAuthentication.Aws.CacheName.ValueString()
+							} else {
+								cacheName18 = nil
+							}
+							isServerless18 := new(bool)
+							if !r.Vercel.TokenVault.Cache.Redis.CloudAuthentication.Aws.IsServerless.IsUnknown() && !r.Vercel.TokenVault.Cache.Redis.CloudAuthentication.Aws.IsServerless.IsNull() {
+								*isServerless18 = r.Vercel.TokenVault.Cache.Redis.CloudAuthentication.Aws.IsServerless.ValueBool()
+							} else {
+								isServerless18 = nil
+							}
+							region19 := new(string)
+							if !r.Vercel.TokenVault.Cache.Redis.CloudAuthentication.Aws.Region.IsUnknown() && !r.Vercel.TokenVault.Cache.Redis.CloudAuthentication.Aws.Region.IsNull() {
+								*region19 = r.Vercel.TokenVault.Cache.Redis.CloudAuthentication.Aws.Region.ValueString()
+							} else {
+								region19 = nil
+							}
+							roleSessionName20 := new(string)
+							if !r.Vercel.TokenVault.Cache.Redis.CloudAuthentication.Aws.RoleSessionName.IsUnknown() && !r.Vercel.TokenVault.Cache.Redis.CloudAuthentication.Aws.RoleSessionName.IsNull() {
+								*roleSessionName20 = r.Vercel.TokenVault.Cache.Redis.CloudAuthentication.Aws.RoleSessionName.ValueString()
+							} else {
+								roleSessionName20 = nil
+							}
+							secretAccessKey20 := new(string)
+							if !r.Vercel.TokenVault.Cache.Redis.CloudAuthentication.Aws.SecretAccessKey.IsUnknown() && !r.Vercel.TokenVault.Cache.Redis.CloudAuthentication.Aws.SecretAccessKey.IsNull() {
+								*secretAccessKey20 = r.Vercel.TokenVault.Cache.Redis.CloudAuthentication.Aws.SecretAccessKey.ValueString()
+							} else {
+								secretAccessKey20 = nil
+							}
+							aiGatewayRedisAWSAuthentication18 = &shared.AIGatewayRedisAWSAuthentication{
+								AccessKeyID:     accessKeyId20,
+								AssumeRoleArn:   assumeRoleArn20,
+								CacheName:       cacheName18,
+								IsServerless:    isServerless18,
+								Region:          region19,
+								RoleSessionName: roleSessionName20,
+								SecretAccessKey: secretAccessKey20,
+							}
+						}
+						if aiGatewayRedisAWSAuthentication18 != nil {
+							cloudAuthentication18 = &shared.AIGatewayRedisCloudAuthentication{
+								AIGatewayRedisAWSAuthentication: aiGatewayRedisAWSAuthentication18,
+							}
+						}
+						var aiGatewayRedisAzureAuthentication18 *shared.AIGatewayRedisAzureAuthentication
+						if r.Vercel.TokenVault.Cache.Redis.CloudAuthentication.Azure != nil {
+							clientId19 := new(string)
+							if !r.Vercel.TokenVault.Cache.Redis.CloudAuthentication.Azure.ClientID.IsUnknown() && !r.Vercel.TokenVault.Cache.Redis.CloudAuthentication.Azure.ClientID.IsNull() {
+								*clientId19 = r.Vercel.TokenVault.Cache.Redis.CloudAuthentication.Azure.ClientID.ValueString()
+							} else {
+								clientId19 = nil
+							}
+							clientSecret19 := new(string)
+							if !r.Vercel.TokenVault.Cache.Redis.CloudAuthentication.Azure.ClientSecret.IsUnknown() && !r.Vercel.TokenVault.Cache.Redis.CloudAuthentication.Azure.ClientSecret.IsNull() {
+								*clientSecret19 = r.Vercel.TokenVault.Cache.Redis.CloudAuthentication.Azure.ClientSecret.ValueString()
+							} else {
+								clientSecret19 = nil
+							}
+							tenantId19 := new(string)
+							if !r.Vercel.TokenVault.Cache.Redis.CloudAuthentication.Azure.TenantID.IsUnknown() && !r.Vercel.TokenVault.Cache.Redis.CloudAuthentication.Azure.TenantID.IsNull() {
+								*tenantId19 = r.Vercel.TokenVault.Cache.Redis.CloudAuthentication.Azure.TenantID.ValueString()
+							} else {
+								tenantId19 = nil
+							}
+							aiGatewayRedisAzureAuthentication18 = &shared.AIGatewayRedisAzureAuthentication{
+								ClientID:     clientId19,
+								ClientSecret: clientSecret19,
+								TenantID:     tenantId19,
+							}
+						}
+						if aiGatewayRedisAzureAuthentication18 != nil {
+							cloudAuthentication18 = &shared.AIGatewayRedisCloudAuthentication{
+								AIGatewayRedisAzureAuthentication: aiGatewayRedisAzureAuthentication18,
+							}
+						}
+						var aiGatewayRedisGCPAuthentication18 *shared.AIGatewayRedisGCPAuthentication
+						if r.Vercel.TokenVault.Cache.Redis.CloudAuthentication.Gcp != nil {
+							serviceAccountJson19 := new(string)
+							if !r.Vercel.TokenVault.Cache.Redis.CloudAuthentication.Gcp.ServiceAccountJSON.IsUnknown() && !r.Vercel.TokenVault.Cache.Redis.CloudAuthentication.Gcp.ServiceAccountJSON.IsNull() {
+								*serviceAccountJson19 = r.Vercel.TokenVault.Cache.Redis.CloudAuthentication.Gcp.ServiceAccountJSON.ValueString()
+							} else {
+								serviceAccountJson19 = nil
+							}
+							aiGatewayRedisGCPAuthentication18 = &shared.AIGatewayRedisGCPAuthentication{
+								ServiceAccountJSON: serviceAccountJson19,
+							}
+						}
+						if aiGatewayRedisGCPAuthentication18 != nil {
+							cloudAuthentication18 = &shared.AIGatewayRedisCloudAuthentication{
+								AIGatewayRedisGCPAuthentication: aiGatewayRedisGCPAuthentication18,
+							}
+						}
+					}
 					redis18 = &shared.AIGatewayRedisCloudConfiguration{
-						CloudAuthentication: cloudAuthentication18,
 						Cluster:             cluster18,
 						ConnectTimeout:      connectTimeout18,
 						ConnectionIsProxied: connectionIsProxied18,
@@ -16371,6 +16370,7 @@ func (r *AIGatewayModelProviderResourceModel) ToSharedCreateAIGatewayModelProvid
 						Ssl:                 ssl18,
 						SslVerify:           sslVerify18,
 						Username:            username37,
+						CloudAuthentication: cloudAuthentication18,
 					}
 				}
 				cache18 = &shared.Cache{
@@ -16548,116 +16548,6 @@ func (r *AIGatewayModelProviderResourceModel) ToSharedCreateAIGatewayModelProvid
 			if r.Vllm.TokenVault.Cache != nil {
 				var redis19 *shared.AIGatewayRedisCloudConfiguration
 				if r.Vllm.TokenVault.Cache.Redis != nil {
-					var cloudAuthentication19 *shared.CloudAuthentication
-					if r.Vllm.TokenVault.Cache.Redis.CloudAuthentication != nil {
-						var aiGatewayRedisAWSAuthentication19 *shared.AIGatewayRedisAWSAuthentication
-						if r.Vllm.TokenVault.Cache.Redis.CloudAuthentication.Aws != nil {
-							accessKeyId21 := new(string)
-							if !r.Vllm.TokenVault.Cache.Redis.CloudAuthentication.Aws.AccessKeyID.IsUnknown() && !r.Vllm.TokenVault.Cache.Redis.CloudAuthentication.Aws.AccessKeyID.IsNull() {
-								*accessKeyId21 = r.Vllm.TokenVault.Cache.Redis.CloudAuthentication.Aws.AccessKeyID.ValueString()
-							} else {
-								accessKeyId21 = nil
-							}
-							assumeRoleArn21 := new(string)
-							if !r.Vllm.TokenVault.Cache.Redis.CloudAuthentication.Aws.AssumeRoleArn.IsUnknown() && !r.Vllm.TokenVault.Cache.Redis.CloudAuthentication.Aws.AssumeRoleArn.IsNull() {
-								*assumeRoleArn21 = r.Vllm.TokenVault.Cache.Redis.CloudAuthentication.Aws.AssumeRoleArn.ValueString()
-							} else {
-								assumeRoleArn21 = nil
-							}
-							cacheName19 := new(string)
-							if !r.Vllm.TokenVault.Cache.Redis.CloudAuthentication.Aws.CacheName.IsUnknown() && !r.Vllm.TokenVault.Cache.Redis.CloudAuthentication.Aws.CacheName.IsNull() {
-								*cacheName19 = r.Vllm.TokenVault.Cache.Redis.CloudAuthentication.Aws.CacheName.ValueString()
-							} else {
-								cacheName19 = nil
-							}
-							isServerless19 := new(bool)
-							if !r.Vllm.TokenVault.Cache.Redis.CloudAuthentication.Aws.IsServerless.IsUnknown() && !r.Vllm.TokenVault.Cache.Redis.CloudAuthentication.Aws.IsServerless.IsNull() {
-								*isServerless19 = r.Vllm.TokenVault.Cache.Redis.CloudAuthentication.Aws.IsServerless.ValueBool()
-							} else {
-								isServerless19 = nil
-							}
-							region20 := new(string)
-							if !r.Vllm.TokenVault.Cache.Redis.CloudAuthentication.Aws.Region.IsUnknown() && !r.Vllm.TokenVault.Cache.Redis.CloudAuthentication.Aws.Region.IsNull() {
-								*region20 = r.Vllm.TokenVault.Cache.Redis.CloudAuthentication.Aws.Region.ValueString()
-							} else {
-								region20 = nil
-							}
-							roleSessionName21 := new(string)
-							if !r.Vllm.TokenVault.Cache.Redis.CloudAuthentication.Aws.RoleSessionName.IsUnknown() && !r.Vllm.TokenVault.Cache.Redis.CloudAuthentication.Aws.RoleSessionName.IsNull() {
-								*roleSessionName21 = r.Vllm.TokenVault.Cache.Redis.CloudAuthentication.Aws.RoleSessionName.ValueString()
-							} else {
-								roleSessionName21 = nil
-							}
-							secretAccessKey21 := new(string)
-							if !r.Vllm.TokenVault.Cache.Redis.CloudAuthentication.Aws.SecretAccessKey.IsUnknown() && !r.Vllm.TokenVault.Cache.Redis.CloudAuthentication.Aws.SecretAccessKey.IsNull() {
-								*secretAccessKey21 = r.Vllm.TokenVault.Cache.Redis.CloudAuthentication.Aws.SecretAccessKey.ValueString()
-							} else {
-								secretAccessKey21 = nil
-							}
-							aiGatewayRedisAWSAuthentication19 = &shared.AIGatewayRedisAWSAuthentication{
-								AccessKeyID:     accessKeyId21,
-								AssumeRoleArn:   assumeRoleArn21,
-								CacheName:       cacheName19,
-								IsServerless:    isServerless19,
-								Region:          region20,
-								RoleSessionName: roleSessionName21,
-								SecretAccessKey: secretAccessKey21,
-							}
-						}
-						if aiGatewayRedisAWSAuthentication19 != nil {
-							cloudAuthentication19 = &shared.CloudAuthentication{
-								AIGatewayRedisAWSAuthentication: aiGatewayRedisAWSAuthentication19,
-							}
-						}
-						var aiGatewayRedisAzureAuthentication19 *shared.AIGatewayRedisAzureAuthentication
-						if r.Vllm.TokenVault.Cache.Redis.CloudAuthentication.Azure != nil {
-							clientId20 := new(string)
-							if !r.Vllm.TokenVault.Cache.Redis.CloudAuthentication.Azure.ClientID.IsUnknown() && !r.Vllm.TokenVault.Cache.Redis.CloudAuthentication.Azure.ClientID.IsNull() {
-								*clientId20 = r.Vllm.TokenVault.Cache.Redis.CloudAuthentication.Azure.ClientID.ValueString()
-							} else {
-								clientId20 = nil
-							}
-							clientSecret20 := new(string)
-							if !r.Vllm.TokenVault.Cache.Redis.CloudAuthentication.Azure.ClientSecret.IsUnknown() && !r.Vllm.TokenVault.Cache.Redis.CloudAuthentication.Azure.ClientSecret.IsNull() {
-								*clientSecret20 = r.Vllm.TokenVault.Cache.Redis.CloudAuthentication.Azure.ClientSecret.ValueString()
-							} else {
-								clientSecret20 = nil
-							}
-							tenantId20 := new(string)
-							if !r.Vllm.TokenVault.Cache.Redis.CloudAuthentication.Azure.TenantID.IsUnknown() && !r.Vllm.TokenVault.Cache.Redis.CloudAuthentication.Azure.TenantID.IsNull() {
-								*tenantId20 = r.Vllm.TokenVault.Cache.Redis.CloudAuthentication.Azure.TenantID.ValueString()
-							} else {
-								tenantId20 = nil
-							}
-							aiGatewayRedisAzureAuthentication19 = &shared.AIGatewayRedisAzureAuthentication{
-								ClientID:     clientId20,
-								ClientSecret: clientSecret20,
-								TenantID:     tenantId20,
-							}
-						}
-						if aiGatewayRedisAzureAuthentication19 != nil {
-							cloudAuthentication19 = &shared.CloudAuthentication{
-								AIGatewayRedisAzureAuthentication: aiGatewayRedisAzureAuthentication19,
-							}
-						}
-						var aiGatewayRedisGCPAuthentication19 *shared.AIGatewayRedisGCPAuthentication
-						if r.Vllm.TokenVault.Cache.Redis.CloudAuthentication.Gcp != nil {
-							serviceAccountJson20 := new(string)
-							if !r.Vllm.TokenVault.Cache.Redis.CloudAuthentication.Gcp.ServiceAccountJSON.IsUnknown() && !r.Vllm.TokenVault.Cache.Redis.CloudAuthentication.Gcp.ServiceAccountJSON.IsNull() {
-								*serviceAccountJson20 = r.Vllm.TokenVault.Cache.Redis.CloudAuthentication.Gcp.ServiceAccountJSON.ValueString()
-							} else {
-								serviceAccountJson20 = nil
-							}
-							aiGatewayRedisGCPAuthentication19 = &shared.AIGatewayRedisGCPAuthentication{
-								ServiceAccountJSON: serviceAccountJson20,
-							}
-						}
-						if aiGatewayRedisGCPAuthentication19 != nil {
-							cloudAuthentication19 = &shared.CloudAuthentication{
-								AIGatewayRedisGCPAuthentication: aiGatewayRedisGCPAuthentication19,
-							}
-						}
-					}
 					var cluster19 *shared.Cluster
 					if r.Vllm.TokenVault.Cache.Redis.Cluster != nil {
 						maxRedirections19 := new(int64)
@@ -16840,8 +16730,117 @@ func (r *AIGatewayModelProviderResourceModel) ToSharedCreateAIGatewayModelProvid
 					} else {
 						username39 = nil
 					}
+					var cloudAuthentication19 *shared.AIGatewayRedisCloudAuthentication
+					if r.Vllm.TokenVault.Cache.Redis.CloudAuthentication != nil {
+						var aiGatewayRedisAWSAuthentication19 *shared.AIGatewayRedisAWSAuthentication
+						if r.Vllm.TokenVault.Cache.Redis.CloudAuthentication.Aws != nil {
+							accessKeyId21 := new(string)
+							if !r.Vllm.TokenVault.Cache.Redis.CloudAuthentication.Aws.AccessKeyID.IsUnknown() && !r.Vllm.TokenVault.Cache.Redis.CloudAuthentication.Aws.AccessKeyID.IsNull() {
+								*accessKeyId21 = r.Vllm.TokenVault.Cache.Redis.CloudAuthentication.Aws.AccessKeyID.ValueString()
+							} else {
+								accessKeyId21 = nil
+							}
+							assumeRoleArn21 := new(string)
+							if !r.Vllm.TokenVault.Cache.Redis.CloudAuthentication.Aws.AssumeRoleArn.IsUnknown() && !r.Vllm.TokenVault.Cache.Redis.CloudAuthentication.Aws.AssumeRoleArn.IsNull() {
+								*assumeRoleArn21 = r.Vllm.TokenVault.Cache.Redis.CloudAuthentication.Aws.AssumeRoleArn.ValueString()
+							} else {
+								assumeRoleArn21 = nil
+							}
+							cacheName19 := new(string)
+							if !r.Vllm.TokenVault.Cache.Redis.CloudAuthentication.Aws.CacheName.IsUnknown() && !r.Vllm.TokenVault.Cache.Redis.CloudAuthentication.Aws.CacheName.IsNull() {
+								*cacheName19 = r.Vllm.TokenVault.Cache.Redis.CloudAuthentication.Aws.CacheName.ValueString()
+							} else {
+								cacheName19 = nil
+							}
+							isServerless19 := new(bool)
+							if !r.Vllm.TokenVault.Cache.Redis.CloudAuthentication.Aws.IsServerless.IsUnknown() && !r.Vllm.TokenVault.Cache.Redis.CloudAuthentication.Aws.IsServerless.IsNull() {
+								*isServerless19 = r.Vllm.TokenVault.Cache.Redis.CloudAuthentication.Aws.IsServerless.ValueBool()
+							} else {
+								isServerless19 = nil
+							}
+							region20 := new(string)
+							if !r.Vllm.TokenVault.Cache.Redis.CloudAuthentication.Aws.Region.IsUnknown() && !r.Vllm.TokenVault.Cache.Redis.CloudAuthentication.Aws.Region.IsNull() {
+								*region20 = r.Vllm.TokenVault.Cache.Redis.CloudAuthentication.Aws.Region.ValueString()
+							} else {
+								region20 = nil
+							}
+							roleSessionName21 := new(string)
+							if !r.Vllm.TokenVault.Cache.Redis.CloudAuthentication.Aws.RoleSessionName.IsUnknown() && !r.Vllm.TokenVault.Cache.Redis.CloudAuthentication.Aws.RoleSessionName.IsNull() {
+								*roleSessionName21 = r.Vllm.TokenVault.Cache.Redis.CloudAuthentication.Aws.RoleSessionName.ValueString()
+							} else {
+								roleSessionName21 = nil
+							}
+							secretAccessKey21 := new(string)
+							if !r.Vllm.TokenVault.Cache.Redis.CloudAuthentication.Aws.SecretAccessKey.IsUnknown() && !r.Vllm.TokenVault.Cache.Redis.CloudAuthentication.Aws.SecretAccessKey.IsNull() {
+								*secretAccessKey21 = r.Vllm.TokenVault.Cache.Redis.CloudAuthentication.Aws.SecretAccessKey.ValueString()
+							} else {
+								secretAccessKey21 = nil
+							}
+							aiGatewayRedisAWSAuthentication19 = &shared.AIGatewayRedisAWSAuthentication{
+								AccessKeyID:     accessKeyId21,
+								AssumeRoleArn:   assumeRoleArn21,
+								CacheName:       cacheName19,
+								IsServerless:    isServerless19,
+								Region:          region20,
+								RoleSessionName: roleSessionName21,
+								SecretAccessKey: secretAccessKey21,
+							}
+						}
+						if aiGatewayRedisAWSAuthentication19 != nil {
+							cloudAuthentication19 = &shared.AIGatewayRedisCloudAuthentication{
+								AIGatewayRedisAWSAuthentication: aiGatewayRedisAWSAuthentication19,
+							}
+						}
+						var aiGatewayRedisAzureAuthentication19 *shared.AIGatewayRedisAzureAuthentication
+						if r.Vllm.TokenVault.Cache.Redis.CloudAuthentication.Azure != nil {
+							clientId20 := new(string)
+							if !r.Vllm.TokenVault.Cache.Redis.CloudAuthentication.Azure.ClientID.IsUnknown() && !r.Vllm.TokenVault.Cache.Redis.CloudAuthentication.Azure.ClientID.IsNull() {
+								*clientId20 = r.Vllm.TokenVault.Cache.Redis.CloudAuthentication.Azure.ClientID.ValueString()
+							} else {
+								clientId20 = nil
+							}
+							clientSecret20 := new(string)
+							if !r.Vllm.TokenVault.Cache.Redis.CloudAuthentication.Azure.ClientSecret.IsUnknown() && !r.Vllm.TokenVault.Cache.Redis.CloudAuthentication.Azure.ClientSecret.IsNull() {
+								*clientSecret20 = r.Vllm.TokenVault.Cache.Redis.CloudAuthentication.Azure.ClientSecret.ValueString()
+							} else {
+								clientSecret20 = nil
+							}
+							tenantId20 := new(string)
+							if !r.Vllm.TokenVault.Cache.Redis.CloudAuthentication.Azure.TenantID.IsUnknown() && !r.Vllm.TokenVault.Cache.Redis.CloudAuthentication.Azure.TenantID.IsNull() {
+								*tenantId20 = r.Vllm.TokenVault.Cache.Redis.CloudAuthentication.Azure.TenantID.ValueString()
+							} else {
+								tenantId20 = nil
+							}
+							aiGatewayRedisAzureAuthentication19 = &shared.AIGatewayRedisAzureAuthentication{
+								ClientID:     clientId20,
+								ClientSecret: clientSecret20,
+								TenantID:     tenantId20,
+							}
+						}
+						if aiGatewayRedisAzureAuthentication19 != nil {
+							cloudAuthentication19 = &shared.AIGatewayRedisCloudAuthentication{
+								AIGatewayRedisAzureAuthentication: aiGatewayRedisAzureAuthentication19,
+							}
+						}
+						var aiGatewayRedisGCPAuthentication19 *shared.AIGatewayRedisGCPAuthentication
+						if r.Vllm.TokenVault.Cache.Redis.CloudAuthentication.Gcp != nil {
+							serviceAccountJson20 := new(string)
+							if !r.Vllm.TokenVault.Cache.Redis.CloudAuthentication.Gcp.ServiceAccountJSON.IsUnknown() && !r.Vllm.TokenVault.Cache.Redis.CloudAuthentication.Gcp.ServiceAccountJSON.IsNull() {
+								*serviceAccountJson20 = r.Vllm.TokenVault.Cache.Redis.CloudAuthentication.Gcp.ServiceAccountJSON.ValueString()
+							} else {
+								serviceAccountJson20 = nil
+							}
+							aiGatewayRedisGCPAuthentication19 = &shared.AIGatewayRedisGCPAuthentication{
+								ServiceAccountJSON: serviceAccountJson20,
+							}
+						}
+						if aiGatewayRedisGCPAuthentication19 != nil {
+							cloudAuthentication19 = &shared.AIGatewayRedisCloudAuthentication{
+								AIGatewayRedisGCPAuthentication: aiGatewayRedisGCPAuthentication19,
+							}
+						}
+					}
 					redis19 = &shared.AIGatewayRedisCloudConfiguration{
-						CloudAuthentication: cloudAuthentication19,
 						Cluster:             cluster19,
 						ConnectTimeout:      connectTimeout19,
 						ConnectionIsProxied: connectionIsProxied19,
@@ -16857,6 +16856,7 @@ func (r *AIGatewayModelProviderResourceModel) ToSharedCreateAIGatewayModelProvid
 						Ssl:                 ssl19,
 						SslVerify:           sslVerify19,
 						Username:            username39,
+						CloudAuthentication: cloudAuthentication19,
 					}
 				}
 				cache19 = &shared.Cache{
@@ -17034,116 +17034,6 @@ func (r *AIGatewayModelProviderResourceModel) ToSharedCreateAIGatewayModelProvid
 			if r.Xai.TokenVault.Cache != nil {
 				var redis20 *shared.AIGatewayRedisCloudConfiguration
 				if r.Xai.TokenVault.Cache.Redis != nil {
-					var cloudAuthentication20 *shared.CloudAuthentication
-					if r.Xai.TokenVault.Cache.Redis.CloudAuthentication != nil {
-						var aiGatewayRedisAWSAuthentication20 *shared.AIGatewayRedisAWSAuthentication
-						if r.Xai.TokenVault.Cache.Redis.CloudAuthentication.Aws != nil {
-							accessKeyId22 := new(string)
-							if !r.Xai.TokenVault.Cache.Redis.CloudAuthentication.Aws.AccessKeyID.IsUnknown() && !r.Xai.TokenVault.Cache.Redis.CloudAuthentication.Aws.AccessKeyID.IsNull() {
-								*accessKeyId22 = r.Xai.TokenVault.Cache.Redis.CloudAuthentication.Aws.AccessKeyID.ValueString()
-							} else {
-								accessKeyId22 = nil
-							}
-							assumeRoleArn22 := new(string)
-							if !r.Xai.TokenVault.Cache.Redis.CloudAuthentication.Aws.AssumeRoleArn.IsUnknown() && !r.Xai.TokenVault.Cache.Redis.CloudAuthentication.Aws.AssumeRoleArn.IsNull() {
-								*assumeRoleArn22 = r.Xai.TokenVault.Cache.Redis.CloudAuthentication.Aws.AssumeRoleArn.ValueString()
-							} else {
-								assumeRoleArn22 = nil
-							}
-							cacheName20 := new(string)
-							if !r.Xai.TokenVault.Cache.Redis.CloudAuthentication.Aws.CacheName.IsUnknown() && !r.Xai.TokenVault.Cache.Redis.CloudAuthentication.Aws.CacheName.IsNull() {
-								*cacheName20 = r.Xai.TokenVault.Cache.Redis.CloudAuthentication.Aws.CacheName.ValueString()
-							} else {
-								cacheName20 = nil
-							}
-							isServerless20 := new(bool)
-							if !r.Xai.TokenVault.Cache.Redis.CloudAuthentication.Aws.IsServerless.IsUnknown() && !r.Xai.TokenVault.Cache.Redis.CloudAuthentication.Aws.IsServerless.IsNull() {
-								*isServerless20 = r.Xai.TokenVault.Cache.Redis.CloudAuthentication.Aws.IsServerless.ValueBool()
-							} else {
-								isServerless20 = nil
-							}
-							region21 := new(string)
-							if !r.Xai.TokenVault.Cache.Redis.CloudAuthentication.Aws.Region.IsUnknown() && !r.Xai.TokenVault.Cache.Redis.CloudAuthentication.Aws.Region.IsNull() {
-								*region21 = r.Xai.TokenVault.Cache.Redis.CloudAuthentication.Aws.Region.ValueString()
-							} else {
-								region21 = nil
-							}
-							roleSessionName22 := new(string)
-							if !r.Xai.TokenVault.Cache.Redis.CloudAuthentication.Aws.RoleSessionName.IsUnknown() && !r.Xai.TokenVault.Cache.Redis.CloudAuthentication.Aws.RoleSessionName.IsNull() {
-								*roleSessionName22 = r.Xai.TokenVault.Cache.Redis.CloudAuthentication.Aws.RoleSessionName.ValueString()
-							} else {
-								roleSessionName22 = nil
-							}
-							secretAccessKey22 := new(string)
-							if !r.Xai.TokenVault.Cache.Redis.CloudAuthentication.Aws.SecretAccessKey.IsUnknown() && !r.Xai.TokenVault.Cache.Redis.CloudAuthentication.Aws.SecretAccessKey.IsNull() {
-								*secretAccessKey22 = r.Xai.TokenVault.Cache.Redis.CloudAuthentication.Aws.SecretAccessKey.ValueString()
-							} else {
-								secretAccessKey22 = nil
-							}
-							aiGatewayRedisAWSAuthentication20 = &shared.AIGatewayRedisAWSAuthentication{
-								AccessKeyID:     accessKeyId22,
-								AssumeRoleArn:   assumeRoleArn22,
-								CacheName:       cacheName20,
-								IsServerless:    isServerless20,
-								Region:          region21,
-								RoleSessionName: roleSessionName22,
-								SecretAccessKey: secretAccessKey22,
-							}
-						}
-						if aiGatewayRedisAWSAuthentication20 != nil {
-							cloudAuthentication20 = &shared.CloudAuthentication{
-								AIGatewayRedisAWSAuthentication: aiGatewayRedisAWSAuthentication20,
-							}
-						}
-						var aiGatewayRedisAzureAuthentication20 *shared.AIGatewayRedisAzureAuthentication
-						if r.Xai.TokenVault.Cache.Redis.CloudAuthentication.Azure != nil {
-							clientId21 := new(string)
-							if !r.Xai.TokenVault.Cache.Redis.CloudAuthentication.Azure.ClientID.IsUnknown() && !r.Xai.TokenVault.Cache.Redis.CloudAuthentication.Azure.ClientID.IsNull() {
-								*clientId21 = r.Xai.TokenVault.Cache.Redis.CloudAuthentication.Azure.ClientID.ValueString()
-							} else {
-								clientId21 = nil
-							}
-							clientSecret21 := new(string)
-							if !r.Xai.TokenVault.Cache.Redis.CloudAuthentication.Azure.ClientSecret.IsUnknown() && !r.Xai.TokenVault.Cache.Redis.CloudAuthentication.Azure.ClientSecret.IsNull() {
-								*clientSecret21 = r.Xai.TokenVault.Cache.Redis.CloudAuthentication.Azure.ClientSecret.ValueString()
-							} else {
-								clientSecret21 = nil
-							}
-							tenantId21 := new(string)
-							if !r.Xai.TokenVault.Cache.Redis.CloudAuthentication.Azure.TenantID.IsUnknown() && !r.Xai.TokenVault.Cache.Redis.CloudAuthentication.Azure.TenantID.IsNull() {
-								*tenantId21 = r.Xai.TokenVault.Cache.Redis.CloudAuthentication.Azure.TenantID.ValueString()
-							} else {
-								tenantId21 = nil
-							}
-							aiGatewayRedisAzureAuthentication20 = &shared.AIGatewayRedisAzureAuthentication{
-								ClientID:     clientId21,
-								ClientSecret: clientSecret21,
-								TenantID:     tenantId21,
-							}
-						}
-						if aiGatewayRedisAzureAuthentication20 != nil {
-							cloudAuthentication20 = &shared.CloudAuthentication{
-								AIGatewayRedisAzureAuthentication: aiGatewayRedisAzureAuthentication20,
-							}
-						}
-						var aiGatewayRedisGCPAuthentication20 *shared.AIGatewayRedisGCPAuthentication
-						if r.Xai.TokenVault.Cache.Redis.CloudAuthentication.Gcp != nil {
-							serviceAccountJson21 := new(string)
-							if !r.Xai.TokenVault.Cache.Redis.CloudAuthentication.Gcp.ServiceAccountJSON.IsUnknown() && !r.Xai.TokenVault.Cache.Redis.CloudAuthentication.Gcp.ServiceAccountJSON.IsNull() {
-								*serviceAccountJson21 = r.Xai.TokenVault.Cache.Redis.CloudAuthentication.Gcp.ServiceAccountJSON.ValueString()
-							} else {
-								serviceAccountJson21 = nil
-							}
-							aiGatewayRedisGCPAuthentication20 = &shared.AIGatewayRedisGCPAuthentication{
-								ServiceAccountJSON: serviceAccountJson21,
-							}
-						}
-						if aiGatewayRedisGCPAuthentication20 != nil {
-							cloudAuthentication20 = &shared.CloudAuthentication{
-								AIGatewayRedisGCPAuthentication: aiGatewayRedisGCPAuthentication20,
-							}
-						}
-					}
 					var cluster20 *shared.Cluster
 					if r.Xai.TokenVault.Cache.Redis.Cluster != nil {
 						maxRedirections20 := new(int64)
@@ -17326,8 +17216,117 @@ func (r *AIGatewayModelProviderResourceModel) ToSharedCreateAIGatewayModelProvid
 					} else {
 						username41 = nil
 					}
+					var cloudAuthentication20 *shared.AIGatewayRedisCloudAuthentication
+					if r.Xai.TokenVault.Cache.Redis.CloudAuthentication != nil {
+						var aiGatewayRedisAWSAuthentication20 *shared.AIGatewayRedisAWSAuthentication
+						if r.Xai.TokenVault.Cache.Redis.CloudAuthentication.Aws != nil {
+							accessKeyId22 := new(string)
+							if !r.Xai.TokenVault.Cache.Redis.CloudAuthentication.Aws.AccessKeyID.IsUnknown() && !r.Xai.TokenVault.Cache.Redis.CloudAuthentication.Aws.AccessKeyID.IsNull() {
+								*accessKeyId22 = r.Xai.TokenVault.Cache.Redis.CloudAuthentication.Aws.AccessKeyID.ValueString()
+							} else {
+								accessKeyId22 = nil
+							}
+							assumeRoleArn22 := new(string)
+							if !r.Xai.TokenVault.Cache.Redis.CloudAuthentication.Aws.AssumeRoleArn.IsUnknown() && !r.Xai.TokenVault.Cache.Redis.CloudAuthentication.Aws.AssumeRoleArn.IsNull() {
+								*assumeRoleArn22 = r.Xai.TokenVault.Cache.Redis.CloudAuthentication.Aws.AssumeRoleArn.ValueString()
+							} else {
+								assumeRoleArn22 = nil
+							}
+							cacheName20 := new(string)
+							if !r.Xai.TokenVault.Cache.Redis.CloudAuthentication.Aws.CacheName.IsUnknown() && !r.Xai.TokenVault.Cache.Redis.CloudAuthentication.Aws.CacheName.IsNull() {
+								*cacheName20 = r.Xai.TokenVault.Cache.Redis.CloudAuthentication.Aws.CacheName.ValueString()
+							} else {
+								cacheName20 = nil
+							}
+							isServerless20 := new(bool)
+							if !r.Xai.TokenVault.Cache.Redis.CloudAuthentication.Aws.IsServerless.IsUnknown() && !r.Xai.TokenVault.Cache.Redis.CloudAuthentication.Aws.IsServerless.IsNull() {
+								*isServerless20 = r.Xai.TokenVault.Cache.Redis.CloudAuthentication.Aws.IsServerless.ValueBool()
+							} else {
+								isServerless20 = nil
+							}
+							region21 := new(string)
+							if !r.Xai.TokenVault.Cache.Redis.CloudAuthentication.Aws.Region.IsUnknown() && !r.Xai.TokenVault.Cache.Redis.CloudAuthentication.Aws.Region.IsNull() {
+								*region21 = r.Xai.TokenVault.Cache.Redis.CloudAuthentication.Aws.Region.ValueString()
+							} else {
+								region21 = nil
+							}
+							roleSessionName22 := new(string)
+							if !r.Xai.TokenVault.Cache.Redis.CloudAuthentication.Aws.RoleSessionName.IsUnknown() && !r.Xai.TokenVault.Cache.Redis.CloudAuthentication.Aws.RoleSessionName.IsNull() {
+								*roleSessionName22 = r.Xai.TokenVault.Cache.Redis.CloudAuthentication.Aws.RoleSessionName.ValueString()
+							} else {
+								roleSessionName22 = nil
+							}
+							secretAccessKey22 := new(string)
+							if !r.Xai.TokenVault.Cache.Redis.CloudAuthentication.Aws.SecretAccessKey.IsUnknown() && !r.Xai.TokenVault.Cache.Redis.CloudAuthentication.Aws.SecretAccessKey.IsNull() {
+								*secretAccessKey22 = r.Xai.TokenVault.Cache.Redis.CloudAuthentication.Aws.SecretAccessKey.ValueString()
+							} else {
+								secretAccessKey22 = nil
+							}
+							aiGatewayRedisAWSAuthentication20 = &shared.AIGatewayRedisAWSAuthentication{
+								AccessKeyID:     accessKeyId22,
+								AssumeRoleArn:   assumeRoleArn22,
+								CacheName:       cacheName20,
+								IsServerless:    isServerless20,
+								Region:          region21,
+								RoleSessionName: roleSessionName22,
+								SecretAccessKey: secretAccessKey22,
+							}
+						}
+						if aiGatewayRedisAWSAuthentication20 != nil {
+							cloudAuthentication20 = &shared.AIGatewayRedisCloudAuthentication{
+								AIGatewayRedisAWSAuthentication: aiGatewayRedisAWSAuthentication20,
+							}
+						}
+						var aiGatewayRedisAzureAuthentication20 *shared.AIGatewayRedisAzureAuthentication
+						if r.Xai.TokenVault.Cache.Redis.CloudAuthentication.Azure != nil {
+							clientId21 := new(string)
+							if !r.Xai.TokenVault.Cache.Redis.CloudAuthentication.Azure.ClientID.IsUnknown() && !r.Xai.TokenVault.Cache.Redis.CloudAuthentication.Azure.ClientID.IsNull() {
+								*clientId21 = r.Xai.TokenVault.Cache.Redis.CloudAuthentication.Azure.ClientID.ValueString()
+							} else {
+								clientId21 = nil
+							}
+							clientSecret21 := new(string)
+							if !r.Xai.TokenVault.Cache.Redis.CloudAuthentication.Azure.ClientSecret.IsUnknown() && !r.Xai.TokenVault.Cache.Redis.CloudAuthentication.Azure.ClientSecret.IsNull() {
+								*clientSecret21 = r.Xai.TokenVault.Cache.Redis.CloudAuthentication.Azure.ClientSecret.ValueString()
+							} else {
+								clientSecret21 = nil
+							}
+							tenantId21 := new(string)
+							if !r.Xai.TokenVault.Cache.Redis.CloudAuthentication.Azure.TenantID.IsUnknown() && !r.Xai.TokenVault.Cache.Redis.CloudAuthentication.Azure.TenantID.IsNull() {
+								*tenantId21 = r.Xai.TokenVault.Cache.Redis.CloudAuthentication.Azure.TenantID.ValueString()
+							} else {
+								tenantId21 = nil
+							}
+							aiGatewayRedisAzureAuthentication20 = &shared.AIGatewayRedisAzureAuthentication{
+								ClientID:     clientId21,
+								ClientSecret: clientSecret21,
+								TenantID:     tenantId21,
+							}
+						}
+						if aiGatewayRedisAzureAuthentication20 != nil {
+							cloudAuthentication20 = &shared.AIGatewayRedisCloudAuthentication{
+								AIGatewayRedisAzureAuthentication: aiGatewayRedisAzureAuthentication20,
+							}
+						}
+						var aiGatewayRedisGCPAuthentication20 *shared.AIGatewayRedisGCPAuthentication
+						if r.Xai.TokenVault.Cache.Redis.CloudAuthentication.Gcp != nil {
+							serviceAccountJson21 := new(string)
+							if !r.Xai.TokenVault.Cache.Redis.CloudAuthentication.Gcp.ServiceAccountJSON.IsUnknown() && !r.Xai.TokenVault.Cache.Redis.CloudAuthentication.Gcp.ServiceAccountJSON.IsNull() {
+								*serviceAccountJson21 = r.Xai.TokenVault.Cache.Redis.CloudAuthentication.Gcp.ServiceAccountJSON.ValueString()
+							} else {
+								serviceAccountJson21 = nil
+							}
+							aiGatewayRedisGCPAuthentication20 = &shared.AIGatewayRedisGCPAuthentication{
+								ServiceAccountJSON: serviceAccountJson21,
+							}
+						}
+						if aiGatewayRedisGCPAuthentication20 != nil {
+							cloudAuthentication20 = &shared.AIGatewayRedisCloudAuthentication{
+								AIGatewayRedisGCPAuthentication: aiGatewayRedisGCPAuthentication20,
+							}
+						}
+					}
 					redis20 = &shared.AIGatewayRedisCloudConfiguration{
-						CloudAuthentication: cloudAuthentication20,
 						Cluster:             cluster20,
 						ConnectTimeout:      connectTimeout20,
 						ConnectionIsProxied: connectionIsProxied20,
@@ -17343,6 +17342,7 @@ func (r *AIGatewayModelProviderResourceModel) ToSharedCreateAIGatewayModelProvid
 						Ssl:                 ssl20,
 						SslVerify:           sslVerify20,
 						Username:            username41,
+						CloudAuthentication: cloudAuthentication20,
 					}
 				}
 				cache20 = &shared.Cache{
@@ -17520,116 +17520,6 @@ func (r *AIGatewayModelProviderResourceModel) ToSharedCreateAIGatewayModelProvid
 			if r.Sagemaker.TokenVault.Cache != nil {
 				var redis21 *shared.AIGatewayRedisCloudConfiguration
 				if r.Sagemaker.TokenVault.Cache.Redis != nil {
-					var cloudAuthentication21 *shared.CloudAuthentication
-					if r.Sagemaker.TokenVault.Cache.Redis.CloudAuthentication != nil {
-						var aiGatewayRedisAWSAuthentication21 *shared.AIGatewayRedisAWSAuthentication
-						if r.Sagemaker.TokenVault.Cache.Redis.CloudAuthentication.Aws != nil {
-							accessKeyId23 := new(string)
-							if !r.Sagemaker.TokenVault.Cache.Redis.CloudAuthentication.Aws.AccessKeyID.IsUnknown() && !r.Sagemaker.TokenVault.Cache.Redis.CloudAuthentication.Aws.AccessKeyID.IsNull() {
-								*accessKeyId23 = r.Sagemaker.TokenVault.Cache.Redis.CloudAuthentication.Aws.AccessKeyID.ValueString()
-							} else {
-								accessKeyId23 = nil
-							}
-							assumeRoleArn23 := new(string)
-							if !r.Sagemaker.TokenVault.Cache.Redis.CloudAuthentication.Aws.AssumeRoleArn.IsUnknown() && !r.Sagemaker.TokenVault.Cache.Redis.CloudAuthentication.Aws.AssumeRoleArn.IsNull() {
-								*assumeRoleArn23 = r.Sagemaker.TokenVault.Cache.Redis.CloudAuthentication.Aws.AssumeRoleArn.ValueString()
-							} else {
-								assumeRoleArn23 = nil
-							}
-							cacheName21 := new(string)
-							if !r.Sagemaker.TokenVault.Cache.Redis.CloudAuthentication.Aws.CacheName.IsUnknown() && !r.Sagemaker.TokenVault.Cache.Redis.CloudAuthentication.Aws.CacheName.IsNull() {
-								*cacheName21 = r.Sagemaker.TokenVault.Cache.Redis.CloudAuthentication.Aws.CacheName.ValueString()
-							} else {
-								cacheName21 = nil
-							}
-							isServerless21 := new(bool)
-							if !r.Sagemaker.TokenVault.Cache.Redis.CloudAuthentication.Aws.IsServerless.IsUnknown() && !r.Sagemaker.TokenVault.Cache.Redis.CloudAuthentication.Aws.IsServerless.IsNull() {
-								*isServerless21 = r.Sagemaker.TokenVault.Cache.Redis.CloudAuthentication.Aws.IsServerless.ValueBool()
-							} else {
-								isServerless21 = nil
-							}
-							region22 := new(string)
-							if !r.Sagemaker.TokenVault.Cache.Redis.CloudAuthentication.Aws.Region.IsUnknown() && !r.Sagemaker.TokenVault.Cache.Redis.CloudAuthentication.Aws.Region.IsNull() {
-								*region22 = r.Sagemaker.TokenVault.Cache.Redis.CloudAuthentication.Aws.Region.ValueString()
-							} else {
-								region22 = nil
-							}
-							roleSessionName23 := new(string)
-							if !r.Sagemaker.TokenVault.Cache.Redis.CloudAuthentication.Aws.RoleSessionName.IsUnknown() && !r.Sagemaker.TokenVault.Cache.Redis.CloudAuthentication.Aws.RoleSessionName.IsNull() {
-								*roleSessionName23 = r.Sagemaker.TokenVault.Cache.Redis.CloudAuthentication.Aws.RoleSessionName.ValueString()
-							} else {
-								roleSessionName23 = nil
-							}
-							secretAccessKey23 := new(string)
-							if !r.Sagemaker.TokenVault.Cache.Redis.CloudAuthentication.Aws.SecretAccessKey.IsUnknown() && !r.Sagemaker.TokenVault.Cache.Redis.CloudAuthentication.Aws.SecretAccessKey.IsNull() {
-								*secretAccessKey23 = r.Sagemaker.TokenVault.Cache.Redis.CloudAuthentication.Aws.SecretAccessKey.ValueString()
-							} else {
-								secretAccessKey23 = nil
-							}
-							aiGatewayRedisAWSAuthentication21 = &shared.AIGatewayRedisAWSAuthentication{
-								AccessKeyID:     accessKeyId23,
-								AssumeRoleArn:   assumeRoleArn23,
-								CacheName:       cacheName21,
-								IsServerless:    isServerless21,
-								Region:          region22,
-								RoleSessionName: roleSessionName23,
-								SecretAccessKey: secretAccessKey23,
-							}
-						}
-						if aiGatewayRedisAWSAuthentication21 != nil {
-							cloudAuthentication21 = &shared.CloudAuthentication{
-								AIGatewayRedisAWSAuthentication: aiGatewayRedisAWSAuthentication21,
-							}
-						}
-						var aiGatewayRedisAzureAuthentication21 *shared.AIGatewayRedisAzureAuthentication
-						if r.Sagemaker.TokenVault.Cache.Redis.CloudAuthentication.Azure != nil {
-							clientId22 := new(string)
-							if !r.Sagemaker.TokenVault.Cache.Redis.CloudAuthentication.Azure.ClientID.IsUnknown() && !r.Sagemaker.TokenVault.Cache.Redis.CloudAuthentication.Azure.ClientID.IsNull() {
-								*clientId22 = r.Sagemaker.TokenVault.Cache.Redis.CloudAuthentication.Azure.ClientID.ValueString()
-							} else {
-								clientId22 = nil
-							}
-							clientSecret22 := new(string)
-							if !r.Sagemaker.TokenVault.Cache.Redis.CloudAuthentication.Azure.ClientSecret.IsUnknown() && !r.Sagemaker.TokenVault.Cache.Redis.CloudAuthentication.Azure.ClientSecret.IsNull() {
-								*clientSecret22 = r.Sagemaker.TokenVault.Cache.Redis.CloudAuthentication.Azure.ClientSecret.ValueString()
-							} else {
-								clientSecret22 = nil
-							}
-							tenantId22 := new(string)
-							if !r.Sagemaker.TokenVault.Cache.Redis.CloudAuthentication.Azure.TenantID.IsUnknown() && !r.Sagemaker.TokenVault.Cache.Redis.CloudAuthentication.Azure.TenantID.IsNull() {
-								*tenantId22 = r.Sagemaker.TokenVault.Cache.Redis.CloudAuthentication.Azure.TenantID.ValueString()
-							} else {
-								tenantId22 = nil
-							}
-							aiGatewayRedisAzureAuthentication21 = &shared.AIGatewayRedisAzureAuthentication{
-								ClientID:     clientId22,
-								ClientSecret: clientSecret22,
-								TenantID:     tenantId22,
-							}
-						}
-						if aiGatewayRedisAzureAuthentication21 != nil {
-							cloudAuthentication21 = &shared.CloudAuthentication{
-								AIGatewayRedisAzureAuthentication: aiGatewayRedisAzureAuthentication21,
-							}
-						}
-						var aiGatewayRedisGCPAuthentication21 *shared.AIGatewayRedisGCPAuthentication
-						if r.Sagemaker.TokenVault.Cache.Redis.CloudAuthentication.Gcp != nil {
-							serviceAccountJson22 := new(string)
-							if !r.Sagemaker.TokenVault.Cache.Redis.CloudAuthentication.Gcp.ServiceAccountJSON.IsUnknown() && !r.Sagemaker.TokenVault.Cache.Redis.CloudAuthentication.Gcp.ServiceAccountJSON.IsNull() {
-								*serviceAccountJson22 = r.Sagemaker.TokenVault.Cache.Redis.CloudAuthentication.Gcp.ServiceAccountJSON.ValueString()
-							} else {
-								serviceAccountJson22 = nil
-							}
-							aiGatewayRedisGCPAuthentication21 = &shared.AIGatewayRedisGCPAuthentication{
-								ServiceAccountJSON: serviceAccountJson22,
-							}
-						}
-						if aiGatewayRedisGCPAuthentication21 != nil {
-							cloudAuthentication21 = &shared.CloudAuthentication{
-								AIGatewayRedisGCPAuthentication: aiGatewayRedisGCPAuthentication21,
-							}
-						}
-					}
 					var cluster21 *shared.Cluster
 					if r.Sagemaker.TokenVault.Cache.Redis.Cluster != nil {
 						maxRedirections21 := new(int64)
@@ -17812,8 +17702,117 @@ func (r *AIGatewayModelProviderResourceModel) ToSharedCreateAIGatewayModelProvid
 					} else {
 						username43 = nil
 					}
+					var cloudAuthentication21 *shared.AIGatewayRedisCloudAuthentication
+					if r.Sagemaker.TokenVault.Cache.Redis.CloudAuthentication != nil {
+						var aiGatewayRedisAWSAuthentication21 *shared.AIGatewayRedisAWSAuthentication
+						if r.Sagemaker.TokenVault.Cache.Redis.CloudAuthentication.Aws != nil {
+							accessKeyId23 := new(string)
+							if !r.Sagemaker.TokenVault.Cache.Redis.CloudAuthentication.Aws.AccessKeyID.IsUnknown() && !r.Sagemaker.TokenVault.Cache.Redis.CloudAuthentication.Aws.AccessKeyID.IsNull() {
+								*accessKeyId23 = r.Sagemaker.TokenVault.Cache.Redis.CloudAuthentication.Aws.AccessKeyID.ValueString()
+							} else {
+								accessKeyId23 = nil
+							}
+							assumeRoleArn23 := new(string)
+							if !r.Sagemaker.TokenVault.Cache.Redis.CloudAuthentication.Aws.AssumeRoleArn.IsUnknown() && !r.Sagemaker.TokenVault.Cache.Redis.CloudAuthentication.Aws.AssumeRoleArn.IsNull() {
+								*assumeRoleArn23 = r.Sagemaker.TokenVault.Cache.Redis.CloudAuthentication.Aws.AssumeRoleArn.ValueString()
+							} else {
+								assumeRoleArn23 = nil
+							}
+							cacheName21 := new(string)
+							if !r.Sagemaker.TokenVault.Cache.Redis.CloudAuthentication.Aws.CacheName.IsUnknown() && !r.Sagemaker.TokenVault.Cache.Redis.CloudAuthentication.Aws.CacheName.IsNull() {
+								*cacheName21 = r.Sagemaker.TokenVault.Cache.Redis.CloudAuthentication.Aws.CacheName.ValueString()
+							} else {
+								cacheName21 = nil
+							}
+							isServerless21 := new(bool)
+							if !r.Sagemaker.TokenVault.Cache.Redis.CloudAuthentication.Aws.IsServerless.IsUnknown() && !r.Sagemaker.TokenVault.Cache.Redis.CloudAuthentication.Aws.IsServerless.IsNull() {
+								*isServerless21 = r.Sagemaker.TokenVault.Cache.Redis.CloudAuthentication.Aws.IsServerless.ValueBool()
+							} else {
+								isServerless21 = nil
+							}
+							region22 := new(string)
+							if !r.Sagemaker.TokenVault.Cache.Redis.CloudAuthentication.Aws.Region.IsUnknown() && !r.Sagemaker.TokenVault.Cache.Redis.CloudAuthentication.Aws.Region.IsNull() {
+								*region22 = r.Sagemaker.TokenVault.Cache.Redis.CloudAuthentication.Aws.Region.ValueString()
+							} else {
+								region22 = nil
+							}
+							roleSessionName23 := new(string)
+							if !r.Sagemaker.TokenVault.Cache.Redis.CloudAuthentication.Aws.RoleSessionName.IsUnknown() && !r.Sagemaker.TokenVault.Cache.Redis.CloudAuthentication.Aws.RoleSessionName.IsNull() {
+								*roleSessionName23 = r.Sagemaker.TokenVault.Cache.Redis.CloudAuthentication.Aws.RoleSessionName.ValueString()
+							} else {
+								roleSessionName23 = nil
+							}
+							secretAccessKey23 := new(string)
+							if !r.Sagemaker.TokenVault.Cache.Redis.CloudAuthentication.Aws.SecretAccessKey.IsUnknown() && !r.Sagemaker.TokenVault.Cache.Redis.CloudAuthentication.Aws.SecretAccessKey.IsNull() {
+								*secretAccessKey23 = r.Sagemaker.TokenVault.Cache.Redis.CloudAuthentication.Aws.SecretAccessKey.ValueString()
+							} else {
+								secretAccessKey23 = nil
+							}
+							aiGatewayRedisAWSAuthentication21 = &shared.AIGatewayRedisAWSAuthentication{
+								AccessKeyID:     accessKeyId23,
+								AssumeRoleArn:   assumeRoleArn23,
+								CacheName:       cacheName21,
+								IsServerless:    isServerless21,
+								Region:          region22,
+								RoleSessionName: roleSessionName23,
+								SecretAccessKey: secretAccessKey23,
+							}
+						}
+						if aiGatewayRedisAWSAuthentication21 != nil {
+							cloudAuthentication21 = &shared.AIGatewayRedisCloudAuthentication{
+								AIGatewayRedisAWSAuthentication: aiGatewayRedisAWSAuthentication21,
+							}
+						}
+						var aiGatewayRedisAzureAuthentication21 *shared.AIGatewayRedisAzureAuthentication
+						if r.Sagemaker.TokenVault.Cache.Redis.CloudAuthentication.Azure != nil {
+							clientId22 := new(string)
+							if !r.Sagemaker.TokenVault.Cache.Redis.CloudAuthentication.Azure.ClientID.IsUnknown() && !r.Sagemaker.TokenVault.Cache.Redis.CloudAuthentication.Azure.ClientID.IsNull() {
+								*clientId22 = r.Sagemaker.TokenVault.Cache.Redis.CloudAuthentication.Azure.ClientID.ValueString()
+							} else {
+								clientId22 = nil
+							}
+							clientSecret22 := new(string)
+							if !r.Sagemaker.TokenVault.Cache.Redis.CloudAuthentication.Azure.ClientSecret.IsUnknown() && !r.Sagemaker.TokenVault.Cache.Redis.CloudAuthentication.Azure.ClientSecret.IsNull() {
+								*clientSecret22 = r.Sagemaker.TokenVault.Cache.Redis.CloudAuthentication.Azure.ClientSecret.ValueString()
+							} else {
+								clientSecret22 = nil
+							}
+							tenantId22 := new(string)
+							if !r.Sagemaker.TokenVault.Cache.Redis.CloudAuthentication.Azure.TenantID.IsUnknown() && !r.Sagemaker.TokenVault.Cache.Redis.CloudAuthentication.Azure.TenantID.IsNull() {
+								*tenantId22 = r.Sagemaker.TokenVault.Cache.Redis.CloudAuthentication.Azure.TenantID.ValueString()
+							} else {
+								tenantId22 = nil
+							}
+							aiGatewayRedisAzureAuthentication21 = &shared.AIGatewayRedisAzureAuthentication{
+								ClientID:     clientId22,
+								ClientSecret: clientSecret22,
+								TenantID:     tenantId22,
+							}
+						}
+						if aiGatewayRedisAzureAuthentication21 != nil {
+							cloudAuthentication21 = &shared.AIGatewayRedisCloudAuthentication{
+								AIGatewayRedisAzureAuthentication: aiGatewayRedisAzureAuthentication21,
+							}
+						}
+						var aiGatewayRedisGCPAuthentication21 *shared.AIGatewayRedisGCPAuthentication
+						if r.Sagemaker.TokenVault.Cache.Redis.CloudAuthentication.Gcp != nil {
+							serviceAccountJson22 := new(string)
+							if !r.Sagemaker.TokenVault.Cache.Redis.CloudAuthentication.Gcp.ServiceAccountJSON.IsUnknown() && !r.Sagemaker.TokenVault.Cache.Redis.CloudAuthentication.Gcp.ServiceAccountJSON.IsNull() {
+								*serviceAccountJson22 = r.Sagemaker.TokenVault.Cache.Redis.CloudAuthentication.Gcp.ServiceAccountJSON.ValueString()
+							} else {
+								serviceAccountJson22 = nil
+							}
+							aiGatewayRedisGCPAuthentication21 = &shared.AIGatewayRedisGCPAuthentication{
+								ServiceAccountJSON: serviceAccountJson22,
+							}
+						}
+						if aiGatewayRedisGCPAuthentication21 != nil {
+							cloudAuthentication21 = &shared.AIGatewayRedisCloudAuthentication{
+								AIGatewayRedisGCPAuthentication: aiGatewayRedisGCPAuthentication21,
+							}
+						}
+					}
 					redis21 = &shared.AIGatewayRedisCloudConfiguration{
-						CloudAuthentication: cloudAuthentication21,
 						Cluster:             cluster21,
 						ConnectTimeout:      connectTimeout21,
 						ConnectionIsProxied: connectionIsProxied21,
@@ -17829,6 +17828,7 @@ func (r *AIGatewayModelProviderResourceModel) ToSharedCreateAIGatewayModelProvid
 						Ssl:                 ssl21,
 						SslVerify:           sslVerify21,
 						Username:            username43,
+						CloudAuthentication: cloudAuthentication21,
 					}
 				}
 				cache21 = &shared.Cache{
@@ -18054,116 +18054,6 @@ func (r *AIGatewayModelProviderResourceModel) ToSharedCreateAIGatewayModelProvid
 			if r.Togetherai.TokenVault.Cache != nil {
 				var redis22 *shared.AIGatewayRedisCloudConfiguration
 				if r.Togetherai.TokenVault.Cache.Redis != nil {
-					var cloudAuthentication22 *shared.CloudAuthentication
-					if r.Togetherai.TokenVault.Cache.Redis.CloudAuthentication != nil {
-						var aiGatewayRedisAWSAuthentication22 *shared.AIGatewayRedisAWSAuthentication
-						if r.Togetherai.TokenVault.Cache.Redis.CloudAuthentication.Aws != nil {
-							accessKeyId25 := new(string)
-							if !r.Togetherai.TokenVault.Cache.Redis.CloudAuthentication.Aws.AccessKeyID.IsUnknown() && !r.Togetherai.TokenVault.Cache.Redis.CloudAuthentication.Aws.AccessKeyID.IsNull() {
-								*accessKeyId25 = r.Togetherai.TokenVault.Cache.Redis.CloudAuthentication.Aws.AccessKeyID.ValueString()
-							} else {
-								accessKeyId25 = nil
-							}
-							assumeRoleArn24 := new(string)
-							if !r.Togetherai.TokenVault.Cache.Redis.CloudAuthentication.Aws.AssumeRoleArn.IsUnknown() && !r.Togetherai.TokenVault.Cache.Redis.CloudAuthentication.Aws.AssumeRoleArn.IsNull() {
-								*assumeRoleArn24 = r.Togetherai.TokenVault.Cache.Redis.CloudAuthentication.Aws.AssumeRoleArn.ValueString()
-							} else {
-								assumeRoleArn24 = nil
-							}
-							cacheName22 := new(string)
-							if !r.Togetherai.TokenVault.Cache.Redis.CloudAuthentication.Aws.CacheName.IsUnknown() && !r.Togetherai.TokenVault.Cache.Redis.CloudAuthentication.Aws.CacheName.IsNull() {
-								*cacheName22 = r.Togetherai.TokenVault.Cache.Redis.CloudAuthentication.Aws.CacheName.ValueString()
-							} else {
-								cacheName22 = nil
-							}
-							isServerless22 := new(bool)
-							if !r.Togetherai.TokenVault.Cache.Redis.CloudAuthentication.Aws.IsServerless.IsUnknown() && !r.Togetherai.TokenVault.Cache.Redis.CloudAuthentication.Aws.IsServerless.IsNull() {
-								*isServerless22 = r.Togetherai.TokenVault.Cache.Redis.CloudAuthentication.Aws.IsServerless.ValueBool()
-							} else {
-								isServerless22 = nil
-							}
-							region23 := new(string)
-							if !r.Togetherai.TokenVault.Cache.Redis.CloudAuthentication.Aws.Region.IsUnknown() && !r.Togetherai.TokenVault.Cache.Redis.CloudAuthentication.Aws.Region.IsNull() {
-								*region23 = r.Togetherai.TokenVault.Cache.Redis.CloudAuthentication.Aws.Region.ValueString()
-							} else {
-								region23 = nil
-							}
-							roleSessionName24 := new(string)
-							if !r.Togetherai.TokenVault.Cache.Redis.CloudAuthentication.Aws.RoleSessionName.IsUnknown() && !r.Togetherai.TokenVault.Cache.Redis.CloudAuthentication.Aws.RoleSessionName.IsNull() {
-								*roleSessionName24 = r.Togetherai.TokenVault.Cache.Redis.CloudAuthentication.Aws.RoleSessionName.ValueString()
-							} else {
-								roleSessionName24 = nil
-							}
-							secretAccessKey25 := new(string)
-							if !r.Togetherai.TokenVault.Cache.Redis.CloudAuthentication.Aws.SecretAccessKey.IsUnknown() && !r.Togetherai.TokenVault.Cache.Redis.CloudAuthentication.Aws.SecretAccessKey.IsNull() {
-								*secretAccessKey25 = r.Togetherai.TokenVault.Cache.Redis.CloudAuthentication.Aws.SecretAccessKey.ValueString()
-							} else {
-								secretAccessKey25 = nil
-							}
-							aiGatewayRedisAWSAuthentication22 = &shared.AIGatewayRedisAWSAuthentication{
-								AccessKeyID:     accessKeyId25,
-								AssumeRoleArn:   assumeRoleArn24,
-								CacheName:       cacheName22,
-								IsServerless:    isServerless22,
-								Region:          region23,
-								RoleSessionName: roleSessionName24,
-								SecretAccessKey: secretAccessKey25,
-							}
-						}
-						if aiGatewayRedisAWSAuthentication22 != nil {
-							cloudAuthentication22 = &shared.CloudAuthentication{
-								AIGatewayRedisAWSAuthentication: aiGatewayRedisAWSAuthentication22,
-							}
-						}
-						var aiGatewayRedisAzureAuthentication22 *shared.AIGatewayRedisAzureAuthentication
-						if r.Togetherai.TokenVault.Cache.Redis.CloudAuthentication.Azure != nil {
-							clientId23 := new(string)
-							if !r.Togetherai.TokenVault.Cache.Redis.CloudAuthentication.Azure.ClientID.IsUnknown() && !r.Togetherai.TokenVault.Cache.Redis.CloudAuthentication.Azure.ClientID.IsNull() {
-								*clientId23 = r.Togetherai.TokenVault.Cache.Redis.CloudAuthentication.Azure.ClientID.ValueString()
-							} else {
-								clientId23 = nil
-							}
-							clientSecret23 := new(string)
-							if !r.Togetherai.TokenVault.Cache.Redis.CloudAuthentication.Azure.ClientSecret.IsUnknown() && !r.Togetherai.TokenVault.Cache.Redis.CloudAuthentication.Azure.ClientSecret.IsNull() {
-								*clientSecret23 = r.Togetherai.TokenVault.Cache.Redis.CloudAuthentication.Azure.ClientSecret.ValueString()
-							} else {
-								clientSecret23 = nil
-							}
-							tenantId23 := new(string)
-							if !r.Togetherai.TokenVault.Cache.Redis.CloudAuthentication.Azure.TenantID.IsUnknown() && !r.Togetherai.TokenVault.Cache.Redis.CloudAuthentication.Azure.TenantID.IsNull() {
-								*tenantId23 = r.Togetherai.TokenVault.Cache.Redis.CloudAuthentication.Azure.TenantID.ValueString()
-							} else {
-								tenantId23 = nil
-							}
-							aiGatewayRedisAzureAuthentication22 = &shared.AIGatewayRedisAzureAuthentication{
-								ClientID:     clientId23,
-								ClientSecret: clientSecret23,
-								TenantID:     tenantId23,
-							}
-						}
-						if aiGatewayRedisAzureAuthentication22 != nil {
-							cloudAuthentication22 = &shared.CloudAuthentication{
-								AIGatewayRedisAzureAuthentication: aiGatewayRedisAzureAuthentication22,
-							}
-						}
-						var aiGatewayRedisGCPAuthentication22 *shared.AIGatewayRedisGCPAuthentication
-						if r.Togetherai.TokenVault.Cache.Redis.CloudAuthentication.Gcp != nil {
-							serviceAccountJson23 := new(string)
-							if !r.Togetherai.TokenVault.Cache.Redis.CloudAuthentication.Gcp.ServiceAccountJSON.IsUnknown() && !r.Togetherai.TokenVault.Cache.Redis.CloudAuthentication.Gcp.ServiceAccountJSON.IsNull() {
-								*serviceAccountJson23 = r.Togetherai.TokenVault.Cache.Redis.CloudAuthentication.Gcp.ServiceAccountJSON.ValueString()
-							} else {
-								serviceAccountJson23 = nil
-							}
-							aiGatewayRedisGCPAuthentication22 = &shared.AIGatewayRedisGCPAuthentication{
-								ServiceAccountJSON: serviceAccountJson23,
-							}
-						}
-						if aiGatewayRedisGCPAuthentication22 != nil {
-							cloudAuthentication22 = &shared.CloudAuthentication{
-								AIGatewayRedisGCPAuthentication: aiGatewayRedisGCPAuthentication22,
-							}
-						}
-					}
 					var cluster22 *shared.Cluster
 					if r.Togetherai.TokenVault.Cache.Redis.Cluster != nil {
 						maxRedirections22 := new(int64)
@@ -18346,8 +18236,117 @@ func (r *AIGatewayModelProviderResourceModel) ToSharedCreateAIGatewayModelProvid
 					} else {
 						username45 = nil
 					}
+					var cloudAuthentication22 *shared.AIGatewayRedisCloudAuthentication
+					if r.Togetherai.TokenVault.Cache.Redis.CloudAuthentication != nil {
+						var aiGatewayRedisAWSAuthentication22 *shared.AIGatewayRedisAWSAuthentication
+						if r.Togetherai.TokenVault.Cache.Redis.CloudAuthentication.Aws != nil {
+							accessKeyId25 := new(string)
+							if !r.Togetherai.TokenVault.Cache.Redis.CloudAuthentication.Aws.AccessKeyID.IsUnknown() && !r.Togetherai.TokenVault.Cache.Redis.CloudAuthentication.Aws.AccessKeyID.IsNull() {
+								*accessKeyId25 = r.Togetherai.TokenVault.Cache.Redis.CloudAuthentication.Aws.AccessKeyID.ValueString()
+							} else {
+								accessKeyId25 = nil
+							}
+							assumeRoleArn24 := new(string)
+							if !r.Togetherai.TokenVault.Cache.Redis.CloudAuthentication.Aws.AssumeRoleArn.IsUnknown() && !r.Togetherai.TokenVault.Cache.Redis.CloudAuthentication.Aws.AssumeRoleArn.IsNull() {
+								*assumeRoleArn24 = r.Togetherai.TokenVault.Cache.Redis.CloudAuthentication.Aws.AssumeRoleArn.ValueString()
+							} else {
+								assumeRoleArn24 = nil
+							}
+							cacheName22 := new(string)
+							if !r.Togetherai.TokenVault.Cache.Redis.CloudAuthentication.Aws.CacheName.IsUnknown() && !r.Togetherai.TokenVault.Cache.Redis.CloudAuthentication.Aws.CacheName.IsNull() {
+								*cacheName22 = r.Togetherai.TokenVault.Cache.Redis.CloudAuthentication.Aws.CacheName.ValueString()
+							} else {
+								cacheName22 = nil
+							}
+							isServerless22 := new(bool)
+							if !r.Togetherai.TokenVault.Cache.Redis.CloudAuthentication.Aws.IsServerless.IsUnknown() && !r.Togetherai.TokenVault.Cache.Redis.CloudAuthentication.Aws.IsServerless.IsNull() {
+								*isServerless22 = r.Togetherai.TokenVault.Cache.Redis.CloudAuthentication.Aws.IsServerless.ValueBool()
+							} else {
+								isServerless22 = nil
+							}
+							region23 := new(string)
+							if !r.Togetherai.TokenVault.Cache.Redis.CloudAuthentication.Aws.Region.IsUnknown() && !r.Togetherai.TokenVault.Cache.Redis.CloudAuthentication.Aws.Region.IsNull() {
+								*region23 = r.Togetherai.TokenVault.Cache.Redis.CloudAuthentication.Aws.Region.ValueString()
+							} else {
+								region23 = nil
+							}
+							roleSessionName24 := new(string)
+							if !r.Togetherai.TokenVault.Cache.Redis.CloudAuthentication.Aws.RoleSessionName.IsUnknown() && !r.Togetherai.TokenVault.Cache.Redis.CloudAuthentication.Aws.RoleSessionName.IsNull() {
+								*roleSessionName24 = r.Togetherai.TokenVault.Cache.Redis.CloudAuthentication.Aws.RoleSessionName.ValueString()
+							} else {
+								roleSessionName24 = nil
+							}
+							secretAccessKey25 := new(string)
+							if !r.Togetherai.TokenVault.Cache.Redis.CloudAuthentication.Aws.SecretAccessKey.IsUnknown() && !r.Togetherai.TokenVault.Cache.Redis.CloudAuthentication.Aws.SecretAccessKey.IsNull() {
+								*secretAccessKey25 = r.Togetherai.TokenVault.Cache.Redis.CloudAuthentication.Aws.SecretAccessKey.ValueString()
+							} else {
+								secretAccessKey25 = nil
+							}
+							aiGatewayRedisAWSAuthentication22 = &shared.AIGatewayRedisAWSAuthentication{
+								AccessKeyID:     accessKeyId25,
+								AssumeRoleArn:   assumeRoleArn24,
+								CacheName:       cacheName22,
+								IsServerless:    isServerless22,
+								Region:          region23,
+								RoleSessionName: roleSessionName24,
+								SecretAccessKey: secretAccessKey25,
+							}
+						}
+						if aiGatewayRedisAWSAuthentication22 != nil {
+							cloudAuthentication22 = &shared.AIGatewayRedisCloudAuthentication{
+								AIGatewayRedisAWSAuthentication: aiGatewayRedisAWSAuthentication22,
+							}
+						}
+						var aiGatewayRedisAzureAuthentication22 *shared.AIGatewayRedisAzureAuthentication
+						if r.Togetherai.TokenVault.Cache.Redis.CloudAuthentication.Azure != nil {
+							clientId23 := new(string)
+							if !r.Togetherai.TokenVault.Cache.Redis.CloudAuthentication.Azure.ClientID.IsUnknown() && !r.Togetherai.TokenVault.Cache.Redis.CloudAuthentication.Azure.ClientID.IsNull() {
+								*clientId23 = r.Togetherai.TokenVault.Cache.Redis.CloudAuthentication.Azure.ClientID.ValueString()
+							} else {
+								clientId23 = nil
+							}
+							clientSecret23 := new(string)
+							if !r.Togetherai.TokenVault.Cache.Redis.CloudAuthentication.Azure.ClientSecret.IsUnknown() && !r.Togetherai.TokenVault.Cache.Redis.CloudAuthentication.Azure.ClientSecret.IsNull() {
+								*clientSecret23 = r.Togetherai.TokenVault.Cache.Redis.CloudAuthentication.Azure.ClientSecret.ValueString()
+							} else {
+								clientSecret23 = nil
+							}
+							tenantId23 := new(string)
+							if !r.Togetherai.TokenVault.Cache.Redis.CloudAuthentication.Azure.TenantID.IsUnknown() && !r.Togetherai.TokenVault.Cache.Redis.CloudAuthentication.Azure.TenantID.IsNull() {
+								*tenantId23 = r.Togetherai.TokenVault.Cache.Redis.CloudAuthentication.Azure.TenantID.ValueString()
+							} else {
+								tenantId23 = nil
+							}
+							aiGatewayRedisAzureAuthentication22 = &shared.AIGatewayRedisAzureAuthentication{
+								ClientID:     clientId23,
+								ClientSecret: clientSecret23,
+								TenantID:     tenantId23,
+							}
+						}
+						if aiGatewayRedisAzureAuthentication22 != nil {
+							cloudAuthentication22 = &shared.AIGatewayRedisCloudAuthentication{
+								AIGatewayRedisAzureAuthentication: aiGatewayRedisAzureAuthentication22,
+							}
+						}
+						var aiGatewayRedisGCPAuthentication22 *shared.AIGatewayRedisGCPAuthentication
+						if r.Togetherai.TokenVault.Cache.Redis.CloudAuthentication.Gcp != nil {
+							serviceAccountJson23 := new(string)
+							if !r.Togetherai.TokenVault.Cache.Redis.CloudAuthentication.Gcp.ServiceAccountJSON.IsUnknown() && !r.Togetherai.TokenVault.Cache.Redis.CloudAuthentication.Gcp.ServiceAccountJSON.IsNull() {
+								*serviceAccountJson23 = r.Togetherai.TokenVault.Cache.Redis.CloudAuthentication.Gcp.ServiceAccountJSON.ValueString()
+							} else {
+								serviceAccountJson23 = nil
+							}
+							aiGatewayRedisGCPAuthentication22 = &shared.AIGatewayRedisGCPAuthentication{
+								ServiceAccountJSON: serviceAccountJson23,
+							}
+						}
+						if aiGatewayRedisGCPAuthentication22 != nil {
+							cloudAuthentication22 = &shared.AIGatewayRedisCloudAuthentication{
+								AIGatewayRedisGCPAuthentication: aiGatewayRedisGCPAuthentication22,
+							}
+						}
+					}
 					redis22 = &shared.AIGatewayRedisCloudConfiguration{
-						CloudAuthentication: cloudAuthentication22,
 						Cluster:             cluster22,
 						ConnectTimeout:      connectTimeout22,
 						ConnectionIsProxied: connectionIsProxied22,
@@ -18363,6 +18362,7 @@ func (r *AIGatewayModelProviderResourceModel) ToSharedCreateAIGatewayModelProvid
 						Ssl:                 ssl22,
 						SslVerify:           sslVerify22,
 						Username:            username45,
+						CloudAuthentication: cloudAuthentication22,
 					}
 				}
 				cache22 = &shared.Cache{
@@ -18540,116 +18540,6 @@ func (r *AIGatewayModelProviderResourceModel) ToSharedCreateAIGatewayModelProvid
 			if r.Typesafe.TokenVault.Cache != nil {
 				var redis23 *shared.AIGatewayRedisCloudConfiguration
 				if r.Typesafe.TokenVault.Cache.Redis != nil {
-					var cloudAuthentication23 *shared.CloudAuthentication
-					if r.Typesafe.TokenVault.Cache.Redis.CloudAuthentication != nil {
-						var aiGatewayRedisAWSAuthentication23 *shared.AIGatewayRedisAWSAuthentication
-						if r.Typesafe.TokenVault.Cache.Redis.CloudAuthentication.Aws != nil {
-							accessKeyId26 := new(string)
-							if !r.Typesafe.TokenVault.Cache.Redis.CloudAuthentication.Aws.AccessKeyID.IsUnknown() && !r.Typesafe.TokenVault.Cache.Redis.CloudAuthentication.Aws.AccessKeyID.IsNull() {
-								*accessKeyId26 = r.Typesafe.TokenVault.Cache.Redis.CloudAuthentication.Aws.AccessKeyID.ValueString()
-							} else {
-								accessKeyId26 = nil
-							}
-							assumeRoleArn25 := new(string)
-							if !r.Typesafe.TokenVault.Cache.Redis.CloudAuthentication.Aws.AssumeRoleArn.IsUnknown() && !r.Typesafe.TokenVault.Cache.Redis.CloudAuthentication.Aws.AssumeRoleArn.IsNull() {
-								*assumeRoleArn25 = r.Typesafe.TokenVault.Cache.Redis.CloudAuthentication.Aws.AssumeRoleArn.ValueString()
-							} else {
-								assumeRoleArn25 = nil
-							}
-							cacheName23 := new(string)
-							if !r.Typesafe.TokenVault.Cache.Redis.CloudAuthentication.Aws.CacheName.IsUnknown() && !r.Typesafe.TokenVault.Cache.Redis.CloudAuthentication.Aws.CacheName.IsNull() {
-								*cacheName23 = r.Typesafe.TokenVault.Cache.Redis.CloudAuthentication.Aws.CacheName.ValueString()
-							} else {
-								cacheName23 = nil
-							}
-							isServerless23 := new(bool)
-							if !r.Typesafe.TokenVault.Cache.Redis.CloudAuthentication.Aws.IsServerless.IsUnknown() && !r.Typesafe.TokenVault.Cache.Redis.CloudAuthentication.Aws.IsServerless.IsNull() {
-								*isServerless23 = r.Typesafe.TokenVault.Cache.Redis.CloudAuthentication.Aws.IsServerless.ValueBool()
-							} else {
-								isServerless23 = nil
-							}
-							region24 := new(string)
-							if !r.Typesafe.TokenVault.Cache.Redis.CloudAuthentication.Aws.Region.IsUnknown() && !r.Typesafe.TokenVault.Cache.Redis.CloudAuthentication.Aws.Region.IsNull() {
-								*region24 = r.Typesafe.TokenVault.Cache.Redis.CloudAuthentication.Aws.Region.ValueString()
-							} else {
-								region24 = nil
-							}
-							roleSessionName25 := new(string)
-							if !r.Typesafe.TokenVault.Cache.Redis.CloudAuthentication.Aws.RoleSessionName.IsUnknown() && !r.Typesafe.TokenVault.Cache.Redis.CloudAuthentication.Aws.RoleSessionName.IsNull() {
-								*roleSessionName25 = r.Typesafe.TokenVault.Cache.Redis.CloudAuthentication.Aws.RoleSessionName.ValueString()
-							} else {
-								roleSessionName25 = nil
-							}
-							secretAccessKey26 := new(string)
-							if !r.Typesafe.TokenVault.Cache.Redis.CloudAuthentication.Aws.SecretAccessKey.IsUnknown() && !r.Typesafe.TokenVault.Cache.Redis.CloudAuthentication.Aws.SecretAccessKey.IsNull() {
-								*secretAccessKey26 = r.Typesafe.TokenVault.Cache.Redis.CloudAuthentication.Aws.SecretAccessKey.ValueString()
-							} else {
-								secretAccessKey26 = nil
-							}
-							aiGatewayRedisAWSAuthentication23 = &shared.AIGatewayRedisAWSAuthentication{
-								AccessKeyID:     accessKeyId26,
-								AssumeRoleArn:   assumeRoleArn25,
-								CacheName:       cacheName23,
-								IsServerless:    isServerless23,
-								Region:          region24,
-								RoleSessionName: roleSessionName25,
-								SecretAccessKey: secretAccessKey26,
-							}
-						}
-						if aiGatewayRedisAWSAuthentication23 != nil {
-							cloudAuthentication23 = &shared.CloudAuthentication{
-								AIGatewayRedisAWSAuthentication: aiGatewayRedisAWSAuthentication23,
-							}
-						}
-						var aiGatewayRedisAzureAuthentication23 *shared.AIGatewayRedisAzureAuthentication
-						if r.Typesafe.TokenVault.Cache.Redis.CloudAuthentication.Azure != nil {
-							clientId24 := new(string)
-							if !r.Typesafe.TokenVault.Cache.Redis.CloudAuthentication.Azure.ClientID.IsUnknown() && !r.Typesafe.TokenVault.Cache.Redis.CloudAuthentication.Azure.ClientID.IsNull() {
-								*clientId24 = r.Typesafe.TokenVault.Cache.Redis.CloudAuthentication.Azure.ClientID.ValueString()
-							} else {
-								clientId24 = nil
-							}
-							clientSecret24 := new(string)
-							if !r.Typesafe.TokenVault.Cache.Redis.CloudAuthentication.Azure.ClientSecret.IsUnknown() && !r.Typesafe.TokenVault.Cache.Redis.CloudAuthentication.Azure.ClientSecret.IsNull() {
-								*clientSecret24 = r.Typesafe.TokenVault.Cache.Redis.CloudAuthentication.Azure.ClientSecret.ValueString()
-							} else {
-								clientSecret24 = nil
-							}
-							tenantId24 := new(string)
-							if !r.Typesafe.TokenVault.Cache.Redis.CloudAuthentication.Azure.TenantID.IsUnknown() && !r.Typesafe.TokenVault.Cache.Redis.CloudAuthentication.Azure.TenantID.IsNull() {
-								*tenantId24 = r.Typesafe.TokenVault.Cache.Redis.CloudAuthentication.Azure.TenantID.ValueString()
-							} else {
-								tenantId24 = nil
-							}
-							aiGatewayRedisAzureAuthentication23 = &shared.AIGatewayRedisAzureAuthentication{
-								ClientID:     clientId24,
-								ClientSecret: clientSecret24,
-								TenantID:     tenantId24,
-							}
-						}
-						if aiGatewayRedisAzureAuthentication23 != nil {
-							cloudAuthentication23 = &shared.CloudAuthentication{
-								AIGatewayRedisAzureAuthentication: aiGatewayRedisAzureAuthentication23,
-							}
-						}
-						var aiGatewayRedisGCPAuthentication23 *shared.AIGatewayRedisGCPAuthentication
-						if r.Typesafe.TokenVault.Cache.Redis.CloudAuthentication.Gcp != nil {
-							serviceAccountJson24 := new(string)
-							if !r.Typesafe.TokenVault.Cache.Redis.CloudAuthentication.Gcp.ServiceAccountJSON.IsUnknown() && !r.Typesafe.TokenVault.Cache.Redis.CloudAuthentication.Gcp.ServiceAccountJSON.IsNull() {
-								*serviceAccountJson24 = r.Typesafe.TokenVault.Cache.Redis.CloudAuthentication.Gcp.ServiceAccountJSON.ValueString()
-							} else {
-								serviceAccountJson24 = nil
-							}
-							aiGatewayRedisGCPAuthentication23 = &shared.AIGatewayRedisGCPAuthentication{
-								ServiceAccountJSON: serviceAccountJson24,
-							}
-						}
-						if aiGatewayRedisGCPAuthentication23 != nil {
-							cloudAuthentication23 = &shared.CloudAuthentication{
-								AIGatewayRedisGCPAuthentication: aiGatewayRedisGCPAuthentication23,
-							}
-						}
-					}
 					var cluster23 *shared.Cluster
 					if r.Typesafe.TokenVault.Cache.Redis.Cluster != nil {
 						maxRedirections23 := new(int64)
@@ -18832,8 +18722,117 @@ func (r *AIGatewayModelProviderResourceModel) ToSharedCreateAIGatewayModelProvid
 					} else {
 						username47 = nil
 					}
+					var cloudAuthentication23 *shared.AIGatewayRedisCloudAuthentication
+					if r.Typesafe.TokenVault.Cache.Redis.CloudAuthentication != nil {
+						var aiGatewayRedisAWSAuthentication23 *shared.AIGatewayRedisAWSAuthentication
+						if r.Typesafe.TokenVault.Cache.Redis.CloudAuthentication.Aws != nil {
+							accessKeyId26 := new(string)
+							if !r.Typesafe.TokenVault.Cache.Redis.CloudAuthentication.Aws.AccessKeyID.IsUnknown() && !r.Typesafe.TokenVault.Cache.Redis.CloudAuthentication.Aws.AccessKeyID.IsNull() {
+								*accessKeyId26 = r.Typesafe.TokenVault.Cache.Redis.CloudAuthentication.Aws.AccessKeyID.ValueString()
+							} else {
+								accessKeyId26 = nil
+							}
+							assumeRoleArn25 := new(string)
+							if !r.Typesafe.TokenVault.Cache.Redis.CloudAuthentication.Aws.AssumeRoleArn.IsUnknown() && !r.Typesafe.TokenVault.Cache.Redis.CloudAuthentication.Aws.AssumeRoleArn.IsNull() {
+								*assumeRoleArn25 = r.Typesafe.TokenVault.Cache.Redis.CloudAuthentication.Aws.AssumeRoleArn.ValueString()
+							} else {
+								assumeRoleArn25 = nil
+							}
+							cacheName23 := new(string)
+							if !r.Typesafe.TokenVault.Cache.Redis.CloudAuthentication.Aws.CacheName.IsUnknown() && !r.Typesafe.TokenVault.Cache.Redis.CloudAuthentication.Aws.CacheName.IsNull() {
+								*cacheName23 = r.Typesafe.TokenVault.Cache.Redis.CloudAuthentication.Aws.CacheName.ValueString()
+							} else {
+								cacheName23 = nil
+							}
+							isServerless23 := new(bool)
+							if !r.Typesafe.TokenVault.Cache.Redis.CloudAuthentication.Aws.IsServerless.IsUnknown() && !r.Typesafe.TokenVault.Cache.Redis.CloudAuthentication.Aws.IsServerless.IsNull() {
+								*isServerless23 = r.Typesafe.TokenVault.Cache.Redis.CloudAuthentication.Aws.IsServerless.ValueBool()
+							} else {
+								isServerless23 = nil
+							}
+							region24 := new(string)
+							if !r.Typesafe.TokenVault.Cache.Redis.CloudAuthentication.Aws.Region.IsUnknown() && !r.Typesafe.TokenVault.Cache.Redis.CloudAuthentication.Aws.Region.IsNull() {
+								*region24 = r.Typesafe.TokenVault.Cache.Redis.CloudAuthentication.Aws.Region.ValueString()
+							} else {
+								region24 = nil
+							}
+							roleSessionName25 := new(string)
+							if !r.Typesafe.TokenVault.Cache.Redis.CloudAuthentication.Aws.RoleSessionName.IsUnknown() && !r.Typesafe.TokenVault.Cache.Redis.CloudAuthentication.Aws.RoleSessionName.IsNull() {
+								*roleSessionName25 = r.Typesafe.TokenVault.Cache.Redis.CloudAuthentication.Aws.RoleSessionName.ValueString()
+							} else {
+								roleSessionName25 = nil
+							}
+							secretAccessKey26 := new(string)
+							if !r.Typesafe.TokenVault.Cache.Redis.CloudAuthentication.Aws.SecretAccessKey.IsUnknown() && !r.Typesafe.TokenVault.Cache.Redis.CloudAuthentication.Aws.SecretAccessKey.IsNull() {
+								*secretAccessKey26 = r.Typesafe.TokenVault.Cache.Redis.CloudAuthentication.Aws.SecretAccessKey.ValueString()
+							} else {
+								secretAccessKey26 = nil
+							}
+							aiGatewayRedisAWSAuthentication23 = &shared.AIGatewayRedisAWSAuthentication{
+								AccessKeyID:     accessKeyId26,
+								AssumeRoleArn:   assumeRoleArn25,
+								CacheName:       cacheName23,
+								IsServerless:    isServerless23,
+								Region:          region24,
+								RoleSessionName: roleSessionName25,
+								SecretAccessKey: secretAccessKey26,
+							}
+						}
+						if aiGatewayRedisAWSAuthentication23 != nil {
+							cloudAuthentication23 = &shared.AIGatewayRedisCloudAuthentication{
+								AIGatewayRedisAWSAuthentication: aiGatewayRedisAWSAuthentication23,
+							}
+						}
+						var aiGatewayRedisAzureAuthentication23 *shared.AIGatewayRedisAzureAuthentication
+						if r.Typesafe.TokenVault.Cache.Redis.CloudAuthentication.Azure != nil {
+							clientId24 := new(string)
+							if !r.Typesafe.TokenVault.Cache.Redis.CloudAuthentication.Azure.ClientID.IsUnknown() && !r.Typesafe.TokenVault.Cache.Redis.CloudAuthentication.Azure.ClientID.IsNull() {
+								*clientId24 = r.Typesafe.TokenVault.Cache.Redis.CloudAuthentication.Azure.ClientID.ValueString()
+							} else {
+								clientId24 = nil
+							}
+							clientSecret24 := new(string)
+							if !r.Typesafe.TokenVault.Cache.Redis.CloudAuthentication.Azure.ClientSecret.IsUnknown() && !r.Typesafe.TokenVault.Cache.Redis.CloudAuthentication.Azure.ClientSecret.IsNull() {
+								*clientSecret24 = r.Typesafe.TokenVault.Cache.Redis.CloudAuthentication.Azure.ClientSecret.ValueString()
+							} else {
+								clientSecret24 = nil
+							}
+							tenantId24 := new(string)
+							if !r.Typesafe.TokenVault.Cache.Redis.CloudAuthentication.Azure.TenantID.IsUnknown() && !r.Typesafe.TokenVault.Cache.Redis.CloudAuthentication.Azure.TenantID.IsNull() {
+								*tenantId24 = r.Typesafe.TokenVault.Cache.Redis.CloudAuthentication.Azure.TenantID.ValueString()
+							} else {
+								tenantId24 = nil
+							}
+							aiGatewayRedisAzureAuthentication23 = &shared.AIGatewayRedisAzureAuthentication{
+								ClientID:     clientId24,
+								ClientSecret: clientSecret24,
+								TenantID:     tenantId24,
+							}
+						}
+						if aiGatewayRedisAzureAuthentication23 != nil {
+							cloudAuthentication23 = &shared.AIGatewayRedisCloudAuthentication{
+								AIGatewayRedisAzureAuthentication: aiGatewayRedisAzureAuthentication23,
+							}
+						}
+						var aiGatewayRedisGCPAuthentication23 *shared.AIGatewayRedisGCPAuthentication
+						if r.Typesafe.TokenVault.Cache.Redis.CloudAuthentication.Gcp != nil {
+							serviceAccountJson24 := new(string)
+							if !r.Typesafe.TokenVault.Cache.Redis.CloudAuthentication.Gcp.ServiceAccountJSON.IsUnknown() && !r.Typesafe.TokenVault.Cache.Redis.CloudAuthentication.Gcp.ServiceAccountJSON.IsNull() {
+								*serviceAccountJson24 = r.Typesafe.TokenVault.Cache.Redis.CloudAuthentication.Gcp.ServiceAccountJSON.ValueString()
+							} else {
+								serviceAccountJson24 = nil
+							}
+							aiGatewayRedisGCPAuthentication23 = &shared.AIGatewayRedisGCPAuthentication{
+								ServiceAccountJSON: serviceAccountJson24,
+							}
+						}
+						if aiGatewayRedisGCPAuthentication23 != nil {
+							cloudAuthentication23 = &shared.AIGatewayRedisCloudAuthentication{
+								AIGatewayRedisGCPAuthentication: aiGatewayRedisGCPAuthentication23,
+							}
+						}
+					}
 					redis23 = &shared.AIGatewayRedisCloudConfiguration{
-						CloudAuthentication: cloudAuthentication23,
 						Cluster:             cluster23,
 						ConnectTimeout:      connectTimeout23,
 						ConnectionIsProxied: connectionIsProxied23,
@@ -18849,6 +18848,7 @@ func (r *AIGatewayModelProviderResourceModel) ToSharedCreateAIGatewayModelProvid
 						Ssl:                 ssl23,
 						SslVerify:           sslVerify23,
 						Username:            username47,
+						CloudAuthentication: cloudAuthentication23,
 					}
 				}
 				cache23 = &shared.Cache{
@@ -19034,116 +19034,6 @@ func (r *AIGatewayModelProviderResourceModel) ToSharedUpdateAIGatewayModelProvid
 			if r.Anthropic.TokenVault.Cache != nil {
 				var redis *shared.AIGatewayRedisCloudConfiguration
 				if r.Anthropic.TokenVault.Cache.Redis != nil {
-					var cloudAuthentication *shared.CloudAuthentication
-					if r.Anthropic.TokenVault.Cache.Redis.CloudAuthentication != nil {
-						var aiGatewayRedisAWSAuthentication *shared.AIGatewayRedisAWSAuthentication
-						if r.Anthropic.TokenVault.Cache.Redis.CloudAuthentication.Aws != nil {
-							accessKeyID := new(string)
-							if !r.Anthropic.TokenVault.Cache.Redis.CloudAuthentication.Aws.AccessKeyID.IsUnknown() && !r.Anthropic.TokenVault.Cache.Redis.CloudAuthentication.Aws.AccessKeyID.IsNull() {
-								*accessKeyID = r.Anthropic.TokenVault.Cache.Redis.CloudAuthentication.Aws.AccessKeyID.ValueString()
-							} else {
-								accessKeyID = nil
-							}
-							assumeRoleArn := new(string)
-							if !r.Anthropic.TokenVault.Cache.Redis.CloudAuthentication.Aws.AssumeRoleArn.IsUnknown() && !r.Anthropic.TokenVault.Cache.Redis.CloudAuthentication.Aws.AssumeRoleArn.IsNull() {
-								*assumeRoleArn = r.Anthropic.TokenVault.Cache.Redis.CloudAuthentication.Aws.AssumeRoleArn.ValueString()
-							} else {
-								assumeRoleArn = nil
-							}
-							cacheName := new(string)
-							if !r.Anthropic.TokenVault.Cache.Redis.CloudAuthentication.Aws.CacheName.IsUnknown() && !r.Anthropic.TokenVault.Cache.Redis.CloudAuthentication.Aws.CacheName.IsNull() {
-								*cacheName = r.Anthropic.TokenVault.Cache.Redis.CloudAuthentication.Aws.CacheName.ValueString()
-							} else {
-								cacheName = nil
-							}
-							isServerless := new(bool)
-							if !r.Anthropic.TokenVault.Cache.Redis.CloudAuthentication.Aws.IsServerless.IsUnknown() && !r.Anthropic.TokenVault.Cache.Redis.CloudAuthentication.Aws.IsServerless.IsNull() {
-								*isServerless = r.Anthropic.TokenVault.Cache.Redis.CloudAuthentication.Aws.IsServerless.ValueBool()
-							} else {
-								isServerless = nil
-							}
-							region := new(string)
-							if !r.Anthropic.TokenVault.Cache.Redis.CloudAuthentication.Aws.Region.IsUnknown() && !r.Anthropic.TokenVault.Cache.Redis.CloudAuthentication.Aws.Region.IsNull() {
-								*region = r.Anthropic.TokenVault.Cache.Redis.CloudAuthentication.Aws.Region.ValueString()
-							} else {
-								region = nil
-							}
-							roleSessionName := new(string)
-							if !r.Anthropic.TokenVault.Cache.Redis.CloudAuthentication.Aws.RoleSessionName.IsUnknown() && !r.Anthropic.TokenVault.Cache.Redis.CloudAuthentication.Aws.RoleSessionName.IsNull() {
-								*roleSessionName = r.Anthropic.TokenVault.Cache.Redis.CloudAuthentication.Aws.RoleSessionName.ValueString()
-							} else {
-								roleSessionName = nil
-							}
-							secretAccessKey := new(string)
-							if !r.Anthropic.TokenVault.Cache.Redis.CloudAuthentication.Aws.SecretAccessKey.IsUnknown() && !r.Anthropic.TokenVault.Cache.Redis.CloudAuthentication.Aws.SecretAccessKey.IsNull() {
-								*secretAccessKey = r.Anthropic.TokenVault.Cache.Redis.CloudAuthentication.Aws.SecretAccessKey.ValueString()
-							} else {
-								secretAccessKey = nil
-							}
-							aiGatewayRedisAWSAuthentication = &shared.AIGatewayRedisAWSAuthentication{
-								AccessKeyID:     accessKeyID,
-								AssumeRoleArn:   assumeRoleArn,
-								CacheName:       cacheName,
-								IsServerless:    isServerless,
-								Region:          region,
-								RoleSessionName: roleSessionName,
-								SecretAccessKey: secretAccessKey,
-							}
-						}
-						if aiGatewayRedisAWSAuthentication != nil {
-							cloudAuthentication = &shared.CloudAuthentication{
-								AIGatewayRedisAWSAuthentication: aiGatewayRedisAWSAuthentication,
-							}
-						}
-						var aiGatewayRedisAzureAuthentication *shared.AIGatewayRedisAzureAuthentication
-						if r.Anthropic.TokenVault.Cache.Redis.CloudAuthentication.Azure != nil {
-							clientID := new(string)
-							if !r.Anthropic.TokenVault.Cache.Redis.CloudAuthentication.Azure.ClientID.IsUnknown() && !r.Anthropic.TokenVault.Cache.Redis.CloudAuthentication.Azure.ClientID.IsNull() {
-								*clientID = r.Anthropic.TokenVault.Cache.Redis.CloudAuthentication.Azure.ClientID.ValueString()
-							} else {
-								clientID = nil
-							}
-							clientSecret := new(string)
-							if !r.Anthropic.TokenVault.Cache.Redis.CloudAuthentication.Azure.ClientSecret.IsUnknown() && !r.Anthropic.TokenVault.Cache.Redis.CloudAuthentication.Azure.ClientSecret.IsNull() {
-								*clientSecret = r.Anthropic.TokenVault.Cache.Redis.CloudAuthentication.Azure.ClientSecret.ValueString()
-							} else {
-								clientSecret = nil
-							}
-							tenantID := new(string)
-							if !r.Anthropic.TokenVault.Cache.Redis.CloudAuthentication.Azure.TenantID.IsUnknown() && !r.Anthropic.TokenVault.Cache.Redis.CloudAuthentication.Azure.TenantID.IsNull() {
-								*tenantID = r.Anthropic.TokenVault.Cache.Redis.CloudAuthentication.Azure.TenantID.ValueString()
-							} else {
-								tenantID = nil
-							}
-							aiGatewayRedisAzureAuthentication = &shared.AIGatewayRedisAzureAuthentication{
-								ClientID:     clientID,
-								ClientSecret: clientSecret,
-								TenantID:     tenantID,
-							}
-						}
-						if aiGatewayRedisAzureAuthentication != nil {
-							cloudAuthentication = &shared.CloudAuthentication{
-								AIGatewayRedisAzureAuthentication: aiGatewayRedisAzureAuthentication,
-							}
-						}
-						var aiGatewayRedisGCPAuthentication *shared.AIGatewayRedisGCPAuthentication
-						if r.Anthropic.TokenVault.Cache.Redis.CloudAuthentication.Gcp != nil {
-							serviceAccountJSON := new(string)
-							if !r.Anthropic.TokenVault.Cache.Redis.CloudAuthentication.Gcp.ServiceAccountJSON.IsUnknown() && !r.Anthropic.TokenVault.Cache.Redis.CloudAuthentication.Gcp.ServiceAccountJSON.IsNull() {
-								*serviceAccountJSON = r.Anthropic.TokenVault.Cache.Redis.CloudAuthentication.Gcp.ServiceAccountJSON.ValueString()
-							} else {
-								serviceAccountJSON = nil
-							}
-							aiGatewayRedisGCPAuthentication = &shared.AIGatewayRedisGCPAuthentication{
-								ServiceAccountJSON: serviceAccountJSON,
-							}
-						}
-						if aiGatewayRedisGCPAuthentication != nil {
-							cloudAuthentication = &shared.CloudAuthentication{
-								AIGatewayRedisGCPAuthentication: aiGatewayRedisGCPAuthentication,
-							}
-						}
-					}
 					var cluster *shared.Cluster
 					if r.Anthropic.TokenVault.Cache.Redis.Cluster != nil {
 						maxRedirections := new(int64)
@@ -19326,8 +19216,117 @@ func (r *AIGatewayModelProviderResourceModel) ToSharedUpdateAIGatewayModelProvid
 					} else {
 						username1 = nil
 					}
+					var cloudAuthentication *shared.AIGatewayRedisCloudAuthentication
+					if r.Anthropic.TokenVault.Cache.Redis.CloudAuthentication != nil {
+						var aiGatewayRedisAWSAuthentication *shared.AIGatewayRedisAWSAuthentication
+						if r.Anthropic.TokenVault.Cache.Redis.CloudAuthentication.Aws != nil {
+							accessKeyID := new(string)
+							if !r.Anthropic.TokenVault.Cache.Redis.CloudAuthentication.Aws.AccessKeyID.IsUnknown() && !r.Anthropic.TokenVault.Cache.Redis.CloudAuthentication.Aws.AccessKeyID.IsNull() {
+								*accessKeyID = r.Anthropic.TokenVault.Cache.Redis.CloudAuthentication.Aws.AccessKeyID.ValueString()
+							} else {
+								accessKeyID = nil
+							}
+							assumeRoleArn := new(string)
+							if !r.Anthropic.TokenVault.Cache.Redis.CloudAuthentication.Aws.AssumeRoleArn.IsUnknown() && !r.Anthropic.TokenVault.Cache.Redis.CloudAuthentication.Aws.AssumeRoleArn.IsNull() {
+								*assumeRoleArn = r.Anthropic.TokenVault.Cache.Redis.CloudAuthentication.Aws.AssumeRoleArn.ValueString()
+							} else {
+								assumeRoleArn = nil
+							}
+							cacheName := new(string)
+							if !r.Anthropic.TokenVault.Cache.Redis.CloudAuthentication.Aws.CacheName.IsUnknown() && !r.Anthropic.TokenVault.Cache.Redis.CloudAuthentication.Aws.CacheName.IsNull() {
+								*cacheName = r.Anthropic.TokenVault.Cache.Redis.CloudAuthentication.Aws.CacheName.ValueString()
+							} else {
+								cacheName = nil
+							}
+							isServerless := new(bool)
+							if !r.Anthropic.TokenVault.Cache.Redis.CloudAuthentication.Aws.IsServerless.IsUnknown() && !r.Anthropic.TokenVault.Cache.Redis.CloudAuthentication.Aws.IsServerless.IsNull() {
+								*isServerless = r.Anthropic.TokenVault.Cache.Redis.CloudAuthentication.Aws.IsServerless.ValueBool()
+							} else {
+								isServerless = nil
+							}
+							region := new(string)
+							if !r.Anthropic.TokenVault.Cache.Redis.CloudAuthentication.Aws.Region.IsUnknown() && !r.Anthropic.TokenVault.Cache.Redis.CloudAuthentication.Aws.Region.IsNull() {
+								*region = r.Anthropic.TokenVault.Cache.Redis.CloudAuthentication.Aws.Region.ValueString()
+							} else {
+								region = nil
+							}
+							roleSessionName := new(string)
+							if !r.Anthropic.TokenVault.Cache.Redis.CloudAuthentication.Aws.RoleSessionName.IsUnknown() && !r.Anthropic.TokenVault.Cache.Redis.CloudAuthentication.Aws.RoleSessionName.IsNull() {
+								*roleSessionName = r.Anthropic.TokenVault.Cache.Redis.CloudAuthentication.Aws.RoleSessionName.ValueString()
+							} else {
+								roleSessionName = nil
+							}
+							secretAccessKey := new(string)
+							if !r.Anthropic.TokenVault.Cache.Redis.CloudAuthentication.Aws.SecretAccessKey.IsUnknown() && !r.Anthropic.TokenVault.Cache.Redis.CloudAuthentication.Aws.SecretAccessKey.IsNull() {
+								*secretAccessKey = r.Anthropic.TokenVault.Cache.Redis.CloudAuthentication.Aws.SecretAccessKey.ValueString()
+							} else {
+								secretAccessKey = nil
+							}
+							aiGatewayRedisAWSAuthentication = &shared.AIGatewayRedisAWSAuthentication{
+								AccessKeyID:     accessKeyID,
+								AssumeRoleArn:   assumeRoleArn,
+								CacheName:       cacheName,
+								IsServerless:    isServerless,
+								Region:          region,
+								RoleSessionName: roleSessionName,
+								SecretAccessKey: secretAccessKey,
+							}
+						}
+						if aiGatewayRedisAWSAuthentication != nil {
+							cloudAuthentication = &shared.AIGatewayRedisCloudAuthentication{
+								AIGatewayRedisAWSAuthentication: aiGatewayRedisAWSAuthentication,
+							}
+						}
+						var aiGatewayRedisAzureAuthentication *shared.AIGatewayRedisAzureAuthentication
+						if r.Anthropic.TokenVault.Cache.Redis.CloudAuthentication.Azure != nil {
+							clientID := new(string)
+							if !r.Anthropic.TokenVault.Cache.Redis.CloudAuthentication.Azure.ClientID.IsUnknown() && !r.Anthropic.TokenVault.Cache.Redis.CloudAuthentication.Azure.ClientID.IsNull() {
+								*clientID = r.Anthropic.TokenVault.Cache.Redis.CloudAuthentication.Azure.ClientID.ValueString()
+							} else {
+								clientID = nil
+							}
+							clientSecret := new(string)
+							if !r.Anthropic.TokenVault.Cache.Redis.CloudAuthentication.Azure.ClientSecret.IsUnknown() && !r.Anthropic.TokenVault.Cache.Redis.CloudAuthentication.Azure.ClientSecret.IsNull() {
+								*clientSecret = r.Anthropic.TokenVault.Cache.Redis.CloudAuthentication.Azure.ClientSecret.ValueString()
+							} else {
+								clientSecret = nil
+							}
+							tenantID := new(string)
+							if !r.Anthropic.TokenVault.Cache.Redis.CloudAuthentication.Azure.TenantID.IsUnknown() && !r.Anthropic.TokenVault.Cache.Redis.CloudAuthentication.Azure.TenantID.IsNull() {
+								*tenantID = r.Anthropic.TokenVault.Cache.Redis.CloudAuthentication.Azure.TenantID.ValueString()
+							} else {
+								tenantID = nil
+							}
+							aiGatewayRedisAzureAuthentication = &shared.AIGatewayRedisAzureAuthentication{
+								ClientID:     clientID,
+								ClientSecret: clientSecret,
+								TenantID:     tenantID,
+							}
+						}
+						if aiGatewayRedisAzureAuthentication != nil {
+							cloudAuthentication = &shared.AIGatewayRedisCloudAuthentication{
+								AIGatewayRedisAzureAuthentication: aiGatewayRedisAzureAuthentication,
+							}
+						}
+						var aiGatewayRedisGCPAuthentication *shared.AIGatewayRedisGCPAuthentication
+						if r.Anthropic.TokenVault.Cache.Redis.CloudAuthentication.Gcp != nil {
+							serviceAccountJSON := new(string)
+							if !r.Anthropic.TokenVault.Cache.Redis.CloudAuthentication.Gcp.ServiceAccountJSON.IsUnknown() && !r.Anthropic.TokenVault.Cache.Redis.CloudAuthentication.Gcp.ServiceAccountJSON.IsNull() {
+								*serviceAccountJSON = r.Anthropic.TokenVault.Cache.Redis.CloudAuthentication.Gcp.ServiceAccountJSON.ValueString()
+							} else {
+								serviceAccountJSON = nil
+							}
+							aiGatewayRedisGCPAuthentication = &shared.AIGatewayRedisGCPAuthentication{
+								ServiceAccountJSON: serviceAccountJSON,
+							}
+						}
+						if aiGatewayRedisGCPAuthentication != nil {
+							cloudAuthentication = &shared.AIGatewayRedisCloudAuthentication{
+								AIGatewayRedisGCPAuthentication: aiGatewayRedisGCPAuthentication,
+							}
+						}
+					}
 					redis = &shared.AIGatewayRedisCloudConfiguration{
-						CloudAuthentication: cloudAuthentication,
 						Cluster:             cluster,
 						ConnectTimeout:      connectTimeout,
 						ConnectionIsProxied: connectionIsProxied,
@@ -19343,6 +19342,7 @@ func (r *AIGatewayModelProviderResourceModel) ToSharedUpdateAIGatewayModelProvid
 						Ssl:                 ssl,
 						SslVerify:           sslVerify,
 						Username:            username1,
+						CloudAuthentication: cloudAuthentication,
 					}
 				}
 				cache = &shared.Cache{
@@ -19520,116 +19520,6 @@ func (r *AIGatewayModelProviderResourceModel) ToSharedUpdateAIGatewayModelProvid
 			if r.Azure.TokenVault.Cache != nil {
 				var redis1 *shared.AIGatewayRedisCloudConfiguration
 				if r.Azure.TokenVault.Cache.Redis != nil {
-					var cloudAuthentication1 *shared.CloudAuthentication
-					if r.Azure.TokenVault.Cache.Redis.CloudAuthentication != nil {
-						var aiGatewayRedisAWSAuthentication1 *shared.AIGatewayRedisAWSAuthentication
-						if r.Azure.TokenVault.Cache.Redis.CloudAuthentication.Aws != nil {
-							accessKeyId1 := new(string)
-							if !r.Azure.TokenVault.Cache.Redis.CloudAuthentication.Aws.AccessKeyID.IsUnknown() && !r.Azure.TokenVault.Cache.Redis.CloudAuthentication.Aws.AccessKeyID.IsNull() {
-								*accessKeyId1 = r.Azure.TokenVault.Cache.Redis.CloudAuthentication.Aws.AccessKeyID.ValueString()
-							} else {
-								accessKeyId1 = nil
-							}
-							assumeRoleArn1 := new(string)
-							if !r.Azure.TokenVault.Cache.Redis.CloudAuthentication.Aws.AssumeRoleArn.IsUnknown() && !r.Azure.TokenVault.Cache.Redis.CloudAuthentication.Aws.AssumeRoleArn.IsNull() {
-								*assumeRoleArn1 = r.Azure.TokenVault.Cache.Redis.CloudAuthentication.Aws.AssumeRoleArn.ValueString()
-							} else {
-								assumeRoleArn1 = nil
-							}
-							cacheName1 := new(string)
-							if !r.Azure.TokenVault.Cache.Redis.CloudAuthentication.Aws.CacheName.IsUnknown() && !r.Azure.TokenVault.Cache.Redis.CloudAuthentication.Aws.CacheName.IsNull() {
-								*cacheName1 = r.Azure.TokenVault.Cache.Redis.CloudAuthentication.Aws.CacheName.ValueString()
-							} else {
-								cacheName1 = nil
-							}
-							isServerless1 := new(bool)
-							if !r.Azure.TokenVault.Cache.Redis.CloudAuthentication.Aws.IsServerless.IsUnknown() && !r.Azure.TokenVault.Cache.Redis.CloudAuthentication.Aws.IsServerless.IsNull() {
-								*isServerless1 = r.Azure.TokenVault.Cache.Redis.CloudAuthentication.Aws.IsServerless.ValueBool()
-							} else {
-								isServerless1 = nil
-							}
-							region1 := new(string)
-							if !r.Azure.TokenVault.Cache.Redis.CloudAuthentication.Aws.Region.IsUnknown() && !r.Azure.TokenVault.Cache.Redis.CloudAuthentication.Aws.Region.IsNull() {
-								*region1 = r.Azure.TokenVault.Cache.Redis.CloudAuthentication.Aws.Region.ValueString()
-							} else {
-								region1 = nil
-							}
-							roleSessionName1 := new(string)
-							if !r.Azure.TokenVault.Cache.Redis.CloudAuthentication.Aws.RoleSessionName.IsUnknown() && !r.Azure.TokenVault.Cache.Redis.CloudAuthentication.Aws.RoleSessionName.IsNull() {
-								*roleSessionName1 = r.Azure.TokenVault.Cache.Redis.CloudAuthentication.Aws.RoleSessionName.ValueString()
-							} else {
-								roleSessionName1 = nil
-							}
-							secretAccessKey1 := new(string)
-							if !r.Azure.TokenVault.Cache.Redis.CloudAuthentication.Aws.SecretAccessKey.IsUnknown() && !r.Azure.TokenVault.Cache.Redis.CloudAuthentication.Aws.SecretAccessKey.IsNull() {
-								*secretAccessKey1 = r.Azure.TokenVault.Cache.Redis.CloudAuthentication.Aws.SecretAccessKey.ValueString()
-							} else {
-								secretAccessKey1 = nil
-							}
-							aiGatewayRedisAWSAuthentication1 = &shared.AIGatewayRedisAWSAuthentication{
-								AccessKeyID:     accessKeyId1,
-								AssumeRoleArn:   assumeRoleArn1,
-								CacheName:       cacheName1,
-								IsServerless:    isServerless1,
-								Region:          region1,
-								RoleSessionName: roleSessionName1,
-								SecretAccessKey: secretAccessKey1,
-							}
-						}
-						if aiGatewayRedisAWSAuthentication1 != nil {
-							cloudAuthentication1 = &shared.CloudAuthentication{
-								AIGatewayRedisAWSAuthentication: aiGatewayRedisAWSAuthentication1,
-							}
-						}
-						var aiGatewayRedisAzureAuthentication1 *shared.AIGatewayRedisAzureAuthentication
-						if r.Azure.TokenVault.Cache.Redis.CloudAuthentication.Azure != nil {
-							clientId1 := new(string)
-							if !r.Azure.TokenVault.Cache.Redis.CloudAuthentication.Azure.ClientID.IsUnknown() && !r.Azure.TokenVault.Cache.Redis.CloudAuthentication.Azure.ClientID.IsNull() {
-								*clientId1 = r.Azure.TokenVault.Cache.Redis.CloudAuthentication.Azure.ClientID.ValueString()
-							} else {
-								clientId1 = nil
-							}
-							clientSecret1 := new(string)
-							if !r.Azure.TokenVault.Cache.Redis.CloudAuthentication.Azure.ClientSecret.IsUnknown() && !r.Azure.TokenVault.Cache.Redis.CloudAuthentication.Azure.ClientSecret.IsNull() {
-								*clientSecret1 = r.Azure.TokenVault.Cache.Redis.CloudAuthentication.Azure.ClientSecret.ValueString()
-							} else {
-								clientSecret1 = nil
-							}
-							tenantId1 := new(string)
-							if !r.Azure.TokenVault.Cache.Redis.CloudAuthentication.Azure.TenantID.IsUnknown() && !r.Azure.TokenVault.Cache.Redis.CloudAuthentication.Azure.TenantID.IsNull() {
-								*tenantId1 = r.Azure.TokenVault.Cache.Redis.CloudAuthentication.Azure.TenantID.ValueString()
-							} else {
-								tenantId1 = nil
-							}
-							aiGatewayRedisAzureAuthentication1 = &shared.AIGatewayRedisAzureAuthentication{
-								ClientID:     clientId1,
-								ClientSecret: clientSecret1,
-								TenantID:     tenantId1,
-							}
-						}
-						if aiGatewayRedisAzureAuthentication1 != nil {
-							cloudAuthentication1 = &shared.CloudAuthentication{
-								AIGatewayRedisAzureAuthentication: aiGatewayRedisAzureAuthentication1,
-							}
-						}
-						var aiGatewayRedisGCPAuthentication1 *shared.AIGatewayRedisGCPAuthentication
-						if r.Azure.TokenVault.Cache.Redis.CloudAuthentication.Gcp != nil {
-							serviceAccountJson1 := new(string)
-							if !r.Azure.TokenVault.Cache.Redis.CloudAuthentication.Gcp.ServiceAccountJSON.IsUnknown() && !r.Azure.TokenVault.Cache.Redis.CloudAuthentication.Gcp.ServiceAccountJSON.IsNull() {
-								*serviceAccountJson1 = r.Azure.TokenVault.Cache.Redis.CloudAuthentication.Gcp.ServiceAccountJSON.ValueString()
-							} else {
-								serviceAccountJson1 = nil
-							}
-							aiGatewayRedisGCPAuthentication1 = &shared.AIGatewayRedisGCPAuthentication{
-								ServiceAccountJSON: serviceAccountJson1,
-							}
-						}
-						if aiGatewayRedisGCPAuthentication1 != nil {
-							cloudAuthentication1 = &shared.CloudAuthentication{
-								AIGatewayRedisGCPAuthentication: aiGatewayRedisGCPAuthentication1,
-							}
-						}
-					}
 					var cluster1 *shared.Cluster
 					if r.Azure.TokenVault.Cache.Redis.Cluster != nil {
 						maxRedirections1 := new(int64)
@@ -19812,8 +19702,117 @@ func (r *AIGatewayModelProviderResourceModel) ToSharedUpdateAIGatewayModelProvid
 					} else {
 						username3 = nil
 					}
+					var cloudAuthentication1 *shared.AIGatewayRedisCloudAuthentication
+					if r.Azure.TokenVault.Cache.Redis.CloudAuthentication != nil {
+						var aiGatewayRedisAWSAuthentication1 *shared.AIGatewayRedisAWSAuthentication
+						if r.Azure.TokenVault.Cache.Redis.CloudAuthentication.Aws != nil {
+							accessKeyId1 := new(string)
+							if !r.Azure.TokenVault.Cache.Redis.CloudAuthentication.Aws.AccessKeyID.IsUnknown() && !r.Azure.TokenVault.Cache.Redis.CloudAuthentication.Aws.AccessKeyID.IsNull() {
+								*accessKeyId1 = r.Azure.TokenVault.Cache.Redis.CloudAuthentication.Aws.AccessKeyID.ValueString()
+							} else {
+								accessKeyId1 = nil
+							}
+							assumeRoleArn1 := new(string)
+							if !r.Azure.TokenVault.Cache.Redis.CloudAuthentication.Aws.AssumeRoleArn.IsUnknown() && !r.Azure.TokenVault.Cache.Redis.CloudAuthentication.Aws.AssumeRoleArn.IsNull() {
+								*assumeRoleArn1 = r.Azure.TokenVault.Cache.Redis.CloudAuthentication.Aws.AssumeRoleArn.ValueString()
+							} else {
+								assumeRoleArn1 = nil
+							}
+							cacheName1 := new(string)
+							if !r.Azure.TokenVault.Cache.Redis.CloudAuthentication.Aws.CacheName.IsUnknown() && !r.Azure.TokenVault.Cache.Redis.CloudAuthentication.Aws.CacheName.IsNull() {
+								*cacheName1 = r.Azure.TokenVault.Cache.Redis.CloudAuthentication.Aws.CacheName.ValueString()
+							} else {
+								cacheName1 = nil
+							}
+							isServerless1 := new(bool)
+							if !r.Azure.TokenVault.Cache.Redis.CloudAuthentication.Aws.IsServerless.IsUnknown() && !r.Azure.TokenVault.Cache.Redis.CloudAuthentication.Aws.IsServerless.IsNull() {
+								*isServerless1 = r.Azure.TokenVault.Cache.Redis.CloudAuthentication.Aws.IsServerless.ValueBool()
+							} else {
+								isServerless1 = nil
+							}
+							region1 := new(string)
+							if !r.Azure.TokenVault.Cache.Redis.CloudAuthentication.Aws.Region.IsUnknown() && !r.Azure.TokenVault.Cache.Redis.CloudAuthentication.Aws.Region.IsNull() {
+								*region1 = r.Azure.TokenVault.Cache.Redis.CloudAuthentication.Aws.Region.ValueString()
+							} else {
+								region1 = nil
+							}
+							roleSessionName1 := new(string)
+							if !r.Azure.TokenVault.Cache.Redis.CloudAuthentication.Aws.RoleSessionName.IsUnknown() && !r.Azure.TokenVault.Cache.Redis.CloudAuthentication.Aws.RoleSessionName.IsNull() {
+								*roleSessionName1 = r.Azure.TokenVault.Cache.Redis.CloudAuthentication.Aws.RoleSessionName.ValueString()
+							} else {
+								roleSessionName1 = nil
+							}
+							secretAccessKey1 := new(string)
+							if !r.Azure.TokenVault.Cache.Redis.CloudAuthentication.Aws.SecretAccessKey.IsUnknown() && !r.Azure.TokenVault.Cache.Redis.CloudAuthentication.Aws.SecretAccessKey.IsNull() {
+								*secretAccessKey1 = r.Azure.TokenVault.Cache.Redis.CloudAuthentication.Aws.SecretAccessKey.ValueString()
+							} else {
+								secretAccessKey1 = nil
+							}
+							aiGatewayRedisAWSAuthentication1 = &shared.AIGatewayRedisAWSAuthentication{
+								AccessKeyID:     accessKeyId1,
+								AssumeRoleArn:   assumeRoleArn1,
+								CacheName:       cacheName1,
+								IsServerless:    isServerless1,
+								Region:          region1,
+								RoleSessionName: roleSessionName1,
+								SecretAccessKey: secretAccessKey1,
+							}
+						}
+						if aiGatewayRedisAWSAuthentication1 != nil {
+							cloudAuthentication1 = &shared.AIGatewayRedisCloudAuthentication{
+								AIGatewayRedisAWSAuthentication: aiGatewayRedisAWSAuthentication1,
+							}
+						}
+						var aiGatewayRedisAzureAuthentication1 *shared.AIGatewayRedisAzureAuthentication
+						if r.Azure.TokenVault.Cache.Redis.CloudAuthentication.Azure != nil {
+							clientId1 := new(string)
+							if !r.Azure.TokenVault.Cache.Redis.CloudAuthentication.Azure.ClientID.IsUnknown() && !r.Azure.TokenVault.Cache.Redis.CloudAuthentication.Azure.ClientID.IsNull() {
+								*clientId1 = r.Azure.TokenVault.Cache.Redis.CloudAuthentication.Azure.ClientID.ValueString()
+							} else {
+								clientId1 = nil
+							}
+							clientSecret1 := new(string)
+							if !r.Azure.TokenVault.Cache.Redis.CloudAuthentication.Azure.ClientSecret.IsUnknown() && !r.Azure.TokenVault.Cache.Redis.CloudAuthentication.Azure.ClientSecret.IsNull() {
+								*clientSecret1 = r.Azure.TokenVault.Cache.Redis.CloudAuthentication.Azure.ClientSecret.ValueString()
+							} else {
+								clientSecret1 = nil
+							}
+							tenantId1 := new(string)
+							if !r.Azure.TokenVault.Cache.Redis.CloudAuthentication.Azure.TenantID.IsUnknown() && !r.Azure.TokenVault.Cache.Redis.CloudAuthentication.Azure.TenantID.IsNull() {
+								*tenantId1 = r.Azure.TokenVault.Cache.Redis.CloudAuthentication.Azure.TenantID.ValueString()
+							} else {
+								tenantId1 = nil
+							}
+							aiGatewayRedisAzureAuthentication1 = &shared.AIGatewayRedisAzureAuthentication{
+								ClientID:     clientId1,
+								ClientSecret: clientSecret1,
+								TenantID:     tenantId1,
+							}
+						}
+						if aiGatewayRedisAzureAuthentication1 != nil {
+							cloudAuthentication1 = &shared.AIGatewayRedisCloudAuthentication{
+								AIGatewayRedisAzureAuthentication: aiGatewayRedisAzureAuthentication1,
+							}
+						}
+						var aiGatewayRedisGCPAuthentication1 *shared.AIGatewayRedisGCPAuthentication
+						if r.Azure.TokenVault.Cache.Redis.CloudAuthentication.Gcp != nil {
+							serviceAccountJson1 := new(string)
+							if !r.Azure.TokenVault.Cache.Redis.CloudAuthentication.Gcp.ServiceAccountJSON.IsUnknown() && !r.Azure.TokenVault.Cache.Redis.CloudAuthentication.Gcp.ServiceAccountJSON.IsNull() {
+								*serviceAccountJson1 = r.Azure.TokenVault.Cache.Redis.CloudAuthentication.Gcp.ServiceAccountJSON.ValueString()
+							} else {
+								serviceAccountJson1 = nil
+							}
+							aiGatewayRedisGCPAuthentication1 = &shared.AIGatewayRedisGCPAuthentication{
+								ServiceAccountJSON: serviceAccountJson1,
+							}
+						}
+						if aiGatewayRedisGCPAuthentication1 != nil {
+							cloudAuthentication1 = &shared.AIGatewayRedisCloudAuthentication{
+								AIGatewayRedisGCPAuthentication: aiGatewayRedisGCPAuthentication1,
+							}
+						}
+					}
 					redis1 = &shared.AIGatewayRedisCloudConfiguration{
-						CloudAuthentication: cloudAuthentication1,
 						Cluster:             cluster1,
 						ConnectTimeout:      connectTimeout1,
 						ConnectionIsProxied: connectionIsProxied1,
@@ -19829,6 +19828,7 @@ func (r *AIGatewayModelProviderResourceModel) ToSharedUpdateAIGatewayModelProvid
 						Ssl:                 ssl1,
 						SslVerify:           sslVerify1,
 						Username:            username3,
+						CloudAuthentication: cloudAuthentication1,
 					}
 				}
 				cache1 = &shared.Cache{
@@ -20084,116 +20084,6 @@ func (r *AIGatewayModelProviderResourceModel) ToSharedUpdateAIGatewayModelProvid
 			if r.Baseten.TokenVault.Cache != nil {
 				var redis2 *shared.AIGatewayRedisCloudConfiguration
 				if r.Baseten.TokenVault.Cache.Redis != nil {
-					var cloudAuthentication2 *shared.CloudAuthentication
-					if r.Baseten.TokenVault.Cache.Redis.CloudAuthentication != nil {
-						var aiGatewayRedisAWSAuthentication2 *shared.AIGatewayRedisAWSAuthentication
-						if r.Baseten.TokenVault.Cache.Redis.CloudAuthentication.Aws != nil {
-							accessKeyId2 := new(string)
-							if !r.Baseten.TokenVault.Cache.Redis.CloudAuthentication.Aws.AccessKeyID.IsUnknown() && !r.Baseten.TokenVault.Cache.Redis.CloudAuthentication.Aws.AccessKeyID.IsNull() {
-								*accessKeyId2 = r.Baseten.TokenVault.Cache.Redis.CloudAuthentication.Aws.AccessKeyID.ValueString()
-							} else {
-								accessKeyId2 = nil
-							}
-							assumeRoleArn2 := new(string)
-							if !r.Baseten.TokenVault.Cache.Redis.CloudAuthentication.Aws.AssumeRoleArn.IsUnknown() && !r.Baseten.TokenVault.Cache.Redis.CloudAuthentication.Aws.AssumeRoleArn.IsNull() {
-								*assumeRoleArn2 = r.Baseten.TokenVault.Cache.Redis.CloudAuthentication.Aws.AssumeRoleArn.ValueString()
-							} else {
-								assumeRoleArn2 = nil
-							}
-							cacheName2 := new(string)
-							if !r.Baseten.TokenVault.Cache.Redis.CloudAuthentication.Aws.CacheName.IsUnknown() && !r.Baseten.TokenVault.Cache.Redis.CloudAuthentication.Aws.CacheName.IsNull() {
-								*cacheName2 = r.Baseten.TokenVault.Cache.Redis.CloudAuthentication.Aws.CacheName.ValueString()
-							} else {
-								cacheName2 = nil
-							}
-							isServerless2 := new(bool)
-							if !r.Baseten.TokenVault.Cache.Redis.CloudAuthentication.Aws.IsServerless.IsUnknown() && !r.Baseten.TokenVault.Cache.Redis.CloudAuthentication.Aws.IsServerless.IsNull() {
-								*isServerless2 = r.Baseten.TokenVault.Cache.Redis.CloudAuthentication.Aws.IsServerless.ValueBool()
-							} else {
-								isServerless2 = nil
-							}
-							region2 := new(string)
-							if !r.Baseten.TokenVault.Cache.Redis.CloudAuthentication.Aws.Region.IsUnknown() && !r.Baseten.TokenVault.Cache.Redis.CloudAuthentication.Aws.Region.IsNull() {
-								*region2 = r.Baseten.TokenVault.Cache.Redis.CloudAuthentication.Aws.Region.ValueString()
-							} else {
-								region2 = nil
-							}
-							roleSessionName2 := new(string)
-							if !r.Baseten.TokenVault.Cache.Redis.CloudAuthentication.Aws.RoleSessionName.IsUnknown() && !r.Baseten.TokenVault.Cache.Redis.CloudAuthentication.Aws.RoleSessionName.IsNull() {
-								*roleSessionName2 = r.Baseten.TokenVault.Cache.Redis.CloudAuthentication.Aws.RoleSessionName.ValueString()
-							} else {
-								roleSessionName2 = nil
-							}
-							secretAccessKey2 := new(string)
-							if !r.Baseten.TokenVault.Cache.Redis.CloudAuthentication.Aws.SecretAccessKey.IsUnknown() && !r.Baseten.TokenVault.Cache.Redis.CloudAuthentication.Aws.SecretAccessKey.IsNull() {
-								*secretAccessKey2 = r.Baseten.TokenVault.Cache.Redis.CloudAuthentication.Aws.SecretAccessKey.ValueString()
-							} else {
-								secretAccessKey2 = nil
-							}
-							aiGatewayRedisAWSAuthentication2 = &shared.AIGatewayRedisAWSAuthentication{
-								AccessKeyID:     accessKeyId2,
-								AssumeRoleArn:   assumeRoleArn2,
-								CacheName:       cacheName2,
-								IsServerless:    isServerless2,
-								Region:          region2,
-								RoleSessionName: roleSessionName2,
-								SecretAccessKey: secretAccessKey2,
-							}
-						}
-						if aiGatewayRedisAWSAuthentication2 != nil {
-							cloudAuthentication2 = &shared.CloudAuthentication{
-								AIGatewayRedisAWSAuthentication: aiGatewayRedisAWSAuthentication2,
-							}
-						}
-						var aiGatewayRedisAzureAuthentication2 *shared.AIGatewayRedisAzureAuthentication
-						if r.Baseten.TokenVault.Cache.Redis.CloudAuthentication.Azure != nil {
-							clientId3 := new(string)
-							if !r.Baseten.TokenVault.Cache.Redis.CloudAuthentication.Azure.ClientID.IsUnknown() && !r.Baseten.TokenVault.Cache.Redis.CloudAuthentication.Azure.ClientID.IsNull() {
-								*clientId3 = r.Baseten.TokenVault.Cache.Redis.CloudAuthentication.Azure.ClientID.ValueString()
-							} else {
-								clientId3 = nil
-							}
-							clientSecret3 := new(string)
-							if !r.Baseten.TokenVault.Cache.Redis.CloudAuthentication.Azure.ClientSecret.IsUnknown() && !r.Baseten.TokenVault.Cache.Redis.CloudAuthentication.Azure.ClientSecret.IsNull() {
-								*clientSecret3 = r.Baseten.TokenVault.Cache.Redis.CloudAuthentication.Azure.ClientSecret.ValueString()
-							} else {
-								clientSecret3 = nil
-							}
-							tenantId3 := new(string)
-							if !r.Baseten.TokenVault.Cache.Redis.CloudAuthentication.Azure.TenantID.IsUnknown() && !r.Baseten.TokenVault.Cache.Redis.CloudAuthentication.Azure.TenantID.IsNull() {
-								*tenantId3 = r.Baseten.TokenVault.Cache.Redis.CloudAuthentication.Azure.TenantID.ValueString()
-							} else {
-								tenantId3 = nil
-							}
-							aiGatewayRedisAzureAuthentication2 = &shared.AIGatewayRedisAzureAuthentication{
-								ClientID:     clientId3,
-								ClientSecret: clientSecret3,
-								TenantID:     tenantId3,
-							}
-						}
-						if aiGatewayRedisAzureAuthentication2 != nil {
-							cloudAuthentication2 = &shared.CloudAuthentication{
-								AIGatewayRedisAzureAuthentication: aiGatewayRedisAzureAuthentication2,
-							}
-						}
-						var aiGatewayRedisGCPAuthentication2 *shared.AIGatewayRedisGCPAuthentication
-						if r.Baseten.TokenVault.Cache.Redis.CloudAuthentication.Gcp != nil {
-							serviceAccountJson2 := new(string)
-							if !r.Baseten.TokenVault.Cache.Redis.CloudAuthentication.Gcp.ServiceAccountJSON.IsUnknown() && !r.Baseten.TokenVault.Cache.Redis.CloudAuthentication.Gcp.ServiceAccountJSON.IsNull() {
-								*serviceAccountJson2 = r.Baseten.TokenVault.Cache.Redis.CloudAuthentication.Gcp.ServiceAccountJSON.ValueString()
-							} else {
-								serviceAccountJson2 = nil
-							}
-							aiGatewayRedisGCPAuthentication2 = &shared.AIGatewayRedisGCPAuthentication{
-								ServiceAccountJSON: serviceAccountJson2,
-							}
-						}
-						if aiGatewayRedisGCPAuthentication2 != nil {
-							cloudAuthentication2 = &shared.CloudAuthentication{
-								AIGatewayRedisGCPAuthentication: aiGatewayRedisGCPAuthentication2,
-							}
-						}
-					}
 					var cluster2 *shared.Cluster
 					if r.Baseten.TokenVault.Cache.Redis.Cluster != nil {
 						maxRedirections2 := new(int64)
@@ -20376,8 +20266,117 @@ func (r *AIGatewayModelProviderResourceModel) ToSharedUpdateAIGatewayModelProvid
 					} else {
 						username5 = nil
 					}
+					var cloudAuthentication2 *shared.AIGatewayRedisCloudAuthentication
+					if r.Baseten.TokenVault.Cache.Redis.CloudAuthentication != nil {
+						var aiGatewayRedisAWSAuthentication2 *shared.AIGatewayRedisAWSAuthentication
+						if r.Baseten.TokenVault.Cache.Redis.CloudAuthentication.Aws != nil {
+							accessKeyId2 := new(string)
+							if !r.Baseten.TokenVault.Cache.Redis.CloudAuthentication.Aws.AccessKeyID.IsUnknown() && !r.Baseten.TokenVault.Cache.Redis.CloudAuthentication.Aws.AccessKeyID.IsNull() {
+								*accessKeyId2 = r.Baseten.TokenVault.Cache.Redis.CloudAuthentication.Aws.AccessKeyID.ValueString()
+							} else {
+								accessKeyId2 = nil
+							}
+							assumeRoleArn2 := new(string)
+							if !r.Baseten.TokenVault.Cache.Redis.CloudAuthentication.Aws.AssumeRoleArn.IsUnknown() && !r.Baseten.TokenVault.Cache.Redis.CloudAuthentication.Aws.AssumeRoleArn.IsNull() {
+								*assumeRoleArn2 = r.Baseten.TokenVault.Cache.Redis.CloudAuthentication.Aws.AssumeRoleArn.ValueString()
+							} else {
+								assumeRoleArn2 = nil
+							}
+							cacheName2 := new(string)
+							if !r.Baseten.TokenVault.Cache.Redis.CloudAuthentication.Aws.CacheName.IsUnknown() && !r.Baseten.TokenVault.Cache.Redis.CloudAuthentication.Aws.CacheName.IsNull() {
+								*cacheName2 = r.Baseten.TokenVault.Cache.Redis.CloudAuthentication.Aws.CacheName.ValueString()
+							} else {
+								cacheName2 = nil
+							}
+							isServerless2 := new(bool)
+							if !r.Baseten.TokenVault.Cache.Redis.CloudAuthentication.Aws.IsServerless.IsUnknown() && !r.Baseten.TokenVault.Cache.Redis.CloudAuthentication.Aws.IsServerless.IsNull() {
+								*isServerless2 = r.Baseten.TokenVault.Cache.Redis.CloudAuthentication.Aws.IsServerless.ValueBool()
+							} else {
+								isServerless2 = nil
+							}
+							region2 := new(string)
+							if !r.Baseten.TokenVault.Cache.Redis.CloudAuthentication.Aws.Region.IsUnknown() && !r.Baseten.TokenVault.Cache.Redis.CloudAuthentication.Aws.Region.IsNull() {
+								*region2 = r.Baseten.TokenVault.Cache.Redis.CloudAuthentication.Aws.Region.ValueString()
+							} else {
+								region2 = nil
+							}
+							roleSessionName2 := new(string)
+							if !r.Baseten.TokenVault.Cache.Redis.CloudAuthentication.Aws.RoleSessionName.IsUnknown() && !r.Baseten.TokenVault.Cache.Redis.CloudAuthentication.Aws.RoleSessionName.IsNull() {
+								*roleSessionName2 = r.Baseten.TokenVault.Cache.Redis.CloudAuthentication.Aws.RoleSessionName.ValueString()
+							} else {
+								roleSessionName2 = nil
+							}
+							secretAccessKey2 := new(string)
+							if !r.Baseten.TokenVault.Cache.Redis.CloudAuthentication.Aws.SecretAccessKey.IsUnknown() && !r.Baseten.TokenVault.Cache.Redis.CloudAuthentication.Aws.SecretAccessKey.IsNull() {
+								*secretAccessKey2 = r.Baseten.TokenVault.Cache.Redis.CloudAuthentication.Aws.SecretAccessKey.ValueString()
+							} else {
+								secretAccessKey2 = nil
+							}
+							aiGatewayRedisAWSAuthentication2 = &shared.AIGatewayRedisAWSAuthentication{
+								AccessKeyID:     accessKeyId2,
+								AssumeRoleArn:   assumeRoleArn2,
+								CacheName:       cacheName2,
+								IsServerless:    isServerless2,
+								Region:          region2,
+								RoleSessionName: roleSessionName2,
+								SecretAccessKey: secretAccessKey2,
+							}
+						}
+						if aiGatewayRedisAWSAuthentication2 != nil {
+							cloudAuthentication2 = &shared.AIGatewayRedisCloudAuthentication{
+								AIGatewayRedisAWSAuthentication: aiGatewayRedisAWSAuthentication2,
+							}
+						}
+						var aiGatewayRedisAzureAuthentication2 *shared.AIGatewayRedisAzureAuthentication
+						if r.Baseten.TokenVault.Cache.Redis.CloudAuthentication.Azure != nil {
+							clientId3 := new(string)
+							if !r.Baseten.TokenVault.Cache.Redis.CloudAuthentication.Azure.ClientID.IsUnknown() && !r.Baseten.TokenVault.Cache.Redis.CloudAuthentication.Azure.ClientID.IsNull() {
+								*clientId3 = r.Baseten.TokenVault.Cache.Redis.CloudAuthentication.Azure.ClientID.ValueString()
+							} else {
+								clientId3 = nil
+							}
+							clientSecret3 := new(string)
+							if !r.Baseten.TokenVault.Cache.Redis.CloudAuthentication.Azure.ClientSecret.IsUnknown() && !r.Baseten.TokenVault.Cache.Redis.CloudAuthentication.Azure.ClientSecret.IsNull() {
+								*clientSecret3 = r.Baseten.TokenVault.Cache.Redis.CloudAuthentication.Azure.ClientSecret.ValueString()
+							} else {
+								clientSecret3 = nil
+							}
+							tenantId3 := new(string)
+							if !r.Baseten.TokenVault.Cache.Redis.CloudAuthentication.Azure.TenantID.IsUnknown() && !r.Baseten.TokenVault.Cache.Redis.CloudAuthentication.Azure.TenantID.IsNull() {
+								*tenantId3 = r.Baseten.TokenVault.Cache.Redis.CloudAuthentication.Azure.TenantID.ValueString()
+							} else {
+								tenantId3 = nil
+							}
+							aiGatewayRedisAzureAuthentication2 = &shared.AIGatewayRedisAzureAuthentication{
+								ClientID:     clientId3,
+								ClientSecret: clientSecret3,
+								TenantID:     tenantId3,
+							}
+						}
+						if aiGatewayRedisAzureAuthentication2 != nil {
+							cloudAuthentication2 = &shared.AIGatewayRedisCloudAuthentication{
+								AIGatewayRedisAzureAuthentication: aiGatewayRedisAzureAuthentication2,
+							}
+						}
+						var aiGatewayRedisGCPAuthentication2 *shared.AIGatewayRedisGCPAuthentication
+						if r.Baseten.TokenVault.Cache.Redis.CloudAuthentication.Gcp != nil {
+							serviceAccountJson2 := new(string)
+							if !r.Baseten.TokenVault.Cache.Redis.CloudAuthentication.Gcp.ServiceAccountJSON.IsUnknown() && !r.Baseten.TokenVault.Cache.Redis.CloudAuthentication.Gcp.ServiceAccountJSON.IsNull() {
+								*serviceAccountJson2 = r.Baseten.TokenVault.Cache.Redis.CloudAuthentication.Gcp.ServiceAccountJSON.ValueString()
+							} else {
+								serviceAccountJson2 = nil
+							}
+							aiGatewayRedisGCPAuthentication2 = &shared.AIGatewayRedisGCPAuthentication{
+								ServiceAccountJSON: serviceAccountJson2,
+							}
+						}
+						if aiGatewayRedisGCPAuthentication2 != nil {
+							cloudAuthentication2 = &shared.AIGatewayRedisCloudAuthentication{
+								AIGatewayRedisGCPAuthentication: aiGatewayRedisGCPAuthentication2,
+							}
+						}
+					}
 					redis2 = &shared.AIGatewayRedisCloudConfiguration{
-						CloudAuthentication: cloudAuthentication2,
 						Cluster:             cluster2,
 						ConnectTimeout:      connectTimeout2,
 						ConnectionIsProxied: connectionIsProxied2,
@@ -20393,6 +20392,7 @@ func (r *AIGatewayModelProviderResourceModel) ToSharedUpdateAIGatewayModelProvid
 						Ssl:                 ssl2,
 						SslVerify:           sslVerify2,
 						Username:            username5,
+						CloudAuthentication: cloudAuthentication2,
 					}
 				}
 				cache2 = &shared.Cache{
@@ -20570,116 +20570,6 @@ func (r *AIGatewayModelProviderResourceModel) ToSharedUpdateAIGatewayModelProvid
 			if r.Bedrock.TokenVault.Cache != nil {
 				var redis3 *shared.AIGatewayRedisCloudConfiguration
 				if r.Bedrock.TokenVault.Cache.Redis != nil {
-					var cloudAuthentication3 *shared.CloudAuthentication
-					if r.Bedrock.TokenVault.Cache.Redis.CloudAuthentication != nil {
-						var aiGatewayRedisAWSAuthentication3 *shared.AIGatewayRedisAWSAuthentication
-						if r.Bedrock.TokenVault.Cache.Redis.CloudAuthentication.Aws != nil {
-							accessKeyId3 := new(string)
-							if !r.Bedrock.TokenVault.Cache.Redis.CloudAuthentication.Aws.AccessKeyID.IsUnknown() && !r.Bedrock.TokenVault.Cache.Redis.CloudAuthentication.Aws.AccessKeyID.IsNull() {
-								*accessKeyId3 = r.Bedrock.TokenVault.Cache.Redis.CloudAuthentication.Aws.AccessKeyID.ValueString()
-							} else {
-								accessKeyId3 = nil
-							}
-							assumeRoleArn3 := new(string)
-							if !r.Bedrock.TokenVault.Cache.Redis.CloudAuthentication.Aws.AssumeRoleArn.IsUnknown() && !r.Bedrock.TokenVault.Cache.Redis.CloudAuthentication.Aws.AssumeRoleArn.IsNull() {
-								*assumeRoleArn3 = r.Bedrock.TokenVault.Cache.Redis.CloudAuthentication.Aws.AssumeRoleArn.ValueString()
-							} else {
-								assumeRoleArn3 = nil
-							}
-							cacheName3 := new(string)
-							if !r.Bedrock.TokenVault.Cache.Redis.CloudAuthentication.Aws.CacheName.IsUnknown() && !r.Bedrock.TokenVault.Cache.Redis.CloudAuthentication.Aws.CacheName.IsNull() {
-								*cacheName3 = r.Bedrock.TokenVault.Cache.Redis.CloudAuthentication.Aws.CacheName.ValueString()
-							} else {
-								cacheName3 = nil
-							}
-							isServerless3 := new(bool)
-							if !r.Bedrock.TokenVault.Cache.Redis.CloudAuthentication.Aws.IsServerless.IsUnknown() && !r.Bedrock.TokenVault.Cache.Redis.CloudAuthentication.Aws.IsServerless.IsNull() {
-								*isServerless3 = r.Bedrock.TokenVault.Cache.Redis.CloudAuthentication.Aws.IsServerless.ValueBool()
-							} else {
-								isServerless3 = nil
-							}
-							region3 := new(string)
-							if !r.Bedrock.TokenVault.Cache.Redis.CloudAuthentication.Aws.Region.IsUnknown() && !r.Bedrock.TokenVault.Cache.Redis.CloudAuthentication.Aws.Region.IsNull() {
-								*region3 = r.Bedrock.TokenVault.Cache.Redis.CloudAuthentication.Aws.Region.ValueString()
-							} else {
-								region3 = nil
-							}
-							roleSessionName3 := new(string)
-							if !r.Bedrock.TokenVault.Cache.Redis.CloudAuthentication.Aws.RoleSessionName.IsUnknown() && !r.Bedrock.TokenVault.Cache.Redis.CloudAuthentication.Aws.RoleSessionName.IsNull() {
-								*roleSessionName3 = r.Bedrock.TokenVault.Cache.Redis.CloudAuthentication.Aws.RoleSessionName.ValueString()
-							} else {
-								roleSessionName3 = nil
-							}
-							secretAccessKey3 := new(string)
-							if !r.Bedrock.TokenVault.Cache.Redis.CloudAuthentication.Aws.SecretAccessKey.IsUnknown() && !r.Bedrock.TokenVault.Cache.Redis.CloudAuthentication.Aws.SecretAccessKey.IsNull() {
-								*secretAccessKey3 = r.Bedrock.TokenVault.Cache.Redis.CloudAuthentication.Aws.SecretAccessKey.ValueString()
-							} else {
-								secretAccessKey3 = nil
-							}
-							aiGatewayRedisAWSAuthentication3 = &shared.AIGatewayRedisAWSAuthentication{
-								AccessKeyID:     accessKeyId3,
-								AssumeRoleArn:   assumeRoleArn3,
-								CacheName:       cacheName3,
-								IsServerless:    isServerless3,
-								Region:          region3,
-								RoleSessionName: roleSessionName3,
-								SecretAccessKey: secretAccessKey3,
-							}
-						}
-						if aiGatewayRedisAWSAuthentication3 != nil {
-							cloudAuthentication3 = &shared.CloudAuthentication{
-								AIGatewayRedisAWSAuthentication: aiGatewayRedisAWSAuthentication3,
-							}
-						}
-						var aiGatewayRedisAzureAuthentication3 *shared.AIGatewayRedisAzureAuthentication
-						if r.Bedrock.TokenVault.Cache.Redis.CloudAuthentication.Azure != nil {
-							clientId4 := new(string)
-							if !r.Bedrock.TokenVault.Cache.Redis.CloudAuthentication.Azure.ClientID.IsUnknown() && !r.Bedrock.TokenVault.Cache.Redis.CloudAuthentication.Azure.ClientID.IsNull() {
-								*clientId4 = r.Bedrock.TokenVault.Cache.Redis.CloudAuthentication.Azure.ClientID.ValueString()
-							} else {
-								clientId4 = nil
-							}
-							clientSecret4 := new(string)
-							if !r.Bedrock.TokenVault.Cache.Redis.CloudAuthentication.Azure.ClientSecret.IsUnknown() && !r.Bedrock.TokenVault.Cache.Redis.CloudAuthentication.Azure.ClientSecret.IsNull() {
-								*clientSecret4 = r.Bedrock.TokenVault.Cache.Redis.CloudAuthentication.Azure.ClientSecret.ValueString()
-							} else {
-								clientSecret4 = nil
-							}
-							tenantId4 := new(string)
-							if !r.Bedrock.TokenVault.Cache.Redis.CloudAuthentication.Azure.TenantID.IsUnknown() && !r.Bedrock.TokenVault.Cache.Redis.CloudAuthentication.Azure.TenantID.IsNull() {
-								*tenantId4 = r.Bedrock.TokenVault.Cache.Redis.CloudAuthentication.Azure.TenantID.ValueString()
-							} else {
-								tenantId4 = nil
-							}
-							aiGatewayRedisAzureAuthentication3 = &shared.AIGatewayRedisAzureAuthentication{
-								ClientID:     clientId4,
-								ClientSecret: clientSecret4,
-								TenantID:     tenantId4,
-							}
-						}
-						if aiGatewayRedisAzureAuthentication3 != nil {
-							cloudAuthentication3 = &shared.CloudAuthentication{
-								AIGatewayRedisAzureAuthentication: aiGatewayRedisAzureAuthentication3,
-							}
-						}
-						var aiGatewayRedisGCPAuthentication3 *shared.AIGatewayRedisGCPAuthentication
-						if r.Bedrock.TokenVault.Cache.Redis.CloudAuthentication.Gcp != nil {
-							serviceAccountJson3 := new(string)
-							if !r.Bedrock.TokenVault.Cache.Redis.CloudAuthentication.Gcp.ServiceAccountJSON.IsUnknown() && !r.Bedrock.TokenVault.Cache.Redis.CloudAuthentication.Gcp.ServiceAccountJSON.IsNull() {
-								*serviceAccountJson3 = r.Bedrock.TokenVault.Cache.Redis.CloudAuthentication.Gcp.ServiceAccountJSON.ValueString()
-							} else {
-								serviceAccountJson3 = nil
-							}
-							aiGatewayRedisGCPAuthentication3 = &shared.AIGatewayRedisGCPAuthentication{
-								ServiceAccountJSON: serviceAccountJson3,
-							}
-						}
-						if aiGatewayRedisGCPAuthentication3 != nil {
-							cloudAuthentication3 = &shared.CloudAuthentication{
-								AIGatewayRedisGCPAuthentication: aiGatewayRedisGCPAuthentication3,
-							}
-						}
-					}
 					var cluster3 *shared.Cluster
 					if r.Bedrock.TokenVault.Cache.Redis.Cluster != nil {
 						maxRedirections3 := new(int64)
@@ -20862,8 +20752,117 @@ func (r *AIGatewayModelProviderResourceModel) ToSharedUpdateAIGatewayModelProvid
 					} else {
 						username7 = nil
 					}
+					var cloudAuthentication3 *shared.AIGatewayRedisCloudAuthentication
+					if r.Bedrock.TokenVault.Cache.Redis.CloudAuthentication != nil {
+						var aiGatewayRedisAWSAuthentication3 *shared.AIGatewayRedisAWSAuthentication
+						if r.Bedrock.TokenVault.Cache.Redis.CloudAuthentication.Aws != nil {
+							accessKeyId3 := new(string)
+							if !r.Bedrock.TokenVault.Cache.Redis.CloudAuthentication.Aws.AccessKeyID.IsUnknown() && !r.Bedrock.TokenVault.Cache.Redis.CloudAuthentication.Aws.AccessKeyID.IsNull() {
+								*accessKeyId3 = r.Bedrock.TokenVault.Cache.Redis.CloudAuthentication.Aws.AccessKeyID.ValueString()
+							} else {
+								accessKeyId3 = nil
+							}
+							assumeRoleArn3 := new(string)
+							if !r.Bedrock.TokenVault.Cache.Redis.CloudAuthentication.Aws.AssumeRoleArn.IsUnknown() && !r.Bedrock.TokenVault.Cache.Redis.CloudAuthentication.Aws.AssumeRoleArn.IsNull() {
+								*assumeRoleArn3 = r.Bedrock.TokenVault.Cache.Redis.CloudAuthentication.Aws.AssumeRoleArn.ValueString()
+							} else {
+								assumeRoleArn3 = nil
+							}
+							cacheName3 := new(string)
+							if !r.Bedrock.TokenVault.Cache.Redis.CloudAuthentication.Aws.CacheName.IsUnknown() && !r.Bedrock.TokenVault.Cache.Redis.CloudAuthentication.Aws.CacheName.IsNull() {
+								*cacheName3 = r.Bedrock.TokenVault.Cache.Redis.CloudAuthentication.Aws.CacheName.ValueString()
+							} else {
+								cacheName3 = nil
+							}
+							isServerless3 := new(bool)
+							if !r.Bedrock.TokenVault.Cache.Redis.CloudAuthentication.Aws.IsServerless.IsUnknown() && !r.Bedrock.TokenVault.Cache.Redis.CloudAuthentication.Aws.IsServerless.IsNull() {
+								*isServerless3 = r.Bedrock.TokenVault.Cache.Redis.CloudAuthentication.Aws.IsServerless.ValueBool()
+							} else {
+								isServerless3 = nil
+							}
+							region3 := new(string)
+							if !r.Bedrock.TokenVault.Cache.Redis.CloudAuthentication.Aws.Region.IsUnknown() && !r.Bedrock.TokenVault.Cache.Redis.CloudAuthentication.Aws.Region.IsNull() {
+								*region3 = r.Bedrock.TokenVault.Cache.Redis.CloudAuthentication.Aws.Region.ValueString()
+							} else {
+								region3 = nil
+							}
+							roleSessionName3 := new(string)
+							if !r.Bedrock.TokenVault.Cache.Redis.CloudAuthentication.Aws.RoleSessionName.IsUnknown() && !r.Bedrock.TokenVault.Cache.Redis.CloudAuthentication.Aws.RoleSessionName.IsNull() {
+								*roleSessionName3 = r.Bedrock.TokenVault.Cache.Redis.CloudAuthentication.Aws.RoleSessionName.ValueString()
+							} else {
+								roleSessionName3 = nil
+							}
+							secretAccessKey3 := new(string)
+							if !r.Bedrock.TokenVault.Cache.Redis.CloudAuthentication.Aws.SecretAccessKey.IsUnknown() && !r.Bedrock.TokenVault.Cache.Redis.CloudAuthentication.Aws.SecretAccessKey.IsNull() {
+								*secretAccessKey3 = r.Bedrock.TokenVault.Cache.Redis.CloudAuthentication.Aws.SecretAccessKey.ValueString()
+							} else {
+								secretAccessKey3 = nil
+							}
+							aiGatewayRedisAWSAuthentication3 = &shared.AIGatewayRedisAWSAuthentication{
+								AccessKeyID:     accessKeyId3,
+								AssumeRoleArn:   assumeRoleArn3,
+								CacheName:       cacheName3,
+								IsServerless:    isServerless3,
+								Region:          region3,
+								RoleSessionName: roleSessionName3,
+								SecretAccessKey: secretAccessKey3,
+							}
+						}
+						if aiGatewayRedisAWSAuthentication3 != nil {
+							cloudAuthentication3 = &shared.AIGatewayRedisCloudAuthentication{
+								AIGatewayRedisAWSAuthentication: aiGatewayRedisAWSAuthentication3,
+							}
+						}
+						var aiGatewayRedisAzureAuthentication3 *shared.AIGatewayRedisAzureAuthentication
+						if r.Bedrock.TokenVault.Cache.Redis.CloudAuthentication.Azure != nil {
+							clientId4 := new(string)
+							if !r.Bedrock.TokenVault.Cache.Redis.CloudAuthentication.Azure.ClientID.IsUnknown() && !r.Bedrock.TokenVault.Cache.Redis.CloudAuthentication.Azure.ClientID.IsNull() {
+								*clientId4 = r.Bedrock.TokenVault.Cache.Redis.CloudAuthentication.Azure.ClientID.ValueString()
+							} else {
+								clientId4 = nil
+							}
+							clientSecret4 := new(string)
+							if !r.Bedrock.TokenVault.Cache.Redis.CloudAuthentication.Azure.ClientSecret.IsUnknown() && !r.Bedrock.TokenVault.Cache.Redis.CloudAuthentication.Azure.ClientSecret.IsNull() {
+								*clientSecret4 = r.Bedrock.TokenVault.Cache.Redis.CloudAuthentication.Azure.ClientSecret.ValueString()
+							} else {
+								clientSecret4 = nil
+							}
+							tenantId4 := new(string)
+							if !r.Bedrock.TokenVault.Cache.Redis.CloudAuthentication.Azure.TenantID.IsUnknown() && !r.Bedrock.TokenVault.Cache.Redis.CloudAuthentication.Azure.TenantID.IsNull() {
+								*tenantId4 = r.Bedrock.TokenVault.Cache.Redis.CloudAuthentication.Azure.TenantID.ValueString()
+							} else {
+								tenantId4 = nil
+							}
+							aiGatewayRedisAzureAuthentication3 = &shared.AIGatewayRedisAzureAuthentication{
+								ClientID:     clientId4,
+								ClientSecret: clientSecret4,
+								TenantID:     tenantId4,
+							}
+						}
+						if aiGatewayRedisAzureAuthentication3 != nil {
+							cloudAuthentication3 = &shared.AIGatewayRedisCloudAuthentication{
+								AIGatewayRedisAzureAuthentication: aiGatewayRedisAzureAuthentication3,
+							}
+						}
+						var aiGatewayRedisGCPAuthentication3 *shared.AIGatewayRedisGCPAuthentication
+						if r.Bedrock.TokenVault.Cache.Redis.CloudAuthentication.Gcp != nil {
+							serviceAccountJson3 := new(string)
+							if !r.Bedrock.TokenVault.Cache.Redis.CloudAuthentication.Gcp.ServiceAccountJSON.IsUnknown() && !r.Bedrock.TokenVault.Cache.Redis.CloudAuthentication.Gcp.ServiceAccountJSON.IsNull() {
+								*serviceAccountJson3 = r.Bedrock.TokenVault.Cache.Redis.CloudAuthentication.Gcp.ServiceAccountJSON.ValueString()
+							} else {
+								serviceAccountJson3 = nil
+							}
+							aiGatewayRedisGCPAuthentication3 = &shared.AIGatewayRedisGCPAuthentication{
+								ServiceAccountJSON: serviceAccountJson3,
+							}
+						}
+						if aiGatewayRedisGCPAuthentication3 != nil {
+							cloudAuthentication3 = &shared.AIGatewayRedisCloudAuthentication{
+								AIGatewayRedisGCPAuthentication: aiGatewayRedisGCPAuthentication3,
+							}
+						}
+					}
 					redis3 = &shared.AIGatewayRedisCloudConfiguration{
-						CloudAuthentication: cloudAuthentication3,
 						Cluster:             cluster3,
 						ConnectTimeout:      connectTimeout3,
 						ConnectionIsProxied: connectionIsProxied3,
@@ -20879,6 +20878,7 @@ func (r *AIGatewayModelProviderResourceModel) ToSharedUpdateAIGatewayModelProvid
 						Ssl:                 ssl3,
 						SslVerify:           sslVerify3,
 						Username:            username7,
+						CloudAuthentication: cloudAuthentication3,
 					}
 				}
 				cache3 = &shared.Cache{
@@ -21124,116 +21124,6 @@ func (r *AIGatewayModelProviderResourceModel) ToSharedUpdateAIGatewayModelProvid
 			if r.Cerebras.TokenVault.Cache != nil {
 				var redis4 *shared.AIGatewayRedisCloudConfiguration
 				if r.Cerebras.TokenVault.Cache.Redis != nil {
-					var cloudAuthentication4 *shared.CloudAuthentication
-					if r.Cerebras.TokenVault.Cache.Redis.CloudAuthentication != nil {
-						var aiGatewayRedisAWSAuthentication4 *shared.AIGatewayRedisAWSAuthentication
-						if r.Cerebras.TokenVault.Cache.Redis.CloudAuthentication.Aws != nil {
-							accessKeyId5 := new(string)
-							if !r.Cerebras.TokenVault.Cache.Redis.CloudAuthentication.Aws.AccessKeyID.IsUnknown() && !r.Cerebras.TokenVault.Cache.Redis.CloudAuthentication.Aws.AccessKeyID.IsNull() {
-								*accessKeyId5 = r.Cerebras.TokenVault.Cache.Redis.CloudAuthentication.Aws.AccessKeyID.ValueString()
-							} else {
-								accessKeyId5 = nil
-							}
-							assumeRoleArn5 := new(string)
-							if !r.Cerebras.TokenVault.Cache.Redis.CloudAuthentication.Aws.AssumeRoleArn.IsUnknown() && !r.Cerebras.TokenVault.Cache.Redis.CloudAuthentication.Aws.AssumeRoleArn.IsNull() {
-								*assumeRoleArn5 = r.Cerebras.TokenVault.Cache.Redis.CloudAuthentication.Aws.AssumeRoleArn.ValueString()
-							} else {
-								assumeRoleArn5 = nil
-							}
-							cacheName4 := new(string)
-							if !r.Cerebras.TokenVault.Cache.Redis.CloudAuthentication.Aws.CacheName.IsUnknown() && !r.Cerebras.TokenVault.Cache.Redis.CloudAuthentication.Aws.CacheName.IsNull() {
-								*cacheName4 = r.Cerebras.TokenVault.Cache.Redis.CloudAuthentication.Aws.CacheName.ValueString()
-							} else {
-								cacheName4 = nil
-							}
-							isServerless4 := new(bool)
-							if !r.Cerebras.TokenVault.Cache.Redis.CloudAuthentication.Aws.IsServerless.IsUnknown() && !r.Cerebras.TokenVault.Cache.Redis.CloudAuthentication.Aws.IsServerless.IsNull() {
-								*isServerless4 = r.Cerebras.TokenVault.Cache.Redis.CloudAuthentication.Aws.IsServerless.ValueBool()
-							} else {
-								isServerless4 = nil
-							}
-							region4 := new(string)
-							if !r.Cerebras.TokenVault.Cache.Redis.CloudAuthentication.Aws.Region.IsUnknown() && !r.Cerebras.TokenVault.Cache.Redis.CloudAuthentication.Aws.Region.IsNull() {
-								*region4 = r.Cerebras.TokenVault.Cache.Redis.CloudAuthentication.Aws.Region.ValueString()
-							} else {
-								region4 = nil
-							}
-							roleSessionName5 := new(string)
-							if !r.Cerebras.TokenVault.Cache.Redis.CloudAuthentication.Aws.RoleSessionName.IsUnknown() && !r.Cerebras.TokenVault.Cache.Redis.CloudAuthentication.Aws.RoleSessionName.IsNull() {
-								*roleSessionName5 = r.Cerebras.TokenVault.Cache.Redis.CloudAuthentication.Aws.RoleSessionName.ValueString()
-							} else {
-								roleSessionName5 = nil
-							}
-							secretAccessKey5 := new(string)
-							if !r.Cerebras.TokenVault.Cache.Redis.CloudAuthentication.Aws.SecretAccessKey.IsUnknown() && !r.Cerebras.TokenVault.Cache.Redis.CloudAuthentication.Aws.SecretAccessKey.IsNull() {
-								*secretAccessKey5 = r.Cerebras.TokenVault.Cache.Redis.CloudAuthentication.Aws.SecretAccessKey.ValueString()
-							} else {
-								secretAccessKey5 = nil
-							}
-							aiGatewayRedisAWSAuthentication4 = &shared.AIGatewayRedisAWSAuthentication{
-								AccessKeyID:     accessKeyId5,
-								AssumeRoleArn:   assumeRoleArn5,
-								CacheName:       cacheName4,
-								IsServerless:    isServerless4,
-								Region:          region4,
-								RoleSessionName: roleSessionName5,
-								SecretAccessKey: secretAccessKey5,
-							}
-						}
-						if aiGatewayRedisAWSAuthentication4 != nil {
-							cloudAuthentication4 = &shared.CloudAuthentication{
-								AIGatewayRedisAWSAuthentication: aiGatewayRedisAWSAuthentication4,
-							}
-						}
-						var aiGatewayRedisAzureAuthentication4 *shared.AIGatewayRedisAzureAuthentication
-						if r.Cerebras.TokenVault.Cache.Redis.CloudAuthentication.Azure != nil {
-							clientId5 := new(string)
-							if !r.Cerebras.TokenVault.Cache.Redis.CloudAuthentication.Azure.ClientID.IsUnknown() && !r.Cerebras.TokenVault.Cache.Redis.CloudAuthentication.Azure.ClientID.IsNull() {
-								*clientId5 = r.Cerebras.TokenVault.Cache.Redis.CloudAuthentication.Azure.ClientID.ValueString()
-							} else {
-								clientId5 = nil
-							}
-							clientSecret5 := new(string)
-							if !r.Cerebras.TokenVault.Cache.Redis.CloudAuthentication.Azure.ClientSecret.IsUnknown() && !r.Cerebras.TokenVault.Cache.Redis.CloudAuthentication.Azure.ClientSecret.IsNull() {
-								*clientSecret5 = r.Cerebras.TokenVault.Cache.Redis.CloudAuthentication.Azure.ClientSecret.ValueString()
-							} else {
-								clientSecret5 = nil
-							}
-							tenantId5 := new(string)
-							if !r.Cerebras.TokenVault.Cache.Redis.CloudAuthentication.Azure.TenantID.IsUnknown() && !r.Cerebras.TokenVault.Cache.Redis.CloudAuthentication.Azure.TenantID.IsNull() {
-								*tenantId5 = r.Cerebras.TokenVault.Cache.Redis.CloudAuthentication.Azure.TenantID.ValueString()
-							} else {
-								tenantId5 = nil
-							}
-							aiGatewayRedisAzureAuthentication4 = &shared.AIGatewayRedisAzureAuthentication{
-								ClientID:     clientId5,
-								ClientSecret: clientSecret5,
-								TenantID:     tenantId5,
-							}
-						}
-						if aiGatewayRedisAzureAuthentication4 != nil {
-							cloudAuthentication4 = &shared.CloudAuthentication{
-								AIGatewayRedisAzureAuthentication: aiGatewayRedisAzureAuthentication4,
-							}
-						}
-						var aiGatewayRedisGCPAuthentication4 *shared.AIGatewayRedisGCPAuthentication
-						if r.Cerebras.TokenVault.Cache.Redis.CloudAuthentication.Gcp != nil {
-							serviceAccountJson4 := new(string)
-							if !r.Cerebras.TokenVault.Cache.Redis.CloudAuthentication.Gcp.ServiceAccountJSON.IsUnknown() && !r.Cerebras.TokenVault.Cache.Redis.CloudAuthentication.Gcp.ServiceAccountJSON.IsNull() {
-								*serviceAccountJson4 = r.Cerebras.TokenVault.Cache.Redis.CloudAuthentication.Gcp.ServiceAccountJSON.ValueString()
-							} else {
-								serviceAccountJson4 = nil
-							}
-							aiGatewayRedisGCPAuthentication4 = &shared.AIGatewayRedisGCPAuthentication{
-								ServiceAccountJSON: serviceAccountJson4,
-							}
-						}
-						if aiGatewayRedisGCPAuthentication4 != nil {
-							cloudAuthentication4 = &shared.CloudAuthentication{
-								AIGatewayRedisGCPAuthentication: aiGatewayRedisGCPAuthentication4,
-							}
-						}
-					}
 					var cluster4 *shared.Cluster
 					if r.Cerebras.TokenVault.Cache.Redis.Cluster != nil {
 						maxRedirections4 := new(int64)
@@ -21416,8 +21306,117 @@ func (r *AIGatewayModelProviderResourceModel) ToSharedUpdateAIGatewayModelProvid
 					} else {
 						username9 = nil
 					}
+					var cloudAuthentication4 *shared.AIGatewayRedisCloudAuthentication
+					if r.Cerebras.TokenVault.Cache.Redis.CloudAuthentication != nil {
+						var aiGatewayRedisAWSAuthentication4 *shared.AIGatewayRedisAWSAuthentication
+						if r.Cerebras.TokenVault.Cache.Redis.CloudAuthentication.Aws != nil {
+							accessKeyId5 := new(string)
+							if !r.Cerebras.TokenVault.Cache.Redis.CloudAuthentication.Aws.AccessKeyID.IsUnknown() && !r.Cerebras.TokenVault.Cache.Redis.CloudAuthentication.Aws.AccessKeyID.IsNull() {
+								*accessKeyId5 = r.Cerebras.TokenVault.Cache.Redis.CloudAuthentication.Aws.AccessKeyID.ValueString()
+							} else {
+								accessKeyId5 = nil
+							}
+							assumeRoleArn5 := new(string)
+							if !r.Cerebras.TokenVault.Cache.Redis.CloudAuthentication.Aws.AssumeRoleArn.IsUnknown() && !r.Cerebras.TokenVault.Cache.Redis.CloudAuthentication.Aws.AssumeRoleArn.IsNull() {
+								*assumeRoleArn5 = r.Cerebras.TokenVault.Cache.Redis.CloudAuthentication.Aws.AssumeRoleArn.ValueString()
+							} else {
+								assumeRoleArn5 = nil
+							}
+							cacheName4 := new(string)
+							if !r.Cerebras.TokenVault.Cache.Redis.CloudAuthentication.Aws.CacheName.IsUnknown() && !r.Cerebras.TokenVault.Cache.Redis.CloudAuthentication.Aws.CacheName.IsNull() {
+								*cacheName4 = r.Cerebras.TokenVault.Cache.Redis.CloudAuthentication.Aws.CacheName.ValueString()
+							} else {
+								cacheName4 = nil
+							}
+							isServerless4 := new(bool)
+							if !r.Cerebras.TokenVault.Cache.Redis.CloudAuthentication.Aws.IsServerless.IsUnknown() && !r.Cerebras.TokenVault.Cache.Redis.CloudAuthentication.Aws.IsServerless.IsNull() {
+								*isServerless4 = r.Cerebras.TokenVault.Cache.Redis.CloudAuthentication.Aws.IsServerless.ValueBool()
+							} else {
+								isServerless4 = nil
+							}
+							region4 := new(string)
+							if !r.Cerebras.TokenVault.Cache.Redis.CloudAuthentication.Aws.Region.IsUnknown() && !r.Cerebras.TokenVault.Cache.Redis.CloudAuthentication.Aws.Region.IsNull() {
+								*region4 = r.Cerebras.TokenVault.Cache.Redis.CloudAuthentication.Aws.Region.ValueString()
+							} else {
+								region4 = nil
+							}
+							roleSessionName5 := new(string)
+							if !r.Cerebras.TokenVault.Cache.Redis.CloudAuthentication.Aws.RoleSessionName.IsUnknown() && !r.Cerebras.TokenVault.Cache.Redis.CloudAuthentication.Aws.RoleSessionName.IsNull() {
+								*roleSessionName5 = r.Cerebras.TokenVault.Cache.Redis.CloudAuthentication.Aws.RoleSessionName.ValueString()
+							} else {
+								roleSessionName5 = nil
+							}
+							secretAccessKey5 := new(string)
+							if !r.Cerebras.TokenVault.Cache.Redis.CloudAuthentication.Aws.SecretAccessKey.IsUnknown() && !r.Cerebras.TokenVault.Cache.Redis.CloudAuthentication.Aws.SecretAccessKey.IsNull() {
+								*secretAccessKey5 = r.Cerebras.TokenVault.Cache.Redis.CloudAuthentication.Aws.SecretAccessKey.ValueString()
+							} else {
+								secretAccessKey5 = nil
+							}
+							aiGatewayRedisAWSAuthentication4 = &shared.AIGatewayRedisAWSAuthentication{
+								AccessKeyID:     accessKeyId5,
+								AssumeRoleArn:   assumeRoleArn5,
+								CacheName:       cacheName4,
+								IsServerless:    isServerless4,
+								Region:          region4,
+								RoleSessionName: roleSessionName5,
+								SecretAccessKey: secretAccessKey5,
+							}
+						}
+						if aiGatewayRedisAWSAuthentication4 != nil {
+							cloudAuthentication4 = &shared.AIGatewayRedisCloudAuthentication{
+								AIGatewayRedisAWSAuthentication: aiGatewayRedisAWSAuthentication4,
+							}
+						}
+						var aiGatewayRedisAzureAuthentication4 *shared.AIGatewayRedisAzureAuthentication
+						if r.Cerebras.TokenVault.Cache.Redis.CloudAuthentication.Azure != nil {
+							clientId5 := new(string)
+							if !r.Cerebras.TokenVault.Cache.Redis.CloudAuthentication.Azure.ClientID.IsUnknown() && !r.Cerebras.TokenVault.Cache.Redis.CloudAuthentication.Azure.ClientID.IsNull() {
+								*clientId5 = r.Cerebras.TokenVault.Cache.Redis.CloudAuthentication.Azure.ClientID.ValueString()
+							} else {
+								clientId5 = nil
+							}
+							clientSecret5 := new(string)
+							if !r.Cerebras.TokenVault.Cache.Redis.CloudAuthentication.Azure.ClientSecret.IsUnknown() && !r.Cerebras.TokenVault.Cache.Redis.CloudAuthentication.Azure.ClientSecret.IsNull() {
+								*clientSecret5 = r.Cerebras.TokenVault.Cache.Redis.CloudAuthentication.Azure.ClientSecret.ValueString()
+							} else {
+								clientSecret5 = nil
+							}
+							tenantId5 := new(string)
+							if !r.Cerebras.TokenVault.Cache.Redis.CloudAuthentication.Azure.TenantID.IsUnknown() && !r.Cerebras.TokenVault.Cache.Redis.CloudAuthentication.Azure.TenantID.IsNull() {
+								*tenantId5 = r.Cerebras.TokenVault.Cache.Redis.CloudAuthentication.Azure.TenantID.ValueString()
+							} else {
+								tenantId5 = nil
+							}
+							aiGatewayRedisAzureAuthentication4 = &shared.AIGatewayRedisAzureAuthentication{
+								ClientID:     clientId5,
+								ClientSecret: clientSecret5,
+								TenantID:     tenantId5,
+							}
+						}
+						if aiGatewayRedisAzureAuthentication4 != nil {
+							cloudAuthentication4 = &shared.AIGatewayRedisCloudAuthentication{
+								AIGatewayRedisAzureAuthentication: aiGatewayRedisAzureAuthentication4,
+							}
+						}
+						var aiGatewayRedisGCPAuthentication4 *shared.AIGatewayRedisGCPAuthentication
+						if r.Cerebras.TokenVault.Cache.Redis.CloudAuthentication.Gcp != nil {
+							serviceAccountJson4 := new(string)
+							if !r.Cerebras.TokenVault.Cache.Redis.CloudAuthentication.Gcp.ServiceAccountJSON.IsUnknown() && !r.Cerebras.TokenVault.Cache.Redis.CloudAuthentication.Gcp.ServiceAccountJSON.IsNull() {
+								*serviceAccountJson4 = r.Cerebras.TokenVault.Cache.Redis.CloudAuthentication.Gcp.ServiceAccountJSON.ValueString()
+							} else {
+								serviceAccountJson4 = nil
+							}
+							aiGatewayRedisGCPAuthentication4 = &shared.AIGatewayRedisGCPAuthentication{
+								ServiceAccountJSON: serviceAccountJson4,
+							}
+						}
+						if aiGatewayRedisGCPAuthentication4 != nil {
+							cloudAuthentication4 = &shared.AIGatewayRedisCloudAuthentication{
+								AIGatewayRedisGCPAuthentication: aiGatewayRedisGCPAuthentication4,
+							}
+						}
+					}
 					redis4 = &shared.AIGatewayRedisCloudConfiguration{
-						CloudAuthentication: cloudAuthentication4,
 						Cluster:             cluster4,
 						ConnectTimeout:      connectTimeout4,
 						ConnectionIsProxied: connectionIsProxied4,
@@ -21433,6 +21432,7 @@ func (r *AIGatewayModelProviderResourceModel) ToSharedUpdateAIGatewayModelProvid
 						Ssl:                 ssl4,
 						SslVerify:           sslVerify4,
 						Username:            username9,
+						CloudAuthentication: cloudAuthentication4,
 					}
 				}
 				cache4 = &shared.Cache{
@@ -21610,116 +21610,6 @@ func (r *AIGatewayModelProviderResourceModel) ToSharedUpdateAIGatewayModelProvid
 			if r.Cohere.TokenVault.Cache != nil {
 				var redis5 *shared.AIGatewayRedisCloudConfiguration
 				if r.Cohere.TokenVault.Cache.Redis != nil {
-					var cloudAuthentication5 *shared.CloudAuthentication
-					if r.Cohere.TokenVault.Cache.Redis.CloudAuthentication != nil {
-						var aiGatewayRedisAWSAuthentication5 *shared.AIGatewayRedisAWSAuthentication
-						if r.Cohere.TokenVault.Cache.Redis.CloudAuthentication.Aws != nil {
-							accessKeyId6 := new(string)
-							if !r.Cohere.TokenVault.Cache.Redis.CloudAuthentication.Aws.AccessKeyID.IsUnknown() && !r.Cohere.TokenVault.Cache.Redis.CloudAuthentication.Aws.AccessKeyID.IsNull() {
-								*accessKeyId6 = r.Cohere.TokenVault.Cache.Redis.CloudAuthentication.Aws.AccessKeyID.ValueString()
-							} else {
-								accessKeyId6 = nil
-							}
-							assumeRoleArn6 := new(string)
-							if !r.Cohere.TokenVault.Cache.Redis.CloudAuthentication.Aws.AssumeRoleArn.IsUnknown() && !r.Cohere.TokenVault.Cache.Redis.CloudAuthentication.Aws.AssumeRoleArn.IsNull() {
-								*assumeRoleArn6 = r.Cohere.TokenVault.Cache.Redis.CloudAuthentication.Aws.AssumeRoleArn.ValueString()
-							} else {
-								assumeRoleArn6 = nil
-							}
-							cacheName5 := new(string)
-							if !r.Cohere.TokenVault.Cache.Redis.CloudAuthentication.Aws.CacheName.IsUnknown() && !r.Cohere.TokenVault.Cache.Redis.CloudAuthentication.Aws.CacheName.IsNull() {
-								*cacheName5 = r.Cohere.TokenVault.Cache.Redis.CloudAuthentication.Aws.CacheName.ValueString()
-							} else {
-								cacheName5 = nil
-							}
-							isServerless5 := new(bool)
-							if !r.Cohere.TokenVault.Cache.Redis.CloudAuthentication.Aws.IsServerless.IsUnknown() && !r.Cohere.TokenVault.Cache.Redis.CloudAuthentication.Aws.IsServerless.IsNull() {
-								*isServerless5 = r.Cohere.TokenVault.Cache.Redis.CloudAuthentication.Aws.IsServerless.ValueBool()
-							} else {
-								isServerless5 = nil
-							}
-							region5 := new(string)
-							if !r.Cohere.TokenVault.Cache.Redis.CloudAuthentication.Aws.Region.IsUnknown() && !r.Cohere.TokenVault.Cache.Redis.CloudAuthentication.Aws.Region.IsNull() {
-								*region5 = r.Cohere.TokenVault.Cache.Redis.CloudAuthentication.Aws.Region.ValueString()
-							} else {
-								region5 = nil
-							}
-							roleSessionName6 := new(string)
-							if !r.Cohere.TokenVault.Cache.Redis.CloudAuthentication.Aws.RoleSessionName.IsUnknown() && !r.Cohere.TokenVault.Cache.Redis.CloudAuthentication.Aws.RoleSessionName.IsNull() {
-								*roleSessionName6 = r.Cohere.TokenVault.Cache.Redis.CloudAuthentication.Aws.RoleSessionName.ValueString()
-							} else {
-								roleSessionName6 = nil
-							}
-							secretAccessKey6 := new(string)
-							if !r.Cohere.TokenVault.Cache.Redis.CloudAuthentication.Aws.SecretAccessKey.IsUnknown() && !r.Cohere.TokenVault.Cache.Redis.CloudAuthentication.Aws.SecretAccessKey.IsNull() {
-								*secretAccessKey6 = r.Cohere.TokenVault.Cache.Redis.CloudAuthentication.Aws.SecretAccessKey.ValueString()
-							} else {
-								secretAccessKey6 = nil
-							}
-							aiGatewayRedisAWSAuthentication5 = &shared.AIGatewayRedisAWSAuthentication{
-								AccessKeyID:     accessKeyId6,
-								AssumeRoleArn:   assumeRoleArn6,
-								CacheName:       cacheName5,
-								IsServerless:    isServerless5,
-								Region:          region5,
-								RoleSessionName: roleSessionName6,
-								SecretAccessKey: secretAccessKey6,
-							}
-						}
-						if aiGatewayRedisAWSAuthentication5 != nil {
-							cloudAuthentication5 = &shared.CloudAuthentication{
-								AIGatewayRedisAWSAuthentication: aiGatewayRedisAWSAuthentication5,
-							}
-						}
-						var aiGatewayRedisAzureAuthentication5 *shared.AIGatewayRedisAzureAuthentication
-						if r.Cohere.TokenVault.Cache.Redis.CloudAuthentication.Azure != nil {
-							clientId6 := new(string)
-							if !r.Cohere.TokenVault.Cache.Redis.CloudAuthentication.Azure.ClientID.IsUnknown() && !r.Cohere.TokenVault.Cache.Redis.CloudAuthentication.Azure.ClientID.IsNull() {
-								*clientId6 = r.Cohere.TokenVault.Cache.Redis.CloudAuthentication.Azure.ClientID.ValueString()
-							} else {
-								clientId6 = nil
-							}
-							clientSecret6 := new(string)
-							if !r.Cohere.TokenVault.Cache.Redis.CloudAuthentication.Azure.ClientSecret.IsUnknown() && !r.Cohere.TokenVault.Cache.Redis.CloudAuthentication.Azure.ClientSecret.IsNull() {
-								*clientSecret6 = r.Cohere.TokenVault.Cache.Redis.CloudAuthentication.Azure.ClientSecret.ValueString()
-							} else {
-								clientSecret6 = nil
-							}
-							tenantId6 := new(string)
-							if !r.Cohere.TokenVault.Cache.Redis.CloudAuthentication.Azure.TenantID.IsUnknown() && !r.Cohere.TokenVault.Cache.Redis.CloudAuthentication.Azure.TenantID.IsNull() {
-								*tenantId6 = r.Cohere.TokenVault.Cache.Redis.CloudAuthentication.Azure.TenantID.ValueString()
-							} else {
-								tenantId6 = nil
-							}
-							aiGatewayRedisAzureAuthentication5 = &shared.AIGatewayRedisAzureAuthentication{
-								ClientID:     clientId6,
-								ClientSecret: clientSecret6,
-								TenantID:     tenantId6,
-							}
-						}
-						if aiGatewayRedisAzureAuthentication5 != nil {
-							cloudAuthentication5 = &shared.CloudAuthentication{
-								AIGatewayRedisAzureAuthentication: aiGatewayRedisAzureAuthentication5,
-							}
-						}
-						var aiGatewayRedisGCPAuthentication5 *shared.AIGatewayRedisGCPAuthentication
-						if r.Cohere.TokenVault.Cache.Redis.CloudAuthentication.Gcp != nil {
-							serviceAccountJson5 := new(string)
-							if !r.Cohere.TokenVault.Cache.Redis.CloudAuthentication.Gcp.ServiceAccountJSON.IsUnknown() && !r.Cohere.TokenVault.Cache.Redis.CloudAuthentication.Gcp.ServiceAccountJSON.IsNull() {
-								*serviceAccountJson5 = r.Cohere.TokenVault.Cache.Redis.CloudAuthentication.Gcp.ServiceAccountJSON.ValueString()
-							} else {
-								serviceAccountJson5 = nil
-							}
-							aiGatewayRedisGCPAuthentication5 = &shared.AIGatewayRedisGCPAuthentication{
-								ServiceAccountJSON: serviceAccountJson5,
-							}
-						}
-						if aiGatewayRedisGCPAuthentication5 != nil {
-							cloudAuthentication5 = &shared.CloudAuthentication{
-								AIGatewayRedisGCPAuthentication: aiGatewayRedisGCPAuthentication5,
-							}
-						}
-					}
 					var cluster5 *shared.Cluster
 					if r.Cohere.TokenVault.Cache.Redis.Cluster != nil {
 						maxRedirections5 := new(int64)
@@ -21902,8 +21792,117 @@ func (r *AIGatewayModelProviderResourceModel) ToSharedUpdateAIGatewayModelProvid
 					} else {
 						username11 = nil
 					}
+					var cloudAuthentication5 *shared.AIGatewayRedisCloudAuthentication
+					if r.Cohere.TokenVault.Cache.Redis.CloudAuthentication != nil {
+						var aiGatewayRedisAWSAuthentication5 *shared.AIGatewayRedisAWSAuthentication
+						if r.Cohere.TokenVault.Cache.Redis.CloudAuthentication.Aws != nil {
+							accessKeyId6 := new(string)
+							if !r.Cohere.TokenVault.Cache.Redis.CloudAuthentication.Aws.AccessKeyID.IsUnknown() && !r.Cohere.TokenVault.Cache.Redis.CloudAuthentication.Aws.AccessKeyID.IsNull() {
+								*accessKeyId6 = r.Cohere.TokenVault.Cache.Redis.CloudAuthentication.Aws.AccessKeyID.ValueString()
+							} else {
+								accessKeyId6 = nil
+							}
+							assumeRoleArn6 := new(string)
+							if !r.Cohere.TokenVault.Cache.Redis.CloudAuthentication.Aws.AssumeRoleArn.IsUnknown() && !r.Cohere.TokenVault.Cache.Redis.CloudAuthentication.Aws.AssumeRoleArn.IsNull() {
+								*assumeRoleArn6 = r.Cohere.TokenVault.Cache.Redis.CloudAuthentication.Aws.AssumeRoleArn.ValueString()
+							} else {
+								assumeRoleArn6 = nil
+							}
+							cacheName5 := new(string)
+							if !r.Cohere.TokenVault.Cache.Redis.CloudAuthentication.Aws.CacheName.IsUnknown() && !r.Cohere.TokenVault.Cache.Redis.CloudAuthentication.Aws.CacheName.IsNull() {
+								*cacheName5 = r.Cohere.TokenVault.Cache.Redis.CloudAuthentication.Aws.CacheName.ValueString()
+							} else {
+								cacheName5 = nil
+							}
+							isServerless5 := new(bool)
+							if !r.Cohere.TokenVault.Cache.Redis.CloudAuthentication.Aws.IsServerless.IsUnknown() && !r.Cohere.TokenVault.Cache.Redis.CloudAuthentication.Aws.IsServerless.IsNull() {
+								*isServerless5 = r.Cohere.TokenVault.Cache.Redis.CloudAuthentication.Aws.IsServerless.ValueBool()
+							} else {
+								isServerless5 = nil
+							}
+							region5 := new(string)
+							if !r.Cohere.TokenVault.Cache.Redis.CloudAuthentication.Aws.Region.IsUnknown() && !r.Cohere.TokenVault.Cache.Redis.CloudAuthentication.Aws.Region.IsNull() {
+								*region5 = r.Cohere.TokenVault.Cache.Redis.CloudAuthentication.Aws.Region.ValueString()
+							} else {
+								region5 = nil
+							}
+							roleSessionName6 := new(string)
+							if !r.Cohere.TokenVault.Cache.Redis.CloudAuthentication.Aws.RoleSessionName.IsUnknown() && !r.Cohere.TokenVault.Cache.Redis.CloudAuthentication.Aws.RoleSessionName.IsNull() {
+								*roleSessionName6 = r.Cohere.TokenVault.Cache.Redis.CloudAuthentication.Aws.RoleSessionName.ValueString()
+							} else {
+								roleSessionName6 = nil
+							}
+							secretAccessKey6 := new(string)
+							if !r.Cohere.TokenVault.Cache.Redis.CloudAuthentication.Aws.SecretAccessKey.IsUnknown() && !r.Cohere.TokenVault.Cache.Redis.CloudAuthentication.Aws.SecretAccessKey.IsNull() {
+								*secretAccessKey6 = r.Cohere.TokenVault.Cache.Redis.CloudAuthentication.Aws.SecretAccessKey.ValueString()
+							} else {
+								secretAccessKey6 = nil
+							}
+							aiGatewayRedisAWSAuthentication5 = &shared.AIGatewayRedisAWSAuthentication{
+								AccessKeyID:     accessKeyId6,
+								AssumeRoleArn:   assumeRoleArn6,
+								CacheName:       cacheName5,
+								IsServerless:    isServerless5,
+								Region:          region5,
+								RoleSessionName: roleSessionName6,
+								SecretAccessKey: secretAccessKey6,
+							}
+						}
+						if aiGatewayRedisAWSAuthentication5 != nil {
+							cloudAuthentication5 = &shared.AIGatewayRedisCloudAuthentication{
+								AIGatewayRedisAWSAuthentication: aiGatewayRedisAWSAuthentication5,
+							}
+						}
+						var aiGatewayRedisAzureAuthentication5 *shared.AIGatewayRedisAzureAuthentication
+						if r.Cohere.TokenVault.Cache.Redis.CloudAuthentication.Azure != nil {
+							clientId6 := new(string)
+							if !r.Cohere.TokenVault.Cache.Redis.CloudAuthentication.Azure.ClientID.IsUnknown() && !r.Cohere.TokenVault.Cache.Redis.CloudAuthentication.Azure.ClientID.IsNull() {
+								*clientId6 = r.Cohere.TokenVault.Cache.Redis.CloudAuthentication.Azure.ClientID.ValueString()
+							} else {
+								clientId6 = nil
+							}
+							clientSecret6 := new(string)
+							if !r.Cohere.TokenVault.Cache.Redis.CloudAuthentication.Azure.ClientSecret.IsUnknown() && !r.Cohere.TokenVault.Cache.Redis.CloudAuthentication.Azure.ClientSecret.IsNull() {
+								*clientSecret6 = r.Cohere.TokenVault.Cache.Redis.CloudAuthentication.Azure.ClientSecret.ValueString()
+							} else {
+								clientSecret6 = nil
+							}
+							tenantId6 := new(string)
+							if !r.Cohere.TokenVault.Cache.Redis.CloudAuthentication.Azure.TenantID.IsUnknown() && !r.Cohere.TokenVault.Cache.Redis.CloudAuthentication.Azure.TenantID.IsNull() {
+								*tenantId6 = r.Cohere.TokenVault.Cache.Redis.CloudAuthentication.Azure.TenantID.ValueString()
+							} else {
+								tenantId6 = nil
+							}
+							aiGatewayRedisAzureAuthentication5 = &shared.AIGatewayRedisAzureAuthentication{
+								ClientID:     clientId6,
+								ClientSecret: clientSecret6,
+								TenantID:     tenantId6,
+							}
+						}
+						if aiGatewayRedisAzureAuthentication5 != nil {
+							cloudAuthentication5 = &shared.AIGatewayRedisCloudAuthentication{
+								AIGatewayRedisAzureAuthentication: aiGatewayRedisAzureAuthentication5,
+							}
+						}
+						var aiGatewayRedisGCPAuthentication5 *shared.AIGatewayRedisGCPAuthentication
+						if r.Cohere.TokenVault.Cache.Redis.CloudAuthentication.Gcp != nil {
+							serviceAccountJson5 := new(string)
+							if !r.Cohere.TokenVault.Cache.Redis.CloudAuthentication.Gcp.ServiceAccountJSON.IsUnknown() && !r.Cohere.TokenVault.Cache.Redis.CloudAuthentication.Gcp.ServiceAccountJSON.IsNull() {
+								*serviceAccountJson5 = r.Cohere.TokenVault.Cache.Redis.CloudAuthentication.Gcp.ServiceAccountJSON.ValueString()
+							} else {
+								serviceAccountJson5 = nil
+							}
+							aiGatewayRedisGCPAuthentication5 = &shared.AIGatewayRedisGCPAuthentication{
+								ServiceAccountJSON: serviceAccountJson5,
+							}
+						}
+						if aiGatewayRedisGCPAuthentication5 != nil {
+							cloudAuthentication5 = &shared.AIGatewayRedisCloudAuthentication{
+								AIGatewayRedisGCPAuthentication: aiGatewayRedisGCPAuthentication5,
+							}
+						}
+					}
 					redis5 = &shared.AIGatewayRedisCloudConfiguration{
-						CloudAuthentication: cloudAuthentication5,
 						Cluster:             cluster5,
 						ConnectTimeout:      connectTimeout5,
 						ConnectionIsProxied: connectionIsProxied5,
@@ -21919,6 +21918,7 @@ func (r *AIGatewayModelProviderResourceModel) ToSharedUpdateAIGatewayModelProvid
 						Ssl:                 ssl5,
 						SslVerify:           sslVerify5,
 						Username:            username11,
+						CloudAuthentication: cloudAuthentication5,
 					}
 				}
 				cache5 = &shared.Cache{
@@ -22096,116 +22096,6 @@ func (r *AIGatewayModelProviderResourceModel) ToSharedUpdateAIGatewayModelProvid
 			if r.Dashscope.TokenVault.Cache != nil {
 				var redis6 *shared.AIGatewayRedisCloudConfiguration
 				if r.Dashscope.TokenVault.Cache.Redis != nil {
-					var cloudAuthentication6 *shared.CloudAuthentication
-					if r.Dashscope.TokenVault.Cache.Redis.CloudAuthentication != nil {
-						var aiGatewayRedisAWSAuthentication6 *shared.AIGatewayRedisAWSAuthentication
-						if r.Dashscope.TokenVault.Cache.Redis.CloudAuthentication.Aws != nil {
-							accessKeyId7 := new(string)
-							if !r.Dashscope.TokenVault.Cache.Redis.CloudAuthentication.Aws.AccessKeyID.IsUnknown() && !r.Dashscope.TokenVault.Cache.Redis.CloudAuthentication.Aws.AccessKeyID.IsNull() {
-								*accessKeyId7 = r.Dashscope.TokenVault.Cache.Redis.CloudAuthentication.Aws.AccessKeyID.ValueString()
-							} else {
-								accessKeyId7 = nil
-							}
-							assumeRoleArn7 := new(string)
-							if !r.Dashscope.TokenVault.Cache.Redis.CloudAuthentication.Aws.AssumeRoleArn.IsUnknown() && !r.Dashscope.TokenVault.Cache.Redis.CloudAuthentication.Aws.AssumeRoleArn.IsNull() {
-								*assumeRoleArn7 = r.Dashscope.TokenVault.Cache.Redis.CloudAuthentication.Aws.AssumeRoleArn.ValueString()
-							} else {
-								assumeRoleArn7 = nil
-							}
-							cacheName6 := new(string)
-							if !r.Dashscope.TokenVault.Cache.Redis.CloudAuthentication.Aws.CacheName.IsUnknown() && !r.Dashscope.TokenVault.Cache.Redis.CloudAuthentication.Aws.CacheName.IsNull() {
-								*cacheName6 = r.Dashscope.TokenVault.Cache.Redis.CloudAuthentication.Aws.CacheName.ValueString()
-							} else {
-								cacheName6 = nil
-							}
-							isServerless6 := new(bool)
-							if !r.Dashscope.TokenVault.Cache.Redis.CloudAuthentication.Aws.IsServerless.IsUnknown() && !r.Dashscope.TokenVault.Cache.Redis.CloudAuthentication.Aws.IsServerless.IsNull() {
-								*isServerless6 = r.Dashscope.TokenVault.Cache.Redis.CloudAuthentication.Aws.IsServerless.ValueBool()
-							} else {
-								isServerless6 = nil
-							}
-							region6 := new(string)
-							if !r.Dashscope.TokenVault.Cache.Redis.CloudAuthentication.Aws.Region.IsUnknown() && !r.Dashscope.TokenVault.Cache.Redis.CloudAuthentication.Aws.Region.IsNull() {
-								*region6 = r.Dashscope.TokenVault.Cache.Redis.CloudAuthentication.Aws.Region.ValueString()
-							} else {
-								region6 = nil
-							}
-							roleSessionName7 := new(string)
-							if !r.Dashscope.TokenVault.Cache.Redis.CloudAuthentication.Aws.RoleSessionName.IsUnknown() && !r.Dashscope.TokenVault.Cache.Redis.CloudAuthentication.Aws.RoleSessionName.IsNull() {
-								*roleSessionName7 = r.Dashscope.TokenVault.Cache.Redis.CloudAuthentication.Aws.RoleSessionName.ValueString()
-							} else {
-								roleSessionName7 = nil
-							}
-							secretAccessKey7 := new(string)
-							if !r.Dashscope.TokenVault.Cache.Redis.CloudAuthentication.Aws.SecretAccessKey.IsUnknown() && !r.Dashscope.TokenVault.Cache.Redis.CloudAuthentication.Aws.SecretAccessKey.IsNull() {
-								*secretAccessKey7 = r.Dashscope.TokenVault.Cache.Redis.CloudAuthentication.Aws.SecretAccessKey.ValueString()
-							} else {
-								secretAccessKey7 = nil
-							}
-							aiGatewayRedisAWSAuthentication6 = &shared.AIGatewayRedisAWSAuthentication{
-								AccessKeyID:     accessKeyId7,
-								AssumeRoleArn:   assumeRoleArn7,
-								CacheName:       cacheName6,
-								IsServerless:    isServerless6,
-								Region:          region6,
-								RoleSessionName: roleSessionName7,
-								SecretAccessKey: secretAccessKey7,
-							}
-						}
-						if aiGatewayRedisAWSAuthentication6 != nil {
-							cloudAuthentication6 = &shared.CloudAuthentication{
-								AIGatewayRedisAWSAuthentication: aiGatewayRedisAWSAuthentication6,
-							}
-						}
-						var aiGatewayRedisAzureAuthentication6 *shared.AIGatewayRedisAzureAuthentication
-						if r.Dashscope.TokenVault.Cache.Redis.CloudAuthentication.Azure != nil {
-							clientId7 := new(string)
-							if !r.Dashscope.TokenVault.Cache.Redis.CloudAuthentication.Azure.ClientID.IsUnknown() && !r.Dashscope.TokenVault.Cache.Redis.CloudAuthentication.Azure.ClientID.IsNull() {
-								*clientId7 = r.Dashscope.TokenVault.Cache.Redis.CloudAuthentication.Azure.ClientID.ValueString()
-							} else {
-								clientId7 = nil
-							}
-							clientSecret7 := new(string)
-							if !r.Dashscope.TokenVault.Cache.Redis.CloudAuthentication.Azure.ClientSecret.IsUnknown() && !r.Dashscope.TokenVault.Cache.Redis.CloudAuthentication.Azure.ClientSecret.IsNull() {
-								*clientSecret7 = r.Dashscope.TokenVault.Cache.Redis.CloudAuthentication.Azure.ClientSecret.ValueString()
-							} else {
-								clientSecret7 = nil
-							}
-							tenantId7 := new(string)
-							if !r.Dashscope.TokenVault.Cache.Redis.CloudAuthentication.Azure.TenantID.IsUnknown() && !r.Dashscope.TokenVault.Cache.Redis.CloudAuthentication.Azure.TenantID.IsNull() {
-								*tenantId7 = r.Dashscope.TokenVault.Cache.Redis.CloudAuthentication.Azure.TenantID.ValueString()
-							} else {
-								tenantId7 = nil
-							}
-							aiGatewayRedisAzureAuthentication6 = &shared.AIGatewayRedisAzureAuthentication{
-								ClientID:     clientId7,
-								ClientSecret: clientSecret7,
-								TenantID:     tenantId7,
-							}
-						}
-						if aiGatewayRedisAzureAuthentication6 != nil {
-							cloudAuthentication6 = &shared.CloudAuthentication{
-								AIGatewayRedisAzureAuthentication: aiGatewayRedisAzureAuthentication6,
-							}
-						}
-						var aiGatewayRedisGCPAuthentication6 *shared.AIGatewayRedisGCPAuthentication
-						if r.Dashscope.TokenVault.Cache.Redis.CloudAuthentication.Gcp != nil {
-							serviceAccountJson6 := new(string)
-							if !r.Dashscope.TokenVault.Cache.Redis.CloudAuthentication.Gcp.ServiceAccountJSON.IsUnknown() && !r.Dashscope.TokenVault.Cache.Redis.CloudAuthentication.Gcp.ServiceAccountJSON.IsNull() {
-								*serviceAccountJson6 = r.Dashscope.TokenVault.Cache.Redis.CloudAuthentication.Gcp.ServiceAccountJSON.ValueString()
-							} else {
-								serviceAccountJson6 = nil
-							}
-							aiGatewayRedisGCPAuthentication6 = &shared.AIGatewayRedisGCPAuthentication{
-								ServiceAccountJSON: serviceAccountJson6,
-							}
-						}
-						if aiGatewayRedisGCPAuthentication6 != nil {
-							cloudAuthentication6 = &shared.CloudAuthentication{
-								AIGatewayRedisGCPAuthentication: aiGatewayRedisGCPAuthentication6,
-							}
-						}
-					}
 					var cluster6 *shared.Cluster
 					if r.Dashscope.TokenVault.Cache.Redis.Cluster != nil {
 						maxRedirections6 := new(int64)
@@ -22388,8 +22278,117 @@ func (r *AIGatewayModelProviderResourceModel) ToSharedUpdateAIGatewayModelProvid
 					} else {
 						username13 = nil
 					}
+					var cloudAuthentication6 *shared.AIGatewayRedisCloudAuthentication
+					if r.Dashscope.TokenVault.Cache.Redis.CloudAuthentication != nil {
+						var aiGatewayRedisAWSAuthentication6 *shared.AIGatewayRedisAWSAuthentication
+						if r.Dashscope.TokenVault.Cache.Redis.CloudAuthentication.Aws != nil {
+							accessKeyId7 := new(string)
+							if !r.Dashscope.TokenVault.Cache.Redis.CloudAuthentication.Aws.AccessKeyID.IsUnknown() && !r.Dashscope.TokenVault.Cache.Redis.CloudAuthentication.Aws.AccessKeyID.IsNull() {
+								*accessKeyId7 = r.Dashscope.TokenVault.Cache.Redis.CloudAuthentication.Aws.AccessKeyID.ValueString()
+							} else {
+								accessKeyId7 = nil
+							}
+							assumeRoleArn7 := new(string)
+							if !r.Dashscope.TokenVault.Cache.Redis.CloudAuthentication.Aws.AssumeRoleArn.IsUnknown() && !r.Dashscope.TokenVault.Cache.Redis.CloudAuthentication.Aws.AssumeRoleArn.IsNull() {
+								*assumeRoleArn7 = r.Dashscope.TokenVault.Cache.Redis.CloudAuthentication.Aws.AssumeRoleArn.ValueString()
+							} else {
+								assumeRoleArn7 = nil
+							}
+							cacheName6 := new(string)
+							if !r.Dashscope.TokenVault.Cache.Redis.CloudAuthentication.Aws.CacheName.IsUnknown() && !r.Dashscope.TokenVault.Cache.Redis.CloudAuthentication.Aws.CacheName.IsNull() {
+								*cacheName6 = r.Dashscope.TokenVault.Cache.Redis.CloudAuthentication.Aws.CacheName.ValueString()
+							} else {
+								cacheName6 = nil
+							}
+							isServerless6 := new(bool)
+							if !r.Dashscope.TokenVault.Cache.Redis.CloudAuthentication.Aws.IsServerless.IsUnknown() && !r.Dashscope.TokenVault.Cache.Redis.CloudAuthentication.Aws.IsServerless.IsNull() {
+								*isServerless6 = r.Dashscope.TokenVault.Cache.Redis.CloudAuthentication.Aws.IsServerless.ValueBool()
+							} else {
+								isServerless6 = nil
+							}
+							region6 := new(string)
+							if !r.Dashscope.TokenVault.Cache.Redis.CloudAuthentication.Aws.Region.IsUnknown() && !r.Dashscope.TokenVault.Cache.Redis.CloudAuthentication.Aws.Region.IsNull() {
+								*region6 = r.Dashscope.TokenVault.Cache.Redis.CloudAuthentication.Aws.Region.ValueString()
+							} else {
+								region6 = nil
+							}
+							roleSessionName7 := new(string)
+							if !r.Dashscope.TokenVault.Cache.Redis.CloudAuthentication.Aws.RoleSessionName.IsUnknown() && !r.Dashscope.TokenVault.Cache.Redis.CloudAuthentication.Aws.RoleSessionName.IsNull() {
+								*roleSessionName7 = r.Dashscope.TokenVault.Cache.Redis.CloudAuthentication.Aws.RoleSessionName.ValueString()
+							} else {
+								roleSessionName7 = nil
+							}
+							secretAccessKey7 := new(string)
+							if !r.Dashscope.TokenVault.Cache.Redis.CloudAuthentication.Aws.SecretAccessKey.IsUnknown() && !r.Dashscope.TokenVault.Cache.Redis.CloudAuthentication.Aws.SecretAccessKey.IsNull() {
+								*secretAccessKey7 = r.Dashscope.TokenVault.Cache.Redis.CloudAuthentication.Aws.SecretAccessKey.ValueString()
+							} else {
+								secretAccessKey7 = nil
+							}
+							aiGatewayRedisAWSAuthentication6 = &shared.AIGatewayRedisAWSAuthentication{
+								AccessKeyID:     accessKeyId7,
+								AssumeRoleArn:   assumeRoleArn7,
+								CacheName:       cacheName6,
+								IsServerless:    isServerless6,
+								Region:          region6,
+								RoleSessionName: roleSessionName7,
+								SecretAccessKey: secretAccessKey7,
+							}
+						}
+						if aiGatewayRedisAWSAuthentication6 != nil {
+							cloudAuthentication6 = &shared.AIGatewayRedisCloudAuthentication{
+								AIGatewayRedisAWSAuthentication: aiGatewayRedisAWSAuthentication6,
+							}
+						}
+						var aiGatewayRedisAzureAuthentication6 *shared.AIGatewayRedisAzureAuthentication
+						if r.Dashscope.TokenVault.Cache.Redis.CloudAuthentication.Azure != nil {
+							clientId7 := new(string)
+							if !r.Dashscope.TokenVault.Cache.Redis.CloudAuthentication.Azure.ClientID.IsUnknown() && !r.Dashscope.TokenVault.Cache.Redis.CloudAuthentication.Azure.ClientID.IsNull() {
+								*clientId7 = r.Dashscope.TokenVault.Cache.Redis.CloudAuthentication.Azure.ClientID.ValueString()
+							} else {
+								clientId7 = nil
+							}
+							clientSecret7 := new(string)
+							if !r.Dashscope.TokenVault.Cache.Redis.CloudAuthentication.Azure.ClientSecret.IsUnknown() && !r.Dashscope.TokenVault.Cache.Redis.CloudAuthentication.Azure.ClientSecret.IsNull() {
+								*clientSecret7 = r.Dashscope.TokenVault.Cache.Redis.CloudAuthentication.Azure.ClientSecret.ValueString()
+							} else {
+								clientSecret7 = nil
+							}
+							tenantId7 := new(string)
+							if !r.Dashscope.TokenVault.Cache.Redis.CloudAuthentication.Azure.TenantID.IsUnknown() && !r.Dashscope.TokenVault.Cache.Redis.CloudAuthentication.Azure.TenantID.IsNull() {
+								*tenantId7 = r.Dashscope.TokenVault.Cache.Redis.CloudAuthentication.Azure.TenantID.ValueString()
+							} else {
+								tenantId7 = nil
+							}
+							aiGatewayRedisAzureAuthentication6 = &shared.AIGatewayRedisAzureAuthentication{
+								ClientID:     clientId7,
+								ClientSecret: clientSecret7,
+								TenantID:     tenantId7,
+							}
+						}
+						if aiGatewayRedisAzureAuthentication6 != nil {
+							cloudAuthentication6 = &shared.AIGatewayRedisCloudAuthentication{
+								AIGatewayRedisAzureAuthentication: aiGatewayRedisAzureAuthentication6,
+							}
+						}
+						var aiGatewayRedisGCPAuthentication6 *shared.AIGatewayRedisGCPAuthentication
+						if r.Dashscope.TokenVault.Cache.Redis.CloudAuthentication.Gcp != nil {
+							serviceAccountJson6 := new(string)
+							if !r.Dashscope.TokenVault.Cache.Redis.CloudAuthentication.Gcp.ServiceAccountJSON.IsUnknown() && !r.Dashscope.TokenVault.Cache.Redis.CloudAuthentication.Gcp.ServiceAccountJSON.IsNull() {
+								*serviceAccountJson6 = r.Dashscope.TokenVault.Cache.Redis.CloudAuthentication.Gcp.ServiceAccountJSON.ValueString()
+							} else {
+								serviceAccountJson6 = nil
+							}
+							aiGatewayRedisGCPAuthentication6 = &shared.AIGatewayRedisGCPAuthentication{
+								ServiceAccountJSON: serviceAccountJson6,
+							}
+						}
+						if aiGatewayRedisGCPAuthentication6 != nil {
+							cloudAuthentication6 = &shared.AIGatewayRedisCloudAuthentication{
+								AIGatewayRedisGCPAuthentication: aiGatewayRedisGCPAuthentication6,
+							}
+						}
+					}
 					redis6 = &shared.AIGatewayRedisCloudConfiguration{
-						CloudAuthentication: cloudAuthentication6,
 						Cluster:             cluster6,
 						ConnectTimeout:      connectTimeout6,
 						ConnectionIsProxied: connectionIsProxied6,
@@ -22405,6 +22404,7 @@ func (r *AIGatewayModelProviderResourceModel) ToSharedUpdateAIGatewayModelProvid
 						Ssl:                 ssl6,
 						SslVerify:           sslVerify6,
 						Username:            username13,
+						CloudAuthentication: cloudAuthentication6,
 					}
 				}
 				cache6 = &shared.Cache{
@@ -22582,116 +22582,6 @@ func (r *AIGatewayModelProviderResourceModel) ToSharedUpdateAIGatewayModelProvid
 			if r.Databricks.TokenVault.Cache != nil {
 				var redis7 *shared.AIGatewayRedisCloudConfiguration
 				if r.Databricks.TokenVault.Cache.Redis != nil {
-					var cloudAuthentication7 *shared.CloudAuthentication
-					if r.Databricks.TokenVault.Cache.Redis.CloudAuthentication != nil {
-						var aiGatewayRedisAWSAuthentication7 *shared.AIGatewayRedisAWSAuthentication
-						if r.Databricks.TokenVault.Cache.Redis.CloudAuthentication.Aws != nil {
-							accessKeyId8 := new(string)
-							if !r.Databricks.TokenVault.Cache.Redis.CloudAuthentication.Aws.AccessKeyID.IsUnknown() && !r.Databricks.TokenVault.Cache.Redis.CloudAuthentication.Aws.AccessKeyID.IsNull() {
-								*accessKeyId8 = r.Databricks.TokenVault.Cache.Redis.CloudAuthentication.Aws.AccessKeyID.ValueString()
-							} else {
-								accessKeyId8 = nil
-							}
-							assumeRoleArn8 := new(string)
-							if !r.Databricks.TokenVault.Cache.Redis.CloudAuthentication.Aws.AssumeRoleArn.IsUnknown() && !r.Databricks.TokenVault.Cache.Redis.CloudAuthentication.Aws.AssumeRoleArn.IsNull() {
-								*assumeRoleArn8 = r.Databricks.TokenVault.Cache.Redis.CloudAuthentication.Aws.AssumeRoleArn.ValueString()
-							} else {
-								assumeRoleArn8 = nil
-							}
-							cacheName7 := new(string)
-							if !r.Databricks.TokenVault.Cache.Redis.CloudAuthentication.Aws.CacheName.IsUnknown() && !r.Databricks.TokenVault.Cache.Redis.CloudAuthentication.Aws.CacheName.IsNull() {
-								*cacheName7 = r.Databricks.TokenVault.Cache.Redis.CloudAuthentication.Aws.CacheName.ValueString()
-							} else {
-								cacheName7 = nil
-							}
-							isServerless7 := new(bool)
-							if !r.Databricks.TokenVault.Cache.Redis.CloudAuthentication.Aws.IsServerless.IsUnknown() && !r.Databricks.TokenVault.Cache.Redis.CloudAuthentication.Aws.IsServerless.IsNull() {
-								*isServerless7 = r.Databricks.TokenVault.Cache.Redis.CloudAuthentication.Aws.IsServerless.ValueBool()
-							} else {
-								isServerless7 = nil
-							}
-							region7 := new(string)
-							if !r.Databricks.TokenVault.Cache.Redis.CloudAuthentication.Aws.Region.IsUnknown() && !r.Databricks.TokenVault.Cache.Redis.CloudAuthentication.Aws.Region.IsNull() {
-								*region7 = r.Databricks.TokenVault.Cache.Redis.CloudAuthentication.Aws.Region.ValueString()
-							} else {
-								region7 = nil
-							}
-							roleSessionName8 := new(string)
-							if !r.Databricks.TokenVault.Cache.Redis.CloudAuthentication.Aws.RoleSessionName.IsUnknown() && !r.Databricks.TokenVault.Cache.Redis.CloudAuthentication.Aws.RoleSessionName.IsNull() {
-								*roleSessionName8 = r.Databricks.TokenVault.Cache.Redis.CloudAuthentication.Aws.RoleSessionName.ValueString()
-							} else {
-								roleSessionName8 = nil
-							}
-							secretAccessKey8 := new(string)
-							if !r.Databricks.TokenVault.Cache.Redis.CloudAuthentication.Aws.SecretAccessKey.IsUnknown() && !r.Databricks.TokenVault.Cache.Redis.CloudAuthentication.Aws.SecretAccessKey.IsNull() {
-								*secretAccessKey8 = r.Databricks.TokenVault.Cache.Redis.CloudAuthentication.Aws.SecretAccessKey.ValueString()
-							} else {
-								secretAccessKey8 = nil
-							}
-							aiGatewayRedisAWSAuthentication7 = &shared.AIGatewayRedisAWSAuthentication{
-								AccessKeyID:     accessKeyId8,
-								AssumeRoleArn:   assumeRoleArn8,
-								CacheName:       cacheName7,
-								IsServerless:    isServerless7,
-								Region:          region7,
-								RoleSessionName: roleSessionName8,
-								SecretAccessKey: secretAccessKey8,
-							}
-						}
-						if aiGatewayRedisAWSAuthentication7 != nil {
-							cloudAuthentication7 = &shared.CloudAuthentication{
-								AIGatewayRedisAWSAuthentication: aiGatewayRedisAWSAuthentication7,
-							}
-						}
-						var aiGatewayRedisAzureAuthentication7 *shared.AIGatewayRedisAzureAuthentication
-						if r.Databricks.TokenVault.Cache.Redis.CloudAuthentication.Azure != nil {
-							clientId8 := new(string)
-							if !r.Databricks.TokenVault.Cache.Redis.CloudAuthentication.Azure.ClientID.IsUnknown() && !r.Databricks.TokenVault.Cache.Redis.CloudAuthentication.Azure.ClientID.IsNull() {
-								*clientId8 = r.Databricks.TokenVault.Cache.Redis.CloudAuthentication.Azure.ClientID.ValueString()
-							} else {
-								clientId8 = nil
-							}
-							clientSecret8 := new(string)
-							if !r.Databricks.TokenVault.Cache.Redis.CloudAuthentication.Azure.ClientSecret.IsUnknown() && !r.Databricks.TokenVault.Cache.Redis.CloudAuthentication.Azure.ClientSecret.IsNull() {
-								*clientSecret8 = r.Databricks.TokenVault.Cache.Redis.CloudAuthentication.Azure.ClientSecret.ValueString()
-							} else {
-								clientSecret8 = nil
-							}
-							tenantId8 := new(string)
-							if !r.Databricks.TokenVault.Cache.Redis.CloudAuthentication.Azure.TenantID.IsUnknown() && !r.Databricks.TokenVault.Cache.Redis.CloudAuthentication.Azure.TenantID.IsNull() {
-								*tenantId8 = r.Databricks.TokenVault.Cache.Redis.CloudAuthentication.Azure.TenantID.ValueString()
-							} else {
-								tenantId8 = nil
-							}
-							aiGatewayRedisAzureAuthentication7 = &shared.AIGatewayRedisAzureAuthentication{
-								ClientID:     clientId8,
-								ClientSecret: clientSecret8,
-								TenantID:     tenantId8,
-							}
-						}
-						if aiGatewayRedisAzureAuthentication7 != nil {
-							cloudAuthentication7 = &shared.CloudAuthentication{
-								AIGatewayRedisAzureAuthentication: aiGatewayRedisAzureAuthentication7,
-							}
-						}
-						var aiGatewayRedisGCPAuthentication7 *shared.AIGatewayRedisGCPAuthentication
-						if r.Databricks.TokenVault.Cache.Redis.CloudAuthentication.Gcp != nil {
-							serviceAccountJson7 := new(string)
-							if !r.Databricks.TokenVault.Cache.Redis.CloudAuthentication.Gcp.ServiceAccountJSON.IsUnknown() && !r.Databricks.TokenVault.Cache.Redis.CloudAuthentication.Gcp.ServiceAccountJSON.IsNull() {
-								*serviceAccountJson7 = r.Databricks.TokenVault.Cache.Redis.CloudAuthentication.Gcp.ServiceAccountJSON.ValueString()
-							} else {
-								serviceAccountJson7 = nil
-							}
-							aiGatewayRedisGCPAuthentication7 = &shared.AIGatewayRedisGCPAuthentication{
-								ServiceAccountJSON: serviceAccountJson7,
-							}
-						}
-						if aiGatewayRedisGCPAuthentication7 != nil {
-							cloudAuthentication7 = &shared.CloudAuthentication{
-								AIGatewayRedisGCPAuthentication: aiGatewayRedisGCPAuthentication7,
-							}
-						}
-					}
 					var cluster7 *shared.Cluster
 					if r.Databricks.TokenVault.Cache.Redis.Cluster != nil {
 						maxRedirections7 := new(int64)
@@ -22874,8 +22764,117 @@ func (r *AIGatewayModelProviderResourceModel) ToSharedUpdateAIGatewayModelProvid
 					} else {
 						username15 = nil
 					}
+					var cloudAuthentication7 *shared.AIGatewayRedisCloudAuthentication
+					if r.Databricks.TokenVault.Cache.Redis.CloudAuthentication != nil {
+						var aiGatewayRedisAWSAuthentication7 *shared.AIGatewayRedisAWSAuthentication
+						if r.Databricks.TokenVault.Cache.Redis.CloudAuthentication.Aws != nil {
+							accessKeyId8 := new(string)
+							if !r.Databricks.TokenVault.Cache.Redis.CloudAuthentication.Aws.AccessKeyID.IsUnknown() && !r.Databricks.TokenVault.Cache.Redis.CloudAuthentication.Aws.AccessKeyID.IsNull() {
+								*accessKeyId8 = r.Databricks.TokenVault.Cache.Redis.CloudAuthentication.Aws.AccessKeyID.ValueString()
+							} else {
+								accessKeyId8 = nil
+							}
+							assumeRoleArn8 := new(string)
+							if !r.Databricks.TokenVault.Cache.Redis.CloudAuthentication.Aws.AssumeRoleArn.IsUnknown() && !r.Databricks.TokenVault.Cache.Redis.CloudAuthentication.Aws.AssumeRoleArn.IsNull() {
+								*assumeRoleArn8 = r.Databricks.TokenVault.Cache.Redis.CloudAuthentication.Aws.AssumeRoleArn.ValueString()
+							} else {
+								assumeRoleArn8 = nil
+							}
+							cacheName7 := new(string)
+							if !r.Databricks.TokenVault.Cache.Redis.CloudAuthentication.Aws.CacheName.IsUnknown() && !r.Databricks.TokenVault.Cache.Redis.CloudAuthentication.Aws.CacheName.IsNull() {
+								*cacheName7 = r.Databricks.TokenVault.Cache.Redis.CloudAuthentication.Aws.CacheName.ValueString()
+							} else {
+								cacheName7 = nil
+							}
+							isServerless7 := new(bool)
+							if !r.Databricks.TokenVault.Cache.Redis.CloudAuthentication.Aws.IsServerless.IsUnknown() && !r.Databricks.TokenVault.Cache.Redis.CloudAuthentication.Aws.IsServerless.IsNull() {
+								*isServerless7 = r.Databricks.TokenVault.Cache.Redis.CloudAuthentication.Aws.IsServerless.ValueBool()
+							} else {
+								isServerless7 = nil
+							}
+							region7 := new(string)
+							if !r.Databricks.TokenVault.Cache.Redis.CloudAuthentication.Aws.Region.IsUnknown() && !r.Databricks.TokenVault.Cache.Redis.CloudAuthentication.Aws.Region.IsNull() {
+								*region7 = r.Databricks.TokenVault.Cache.Redis.CloudAuthentication.Aws.Region.ValueString()
+							} else {
+								region7 = nil
+							}
+							roleSessionName8 := new(string)
+							if !r.Databricks.TokenVault.Cache.Redis.CloudAuthentication.Aws.RoleSessionName.IsUnknown() && !r.Databricks.TokenVault.Cache.Redis.CloudAuthentication.Aws.RoleSessionName.IsNull() {
+								*roleSessionName8 = r.Databricks.TokenVault.Cache.Redis.CloudAuthentication.Aws.RoleSessionName.ValueString()
+							} else {
+								roleSessionName8 = nil
+							}
+							secretAccessKey8 := new(string)
+							if !r.Databricks.TokenVault.Cache.Redis.CloudAuthentication.Aws.SecretAccessKey.IsUnknown() && !r.Databricks.TokenVault.Cache.Redis.CloudAuthentication.Aws.SecretAccessKey.IsNull() {
+								*secretAccessKey8 = r.Databricks.TokenVault.Cache.Redis.CloudAuthentication.Aws.SecretAccessKey.ValueString()
+							} else {
+								secretAccessKey8 = nil
+							}
+							aiGatewayRedisAWSAuthentication7 = &shared.AIGatewayRedisAWSAuthentication{
+								AccessKeyID:     accessKeyId8,
+								AssumeRoleArn:   assumeRoleArn8,
+								CacheName:       cacheName7,
+								IsServerless:    isServerless7,
+								Region:          region7,
+								RoleSessionName: roleSessionName8,
+								SecretAccessKey: secretAccessKey8,
+							}
+						}
+						if aiGatewayRedisAWSAuthentication7 != nil {
+							cloudAuthentication7 = &shared.AIGatewayRedisCloudAuthentication{
+								AIGatewayRedisAWSAuthentication: aiGatewayRedisAWSAuthentication7,
+							}
+						}
+						var aiGatewayRedisAzureAuthentication7 *shared.AIGatewayRedisAzureAuthentication
+						if r.Databricks.TokenVault.Cache.Redis.CloudAuthentication.Azure != nil {
+							clientId8 := new(string)
+							if !r.Databricks.TokenVault.Cache.Redis.CloudAuthentication.Azure.ClientID.IsUnknown() && !r.Databricks.TokenVault.Cache.Redis.CloudAuthentication.Azure.ClientID.IsNull() {
+								*clientId8 = r.Databricks.TokenVault.Cache.Redis.CloudAuthentication.Azure.ClientID.ValueString()
+							} else {
+								clientId8 = nil
+							}
+							clientSecret8 := new(string)
+							if !r.Databricks.TokenVault.Cache.Redis.CloudAuthentication.Azure.ClientSecret.IsUnknown() && !r.Databricks.TokenVault.Cache.Redis.CloudAuthentication.Azure.ClientSecret.IsNull() {
+								*clientSecret8 = r.Databricks.TokenVault.Cache.Redis.CloudAuthentication.Azure.ClientSecret.ValueString()
+							} else {
+								clientSecret8 = nil
+							}
+							tenantId8 := new(string)
+							if !r.Databricks.TokenVault.Cache.Redis.CloudAuthentication.Azure.TenantID.IsUnknown() && !r.Databricks.TokenVault.Cache.Redis.CloudAuthentication.Azure.TenantID.IsNull() {
+								*tenantId8 = r.Databricks.TokenVault.Cache.Redis.CloudAuthentication.Azure.TenantID.ValueString()
+							} else {
+								tenantId8 = nil
+							}
+							aiGatewayRedisAzureAuthentication7 = &shared.AIGatewayRedisAzureAuthentication{
+								ClientID:     clientId8,
+								ClientSecret: clientSecret8,
+								TenantID:     tenantId8,
+							}
+						}
+						if aiGatewayRedisAzureAuthentication7 != nil {
+							cloudAuthentication7 = &shared.AIGatewayRedisCloudAuthentication{
+								AIGatewayRedisAzureAuthentication: aiGatewayRedisAzureAuthentication7,
+							}
+						}
+						var aiGatewayRedisGCPAuthentication7 *shared.AIGatewayRedisGCPAuthentication
+						if r.Databricks.TokenVault.Cache.Redis.CloudAuthentication.Gcp != nil {
+							serviceAccountJson7 := new(string)
+							if !r.Databricks.TokenVault.Cache.Redis.CloudAuthentication.Gcp.ServiceAccountJSON.IsUnknown() && !r.Databricks.TokenVault.Cache.Redis.CloudAuthentication.Gcp.ServiceAccountJSON.IsNull() {
+								*serviceAccountJson7 = r.Databricks.TokenVault.Cache.Redis.CloudAuthentication.Gcp.ServiceAccountJSON.ValueString()
+							} else {
+								serviceAccountJson7 = nil
+							}
+							aiGatewayRedisGCPAuthentication7 = &shared.AIGatewayRedisGCPAuthentication{
+								ServiceAccountJSON: serviceAccountJson7,
+							}
+						}
+						if aiGatewayRedisGCPAuthentication7 != nil {
+							cloudAuthentication7 = &shared.AIGatewayRedisCloudAuthentication{
+								AIGatewayRedisGCPAuthentication: aiGatewayRedisGCPAuthentication7,
+							}
+						}
+					}
 					redis7 = &shared.AIGatewayRedisCloudConfiguration{
-						CloudAuthentication: cloudAuthentication7,
 						Cluster:             cluster7,
 						ConnectTimeout:      connectTimeout7,
 						ConnectionIsProxied: connectionIsProxied7,
@@ -22891,6 +22890,7 @@ func (r *AIGatewayModelProviderResourceModel) ToSharedUpdateAIGatewayModelProvid
 						Ssl:                 ssl7,
 						SslVerify:           sslVerify7,
 						Username:            username15,
+						CloudAuthentication: cloudAuthentication7,
 					}
 				}
 				cache7 = &shared.Cache{
@@ -23068,116 +23068,6 @@ func (r *AIGatewayModelProviderResourceModel) ToSharedUpdateAIGatewayModelProvid
 			if r.Deepseek.TokenVault.Cache != nil {
 				var redis8 *shared.AIGatewayRedisCloudConfiguration
 				if r.Deepseek.TokenVault.Cache.Redis != nil {
-					var cloudAuthentication8 *shared.CloudAuthentication
-					if r.Deepseek.TokenVault.Cache.Redis.CloudAuthentication != nil {
-						var aiGatewayRedisAWSAuthentication8 *shared.AIGatewayRedisAWSAuthentication
-						if r.Deepseek.TokenVault.Cache.Redis.CloudAuthentication.Aws != nil {
-							accessKeyId9 := new(string)
-							if !r.Deepseek.TokenVault.Cache.Redis.CloudAuthentication.Aws.AccessKeyID.IsUnknown() && !r.Deepseek.TokenVault.Cache.Redis.CloudAuthentication.Aws.AccessKeyID.IsNull() {
-								*accessKeyId9 = r.Deepseek.TokenVault.Cache.Redis.CloudAuthentication.Aws.AccessKeyID.ValueString()
-							} else {
-								accessKeyId9 = nil
-							}
-							assumeRoleArn9 := new(string)
-							if !r.Deepseek.TokenVault.Cache.Redis.CloudAuthentication.Aws.AssumeRoleArn.IsUnknown() && !r.Deepseek.TokenVault.Cache.Redis.CloudAuthentication.Aws.AssumeRoleArn.IsNull() {
-								*assumeRoleArn9 = r.Deepseek.TokenVault.Cache.Redis.CloudAuthentication.Aws.AssumeRoleArn.ValueString()
-							} else {
-								assumeRoleArn9 = nil
-							}
-							cacheName8 := new(string)
-							if !r.Deepseek.TokenVault.Cache.Redis.CloudAuthentication.Aws.CacheName.IsUnknown() && !r.Deepseek.TokenVault.Cache.Redis.CloudAuthentication.Aws.CacheName.IsNull() {
-								*cacheName8 = r.Deepseek.TokenVault.Cache.Redis.CloudAuthentication.Aws.CacheName.ValueString()
-							} else {
-								cacheName8 = nil
-							}
-							isServerless8 := new(bool)
-							if !r.Deepseek.TokenVault.Cache.Redis.CloudAuthentication.Aws.IsServerless.IsUnknown() && !r.Deepseek.TokenVault.Cache.Redis.CloudAuthentication.Aws.IsServerless.IsNull() {
-								*isServerless8 = r.Deepseek.TokenVault.Cache.Redis.CloudAuthentication.Aws.IsServerless.ValueBool()
-							} else {
-								isServerless8 = nil
-							}
-							region8 := new(string)
-							if !r.Deepseek.TokenVault.Cache.Redis.CloudAuthentication.Aws.Region.IsUnknown() && !r.Deepseek.TokenVault.Cache.Redis.CloudAuthentication.Aws.Region.IsNull() {
-								*region8 = r.Deepseek.TokenVault.Cache.Redis.CloudAuthentication.Aws.Region.ValueString()
-							} else {
-								region8 = nil
-							}
-							roleSessionName9 := new(string)
-							if !r.Deepseek.TokenVault.Cache.Redis.CloudAuthentication.Aws.RoleSessionName.IsUnknown() && !r.Deepseek.TokenVault.Cache.Redis.CloudAuthentication.Aws.RoleSessionName.IsNull() {
-								*roleSessionName9 = r.Deepseek.TokenVault.Cache.Redis.CloudAuthentication.Aws.RoleSessionName.ValueString()
-							} else {
-								roleSessionName9 = nil
-							}
-							secretAccessKey9 := new(string)
-							if !r.Deepseek.TokenVault.Cache.Redis.CloudAuthentication.Aws.SecretAccessKey.IsUnknown() && !r.Deepseek.TokenVault.Cache.Redis.CloudAuthentication.Aws.SecretAccessKey.IsNull() {
-								*secretAccessKey9 = r.Deepseek.TokenVault.Cache.Redis.CloudAuthentication.Aws.SecretAccessKey.ValueString()
-							} else {
-								secretAccessKey9 = nil
-							}
-							aiGatewayRedisAWSAuthentication8 = &shared.AIGatewayRedisAWSAuthentication{
-								AccessKeyID:     accessKeyId9,
-								AssumeRoleArn:   assumeRoleArn9,
-								CacheName:       cacheName8,
-								IsServerless:    isServerless8,
-								Region:          region8,
-								RoleSessionName: roleSessionName9,
-								SecretAccessKey: secretAccessKey9,
-							}
-						}
-						if aiGatewayRedisAWSAuthentication8 != nil {
-							cloudAuthentication8 = &shared.CloudAuthentication{
-								AIGatewayRedisAWSAuthentication: aiGatewayRedisAWSAuthentication8,
-							}
-						}
-						var aiGatewayRedisAzureAuthentication8 *shared.AIGatewayRedisAzureAuthentication
-						if r.Deepseek.TokenVault.Cache.Redis.CloudAuthentication.Azure != nil {
-							clientId9 := new(string)
-							if !r.Deepseek.TokenVault.Cache.Redis.CloudAuthentication.Azure.ClientID.IsUnknown() && !r.Deepseek.TokenVault.Cache.Redis.CloudAuthentication.Azure.ClientID.IsNull() {
-								*clientId9 = r.Deepseek.TokenVault.Cache.Redis.CloudAuthentication.Azure.ClientID.ValueString()
-							} else {
-								clientId9 = nil
-							}
-							clientSecret9 := new(string)
-							if !r.Deepseek.TokenVault.Cache.Redis.CloudAuthentication.Azure.ClientSecret.IsUnknown() && !r.Deepseek.TokenVault.Cache.Redis.CloudAuthentication.Azure.ClientSecret.IsNull() {
-								*clientSecret9 = r.Deepseek.TokenVault.Cache.Redis.CloudAuthentication.Azure.ClientSecret.ValueString()
-							} else {
-								clientSecret9 = nil
-							}
-							tenantId9 := new(string)
-							if !r.Deepseek.TokenVault.Cache.Redis.CloudAuthentication.Azure.TenantID.IsUnknown() && !r.Deepseek.TokenVault.Cache.Redis.CloudAuthentication.Azure.TenantID.IsNull() {
-								*tenantId9 = r.Deepseek.TokenVault.Cache.Redis.CloudAuthentication.Azure.TenantID.ValueString()
-							} else {
-								tenantId9 = nil
-							}
-							aiGatewayRedisAzureAuthentication8 = &shared.AIGatewayRedisAzureAuthentication{
-								ClientID:     clientId9,
-								ClientSecret: clientSecret9,
-								TenantID:     tenantId9,
-							}
-						}
-						if aiGatewayRedisAzureAuthentication8 != nil {
-							cloudAuthentication8 = &shared.CloudAuthentication{
-								AIGatewayRedisAzureAuthentication: aiGatewayRedisAzureAuthentication8,
-							}
-						}
-						var aiGatewayRedisGCPAuthentication8 *shared.AIGatewayRedisGCPAuthentication
-						if r.Deepseek.TokenVault.Cache.Redis.CloudAuthentication.Gcp != nil {
-							serviceAccountJson8 := new(string)
-							if !r.Deepseek.TokenVault.Cache.Redis.CloudAuthentication.Gcp.ServiceAccountJSON.IsUnknown() && !r.Deepseek.TokenVault.Cache.Redis.CloudAuthentication.Gcp.ServiceAccountJSON.IsNull() {
-								*serviceAccountJson8 = r.Deepseek.TokenVault.Cache.Redis.CloudAuthentication.Gcp.ServiceAccountJSON.ValueString()
-							} else {
-								serviceAccountJson8 = nil
-							}
-							aiGatewayRedisGCPAuthentication8 = &shared.AIGatewayRedisGCPAuthentication{
-								ServiceAccountJSON: serviceAccountJson8,
-							}
-						}
-						if aiGatewayRedisGCPAuthentication8 != nil {
-							cloudAuthentication8 = &shared.CloudAuthentication{
-								AIGatewayRedisGCPAuthentication: aiGatewayRedisGCPAuthentication8,
-							}
-						}
-					}
 					var cluster8 *shared.Cluster
 					if r.Deepseek.TokenVault.Cache.Redis.Cluster != nil {
 						maxRedirections8 := new(int64)
@@ -23360,8 +23250,117 @@ func (r *AIGatewayModelProviderResourceModel) ToSharedUpdateAIGatewayModelProvid
 					} else {
 						username17 = nil
 					}
+					var cloudAuthentication8 *shared.AIGatewayRedisCloudAuthentication
+					if r.Deepseek.TokenVault.Cache.Redis.CloudAuthentication != nil {
+						var aiGatewayRedisAWSAuthentication8 *shared.AIGatewayRedisAWSAuthentication
+						if r.Deepseek.TokenVault.Cache.Redis.CloudAuthentication.Aws != nil {
+							accessKeyId9 := new(string)
+							if !r.Deepseek.TokenVault.Cache.Redis.CloudAuthentication.Aws.AccessKeyID.IsUnknown() && !r.Deepseek.TokenVault.Cache.Redis.CloudAuthentication.Aws.AccessKeyID.IsNull() {
+								*accessKeyId9 = r.Deepseek.TokenVault.Cache.Redis.CloudAuthentication.Aws.AccessKeyID.ValueString()
+							} else {
+								accessKeyId9 = nil
+							}
+							assumeRoleArn9 := new(string)
+							if !r.Deepseek.TokenVault.Cache.Redis.CloudAuthentication.Aws.AssumeRoleArn.IsUnknown() && !r.Deepseek.TokenVault.Cache.Redis.CloudAuthentication.Aws.AssumeRoleArn.IsNull() {
+								*assumeRoleArn9 = r.Deepseek.TokenVault.Cache.Redis.CloudAuthentication.Aws.AssumeRoleArn.ValueString()
+							} else {
+								assumeRoleArn9 = nil
+							}
+							cacheName8 := new(string)
+							if !r.Deepseek.TokenVault.Cache.Redis.CloudAuthentication.Aws.CacheName.IsUnknown() && !r.Deepseek.TokenVault.Cache.Redis.CloudAuthentication.Aws.CacheName.IsNull() {
+								*cacheName8 = r.Deepseek.TokenVault.Cache.Redis.CloudAuthentication.Aws.CacheName.ValueString()
+							} else {
+								cacheName8 = nil
+							}
+							isServerless8 := new(bool)
+							if !r.Deepseek.TokenVault.Cache.Redis.CloudAuthentication.Aws.IsServerless.IsUnknown() && !r.Deepseek.TokenVault.Cache.Redis.CloudAuthentication.Aws.IsServerless.IsNull() {
+								*isServerless8 = r.Deepseek.TokenVault.Cache.Redis.CloudAuthentication.Aws.IsServerless.ValueBool()
+							} else {
+								isServerless8 = nil
+							}
+							region8 := new(string)
+							if !r.Deepseek.TokenVault.Cache.Redis.CloudAuthentication.Aws.Region.IsUnknown() && !r.Deepseek.TokenVault.Cache.Redis.CloudAuthentication.Aws.Region.IsNull() {
+								*region8 = r.Deepseek.TokenVault.Cache.Redis.CloudAuthentication.Aws.Region.ValueString()
+							} else {
+								region8 = nil
+							}
+							roleSessionName9 := new(string)
+							if !r.Deepseek.TokenVault.Cache.Redis.CloudAuthentication.Aws.RoleSessionName.IsUnknown() && !r.Deepseek.TokenVault.Cache.Redis.CloudAuthentication.Aws.RoleSessionName.IsNull() {
+								*roleSessionName9 = r.Deepseek.TokenVault.Cache.Redis.CloudAuthentication.Aws.RoleSessionName.ValueString()
+							} else {
+								roleSessionName9 = nil
+							}
+							secretAccessKey9 := new(string)
+							if !r.Deepseek.TokenVault.Cache.Redis.CloudAuthentication.Aws.SecretAccessKey.IsUnknown() && !r.Deepseek.TokenVault.Cache.Redis.CloudAuthentication.Aws.SecretAccessKey.IsNull() {
+								*secretAccessKey9 = r.Deepseek.TokenVault.Cache.Redis.CloudAuthentication.Aws.SecretAccessKey.ValueString()
+							} else {
+								secretAccessKey9 = nil
+							}
+							aiGatewayRedisAWSAuthentication8 = &shared.AIGatewayRedisAWSAuthentication{
+								AccessKeyID:     accessKeyId9,
+								AssumeRoleArn:   assumeRoleArn9,
+								CacheName:       cacheName8,
+								IsServerless:    isServerless8,
+								Region:          region8,
+								RoleSessionName: roleSessionName9,
+								SecretAccessKey: secretAccessKey9,
+							}
+						}
+						if aiGatewayRedisAWSAuthentication8 != nil {
+							cloudAuthentication8 = &shared.AIGatewayRedisCloudAuthentication{
+								AIGatewayRedisAWSAuthentication: aiGatewayRedisAWSAuthentication8,
+							}
+						}
+						var aiGatewayRedisAzureAuthentication8 *shared.AIGatewayRedisAzureAuthentication
+						if r.Deepseek.TokenVault.Cache.Redis.CloudAuthentication.Azure != nil {
+							clientId9 := new(string)
+							if !r.Deepseek.TokenVault.Cache.Redis.CloudAuthentication.Azure.ClientID.IsUnknown() && !r.Deepseek.TokenVault.Cache.Redis.CloudAuthentication.Azure.ClientID.IsNull() {
+								*clientId9 = r.Deepseek.TokenVault.Cache.Redis.CloudAuthentication.Azure.ClientID.ValueString()
+							} else {
+								clientId9 = nil
+							}
+							clientSecret9 := new(string)
+							if !r.Deepseek.TokenVault.Cache.Redis.CloudAuthentication.Azure.ClientSecret.IsUnknown() && !r.Deepseek.TokenVault.Cache.Redis.CloudAuthentication.Azure.ClientSecret.IsNull() {
+								*clientSecret9 = r.Deepseek.TokenVault.Cache.Redis.CloudAuthentication.Azure.ClientSecret.ValueString()
+							} else {
+								clientSecret9 = nil
+							}
+							tenantId9 := new(string)
+							if !r.Deepseek.TokenVault.Cache.Redis.CloudAuthentication.Azure.TenantID.IsUnknown() && !r.Deepseek.TokenVault.Cache.Redis.CloudAuthentication.Azure.TenantID.IsNull() {
+								*tenantId9 = r.Deepseek.TokenVault.Cache.Redis.CloudAuthentication.Azure.TenantID.ValueString()
+							} else {
+								tenantId9 = nil
+							}
+							aiGatewayRedisAzureAuthentication8 = &shared.AIGatewayRedisAzureAuthentication{
+								ClientID:     clientId9,
+								ClientSecret: clientSecret9,
+								TenantID:     tenantId9,
+							}
+						}
+						if aiGatewayRedisAzureAuthentication8 != nil {
+							cloudAuthentication8 = &shared.AIGatewayRedisCloudAuthentication{
+								AIGatewayRedisAzureAuthentication: aiGatewayRedisAzureAuthentication8,
+							}
+						}
+						var aiGatewayRedisGCPAuthentication8 *shared.AIGatewayRedisGCPAuthentication
+						if r.Deepseek.TokenVault.Cache.Redis.CloudAuthentication.Gcp != nil {
+							serviceAccountJson8 := new(string)
+							if !r.Deepseek.TokenVault.Cache.Redis.CloudAuthentication.Gcp.ServiceAccountJSON.IsUnknown() && !r.Deepseek.TokenVault.Cache.Redis.CloudAuthentication.Gcp.ServiceAccountJSON.IsNull() {
+								*serviceAccountJson8 = r.Deepseek.TokenVault.Cache.Redis.CloudAuthentication.Gcp.ServiceAccountJSON.ValueString()
+							} else {
+								serviceAccountJson8 = nil
+							}
+							aiGatewayRedisGCPAuthentication8 = &shared.AIGatewayRedisGCPAuthentication{
+								ServiceAccountJSON: serviceAccountJson8,
+							}
+						}
+						if aiGatewayRedisGCPAuthentication8 != nil {
+							cloudAuthentication8 = &shared.AIGatewayRedisCloudAuthentication{
+								AIGatewayRedisGCPAuthentication: aiGatewayRedisGCPAuthentication8,
+							}
+						}
+					}
 					redis8 = &shared.AIGatewayRedisCloudConfiguration{
-						CloudAuthentication: cloudAuthentication8,
 						Cluster:             cluster8,
 						ConnectTimeout:      connectTimeout8,
 						ConnectionIsProxied: connectionIsProxied8,
@@ -23377,6 +23376,7 @@ func (r *AIGatewayModelProviderResourceModel) ToSharedUpdateAIGatewayModelProvid
 						Ssl:                 ssl8,
 						SslVerify:           sslVerify8,
 						Username:            username17,
+						CloudAuthentication: cloudAuthentication8,
 					}
 				}
 				cache8 = &shared.Cache{
@@ -23554,116 +23554,6 @@ func (r *AIGatewayModelProviderResourceModel) ToSharedUpdateAIGatewayModelProvid
 			if r.Fireworks.TokenVault.Cache != nil {
 				var redis9 *shared.AIGatewayRedisCloudConfiguration
 				if r.Fireworks.TokenVault.Cache.Redis != nil {
-					var cloudAuthentication9 *shared.CloudAuthentication
-					if r.Fireworks.TokenVault.Cache.Redis.CloudAuthentication != nil {
-						var aiGatewayRedisAWSAuthentication9 *shared.AIGatewayRedisAWSAuthentication
-						if r.Fireworks.TokenVault.Cache.Redis.CloudAuthentication.Aws != nil {
-							accessKeyId10 := new(string)
-							if !r.Fireworks.TokenVault.Cache.Redis.CloudAuthentication.Aws.AccessKeyID.IsUnknown() && !r.Fireworks.TokenVault.Cache.Redis.CloudAuthentication.Aws.AccessKeyID.IsNull() {
-								*accessKeyId10 = r.Fireworks.TokenVault.Cache.Redis.CloudAuthentication.Aws.AccessKeyID.ValueString()
-							} else {
-								accessKeyId10 = nil
-							}
-							assumeRoleArn10 := new(string)
-							if !r.Fireworks.TokenVault.Cache.Redis.CloudAuthentication.Aws.AssumeRoleArn.IsUnknown() && !r.Fireworks.TokenVault.Cache.Redis.CloudAuthentication.Aws.AssumeRoleArn.IsNull() {
-								*assumeRoleArn10 = r.Fireworks.TokenVault.Cache.Redis.CloudAuthentication.Aws.AssumeRoleArn.ValueString()
-							} else {
-								assumeRoleArn10 = nil
-							}
-							cacheName9 := new(string)
-							if !r.Fireworks.TokenVault.Cache.Redis.CloudAuthentication.Aws.CacheName.IsUnknown() && !r.Fireworks.TokenVault.Cache.Redis.CloudAuthentication.Aws.CacheName.IsNull() {
-								*cacheName9 = r.Fireworks.TokenVault.Cache.Redis.CloudAuthentication.Aws.CacheName.ValueString()
-							} else {
-								cacheName9 = nil
-							}
-							isServerless9 := new(bool)
-							if !r.Fireworks.TokenVault.Cache.Redis.CloudAuthentication.Aws.IsServerless.IsUnknown() && !r.Fireworks.TokenVault.Cache.Redis.CloudAuthentication.Aws.IsServerless.IsNull() {
-								*isServerless9 = r.Fireworks.TokenVault.Cache.Redis.CloudAuthentication.Aws.IsServerless.ValueBool()
-							} else {
-								isServerless9 = nil
-							}
-							region9 := new(string)
-							if !r.Fireworks.TokenVault.Cache.Redis.CloudAuthentication.Aws.Region.IsUnknown() && !r.Fireworks.TokenVault.Cache.Redis.CloudAuthentication.Aws.Region.IsNull() {
-								*region9 = r.Fireworks.TokenVault.Cache.Redis.CloudAuthentication.Aws.Region.ValueString()
-							} else {
-								region9 = nil
-							}
-							roleSessionName10 := new(string)
-							if !r.Fireworks.TokenVault.Cache.Redis.CloudAuthentication.Aws.RoleSessionName.IsUnknown() && !r.Fireworks.TokenVault.Cache.Redis.CloudAuthentication.Aws.RoleSessionName.IsNull() {
-								*roleSessionName10 = r.Fireworks.TokenVault.Cache.Redis.CloudAuthentication.Aws.RoleSessionName.ValueString()
-							} else {
-								roleSessionName10 = nil
-							}
-							secretAccessKey10 := new(string)
-							if !r.Fireworks.TokenVault.Cache.Redis.CloudAuthentication.Aws.SecretAccessKey.IsUnknown() && !r.Fireworks.TokenVault.Cache.Redis.CloudAuthentication.Aws.SecretAccessKey.IsNull() {
-								*secretAccessKey10 = r.Fireworks.TokenVault.Cache.Redis.CloudAuthentication.Aws.SecretAccessKey.ValueString()
-							} else {
-								secretAccessKey10 = nil
-							}
-							aiGatewayRedisAWSAuthentication9 = &shared.AIGatewayRedisAWSAuthentication{
-								AccessKeyID:     accessKeyId10,
-								AssumeRoleArn:   assumeRoleArn10,
-								CacheName:       cacheName9,
-								IsServerless:    isServerless9,
-								Region:          region9,
-								RoleSessionName: roleSessionName10,
-								SecretAccessKey: secretAccessKey10,
-							}
-						}
-						if aiGatewayRedisAWSAuthentication9 != nil {
-							cloudAuthentication9 = &shared.CloudAuthentication{
-								AIGatewayRedisAWSAuthentication: aiGatewayRedisAWSAuthentication9,
-							}
-						}
-						var aiGatewayRedisAzureAuthentication9 *shared.AIGatewayRedisAzureAuthentication
-						if r.Fireworks.TokenVault.Cache.Redis.CloudAuthentication.Azure != nil {
-							clientId10 := new(string)
-							if !r.Fireworks.TokenVault.Cache.Redis.CloudAuthentication.Azure.ClientID.IsUnknown() && !r.Fireworks.TokenVault.Cache.Redis.CloudAuthentication.Azure.ClientID.IsNull() {
-								*clientId10 = r.Fireworks.TokenVault.Cache.Redis.CloudAuthentication.Azure.ClientID.ValueString()
-							} else {
-								clientId10 = nil
-							}
-							clientSecret10 := new(string)
-							if !r.Fireworks.TokenVault.Cache.Redis.CloudAuthentication.Azure.ClientSecret.IsUnknown() && !r.Fireworks.TokenVault.Cache.Redis.CloudAuthentication.Azure.ClientSecret.IsNull() {
-								*clientSecret10 = r.Fireworks.TokenVault.Cache.Redis.CloudAuthentication.Azure.ClientSecret.ValueString()
-							} else {
-								clientSecret10 = nil
-							}
-							tenantId10 := new(string)
-							if !r.Fireworks.TokenVault.Cache.Redis.CloudAuthentication.Azure.TenantID.IsUnknown() && !r.Fireworks.TokenVault.Cache.Redis.CloudAuthentication.Azure.TenantID.IsNull() {
-								*tenantId10 = r.Fireworks.TokenVault.Cache.Redis.CloudAuthentication.Azure.TenantID.ValueString()
-							} else {
-								tenantId10 = nil
-							}
-							aiGatewayRedisAzureAuthentication9 = &shared.AIGatewayRedisAzureAuthentication{
-								ClientID:     clientId10,
-								ClientSecret: clientSecret10,
-								TenantID:     tenantId10,
-							}
-						}
-						if aiGatewayRedisAzureAuthentication9 != nil {
-							cloudAuthentication9 = &shared.CloudAuthentication{
-								AIGatewayRedisAzureAuthentication: aiGatewayRedisAzureAuthentication9,
-							}
-						}
-						var aiGatewayRedisGCPAuthentication9 *shared.AIGatewayRedisGCPAuthentication
-						if r.Fireworks.TokenVault.Cache.Redis.CloudAuthentication.Gcp != nil {
-							serviceAccountJson9 := new(string)
-							if !r.Fireworks.TokenVault.Cache.Redis.CloudAuthentication.Gcp.ServiceAccountJSON.IsUnknown() && !r.Fireworks.TokenVault.Cache.Redis.CloudAuthentication.Gcp.ServiceAccountJSON.IsNull() {
-								*serviceAccountJson9 = r.Fireworks.TokenVault.Cache.Redis.CloudAuthentication.Gcp.ServiceAccountJSON.ValueString()
-							} else {
-								serviceAccountJson9 = nil
-							}
-							aiGatewayRedisGCPAuthentication9 = &shared.AIGatewayRedisGCPAuthentication{
-								ServiceAccountJSON: serviceAccountJson9,
-							}
-						}
-						if aiGatewayRedisGCPAuthentication9 != nil {
-							cloudAuthentication9 = &shared.CloudAuthentication{
-								AIGatewayRedisGCPAuthentication: aiGatewayRedisGCPAuthentication9,
-							}
-						}
-					}
 					var cluster9 *shared.Cluster
 					if r.Fireworks.TokenVault.Cache.Redis.Cluster != nil {
 						maxRedirections9 := new(int64)
@@ -23846,8 +23736,117 @@ func (r *AIGatewayModelProviderResourceModel) ToSharedUpdateAIGatewayModelProvid
 					} else {
 						username19 = nil
 					}
+					var cloudAuthentication9 *shared.AIGatewayRedisCloudAuthentication
+					if r.Fireworks.TokenVault.Cache.Redis.CloudAuthentication != nil {
+						var aiGatewayRedisAWSAuthentication9 *shared.AIGatewayRedisAWSAuthentication
+						if r.Fireworks.TokenVault.Cache.Redis.CloudAuthentication.Aws != nil {
+							accessKeyId10 := new(string)
+							if !r.Fireworks.TokenVault.Cache.Redis.CloudAuthentication.Aws.AccessKeyID.IsUnknown() && !r.Fireworks.TokenVault.Cache.Redis.CloudAuthentication.Aws.AccessKeyID.IsNull() {
+								*accessKeyId10 = r.Fireworks.TokenVault.Cache.Redis.CloudAuthentication.Aws.AccessKeyID.ValueString()
+							} else {
+								accessKeyId10 = nil
+							}
+							assumeRoleArn10 := new(string)
+							if !r.Fireworks.TokenVault.Cache.Redis.CloudAuthentication.Aws.AssumeRoleArn.IsUnknown() && !r.Fireworks.TokenVault.Cache.Redis.CloudAuthentication.Aws.AssumeRoleArn.IsNull() {
+								*assumeRoleArn10 = r.Fireworks.TokenVault.Cache.Redis.CloudAuthentication.Aws.AssumeRoleArn.ValueString()
+							} else {
+								assumeRoleArn10 = nil
+							}
+							cacheName9 := new(string)
+							if !r.Fireworks.TokenVault.Cache.Redis.CloudAuthentication.Aws.CacheName.IsUnknown() && !r.Fireworks.TokenVault.Cache.Redis.CloudAuthentication.Aws.CacheName.IsNull() {
+								*cacheName9 = r.Fireworks.TokenVault.Cache.Redis.CloudAuthentication.Aws.CacheName.ValueString()
+							} else {
+								cacheName9 = nil
+							}
+							isServerless9 := new(bool)
+							if !r.Fireworks.TokenVault.Cache.Redis.CloudAuthentication.Aws.IsServerless.IsUnknown() && !r.Fireworks.TokenVault.Cache.Redis.CloudAuthentication.Aws.IsServerless.IsNull() {
+								*isServerless9 = r.Fireworks.TokenVault.Cache.Redis.CloudAuthentication.Aws.IsServerless.ValueBool()
+							} else {
+								isServerless9 = nil
+							}
+							region9 := new(string)
+							if !r.Fireworks.TokenVault.Cache.Redis.CloudAuthentication.Aws.Region.IsUnknown() && !r.Fireworks.TokenVault.Cache.Redis.CloudAuthentication.Aws.Region.IsNull() {
+								*region9 = r.Fireworks.TokenVault.Cache.Redis.CloudAuthentication.Aws.Region.ValueString()
+							} else {
+								region9 = nil
+							}
+							roleSessionName10 := new(string)
+							if !r.Fireworks.TokenVault.Cache.Redis.CloudAuthentication.Aws.RoleSessionName.IsUnknown() && !r.Fireworks.TokenVault.Cache.Redis.CloudAuthentication.Aws.RoleSessionName.IsNull() {
+								*roleSessionName10 = r.Fireworks.TokenVault.Cache.Redis.CloudAuthentication.Aws.RoleSessionName.ValueString()
+							} else {
+								roleSessionName10 = nil
+							}
+							secretAccessKey10 := new(string)
+							if !r.Fireworks.TokenVault.Cache.Redis.CloudAuthentication.Aws.SecretAccessKey.IsUnknown() && !r.Fireworks.TokenVault.Cache.Redis.CloudAuthentication.Aws.SecretAccessKey.IsNull() {
+								*secretAccessKey10 = r.Fireworks.TokenVault.Cache.Redis.CloudAuthentication.Aws.SecretAccessKey.ValueString()
+							} else {
+								secretAccessKey10 = nil
+							}
+							aiGatewayRedisAWSAuthentication9 = &shared.AIGatewayRedisAWSAuthentication{
+								AccessKeyID:     accessKeyId10,
+								AssumeRoleArn:   assumeRoleArn10,
+								CacheName:       cacheName9,
+								IsServerless:    isServerless9,
+								Region:          region9,
+								RoleSessionName: roleSessionName10,
+								SecretAccessKey: secretAccessKey10,
+							}
+						}
+						if aiGatewayRedisAWSAuthentication9 != nil {
+							cloudAuthentication9 = &shared.AIGatewayRedisCloudAuthentication{
+								AIGatewayRedisAWSAuthentication: aiGatewayRedisAWSAuthentication9,
+							}
+						}
+						var aiGatewayRedisAzureAuthentication9 *shared.AIGatewayRedisAzureAuthentication
+						if r.Fireworks.TokenVault.Cache.Redis.CloudAuthentication.Azure != nil {
+							clientId10 := new(string)
+							if !r.Fireworks.TokenVault.Cache.Redis.CloudAuthentication.Azure.ClientID.IsUnknown() && !r.Fireworks.TokenVault.Cache.Redis.CloudAuthentication.Azure.ClientID.IsNull() {
+								*clientId10 = r.Fireworks.TokenVault.Cache.Redis.CloudAuthentication.Azure.ClientID.ValueString()
+							} else {
+								clientId10 = nil
+							}
+							clientSecret10 := new(string)
+							if !r.Fireworks.TokenVault.Cache.Redis.CloudAuthentication.Azure.ClientSecret.IsUnknown() && !r.Fireworks.TokenVault.Cache.Redis.CloudAuthentication.Azure.ClientSecret.IsNull() {
+								*clientSecret10 = r.Fireworks.TokenVault.Cache.Redis.CloudAuthentication.Azure.ClientSecret.ValueString()
+							} else {
+								clientSecret10 = nil
+							}
+							tenantId10 := new(string)
+							if !r.Fireworks.TokenVault.Cache.Redis.CloudAuthentication.Azure.TenantID.IsUnknown() && !r.Fireworks.TokenVault.Cache.Redis.CloudAuthentication.Azure.TenantID.IsNull() {
+								*tenantId10 = r.Fireworks.TokenVault.Cache.Redis.CloudAuthentication.Azure.TenantID.ValueString()
+							} else {
+								tenantId10 = nil
+							}
+							aiGatewayRedisAzureAuthentication9 = &shared.AIGatewayRedisAzureAuthentication{
+								ClientID:     clientId10,
+								ClientSecret: clientSecret10,
+								TenantID:     tenantId10,
+							}
+						}
+						if aiGatewayRedisAzureAuthentication9 != nil {
+							cloudAuthentication9 = &shared.AIGatewayRedisCloudAuthentication{
+								AIGatewayRedisAzureAuthentication: aiGatewayRedisAzureAuthentication9,
+							}
+						}
+						var aiGatewayRedisGCPAuthentication9 *shared.AIGatewayRedisGCPAuthentication
+						if r.Fireworks.TokenVault.Cache.Redis.CloudAuthentication.Gcp != nil {
+							serviceAccountJson9 := new(string)
+							if !r.Fireworks.TokenVault.Cache.Redis.CloudAuthentication.Gcp.ServiceAccountJSON.IsUnknown() && !r.Fireworks.TokenVault.Cache.Redis.CloudAuthentication.Gcp.ServiceAccountJSON.IsNull() {
+								*serviceAccountJson9 = r.Fireworks.TokenVault.Cache.Redis.CloudAuthentication.Gcp.ServiceAccountJSON.ValueString()
+							} else {
+								serviceAccountJson9 = nil
+							}
+							aiGatewayRedisGCPAuthentication9 = &shared.AIGatewayRedisGCPAuthentication{
+								ServiceAccountJSON: serviceAccountJson9,
+							}
+						}
+						if aiGatewayRedisGCPAuthentication9 != nil {
+							cloudAuthentication9 = &shared.AIGatewayRedisCloudAuthentication{
+								AIGatewayRedisGCPAuthentication: aiGatewayRedisGCPAuthentication9,
+							}
+						}
+					}
 					redis9 = &shared.AIGatewayRedisCloudConfiguration{
-						CloudAuthentication: cloudAuthentication9,
 						Cluster:             cluster9,
 						ConnectTimeout:      connectTimeout9,
 						ConnectionIsProxied: connectionIsProxied9,
@@ -23863,6 +23862,7 @@ func (r *AIGatewayModelProviderResourceModel) ToSharedUpdateAIGatewayModelProvid
 						Ssl:                 ssl9,
 						SslVerify:           sslVerify9,
 						Username:            username19,
+						CloudAuthentication: cloudAuthentication9,
 					}
 				}
 				cache9 = &shared.Cache{
@@ -24040,116 +24040,6 @@ func (r *AIGatewayModelProviderResourceModel) ToSharedUpdateAIGatewayModelProvid
 			if r.Gemini.TokenVault.Cache != nil {
 				var redis10 *shared.AIGatewayRedisCloudConfiguration
 				if r.Gemini.TokenVault.Cache.Redis != nil {
-					var cloudAuthentication10 *shared.CloudAuthentication
-					if r.Gemini.TokenVault.Cache.Redis.CloudAuthentication != nil {
-						var aiGatewayRedisAWSAuthentication10 *shared.AIGatewayRedisAWSAuthentication
-						if r.Gemini.TokenVault.Cache.Redis.CloudAuthentication.Aws != nil {
-							accessKeyId11 := new(string)
-							if !r.Gemini.TokenVault.Cache.Redis.CloudAuthentication.Aws.AccessKeyID.IsUnknown() && !r.Gemini.TokenVault.Cache.Redis.CloudAuthentication.Aws.AccessKeyID.IsNull() {
-								*accessKeyId11 = r.Gemini.TokenVault.Cache.Redis.CloudAuthentication.Aws.AccessKeyID.ValueString()
-							} else {
-								accessKeyId11 = nil
-							}
-							assumeRoleArn11 := new(string)
-							if !r.Gemini.TokenVault.Cache.Redis.CloudAuthentication.Aws.AssumeRoleArn.IsUnknown() && !r.Gemini.TokenVault.Cache.Redis.CloudAuthentication.Aws.AssumeRoleArn.IsNull() {
-								*assumeRoleArn11 = r.Gemini.TokenVault.Cache.Redis.CloudAuthentication.Aws.AssumeRoleArn.ValueString()
-							} else {
-								assumeRoleArn11 = nil
-							}
-							cacheName10 := new(string)
-							if !r.Gemini.TokenVault.Cache.Redis.CloudAuthentication.Aws.CacheName.IsUnknown() && !r.Gemini.TokenVault.Cache.Redis.CloudAuthentication.Aws.CacheName.IsNull() {
-								*cacheName10 = r.Gemini.TokenVault.Cache.Redis.CloudAuthentication.Aws.CacheName.ValueString()
-							} else {
-								cacheName10 = nil
-							}
-							isServerless10 := new(bool)
-							if !r.Gemini.TokenVault.Cache.Redis.CloudAuthentication.Aws.IsServerless.IsUnknown() && !r.Gemini.TokenVault.Cache.Redis.CloudAuthentication.Aws.IsServerless.IsNull() {
-								*isServerless10 = r.Gemini.TokenVault.Cache.Redis.CloudAuthentication.Aws.IsServerless.ValueBool()
-							} else {
-								isServerless10 = nil
-							}
-							region10 := new(string)
-							if !r.Gemini.TokenVault.Cache.Redis.CloudAuthentication.Aws.Region.IsUnknown() && !r.Gemini.TokenVault.Cache.Redis.CloudAuthentication.Aws.Region.IsNull() {
-								*region10 = r.Gemini.TokenVault.Cache.Redis.CloudAuthentication.Aws.Region.ValueString()
-							} else {
-								region10 = nil
-							}
-							roleSessionName11 := new(string)
-							if !r.Gemini.TokenVault.Cache.Redis.CloudAuthentication.Aws.RoleSessionName.IsUnknown() && !r.Gemini.TokenVault.Cache.Redis.CloudAuthentication.Aws.RoleSessionName.IsNull() {
-								*roleSessionName11 = r.Gemini.TokenVault.Cache.Redis.CloudAuthentication.Aws.RoleSessionName.ValueString()
-							} else {
-								roleSessionName11 = nil
-							}
-							secretAccessKey11 := new(string)
-							if !r.Gemini.TokenVault.Cache.Redis.CloudAuthentication.Aws.SecretAccessKey.IsUnknown() && !r.Gemini.TokenVault.Cache.Redis.CloudAuthentication.Aws.SecretAccessKey.IsNull() {
-								*secretAccessKey11 = r.Gemini.TokenVault.Cache.Redis.CloudAuthentication.Aws.SecretAccessKey.ValueString()
-							} else {
-								secretAccessKey11 = nil
-							}
-							aiGatewayRedisAWSAuthentication10 = &shared.AIGatewayRedisAWSAuthentication{
-								AccessKeyID:     accessKeyId11,
-								AssumeRoleArn:   assumeRoleArn11,
-								CacheName:       cacheName10,
-								IsServerless:    isServerless10,
-								Region:          region10,
-								RoleSessionName: roleSessionName11,
-								SecretAccessKey: secretAccessKey11,
-							}
-						}
-						if aiGatewayRedisAWSAuthentication10 != nil {
-							cloudAuthentication10 = &shared.CloudAuthentication{
-								AIGatewayRedisAWSAuthentication: aiGatewayRedisAWSAuthentication10,
-							}
-						}
-						var aiGatewayRedisAzureAuthentication10 *shared.AIGatewayRedisAzureAuthentication
-						if r.Gemini.TokenVault.Cache.Redis.CloudAuthentication.Azure != nil {
-							clientId11 := new(string)
-							if !r.Gemini.TokenVault.Cache.Redis.CloudAuthentication.Azure.ClientID.IsUnknown() && !r.Gemini.TokenVault.Cache.Redis.CloudAuthentication.Azure.ClientID.IsNull() {
-								*clientId11 = r.Gemini.TokenVault.Cache.Redis.CloudAuthentication.Azure.ClientID.ValueString()
-							} else {
-								clientId11 = nil
-							}
-							clientSecret11 := new(string)
-							if !r.Gemini.TokenVault.Cache.Redis.CloudAuthentication.Azure.ClientSecret.IsUnknown() && !r.Gemini.TokenVault.Cache.Redis.CloudAuthentication.Azure.ClientSecret.IsNull() {
-								*clientSecret11 = r.Gemini.TokenVault.Cache.Redis.CloudAuthentication.Azure.ClientSecret.ValueString()
-							} else {
-								clientSecret11 = nil
-							}
-							tenantId11 := new(string)
-							if !r.Gemini.TokenVault.Cache.Redis.CloudAuthentication.Azure.TenantID.IsUnknown() && !r.Gemini.TokenVault.Cache.Redis.CloudAuthentication.Azure.TenantID.IsNull() {
-								*tenantId11 = r.Gemini.TokenVault.Cache.Redis.CloudAuthentication.Azure.TenantID.ValueString()
-							} else {
-								tenantId11 = nil
-							}
-							aiGatewayRedisAzureAuthentication10 = &shared.AIGatewayRedisAzureAuthentication{
-								ClientID:     clientId11,
-								ClientSecret: clientSecret11,
-								TenantID:     tenantId11,
-							}
-						}
-						if aiGatewayRedisAzureAuthentication10 != nil {
-							cloudAuthentication10 = &shared.CloudAuthentication{
-								AIGatewayRedisAzureAuthentication: aiGatewayRedisAzureAuthentication10,
-							}
-						}
-						var aiGatewayRedisGCPAuthentication10 *shared.AIGatewayRedisGCPAuthentication
-						if r.Gemini.TokenVault.Cache.Redis.CloudAuthentication.Gcp != nil {
-							serviceAccountJson10 := new(string)
-							if !r.Gemini.TokenVault.Cache.Redis.CloudAuthentication.Gcp.ServiceAccountJSON.IsUnknown() && !r.Gemini.TokenVault.Cache.Redis.CloudAuthentication.Gcp.ServiceAccountJSON.IsNull() {
-								*serviceAccountJson10 = r.Gemini.TokenVault.Cache.Redis.CloudAuthentication.Gcp.ServiceAccountJSON.ValueString()
-							} else {
-								serviceAccountJson10 = nil
-							}
-							aiGatewayRedisGCPAuthentication10 = &shared.AIGatewayRedisGCPAuthentication{
-								ServiceAccountJSON: serviceAccountJson10,
-							}
-						}
-						if aiGatewayRedisGCPAuthentication10 != nil {
-							cloudAuthentication10 = &shared.CloudAuthentication{
-								AIGatewayRedisGCPAuthentication: aiGatewayRedisGCPAuthentication10,
-							}
-						}
-					}
 					var cluster10 *shared.Cluster
 					if r.Gemini.TokenVault.Cache.Redis.Cluster != nil {
 						maxRedirections10 := new(int64)
@@ -24332,8 +24222,117 @@ func (r *AIGatewayModelProviderResourceModel) ToSharedUpdateAIGatewayModelProvid
 					} else {
 						username21 = nil
 					}
+					var cloudAuthentication10 *shared.AIGatewayRedisCloudAuthentication
+					if r.Gemini.TokenVault.Cache.Redis.CloudAuthentication != nil {
+						var aiGatewayRedisAWSAuthentication10 *shared.AIGatewayRedisAWSAuthentication
+						if r.Gemini.TokenVault.Cache.Redis.CloudAuthentication.Aws != nil {
+							accessKeyId11 := new(string)
+							if !r.Gemini.TokenVault.Cache.Redis.CloudAuthentication.Aws.AccessKeyID.IsUnknown() && !r.Gemini.TokenVault.Cache.Redis.CloudAuthentication.Aws.AccessKeyID.IsNull() {
+								*accessKeyId11 = r.Gemini.TokenVault.Cache.Redis.CloudAuthentication.Aws.AccessKeyID.ValueString()
+							} else {
+								accessKeyId11 = nil
+							}
+							assumeRoleArn11 := new(string)
+							if !r.Gemini.TokenVault.Cache.Redis.CloudAuthentication.Aws.AssumeRoleArn.IsUnknown() && !r.Gemini.TokenVault.Cache.Redis.CloudAuthentication.Aws.AssumeRoleArn.IsNull() {
+								*assumeRoleArn11 = r.Gemini.TokenVault.Cache.Redis.CloudAuthentication.Aws.AssumeRoleArn.ValueString()
+							} else {
+								assumeRoleArn11 = nil
+							}
+							cacheName10 := new(string)
+							if !r.Gemini.TokenVault.Cache.Redis.CloudAuthentication.Aws.CacheName.IsUnknown() && !r.Gemini.TokenVault.Cache.Redis.CloudAuthentication.Aws.CacheName.IsNull() {
+								*cacheName10 = r.Gemini.TokenVault.Cache.Redis.CloudAuthentication.Aws.CacheName.ValueString()
+							} else {
+								cacheName10 = nil
+							}
+							isServerless10 := new(bool)
+							if !r.Gemini.TokenVault.Cache.Redis.CloudAuthentication.Aws.IsServerless.IsUnknown() && !r.Gemini.TokenVault.Cache.Redis.CloudAuthentication.Aws.IsServerless.IsNull() {
+								*isServerless10 = r.Gemini.TokenVault.Cache.Redis.CloudAuthentication.Aws.IsServerless.ValueBool()
+							} else {
+								isServerless10 = nil
+							}
+							region10 := new(string)
+							if !r.Gemini.TokenVault.Cache.Redis.CloudAuthentication.Aws.Region.IsUnknown() && !r.Gemini.TokenVault.Cache.Redis.CloudAuthentication.Aws.Region.IsNull() {
+								*region10 = r.Gemini.TokenVault.Cache.Redis.CloudAuthentication.Aws.Region.ValueString()
+							} else {
+								region10 = nil
+							}
+							roleSessionName11 := new(string)
+							if !r.Gemini.TokenVault.Cache.Redis.CloudAuthentication.Aws.RoleSessionName.IsUnknown() && !r.Gemini.TokenVault.Cache.Redis.CloudAuthentication.Aws.RoleSessionName.IsNull() {
+								*roleSessionName11 = r.Gemini.TokenVault.Cache.Redis.CloudAuthentication.Aws.RoleSessionName.ValueString()
+							} else {
+								roleSessionName11 = nil
+							}
+							secretAccessKey11 := new(string)
+							if !r.Gemini.TokenVault.Cache.Redis.CloudAuthentication.Aws.SecretAccessKey.IsUnknown() && !r.Gemini.TokenVault.Cache.Redis.CloudAuthentication.Aws.SecretAccessKey.IsNull() {
+								*secretAccessKey11 = r.Gemini.TokenVault.Cache.Redis.CloudAuthentication.Aws.SecretAccessKey.ValueString()
+							} else {
+								secretAccessKey11 = nil
+							}
+							aiGatewayRedisAWSAuthentication10 = &shared.AIGatewayRedisAWSAuthentication{
+								AccessKeyID:     accessKeyId11,
+								AssumeRoleArn:   assumeRoleArn11,
+								CacheName:       cacheName10,
+								IsServerless:    isServerless10,
+								Region:          region10,
+								RoleSessionName: roleSessionName11,
+								SecretAccessKey: secretAccessKey11,
+							}
+						}
+						if aiGatewayRedisAWSAuthentication10 != nil {
+							cloudAuthentication10 = &shared.AIGatewayRedisCloudAuthentication{
+								AIGatewayRedisAWSAuthentication: aiGatewayRedisAWSAuthentication10,
+							}
+						}
+						var aiGatewayRedisAzureAuthentication10 *shared.AIGatewayRedisAzureAuthentication
+						if r.Gemini.TokenVault.Cache.Redis.CloudAuthentication.Azure != nil {
+							clientId11 := new(string)
+							if !r.Gemini.TokenVault.Cache.Redis.CloudAuthentication.Azure.ClientID.IsUnknown() && !r.Gemini.TokenVault.Cache.Redis.CloudAuthentication.Azure.ClientID.IsNull() {
+								*clientId11 = r.Gemini.TokenVault.Cache.Redis.CloudAuthentication.Azure.ClientID.ValueString()
+							} else {
+								clientId11 = nil
+							}
+							clientSecret11 := new(string)
+							if !r.Gemini.TokenVault.Cache.Redis.CloudAuthentication.Azure.ClientSecret.IsUnknown() && !r.Gemini.TokenVault.Cache.Redis.CloudAuthentication.Azure.ClientSecret.IsNull() {
+								*clientSecret11 = r.Gemini.TokenVault.Cache.Redis.CloudAuthentication.Azure.ClientSecret.ValueString()
+							} else {
+								clientSecret11 = nil
+							}
+							tenantId11 := new(string)
+							if !r.Gemini.TokenVault.Cache.Redis.CloudAuthentication.Azure.TenantID.IsUnknown() && !r.Gemini.TokenVault.Cache.Redis.CloudAuthentication.Azure.TenantID.IsNull() {
+								*tenantId11 = r.Gemini.TokenVault.Cache.Redis.CloudAuthentication.Azure.TenantID.ValueString()
+							} else {
+								tenantId11 = nil
+							}
+							aiGatewayRedisAzureAuthentication10 = &shared.AIGatewayRedisAzureAuthentication{
+								ClientID:     clientId11,
+								ClientSecret: clientSecret11,
+								TenantID:     tenantId11,
+							}
+						}
+						if aiGatewayRedisAzureAuthentication10 != nil {
+							cloudAuthentication10 = &shared.AIGatewayRedisCloudAuthentication{
+								AIGatewayRedisAzureAuthentication: aiGatewayRedisAzureAuthentication10,
+							}
+						}
+						var aiGatewayRedisGCPAuthentication10 *shared.AIGatewayRedisGCPAuthentication
+						if r.Gemini.TokenVault.Cache.Redis.CloudAuthentication.Gcp != nil {
+							serviceAccountJson10 := new(string)
+							if !r.Gemini.TokenVault.Cache.Redis.CloudAuthentication.Gcp.ServiceAccountJSON.IsUnknown() && !r.Gemini.TokenVault.Cache.Redis.CloudAuthentication.Gcp.ServiceAccountJSON.IsNull() {
+								*serviceAccountJson10 = r.Gemini.TokenVault.Cache.Redis.CloudAuthentication.Gcp.ServiceAccountJSON.ValueString()
+							} else {
+								serviceAccountJson10 = nil
+							}
+							aiGatewayRedisGCPAuthentication10 = &shared.AIGatewayRedisGCPAuthentication{
+								ServiceAccountJSON: serviceAccountJson10,
+							}
+						}
+						if aiGatewayRedisGCPAuthentication10 != nil {
+							cloudAuthentication10 = &shared.AIGatewayRedisCloudAuthentication{
+								AIGatewayRedisGCPAuthentication: aiGatewayRedisGCPAuthentication10,
+							}
+						}
+					}
 					redis10 = &shared.AIGatewayRedisCloudConfiguration{
-						CloudAuthentication: cloudAuthentication10,
 						Cluster:             cluster10,
 						ConnectTimeout:      connectTimeout10,
 						ConnectionIsProxied: connectionIsProxied10,
@@ -24349,6 +24348,7 @@ func (r *AIGatewayModelProviderResourceModel) ToSharedUpdateAIGatewayModelProvid
 						Ssl:                 ssl10,
 						SslVerify:           sslVerify10,
 						Username:            username21,
+						CloudAuthentication: cloudAuthentication10,
 					}
 				}
 				cache10 = &shared.Cache{
@@ -24651,116 +24651,6 @@ func (r *AIGatewayModelProviderResourceModel) ToSharedUpdateAIGatewayModelProvid
 			if r.Huggingface.TokenVault.Cache != nil {
 				var redis11 *shared.AIGatewayRedisCloudConfiguration
 				if r.Huggingface.TokenVault.Cache.Redis != nil {
-					var cloudAuthentication11 *shared.CloudAuthentication
-					if r.Huggingface.TokenVault.Cache.Redis.CloudAuthentication != nil {
-						var aiGatewayRedisAWSAuthentication11 *shared.AIGatewayRedisAWSAuthentication
-						if r.Huggingface.TokenVault.Cache.Redis.CloudAuthentication.Aws != nil {
-							accessKeyId13 := new(string)
-							if !r.Huggingface.TokenVault.Cache.Redis.CloudAuthentication.Aws.AccessKeyID.IsUnknown() && !r.Huggingface.TokenVault.Cache.Redis.CloudAuthentication.Aws.AccessKeyID.IsNull() {
-								*accessKeyId13 = r.Huggingface.TokenVault.Cache.Redis.CloudAuthentication.Aws.AccessKeyID.ValueString()
-							} else {
-								accessKeyId13 = nil
-							}
-							assumeRoleArn13 := new(string)
-							if !r.Huggingface.TokenVault.Cache.Redis.CloudAuthentication.Aws.AssumeRoleArn.IsUnknown() && !r.Huggingface.TokenVault.Cache.Redis.CloudAuthentication.Aws.AssumeRoleArn.IsNull() {
-								*assumeRoleArn13 = r.Huggingface.TokenVault.Cache.Redis.CloudAuthentication.Aws.AssumeRoleArn.ValueString()
-							} else {
-								assumeRoleArn13 = nil
-							}
-							cacheName11 := new(string)
-							if !r.Huggingface.TokenVault.Cache.Redis.CloudAuthentication.Aws.CacheName.IsUnknown() && !r.Huggingface.TokenVault.Cache.Redis.CloudAuthentication.Aws.CacheName.IsNull() {
-								*cacheName11 = r.Huggingface.TokenVault.Cache.Redis.CloudAuthentication.Aws.CacheName.ValueString()
-							} else {
-								cacheName11 = nil
-							}
-							isServerless11 := new(bool)
-							if !r.Huggingface.TokenVault.Cache.Redis.CloudAuthentication.Aws.IsServerless.IsUnknown() && !r.Huggingface.TokenVault.Cache.Redis.CloudAuthentication.Aws.IsServerless.IsNull() {
-								*isServerless11 = r.Huggingface.TokenVault.Cache.Redis.CloudAuthentication.Aws.IsServerless.ValueBool()
-							} else {
-								isServerless11 = nil
-							}
-							region12 := new(string)
-							if !r.Huggingface.TokenVault.Cache.Redis.CloudAuthentication.Aws.Region.IsUnknown() && !r.Huggingface.TokenVault.Cache.Redis.CloudAuthentication.Aws.Region.IsNull() {
-								*region12 = r.Huggingface.TokenVault.Cache.Redis.CloudAuthentication.Aws.Region.ValueString()
-							} else {
-								region12 = nil
-							}
-							roleSessionName13 := new(string)
-							if !r.Huggingface.TokenVault.Cache.Redis.CloudAuthentication.Aws.RoleSessionName.IsUnknown() && !r.Huggingface.TokenVault.Cache.Redis.CloudAuthentication.Aws.RoleSessionName.IsNull() {
-								*roleSessionName13 = r.Huggingface.TokenVault.Cache.Redis.CloudAuthentication.Aws.RoleSessionName.ValueString()
-							} else {
-								roleSessionName13 = nil
-							}
-							secretAccessKey13 := new(string)
-							if !r.Huggingface.TokenVault.Cache.Redis.CloudAuthentication.Aws.SecretAccessKey.IsUnknown() && !r.Huggingface.TokenVault.Cache.Redis.CloudAuthentication.Aws.SecretAccessKey.IsNull() {
-								*secretAccessKey13 = r.Huggingface.TokenVault.Cache.Redis.CloudAuthentication.Aws.SecretAccessKey.ValueString()
-							} else {
-								secretAccessKey13 = nil
-							}
-							aiGatewayRedisAWSAuthentication11 = &shared.AIGatewayRedisAWSAuthentication{
-								AccessKeyID:     accessKeyId13,
-								AssumeRoleArn:   assumeRoleArn13,
-								CacheName:       cacheName11,
-								IsServerless:    isServerless11,
-								Region:          region12,
-								RoleSessionName: roleSessionName13,
-								SecretAccessKey: secretAccessKey13,
-							}
-						}
-						if aiGatewayRedisAWSAuthentication11 != nil {
-							cloudAuthentication11 = &shared.CloudAuthentication{
-								AIGatewayRedisAWSAuthentication: aiGatewayRedisAWSAuthentication11,
-							}
-						}
-						var aiGatewayRedisAzureAuthentication11 *shared.AIGatewayRedisAzureAuthentication
-						if r.Huggingface.TokenVault.Cache.Redis.CloudAuthentication.Azure != nil {
-							clientId12 := new(string)
-							if !r.Huggingface.TokenVault.Cache.Redis.CloudAuthentication.Azure.ClientID.IsUnknown() && !r.Huggingface.TokenVault.Cache.Redis.CloudAuthentication.Azure.ClientID.IsNull() {
-								*clientId12 = r.Huggingface.TokenVault.Cache.Redis.CloudAuthentication.Azure.ClientID.ValueString()
-							} else {
-								clientId12 = nil
-							}
-							clientSecret12 := new(string)
-							if !r.Huggingface.TokenVault.Cache.Redis.CloudAuthentication.Azure.ClientSecret.IsUnknown() && !r.Huggingface.TokenVault.Cache.Redis.CloudAuthentication.Azure.ClientSecret.IsNull() {
-								*clientSecret12 = r.Huggingface.TokenVault.Cache.Redis.CloudAuthentication.Azure.ClientSecret.ValueString()
-							} else {
-								clientSecret12 = nil
-							}
-							tenantId12 := new(string)
-							if !r.Huggingface.TokenVault.Cache.Redis.CloudAuthentication.Azure.TenantID.IsUnknown() && !r.Huggingface.TokenVault.Cache.Redis.CloudAuthentication.Azure.TenantID.IsNull() {
-								*tenantId12 = r.Huggingface.TokenVault.Cache.Redis.CloudAuthentication.Azure.TenantID.ValueString()
-							} else {
-								tenantId12 = nil
-							}
-							aiGatewayRedisAzureAuthentication11 = &shared.AIGatewayRedisAzureAuthentication{
-								ClientID:     clientId12,
-								ClientSecret: clientSecret12,
-								TenantID:     tenantId12,
-							}
-						}
-						if aiGatewayRedisAzureAuthentication11 != nil {
-							cloudAuthentication11 = &shared.CloudAuthentication{
-								AIGatewayRedisAzureAuthentication: aiGatewayRedisAzureAuthentication11,
-							}
-						}
-						var aiGatewayRedisGCPAuthentication11 *shared.AIGatewayRedisGCPAuthentication
-						if r.Huggingface.TokenVault.Cache.Redis.CloudAuthentication.Gcp != nil {
-							serviceAccountJson12 := new(string)
-							if !r.Huggingface.TokenVault.Cache.Redis.CloudAuthentication.Gcp.ServiceAccountJSON.IsUnknown() && !r.Huggingface.TokenVault.Cache.Redis.CloudAuthentication.Gcp.ServiceAccountJSON.IsNull() {
-								*serviceAccountJson12 = r.Huggingface.TokenVault.Cache.Redis.CloudAuthentication.Gcp.ServiceAccountJSON.ValueString()
-							} else {
-								serviceAccountJson12 = nil
-							}
-							aiGatewayRedisGCPAuthentication11 = &shared.AIGatewayRedisGCPAuthentication{
-								ServiceAccountJSON: serviceAccountJson12,
-							}
-						}
-						if aiGatewayRedisGCPAuthentication11 != nil {
-							cloudAuthentication11 = &shared.CloudAuthentication{
-								AIGatewayRedisGCPAuthentication: aiGatewayRedisGCPAuthentication11,
-							}
-						}
-					}
 					var cluster11 *shared.Cluster
 					if r.Huggingface.TokenVault.Cache.Redis.Cluster != nil {
 						maxRedirections11 := new(int64)
@@ -24943,8 +24833,117 @@ func (r *AIGatewayModelProviderResourceModel) ToSharedUpdateAIGatewayModelProvid
 					} else {
 						username23 = nil
 					}
+					var cloudAuthentication11 *shared.AIGatewayRedisCloudAuthentication
+					if r.Huggingface.TokenVault.Cache.Redis.CloudAuthentication != nil {
+						var aiGatewayRedisAWSAuthentication11 *shared.AIGatewayRedisAWSAuthentication
+						if r.Huggingface.TokenVault.Cache.Redis.CloudAuthentication.Aws != nil {
+							accessKeyId13 := new(string)
+							if !r.Huggingface.TokenVault.Cache.Redis.CloudAuthentication.Aws.AccessKeyID.IsUnknown() && !r.Huggingface.TokenVault.Cache.Redis.CloudAuthentication.Aws.AccessKeyID.IsNull() {
+								*accessKeyId13 = r.Huggingface.TokenVault.Cache.Redis.CloudAuthentication.Aws.AccessKeyID.ValueString()
+							} else {
+								accessKeyId13 = nil
+							}
+							assumeRoleArn13 := new(string)
+							if !r.Huggingface.TokenVault.Cache.Redis.CloudAuthentication.Aws.AssumeRoleArn.IsUnknown() && !r.Huggingface.TokenVault.Cache.Redis.CloudAuthentication.Aws.AssumeRoleArn.IsNull() {
+								*assumeRoleArn13 = r.Huggingface.TokenVault.Cache.Redis.CloudAuthentication.Aws.AssumeRoleArn.ValueString()
+							} else {
+								assumeRoleArn13 = nil
+							}
+							cacheName11 := new(string)
+							if !r.Huggingface.TokenVault.Cache.Redis.CloudAuthentication.Aws.CacheName.IsUnknown() && !r.Huggingface.TokenVault.Cache.Redis.CloudAuthentication.Aws.CacheName.IsNull() {
+								*cacheName11 = r.Huggingface.TokenVault.Cache.Redis.CloudAuthentication.Aws.CacheName.ValueString()
+							} else {
+								cacheName11 = nil
+							}
+							isServerless11 := new(bool)
+							if !r.Huggingface.TokenVault.Cache.Redis.CloudAuthentication.Aws.IsServerless.IsUnknown() && !r.Huggingface.TokenVault.Cache.Redis.CloudAuthentication.Aws.IsServerless.IsNull() {
+								*isServerless11 = r.Huggingface.TokenVault.Cache.Redis.CloudAuthentication.Aws.IsServerless.ValueBool()
+							} else {
+								isServerless11 = nil
+							}
+							region12 := new(string)
+							if !r.Huggingface.TokenVault.Cache.Redis.CloudAuthentication.Aws.Region.IsUnknown() && !r.Huggingface.TokenVault.Cache.Redis.CloudAuthentication.Aws.Region.IsNull() {
+								*region12 = r.Huggingface.TokenVault.Cache.Redis.CloudAuthentication.Aws.Region.ValueString()
+							} else {
+								region12 = nil
+							}
+							roleSessionName13 := new(string)
+							if !r.Huggingface.TokenVault.Cache.Redis.CloudAuthentication.Aws.RoleSessionName.IsUnknown() && !r.Huggingface.TokenVault.Cache.Redis.CloudAuthentication.Aws.RoleSessionName.IsNull() {
+								*roleSessionName13 = r.Huggingface.TokenVault.Cache.Redis.CloudAuthentication.Aws.RoleSessionName.ValueString()
+							} else {
+								roleSessionName13 = nil
+							}
+							secretAccessKey13 := new(string)
+							if !r.Huggingface.TokenVault.Cache.Redis.CloudAuthentication.Aws.SecretAccessKey.IsUnknown() && !r.Huggingface.TokenVault.Cache.Redis.CloudAuthentication.Aws.SecretAccessKey.IsNull() {
+								*secretAccessKey13 = r.Huggingface.TokenVault.Cache.Redis.CloudAuthentication.Aws.SecretAccessKey.ValueString()
+							} else {
+								secretAccessKey13 = nil
+							}
+							aiGatewayRedisAWSAuthentication11 = &shared.AIGatewayRedisAWSAuthentication{
+								AccessKeyID:     accessKeyId13,
+								AssumeRoleArn:   assumeRoleArn13,
+								CacheName:       cacheName11,
+								IsServerless:    isServerless11,
+								Region:          region12,
+								RoleSessionName: roleSessionName13,
+								SecretAccessKey: secretAccessKey13,
+							}
+						}
+						if aiGatewayRedisAWSAuthentication11 != nil {
+							cloudAuthentication11 = &shared.AIGatewayRedisCloudAuthentication{
+								AIGatewayRedisAWSAuthentication: aiGatewayRedisAWSAuthentication11,
+							}
+						}
+						var aiGatewayRedisAzureAuthentication11 *shared.AIGatewayRedisAzureAuthentication
+						if r.Huggingface.TokenVault.Cache.Redis.CloudAuthentication.Azure != nil {
+							clientId12 := new(string)
+							if !r.Huggingface.TokenVault.Cache.Redis.CloudAuthentication.Azure.ClientID.IsUnknown() && !r.Huggingface.TokenVault.Cache.Redis.CloudAuthentication.Azure.ClientID.IsNull() {
+								*clientId12 = r.Huggingface.TokenVault.Cache.Redis.CloudAuthentication.Azure.ClientID.ValueString()
+							} else {
+								clientId12 = nil
+							}
+							clientSecret12 := new(string)
+							if !r.Huggingface.TokenVault.Cache.Redis.CloudAuthentication.Azure.ClientSecret.IsUnknown() && !r.Huggingface.TokenVault.Cache.Redis.CloudAuthentication.Azure.ClientSecret.IsNull() {
+								*clientSecret12 = r.Huggingface.TokenVault.Cache.Redis.CloudAuthentication.Azure.ClientSecret.ValueString()
+							} else {
+								clientSecret12 = nil
+							}
+							tenantId12 := new(string)
+							if !r.Huggingface.TokenVault.Cache.Redis.CloudAuthentication.Azure.TenantID.IsUnknown() && !r.Huggingface.TokenVault.Cache.Redis.CloudAuthentication.Azure.TenantID.IsNull() {
+								*tenantId12 = r.Huggingface.TokenVault.Cache.Redis.CloudAuthentication.Azure.TenantID.ValueString()
+							} else {
+								tenantId12 = nil
+							}
+							aiGatewayRedisAzureAuthentication11 = &shared.AIGatewayRedisAzureAuthentication{
+								ClientID:     clientId12,
+								ClientSecret: clientSecret12,
+								TenantID:     tenantId12,
+							}
+						}
+						if aiGatewayRedisAzureAuthentication11 != nil {
+							cloudAuthentication11 = &shared.AIGatewayRedisCloudAuthentication{
+								AIGatewayRedisAzureAuthentication: aiGatewayRedisAzureAuthentication11,
+							}
+						}
+						var aiGatewayRedisGCPAuthentication11 *shared.AIGatewayRedisGCPAuthentication
+						if r.Huggingface.TokenVault.Cache.Redis.CloudAuthentication.Gcp != nil {
+							serviceAccountJson12 := new(string)
+							if !r.Huggingface.TokenVault.Cache.Redis.CloudAuthentication.Gcp.ServiceAccountJSON.IsUnknown() && !r.Huggingface.TokenVault.Cache.Redis.CloudAuthentication.Gcp.ServiceAccountJSON.IsNull() {
+								*serviceAccountJson12 = r.Huggingface.TokenVault.Cache.Redis.CloudAuthentication.Gcp.ServiceAccountJSON.ValueString()
+							} else {
+								serviceAccountJson12 = nil
+							}
+							aiGatewayRedisGCPAuthentication11 = &shared.AIGatewayRedisGCPAuthentication{
+								ServiceAccountJSON: serviceAccountJson12,
+							}
+						}
+						if aiGatewayRedisGCPAuthentication11 != nil {
+							cloudAuthentication11 = &shared.AIGatewayRedisCloudAuthentication{
+								AIGatewayRedisGCPAuthentication: aiGatewayRedisGCPAuthentication11,
+							}
+						}
+					}
 					redis11 = &shared.AIGatewayRedisCloudConfiguration{
-						CloudAuthentication: cloudAuthentication11,
 						Cluster:             cluster11,
 						ConnectTimeout:      connectTimeout11,
 						ConnectionIsProxied: connectionIsProxied11,
@@ -24960,6 +24959,7 @@ func (r *AIGatewayModelProviderResourceModel) ToSharedUpdateAIGatewayModelProvid
 						Ssl:                 ssl11,
 						SslVerify:           sslVerify11,
 						Username:            username23,
+						CloudAuthentication: cloudAuthentication11,
 					}
 				}
 				cache11 = &shared.Cache{
@@ -25137,116 +25137,6 @@ func (r *AIGatewayModelProviderResourceModel) ToSharedUpdateAIGatewayModelProvid
 			if r.Kimi.TokenVault.Cache != nil {
 				var redis12 *shared.AIGatewayRedisCloudConfiguration
 				if r.Kimi.TokenVault.Cache.Redis != nil {
-					var cloudAuthentication12 *shared.CloudAuthentication
-					if r.Kimi.TokenVault.Cache.Redis.CloudAuthentication != nil {
-						var aiGatewayRedisAWSAuthentication12 *shared.AIGatewayRedisAWSAuthentication
-						if r.Kimi.TokenVault.Cache.Redis.CloudAuthentication.Aws != nil {
-							accessKeyId14 := new(string)
-							if !r.Kimi.TokenVault.Cache.Redis.CloudAuthentication.Aws.AccessKeyID.IsUnknown() && !r.Kimi.TokenVault.Cache.Redis.CloudAuthentication.Aws.AccessKeyID.IsNull() {
-								*accessKeyId14 = r.Kimi.TokenVault.Cache.Redis.CloudAuthentication.Aws.AccessKeyID.ValueString()
-							} else {
-								accessKeyId14 = nil
-							}
-							assumeRoleArn14 := new(string)
-							if !r.Kimi.TokenVault.Cache.Redis.CloudAuthentication.Aws.AssumeRoleArn.IsUnknown() && !r.Kimi.TokenVault.Cache.Redis.CloudAuthentication.Aws.AssumeRoleArn.IsNull() {
-								*assumeRoleArn14 = r.Kimi.TokenVault.Cache.Redis.CloudAuthentication.Aws.AssumeRoleArn.ValueString()
-							} else {
-								assumeRoleArn14 = nil
-							}
-							cacheName12 := new(string)
-							if !r.Kimi.TokenVault.Cache.Redis.CloudAuthentication.Aws.CacheName.IsUnknown() && !r.Kimi.TokenVault.Cache.Redis.CloudAuthentication.Aws.CacheName.IsNull() {
-								*cacheName12 = r.Kimi.TokenVault.Cache.Redis.CloudAuthentication.Aws.CacheName.ValueString()
-							} else {
-								cacheName12 = nil
-							}
-							isServerless12 := new(bool)
-							if !r.Kimi.TokenVault.Cache.Redis.CloudAuthentication.Aws.IsServerless.IsUnknown() && !r.Kimi.TokenVault.Cache.Redis.CloudAuthentication.Aws.IsServerless.IsNull() {
-								*isServerless12 = r.Kimi.TokenVault.Cache.Redis.CloudAuthentication.Aws.IsServerless.ValueBool()
-							} else {
-								isServerless12 = nil
-							}
-							region13 := new(string)
-							if !r.Kimi.TokenVault.Cache.Redis.CloudAuthentication.Aws.Region.IsUnknown() && !r.Kimi.TokenVault.Cache.Redis.CloudAuthentication.Aws.Region.IsNull() {
-								*region13 = r.Kimi.TokenVault.Cache.Redis.CloudAuthentication.Aws.Region.ValueString()
-							} else {
-								region13 = nil
-							}
-							roleSessionName14 := new(string)
-							if !r.Kimi.TokenVault.Cache.Redis.CloudAuthentication.Aws.RoleSessionName.IsUnknown() && !r.Kimi.TokenVault.Cache.Redis.CloudAuthentication.Aws.RoleSessionName.IsNull() {
-								*roleSessionName14 = r.Kimi.TokenVault.Cache.Redis.CloudAuthentication.Aws.RoleSessionName.ValueString()
-							} else {
-								roleSessionName14 = nil
-							}
-							secretAccessKey14 := new(string)
-							if !r.Kimi.TokenVault.Cache.Redis.CloudAuthentication.Aws.SecretAccessKey.IsUnknown() && !r.Kimi.TokenVault.Cache.Redis.CloudAuthentication.Aws.SecretAccessKey.IsNull() {
-								*secretAccessKey14 = r.Kimi.TokenVault.Cache.Redis.CloudAuthentication.Aws.SecretAccessKey.ValueString()
-							} else {
-								secretAccessKey14 = nil
-							}
-							aiGatewayRedisAWSAuthentication12 = &shared.AIGatewayRedisAWSAuthentication{
-								AccessKeyID:     accessKeyId14,
-								AssumeRoleArn:   assumeRoleArn14,
-								CacheName:       cacheName12,
-								IsServerless:    isServerless12,
-								Region:          region13,
-								RoleSessionName: roleSessionName14,
-								SecretAccessKey: secretAccessKey14,
-							}
-						}
-						if aiGatewayRedisAWSAuthentication12 != nil {
-							cloudAuthentication12 = &shared.CloudAuthentication{
-								AIGatewayRedisAWSAuthentication: aiGatewayRedisAWSAuthentication12,
-							}
-						}
-						var aiGatewayRedisAzureAuthentication12 *shared.AIGatewayRedisAzureAuthentication
-						if r.Kimi.TokenVault.Cache.Redis.CloudAuthentication.Azure != nil {
-							clientId13 := new(string)
-							if !r.Kimi.TokenVault.Cache.Redis.CloudAuthentication.Azure.ClientID.IsUnknown() && !r.Kimi.TokenVault.Cache.Redis.CloudAuthentication.Azure.ClientID.IsNull() {
-								*clientId13 = r.Kimi.TokenVault.Cache.Redis.CloudAuthentication.Azure.ClientID.ValueString()
-							} else {
-								clientId13 = nil
-							}
-							clientSecret13 := new(string)
-							if !r.Kimi.TokenVault.Cache.Redis.CloudAuthentication.Azure.ClientSecret.IsUnknown() && !r.Kimi.TokenVault.Cache.Redis.CloudAuthentication.Azure.ClientSecret.IsNull() {
-								*clientSecret13 = r.Kimi.TokenVault.Cache.Redis.CloudAuthentication.Azure.ClientSecret.ValueString()
-							} else {
-								clientSecret13 = nil
-							}
-							tenantId13 := new(string)
-							if !r.Kimi.TokenVault.Cache.Redis.CloudAuthentication.Azure.TenantID.IsUnknown() && !r.Kimi.TokenVault.Cache.Redis.CloudAuthentication.Azure.TenantID.IsNull() {
-								*tenantId13 = r.Kimi.TokenVault.Cache.Redis.CloudAuthentication.Azure.TenantID.ValueString()
-							} else {
-								tenantId13 = nil
-							}
-							aiGatewayRedisAzureAuthentication12 = &shared.AIGatewayRedisAzureAuthentication{
-								ClientID:     clientId13,
-								ClientSecret: clientSecret13,
-								TenantID:     tenantId13,
-							}
-						}
-						if aiGatewayRedisAzureAuthentication12 != nil {
-							cloudAuthentication12 = &shared.CloudAuthentication{
-								AIGatewayRedisAzureAuthentication: aiGatewayRedisAzureAuthentication12,
-							}
-						}
-						var aiGatewayRedisGCPAuthentication12 *shared.AIGatewayRedisGCPAuthentication
-						if r.Kimi.TokenVault.Cache.Redis.CloudAuthentication.Gcp != nil {
-							serviceAccountJson13 := new(string)
-							if !r.Kimi.TokenVault.Cache.Redis.CloudAuthentication.Gcp.ServiceAccountJSON.IsUnknown() && !r.Kimi.TokenVault.Cache.Redis.CloudAuthentication.Gcp.ServiceAccountJSON.IsNull() {
-								*serviceAccountJson13 = r.Kimi.TokenVault.Cache.Redis.CloudAuthentication.Gcp.ServiceAccountJSON.ValueString()
-							} else {
-								serviceAccountJson13 = nil
-							}
-							aiGatewayRedisGCPAuthentication12 = &shared.AIGatewayRedisGCPAuthentication{
-								ServiceAccountJSON: serviceAccountJson13,
-							}
-						}
-						if aiGatewayRedisGCPAuthentication12 != nil {
-							cloudAuthentication12 = &shared.CloudAuthentication{
-								AIGatewayRedisGCPAuthentication: aiGatewayRedisGCPAuthentication12,
-							}
-						}
-					}
 					var cluster12 *shared.Cluster
 					if r.Kimi.TokenVault.Cache.Redis.Cluster != nil {
 						maxRedirections12 := new(int64)
@@ -25429,8 +25319,117 @@ func (r *AIGatewayModelProviderResourceModel) ToSharedUpdateAIGatewayModelProvid
 					} else {
 						username25 = nil
 					}
+					var cloudAuthentication12 *shared.AIGatewayRedisCloudAuthentication
+					if r.Kimi.TokenVault.Cache.Redis.CloudAuthentication != nil {
+						var aiGatewayRedisAWSAuthentication12 *shared.AIGatewayRedisAWSAuthentication
+						if r.Kimi.TokenVault.Cache.Redis.CloudAuthentication.Aws != nil {
+							accessKeyId14 := new(string)
+							if !r.Kimi.TokenVault.Cache.Redis.CloudAuthentication.Aws.AccessKeyID.IsUnknown() && !r.Kimi.TokenVault.Cache.Redis.CloudAuthentication.Aws.AccessKeyID.IsNull() {
+								*accessKeyId14 = r.Kimi.TokenVault.Cache.Redis.CloudAuthentication.Aws.AccessKeyID.ValueString()
+							} else {
+								accessKeyId14 = nil
+							}
+							assumeRoleArn14 := new(string)
+							if !r.Kimi.TokenVault.Cache.Redis.CloudAuthentication.Aws.AssumeRoleArn.IsUnknown() && !r.Kimi.TokenVault.Cache.Redis.CloudAuthentication.Aws.AssumeRoleArn.IsNull() {
+								*assumeRoleArn14 = r.Kimi.TokenVault.Cache.Redis.CloudAuthentication.Aws.AssumeRoleArn.ValueString()
+							} else {
+								assumeRoleArn14 = nil
+							}
+							cacheName12 := new(string)
+							if !r.Kimi.TokenVault.Cache.Redis.CloudAuthentication.Aws.CacheName.IsUnknown() && !r.Kimi.TokenVault.Cache.Redis.CloudAuthentication.Aws.CacheName.IsNull() {
+								*cacheName12 = r.Kimi.TokenVault.Cache.Redis.CloudAuthentication.Aws.CacheName.ValueString()
+							} else {
+								cacheName12 = nil
+							}
+							isServerless12 := new(bool)
+							if !r.Kimi.TokenVault.Cache.Redis.CloudAuthentication.Aws.IsServerless.IsUnknown() && !r.Kimi.TokenVault.Cache.Redis.CloudAuthentication.Aws.IsServerless.IsNull() {
+								*isServerless12 = r.Kimi.TokenVault.Cache.Redis.CloudAuthentication.Aws.IsServerless.ValueBool()
+							} else {
+								isServerless12 = nil
+							}
+							region13 := new(string)
+							if !r.Kimi.TokenVault.Cache.Redis.CloudAuthentication.Aws.Region.IsUnknown() && !r.Kimi.TokenVault.Cache.Redis.CloudAuthentication.Aws.Region.IsNull() {
+								*region13 = r.Kimi.TokenVault.Cache.Redis.CloudAuthentication.Aws.Region.ValueString()
+							} else {
+								region13 = nil
+							}
+							roleSessionName14 := new(string)
+							if !r.Kimi.TokenVault.Cache.Redis.CloudAuthentication.Aws.RoleSessionName.IsUnknown() && !r.Kimi.TokenVault.Cache.Redis.CloudAuthentication.Aws.RoleSessionName.IsNull() {
+								*roleSessionName14 = r.Kimi.TokenVault.Cache.Redis.CloudAuthentication.Aws.RoleSessionName.ValueString()
+							} else {
+								roleSessionName14 = nil
+							}
+							secretAccessKey14 := new(string)
+							if !r.Kimi.TokenVault.Cache.Redis.CloudAuthentication.Aws.SecretAccessKey.IsUnknown() && !r.Kimi.TokenVault.Cache.Redis.CloudAuthentication.Aws.SecretAccessKey.IsNull() {
+								*secretAccessKey14 = r.Kimi.TokenVault.Cache.Redis.CloudAuthentication.Aws.SecretAccessKey.ValueString()
+							} else {
+								secretAccessKey14 = nil
+							}
+							aiGatewayRedisAWSAuthentication12 = &shared.AIGatewayRedisAWSAuthentication{
+								AccessKeyID:     accessKeyId14,
+								AssumeRoleArn:   assumeRoleArn14,
+								CacheName:       cacheName12,
+								IsServerless:    isServerless12,
+								Region:          region13,
+								RoleSessionName: roleSessionName14,
+								SecretAccessKey: secretAccessKey14,
+							}
+						}
+						if aiGatewayRedisAWSAuthentication12 != nil {
+							cloudAuthentication12 = &shared.AIGatewayRedisCloudAuthentication{
+								AIGatewayRedisAWSAuthentication: aiGatewayRedisAWSAuthentication12,
+							}
+						}
+						var aiGatewayRedisAzureAuthentication12 *shared.AIGatewayRedisAzureAuthentication
+						if r.Kimi.TokenVault.Cache.Redis.CloudAuthentication.Azure != nil {
+							clientId13 := new(string)
+							if !r.Kimi.TokenVault.Cache.Redis.CloudAuthentication.Azure.ClientID.IsUnknown() && !r.Kimi.TokenVault.Cache.Redis.CloudAuthentication.Azure.ClientID.IsNull() {
+								*clientId13 = r.Kimi.TokenVault.Cache.Redis.CloudAuthentication.Azure.ClientID.ValueString()
+							} else {
+								clientId13 = nil
+							}
+							clientSecret13 := new(string)
+							if !r.Kimi.TokenVault.Cache.Redis.CloudAuthentication.Azure.ClientSecret.IsUnknown() && !r.Kimi.TokenVault.Cache.Redis.CloudAuthentication.Azure.ClientSecret.IsNull() {
+								*clientSecret13 = r.Kimi.TokenVault.Cache.Redis.CloudAuthentication.Azure.ClientSecret.ValueString()
+							} else {
+								clientSecret13 = nil
+							}
+							tenantId13 := new(string)
+							if !r.Kimi.TokenVault.Cache.Redis.CloudAuthentication.Azure.TenantID.IsUnknown() && !r.Kimi.TokenVault.Cache.Redis.CloudAuthentication.Azure.TenantID.IsNull() {
+								*tenantId13 = r.Kimi.TokenVault.Cache.Redis.CloudAuthentication.Azure.TenantID.ValueString()
+							} else {
+								tenantId13 = nil
+							}
+							aiGatewayRedisAzureAuthentication12 = &shared.AIGatewayRedisAzureAuthentication{
+								ClientID:     clientId13,
+								ClientSecret: clientSecret13,
+								TenantID:     tenantId13,
+							}
+						}
+						if aiGatewayRedisAzureAuthentication12 != nil {
+							cloudAuthentication12 = &shared.AIGatewayRedisCloudAuthentication{
+								AIGatewayRedisAzureAuthentication: aiGatewayRedisAzureAuthentication12,
+							}
+						}
+						var aiGatewayRedisGCPAuthentication12 *shared.AIGatewayRedisGCPAuthentication
+						if r.Kimi.TokenVault.Cache.Redis.CloudAuthentication.Gcp != nil {
+							serviceAccountJson13 := new(string)
+							if !r.Kimi.TokenVault.Cache.Redis.CloudAuthentication.Gcp.ServiceAccountJSON.IsUnknown() && !r.Kimi.TokenVault.Cache.Redis.CloudAuthentication.Gcp.ServiceAccountJSON.IsNull() {
+								*serviceAccountJson13 = r.Kimi.TokenVault.Cache.Redis.CloudAuthentication.Gcp.ServiceAccountJSON.ValueString()
+							} else {
+								serviceAccountJson13 = nil
+							}
+							aiGatewayRedisGCPAuthentication12 = &shared.AIGatewayRedisGCPAuthentication{
+								ServiceAccountJSON: serviceAccountJson13,
+							}
+						}
+						if aiGatewayRedisGCPAuthentication12 != nil {
+							cloudAuthentication12 = &shared.AIGatewayRedisCloudAuthentication{
+								AIGatewayRedisGCPAuthentication: aiGatewayRedisGCPAuthentication12,
+							}
+						}
+					}
 					redis12 = &shared.AIGatewayRedisCloudConfiguration{
-						CloudAuthentication: cloudAuthentication12,
 						Cluster:             cluster12,
 						ConnectTimeout:      connectTimeout12,
 						ConnectionIsProxied: connectionIsProxied12,
@@ -25446,6 +25445,7 @@ func (r *AIGatewayModelProviderResourceModel) ToSharedUpdateAIGatewayModelProvid
 						Ssl:                 ssl12,
 						SslVerify:           sslVerify12,
 						Username:            username25,
+						CloudAuthentication: cloudAuthentication12,
 					}
 				}
 				cache12 = &shared.Cache{
@@ -25623,116 +25623,6 @@ func (r *AIGatewayModelProviderResourceModel) ToSharedUpdateAIGatewayModelProvid
 			if r.Llama2.TokenVault.Cache != nil {
 				var redis13 *shared.AIGatewayRedisCloudConfiguration
 				if r.Llama2.TokenVault.Cache.Redis != nil {
-					var cloudAuthentication13 *shared.CloudAuthentication
-					if r.Llama2.TokenVault.Cache.Redis.CloudAuthentication != nil {
-						var aiGatewayRedisAWSAuthentication13 *shared.AIGatewayRedisAWSAuthentication
-						if r.Llama2.TokenVault.Cache.Redis.CloudAuthentication.Aws != nil {
-							accessKeyId15 := new(string)
-							if !r.Llama2.TokenVault.Cache.Redis.CloudAuthentication.Aws.AccessKeyID.IsUnknown() && !r.Llama2.TokenVault.Cache.Redis.CloudAuthentication.Aws.AccessKeyID.IsNull() {
-								*accessKeyId15 = r.Llama2.TokenVault.Cache.Redis.CloudAuthentication.Aws.AccessKeyID.ValueString()
-							} else {
-								accessKeyId15 = nil
-							}
-							assumeRoleArn15 := new(string)
-							if !r.Llama2.TokenVault.Cache.Redis.CloudAuthentication.Aws.AssumeRoleArn.IsUnknown() && !r.Llama2.TokenVault.Cache.Redis.CloudAuthentication.Aws.AssumeRoleArn.IsNull() {
-								*assumeRoleArn15 = r.Llama2.TokenVault.Cache.Redis.CloudAuthentication.Aws.AssumeRoleArn.ValueString()
-							} else {
-								assumeRoleArn15 = nil
-							}
-							cacheName13 := new(string)
-							if !r.Llama2.TokenVault.Cache.Redis.CloudAuthentication.Aws.CacheName.IsUnknown() && !r.Llama2.TokenVault.Cache.Redis.CloudAuthentication.Aws.CacheName.IsNull() {
-								*cacheName13 = r.Llama2.TokenVault.Cache.Redis.CloudAuthentication.Aws.CacheName.ValueString()
-							} else {
-								cacheName13 = nil
-							}
-							isServerless13 := new(bool)
-							if !r.Llama2.TokenVault.Cache.Redis.CloudAuthentication.Aws.IsServerless.IsUnknown() && !r.Llama2.TokenVault.Cache.Redis.CloudAuthentication.Aws.IsServerless.IsNull() {
-								*isServerless13 = r.Llama2.TokenVault.Cache.Redis.CloudAuthentication.Aws.IsServerless.ValueBool()
-							} else {
-								isServerless13 = nil
-							}
-							region14 := new(string)
-							if !r.Llama2.TokenVault.Cache.Redis.CloudAuthentication.Aws.Region.IsUnknown() && !r.Llama2.TokenVault.Cache.Redis.CloudAuthentication.Aws.Region.IsNull() {
-								*region14 = r.Llama2.TokenVault.Cache.Redis.CloudAuthentication.Aws.Region.ValueString()
-							} else {
-								region14 = nil
-							}
-							roleSessionName15 := new(string)
-							if !r.Llama2.TokenVault.Cache.Redis.CloudAuthentication.Aws.RoleSessionName.IsUnknown() && !r.Llama2.TokenVault.Cache.Redis.CloudAuthentication.Aws.RoleSessionName.IsNull() {
-								*roleSessionName15 = r.Llama2.TokenVault.Cache.Redis.CloudAuthentication.Aws.RoleSessionName.ValueString()
-							} else {
-								roleSessionName15 = nil
-							}
-							secretAccessKey15 := new(string)
-							if !r.Llama2.TokenVault.Cache.Redis.CloudAuthentication.Aws.SecretAccessKey.IsUnknown() && !r.Llama2.TokenVault.Cache.Redis.CloudAuthentication.Aws.SecretAccessKey.IsNull() {
-								*secretAccessKey15 = r.Llama2.TokenVault.Cache.Redis.CloudAuthentication.Aws.SecretAccessKey.ValueString()
-							} else {
-								secretAccessKey15 = nil
-							}
-							aiGatewayRedisAWSAuthentication13 = &shared.AIGatewayRedisAWSAuthentication{
-								AccessKeyID:     accessKeyId15,
-								AssumeRoleArn:   assumeRoleArn15,
-								CacheName:       cacheName13,
-								IsServerless:    isServerless13,
-								Region:          region14,
-								RoleSessionName: roleSessionName15,
-								SecretAccessKey: secretAccessKey15,
-							}
-						}
-						if aiGatewayRedisAWSAuthentication13 != nil {
-							cloudAuthentication13 = &shared.CloudAuthentication{
-								AIGatewayRedisAWSAuthentication: aiGatewayRedisAWSAuthentication13,
-							}
-						}
-						var aiGatewayRedisAzureAuthentication13 *shared.AIGatewayRedisAzureAuthentication
-						if r.Llama2.TokenVault.Cache.Redis.CloudAuthentication.Azure != nil {
-							clientId14 := new(string)
-							if !r.Llama2.TokenVault.Cache.Redis.CloudAuthentication.Azure.ClientID.IsUnknown() && !r.Llama2.TokenVault.Cache.Redis.CloudAuthentication.Azure.ClientID.IsNull() {
-								*clientId14 = r.Llama2.TokenVault.Cache.Redis.CloudAuthentication.Azure.ClientID.ValueString()
-							} else {
-								clientId14 = nil
-							}
-							clientSecret14 := new(string)
-							if !r.Llama2.TokenVault.Cache.Redis.CloudAuthentication.Azure.ClientSecret.IsUnknown() && !r.Llama2.TokenVault.Cache.Redis.CloudAuthentication.Azure.ClientSecret.IsNull() {
-								*clientSecret14 = r.Llama2.TokenVault.Cache.Redis.CloudAuthentication.Azure.ClientSecret.ValueString()
-							} else {
-								clientSecret14 = nil
-							}
-							tenantId14 := new(string)
-							if !r.Llama2.TokenVault.Cache.Redis.CloudAuthentication.Azure.TenantID.IsUnknown() && !r.Llama2.TokenVault.Cache.Redis.CloudAuthentication.Azure.TenantID.IsNull() {
-								*tenantId14 = r.Llama2.TokenVault.Cache.Redis.CloudAuthentication.Azure.TenantID.ValueString()
-							} else {
-								tenantId14 = nil
-							}
-							aiGatewayRedisAzureAuthentication13 = &shared.AIGatewayRedisAzureAuthentication{
-								ClientID:     clientId14,
-								ClientSecret: clientSecret14,
-								TenantID:     tenantId14,
-							}
-						}
-						if aiGatewayRedisAzureAuthentication13 != nil {
-							cloudAuthentication13 = &shared.CloudAuthentication{
-								AIGatewayRedisAzureAuthentication: aiGatewayRedisAzureAuthentication13,
-							}
-						}
-						var aiGatewayRedisGCPAuthentication13 *shared.AIGatewayRedisGCPAuthentication
-						if r.Llama2.TokenVault.Cache.Redis.CloudAuthentication.Gcp != nil {
-							serviceAccountJson14 := new(string)
-							if !r.Llama2.TokenVault.Cache.Redis.CloudAuthentication.Gcp.ServiceAccountJSON.IsUnknown() && !r.Llama2.TokenVault.Cache.Redis.CloudAuthentication.Gcp.ServiceAccountJSON.IsNull() {
-								*serviceAccountJson14 = r.Llama2.TokenVault.Cache.Redis.CloudAuthentication.Gcp.ServiceAccountJSON.ValueString()
-							} else {
-								serviceAccountJson14 = nil
-							}
-							aiGatewayRedisGCPAuthentication13 = &shared.AIGatewayRedisGCPAuthentication{
-								ServiceAccountJSON: serviceAccountJson14,
-							}
-						}
-						if aiGatewayRedisGCPAuthentication13 != nil {
-							cloudAuthentication13 = &shared.CloudAuthentication{
-								AIGatewayRedisGCPAuthentication: aiGatewayRedisGCPAuthentication13,
-							}
-						}
-					}
 					var cluster13 *shared.Cluster
 					if r.Llama2.TokenVault.Cache.Redis.Cluster != nil {
 						maxRedirections13 := new(int64)
@@ -25915,8 +25805,117 @@ func (r *AIGatewayModelProviderResourceModel) ToSharedUpdateAIGatewayModelProvid
 					} else {
 						username27 = nil
 					}
+					var cloudAuthentication13 *shared.AIGatewayRedisCloudAuthentication
+					if r.Llama2.TokenVault.Cache.Redis.CloudAuthentication != nil {
+						var aiGatewayRedisAWSAuthentication13 *shared.AIGatewayRedisAWSAuthentication
+						if r.Llama2.TokenVault.Cache.Redis.CloudAuthentication.Aws != nil {
+							accessKeyId15 := new(string)
+							if !r.Llama2.TokenVault.Cache.Redis.CloudAuthentication.Aws.AccessKeyID.IsUnknown() && !r.Llama2.TokenVault.Cache.Redis.CloudAuthentication.Aws.AccessKeyID.IsNull() {
+								*accessKeyId15 = r.Llama2.TokenVault.Cache.Redis.CloudAuthentication.Aws.AccessKeyID.ValueString()
+							} else {
+								accessKeyId15 = nil
+							}
+							assumeRoleArn15 := new(string)
+							if !r.Llama2.TokenVault.Cache.Redis.CloudAuthentication.Aws.AssumeRoleArn.IsUnknown() && !r.Llama2.TokenVault.Cache.Redis.CloudAuthentication.Aws.AssumeRoleArn.IsNull() {
+								*assumeRoleArn15 = r.Llama2.TokenVault.Cache.Redis.CloudAuthentication.Aws.AssumeRoleArn.ValueString()
+							} else {
+								assumeRoleArn15 = nil
+							}
+							cacheName13 := new(string)
+							if !r.Llama2.TokenVault.Cache.Redis.CloudAuthentication.Aws.CacheName.IsUnknown() && !r.Llama2.TokenVault.Cache.Redis.CloudAuthentication.Aws.CacheName.IsNull() {
+								*cacheName13 = r.Llama2.TokenVault.Cache.Redis.CloudAuthentication.Aws.CacheName.ValueString()
+							} else {
+								cacheName13 = nil
+							}
+							isServerless13 := new(bool)
+							if !r.Llama2.TokenVault.Cache.Redis.CloudAuthentication.Aws.IsServerless.IsUnknown() && !r.Llama2.TokenVault.Cache.Redis.CloudAuthentication.Aws.IsServerless.IsNull() {
+								*isServerless13 = r.Llama2.TokenVault.Cache.Redis.CloudAuthentication.Aws.IsServerless.ValueBool()
+							} else {
+								isServerless13 = nil
+							}
+							region14 := new(string)
+							if !r.Llama2.TokenVault.Cache.Redis.CloudAuthentication.Aws.Region.IsUnknown() && !r.Llama2.TokenVault.Cache.Redis.CloudAuthentication.Aws.Region.IsNull() {
+								*region14 = r.Llama2.TokenVault.Cache.Redis.CloudAuthentication.Aws.Region.ValueString()
+							} else {
+								region14 = nil
+							}
+							roleSessionName15 := new(string)
+							if !r.Llama2.TokenVault.Cache.Redis.CloudAuthentication.Aws.RoleSessionName.IsUnknown() && !r.Llama2.TokenVault.Cache.Redis.CloudAuthentication.Aws.RoleSessionName.IsNull() {
+								*roleSessionName15 = r.Llama2.TokenVault.Cache.Redis.CloudAuthentication.Aws.RoleSessionName.ValueString()
+							} else {
+								roleSessionName15 = nil
+							}
+							secretAccessKey15 := new(string)
+							if !r.Llama2.TokenVault.Cache.Redis.CloudAuthentication.Aws.SecretAccessKey.IsUnknown() && !r.Llama2.TokenVault.Cache.Redis.CloudAuthentication.Aws.SecretAccessKey.IsNull() {
+								*secretAccessKey15 = r.Llama2.TokenVault.Cache.Redis.CloudAuthentication.Aws.SecretAccessKey.ValueString()
+							} else {
+								secretAccessKey15 = nil
+							}
+							aiGatewayRedisAWSAuthentication13 = &shared.AIGatewayRedisAWSAuthentication{
+								AccessKeyID:     accessKeyId15,
+								AssumeRoleArn:   assumeRoleArn15,
+								CacheName:       cacheName13,
+								IsServerless:    isServerless13,
+								Region:          region14,
+								RoleSessionName: roleSessionName15,
+								SecretAccessKey: secretAccessKey15,
+							}
+						}
+						if aiGatewayRedisAWSAuthentication13 != nil {
+							cloudAuthentication13 = &shared.AIGatewayRedisCloudAuthentication{
+								AIGatewayRedisAWSAuthentication: aiGatewayRedisAWSAuthentication13,
+							}
+						}
+						var aiGatewayRedisAzureAuthentication13 *shared.AIGatewayRedisAzureAuthentication
+						if r.Llama2.TokenVault.Cache.Redis.CloudAuthentication.Azure != nil {
+							clientId14 := new(string)
+							if !r.Llama2.TokenVault.Cache.Redis.CloudAuthentication.Azure.ClientID.IsUnknown() && !r.Llama2.TokenVault.Cache.Redis.CloudAuthentication.Azure.ClientID.IsNull() {
+								*clientId14 = r.Llama2.TokenVault.Cache.Redis.CloudAuthentication.Azure.ClientID.ValueString()
+							} else {
+								clientId14 = nil
+							}
+							clientSecret14 := new(string)
+							if !r.Llama2.TokenVault.Cache.Redis.CloudAuthentication.Azure.ClientSecret.IsUnknown() && !r.Llama2.TokenVault.Cache.Redis.CloudAuthentication.Azure.ClientSecret.IsNull() {
+								*clientSecret14 = r.Llama2.TokenVault.Cache.Redis.CloudAuthentication.Azure.ClientSecret.ValueString()
+							} else {
+								clientSecret14 = nil
+							}
+							tenantId14 := new(string)
+							if !r.Llama2.TokenVault.Cache.Redis.CloudAuthentication.Azure.TenantID.IsUnknown() && !r.Llama2.TokenVault.Cache.Redis.CloudAuthentication.Azure.TenantID.IsNull() {
+								*tenantId14 = r.Llama2.TokenVault.Cache.Redis.CloudAuthentication.Azure.TenantID.ValueString()
+							} else {
+								tenantId14 = nil
+							}
+							aiGatewayRedisAzureAuthentication13 = &shared.AIGatewayRedisAzureAuthentication{
+								ClientID:     clientId14,
+								ClientSecret: clientSecret14,
+								TenantID:     tenantId14,
+							}
+						}
+						if aiGatewayRedisAzureAuthentication13 != nil {
+							cloudAuthentication13 = &shared.AIGatewayRedisCloudAuthentication{
+								AIGatewayRedisAzureAuthentication: aiGatewayRedisAzureAuthentication13,
+							}
+						}
+						var aiGatewayRedisGCPAuthentication13 *shared.AIGatewayRedisGCPAuthentication
+						if r.Llama2.TokenVault.Cache.Redis.CloudAuthentication.Gcp != nil {
+							serviceAccountJson14 := new(string)
+							if !r.Llama2.TokenVault.Cache.Redis.CloudAuthentication.Gcp.ServiceAccountJSON.IsUnknown() && !r.Llama2.TokenVault.Cache.Redis.CloudAuthentication.Gcp.ServiceAccountJSON.IsNull() {
+								*serviceAccountJson14 = r.Llama2.TokenVault.Cache.Redis.CloudAuthentication.Gcp.ServiceAccountJSON.ValueString()
+							} else {
+								serviceAccountJson14 = nil
+							}
+							aiGatewayRedisGCPAuthentication13 = &shared.AIGatewayRedisGCPAuthentication{
+								ServiceAccountJSON: serviceAccountJson14,
+							}
+						}
+						if aiGatewayRedisGCPAuthentication13 != nil {
+							cloudAuthentication13 = &shared.AIGatewayRedisCloudAuthentication{
+								AIGatewayRedisGCPAuthentication: aiGatewayRedisGCPAuthentication13,
+							}
+						}
+					}
 					redis13 = &shared.AIGatewayRedisCloudConfiguration{
-						CloudAuthentication: cloudAuthentication13,
 						Cluster:             cluster13,
 						ConnectTimeout:      connectTimeout13,
 						ConnectionIsProxied: connectionIsProxied13,
@@ -25932,6 +25931,7 @@ func (r *AIGatewayModelProviderResourceModel) ToSharedUpdateAIGatewayModelProvid
 						Ssl:                 ssl13,
 						SslVerify:           sslVerify13,
 						Username:            username27,
+						CloudAuthentication: cloudAuthentication13,
 					}
 				}
 				cache13 = &shared.Cache{
@@ -26109,116 +26109,6 @@ func (r *AIGatewayModelProviderResourceModel) ToSharedUpdateAIGatewayModelProvid
 			if r.Meta.TokenVault.Cache != nil {
 				var redis14 *shared.AIGatewayRedisCloudConfiguration
 				if r.Meta.TokenVault.Cache.Redis != nil {
-					var cloudAuthentication14 *shared.CloudAuthentication
-					if r.Meta.TokenVault.Cache.Redis.CloudAuthentication != nil {
-						var aiGatewayRedisAWSAuthentication14 *shared.AIGatewayRedisAWSAuthentication
-						if r.Meta.TokenVault.Cache.Redis.CloudAuthentication.Aws != nil {
-							accessKeyId16 := new(string)
-							if !r.Meta.TokenVault.Cache.Redis.CloudAuthentication.Aws.AccessKeyID.IsUnknown() && !r.Meta.TokenVault.Cache.Redis.CloudAuthentication.Aws.AccessKeyID.IsNull() {
-								*accessKeyId16 = r.Meta.TokenVault.Cache.Redis.CloudAuthentication.Aws.AccessKeyID.ValueString()
-							} else {
-								accessKeyId16 = nil
-							}
-							assumeRoleArn16 := new(string)
-							if !r.Meta.TokenVault.Cache.Redis.CloudAuthentication.Aws.AssumeRoleArn.IsUnknown() && !r.Meta.TokenVault.Cache.Redis.CloudAuthentication.Aws.AssumeRoleArn.IsNull() {
-								*assumeRoleArn16 = r.Meta.TokenVault.Cache.Redis.CloudAuthentication.Aws.AssumeRoleArn.ValueString()
-							} else {
-								assumeRoleArn16 = nil
-							}
-							cacheName14 := new(string)
-							if !r.Meta.TokenVault.Cache.Redis.CloudAuthentication.Aws.CacheName.IsUnknown() && !r.Meta.TokenVault.Cache.Redis.CloudAuthentication.Aws.CacheName.IsNull() {
-								*cacheName14 = r.Meta.TokenVault.Cache.Redis.CloudAuthentication.Aws.CacheName.ValueString()
-							} else {
-								cacheName14 = nil
-							}
-							isServerless14 := new(bool)
-							if !r.Meta.TokenVault.Cache.Redis.CloudAuthentication.Aws.IsServerless.IsUnknown() && !r.Meta.TokenVault.Cache.Redis.CloudAuthentication.Aws.IsServerless.IsNull() {
-								*isServerless14 = r.Meta.TokenVault.Cache.Redis.CloudAuthentication.Aws.IsServerless.ValueBool()
-							} else {
-								isServerless14 = nil
-							}
-							region15 := new(string)
-							if !r.Meta.TokenVault.Cache.Redis.CloudAuthentication.Aws.Region.IsUnknown() && !r.Meta.TokenVault.Cache.Redis.CloudAuthentication.Aws.Region.IsNull() {
-								*region15 = r.Meta.TokenVault.Cache.Redis.CloudAuthentication.Aws.Region.ValueString()
-							} else {
-								region15 = nil
-							}
-							roleSessionName16 := new(string)
-							if !r.Meta.TokenVault.Cache.Redis.CloudAuthentication.Aws.RoleSessionName.IsUnknown() && !r.Meta.TokenVault.Cache.Redis.CloudAuthentication.Aws.RoleSessionName.IsNull() {
-								*roleSessionName16 = r.Meta.TokenVault.Cache.Redis.CloudAuthentication.Aws.RoleSessionName.ValueString()
-							} else {
-								roleSessionName16 = nil
-							}
-							secretAccessKey16 := new(string)
-							if !r.Meta.TokenVault.Cache.Redis.CloudAuthentication.Aws.SecretAccessKey.IsUnknown() && !r.Meta.TokenVault.Cache.Redis.CloudAuthentication.Aws.SecretAccessKey.IsNull() {
-								*secretAccessKey16 = r.Meta.TokenVault.Cache.Redis.CloudAuthentication.Aws.SecretAccessKey.ValueString()
-							} else {
-								secretAccessKey16 = nil
-							}
-							aiGatewayRedisAWSAuthentication14 = &shared.AIGatewayRedisAWSAuthentication{
-								AccessKeyID:     accessKeyId16,
-								AssumeRoleArn:   assumeRoleArn16,
-								CacheName:       cacheName14,
-								IsServerless:    isServerless14,
-								Region:          region15,
-								RoleSessionName: roleSessionName16,
-								SecretAccessKey: secretAccessKey16,
-							}
-						}
-						if aiGatewayRedisAWSAuthentication14 != nil {
-							cloudAuthentication14 = &shared.CloudAuthentication{
-								AIGatewayRedisAWSAuthentication: aiGatewayRedisAWSAuthentication14,
-							}
-						}
-						var aiGatewayRedisAzureAuthentication14 *shared.AIGatewayRedisAzureAuthentication
-						if r.Meta.TokenVault.Cache.Redis.CloudAuthentication.Azure != nil {
-							clientId15 := new(string)
-							if !r.Meta.TokenVault.Cache.Redis.CloudAuthentication.Azure.ClientID.IsUnknown() && !r.Meta.TokenVault.Cache.Redis.CloudAuthentication.Azure.ClientID.IsNull() {
-								*clientId15 = r.Meta.TokenVault.Cache.Redis.CloudAuthentication.Azure.ClientID.ValueString()
-							} else {
-								clientId15 = nil
-							}
-							clientSecret15 := new(string)
-							if !r.Meta.TokenVault.Cache.Redis.CloudAuthentication.Azure.ClientSecret.IsUnknown() && !r.Meta.TokenVault.Cache.Redis.CloudAuthentication.Azure.ClientSecret.IsNull() {
-								*clientSecret15 = r.Meta.TokenVault.Cache.Redis.CloudAuthentication.Azure.ClientSecret.ValueString()
-							} else {
-								clientSecret15 = nil
-							}
-							tenantId15 := new(string)
-							if !r.Meta.TokenVault.Cache.Redis.CloudAuthentication.Azure.TenantID.IsUnknown() && !r.Meta.TokenVault.Cache.Redis.CloudAuthentication.Azure.TenantID.IsNull() {
-								*tenantId15 = r.Meta.TokenVault.Cache.Redis.CloudAuthentication.Azure.TenantID.ValueString()
-							} else {
-								tenantId15 = nil
-							}
-							aiGatewayRedisAzureAuthentication14 = &shared.AIGatewayRedisAzureAuthentication{
-								ClientID:     clientId15,
-								ClientSecret: clientSecret15,
-								TenantID:     tenantId15,
-							}
-						}
-						if aiGatewayRedisAzureAuthentication14 != nil {
-							cloudAuthentication14 = &shared.CloudAuthentication{
-								AIGatewayRedisAzureAuthentication: aiGatewayRedisAzureAuthentication14,
-							}
-						}
-						var aiGatewayRedisGCPAuthentication14 *shared.AIGatewayRedisGCPAuthentication
-						if r.Meta.TokenVault.Cache.Redis.CloudAuthentication.Gcp != nil {
-							serviceAccountJson15 := new(string)
-							if !r.Meta.TokenVault.Cache.Redis.CloudAuthentication.Gcp.ServiceAccountJSON.IsUnknown() && !r.Meta.TokenVault.Cache.Redis.CloudAuthentication.Gcp.ServiceAccountJSON.IsNull() {
-								*serviceAccountJson15 = r.Meta.TokenVault.Cache.Redis.CloudAuthentication.Gcp.ServiceAccountJSON.ValueString()
-							} else {
-								serviceAccountJson15 = nil
-							}
-							aiGatewayRedisGCPAuthentication14 = &shared.AIGatewayRedisGCPAuthentication{
-								ServiceAccountJSON: serviceAccountJson15,
-							}
-						}
-						if aiGatewayRedisGCPAuthentication14 != nil {
-							cloudAuthentication14 = &shared.CloudAuthentication{
-								AIGatewayRedisGCPAuthentication: aiGatewayRedisGCPAuthentication14,
-							}
-						}
-					}
 					var cluster14 *shared.Cluster
 					if r.Meta.TokenVault.Cache.Redis.Cluster != nil {
 						maxRedirections14 := new(int64)
@@ -26401,8 +26291,117 @@ func (r *AIGatewayModelProviderResourceModel) ToSharedUpdateAIGatewayModelProvid
 					} else {
 						username29 = nil
 					}
+					var cloudAuthentication14 *shared.AIGatewayRedisCloudAuthentication
+					if r.Meta.TokenVault.Cache.Redis.CloudAuthentication != nil {
+						var aiGatewayRedisAWSAuthentication14 *shared.AIGatewayRedisAWSAuthentication
+						if r.Meta.TokenVault.Cache.Redis.CloudAuthentication.Aws != nil {
+							accessKeyId16 := new(string)
+							if !r.Meta.TokenVault.Cache.Redis.CloudAuthentication.Aws.AccessKeyID.IsUnknown() && !r.Meta.TokenVault.Cache.Redis.CloudAuthentication.Aws.AccessKeyID.IsNull() {
+								*accessKeyId16 = r.Meta.TokenVault.Cache.Redis.CloudAuthentication.Aws.AccessKeyID.ValueString()
+							} else {
+								accessKeyId16 = nil
+							}
+							assumeRoleArn16 := new(string)
+							if !r.Meta.TokenVault.Cache.Redis.CloudAuthentication.Aws.AssumeRoleArn.IsUnknown() && !r.Meta.TokenVault.Cache.Redis.CloudAuthentication.Aws.AssumeRoleArn.IsNull() {
+								*assumeRoleArn16 = r.Meta.TokenVault.Cache.Redis.CloudAuthentication.Aws.AssumeRoleArn.ValueString()
+							} else {
+								assumeRoleArn16 = nil
+							}
+							cacheName14 := new(string)
+							if !r.Meta.TokenVault.Cache.Redis.CloudAuthentication.Aws.CacheName.IsUnknown() && !r.Meta.TokenVault.Cache.Redis.CloudAuthentication.Aws.CacheName.IsNull() {
+								*cacheName14 = r.Meta.TokenVault.Cache.Redis.CloudAuthentication.Aws.CacheName.ValueString()
+							} else {
+								cacheName14 = nil
+							}
+							isServerless14 := new(bool)
+							if !r.Meta.TokenVault.Cache.Redis.CloudAuthentication.Aws.IsServerless.IsUnknown() && !r.Meta.TokenVault.Cache.Redis.CloudAuthentication.Aws.IsServerless.IsNull() {
+								*isServerless14 = r.Meta.TokenVault.Cache.Redis.CloudAuthentication.Aws.IsServerless.ValueBool()
+							} else {
+								isServerless14 = nil
+							}
+							region15 := new(string)
+							if !r.Meta.TokenVault.Cache.Redis.CloudAuthentication.Aws.Region.IsUnknown() && !r.Meta.TokenVault.Cache.Redis.CloudAuthentication.Aws.Region.IsNull() {
+								*region15 = r.Meta.TokenVault.Cache.Redis.CloudAuthentication.Aws.Region.ValueString()
+							} else {
+								region15 = nil
+							}
+							roleSessionName16 := new(string)
+							if !r.Meta.TokenVault.Cache.Redis.CloudAuthentication.Aws.RoleSessionName.IsUnknown() && !r.Meta.TokenVault.Cache.Redis.CloudAuthentication.Aws.RoleSessionName.IsNull() {
+								*roleSessionName16 = r.Meta.TokenVault.Cache.Redis.CloudAuthentication.Aws.RoleSessionName.ValueString()
+							} else {
+								roleSessionName16 = nil
+							}
+							secretAccessKey16 := new(string)
+							if !r.Meta.TokenVault.Cache.Redis.CloudAuthentication.Aws.SecretAccessKey.IsUnknown() && !r.Meta.TokenVault.Cache.Redis.CloudAuthentication.Aws.SecretAccessKey.IsNull() {
+								*secretAccessKey16 = r.Meta.TokenVault.Cache.Redis.CloudAuthentication.Aws.SecretAccessKey.ValueString()
+							} else {
+								secretAccessKey16 = nil
+							}
+							aiGatewayRedisAWSAuthentication14 = &shared.AIGatewayRedisAWSAuthentication{
+								AccessKeyID:     accessKeyId16,
+								AssumeRoleArn:   assumeRoleArn16,
+								CacheName:       cacheName14,
+								IsServerless:    isServerless14,
+								Region:          region15,
+								RoleSessionName: roleSessionName16,
+								SecretAccessKey: secretAccessKey16,
+							}
+						}
+						if aiGatewayRedisAWSAuthentication14 != nil {
+							cloudAuthentication14 = &shared.AIGatewayRedisCloudAuthentication{
+								AIGatewayRedisAWSAuthentication: aiGatewayRedisAWSAuthentication14,
+							}
+						}
+						var aiGatewayRedisAzureAuthentication14 *shared.AIGatewayRedisAzureAuthentication
+						if r.Meta.TokenVault.Cache.Redis.CloudAuthentication.Azure != nil {
+							clientId15 := new(string)
+							if !r.Meta.TokenVault.Cache.Redis.CloudAuthentication.Azure.ClientID.IsUnknown() && !r.Meta.TokenVault.Cache.Redis.CloudAuthentication.Azure.ClientID.IsNull() {
+								*clientId15 = r.Meta.TokenVault.Cache.Redis.CloudAuthentication.Azure.ClientID.ValueString()
+							} else {
+								clientId15 = nil
+							}
+							clientSecret15 := new(string)
+							if !r.Meta.TokenVault.Cache.Redis.CloudAuthentication.Azure.ClientSecret.IsUnknown() && !r.Meta.TokenVault.Cache.Redis.CloudAuthentication.Azure.ClientSecret.IsNull() {
+								*clientSecret15 = r.Meta.TokenVault.Cache.Redis.CloudAuthentication.Azure.ClientSecret.ValueString()
+							} else {
+								clientSecret15 = nil
+							}
+							tenantId15 := new(string)
+							if !r.Meta.TokenVault.Cache.Redis.CloudAuthentication.Azure.TenantID.IsUnknown() && !r.Meta.TokenVault.Cache.Redis.CloudAuthentication.Azure.TenantID.IsNull() {
+								*tenantId15 = r.Meta.TokenVault.Cache.Redis.CloudAuthentication.Azure.TenantID.ValueString()
+							} else {
+								tenantId15 = nil
+							}
+							aiGatewayRedisAzureAuthentication14 = &shared.AIGatewayRedisAzureAuthentication{
+								ClientID:     clientId15,
+								ClientSecret: clientSecret15,
+								TenantID:     tenantId15,
+							}
+						}
+						if aiGatewayRedisAzureAuthentication14 != nil {
+							cloudAuthentication14 = &shared.AIGatewayRedisCloudAuthentication{
+								AIGatewayRedisAzureAuthentication: aiGatewayRedisAzureAuthentication14,
+							}
+						}
+						var aiGatewayRedisGCPAuthentication14 *shared.AIGatewayRedisGCPAuthentication
+						if r.Meta.TokenVault.Cache.Redis.CloudAuthentication.Gcp != nil {
+							serviceAccountJson15 := new(string)
+							if !r.Meta.TokenVault.Cache.Redis.CloudAuthentication.Gcp.ServiceAccountJSON.IsUnknown() && !r.Meta.TokenVault.Cache.Redis.CloudAuthentication.Gcp.ServiceAccountJSON.IsNull() {
+								*serviceAccountJson15 = r.Meta.TokenVault.Cache.Redis.CloudAuthentication.Gcp.ServiceAccountJSON.ValueString()
+							} else {
+								serviceAccountJson15 = nil
+							}
+							aiGatewayRedisGCPAuthentication14 = &shared.AIGatewayRedisGCPAuthentication{
+								ServiceAccountJSON: serviceAccountJson15,
+							}
+						}
+						if aiGatewayRedisGCPAuthentication14 != nil {
+							cloudAuthentication14 = &shared.AIGatewayRedisCloudAuthentication{
+								AIGatewayRedisGCPAuthentication: aiGatewayRedisGCPAuthentication14,
+							}
+						}
+					}
 					redis14 = &shared.AIGatewayRedisCloudConfiguration{
-						CloudAuthentication: cloudAuthentication14,
 						Cluster:             cluster14,
 						ConnectTimeout:      connectTimeout14,
 						ConnectionIsProxied: connectionIsProxied14,
@@ -26418,6 +26417,7 @@ func (r *AIGatewayModelProviderResourceModel) ToSharedUpdateAIGatewayModelProvid
 						Ssl:                 ssl14,
 						SslVerify:           sslVerify14,
 						Username:            username29,
+						CloudAuthentication: cloudAuthentication14,
 					}
 				}
 				cache14 = &shared.Cache{
@@ -26595,116 +26595,6 @@ func (r *AIGatewayModelProviderResourceModel) ToSharedUpdateAIGatewayModelProvid
 			if r.Mistral.TokenVault.Cache != nil {
 				var redis15 *shared.AIGatewayRedisCloudConfiguration
 				if r.Mistral.TokenVault.Cache.Redis != nil {
-					var cloudAuthentication15 *shared.CloudAuthentication
-					if r.Mistral.TokenVault.Cache.Redis.CloudAuthentication != nil {
-						var aiGatewayRedisAWSAuthentication15 *shared.AIGatewayRedisAWSAuthentication
-						if r.Mistral.TokenVault.Cache.Redis.CloudAuthentication.Aws != nil {
-							accessKeyId17 := new(string)
-							if !r.Mistral.TokenVault.Cache.Redis.CloudAuthentication.Aws.AccessKeyID.IsUnknown() && !r.Mistral.TokenVault.Cache.Redis.CloudAuthentication.Aws.AccessKeyID.IsNull() {
-								*accessKeyId17 = r.Mistral.TokenVault.Cache.Redis.CloudAuthentication.Aws.AccessKeyID.ValueString()
-							} else {
-								accessKeyId17 = nil
-							}
-							assumeRoleArn17 := new(string)
-							if !r.Mistral.TokenVault.Cache.Redis.CloudAuthentication.Aws.AssumeRoleArn.IsUnknown() && !r.Mistral.TokenVault.Cache.Redis.CloudAuthentication.Aws.AssumeRoleArn.IsNull() {
-								*assumeRoleArn17 = r.Mistral.TokenVault.Cache.Redis.CloudAuthentication.Aws.AssumeRoleArn.ValueString()
-							} else {
-								assumeRoleArn17 = nil
-							}
-							cacheName15 := new(string)
-							if !r.Mistral.TokenVault.Cache.Redis.CloudAuthentication.Aws.CacheName.IsUnknown() && !r.Mistral.TokenVault.Cache.Redis.CloudAuthentication.Aws.CacheName.IsNull() {
-								*cacheName15 = r.Mistral.TokenVault.Cache.Redis.CloudAuthentication.Aws.CacheName.ValueString()
-							} else {
-								cacheName15 = nil
-							}
-							isServerless15 := new(bool)
-							if !r.Mistral.TokenVault.Cache.Redis.CloudAuthentication.Aws.IsServerless.IsUnknown() && !r.Mistral.TokenVault.Cache.Redis.CloudAuthentication.Aws.IsServerless.IsNull() {
-								*isServerless15 = r.Mistral.TokenVault.Cache.Redis.CloudAuthentication.Aws.IsServerless.ValueBool()
-							} else {
-								isServerless15 = nil
-							}
-							region16 := new(string)
-							if !r.Mistral.TokenVault.Cache.Redis.CloudAuthentication.Aws.Region.IsUnknown() && !r.Mistral.TokenVault.Cache.Redis.CloudAuthentication.Aws.Region.IsNull() {
-								*region16 = r.Mistral.TokenVault.Cache.Redis.CloudAuthentication.Aws.Region.ValueString()
-							} else {
-								region16 = nil
-							}
-							roleSessionName17 := new(string)
-							if !r.Mistral.TokenVault.Cache.Redis.CloudAuthentication.Aws.RoleSessionName.IsUnknown() && !r.Mistral.TokenVault.Cache.Redis.CloudAuthentication.Aws.RoleSessionName.IsNull() {
-								*roleSessionName17 = r.Mistral.TokenVault.Cache.Redis.CloudAuthentication.Aws.RoleSessionName.ValueString()
-							} else {
-								roleSessionName17 = nil
-							}
-							secretAccessKey17 := new(string)
-							if !r.Mistral.TokenVault.Cache.Redis.CloudAuthentication.Aws.SecretAccessKey.IsUnknown() && !r.Mistral.TokenVault.Cache.Redis.CloudAuthentication.Aws.SecretAccessKey.IsNull() {
-								*secretAccessKey17 = r.Mistral.TokenVault.Cache.Redis.CloudAuthentication.Aws.SecretAccessKey.ValueString()
-							} else {
-								secretAccessKey17 = nil
-							}
-							aiGatewayRedisAWSAuthentication15 = &shared.AIGatewayRedisAWSAuthentication{
-								AccessKeyID:     accessKeyId17,
-								AssumeRoleArn:   assumeRoleArn17,
-								CacheName:       cacheName15,
-								IsServerless:    isServerless15,
-								Region:          region16,
-								RoleSessionName: roleSessionName17,
-								SecretAccessKey: secretAccessKey17,
-							}
-						}
-						if aiGatewayRedisAWSAuthentication15 != nil {
-							cloudAuthentication15 = &shared.CloudAuthentication{
-								AIGatewayRedisAWSAuthentication: aiGatewayRedisAWSAuthentication15,
-							}
-						}
-						var aiGatewayRedisAzureAuthentication15 *shared.AIGatewayRedisAzureAuthentication
-						if r.Mistral.TokenVault.Cache.Redis.CloudAuthentication.Azure != nil {
-							clientId16 := new(string)
-							if !r.Mistral.TokenVault.Cache.Redis.CloudAuthentication.Azure.ClientID.IsUnknown() && !r.Mistral.TokenVault.Cache.Redis.CloudAuthentication.Azure.ClientID.IsNull() {
-								*clientId16 = r.Mistral.TokenVault.Cache.Redis.CloudAuthentication.Azure.ClientID.ValueString()
-							} else {
-								clientId16 = nil
-							}
-							clientSecret16 := new(string)
-							if !r.Mistral.TokenVault.Cache.Redis.CloudAuthentication.Azure.ClientSecret.IsUnknown() && !r.Mistral.TokenVault.Cache.Redis.CloudAuthentication.Azure.ClientSecret.IsNull() {
-								*clientSecret16 = r.Mistral.TokenVault.Cache.Redis.CloudAuthentication.Azure.ClientSecret.ValueString()
-							} else {
-								clientSecret16 = nil
-							}
-							tenantId16 := new(string)
-							if !r.Mistral.TokenVault.Cache.Redis.CloudAuthentication.Azure.TenantID.IsUnknown() && !r.Mistral.TokenVault.Cache.Redis.CloudAuthentication.Azure.TenantID.IsNull() {
-								*tenantId16 = r.Mistral.TokenVault.Cache.Redis.CloudAuthentication.Azure.TenantID.ValueString()
-							} else {
-								tenantId16 = nil
-							}
-							aiGatewayRedisAzureAuthentication15 = &shared.AIGatewayRedisAzureAuthentication{
-								ClientID:     clientId16,
-								ClientSecret: clientSecret16,
-								TenantID:     tenantId16,
-							}
-						}
-						if aiGatewayRedisAzureAuthentication15 != nil {
-							cloudAuthentication15 = &shared.CloudAuthentication{
-								AIGatewayRedisAzureAuthentication: aiGatewayRedisAzureAuthentication15,
-							}
-						}
-						var aiGatewayRedisGCPAuthentication15 *shared.AIGatewayRedisGCPAuthentication
-						if r.Mistral.TokenVault.Cache.Redis.CloudAuthentication.Gcp != nil {
-							serviceAccountJson16 := new(string)
-							if !r.Mistral.TokenVault.Cache.Redis.CloudAuthentication.Gcp.ServiceAccountJSON.IsUnknown() && !r.Mistral.TokenVault.Cache.Redis.CloudAuthentication.Gcp.ServiceAccountJSON.IsNull() {
-								*serviceAccountJson16 = r.Mistral.TokenVault.Cache.Redis.CloudAuthentication.Gcp.ServiceAccountJSON.ValueString()
-							} else {
-								serviceAccountJson16 = nil
-							}
-							aiGatewayRedisGCPAuthentication15 = &shared.AIGatewayRedisGCPAuthentication{
-								ServiceAccountJSON: serviceAccountJson16,
-							}
-						}
-						if aiGatewayRedisGCPAuthentication15 != nil {
-							cloudAuthentication15 = &shared.CloudAuthentication{
-								AIGatewayRedisGCPAuthentication: aiGatewayRedisGCPAuthentication15,
-							}
-						}
-					}
 					var cluster15 *shared.Cluster
 					if r.Mistral.TokenVault.Cache.Redis.Cluster != nil {
 						maxRedirections15 := new(int64)
@@ -26887,8 +26777,117 @@ func (r *AIGatewayModelProviderResourceModel) ToSharedUpdateAIGatewayModelProvid
 					} else {
 						username31 = nil
 					}
+					var cloudAuthentication15 *shared.AIGatewayRedisCloudAuthentication
+					if r.Mistral.TokenVault.Cache.Redis.CloudAuthentication != nil {
+						var aiGatewayRedisAWSAuthentication15 *shared.AIGatewayRedisAWSAuthentication
+						if r.Mistral.TokenVault.Cache.Redis.CloudAuthentication.Aws != nil {
+							accessKeyId17 := new(string)
+							if !r.Mistral.TokenVault.Cache.Redis.CloudAuthentication.Aws.AccessKeyID.IsUnknown() && !r.Mistral.TokenVault.Cache.Redis.CloudAuthentication.Aws.AccessKeyID.IsNull() {
+								*accessKeyId17 = r.Mistral.TokenVault.Cache.Redis.CloudAuthentication.Aws.AccessKeyID.ValueString()
+							} else {
+								accessKeyId17 = nil
+							}
+							assumeRoleArn17 := new(string)
+							if !r.Mistral.TokenVault.Cache.Redis.CloudAuthentication.Aws.AssumeRoleArn.IsUnknown() && !r.Mistral.TokenVault.Cache.Redis.CloudAuthentication.Aws.AssumeRoleArn.IsNull() {
+								*assumeRoleArn17 = r.Mistral.TokenVault.Cache.Redis.CloudAuthentication.Aws.AssumeRoleArn.ValueString()
+							} else {
+								assumeRoleArn17 = nil
+							}
+							cacheName15 := new(string)
+							if !r.Mistral.TokenVault.Cache.Redis.CloudAuthentication.Aws.CacheName.IsUnknown() && !r.Mistral.TokenVault.Cache.Redis.CloudAuthentication.Aws.CacheName.IsNull() {
+								*cacheName15 = r.Mistral.TokenVault.Cache.Redis.CloudAuthentication.Aws.CacheName.ValueString()
+							} else {
+								cacheName15 = nil
+							}
+							isServerless15 := new(bool)
+							if !r.Mistral.TokenVault.Cache.Redis.CloudAuthentication.Aws.IsServerless.IsUnknown() && !r.Mistral.TokenVault.Cache.Redis.CloudAuthentication.Aws.IsServerless.IsNull() {
+								*isServerless15 = r.Mistral.TokenVault.Cache.Redis.CloudAuthentication.Aws.IsServerless.ValueBool()
+							} else {
+								isServerless15 = nil
+							}
+							region16 := new(string)
+							if !r.Mistral.TokenVault.Cache.Redis.CloudAuthentication.Aws.Region.IsUnknown() && !r.Mistral.TokenVault.Cache.Redis.CloudAuthentication.Aws.Region.IsNull() {
+								*region16 = r.Mistral.TokenVault.Cache.Redis.CloudAuthentication.Aws.Region.ValueString()
+							} else {
+								region16 = nil
+							}
+							roleSessionName17 := new(string)
+							if !r.Mistral.TokenVault.Cache.Redis.CloudAuthentication.Aws.RoleSessionName.IsUnknown() && !r.Mistral.TokenVault.Cache.Redis.CloudAuthentication.Aws.RoleSessionName.IsNull() {
+								*roleSessionName17 = r.Mistral.TokenVault.Cache.Redis.CloudAuthentication.Aws.RoleSessionName.ValueString()
+							} else {
+								roleSessionName17 = nil
+							}
+							secretAccessKey17 := new(string)
+							if !r.Mistral.TokenVault.Cache.Redis.CloudAuthentication.Aws.SecretAccessKey.IsUnknown() && !r.Mistral.TokenVault.Cache.Redis.CloudAuthentication.Aws.SecretAccessKey.IsNull() {
+								*secretAccessKey17 = r.Mistral.TokenVault.Cache.Redis.CloudAuthentication.Aws.SecretAccessKey.ValueString()
+							} else {
+								secretAccessKey17 = nil
+							}
+							aiGatewayRedisAWSAuthentication15 = &shared.AIGatewayRedisAWSAuthentication{
+								AccessKeyID:     accessKeyId17,
+								AssumeRoleArn:   assumeRoleArn17,
+								CacheName:       cacheName15,
+								IsServerless:    isServerless15,
+								Region:          region16,
+								RoleSessionName: roleSessionName17,
+								SecretAccessKey: secretAccessKey17,
+							}
+						}
+						if aiGatewayRedisAWSAuthentication15 != nil {
+							cloudAuthentication15 = &shared.AIGatewayRedisCloudAuthentication{
+								AIGatewayRedisAWSAuthentication: aiGatewayRedisAWSAuthentication15,
+							}
+						}
+						var aiGatewayRedisAzureAuthentication15 *shared.AIGatewayRedisAzureAuthentication
+						if r.Mistral.TokenVault.Cache.Redis.CloudAuthentication.Azure != nil {
+							clientId16 := new(string)
+							if !r.Mistral.TokenVault.Cache.Redis.CloudAuthentication.Azure.ClientID.IsUnknown() && !r.Mistral.TokenVault.Cache.Redis.CloudAuthentication.Azure.ClientID.IsNull() {
+								*clientId16 = r.Mistral.TokenVault.Cache.Redis.CloudAuthentication.Azure.ClientID.ValueString()
+							} else {
+								clientId16 = nil
+							}
+							clientSecret16 := new(string)
+							if !r.Mistral.TokenVault.Cache.Redis.CloudAuthentication.Azure.ClientSecret.IsUnknown() && !r.Mistral.TokenVault.Cache.Redis.CloudAuthentication.Azure.ClientSecret.IsNull() {
+								*clientSecret16 = r.Mistral.TokenVault.Cache.Redis.CloudAuthentication.Azure.ClientSecret.ValueString()
+							} else {
+								clientSecret16 = nil
+							}
+							tenantId16 := new(string)
+							if !r.Mistral.TokenVault.Cache.Redis.CloudAuthentication.Azure.TenantID.IsUnknown() && !r.Mistral.TokenVault.Cache.Redis.CloudAuthentication.Azure.TenantID.IsNull() {
+								*tenantId16 = r.Mistral.TokenVault.Cache.Redis.CloudAuthentication.Azure.TenantID.ValueString()
+							} else {
+								tenantId16 = nil
+							}
+							aiGatewayRedisAzureAuthentication15 = &shared.AIGatewayRedisAzureAuthentication{
+								ClientID:     clientId16,
+								ClientSecret: clientSecret16,
+								TenantID:     tenantId16,
+							}
+						}
+						if aiGatewayRedisAzureAuthentication15 != nil {
+							cloudAuthentication15 = &shared.AIGatewayRedisCloudAuthentication{
+								AIGatewayRedisAzureAuthentication: aiGatewayRedisAzureAuthentication15,
+							}
+						}
+						var aiGatewayRedisGCPAuthentication15 *shared.AIGatewayRedisGCPAuthentication
+						if r.Mistral.TokenVault.Cache.Redis.CloudAuthentication.Gcp != nil {
+							serviceAccountJson16 := new(string)
+							if !r.Mistral.TokenVault.Cache.Redis.CloudAuthentication.Gcp.ServiceAccountJSON.IsUnknown() && !r.Mistral.TokenVault.Cache.Redis.CloudAuthentication.Gcp.ServiceAccountJSON.IsNull() {
+								*serviceAccountJson16 = r.Mistral.TokenVault.Cache.Redis.CloudAuthentication.Gcp.ServiceAccountJSON.ValueString()
+							} else {
+								serviceAccountJson16 = nil
+							}
+							aiGatewayRedisGCPAuthentication15 = &shared.AIGatewayRedisGCPAuthentication{
+								ServiceAccountJSON: serviceAccountJson16,
+							}
+						}
+						if aiGatewayRedisGCPAuthentication15 != nil {
+							cloudAuthentication15 = &shared.AIGatewayRedisCloudAuthentication{
+								AIGatewayRedisGCPAuthentication: aiGatewayRedisGCPAuthentication15,
+							}
+						}
+					}
 					redis15 = &shared.AIGatewayRedisCloudConfiguration{
-						CloudAuthentication: cloudAuthentication15,
 						Cluster:             cluster15,
 						ConnectTimeout:      connectTimeout15,
 						ConnectionIsProxied: connectionIsProxied15,
@@ -26904,6 +26903,7 @@ func (r *AIGatewayModelProviderResourceModel) ToSharedUpdateAIGatewayModelProvid
 						Ssl:                 ssl15,
 						SslVerify:           sslVerify15,
 						Username:            username31,
+						CloudAuthentication: cloudAuthentication15,
 					}
 				}
 				cache15 = &shared.Cache{
@@ -27081,116 +27081,6 @@ func (r *AIGatewayModelProviderResourceModel) ToSharedUpdateAIGatewayModelProvid
 			if r.Ollama.TokenVault.Cache != nil {
 				var redis16 *shared.AIGatewayRedisCloudConfiguration
 				if r.Ollama.TokenVault.Cache.Redis != nil {
-					var cloudAuthentication16 *shared.CloudAuthentication
-					if r.Ollama.TokenVault.Cache.Redis.CloudAuthentication != nil {
-						var aiGatewayRedisAWSAuthentication16 *shared.AIGatewayRedisAWSAuthentication
-						if r.Ollama.TokenVault.Cache.Redis.CloudAuthentication.Aws != nil {
-							accessKeyId18 := new(string)
-							if !r.Ollama.TokenVault.Cache.Redis.CloudAuthentication.Aws.AccessKeyID.IsUnknown() && !r.Ollama.TokenVault.Cache.Redis.CloudAuthentication.Aws.AccessKeyID.IsNull() {
-								*accessKeyId18 = r.Ollama.TokenVault.Cache.Redis.CloudAuthentication.Aws.AccessKeyID.ValueString()
-							} else {
-								accessKeyId18 = nil
-							}
-							assumeRoleArn18 := new(string)
-							if !r.Ollama.TokenVault.Cache.Redis.CloudAuthentication.Aws.AssumeRoleArn.IsUnknown() && !r.Ollama.TokenVault.Cache.Redis.CloudAuthentication.Aws.AssumeRoleArn.IsNull() {
-								*assumeRoleArn18 = r.Ollama.TokenVault.Cache.Redis.CloudAuthentication.Aws.AssumeRoleArn.ValueString()
-							} else {
-								assumeRoleArn18 = nil
-							}
-							cacheName16 := new(string)
-							if !r.Ollama.TokenVault.Cache.Redis.CloudAuthentication.Aws.CacheName.IsUnknown() && !r.Ollama.TokenVault.Cache.Redis.CloudAuthentication.Aws.CacheName.IsNull() {
-								*cacheName16 = r.Ollama.TokenVault.Cache.Redis.CloudAuthentication.Aws.CacheName.ValueString()
-							} else {
-								cacheName16 = nil
-							}
-							isServerless16 := new(bool)
-							if !r.Ollama.TokenVault.Cache.Redis.CloudAuthentication.Aws.IsServerless.IsUnknown() && !r.Ollama.TokenVault.Cache.Redis.CloudAuthentication.Aws.IsServerless.IsNull() {
-								*isServerless16 = r.Ollama.TokenVault.Cache.Redis.CloudAuthentication.Aws.IsServerless.ValueBool()
-							} else {
-								isServerless16 = nil
-							}
-							region17 := new(string)
-							if !r.Ollama.TokenVault.Cache.Redis.CloudAuthentication.Aws.Region.IsUnknown() && !r.Ollama.TokenVault.Cache.Redis.CloudAuthentication.Aws.Region.IsNull() {
-								*region17 = r.Ollama.TokenVault.Cache.Redis.CloudAuthentication.Aws.Region.ValueString()
-							} else {
-								region17 = nil
-							}
-							roleSessionName18 := new(string)
-							if !r.Ollama.TokenVault.Cache.Redis.CloudAuthentication.Aws.RoleSessionName.IsUnknown() && !r.Ollama.TokenVault.Cache.Redis.CloudAuthentication.Aws.RoleSessionName.IsNull() {
-								*roleSessionName18 = r.Ollama.TokenVault.Cache.Redis.CloudAuthentication.Aws.RoleSessionName.ValueString()
-							} else {
-								roleSessionName18 = nil
-							}
-							secretAccessKey18 := new(string)
-							if !r.Ollama.TokenVault.Cache.Redis.CloudAuthentication.Aws.SecretAccessKey.IsUnknown() && !r.Ollama.TokenVault.Cache.Redis.CloudAuthentication.Aws.SecretAccessKey.IsNull() {
-								*secretAccessKey18 = r.Ollama.TokenVault.Cache.Redis.CloudAuthentication.Aws.SecretAccessKey.ValueString()
-							} else {
-								secretAccessKey18 = nil
-							}
-							aiGatewayRedisAWSAuthentication16 = &shared.AIGatewayRedisAWSAuthentication{
-								AccessKeyID:     accessKeyId18,
-								AssumeRoleArn:   assumeRoleArn18,
-								CacheName:       cacheName16,
-								IsServerless:    isServerless16,
-								Region:          region17,
-								RoleSessionName: roleSessionName18,
-								SecretAccessKey: secretAccessKey18,
-							}
-						}
-						if aiGatewayRedisAWSAuthentication16 != nil {
-							cloudAuthentication16 = &shared.CloudAuthentication{
-								AIGatewayRedisAWSAuthentication: aiGatewayRedisAWSAuthentication16,
-							}
-						}
-						var aiGatewayRedisAzureAuthentication16 *shared.AIGatewayRedisAzureAuthentication
-						if r.Ollama.TokenVault.Cache.Redis.CloudAuthentication.Azure != nil {
-							clientId17 := new(string)
-							if !r.Ollama.TokenVault.Cache.Redis.CloudAuthentication.Azure.ClientID.IsUnknown() && !r.Ollama.TokenVault.Cache.Redis.CloudAuthentication.Azure.ClientID.IsNull() {
-								*clientId17 = r.Ollama.TokenVault.Cache.Redis.CloudAuthentication.Azure.ClientID.ValueString()
-							} else {
-								clientId17 = nil
-							}
-							clientSecret17 := new(string)
-							if !r.Ollama.TokenVault.Cache.Redis.CloudAuthentication.Azure.ClientSecret.IsUnknown() && !r.Ollama.TokenVault.Cache.Redis.CloudAuthentication.Azure.ClientSecret.IsNull() {
-								*clientSecret17 = r.Ollama.TokenVault.Cache.Redis.CloudAuthentication.Azure.ClientSecret.ValueString()
-							} else {
-								clientSecret17 = nil
-							}
-							tenantId17 := new(string)
-							if !r.Ollama.TokenVault.Cache.Redis.CloudAuthentication.Azure.TenantID.IsUnknown() && !r.Ollama.TokenVault.Cache.Redis.CloudAuthentication.Azure.TenantID.IsNull() {
-								*tenantId17 = r.Ollama.TokenVault.Cache.Redis.CloudAuthentication.Azure.TenantID.ValueString()
-							} else {
-								tenantId17 = nil
-							}
-							aiGatewayRedisAzureAuthentication16 = &shared.AIGatewayRedisAzureAuthentication{
-								ClientID:     clientId17,
-								ClientSecret: clientSecret17,
-								TenantID:     tenantId17,
-							}
-						}
-						if aiGatewayRedisAzureAuthentication16 != nil {
-							cloudAuthentication16 = &shared.CloudAuthentication{
-								AIGatewayRedisAzureAuthentication: aiGatewayRedisAzureAuthentication16,
-							}
-						}
-						var aiGatewayRedisGCPAuthentication16 *shared.AIGatewayRedisGCPAuthentication
-						if r.Ollama.TokenVault.Cache.Redis.CloudAuthentication.Gcp != nil {
-							serviceAccountJson17 := new(string)
-							if !r.Ollama.TokenVault.Cache.Redis.CloudAuthentication.Gcp.ServiceAccountJSON.IsUnknown() && !r.Ollama.TokenVault.Cache.Redis.CloudAuthentication.Gcp.ServiceAccountJSON.IsNull() {
-								*serviceAccountJson17 = r.Ollama.TokenVault.Cache.Redis.CloudAuthentication.Gcp.ServiceAccountJSON.ValueString()
-							} else {
-								serviceAccountJson17 = nil
-							}
-							aiGatewayRedisGCPAuthentication16 = &shared.AIGatewayRedisGCPAuthentication{
-								ServiceAccountJSON: serviceAccountJson17,
-							}
-						}
-						if aiGatewayRedisGCPAuthentication16 != nil {
-							cloudAuthentication16 = &shared.CloudAuthentication{
-								AIGatewayRedisGCPAuthentication: aiGatewayRedisGCPAuthentication16,
-							}
-						}
-					}
 					var cluster16 *shared.Cluster
 					if r.Ollama.TokenVault.Cache.Redis.Cluster != nil {
 						maxRedirections16 := new(int64)
@@ -27373,8 +27263,117 @@ func (r *AIGatewayModelProviderResourceModel) ToSharedUpdateAIGatewayModelProvid
 					} else {
 						username33 = nil
 					}
+					var cloudAuthentication16 *shared.AIGatewayRedisCloudAuthentication
+					if r.Ollama.TokenVault.Cache.Redis.CloudAuthentication != nil {
+						var aiGatewayRedisAWSAuthentication16 *shared.AIGatewayRedisAWSAuthentication
+						if r.Ollama.TokenVault.Cache.Redis.CloudAuthentication.Aws != nil {
+							accessKeyId18 := new(string)
+							if !r.Ollama.TokenVault.Cache.Redis.CloudAuthentication.Aws.AccessKeyID.IsUnknown() && !r.Ollama.TokenVault.Cache.Redis.CloudAuthentication.Aws.AccessKeyID.IsNull() {
+								*accessKeyId18 = r.Ollama.TokenVault.Cache.Redis.CloudAuthentication.Aws.AccessKeyID.ValueString()
+							} else {
+								accessKeyId18 = nil
+							}
+							assumeRoleArn18 := new(string)
+							if !r.Ollama.TokenVault.Cache.Redis.CloudAuthentication.Aws.AssumeRoleArn.IsUnknown() && !r.Ollama.TokenVault.Cache.Redis.CloudAuthentication.Aws.AssumeRoleArn.IsNull() {
+								*assumeRoleArn18 = r.Ollama.TokenVault.Cache.Redis.CloudAuthentication.Aws.AssumeRoleArn.ValueString()
+							} else {
+								assumeRoleArn18 = nil
+							}
+							cacheName16 := new(string)
+							if !r.Ollama.TokenVault.Cache.Redis.CloudAuthentication.Aws.CacheName.IsUnknown() && !r.Ollama.TokenVault.Cache.Redis.CloudAuthentication.Aws.CacheName.IsNull() {
+								*cacheName16 = r.Ollama.TokenVault.Cache.Redis.CloudAuthentication.Aws.CacheName.ValueString()
+							} else {
+								cacheName16 = nil
+							}
+							isServerless16 := new(bool)
+							if !r.Ollama.TokenVault.Cache.Redis.CloudAuthentication.Aws.IsServerless.IsUnknown() && !r.Ollama.TokenVault.Cache.Redis.CloudAuthentication.Aws.IsServerless.IsNull() {
+								*isServerless16 = r.Ollama.TokenVault.Cache.Redis.CloudAuthentication.Aws.IsServerless.ValueBool()
+							} else {
+								isServerless16 = nil
+							}
+							region17 := new(string)
+							if !r.Ollama.TokenVault.Cache.Redis.CloudAuthentication.Aws.Region.IsUnknown() && !r.Ollama.TokenVault.Cache.Redis.CloudAuthentication.Aws.Region.IsNull() {
+								*region17 = r.Ollama.TokenVault.Cache.Redis.CloudAuthentication.Aws.Region.ValueString()
+							} else {
+								region17 = nil
+							}
+							roleSessionName18 := new(string)
+							if !r.Ollama.TokenVault.Cache.Redis.CloudAuthentication.Aws.RoleSessionName.IsUnknown() && !r.Ollama.TokenVault.Cache.Redis.CloudAuthentication.Aws.RoleSessionName.IsNull() {
+								*roleSessionName18 = r.Ollama.TokenVault.Cache.Redis.CloudAuthentication.Aws.RoleSessionName.ValueString()
+							} else {
+								roleSessionName18 = nil
+							}
+							secretAccessKey18 := new(string)
+							if !r.Ollama.TokenVault.Cache.Redis.CloudAuthentication.Aws.SecretAccessKey.IsUnknown() && !r.Ollama.TokenVault.Cache.Redis.CloudAuthentication.Aws.SecretAccessKey.IsNull() {
+								*secretAccessKey18 = r.Ollama.TokenVault.Cache.Redis.CloudAuthentication.Aws.SecretAccessKey.ValueString()
+							} else {
+								secretAccessKey18 = nil
+							}
+							aiGatewayRedisAWSAuthentication16 = &shared.AIGatewayRedisAWSAuthentication{
+								AccessKeyID:     accessKeyId18,
+								AssumeRoleArn:   assumeRoleArn18,
+								CacheName:       cacheName16,
+								IsServerless:    isServerless16,
+								Region:          region17,
+								RoleSessionName: roleSessionName18,
+								SecretAccessKey: secretAccessKey18,
+							}
+						}
+						if aiGatewayRedisAWSAuthentication16 != nil {
+							cloudAuthentication16 = &shared.AIGatewayRedisCloudAuthentication{
+								AIGatewayRedisAWSAuthentication: aiGatewayRedisAWSAuthentication16,
+							}
+						}
+						var aiGatewayRedisAzureAuthentication16 *shared.AIGatewayRedisAzureAuthentication
+						if r.Ollama.TokenVault.Cache.Redis.CloudAuthentication.Azure != nil {
+							clientId17 := new(string)
+							if !r.Ollama.TokenVault.Cache.Redis.CloudAuthentication.Azure.ClientID.IsUnknown() && !r.Ollama.TokenVault.Cache.Redis.CloudAuthentication.Azure.ClientID.IsNull() {
+								*clientId17 = r.Ollama.TokenVault.Cache.Redis.CloudAuthentication.Azure.ClientID.ValueString()
+							} else {
+								clientId17 = nil
+							}
+							clientSecret17 := new(string)
+							if !r.Ollama.TokenVault.Cache.Redis.CloudAuthentication.Azure.ClientSecret.IsUnknown() && !r.Ollama.TokenVault.Cache.Redis.CloudAuthentication.Azure.ClientSecret.IsNull() {
+								*clientSecret17 = r.Ollama.TokenVault.Cache.Redis.CloudAuthentication.Azure.ClientSecret.ValueString()
+							} else {
+								clientSecret17 = nil
+							}
+							tenantId17 := new(string)
+							if !r.Ollama.TokenVault.Cache.Redis.CloudAuthentication.Azure.TenantID.IsUnknown() && !r.Ollama.TokenVault.Cache.Redis.CloudAuthentication.Azure.TenantID.IsNull() {
+								*tenantId17 = r.Ollama.TokenVault.Cache.Redis.CloudAuthentication.Azure.TenantID.ValueString()
+							} else {
+								tenantId17 = nil
+							}
+							aiGatewayRedisAzureAuthentication16 = &shared.AIGatewayRedisAzureAuthentication{
+								ClientID:     clientId17,
+								ClientSecret: clientSecret17,
+								TenantID:     tenantId17,
+							}
+						}
+						if aiGatewayRedisAzureAuthentication16 != nil {
+							cloudAuthentication16 = &shared.AIGatewayRedisCloudAuthentication{
+								AIGatewayRedisAzureAuthentication: aiGatewayRedisAzureAuthentication16,
+							}
+						}
+						var aiGatewayRedisGCPAuthentication16 *shared.AIGatewayRedisGCPAuthentication
+						if r.Ollama.TokenVault.Cache.Redis.CloudAuthentication.Gcp != nil {
+							serviceAccountJson17 := new(string)
+							if !r.Ollama.TokenVault.Cache.Redis.CloudAuthentication.Gcp.ServiceAccountJSON.IsUnknown() && !r.Ollama.TokenVault.Cache.Redis.CloudAuthentication.Gcp.ServiceAccountJSON.IsNull() {
+								*serviceAccountJson17 = r.Ollama.TokenVault.Cache.Redis.CloudAuthentication.Gcp.ServiceAccountJSON.ValueString()
+							} else {
+								serviceAccountJson17 = nil
+							}
+							aiGatewayRedisGCPAuthentication16 = &shared.AIGatewayRedisGCPAuthentication{
+								ServiceAccountJSON: serviceAccountJson17,
+							}
+						}
+						if aiGatewayRedisGCPAuthentication16 != nil {
+							cloudAuthentication16 = &shared.AIGatewayRedisCloudAuthentication{
+								AIGatewayRedisGCPAuthentication: aiGatewayRedisGCPAuthentication16,
+							}
+						}
+					}
 					redis16 = &shared.AIGatewayRedisCloudConfiguration{
-						CloudAuthentication: cloudAuthentication16,
 						Cluster:             cluster16,
 						ConnectTimeout:      connectTimeout16,
 						ConnectionIsProxied: connectionIsProxied16,
@@ -27390,6 +27389,7 @@ func (r *AIGatewayModelProviderResourceModel) ToSharedUpdateAIGatewayModelProvid
 						Ssl:                 ssl16,
 						SslVerify:           sslVerify16,
 						Username:            username33,
+						CloudAuthentication: cloudAuthentication16,
 					}
 				}
 				cache16 = &shared.Cache{
@@ -27567,116 +27567,6 @@ func (r *AIGatewayModelProviderResourceModel) ToSharedUpdateAIGatewayModelProvid
 			if r.Openai.TokenVault.Cache != nil {
 				var redis17 *shared.AIGatewayRedisCloudConfiguration
 				if r.Openai.TokenVault.Cache.Redis != nil {
-					var cloudAuthentication17 *shared.CloudAuthentication
-					if r.Openai.TokenVault.Cache.Redis.CloudAuthentication != nil {
-						var aiGatewayRedisAWSAuthentication17 *shared.AIGatewayRedisAWSAuthentication
-						if r.Openai.TokenVault.Cache.Redis.CloudAuthentication.Aws != nil {
-							accessKeyId19 := new(string)
-							if !r.Openai.TokenVault.Cache.Redis.CloudAuthentication.Aws.AccessKeyID.IsUnknown() && !r.Openai.TokenVault.Cache.Redis.CloudAuthentication.Aws.AccessKeyID.IsNull() {
-								*accessKeyId19 = r.Openai.TokenVault.Cache.Redis.CloudAuthentication.Aws.AccessKeyID.ValueString()
-							} else {
-								accessKeyId19 = nil
-							}
-							assumeRoleArn19 := new(string)
-							if !r.Openai.TokenVault.Cache.Redis.CloudAuthentication.Aws.AssumeRoleArn.IsUnknown() && !r.Openai.TokenVault.Cache.Redis.CloudAuthentication.Aws.AssumeRoleArn.IsNull() {
-								*assumeRoleArn19 = r.Openai.TokenVault.Cache.Redis.CloudAuthentication.Aws.AssumeRoleArn.ValueString()
-							} else {
-								assumeRoleArn19 = nil
-							}
-							cacheName17 := new(string)
-							if !r.Openai.TokenVault.Cache.Redis.CloudAuthentication.Aws.CacheName.IsUnknown() && !r.Openai.TokenVault.Cache.Redis.CloudAuthentication.Aws.CacheName.IsNull() {
-								*cacheName17 = r.Openai.TokenVault.Cache.Redis.CloudAuthentication.Aws.CacheName.ValueString()
-							} else {
-								cacheName17 = nil
-							}
-							isServerless17 := new(bool)
-							if !r.Openai.TokenVault.Cache.Redis.CloudAuthentication.Aws.IsServerless.IsUnknown() && !r.Openai.TokenVault.Cache.Redis.CloudAuthentication.Aws.IsServerless.IsNull() {
-								*isServerless17 = r.Openai.TokenVault.Cache.Redis.CloudAuthentication.Aws.IsServerless.ValueBool()
-							} else {
-								isServerless17 = nil
-							}
-							region18 := new(string)
-							if !r.Openai.TokenVault.Cache.Redis.CloudAuthentication.Aws.Region.IsUnknown() && !r.Openai.TokenVault.Cache.Redis.CloudAuthentication.Aws.Region.IsNull() {
-								*region18 = r.Openai.TokenVault.Cache.Redis.CloudAuthentication.Aws.Region.ValueString()
-							} else {
-								region18 = nil
-							}
-							roleSessionName19 := new(string)
-							if !r.Openai.TokenVault.Cache.Redis.CloudAuthentication.Aws.RoleSessionName.IsUnknown() && !r.Openai.TokenVault.Cache.Redis.CloudAuthentication.Aws.RoleSessionName.IsNull() {
-								*roleSessionName19 = r.Openai.TokenVault.Cache.Redis.CloudAuthentication.Aws.RoleSessionName.ValueString()
-							} else {
-								roleSessionName19 = nil
-							}
-							secretAccessKey19 := new(string)
-							if !r.Openai.TokenVault.Cache.Redis.CloudAuthentication.Aws.SecretAccessKey.IsUnknown() && !r.Openai.TokenVault.Cache.Redis.CloudAuthentication.Aws.SecretAccessKey.IsNull() {
-								*secretAccessKey19 = r.Openai.TokenVault.Cache.Redis.CloudAuthentication.Aws.SecretAccessKey.ValueString()
-							} else {
-								secretAccessKey19 = nil
-							}
-							aiGatewayRedisAWSAuthentication17 = &shared.AIGatewayRedisAWSAuthentication{
-								AccessKeyID:     accessKeyId19,
-								AssumeRoleArn:   assumeRoleArn19,
-								CacheName:       cacheName17,
-								IsServerless:    isServerless17,
-								Region:          region18,
-								RoleSessionName: roleSessionName19,
-								SecretAccessKey: secretAccessKey19,
-							}
-						}
-						if aiGatewayRedisAWSAuthentication17 != nil {
-							cloudAuthentication17 = &shared.CloudAuthentication{
-								AIGatewayRedisAWSAuthentication: aiGatewayRedisAWSAuthentication17,
-							}
-						}
-						var aiGatewayRedisAzureAuthentication17 *shared.AIGatewayRedisAzureAuthentication
-						if r.Openai.TokenVault.Cache.Redis.CloudAuthentication.Azure != nil {
-							clientId18 := new(string)
-							if !r.Openai.TokenVault.Cache.Redis.CloudAuthentication.Azure.ClientID.IsUnknown() && !r.Openai.TokenVault.Cache.Redis.CloudAuthentication.Azure.ClientID.IsNull() {
-								*clientId18 = r.Openai.TokenVault.Cache.Redis.CloudAuthentication.Azure.ClientID.ValueString()
-							} else {
-								clientId18 = nil
-							}
-							clientSecret18 := new(string)
-							if !r.Openai.TokenVault.Cache.Redis.CloudAuthentication.Azure.ClientSecret.IsUnknown() && !r.Openai.TokenVault.Cache.Redis.CloudAuthentication.Azure.ClientSecret.IsNull() {
-								*clientSecret18 = r.Openai.TokenVault.Cache.Redis.CloudAuthentication.Azure.ClientSecret.ValueString()
-							} else {
-								clientSecret18 = nil
-							}
-							tenantId18 := new(string)
-							if !r.Openai.TokenVault.Cache.Redis.CloudAuthentication.Azure.TenantID.IsUnknown() && !r.Openai.TokenVault.Cache.Redis.CloudAuthentication.Azure.TenantID.IsNull() {
-								*tenantId18 = r.Openai.TokenVault.Cache.Redis.CloudAuthentication.Azure.TenantID.ValueString()
-							} else {
-								tenantId18 = nil
-							}
-							aiGatewayRedisAzureAuthentication17 = &shared.AIGatewayRedisAzureAuthentication{
-								ClientID:     clientId18,
-								ClientSecret: clientSecret18,
-								TenantID:     tenantId18,
-							}
-						}
-						if aiGatewayRedisAzureAuthentication17 != nil {
-							cloudAuthentication17 = &shared.CloudAuthentication{
-								AIGatewayRedisAzureAuthentication: aiGatewayRedisAzureAuthentication17,
-							}
-						}
-						var aiGatewayRedisGCPAuthentication17 *shared.AIGatewayRedisGCPAuthentication
-						if r.Openai.TokenVault.Cache.Redis.CloudAuthentication.Gcp != nil {
-							serviceAccountJson18 := new(string)
-							if !r.Openai.TokenVault.Cache.Redis.CloudAuthentication.Gcp.ServiceAccountJSON.IsUnknown() && !r.Openai.TokenVault.Cache.Redis.CloudAuthentication.Gcp.ServiceAccountJSON.IsNull() {
-								*serviceAccountJson18 = r.Openai.TokenVault.Cache.Redis.CloudAuthentication.Gcp.ServiceAccountJSON.ValueString()
-							} else {
-								serviceAccountJson18 = nil
-							}
-							aiGatewayRedisGCPAuthentication17 = &shared.AIGatewayRedisGCPAuthentication{
-								ServiceAccountJSON: serviceAccountJson18,
-							}
-						}
-						if aiGatewayRedisGCPAuthentication17 != nil {
-							cloudAuthentication17 = &shared.CloudAuthentication{
-								AIGatewayRedisGCPAuthentication: aiGatewayRedisGCPAuthentication17,
-							}
-						}
-					}
 					var cluster17 *shared.Cluster
 					if r.Openai.TokenVault.Cache.Redis.Cluster != nil {
 						maxRedirections17 := new(int64)
@@ -27859,8 +27749,117 @@ func (r *AIGatewayModelProviderResourceModel) ToSharedUpdateAIGatewayModelProvid
 					} else {
 						username35 = nil
 					}
+					var cloudAuthentication17 *shared.AIGatewayRedisCloudAuthentication
+					if r.Openai.TokenVault.Cache.Redis.CloudAuthentication != nil {
+						var aiGatewayRedisAWSAuthentication17 *shared.AIGatewayRedisAWSAuthentication
+						if r.Openai.TokenVault.Cache.Redis.CloudAuthentication.Aws != nil {
+							accessKeyId19 := new(string)
+							if !r.Openai.TokenVault.Cache.Redis.CloudAuthentication.Aws.AccessKeyID.IsUnknown() && !r.Openai.TokenVault.Cache.Redis.CloudAuthentication.Aws.AccessKeyID.IsNull() {
+								*accessKeyId19 = r.Openai.TokenVault.Cache.Redis.CloudAuthentication.Aws.AccessKeyID.ValueString()
+							} else {
+								accessKeyId19 = nil
+							}
+							assumeRoleArn19 := new(string)
+							if !r.Openai.TokenVault.Cache.Redis.CloudAuthentication.Aws.AssumeRoleArn.IsUnknown() && !r.Openai.TokenVault.Cache.Redis.CloudAuthentication.Aws.AssumeRoleArn.IsNull() {
+								*assumeRoleArn19 = r.Openai.TokenVault.Cache.Redis.CloudAuthentication.Aws.AssumeRoleArn.ValueString()
+							} else {
+								assumeRoleArn19 = nil
+							}
+							cacheName17 := new(string)
+							if !r.Openai.TokenVault.Cache.Redis.CloudAuthentication.Aws.CacheName.IsUnknown() && !r.Openai.TokenVault.Cache.Redis.CloudAuthentication.Aws.CacheName.IsNull() {
+								*cacheName17 = r.Openai.TokenVault.Cache.Redis.CloudAuthentication.Aws.CacheName.ValueString()
+							} else {
+								cacheName17 = nil
+							}
+							isServerless17 := new(bool)
+							if !r.Openai.TokenVault.Cache.Redis.CloudAuthentication.Aws.IsServerless.IsUnknown() && !r.Openai.TokenVault.Cache.Redis.CloudAuthentication.Aws.IsServerless.IsNull() {
+								*isServerless17 = r.Openai.TokenVault.Cache.Redis.CloudAuthentication.Aws.IsServerless.ValueBool()
+							} else {
+								isServerless17 = nil
+							}
+							region18 := new(string)
+							if !r.Openai.TokenVault.Cache.Redis.CloudAuthentication.Aws.Region.IsUnknown() && !r.Openai.TokenVault.Cache.Redis.CloudAuthentication.Aws.Region.IsNull() {
+								*region18 = r.Openai.TokenVault.Cache.Redis.CloudAuthentication.Aws.Region.ValueString()
+							} else {
+								region18 = nil
+							}
+							roleSessionName19 := new(string)
+							if !r.Openai.TokenVault.Cache.Redis.CloudAuthentication.Aws.RoleSessionName.IsUnknown() && !r.Openai.TokenVault.Cache.Redis.CloudAuthentication.Aws.RoleSessionName.IsNull() {
+								*roleSessionName19 = r.Openai.TokenVault.Cache.Redis.CloudAuthentication.Aws.RoleSessionName.ValueString()
+							} else {
+								roleSessionName19 = nil
+							}
+							secretAccessKey19 := new(string)
+							if !r.Openai.TokenVault.Cache.Redis.CloudAuthentication.Aws.SecretAccessKey.IsUnknown() && !r.Openai.TokenVault.Cache.Redis.CloudAuthentication.Aws.SecretAccessKey.IsNull() {
+								*secretAccessKey19 = r.Openai.TokenVault.Cache.Redis.CloudAuthentication.Aws.SecretAccessKey.ValueString()
+							} else {
+								secretAccessKey19 = nil
+							}
+							aiGatewayRedisAWSAuthentication17 = &shared.AIGatewayRedisAWSAuthentication{
+								AccessKeyID:     accessKeyId19,
+								AssumeRoleArn:   assumeRoleArn19,
+								CacheName:       cacheName17,
+								IsServerless:    isServerless17,
+								Region:          region18,
+								RoleSessionName: roleSessionName19,
+								SecretAccessKey: secretAccessKey19,
+							}
+						}
+						if aiGatewayRedisAWSAuthentication17 != nil {
+							cloudAuthentication17 = &shared.AIGatewayRedisCloudAuthentication{
+								AIGatewayRedisAWSAuthentication: aiGatewayRedisAWSAuthentication17,
+							}
+						}
+						var aiGatewayRedisAzureAuthentication17 *shared.AIGatewayRedisAzureAuthentication
+						if r.Openai.TokenVault.Cache.Redis.CloudAuthentication.Azure != nil {
+							clientId18 := new(string)
+							if !r.Openai.TokenVault.Cache.Redis.CloudAuthentication.Azure.ClientID.IsUnknown() && !r.Openai.TokenVault.Cache.Redis.CloudAuthentication.Azure.ClientID.IsNull() {
+								*clientId18 = r.Openai.TokenVault.Cache.Redis.CloudAuthentication.Azure.ClientID.ValueString()
+							} else {
+								clientId18 = nil
+							}
+							clientSecret18 := new(string)
+							if !r.Openai.TokenVault.Cache.Redis.CloudAuthentication.Azure.ClientSecret.IsUnknown() && !r.Openai.TokenVault.Cache.Redis.CloudAuthentication.Azure.ClientSecret.IsNull() {
+								*clientSecret18 = r.Openai.TokenVault.Cache.Redis.CloudAuthentication.Azure.ClientSecret.ValueString()
+							} else {
+								clientSecret18 = nil
+							}
+							tenantId18 := new(string)
+							if !r.Openai.TokenVault.Cache.Redis.CloudAuthentication.Azure.TenantID.IsUnknown() && !r.Openai.TokenVault.Cache.Redis.CloudAuthentication.Azure.TenantID.IsNull() {
+								*tenantId18 = r.Openai.TokenVault.Cache.Redis.CloudAuthentication.Azure.TenantID.ValueString()
+							} else {
+								tenantId18 = nil
+							}
+							aiGatewayRedisAzureAuthentication17 = &shared.AIGatewayRedisAzureAuthentication{
+								ClientID:     clientId18,
+								ClientSecret: clientSecret18,
+								TenantID:     tenantId18,
+							}
+						}
+						if aiGatewayRedisAzureAuthentication17 != nil {
+							cloudAuthentication17 = &shared.AIGatewayRedisCloudAuthentication{
+								AIGatewayRedisAzureAuthentication: aiGatewayRedisAzureAuthentication17,
+							}
+						}
+						var aiGatewayRedisGCPAuthentication17 *shared.AIGatewayRedisGCPAuthentication
+						if r.Openai.TokenVault.Cache.Redis.CloudAuthentication.Gcp != nil {
+							serviceAccountJson18 := new(string)
+							if !r.Openai.TokenVault.Cache.Redis.CloudAuthentication.Gcp.ServiceAccountJSON.IsUnknown() && !r.Openai.TokenVault.Cache.Redis.CloudAuthentication.Gcp.ServiceAccountJSON.IsNull() {
+								*serviceAccountJson18 = r.Openai.TokenVault.Cache.Redis.CloudAuthentication.Gcp.ServiceAccountJSON.ValueString()
+							} else {
+								serviceAccountJson18 = nil
+							}
+							aiGatewayRedisGCPAuthentication17 = &shared.AIGatewayRedisGCPAuthentication{
+								ServiceAccountJSON: serviceAccountJson18,
+							}
+						}
+						if aiGatewayRedisGCPAuthentication17 != nil {
+							cloudAuthentication17 = &shared.AIGatewayRedisCloudAuthentication{
+								AIGatewayRedisGCPAuthentication: aiGatewayRedisGCPAuthentication17,
+							}
+						}
+					}
 					redis17 = &shared.AIGatewayRedisCloudConfiguration{
-						CloudAuthentication: cloudAuthentication17,
 						Cluster:             cluster17,
 						ConnectTimeout:      connectTimeout17,
 						ConnectionIsProxied: connectionIsProxied17,
@@ -27876,6 +27875,7 @@ func (r *AIGatewayModelProviderResourceModel) ToSharedUpdateAIGatewayModelProvid
 						Ssl:                 ssl17,
 						SslVerify:           sslVerify17,
 						Username:            username35,
+						CloudAuthentication: cloudAuthentication17,
 					}
 				}
 				cache17 = &shared.Cache{
@@ -28053,116 +28053,6 @@ func (r *AIGatewayModelProviderResourceModel) ToSharedUpdateAIGatewayModelProvid
 			if r.Vercel.TokenVault.Cache != nil {
 				var redis18 *shared.AIGatewayRedisCloudConfiguration
 				if r.Vercel.TokenVault.Cache.Redis != nil {
-					var cloudAuthentication18 *shared.CloudAuthentication
-					if r.Vercel.TokenVault.Cache.Redis.CloudAuthentication != nil {
-						var aiGatewayRedisAWSAuthentication18 *shared.AIGatewayRedisAWSAuthentication
-						if r.Vercel.TokenVault.Cache.Redis.CloudAuthentication.Aws != nil {
-							accessKeyId20 := new(string)
-							if !r.Vercel.TokenVault.Cache.Redis.CloudAuthentication.Aws.AccessKeyID.IsUnknown() && !r.Vercel.TokenVault.Cache.Redis.CloudAuthentication.Aws.AccessKeyID.IsNull() {
-								*accessKeyId20 = r.Vercel.TokenVault.Cache.Redis.CloudAuthentication.Aws.AccessKeyID.ValueString()
-							} else {
-								accessKeyId20 = nil
-							}
-							assumeRoleArn20 := new(string)
-							if !r.Vercel.TokenVault.Cache.Redis.CloudAuthentication.Aws.AssumeRoleArn.IsUnknown() && !r.Vercel.TokenVault.Cache.Redis.CloudAuthentication.Aws.AssumeRoleArn.IsNull() {
-								*assumeRoleArn20 = r.Vercel.TokenVault.Cache.Redis.CloudAuthentication.Aws.AssumeRoleArn.ValueString()
-							} else {
-								assumeRoleArn20 = nil
-							}
-							cacheName18 := new(string)
-							if !r.Vercel.TokenVault.Cache.Redis.CloudAuthentication.Aws.CacheName.IsUnknown() && !r.Vercel.TokenVault.Cache.Redis.CloudAuthentication.Aws.CacheName.IsNull() {
-								*cacheName18 = r.Vercel.TokenVault.Cache.Redis.CloudAuthentication.Aws.CacheName.ValueString()
-							} else {
-								cacheName18 = nil
-							}
-							isServerless18 := new(bool)
-							if !r.Vercel.TokenVault.Cache.Redis.CloudAuthentication.Aws.IsServerless.IsUnknown() && !r.Vercel.TokenVault.Cache.Redis.CloudAuthentication.Aws.IsServerless.IsNull() {
-								*isServerless18 = r.Vercel.TokenVault.Cache.Redis.CloudAuthentication.Aws.IsServerless.ValueBool()
-							} else {
-								isServerless18 = nil
-							}
-							region19 := new(string)
-							if !r.Vercel.TokenVault.Cache.Redis.CloudAuthentication.Aws.Region.IsUnknown() && !r.Vercel.TokenVault.Cache.Redis.CloudAuthentication.Aws.Region.IsNull() {
-								*region19 = r.Vercel.TokenVault.Cache.Redis.CloudAuthentication.Aws.Region.ValueString()
-							} else {
-								region19 = nil
-							}
-							roleSessionName20 := new(string)
-							if !r.Vercel.TokenVault.Cache.Redis.CloudAuthentication.Aws.RoleSessionName.IsUnknown() && !r.Vercel.TokenVault.Cache.Redis.CloudAuthentication.Aws.RoleSessionName.IsNull() {
-								*roleSessionName20 = r.Vercel.TokenVault.Cache.Redis.CloudAuthentication.Aws.RoleSessionName.ValueString()
-							} else {
-								roleSessionName20 = nil
-							}
-							secretAccessKey20 := new(string)
-							if !r.Vercel.TokenVault.Cache.Redis.CloudAuthentication.Aws.SecretAccessKey.IsUnknown() && !r.Vercel.TokenVault.Cache.Redis.CloudAuthentication.Aws.SecretAccessKey.IsNull() {
-								*secretAccessKey20 = r.Vercel.TokenVault.Cache.Redis.CloudAuthentication.Aws.SecretAccessKey.ValueString()
-							} else {
-								secretAccessKey20 = nil
-							}
-							aiGatewayRedisAWSAuthentication18 = &shared.AIGatewayRedisAWSAuthentication{
-								AccessKeyID:     accessKeyId20,
-								AssumeRoleArn:   assumeRoleArn20,
-								CacheName:       cacheName18,
-								IsServerless:    isServerless18,
-								Region:          region19,
-								RoleSessionName: roleSessionName20,
-								SecretAccessKey: secretAccessKey20,
-							}
-						}
-						if aiGatewayRedisAWSAuthentication18 != nil {
-							cloudAuthentication18 = &shared.CloudAuthentication{
-								AIGatewayRedisAWSAuthentication: aiGatewayRedisAWSAuthentication18,
-							}
-						}
-						var aiGatewayRedisAzureAuthentication18 *shared.AIGatewayRedisAzureAuthentication
-						if r.Vercel.TokenVault.Cache.Redis.CloudAuthentication.Azure != nil {
-							clientId19 := new(string)
-							if !r.Vercel.TokenVault.Cache.Redis.CloudAuthentication.Azure.ClientID.IsUnknown() && !r.Vercel.TokenVault.Cache.Redis.CloudAuthentication.Azure.ClientID.IsNull() {
-								*clientId19 = r.Vercel.TokenVault.Cache.Redis.CloudAuthentication.Azure.ClientID.ValueString()
-							} else {
-								clientId19 = nil
-							}
-							clientSecret19 := new(string)
-							if !r.Vercel.TokenVault.Cache.Redis.CloudAuthentication.Azure.ClientSecret.IsUnknown() && !r.Vercel.TokenVault.Cache.Redis.CloudAuthentication.Azure.ClientSecret.IsNull() {
-								*clientSecret19 = r.Vercel.TokenVault.Cache.Redis.CloudAuthentication.Azure.ClientSecret.ValueString()
-							} else {
-								clientSecret19 = nil
-							}
-							tenantId19 := new(string)
-							if !r.Vercel.TokenVault.Cache.Redis.CloudAuthentication.Azure.TenantID.IsUnknown() && !r.Vercel.TokenVault.Cache.Redis.CloudAuthentication.Azure.TenantID.IsNull() {
-								*tenantId19 = r.Vercel.TokenVault.Cache.Redis.CloudAuthentication.Azure.TenantID.ValueString()
-							} else {
-								tenantId19 = nil
-							}
-							aiGatewayRedisAzureAuthentication18 = &shared.AIGatewayRedisAzureAuthentication{
-								ClientID:     clientId19,
-								ClientSecret: clientSecret19,
-								TenantID:     tenantId19,
-							}
-						}
-						if aiGatewayRedisAzureAuthentication18 != nil {
-							cloudAuthentication18 = &shared.CloudAuthentication{
-								AIGatewayRedisAzureAuthentication: aiGatewayRedisAzureAuthentication18,
-							}
-						}
-						var aiGatewayRedisGCPAuthentication18 *shared.AIGatewayRedisGCPAuthentication
-						if r.Vercel.TokenVault.Cache.Redis.CloudAuthentication.Gcp != nil {
-							serviceAccountJson19 := new(string)
-							if !r.Vercel.TokenVault.Cache.Redis.CloudAuthentication.Gcp.ServiceAccountJSON.IsUnknown() && !r.Vercel.TokenVault.Cache.Redis.CloudAuthentication.Gcp.ServiceAccountJSON.IsNull() {
-								*serviceAccountJson19 = r.Vercel.TokenVault.Cache.Redis.CloudAuthentication.Gcp.ServiceAccountJSON.ValueString()
-							} else {
-								serviceAccountJson19 = nil
-							}
-							aiGatewayRedisGCPAuthentication18 = &shared.AIGatewayRedisGCPAuthentication{
-								ServiceAccountJSON: serviceAccountJson19,
-							}
-						}
-						if aiGatewayRedisGCPAuthentication18 != nil {
-							cloudAuthentication18 = &shared.CloudAuthentication{
-								AIGatewayRedisGCPAuthentication: aiGatewayRedisGCPAuthentication18,
-							}
-						}
-					}
 					var cluster18 *shared.Cluster
 					if r.Vercel.TokenVault.Cache.Redis.Cluster != nil {
 						maxRedirections18 := new(int64)
@@ -28345,8 +28235,117 @@ func (r *AIGatewayModelProviderResourceModel) ToSharedUpdateAIGatewayModelProvid
 					} else {
 						username37 = nil
 					}
+					var cloudAuthentication18 *shared.AIGatewayRedisCloudAuthentication
+					if r.Vercel.TokenVault.Cache.Redis.CloudAuthentication != nil {
+						var aiGatewayRedisAWSAuthentication18 *shared.AIGatewayRedisAWSAuthentication
+						if r.Vercel.TokenVault.Cache.Redis.CloudAuthentication.Aws != nil {
+							accessKeyId20 := new(string)
+							if !r.Vercel.TokenVault.Cache.Redis.CloudAuthentication.Aws.AccessKeyID.IsUnknown() && !r.Vercel.TokenVault.Cache.Redis.CloudAuthentication.Aws.AccessKeyID.IsNull() {
+								*accessKeyId20 = r.Vercel.TokenVault.Cache.Redis.CloudAuthentication.Aws.AccessKeyID.ValueString()
+							} else {
+								accessKeyId20 = nil
+							}
+							assumeRoleArn20 := new(string)
+							if !r.Vercel.TokenVault.Cache.Redis.CloudAuthentication.Aws.AssumeRoleArn.IsUnknown() && !r.Vercel.TokenVault.Cache.Redis.CloudAuthentication.Aws.AssumeRoleArn.IsNull() {
+								*assumeRoleArn20 = r.Vercel.TokenVault.Cache.Redis.CloudAuthentication.Aws.AssumeRoleArn.ValueString()
+							} else {
+								assumeRoleArn20 = nil
+							}
+							cacheName18 := new(string)
+							if !r.Vercel.TokenVault.Cache.Redis.CloudAuthentication.Aws.CacheName.IsUnknown() && !r.Vercel.TokenVault.Cache.Redis.CloudAuthentication.Aws.CacheName.IsNull() {
+								*cacheName18 = r.Vercel.TokenVault.Cache.Redis.CloudAuthentication.Aws.CacheName.ValueString()
+							} else {
+								cacheName18 = nil
+							}
+							isServerless18 := new(bool)
+							if !r.Vercel.TokenVault.Cache.Redis.CloudAuthentication.Aws.IsServerless.IsUnknown() && !r.Vercel.TokenVault.Cache.Redis.CloudAuthentication.Aws.IsServerless.IsNull() {
+								*isServerless18 = r.Vercel.TokenVault.Cache.Redis.CloudAuthentication.Aws.IsServerless.ValueBool()
+							} else {
+								isServerless18 = nil
+							}
+							region19 := new(string)
+							if !r.Vercel.TokenVault.Cache.Redis.CloudAuthentication.Aws.Region.IsUnknown() && !r.Vercel.TokenVault.Cache.Redis.CloudAuthentication.Aws.Region.IsNull() {
+								*region19 = r.Vercel.TokenVault.Cache.Redis.CloudAuthentication.Aws.Region.ValueString()
+							} else {
+								region19 = nil
+							}
+							roleSessionName20 := new(string)
+							if !r.Vercel.TokenVault.Cache.Redis.CloudAuthentication.Aws.RoleSessionName.IsUnknown() && !r.Vercel.TokenVault.Cache.Redis.CloudAuthentication.Aws.RoleSessionName.IsNull() {
+								*roleSessionName20 = r.Vercel.TokenVault.Cache.Redis.CloudAuthentication.Aws.RoleSessionName.ValueString()
+							} else {
+								roleSessionName20 = nil
+							}
+							secretAccessKey20 := new(string)
+							if !r.Vercel.TokenVault.Cache.Redis.CloudAuthentication.Aws.SecretAccessKey.IsUnknown() && !r.Vercel.TokenVault.Cache.Redis.CloudAuthentication.Aws.SecretAccessKey.IsNull() {
+								*secretAccessKey20 = r.Vercel.TokenVault.Cache.Redis.CloudAuthentication.Aws.SecretAccessKey.ValueString()
+							} else {
+								secretAccessKey20 = nil
+							}
+							aiGatewayRedisAWSAuthentication18 = &shared.AIGatewayRedisAWSAuthentication{
+								AccessKeyID:     accessKeyId20,
+								AssumeRoleArn:   assumeRoleArn20,
+								CacheName:       cacheName18,
+								IsServerless:    isServerless18,
+								Region:          region19,
+								RoleSessionName: roleSessionName20,
+								SecretAccessKey: secretAccessKey20,
+							}
+						}
+						if aiGatewayRedisAWSAuthentication18 != nil {
+							cloudAuthentication18 = &shared.AIGatewayRedisCloudAuthentication{
+								AIGatewayRedisAWSAuthentication: aiGatewayRedisAWSAuthentication18,
+							}
+						}
+						var aiGatewayRedisAzureAuthentication18 *shared.AIGatewayRedisAzureAuthentication
+						if r.Vercel.TokenVault.Cache.Redis.CloudAuthentication.Azure != nil {
+							clientId19 := new(string)
+							if !r.Vercel.TokenVault.Cache.Redis.CloudAuthentication.Azure.ClientID.IsUnknown() && !r.Vercel.TokenVault.Cache.Redis.CloudAuthentication.Azure.ClientID.IsNull() {
+								*clientId19 = r.Vercel.TokenVault.Cache.Redis.CloudAuthentication.Azure.ClientID.ValueString()
+							} else {
+								clientId19 = nil
+							}
+							clientSecret19 := new(string)
+							if !r.Vercel.TokenVault.Cache.Redis.CloudAuthentication.Azure.ClientSecret.IsUnknown() && !r.Vercel.TokenVault.Cache.Redis.CloudAuthentication.Azure.ClientSecret.IsNull() {
+								*clientSecret19 = r.Vercel.TokenVault.Cache.Redis.CloudAuthentication.Azure.ClientSecret.ValueString()
+							} else {
+								clientSecret19 = nil
+							}
+							tenantId19 := new(string)
+							if !r.Vercel.TokenVault.Cache.Redis.CloudAuthentication.Azure.TenantID.IsUnknown() && !r.Vercel.TokenVault.Cache.Redis.CloudAuthentication.Azure.TenantID.IsNull() {
+								*tenantId19 = r.Vercel.TokenVault.Cache.Redis.CloudAuthentication.Azure.TenantID.ValueString()
+							} else {
+								tenantId19 = nil
+							}
+							aiGatewayRedisAzureAuthentication18 = &shared.AIGatewayRedisAzureAuthentication{
+								ClientID:     clientId19,
+								ClientSecret: clientSecret19,
+								TenantID:     tenantId19,
+							}
+						}
+						if aiGatewayRedisAzureAuthentication18 != nil {
+							cloudAuthentication18 = &shared.AIGatewayRedisCloudAuthentication{
+								AIGatewayRedisAzureAuthentication: aiGatewayRedisAzureAuthentication18,
+							}
+						}
+						var aiGatewayRedisGCPAuthentication18 *shared.AIGatewayRedisGCPAuthentication
+						if r.Vercel.TokenVault.Cache.Redis.CloudAuthentication.Gcp != nil {
+							serviceAccountJson19 := new(string)
+							if !r.Vercel.TokenVault.Cache.Redis.CloudAuthentication.Gcp.ServiceAccountJSON.IsUnknown() && !r.Vercel.TokenVault.Cache.Redis.CloudAuthentication.Gcp.ServiceAccountJSON.IsNull() {
+								*serviceAccountJson19 = r.Vercel.TokenVault.Cache.Redis.CloudAuthentication.Gcp.ServiceAccountJSON.ValueString()
+							} else {
+								serviceAccountJson19 = nil
+							}
+							aiGatewayRedisGCPAuthentication18 = &shared.AIGatewayRedisGCPAuthentication{
+								ServiceAccountJSON: serviceAccountJson19,
+							}
+						}
+						if aiGatewayRedisGCPAuthentication18 != nil {
+							cloudAuthentication18 = &shared.AIGatewayRedisCloudAuthentication{
+								AIGatewayRedisGCPAuthentication: aiGatewayRedisGCPAuthentication18,
+							}
+						}
+					}
 					redis18 = &shared.AIGatewayRedisCloudConfiguration{
-						CloudAuthentication: cloudAuthentication18,
 						Cluster:             cluster18,
 						ConnectTimeout:      connectTimeout18,
 						ConnectionIsProxied: connectionIsProxied18,
@@ -28362,6 +28361,7 @@ func (r *AIGatewayModelProviderResourceModel) ToSharedUpdateAIGatewayModelProvid
 						Ssl:                 ssl18,
 						SslVerify:           sslVerify18,
 						Username:            username37,
+						CloudAuthentication: cloudAuthentication18,
 					}
 				}
 				cache18 = &shared.Cache{
@@ -28539,116 +28539,6 @@ func (r *AIGatewayModelProviderResourceModel) ToSharedUpdateAIGatewayModelProvid
 			if r.Vllm.TokenVault.Cache != nil {
 				var redis19 *shared.AIGatewayRedisCloudConfiguration
 				if r.Vllm.TokenVault.Cache.Redis != nil {
-					var cloudAuthentication19 *shared.CloudAuthentication
-					if r.Vllm.TokenVault.Cache.Redis.CloudAuthentication != nil {
-						var aiGatewayRedisAWSAuthentication19 *shared.AIGatewayRedisAWSAuthentication
-						if r.Vllm.TokenVault.Cache.Redis.CloudAuthentication.Aws != nil {
-							accessKeyId21 := new(string)
-							if !r.Vllm.TokenVault.Cache.Redis.CloudAuthentication.Aws.AccessKeyID.IsUnknown() && !r.Vllm.TokenVault.Cache.Redis.CloudAuthentication.Aws.AccessKeyID.IsNull() {
-								*accessKeyId21 = r.Vllm.TokenVault.Cache.Redis.CloudAuthentication.Aws.AccessKeyID.ValueString()
-							} else {
-								accessKeyId21 = nil
-							}
-							assumeRoleArn21 := new(string)
-							if !r.Vllm.TokenVault.Cache.Redis.CloudAuthentication.Aws.AssumeRoleArn.IsUnknown() && !r.Vllm.TokenVault.Cache.Redis.CloudAuthentication.Aws.AssumeRoleArn.IsNull() {
-								*assumeRoleArn21 = r.Vllm.TokenVault.Cache.Redis.CloudAuthentication.Aws.AssumeRoleArn.ValueString()
-							} else {
-								assumeRoleArn21 = nil
-							}
-							cacheName19 := new(string)
-							if !r.Vllm.TokenVault.Cache.Redis.CloudAuthentication.Aws.CacheName.IsUnknown() && !r.Vllm.TokenVault.Cache.Redis.CloudAuthentication.Aws.CacheName.IsNull() {
-								*cacheName19 = r.Vllm.TokenVault.Cache.Redis.CloudAuthentication.Aws.CacheName.ValueString()
-							} else {
-								cacheName19 = nil
-							}
-							isServerless19 := new(bool)
-							if !r.Vllm.TokenVault.Cache.Redis.CloudAuthentication.Aws.IsServerless.IsUnknown() && !r.Vllm.TokenVault.Cache.Redis.CloudAuthentication.Aws.IsServerless.IsNull() {
-								*isServerless19 = r.Vllm.TokenVault.Cache.Redis.CloudAuthentication.Aws.IsServerless.ValueBool()
-							} else {
-								isServerless19 = nil
-							}
-							region20 := new(string)
-							if !r.Vllm.TokenVault.Cache.Redis.CloudAuthentication.Aws.Region.IsUnknown() && !r.Vllm.TokenVault.Cache.Redis.CloudAuthentication.Aws.Region.IsNull() {
-								*region20 = r.Vllm.TokenVault.Cache.Redis.CloudAuthentication.Aws.Region.ValueString()
-							} else {
-								region20 = nil
-							}
-							roleSessionName21 := new(string)
-							if !r.Vllm.TokenVault.Cache.Redis.CloudAuthentication.Aws.RoleSessionName.IsUnknown() && !r.Vllm.TokenVault.Cache.Redis.CloudAuthentication.Aws.RoleSessionName.IsNull() {
-								*roleSessionName21 = r.Vllm.TokenVault.Cache.Redis.CloudAuthentication.Aws.RoleSessionName.ValueString()
-							} else {
-								roleSessionName21 = nil
-							}
-							secretAccessKey21 := new(string)
-							if !r.Vllm.TokenVault.Cache.Redis.CloudAuthentication.Aws.SecretAccessKey.IsUnknown() && !r.Vllm.TokenVault.Cache.Redis.CloudAuthentication.Aws.SecretAccessKey.IsNull() {
-								*secretAccessKey21 = r.Vllm.TokenVault.Cache.Redis.CloudAuthentication.Aws.SecretAccessKey.ValueString()
-							} else {
-								secretAccessKey21 = nil
-							}
-							aiGatewayRedisAWSAuthentication19 = &shared.AIGatewayRedisAWSAuthentication{
-								AccessKeyID:     accessKeyId21,
-								AssumeRoleArn:   assumeRoleArn21,
-								CacheName:       cacheName19,
-								IsServerless:    isServerless19,
-								Region:          region20,
-								RoleSessionName: roleSessionName21,
-								SecretAccessKey: secretAccessKey21,
-							}
-						}
-						if aiGatewayRedisAWSAuthentication19 != nil {
-							cloudAuthentication19 = &shared.CloudAuthentication{
-								AIGatewayRedisAWSAuthentication: aiGatewayRedisAWSAuthentication19,
-							}
-						}
-						var aiGatewayRedisAzureAuthentication19 *shared.AIGatewayRedisAzureAuthentication
-						if r.Vllm.TokenVault.Cache.Redis.CloudAuthentication.Azure != nil {
-							clientId20 := new(string)
-							if !r.Vllm.TokenVault.Cache.Redis.CloudAuthentication.Azure.ClientID.IsUnknown() && !r.Vllm.TokenVault.Cache.Redis.CloudAuthentication.Azure.ClientID.IsNull() {
-								*clientId20 = r.Vllm.TokenVault.Cache.Redis.CloudAuthentication.Azure.ClientID.ValueString()
-							} else {
-								clientId20 = nil
-							}
-							clientSecret20 := new(string)
-							if !r.Vllm.TokenVault.Cache.Redis.CloudAuthentication.Azure.ClientSecret.IsUnknown() && !r.Vllm.TokenVault.Cache.Redis.CloudAuthentication.Azure.ClientSecret.IsNull() {
-								*clientSecret20 = r.Vllm.TokenVault.Cache.Redis.CloudAuthentication.Azure.ClientSecret.ValueString()
-							} else {
-								clientSecret20 = nil
-							}
-							tenantId20 := new(string)
-							if !r.Vllm.TokenVault.Cache.Redis.CloudAuthentication.Azure.TenantID.IsUnknown() && !r.Vllm.TokenVault.Cache.Redis.CloudAuthentication.Azure.TenantID.IsNull() {
-								*tenantId20 = r.Vllm.TokenVault.Cache.Redis.CloudAuthentication.Azure.TenantID.ValueString()
-							} else {
-								tenantId20 = nil
-							}
-							aiGatewayRedisAzureAuthentication19 = &shared.AIGatewayRedisAzureAuthentication{
-								ClientID:     clientId20,
-								ClientSecret: clientSecret20,
-								TenantID:     tenantId20,
-							}
-						}
-						if aiGatewayRedisAzureAuthentication19 != nil {
-							cloudAuthentication19 = &shared.CloudAuthentication{
-								AIGatewayRedisAzureAuthentication: aiGatewayRedisAzureAuthentication19,
-							}
-						}
-						var aiGatewayRedisGCPAuthentication19 *shared.AIGatewayRedisGCPAuthentication
-						if r.Vllm.TokenVault.Cache.Redis.CloudAuthentication.Gcp != nil {
-							serviceAccountJson20 := new(string)
-							if !r.Vllm.TokenVault.Cache.Redis.CloudAuthentication.Gcp.ServiceAccountJSON.IsUnknown() && !r.Vllm.TokenVault.Cache.Redis.CloudAuthentication.Gcp.ServiceAccountJSON.IsNull() {
-								*serviceAccountJson20 = r.Vllm.TokenVault.Cache.Redis.CloudAuthentication.Gcp.ServiceAccountJSON.ValueString()
-							} else {
-								serviceAccountJson20 = nil
-							}
-							aiGatewayRedisGCPAuthentication19 = &shared.AIGatewayRedisGCPAuthentication{
-								ServiceAccountJSON: serviceAccountJson20,
-							}
-						}
-						if aiGatewayRedisGCPAuthentication19 != nil {
-							cloudAuthentication19 = &shared.CloudAuthentication{
-								AIGatewayRedisGCPAuthentication: aiGatewayRedisGCPAuthentication19,
-							}
-						}
-					}
 					var cluster19 *shared.Cluster
 					if r.Vllm.TokenVault.Cache.Redis.Cluster != nil {
 						maxRedirections19 := new(int64)
@@ -28831,8 +28721,117 @@ func (r *AIGatewayModelProviderResourceModel) ToSharedUpdateAIGatewayModelProvid
 					} else {
 						username39 = nil
 					}
+					var cloudAuthentication19 *shared.AIGatewayRedisCloudAuthentication
+					if r.Vllm.TokenVault.Cache.Redis.CloudAuthentication != nil {
+						var aiGatewayRedisAWSAuthentication19 *shared.AIGatewayRedisAWSAuthentication
+						if r.Vllm.TokenVault.Cache.Redis.CloudAuthentication.Aws != nil {
+							accessKeyId21 := new(string)
+							if !r.Vllm.TokenVault.Cache.Redis.CloudAuthentication.Aws.AccessKeyID.IsUnknown() && !r.Vllm.TokenVault.Cache.Redis.CloudAuthentication.Aws.AccessKeyID.IsNull() {
+								*accessKeyId21 = r.Vllm.TokenVault.Cache.Redis.CloudAuthentication.Aws.AccessKeyID.ValueString()
+							} else {
+								accessKeyId21 = nil
+							}
+							assumeRoleArn21 := new(string)
+							if !r.Vllm.TokenVault.Cache.Redis.CloudAuthentication.Aws.AssumeRoleArn.IsUnknown() && !r.Vllm.TokenVault.Cache.Redis.CloudAuthentication.Aws.AssumeRoleArn.IsNull() {
+								*assumeRoleArn21 = r.Vllm.TokenVault.Cache.Redis.CloudAuthentication.Aws.AssumeRoleArn.ValueString()
+							} else {
+								assumeRoleArn21 = nil
+							}
+							cacheName19 := new(string)
+							if !r.Vllm.TokenVault.Cache.Redis.CloudAuthentication.Aws.CacheName.IsUnknown() && !r.Vllm.TokenVault.Cache.Redis.CloudAuthentication.Aws.CacheName.IsNull() {
+								*cacheName19 = r.Vllm.TokenVault.Cache.Redis.CloudAuthentication.Aws.CacheName.ValueString()
+							} else {
+								cacheName19 = nil
+							}
+							isServerless19 := new(bool)
+							if !r.Vllm.TokenVault.Cache.Redis.CloudAuthentication.Aws.IsServerless.IsUnknown() && !r.Vllm.TokenVault.Cache.Redis.CloudAuthentication.Aws.IsServerless.IsNull() {
+								*isServerless19 = r.Vllm.TokenVault.Cache.Redis.CloudAuthentication.Aws.IsServerless.ValueBool()
+							} else {
+								isServerless19 = nil
+							}
+							region20 := new(string)
+							if !r.Vllm.TokenVault.Cache.Redis.CloudAuthentication.Aws.Region.IsUnknown() && !r.Vllm.TokenVault.Cache.Redis.CloudAuthentication.Aws.Region.IsNull() {
+								*region20 = r.Vllm.TokenVault.Cache.Redis.CloudAuthentication.Aws.Region.ValueString()
+							} else {
+								region20 = nil
+							}
+							roleSessionName21 := new(string)
+							if !r.Vllm.TokenVault.Cache.Redis.CloudAuthentication.Aws.RoleSessionName.IsUnknown() && !r.Vllm.TokenVault.Cache.Redis.CloudAuthentication.Aws.RoleSessionName.IsNull() {
+								*roleSessionName21 = r.Vllm.TokenVault.Cache.Redis.CloudAuthentication.Aws.RoleSessionName.ValueString()
+							} else {
+								roleSessionName21 = nil
+							}
+							secretAccessKey21 := new(string)
+							if !r.Vllm.TokenVault.Cache.Redis.CloudAuthentication.Aws.SecretAccessKey.IsUnknown() && !r.Vllm.TokenVault.Cache.Redis.CloudAuthentication.Aws.SecretAccessKey.IsNull() {
+								*secretAccessKey21 = r.Vllm.TokenVault.Cache.Redis.CloudAuthentication.Aws.SecretAccessKey.ValueString()
+							} else {
+								secretAccessKey21 = nil
+							}
+							aiGatewayRedisAWSAuthentication19 = &shared.AIGatewayRedisAWSAuthentication{
+								AccessKeyID:     accessKeyId21,
+								AssumeRoleArn:   assumeRoleArn21,
+								CacheName:       cacheName19,
+								IsServerless:    isServerless19,
+								Region:          region20,
+								RoleSessionName: roleSessionName21,
+								SecretAccessKey: secretAccessKey21,
+							}
+						}
+						if aiGatewayRedisAWSAuthentication19 != nil {
+							cloudAuthentication19 = &shared.AIGatewayRedisCloudAuthentication{
+								AIGatewayRedisAWSAuthentication: aiGatewayRedisAWSAuthentication19,
+							}
+						}
+						var aiGatewayRedisAzureAuthentication19 *shared.AIGatewayRedisAzureAuthentication
+						if r.Vllm.TokenVault.Cache.Redis.CloudAuthentication.Azure != nil {
+							clientId20 := new(string)
+							if !r.Vllm.TokenVault.Cache.Redis.CloudAuthentication.Azure.ClientID.IsUnknown() && !r.Vllm.TokenVault.Cache.Redis.CloudAuthentication.Azure.ClientID.IsNull() {
+								*clientId20 = r.Vllm.TokenVault.Cache.Redis.CloudAuthentication.Azure.ClientID.ValueString()
+							} else {
+								clientId20 = nil
+							}
+							clientSecret20 := new(string)
+							if !r.Vllm.TokenVault.Cache.Redis.CloudAuthentication.Azure.ClientSecret.IsUnknown() && !r.Vllm.TokenVault.Cache.Redis.CloudAuthentication.Azure.ClientSecret.IsNull() {
+								*clientSecret20 = r.Vllm.TokenVault.Cache.Redis.CloudAuthentication.Azure.ClientSecret.ValueString()
+							} else {
+								clientSecret20 = nil
+							}
+							tenantId20 := new(string)
+							if !r.Vllm.TokenVault.Cache.Redis.CloudAuthentication.Azure.TenantID.IsUnknown() && !r.Vllm.TokenVault.Cache.Redis.CloudAuthentication.Azure.TenantID.IsNull() {
+								*tenantId20 = r.Vllm.TokenVault.Cache.Redis.CloudAuthentication.Azure.TenantID.ValueString()
+							} else {
+								tenantId20 = nil
+							}
+							aiGatewayRedisAzureAuthentication19 = &shared.AIGatewayRedisAzureAuthentication{
+								ClientID:     clientId20,
+								ClientSecret: clientSecret20,
+								TenantID:     tenantId20,
+							}
+						}
+						if aiGatewayRedisAzureAuthentication19 != nil {
+							cloudAuthentication19 = &shared.AIGatewayRedisCloudAuthentication{
+								AIGatewayRedisAzureAuthentication: aiGatewayRedisAzureAuthentication19,
+							}
+						}
+						var aiGatewayRedisGCPAuthentication19 *shared.AIGatewayRedisGCPAuthentication
+						if r.Vllm.TokenVault.Cache.Redis.CloudAuthentication.Gcp != nil {
+							serviceAccountJson20 := new(string)
+							if !r.Vllm.TokenVault.Cache.Redis.CloudAuthentication.Gcp.ServiceAccountJSON.IsUnknown() && !r.Vllm.TokenVault.Cache.Redis.CloudAuthentication.Gcp.ServiceAccountJSON.IsNull() {
+								*serviceAccountJson20 = r.Vllm.TokenVault.Cache.Redis.CloudAuthentication.Gcp.ServiceAccountJSON.ValueString()
+							} else {
+								serviceAccountJson20 = nil
+							}
+							aiGatewayRedisGCPAuthentication19 = &shared.AIGatewayRedisGCPAuthentication{
+								ServiceAccountJSON: serviceAccountJson20,
+							}
+						}
+						if aiGatewayRedisGCPAuthentication19 != nil {
+							cloudAuthentication19 = &shared.AIGatewayRedisCloudAuthentication{
+								AIGatewayRedisGCPAuthentication: aiGatewayRedisGCPAuthentication19,
+							}
+						}
+					}
 					redis19 = &shared.AIGatewayRedisCloudConfiguration{
-						CloudAuthentication: cloudAuthentication19,
 						Cluster:             cluster19,
 						ConnectTimeout:      connectTimeout19,
 						ConnectionIsProxied: connectionIsProxied19,
@@ -28848,6 +28847,7 @@ func (r *AIGatewayModelProviderResourceModel) ToSharedUpdateAIGatewayModelProvid
 						Ssl:                 ssl19,
 						SslVerify:           sslVerify19,
 						Username:            username39,
+						CloudAuthentication: cloudAuthentication19,
 					}
 				}
 				cache19 = &shared.Cache{
@@ -29025,116 +29025,6 @@ func (r *AIGatewayModelProviderResourceModel) ToSharedUpdateAIGatewayModelProvid
 			if r.Xai.TokenVault.Cache != nil {
 				var redis20 *shared.AIGatewayRedisCloudConfiguration
 				if r.Xai.TokenVault.Cache.Redis != nil {
-					var cloudAuthentication20 *shared.CloudAuthentication
-					if r.Xai.TokenVault.Cache.Redis.CloudAuthentication != nil {
-						var aiGatewayRedisAWSAuthentication20 *shared.AIGatewayRedisAWSAuthentication
-						if r.Xai.TokenVault.Cache.Redis.CloudAuthentication.Aws != nil {
-							accessKeyId22 := new(string)
-							if !r.Xai.TokenVault.Cache.Redis.CloudAuthentication.Aws.AccessKeyID.IsUnknown() && !r.Xai.TokenVault.Cache.Redis.CloudAuthentication.Aws.AccessKeyID.IsNull() {
-								*accessKeyId22 = r.Xai.TokenVault.Cache.Redis.CloudAuthentication.Aws.AccessKeyID.ValueString()
-							} else {
-								accessKeyId22 = nil
-							}
-							assumeRoleArn22 := new(string)
-							if !r.Xai.TokenVault.Cache.Redis.CloudAuthentication.Aws.AssumeRoleArn.IsUnknown() && !r.Xai.TokenVault.Cache.Redis.CloudAuthentication.Aws.AssumeRoleArn.IsNull() {
-								*assumeRoleArn22 = r.Xai.TokenVault.Cache.Redis.CloudAuthentication.Aws.AssumeRoleArn.ValueString()
-							} else {
-								assumeRoleArn22 = nil
-							}
-							cacheName20 := new(string)
-							if !r.Xai.TokenVault.Cache.Redis.CloudAuthentication.Aws.CacheName.IsUnknown() && !r.Xai.TokenVault.Cache.Redis.CloudAuthentication.Aws.CacheName.IsNull() {
-								*cacheName20 = r.Xai.TokenVault.Cache.Redis.CloudAuthentication.Aws.CacheName.ValueString()
-							} else {
-								cacheName20 = nil
-							}
-							isServerless20 := new(bool)
-							if !r.Xai.TokenVault.Cache.Redis.CloudAuthentication.Aws.IsServerless.IsUnknown() && !r.Xai.TokenVault.Cache.Redis.CloudAuthentication.Aws.IsServerless.IsNull() {
-								*isServerless20 = r.Xai.TokenVault.Cache.Redis.CloudAuthentication.Aws.IsServerless.ValueBool()
-							} else {
-								isServerless20 = nil
-							}
-							region21 := new(string)
-							if !r.Xai.TokenVault.Cache.Redis.CloudAuthentication.Aws.Region.IsUnknown() && !r.Xai.TokenVault.Cache.Redis.CloudAuthentication.Aws.Region.IsNull() {
-								*region21 = r.Xai.TokenVault.Cache.Redis.CloudAuthentication.Aws.Region.ValueString()
-							} else {
-								region21 = nil
-							}
-							roleSessionName22 := new(string)
-							if !r.Xai.TokenVault.Cache.Redis.CloudAuthentication.Aws.RoleSessionName.IsUnknown() && !r.Xai.TokenVault.Cache.Redis.CloudAuthentication.Aws.RoleSessionName.IsNull() {
-								*roleSessionName22 = r.Xai.TokenVault.Cache.Redis.CloudAuthentication.Aws.RoleSessionName.ValueString()
-							} else {
-								roleSessionName22 = nil
-							}
-							secretAccessKey22 := new(string)
-							if !r.Xai.TokenVault.Cache.Redis.CloudAuthentication.Aws.SecretAccessKey.IsUnknown() && !r.Xai.TokenVault.Cache.Redis.CloudAuthentication.Aws.SecretAccessKey.IsNull() {
-								*secretAccessKey22 = r.Xai.TokenVault.Cache.Redis.CloudAuthentication.Aws.SecretAccessKey.ValueString()
-							} else {
-								secretAccessKey22 = nil
-							}
-							aiGatewayRedisAWSAuthentication20 = &shared.AIGatewayRedisAWSAuthentication{
-								AccessKeyID:     accessKeyId22,
-								AssumeRoleArn:   assumeRoleArn22,
-								CacheName:       cacheName20,
-								IsServerless:    isServerless20,
-								Region:          region21,
-								RoleSessionName: roleSessionName22,
-								SecretAccessKey: secretAccessKey22,
-							}
-						}
-						if aiGatewayRedisAWSAuthentication20 != nil {
-							cloudAuthentication20 = &shared.CloudAuthentication{
-								AIGatewayRedisAWSAuthentication: aiGatewayRedisAWSAuthentication20,
-							}
-						}
-						var aiGatewayRedisAzureAuthentication20 *shared.AIGatewayRedisAzureAuthentication
-						if r.Xai.TokenVault.Cache.Redis.CloudAuthentication.Azure != nil {
-							clientId21 := new(string)
-							if !r.Xai.TokenVault.Cache.Redis.CloudAuthentication.Azure.ClientID.IsUnknown() && !r.Xai.TokenVault.Cache.Redis.CloudAuthentication.Azure.ClientID.IsNull() {
-								*clientId21 = r.Xai.TokenVault.Cache.Redis.CloudAuthentication.Azure.ClientID.ValueString()
-							} else {
-								clientId21 = nil
-							}
-							clientSecret21 := new(string)
-							if !r.Xai.TokenVault.Cache.Redis.CloudAuthentication.Azure.ClientSecret.IsUnknown() && !r.Xai.TokenVault.Cache.Redis.CloudAuthentication.Azure.ClientSecret.IsNull() {
-								*clientSecret21 = r.Xai.TokenVault.Cache.Redis.CloudAuthentication.Azure.ClientSecret.ValueString()
-							} else {
-								clientSecret21 = nil
-							}
-							tenantId21 := new(string)
-							if !r.Xai.TokenVault.Cache.Redis.CloudAuthentication.Azure.TenantID.IsUnknown() && !r.Xai.TokenVault.Cache.Redis.CloudAuthentication.Azure.TenantID.IsNull() {
-								*tenantId21 = r.Xai.TokenVault.Cache.Redis.CloudAuthentication.Azure.TenantID.ValueString()
-							} else {
-								tenantId21 = nil
-							}
-							aiGatewayRedisAzureAuthentication20 = &shared.AIGatewayRedisAzureAuthentication{
-								ClientID:     clientId21,
-								ClientSecret: clientSecret21,
-								TenantID:     tenantId21,
-							}
-						}
-						if aiGatewayRedisAzureAuthentication20 != nil {
-							cloudAuthentication20 = &shared.CloudAuthentication{
-								AIGatewayRedisAzureAuthentication: aiGatewayRedisAzureAuthentication20,
-							}
-						}
-						var aiGatewayRedisGCPAuthentication20 *shared.AIGatewayRedisGCPAuthentication
-						if r.Xai.TokenVault.Cache.Redis.CloudAuthentication.Gcp != nil {
-							serviceAccountJson21 := new(string)
-							if !r.Xai.TokenVault.Cache.Redis.CloudAuthentication.Gcp.ServiceAccountJSON.IsUnknown() && !r.Xai.TokenVault.Cache.Redis.CloudAuthentication.Gcp.ServiceAccountJSON.IsNull() {
-								*serviceAccountJson21 = r.Xai.TokenVault.Cache.Redis.CloudAuthentication.Gcp.ServiceAccountJSON.ValueString()
-							} else {
-								serviceAccountJson21 = nil
-							}
-							aiGatewayRedisGCPAuthentication20 = &shared.AIGatewayRedisGCPAuthentication{
-								ServiceAccountJSON: serviceAccountJson21,
-							}
-						}
-						if aiGatewayRedisGCPAuthentication20 != nil {
-							cloudAuthentication20 = &shared.CloudAuthentication{
-								AIGatewayRedisGCPAuthentication: aiGatewayRedisGCPAuthentication20,
-							}
-						}
-					}
 					var cluster20 *shared.Cluster
 					if r.Xai.TokenVault.Cache.Redis.Cluster != nil {
 						maxRedirections20 := new(int64)
@@ -29317,8 +29207,117 @@ func (r *AIGatewayModelProviderResourceModel) ToSharedUpdateAIGatewayModelProvid
 					} else {
 						username41 = nil
 					}
+					var cloudAuthentication20 *shared.AIGatewayRedisCloudAuthentication
+					if r.Xai.TokenVault.Cache.Redis.CloudAuthentication != nil {
+						var aiGatewayRedisAWSAuthentication20 *shared.AIGatewayRedisAWSAuthentication
+						if r.Xai.TokenVault.Cache.Redis.CloudAuthentication.Aws != nil {
+							accessKeyId22 := new(string)
+							if !r.Xai.TokenVault.Cache.Redis.CloudAuthentication.Aws.AccessKeyID.IsUnknown() && !r.Xai.TokenVault.Cache.Redis.CloudAuthentication.Aws.AccessKeyID.IsNull() {
+								*accessKeyId22 = r.Xai.TokenVault.Cache.Redis.CloudAuthentication.Aws.AccessKeyID.ValueString()
+							} else {
+								accessKeyId22 = nil
+							}
+							assumeRoleArn22 := new(string)
+							if !r.Xai.TokenVault.Cache.Redis.CloudAuthentication.Aws.AssumeRoleArn.IsUnknown() && !r.Xai.TokenVault.Cache.Redis.CloudAuthentication.Aws.AssumeRoleArn.IsNull() {
+								*assumeRoleArn22 = r.Xai.TokenVault.Cache.Redis.CloudAuthentication.Aws.AssumeRoleArn.ValueString()
+							} else {
+								assumeRoleArn22 = nil
+							}
+							cacheName20 := new(string)
+							if !r.Xai.TokenVault.Cache.Redis.CloudAuthentication.Aws.CacheName.IsUnknown() && !r.Xai.TokenVault.Cache.Redis.CloudAuthentication.Aws.CacheName.IsNull() {
+								*cacheName20 = r.Xai.TokenVault.Cache.Redis.CloudAuthentication.Aws.CacheName.ValueString()
+							} else {
+								cacheName20 = nil
+							}
+							isServerless20 := new(bool)
+							if !r.Xai.TokenVault.Cache.Redis.CloudAuthentication.Aws.IsServerless.IsUnknown() && !r.Xai.TokenVault.Cache.Redis.CloudAuthentication.Aws.IsServerless.IsNull() {
+								*isServerless20 = r.Xai.TokenVault.Cache.Redis.CloudAuthentication.Aws.IsServerless.ValueBool()
+							} else {
+								isServerless20 = nil
+							}
+							region21 := new(string)
+							if !r.Xai.TokenVault.Cache.Redis.CloudAuthentication.Aws.Region.IsUnknown() && !r.Xai.TokenVault.Cache.Redis.CloudAuthentication.Aws.Region.IsNull() {
+								*region21 = r.Xai.TokenVault.Cache.Redis.CloudAuthentication.Aws.Region.ValueString()
+							} else {
+								region21 = nil
+							}
+							roleSessionName22 := new(string)
+							if !r.Xai.TokenVault.Cache.Redis.CloudAuthentication.Aws.RoleSessionName.IsUnknown() && !r.Xai.TokenVault.Cache.Redis.CloudAuthentication.Aws.RoleSessionName.IsNull() {
+								*roleSessionName22 = r.Xai.TokenVault.Cache.Redis.CloudAuthentication.Aws.RoleSessionName.ValueString()
+							} else {
+								roleSessionName22 = nil
+							}
+							secretAccessKey22 := new(string)
+							if !r.Xai.TokenVault.Cache.Redis.CloudAuthentication.Aws.SecretAccessKey.IsUnknown() && !r.Xai.TokenVault.Cache.Redis.CloudAuthentication.Aws.SecretAccessKey.IsNull() {
+								*secretAccessKey22 = r.Xai.TokenVault.Cache.Redis.CloudAuthentication.Aws.SecretAccessKey.ValueString()
+							} else {
+								secretAccessKey22 = nil
+							}
+							aiGatewayRedisAWSAuthentication20 = &shared.AIGatewayRedisAWSAuthentication{
+								AccessKeyID:     accessKeyId22,
+								AssumeRoleArn:   assumeRoleArn22,
+								CacheName:       cacheName20,
+								IsServerless:    isServerless20,
+								Region:          region21,
+								RoleSessionName: roleSessionName22,
+								SecretAccessKey: secretAccessKey22,
+							}
+						}
+						if aiGatewayRedisAWSAuthentication20 != nil {
+							cloudAuthentication20 = &shared.AIGatewayRedisCloudAuthentication{
+								AIGatewayRedisAWSAuthentication: aiGatewayRedisAWSAuthentication20,
+							}
+						}
+						var aiGatewayRedisAzureAuthentication20 *shared.AIGatewayRedisAzureAuthentication
+						if r.Xai.TokenVault.Cache.Redis.CloudAuthentication.Azure != nil {
+							clientId21 := new(string)
+							if !r.Xai.TokenVault.Cache.Redis.CloudAuthentication.Azure.ClientID.IsUnknown() && !r.Xai.TokenVault.Cache.Redis.CloudAuthentication.Azure.ClientID.IsNull() {
+								*clientId21 = r.Xai.TokenVault.Cache.Redis.CloudAuthentication.Azure.ClientID.ValueString()
+							} else {
+								clientId21 = nil
+							}
+							clientSecret21 := new(string)
+							if !r.Xai.TokenVault.Cache.Redis.CloudAuthentication.Azure.ClientSecret.IsUnknown() && !r.Xai.TokenVault.Cache.Redis.CloudAuthentication.Azure.ClientSecret.IsNull() {
+								*clientSecret21 = r.Xai.TokenVault.Cache.Redis.CloudAuthentication.Azure.ClientSecret.ValueString()
+							} else {
+								clientSecret21 = nil
+							}
+							tenantId21 := new(string)
+							if !r.Xai.TokenVault.Cache.Redis.CloudAuthentication.Azure.TenantID.IsUnknown() && !r.Xai.TokenVault.Cache.Redis.CloudAuthentication.Azure.TenantID.IsNull() {
+								*tenantId21 = r.Xai.TokenVault.Cache.Redis.CloudAuthentication.Azure.TenantID.ValueString()
+							} else {
+								tenantId21 = nil
+							}
+							aiGatewayRedisAzureAuthentication20 = &shared.AIGatewayRedisAzureAuthentication{
+								ClientID:     clientId21,
+								ClientSecret: clientSecret21,
+								TenantID:     tenantId21,
+							}
+						}
+						if aiGatewayRedisAzureAuthentication20 != nil {
+							cloudAuthentication20 = &shared.AIGatewayRedisCloudAuthentication{
+								AIGatewayRedisAzureAuthentication: aiGatewayRedisAzureAuthentication20,
+							}
+						}
+						var aiGatewayRedisGCPAuthentication20 *shared.AIGatewayRedisGCPAuthentication
+						if r.Xai.TokenVault.Cache.Redis.CloudAuthentication.Gcp != nil {
+							serviceAccountJson21 := new(string)
+							if !r.Xai.TokenVault.Cache.Redis.CloudAuthentication.Gcp.ServiceAccountJSON.IsUnknown() && !r.Xai.TokenVault.Cache.Redis.CloudAuthentication.Gcp.ServiceAccountJSON.IsNull() {
+								*serviceAccountJson21 = r.Xai.TokenVault.Cache.Redis.CloudAuthentication.Gcp.ServiceAccountJSON.ValueString()
+							} else {
+								serviceAccountJson21 = nil
+							}
+							aiGatewayRedisGCPAuthentication20 = &shared.AIGatewayRedisGCPAuthentication{
+								ServiceAccountJSON: serviceAccountJson21,
+							}
+						}
+						if aiGatewayRedisGCPAuthentication20 != nil {
+							cloudAuthentication20 = &shared.AIGatewayRedisCloudAuthentication{
+								AIGatewayRedisGCPAuthentication: aiGatewayRedisGCPAuthentication20,
+							}
+						}
+					}
 					redis20 = &shared.AIGatewayRedisCloudConfiguration{
-						CloudAuthentication: cloudAuthentication20,
 						Cluster:             cluster20,
 						ConnectTimeout:      connectTimeout20,
 						ConnectionIsProxied: connectionIsProxied20,
@@ -29334,6 +29333,7 @@ func (r *AIGatewayModelProviderResourceModel) ToSharedUpdateAIGatewayModelProvid
 						Ssl:                 ssl20,
 						SslVerify:           sslVerify20,
 						Username:            username41,
+						CloudAuthentication: cloudAuthentication20,
 					}
 				}
 				cache20 = &shared.Cache{
@@ -29511,116 +29511,6 @@ func (r *AIGatewayModelProviderResourceModel) ToSharedUpdateAIGatewayModelProvid
 			if r.Sagemaker.TokenVault.Cache != nil {
 				var redis21 *shared.AIGatewayRedisCloudConfiguration
 				if r.Sagemaker.TokenVault.Cache.Redis != nil {
-					var cloudAuthentication21 *shared.CloudAuthentication
-					if r.Sagemaker.TokenVault.Cache.Redis.CloudAuthentication != nil {
-						var aiGatewayRedisAWSAuthentication21 *shared.AIGatewayRedisAWSAuthentication
-						if r.Sagemaker.TokenVault.Cache.Redis.CloudAuthentication.Aws != nil {
-							accessKeyId23 := new(string)
-							if !r.Sagemaker.TokenVault.Cache.Redis.CloudAuthentication.Aws.AccessKeyID.IsUnknown() && !r.Sagemaker.TokenVault.Cache.Redis.CloudAuthentication.Aws.AccessKeyID.IsNull() {
-								*accessKeyId23 = r.Sagemaker.TokenVault.Cache.Redis.CloudAuthentication.Aws.AccessKeyID.ValueString()
-							} else {
-								accessKeyId23 = nil
-							}
-							assumeRoleArn23 := new(string)
-							if !r.Sagemaker.TokenVault.Cache.Redis.CloudAuthentication.Aws.AssumeRoleArn.IsUnknown() && !r.Sagemaker.TokenVault.Cache.Redis.CloudAuthentication.Aws.AssumeRoleArn.IsNull() {
-								*assumeRoleArn23 = r.Sagemaker.TokenVault.Cache.Redis.CloudAuthentication.Aws.AssumeRoleArn.ValueString()
-							} else {
-								assumeRoleArn23 = nil
-							}
-							cacheName21 := new(string)
-							if !r.Sagemaker.TokenVault.Cache.Redis.CloudAuthentication.Aws.CacheName.IsUnknown() && !r.Sagemaker.TokenVault.Cache.Redis.CloudAuthentication.Aws.CacheName.IsNull() {
-								*cacheName21 = r.Sagemaker.TokenVault.Cache.Redis.CloudAuthentication.Aws.CacheName.ValueString()
-							} else {
-								cacheName21 = nil
-							}
-							isServerless21 := new(bool)
-							if !r.Sagemaker.TokenVault.Cache.Redis.CloudAuthentication.Aws.IsServerless.IsUnknown() && !r.Sagemaker.TokenVault.Cache.Redis.CloudAuthentication.Aws.IsServerless.IsNull() {
-								*isServerless21 = r.Sagemaker.TokenVault.Cache.Redis.CloudAuthentication.Aws.IsServerless.ValueBool()
-							} else {
-								isServerless21 = nil
-							}
-							region22 := new(string)
-							if !r.Sagemaker.TokenVault.Cache.Redis.CloudAuthentication.Aws.Region.IsUnknown() && !r.Sagemaker.TokenVault.Cache.Redis.CloudAuthentication.Aws.Region.IsNull() {
-								*region22 = r.Sagemaker.TokenVault.Cache.Redis.CloudAuthentication.Aws.Region.ValueString()
-							} else {
-								region22 = nil
-							}
-							roleSessionName23 := new(string)
-							if !r.Sagemaker.TokenVault.Cache.Redis.CloudAuthentication.Aws.RoleSessionName.IsUnknown() && !r.Sagemaker.TokenVault.Cache.Redis.CloudAuthentication.Aws.RoleSessionName.IsNull() {
-								*roleSessionName23 = r.Sagemaker.TokenVault.Cache.Redis.CloudAuthentication.Aws.RoleSessionName.ValueString()
-							} else {
-								roleSessionName23 = nil
-							}
-							secretAccessKey23 := new(string)
-							if !r.Sagemaker.TokenVault.Cache.Redis.CloudAuthentication.Aws.SecretAccessKey.IsUnknown() && !r.Sagemaker.TokenVault.Cache.Redis.CloudAuthentication.Aws.SecretAccessKey.IsNull() {
-								*secretAccessKey23 = r.Sagemaker.TokenVault.Cache.Redis.CloudAuthentication.Aws.SecretAccessKey.ValueString()
-							} else {
-								secretAccessKey23 = nil
-							}
-							aiGatewayRedisAWSAuthentication21 = &shared.AIGatewayRedisAWSAuthentication{
-								AccessKeyID:     accessKeyId23,
-								AssumeRoleArn:   assumeRoleArn23,
-								CacheName:       cacheName21,
-								IsServerless:    isServerless21,
-								Region:          region22,
-								RoleSessionName: roleSessionName23,
-								SecretAccessKey: secretAccessKey23,
-							}
-						}
-						if aiGatewayRedisAWSAuthentication21 != nil {
-							cloudAuthentication21 = &shared.CloudAuthentication{
-								AIGatewayRedisAWSAuthentication: aiGatewayRedisAWSAuthentication21,
-							}
-						}
-						var aiGatewayRedisAzureAuthentication21 *shared.AIGatewayRedisAzureAuthentication
-						if r.Sagemaker.TokenVault.Cache.Redis.CloudAuthentication.Azure != nil {
-							clientId22 := new(string)
-							if !r.Sagemaker.TokenVault.Cache.Redis.CloudAuthentication.Azure.ClientID.IsUnknown() && !r.Sagemaker.TokenVault.Cache.Redis.CloudAuthentication.Azure.ClientID.IsNull() {
-								*clientId22 = r.Sagemaker.TokenVault.Cache.Redis.CloudAuthentication.Azure.ClientID.ValueString()
-							} else {
-								clientId22 = nil
-							}
-							clientSecret22 := new(string)
-							if !r.Sagemaker.TokenVault.Cache.Redis.CloudAuthentication.Azure.ClientSecret.IsUnknown() && !r.Sagemaker.TokenVault.Cache.Redis.CloudAuthentication.Azure.ClientSecret.IsNull() {
-								*clientSecret22 = r.Sagemaker.TokenVault.Cache.Redis.CloudAuthentication.Azure.ClientSecret.ValueString()
-							} else {
-								clientSecret22 = nil
-							}
-							tenantId22 := new(string)
-							if !r.Sagemaker.TokenVault.Cache.Redis.CloudAuthentication.Azure.TenantID.IsUnknown() && !r.Sagemaker.TokenVault.Cache.Redis.CloudAuthentication.Azure.TenantID.IsNull() {
-								*tenantId22 = r.Sagemaker.TokenVault.Cache.Redis.CloudAuthentication.Azure.TenantID.ValueString()
-							} else {
-								tenantId22 = nil
-							}
-							aiGatewayRedisAzureAuthentication21 = &shared.AIGatewayRedisAzureAuthentication{
-								ClientID:     clientId22,
-								ClientSecret: clientSecret22,
-								TenantID:     tenantId22,
-							}
-						}
-						if aiGatewayRedisAzureAuthentication21 != nil {
-							cloudAuthentication21 = &shared.CloudAuthentication{
-								AIGatewayRedisAzureAuthentication: aiGatewayRedisAzureAuthentication21,
-							}
-						}
-						var aiGatewayRedisGCPAuthentication21 *shared.AIGatewayRedisGCPAuthentication
-						if r.Sagemaker.TokenVault.Cache.Redis.CloudAuthentication.Gcp != nil {
-							serviceAccountJson22 := new(string)
-							if !r.Sagemaker.TokenVault.Cache.Redis.CloudAuthentication.Gcp.ServiceAccountJSON.IsUnknown() && !r.Sagemaker.TokenVault.Cache.Redis.CloudAuthentication.Gcp.ServiceAccountJSON.IsNull() {
-								*serviceAccountJson22 = r.Sagemaker.TokenVault.Cache.Redis.CloudAuthentication.Gcp.ServiceAccountJSON.ValueString()
-							} else {
-								serviceAccountJson22 = nil
-							}
-							aiGatewayRedisGCPAuthentication21 = &shared.AIGatewayRedisGCPAuthentication{
-								ServiceAccountJSON: serviceAccountJson22,
-							}
-						}
-						if aiGatewayRedisGCPAuthentication21 != nil {
-							cloudAuthentication21 = &shared.CloudAuthentication{
-								AIGatewayRedisGCPAuthentication: aiGatewayRedisGCPAuthentication21,
-							}
-						}
-					}
 					var cluster21 *shared.Cluster
 					if r.Sagemaker.TokenVault.Cache.Redis.Cluster != nil {
 						maxRedirections21 := new(int64)
@@ -29803,8 +29693,117 @@ func (r *AIGatewayModelProviderResourceModel) ToSharedUpdateAIGatewayModelProvid
 					} else {
 						username43 = nil
 					}
+					var cloudAuthentication21 *shared.AIGatewayRedisCloudAuthentication
+					if r.Sagemaker.TokenVault.Cache.Redis.CloudAuthentication != nil {
+						var aiGatewayRedisAWSAuthentication21 *shared.AIGatewayRedisAWSAuthentication
+						if r.Sagemaker.TokenVault.Cache.Redis.CloudAuthentication.Aws != nil {
+							accessKeyId23 := new(string)
+							if !r.Sagemaker.TokenVault.Cache.Redis.CloudAuthentication.Aws.AccessKeyID.IsUnknown() && !r.Sagemaker.TokenVault.Cache.Redis.CloudAuthentication.Aws.AccessKeyID.IsNull() {
+								*accessKeyId23 = r.Sagemaker.TokenVault.Cache.Redis.CloudAuthentication.Aws.AccessKeyID.ValueString()
+							} else {
+								accessKeyId23 = nil
+							}
+							assumeRoleArn23 := new(string)
+							if !r.Sagemaker.TokenVault.Cache.Redis.CloudAuthentication.Aws.AssumeRoleArn.IsUnknown() && !r.Sagemaker.TokenVault.Cache.Redis.CloudAuthentication.Aws.AssumeRoleArn.IsNull() {
+								*assumeRoleArn23 = r.Sagemaker.TokenVault.Cache.Redis.CloudAuthentication.Aws.AssumeRoleArn.ValueString()
+							} else {
+								assumeRoleArn23 = nil
+							}
+							cacheName21 := new(string)
+							if !r.Sagemaker.TokenVault.Cache.Redis.CloudAuthentication.Aws.CacheName.IsUnknown() && !r.Sagemaker.TokenVault.Cache.Redis.CloudAuthentication.Aws.CacheName.IsNull() {
+								*cacheName21 = r.Sagemaker.TokenVault.Cache.Redis.CloudAuthentication.Aws.CacheName.ValueString()
+							} else {
+								cacheName21 = nil
+							}
+							isServerless21 := new(bool)
+							if !r.Sagemaker.TokenVault.Cache.Redis.CloudAuthentication.Aws.IsServerless.IsUnknown() && !r.Sagemaker.TokenVault.Cache.Redis.CloudAuthentication.Aws.IsServerless.IsNull() {
+								*isServerless21 = r.Sagemaker.TokenVault.Cache.Redis.CloudAuthentication.Aws.IsServerless.ValueBool()
+							} else {
+								isServerless21 = nil
+							}
+							region22 := new(string)
+							if !r.Sagemaker.TokenVault.Cache.Redis.CloudAuthentication.Aws.Region.IsUnknown() && !r.Sagemaker.TokenVault.Cache.Redis.CloudAuthentication.Aws.Region.IsNull() {
+								*region22 = r.Sagemaker.TokenVault.Cache.Redis.CloudAuthentication.Aws.Region.ValueString()
+							} else {
+								region22 = nil
+							}
+							roleSessionName23 := new(string)
+							if !r.Sagemaker.TokenVault.Cache.Redis.CloudAuthentication.Aws.RoleSessionName.IsUnknown() && !r.Sagemaker.TokenVault.Cache.Redis.CloudAuthentication.Aws.RoleSessionName.IsNull() {
+								*roleSessionName23 = r.Sagemaker.TokenVault.Cache.Redis.CloudAuthentication.Aws.RoleSessionName.ValueString()
+							} else {
+								roleSessionName23 = nil
+							}
+							secretAccessKey23 := new(string)
+							if !r.Sagemaker.TokenVault.Cache.Redis.CloudAuthentication.Aws.SecretAccessKey.IsUnknown() && !r.Sagemaker.TokenVault.Cache.Redis.CloudAuthentication.Aws.SecretAccessKey.IsNull() {
+								*secretAccessKey23 = r.Sagemaker.TokenVault.Cache.Redis.CloudAuthentication.Aws.SecretAccessKey.ValueString()
+							} else {
+								secretAccessKey23 = nil
+							}
+							aiGatewayRedisAWSAuthentication21 = &shared.AIGatewayRedisAWSAuthentication{
+								AccessKeyID:     accessKeyId23,
+								AssumeRoleArn:   assumeRoleArn23,
+								CacheName:       cacheName21,
+								IsServerless:    isServerless21,
+								Region:          region22,
+								RoleSessionName: roleSessionName23,
+								SecretAccessKey: secretAccessKey23,
+							}
+						}
+						if aiGatewayRedisAWSAuthentication21 != nil {
+							cloudAuthentication21 = &shared.AIGatewayRedisCloudAuthentication{
+								AIGatewayRedisAWSAuthentication: aiGatewayRedisAWSAuthentication21,
+							}
+						}
+						var aiGatewayRedisAzureAuthentication21 *shared.AIGatewayRedisAzureAuthentication
+						if r.Sagemaker.TokenVault.Cache.Redis.CloudAuthentication.Azure != nil {
+							clientId22 := new(string)
+							if !r.Sagemaker.TokenVault.Cache.Redis.CloudAuthentication.Azure.ClientID.IsUnknown() && !r.Sagemaker.TokenVault.Cache.Redis.CloudAuthentication.Azure.ClientID.IsNull() {
+								*clientId22 = r.Sagemaker.TokenVault.Cache.Redis.CloudAuthentication.Azure.ClientID.ValueString()
+							} else {
+								clientId22 = nil
+							}
+							clientSecret22 := new(string)
+							if !r.Sagemaker.TokenVault.Cache.Redis.CloudAuthentication.Azure.ClientSecret.IsUnknown() && !r.Sagemaker.TokenVault.Cache.Redis.CloudAuthentication.Azure.ClientSecret.IsNull() {
+								*clientSecret22 = r.Sagemaker.TokenVault.Cache.Redis.CloudAuthentication.Azure.ClientSecret.ValueString()
+							} else {
+								clientSecret22 = nil
+							}
+							tenantId22 := new(string)
+							if !r.Sagemaker.TokenVault.Cache.Redis.CloudAuthentication.Azure.TenantID.IsUnknown() && !r.Sagemaker.TokenVault.Cache.Redis.CloudAuthentication.Azure.TenantID.IsNull() {
+								*tenantId22 = r.Sagemaker.TokenVault.Cache.Redis.CloudAuthentication.Azure.TenantID.ValueString()
+							} else {
+								tenantId22 = nil
+							}
+							aiGatewayRedisAzureAuthentication21 = &shared.AIGatewayRedisAzureAuthentication{
+								ClientID:     clientId22,
+								ClientSecret: clientSecret22,
+								TenantID:     tenantId22,
+							}
+						}
+						if aiGatewayRedisAzureAuthentication21 != nil {
+							cloudAuthentication21 = &shared.AIGatewayRedisCloudAuthentication{
+								AIGatewayRedisAzureAuthentication: aiGatewayRedisAzureAuthentication21,
+							}
+						}
+						var aiGatewayRedisGCPAuthentication21 *shared.AIGatewayRedisGCPAuthentication
+						if r.Sagemaker.TokenVault.Cache.Redis.CloudAuthentication.Gcp != nil {
+							serviceAccountJson22 := new(string)
+							if !r.Sagemaker.TokenVault.Cache.Redis.CloudAuthentication.Gcp.ServiceAccountJSON.IsUnknown() && !r.Sagemaker.TokenVault.Cache.Redis.CloudAuthentication.Gcp.ServiceAccountJSON.IsNull() {
+								*serviceAccountJson22 = r.Sagemaker.TokenVault.Cache.Redis.CloudAuthentication.Gcp.ServiceAccountJSON.ValueString()
+							} else {
+								serviceAccountJson22 = nil
+							}
+							aiGatewayRedisGCPAuthentication21 = &shared.AIGatewayRedisGCPAuthentication{
+								ServiceAccountJSON: serviceAccountJson22,
+							}
+						}
+						if aiGatewayRedisGCPAuthentication21 != nil {
+							cloudAuthentication21 = &shared.AIGatewayRedisCloudAuthentication{
+								AIGatewayRedisGCPAuthentication: aiGatewayRedisGCPAuthentication21,
+							}
+						}
+					}
 					redis21 = &shared.AIGatewayRedisCloudConfiguration{
-						CloudAuthentication: cloudAuthentication21,
 						Cluster:             cluster21,
 						ConnectTimeout:      connectTimeout21,
 						ConnectionIsProxied: connectionIsProxied21,
@@ -29820,6 +29819,7 @@ func (r *AIGatewayModelProviderResourceModel) ToSharedUpdateAIGatewayModelProvid
 						Ssl:                 ssl21,
 						SslVerify:           sslVerify21,
 						Username:            username43,
+						CloudAuthentication: cloudAuthentication21,
 					}
 				}
 				cache21 = &shared.Cache{
@@ -30045,116 +30045,6 @@ func (r *AIGatewayModelProviderResourceModel) ToSharedUpdateAIGatewayModelProvid
 			if r.Togetherai.TokenVault.Cache != nil {
 				var redis22 *shared.AIGatewayRedisCloudConfiguration
 				if r.Togetherai.TokenVault.Cache.Redis != nil {
-					var cloudAuthentication22 *shared.CloudAuthentication
-					if r.Togetherai.TokenVault.Cache.Redis.CloudAuthentication != nil {
-						var aiGatewayRedisAWSAuthentication22 *shared.AIGatewayRedisAWSAuthentication
-						if r.Togetherai.TokenVault.Cache.Redis.CloudAuthentication.Aws != nil {
-							accessKeyId25 := new(string)
-							if !r.Togetherai.TokenVault.Cache.Redis.CloudAuthentication.Aws.AccessKeyID.IsUnknown() && !r.Togetherai.TokenVault.Cache.Redis.CloudAuthentication.Aws.AccessKeyID.IsNull() {
-								*accessKeyId25 = r.Togetherai.TokenVault.Cache.Redis.CloudAuthentication.Aws.AccessKeyID.ValueString()
-							} else {
-								accessKeyId25 = nil
-							}
-							assumeRoleArn24 := new(string)
-							if !r.Togetherai.TokenVault.Cache.Redis.CloudAuthentication.Aws.AssumeRoleArn.IsUnknown() && !r.Togetherai.TokenVault.Cache.Redis.CloudAuthentication.Aws.AssumeRoleArn.IsNull() {
-								*assumeRoleArn24 = r.Togetherai.TokenVault.Cache.Redis.CloudAuthentication.Aws.AssumeRoleArn.ValueString()
-							} else {
-								assumeRoleArn24 = nil
-							}
-							cacheName22 := new(string)
-							if !r.Togetherai.TokenVault.Cache.Redis.CloudAuthentication.Aws.CacheName.IsUnknown() && !r.Togetherai.TokenVault.Cache.Redis.CloudAuthentication.Aws.CacheName.IsNull() {
-								*cacheName22 = r.Togetherai.TokenVault.Cache.Redis.CloudAuthentication.Aws.CacheName.ValueString()
-							} else {
-								cacheName22 = nil
-							}
-							isServerless22 := new(bool)
-							if !r.Togetherai.TokenVault.Cache.Redis.CloudAuthentication.Aws.IsServerless.IsUnknown() && !r.Togetherai.TokenVault.Cache.Redis.CloudAuthentication.Aws.IsServerless.IsNull() {
-								*isServerless22 = r.Togetherai.TokenVault.Cache.Redis.CloudAuthentication.Aws.IsServerless.ValueBool()
-							} else {
-								isServerless22 = nil
-							}
-							region23 := new(string)
-							if !r.Togetherai.TokenVault.Cache.Redis.CloudAuthentication.Aws.Region.IsUnknown() && !r.Togetherai.TokenVault.Cache.Redis.CloudAuthentication.Aws.Region.IsNull() {
-								*region23 = r.Togetherai.TokenVault.Cache.Redis.CloudAuthentication.Aws.Region.ValueString()
-							} else {
-								region23 = nil
-							}
-							roleSessionName24 := new(string)
-							if !r.Togetherai.TokenVault.Cache.Redis.CloudAuthentication.Aws.RoleSessionName.IsUnknown() && !r.Togetherai.TokenVault.Cache.Redis.CloudAuthentication.Aws.RoleSessionName.IsNull() {
-								*roleSessionName24 = r.Togetherai.TokenVault.Cache.Redis.CloudAuthentication.Aws.RoleSessionName.ValueString()
-							} else {
-								roleSessionName24 = nil
-							}
-							secretAccessKey25 := new(string)
-							if !r.Togetherai.TokenVault.Cache.Redis.CloudAuthentication.Aws.SecretAccessKey.IsUnknown() && !r.Togetherai.TokenVault.Cache.Redis.CloudAuthentication.Aws.SecretAccessKey.IsNull() {
-								*secretAccessKey25 = r.Togetherai.TokenVault.Cache.Redis.CloudAuthentication.Aws.SecretAccessKey.ValueString()
-							} else {
-								secretAccessKey25 = nil
-							}
-							aiGatewayRedisAWSAuthentication22 = &shared.AIGatewayRedisAWSAuthentication{
-								AccessKeyID:     accessKeyId25,
-								AssumeRoleArn:   assumeRoleArn24,
-								CacheName:       cacheName22,
-								IsServerless:    isServerless22,
-								Region:          region23,
-								RoleSessionName: roleSessionName24,
-								SecretAccessKey: secretAccessKey25,
-							}
-						}
-						if aiGatewayRedisAWSAuthentication22 != nil {
-							cloudAuthentication22 = &shared.CloudAuthentication{
-								AIGatewayRedisAWSAuthentication: aiGatewayRedisAWSAuthentication22,
-							}
-						}
-						var aiGatewayRedisAzureAuthentication22 *shared.AIGatewayRedisAzureAuthentication
-						if r.Togetherai.TokenVault.Cache.Redis.CloudAuthentication.Azure != nil {
-							clientId23 := new(string)
-							if !r.Togetherai.TokenVault.Cache.Redis.CloudAuthentication.Azure.ClientID.IsUnknown() && !r.Togetherai.TokenVault.Cache.Redis.CloudAuthentication.Azure.ClientID.IsNull() {
-								*clientId23 = r.Togetherai.TokenVault.Cache.Redis.CloudAuthentication.Azure.ClientID.ValueString()
-							} else {
-								clientId23 = nil
-							}
-							clientSecret23 := new(string)
-							if !r.Togetherai.TokenVault.Cache.Redis.CloudAuthentication.Azure.ClientSecret.IsUnknown() && !r.Togetherai.TokenVault.Cache.Redis.CloudAuthentication.Azure.ClientSecret.IsNull() {
-								*clientSecret23 = r.Togetherai.TokenVault.Cache.Redis.CloudAuthentication.Azure.ClientSecret.ValueString()
-							} else {
-								clientSecret23 = nil
-							}
-							tenantId23 := new(string)
-							if !r.Togetherai.TokenVault.Cache.Redis.CloudAuthentication.Azure.TenantID.IsUnknown() && !r.Togetherai.TokenVault.Cache.Redis.CloudAuthentication.Azure.TenantID.IsNull() {
-								*tenantId23 = r.Togetherai.TokenVault.Cache.Redis.CloudAuthentication.Azure.TenantID.ValueString()
-							} else {
-								tenantId23 = nil
-							}
-							aiGatewayRedisAzureAuthentication22 = &shared.AIGatewayRedisAzureAuthentication{
-								ClientID:     clientId23,
-								ClientSecret: clientSecret23,
-								TenantID:     tenantId23,
-							}
-						}
-						if aiGatewayRedisAzureAuthentication22 != nil {
-							cloudAuthentication22 = &shared.CloudAuthentication{
-								AIGatewayRedisAzureAuthentication: aiGatewayRedisAzureAuthentication22,
-							}
-						}
-						var aiGatewayRedisGCPAuthentication22 *shared.AIGatewayRedisGCPAuthentication
-						if r.Togetherai.TokenVault.Cache.Redis.CloudAuthentication.Gcp != nil {
-							serviceAccountJson23 := new(string)
-							if !r.Togetherai.TokenVault.Cache.Redis.CloudAuthentication.Gcp.ServiceAccountJSON.IsUnknown() && !r.Togetherai.TokenVault.Cache.Redis.CloudAuthentication.Gcp.ServiceAccountJSON.IsNull() {
-								*serviceAccountJson23 = r.Togetherai.TokenVault.Cache.Redis.CloudAuthentication.Gcp.ServiceAccountJSON.ValueString()
-							} else {
-								serviceAccountJson23 = nil
-							}
-							aiGatewayRedisGCPAuthentication22 = &shared.AIGatewayRedisGCPAuthentication{
-								ServiceAccountJSON: serviceAccountJson23,
-							}
-						}
-						if aiGatewayRedisGCPAuthentication22 != nil {
-							cloudAuthentication22 = &shared.CloudAuthentication{
-								AIGatewayRedisGCPAuthentication: aiGatewayRedisGCPAuthentication22,
-							}
-						}
-					}
 					var cluster22 *shared.Cluster
 					if r.Togetherai.TokenVault.Cache.Redis.Cluster != nil {
 						maxRedirections22 := new(int64)
@@ -30337,8 +30227,117 @@ func (r *AIGatewayModelProviderResourceModel) ToSharedUpdateAIGatewayModelProvid
 					} else {
 						username45 = nil
 					}
+					var cloudAuthentication22 *shared.AIGatewayRedisCloudAuthentication
+					if r.Togetherai.TokenVault.Cache.Redis.CloudAuthentication != nil {
+						var aiGatewayRedisAWSAuthentication22 *shared.AIGatewayRedisAWSAuthentication
+						if r.Togetherai.TokenVault.Cache.Redis.CloudAuthentication.Aws != nil {
+							accessKeyId25 := new(string)
+							if !r.Togetherai.TokenVault.Cache.Redis.CloudAuthentication.Aws.AccessKeyID.IsUnknown() && !r.Togetherai.TokenVault.Cache.Redis.CloudAuthentication.Aws.AccessKeyID.IsNull() {
+								*accessKeyId25 = r.Togetherai.TokenVault.Cache.Redis.CloudAuthentication.Aws.AccessKeyID.ValueString()
+							} else {
+								accessKeyId25 = nil
+							}
+							assumeRoleArn24 := new(string)
+							if !r.Togetherai.TokenVault.Cache.Redis.CloudAuthentication.Aws.AssumeRoleArn.IsUnknown() && !r.Togetherai.TokenVault.Cache.Redis.CloudAuthentication.Aws.AssumeRoleArn.IsNull() {
+								*assumeRoleArn24 = r.Togetherai.TokenVault.Cache.Redis.CloudAuthentication.Aws.AssumeRoleArn.ValueString()
+							} else {
+								assumeRoleArn24 = nil
+							}
+							cacheName22 := new(string)
+							if !r.Togetherai.TokenVault.Cache.Redis.CloudAuthentication.Aws.CacheName.IsUnknown() && !r.Togetherai.TokenVault.Cache.Redis.CloudAuthentication.Aws.CacheName.IsNull() {
+								*cacheName22 = r.Togetherai.TokenVault.Cache.Redis.CloudAuthentication.Aws.CacheName.ValueString()
+							} else {
+								cacheName22 = nil
+							}
+							isServerless22 := new(bool)
+							if !r.Togetherai.TokenVault.Cache.Redis.CloudAuthentication.Aws.IsServerless.IsUnknown() && !r.Togetherai.TokenVault.Cache.Redis.CloudAuthentication.Aws.IsServerless.IsNull() {
+								*isServerless22 = r.Togetherai.TokenVault.Cache.Redis.CloudAuthentication.Aws.IsServerless.ValueBool()
+							} else {
+								isServerless22 = nil
+							}
+							region23 := new(string)
+							if !r.Togetherai.TokenVault.Cache.Redis.CloudAuthentication.Aws.Region.IsUnknown() && !r.Togetherai.TokenVault.Cache.Redis.CloudAuthentication.Aws.Region.IsNull() {
+								*region23 = r.Togetherai.TokenVault.Cache.Redis.CloudAuthentication.Aws.Region.ValueString()
+							} else {
+								region23 = nil
+							}
+							roleSessionName24 := new(string)
+							if !r.Togetherai.TokenVault.Cache.Redis.CloudAuthentication.Aws.RoleSessionName.IsUnknown() && !r.Togetherai.TokenVault.Cache.Redis.CloudAuthentication.Aws.RoleSessionName.IsNull() {
+								*roleSessionName24 = r.Togetherai.TokenVault.Cache.Redis.CloudAuthentication.Aws.RoleSessionName.ValueString()
+							} else {
+								roleSessionName24 = nil
+							}
+							secretAccessKey25 := new(string)
+							if !r.Togetherai.TokenVault.Cache.Redis.CloudAuthentication.Aws.SecretAccessKey.IsUnknown() && !r.Togetherai.TokenVault.Cache.Redis.CloudAuthentication.Aws.SecretAccessKey.IsNull() {
+								*secretAccessKey25 = r.Togetherai.TokenVault.Cache.Redis.CloudAuthentication.Aws.SecretAccessKey.ValueString()
+							} else {
+								secretAccessKey25 = nil
+							}
+							aiGatewayRedisAWSAuthentication22 = &shared.AIGatewayRedisAWSAuthentication{
+								AccessKeyID:     accessKeyId25,
+								AssumeRoleArn:   assumeRoleArn24,
+								CacheName:       cacheName22,
+								IsServerless:    isServerless22,
+								Region:          region23,
+								RoleSessionName: roleSessionName24,
+								SecretAccessKey: secretAccessKey25,
+							}
+						}
+						if aiGatewayRedisAWSAuthentication22 != nil {
+							cloudAuthentication22 = &shared.AIGatewayRedisCloudAuthentication{
+								AIGatewayRedisAWSAuthentication: aiGatewayRedisAWSAuthentication22,
+							}
+						}
+						var aiGatewayRedisAzureAuthentication22 *shared.AIGatewayRedisAzureAuthentication
+						if r.Togetherai.TokenVault.Cache.Redis.CloudAuthentication.Azure != nil {
+							clientId23 := new(string)
+							if !r.Togetherai.TokenVault.Cache.Redis.CloudAuthentication.Azure.ClientID.IsUnknown() && !r.Togetherai.TokenVault.Cache.Redis.CloudAuthentication.Azure.ClientID.IsNull() {
+								*clientId23 = r.Togetherai.TokenVault.Cache.Redis.CloudAuthentication.Azure.ClientID.ValueString()
+							} else {
+								clientId23 = nil
+							}
+							clientSecret23 := new(string)
+							if !r.Togetherai.TokenVault.Cache.Redis.CloudAuthentication.Azure.ClientSecret.IsUnknown() && !r.Togetherai.TokenVault.Cache.Redis.CloudAuthentication.Azure.ClientSecret.IsNull() {
+								*clientSecret23 = r.Togetherai.TokenVault.Cache.Redis.CloudAuthentication.Azure.ClientSecret.ValueString()
+							} else {
+								clientSecret23 = nil
+							}
+							tenantId23 := new(string)
+							if !r.Togetherai.TokenVault.Cache.Redis.CloudAuthentication.Azure.TenantID.IsUnknown() && !r.Togetherai.TokenVault.Cache.Redis.CloudAuthentication.Azure.TenantID.IsNull() {
+								*tenantId23 = r.Togetherai.TokenVault.Cache.Redis.CloudAuthentication.Azure.TenantID.ValueString()
+							} else {
+								tenantId23 = nil
+							}
+							aiGatewayRedisAzureAuthentication22 = &shared.AIGatewayRedisAzureAuthentication{
+								ClientID:     clientId23,
+								ClientSecret: clientSecret23,
+								TenantID:     tenantId23,
+							}
+						}
+						if aiGatewayRedisAzureAuthentication22 != nil {
+							cloudAuthentication22 = &shared.AIGatewayRedisCloudAuthentication{
+								AIGatewayRedisAzureAuthentication: aiGatewayRedisAzureAuthentication22,
+							}
+						}
+						var aiGatewayRedisGCPAuthentication22 *shared.AIGatewayRedisGCPAuthentication
+						if r.Togetherai.TokenVault.Cache.Redis.CloudAuthentication.Gcp != nil {
+							serviceAccountJson23 := new(string)
+							if !r.Togetherai.TokenVault.Cache.Redis.CloudAuthentication.Gcp.ServiceAccountJSON.IsUnknown() && !r.Togetherai.TokenVault.Cache.Redis.CloudAuthentication.Gcp.ServiceAccountJSON.IsNull() {
+								*serviceAccountJson23 = r.Togetherai.TokenVault.Cache.Redis.CloudAuthentication.Gcp.ServiceAccountJSON.ValueString()
+							} else {
+								serviceAccountJson23 = nil
+							}
+							aiGatewayRedisGCPAuthentication22 = &shared.AIGatewayRedisGCPAuthentication{
+								ServiceAccountJSON: serviceAccountJson23,
+							}
+						}
+						if aiGatewayRedisGCPAuthentication22 != nil {
+							cloudAuthentication22 = &shared.AIGatewayRedisCloudAuthentication{
+								AIGatewayRedisGCPAuthentication: aiGatewayRedisGCPAuthentication22,
+							}
+						}
+					}
 					redis22 = &shared.AIGatewayRedisCloudConfiguration{
-						CloudAuthentication: cloudAuthentication22,
 						Cluster:             cluster22,
 						ConnectTimeout:      connectTimeout22,
 						ConnectionIsProxied: connectionIsProxied22,
@@ -30354,6 +30353,7 @@ func (r *AIGatewayModelProviderResourceModel) ToSharedUpdateAIGatewayModelProvid
 						Ssl:                 ssl22,
 						SslVerify:           sslVerify22,
 						Username:            username45,
+						CloudAuthentication: cloudAuthentication22,
 					}
 				}
 				cache22 = &shared.Cache{
@@ -30531,116 +30531,6 @@ func (r *AIGatewayModelProviderResourceModel) ToSharedUpdateAIGatewayModelProvid
 			if r.Typesafe.TokenVault.Cache != nil {
 				var redis23 *shared.AIGatewayRedisCloudConfiguration
 				if r.Typesafe.TokenVault.Cache.Redis != nil {
-					var cloudAuthentication23 *shared.CloudAuthentication
-					if r.Typesafe.TokenVault.Cache.Redis.CloudAuthentication != nil {
-						var aiGatewayRedisAWSAuthentication23 *shared.AIGatewayRedisAWSAuthentication
-						if r.Typesafe.TokenVault.Cache.Redis.CloudAuthentication.Aws != nil {
-							accessKeyId26 := new(string)
-							if !r.Typesafe.TokenVault.Cache.Redis.CloudAuthentication.Aws.AccessKeyID.IsUnknown() && !r.Typesafe.TokenVault.Cache.Redis.CloudAuthentication.Aws.AccessKeyID.IsNull() {
-								*accessKeyId26 = r.Typesafe.TokenVault.Cache.Redis.CloudAuthentication.Aws.AccessKeyID.ValueString()
-							} else {
-								accessKeyId26 = nil
-							}
-							assumeRoleArn25 := new(string)
-							if !r.Typesafe.TokenVault.Cache.Redis.CloudAuthentication.Aws.AssumeRoleArn.IsUnknown() && !r.Typesafe.TokenVault.Cache.Redis.CloudAuthentication.Aws.AssumeRoleArn.IsNull() {
-								*assumeRoleArn25 = r.Typesafe.TokenVault.Cache.Redis.CloudAuthentication.Aws.AssumeRoleArn.ValueString()
-							} else {
-								assumeRoleArn25 = nil
-							}
-							cacheName23 := new(string)
-							if !r.Typesafe.TokenVault.Cache.Redis.CloudAuthentication.Aws.CacheName.IsUnknown() && !r.Typesafe.TokenVault.Cache.Redis.CloudAuthentication.Aws.CacheName.IsNull() {
-								*cacheName23 = r.Typesafe.TokenVault.Cache.Redis.CloudAuthentication.Aws.CacheName.ValueString()
-							} else {
-								cacheName23 = nil
-							}
-							isServerless23 := new(bool)
-							if !r.Typesafe.TokenVault.Cache.Redis.CloudAuthentication.Aws.IsServerless.IsUnknown() && !r.Typesafe.TokenVault.Cache.Redis.CloudAuthentication.Aws.IsServerless.IsNull() {
-								*isServerless23 = r.Typesafe.TokenVault.Cache.Redis.CloudAuthentication.Aws.IsServerless.ValueBool()
-							} else {
-								isServerless23 = nil
-							}
-							region24 := new(string)
-							if !r.Typesafe.TokenVault.Cache.Redis.CloudAuthentication.Aws.Region.IsUnknown() && !r.Typesafe.TokenVault.Cache.Redis.CloudAuthentication.Aws.Region.IsNull() {
-								*region24 = r.Typesafe.TokenVault.Cache.Redis.CloudAuthentication.Aws.Region.ValueString()
-							} else {
-								region24 = nil
-							}
-							roleSessionName25 := new(string)
-							if !r.Typesafe.TokenVault.Cache.Redis.CloudAuthentication.Aws.RoleSessionName.IsUnknown() && !r.Typesafe.TokenVault.Cache.Redis.CloudAuthentication.Aws.RoleSessionName.IsNull() {
-								*roleSessionName25 = r.Typesafe.TokenVault.Cache.Redis.CloudAuthentication.Aws.RoleSessionName.ValueString()
-							} else {
-								roleSessionName25 = nil
-							}
-							secretAccessKey26 := new(string)
-							if !r.Typesafe.TokenVault.Cache.Redis.CloudAuthentication.Aws.SecretAccessKey.IsUnknown() && !r.Typesafe.TokenVault.Cache.Redis.CloudAuthentication.Aws.SecretAccessKey.IsNull() {
-								*secretAccessKey26 = r.Typesafe.TokenVault.Cache.Redis.CloudAuthentication.Aws.SecretAccessKey.ValueString()
-							} else {
-								secretAccessKey26 = nil
-							}
-							aiGatewayRedisAWSAuthentication23 = &shared.AIGatewayRedisAWSAuthentication{
-								AccessKeyID:     accessKeyId26,
-								AssumeRoleArn:   assumeRoleArn25,
-								CacheName:       cacheName23,
-								IsServerless:    isServerless23,
-								Region:          region24,
-								RoleSessionName: roleSessionName25,
-								SecretAccessKey: secretAccessKey26,
-							}
-						}
-						if aiGatewayRedisAWSAuthentication23 != nil {
-							cloudAuthentication23 = &shared.CloudAuthentication{
-								AIGatewayRedisAWSAuthentication: aiGatewayRedisAWSAuthentication23,
-							}
-						}
-						var aiGatewayRedisAzureAuthentication23 *shared.AIGatewayRedisAzureAuthentication
-						if r.Typesafe.TokenVault.Cache.Redis.CloudAuthentication.Azure != nil {
-							clientId24 := new(string)
-							if !r.Typesafe.TokenVault.Cache.Redis.CloudAuthentication.Azure.ClientID.IsUnknown() && !r.Typesafe.TokenVault.Cache.Redis.CloudAuthentication.Azure.ClientID.IsNull() {
-								*clientId24 = r.Typesafe.TokenVault.Cache.Redis.CloudAuthentication.Azure.ClientID.ValueString()
-							} else {
-								clientId24 = nil
-							}
-							clientSecret24 := new(string)
-							if !r.Typesafe.TokenVault.Cache.Redis.CloudAuthentication.Azure.ClientSecret.IsUnknown() && !r.Typesafe.TokenVault.Cache.Redis.CloudAuthentication.Azure.ClientSecret.IsNull() {
-								*clientSecret24 = r.Typesafe.TokenVault.Cache.Redis.CloudAuthentication.Azure.ClientSecret.ValueString()
-							} else {
-								clientSecret24 = nil
-							}
-							tenantId24 := new(string)
-							if !r.Typesafe.TokenVault.Cache.Redis.CloudAuthentication.Azure.TenantID.IsUnknown() && !r.Typesafe.TokenVault.Cache.Redis.CloudAuthentication.Azure.TenantID.IsNull() {
-								*tenantId24 = r.Typesafe.TokenVault.Cache.Redis.CloudAuthentication.Azure.TenantID.ValueString()
-							} else {
-								tenantId24 = nil
-							}
-							aiGatewayRedisAzureAuthentication23 = &shared.AIGatewayRedisAzureAuthentication{
-								ClientID:     clientId24,
-								ClientSecret: clientSecret24,
-								TenantID:     tenantId24,
-							}
-						}
-						if aiGatewayRedisAzureAuthentication23 != nil {
-							cloudAuthentication23 = &shared.CloudAuthentication{
-								AIGatewayRedisAzureAuthentication: aiGatewayRedisAzureAuthentication23,
-							}
-						}
-						var aiGatewayRedisGCPAuthentication23 *shared.AIGatewayRedisGCPAuthentication
-						if r.Typesafe.TokenVault.Cache.Redis.CloudAuthentication.Gcp != nil {
-							serviceAccountJson24 := new(string)
-							if !r.Typesafe.TokenVault.Cache.Redis.CloudAuthentication.Gcp.ServiceAccountJSON.IsUnknown() && !r.Typesafe.TokenVault.Cache.Redis.CloudAuthentication.Gcp.ServiceAccountJSON.IsNull() {
-								*serviceAccountJson24 = r.Typesafe.TokenVault.Cache.Redis.CloudAuthentication.Gcp.ServiceAccountJSON.ValueString()
-							} else {
-								serviceAccountJson24 = nil
-							}
-							aiGatewayRedisGCPAuthentication23 = &shared.AIGatewayRedisGCPAuthentication{
-								ServiceAccountJSON: serviceAccountJson24,
-							}
-						}
-						if aiGatewayRedisGCPAuthentication23 != nil {
-							cloudAuthentication23 = &shared.CloudAuthentication{
-								AIGatewayRedisGCPAuthentication: aiGatewayRedisGCPAuthentication23,
-							}
-						}
-					}
 					var cluster23 *shared.Cluster
 					if r.Typesafe.TokenVault.Cache.Redis.Cluster != nil {
 						maxRedirections23 := new(int64)
@@ -30823,8 +30713,117 @@ func (r *AIGatewayModelProviderResourceModel) ToSharedUpdateAIGatewayModelProvid
 					} else {
 						username47 = nil
 					}
+					var cloudAuthentication23 *shared.AIGatewayRedisCloudAuthentication
+					if r.Typesafe.TokenVault.Cache.Redis.CloudAuthentication != nil {
+						var aiGatewayRedisAWSAuthentication23 *shared.AIGatewayRedisAWSAuthentication
+						if r.Typesafe.TokenVault.Cache.Redis.CloudAuthentication.Aws != nil {
+							accessKeyId26 := new(string)
+							if !r.Typesafe.TokenVault.Cache.Redis.CloudAuthentication.Aws.AccessKeyID.IsUnknown() && !r.Typesafe.TokenVault.Cache.Redis.CloudAuthentication.Aws.AccessKeyID.IsNull() {
+								*accessKeyId26 = r.Typesafe.TokenVault.Cache.Redis.CloudAuthentication.Aws.AccessKeyID.ValueString()
+							} else {
+								accessKeyId26 = nil
+							}
+							assumeRoleArn25 := new(string)
+							if !r.Typesafe.TokenVault.Cache.Redis.CloudAuthentication.Aws.AssumeRoleArn.IsUnknown() && !r.Typesafe.TokenVault.Cache.Redis.CloudAuthentication.Aws.AssumeRoleArn.IsNull() {
+								*assumeRoleArn25 = r.Typesafe.TokenVault.Cache.Redis.CloudAuthentication.Aws.AssumeRoleArn.ValueString()
+							} else {
+								assumeRoleArn25 = nil
+							}
+							cacheName23 := new(string)
+							if !r.Typesafe.TokenVault.Cache.Redis.CloudAuthentication.Aws.CacheName.IsUnknown() && !r.Typesafe.TokenVault.Cache.Redis.CloudAuthentication.Aws.CacheName.IsNull() {
+								*cacheName23 = r.Typesafe.TokenVault.Cache.Redis.CloudAuthentication.Aws.CacheName.ValueString()
+							} else {
+								cacheName23 = nil
+							}
+							isServerless23 := new(bool)
+							if !r.Typesafe.TokenVault.Cache.Redis.CloudAuthentication.Aws.IsServerless.IsUnknown() && !r.Typesafe.TokenVault.Cache.Redis.CloudAuthentication.Aws.IsServerless.IsNull() {
+								*isServerless23 = r.Typesafe.TokenVault.Cache.Redis.CloudAuthentication.Aws.IsServerless.ValueBool()
+							} else {
+								isServerless23 = nil
+							}
+							region24 := new(string)
+							if !r.Typesafe.TokenVault.Cache.Redis.CloudAuthentication.Aws.Region.IsUnknown() && !r.Typesafe.TokenVault.Cache.Redis.CloudAuthentication.Aws.Region.IsNull() {
+								*region24 = r.Typesafe.TokenVault.Cache.Redis.CloudAuthentication.Aws.Region.ValueString()
+							} else {
+								region24 = nil
+							}
+							roleSessionName25 := new(string)
+							if !r.Typesafe.TokenVault.Cache.Redis.CloudAuthentication.Aws.RoleSessionName.IsUnknown() && !r.Typesafe.TokenVault.Cache.Redis.CloudAuthentication.Aws.RoleSessionName.IsNull() {
+								*roleSessionName25 = r.Typesafe.TokenVault.Cache.Redis.CloudAuthentication.Aws.RoleSessionName.ValueString()
+							} else {
+								roleSessionName25 = nil
+							}
+							secretAccessKey26 := new(string)
+							if !r.Typesafe.TokenVault.Cache.Redis.CloudAuthentication.Aws.SecretAccessKey.IsUnknown() && !r.Typesafe.TokenVault.Cache.Redis.CloudAuthentication.Aws.SecretAccessKey.IsNull() {
+								*secretAccessKey26 = r.Typesafe.TokenVault.Cache.Redis.CloudAuthentication.Aws.SecretAccessKey.ValueString()
+							} else {
+								secretAccessKey26 = nil
+							}
+							aiGatewayRedisAWSAuthentication23 = &shared.AIGatewayRedisAWSAuthentication{
+								AccessKeyID:     accessKeyId26,
+								AssumeRoleArn:   assumeRoleArn25,
+								CacheName:       cacheName23,
+								IsServerless:    isServerless23,
+								Region:          region24,
+								RoleSessionName: roleSessionName25,
+								SecretAccessKey: secretAccessKey26,
+							}
+						}
+						if aiGatewayRedisAWSAuthentication23 != nil {
+							cloudAuthentication23 = &shared.AIGatewayRedisCloudAuthentication{
+								AIGatewayRedisAWSAuthentication: aiGatewayRedisAWSAuthentication23,
+							}
+						}
+						var aiGatewayRedisAzureAuthentication23 *shared.AIGatewayRedisAzureAuthentication
+						if r.Typesafe.TokenVault.Cache.Redis.CloudAuthentication.Azure != nil {
+							clientId24 := new(string)
+							if !r.Typesafe.TokenVault.Cache.Redis.CloudAuthentication.Azure.ClientID.IsUnknown() && !r.Typesafe.TokenVault.Cache.Redis.CloudAuthentication.Azure.ClientID.IsNull() {
+								*clientId24 = r.Typesafe.TokenVault.Cache.Redis.CloudAuthentication.Azure.ClientID.ValueString()
+							} else {
+								clientId24 = nil
+							}
+							clientSecret24 := new(string)
+							if !r.Typesafe.TokenVault.Cache.Redis.CloudAuthentication.Azure.ClientSecret.IsUnknown() && !r.Typesafe.TokenVault.Cache.Redis.CloudAuthentication.Azure.ClientSecret.IsNull() {
+								*clientSecret24 = r.Typesafe.TokenVault.Cache.Redis.CloudAuthentication.Azure.ClientSecret.ValueString()
+							} else {
+								clientSecret24 = nil
+							}
+							tenantId24 := new(string)
+							if !r.Typesafe.TokenVault.Cache.Redis.CloudAuthentication.Azure.TenantID.IsUnknown() && !r.Typesafe.TokenVault.Cache.Redis.CloudAuthentication.Azure.TenantID.IsNull() {
+								*tenantId24 = r.Typesafe.TokenVault.Cache.Redis.CloudAuthentication.Azure.TenantID.ValueString()
+							} else {
+								tenantId24 = nil
+							}
+							aiGatewayRedisAzureAuthentication23 = &shared.AIGatewayRedisAzureAuthentication{
+								ClientID:     clientId24,
+								ClientSecret: clientSecret24,
+								TenantID:     tenantId24,
+							}
+						}
+						if aiGatewayRedisAzureAuthentication23 != nil {
+							cloudAuthentication23 = &shared.AIGatewayRedisCloudAuthentication{
+								AIGatewayRedisAzureAuthentication: aiGatewayRedisAzureAuthentication23,
+							}
+						}
+						var aiGatewayRedisGCPAuthentication23 *shared.AIGatewayRedisGCPAuthentication
+						if r.Typesafe.TokenVault.Cache.Redis.CloudAuthentication.Gcp != nil {
+							serviceAccountJson24 := new(string)
+							if !r.Typesafe.TokenVault.Cache.Redis.CloudAuthentication.Gcp.ServiceAccountJSON.IsUnknown() && !r.Typesafe.TokenVault.Cache.Redis.CloudAuthentication.Gcp.ServiceAccountJSON.IsNull() {
+								*serviceAccountJson24 = r.Typesafe.TokenVault.Cache.Redis.CloudAuthentication.Gcp.ServiceAccountJSON.ValueString()
+							} else {
+								serviceAccountJson24 = nil
+							}
+							aiGatewayRedisGCPAuthentication23 = &shared.AIGatewayRedisGCPAuthentication{
+								ServiceAccountJSON: serviceAccountJson24,
+							}
+						}
+						if aiGatewayRedisGCPAuthentication23 != nil {
+							cloudAuthentication23 = &shared.AIGatewayRedisCloudAuthentication{
+								AIGatewayRedisGCPAuthentication: aiGatewayRedisGCPAuthentication23,
+							}
+						}
+					}
 					redis23 = &shared.AIGatewayRedisCloudConfiguration{
-						CloudAuthentication: cloudAuthentication23,
 						Cluster:             cluster23,
 						ConnectTimeout:      connectTimeout23,
 						ConnectionIsProxied: connectionIsProxied23,
@@ -30840,6 +30839,7 @@ func (r *AIGatewayModelProviderResourceModel) ToSharedUpdateAIGatewayModelProvid
 						Ssl:                 ssl23,
 						SslVerify:           sslVerify23,
 						Username:            username47,
+						CloudAuthentication: cloudAuthentication23,
 					}
 				}
 				cache23 = &shared.Cache{

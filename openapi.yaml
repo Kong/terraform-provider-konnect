@@ -23314,10 +23314,10 @@ paths:
         Creates a new API key for the specified group.
         Keys can be system-generated (v1) or imported with a custom secret, and may have an optional expiration date.
       requestBody:
-        $ref: '#/components/requestBodies/CreateKeyRequest'
+        $ref: '#/components/requestBodies/CreateGroupKeyRequest'
       responses:
         '201':
-          $ref: '#/components/responses/KongPrincipalCreateKeyResponse'
+          $ref: '#/components/responses/KongGroupCreateKeyResponse'
         '400':
           $ref: '#/components/responses/BadRequest'
         '401':
@@ -23345,10 +23345,10 @@ paths:
         Partially updates an existing API key's metadata.
         Note: The key secret cannot be modified after creation.
       requestBody:
-        $ref: '#/components/requestBodies/UpdateKeyRequest'
+        $ref: '#/components/requestBodies/UpdateGroupKeyRequest'
       responses:
         '200':
-          $ref: '#/components/responses/KongPrincipalKeyResponse'
+          $ref: '#/components/responses/KongGroupKeyResponse'
         '400':
           $ref: '#/components/responses/BadRequest'
         '401':
@@ -23372,7 +23372,7 @@ paths:
         Note: The key secret is not returned; it is only available when the key is first created.
       responses:
         '200':
-          $ref: '#/components/responses/KongPrincipalKeyResponse'
+          $ref: '#/components/responses/KongGroupKeyResponse'
         '401':
           $ref: '#/components/responses/Unauthorized'
         '403':
@@ -25838,6 +25838,64 @@ paths:
           $ref: '#/components/responses/Forbidden'
         '404':
           $ref: '#/components/responses/NotFound'
+      tags:
+        - Applications
+  '/v3/portals/{portalId}/applications/{applicationId}/credentials':
+    parameters:
+      - $ref: '#/components/parameters/PortalId'
+      - $ref: '#/components/parameters/ApplicationId'
+    post:
+      x-speakeasy-entity-operation: PortalApplicationCredential#create
+      operationId: import-application-credential
+      summary: Import an Application Credential
+      description: |-
+        Imports an existing API key credential for an application. This operation is import-only;
+        Konnect does not generate a new key, so the exact key value must be supplied in the request.
+
+        **Important notes:**
+        - The application's auth strategy TTL starts at import. Keys that never expired at the
+          source will hard-stop working if the strategy has a TTL, and expiration reminder emails
+          go only to the application's developers.
+        - Keys with leading or trailing whitespace or control characters are rejected.
+        - Key import is opt-in per auth strategy: the application's key-auth strategy must have
+          `allow_key_import` enabled, otherwise the request is rejected with `403`.
+        - Clients that send the key in the request body (`key_in_body`) must switch to sending it
+          in a header or query parameter; application auth does not read the request body.
+        - Do not run `key-auth` or `key-auth-enc` and ACE on the same route. Key-auth runs first,
+          and ACE re-authenticates unless anonymous authentication is set.
+        - Auth strategy key names (header and query names) must match what clients already send.
+        - Imported keys must be unique across the Konnect organization to ensure a key can only
+          represent a single application.
+        - Developers can rename or delete imported keys.
+        - Returns `403` when the application already has the maximum number of credentials, and
+          `409` when the key is already in use in the organization or the display name clashes.
+      requestBody:
+        $ref: '#/components/requestBodies/ImportApplicationCredentialRequest'
+      responses:
+        '201':
+          description: The imported credential. The response does not include the key value.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiKeyCredentialListItem'
+        '400':
+          description: Bad Request
+          content:
+            application/problem+json:
+              schema:
+                $ref: '#/components/schemas/BadRequestError'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '404':
+          $ref: '#/components/responses/NotFound'
+        '409':
+          description: Conflict
+          content:
+            application/problem+json:
+              schema:
+                $ref: '#/components/schemas/ConflictError'
       tags:
         - Applications
   '/v3/portals/{portalId}/applications/{applicationId}/registrations':
@@ -35126,6 +35184,10 @@ components:
           required:
             - value
             - unit
+        allow_key_import:
+          description: Whether admin-imported API keys are accepted for applications using this strategy (the admin key-import endpoint returns 403 while this is false). Defaults to false.
+          type: boolean
+          default: false
       additionalProperties: false
       title: AppAuthStrategyConfigKeyAuth
     AppAuthStrategyConfigOpenIDConnect:
@@ -38786,6 +38848,32 @@ components:
       required:
         - type
         - fields
+    ImportApplicationCredentialRequest:
+      description: Request body for importing an existing API key credential into an application.
+      type: object
+      properties:
+        key:
+          description: 'The existing API key to import. Konnect does not generate a new key; a hash of the provided value is stored and used for authentication. Keys may not start or end with spaces and may not contain control characters, but interior spaces are allowed.'
+          type: string
+          maxLength: 1024
+          minLength: 32
+          pattern: '^[^\s\x00-\x1F\x7F-\x9F](?:[^\x00-\x1F\x7F-\x9F]*[^\s\x00-\x1F\x7F-\x9F])?$'
+          writeOnly: true
+          x-validation-message: must not have leading or trailing whitespace or control characters
+        display_name:
+          description: An optional display name for the credential. Developers can rename or delete imported keys later.
+          type: string
+          default: null
+          maxLength: 255
+          nullable: true
+          x-speakeasy-param-computed: false
+      example:
+        key: sk_live_abc123def456ghi789jkl012mno345
+        display_name: My API Key
+      additionalProperties: false
+      required:
+        - key
+      title: ImportApplicationCredentialRequest
     CreateApplicationRequest:
       type: object
       properties:
@@ -40091,6 +40179,43 @@ components:
       type: string
       maxLength: 255
       nullable: false
+    ApiKeyCredentialListItem:
+      description: API key credential returned when listing or importing credentials.
+      type: object
+      properties:
+        type:
+          type: string
+          enum:
+            - api_key
+          readOnly: true
+          x-speakeasy-param-suppress-computed-diff: true
+        id:
+          $ref: '#/components/schemas/UUID'
+        display_name:
+          type: string
+        status:
+          type: string
+          enum:
+            - active
+            - expired
+            - revoked
+          readOnly: true
+          x-speakeasy-param-suppress-computed-diff: true
+          x-speakeasy-unknown-values: allow
+        expires_at:
+          type: string
+          format: date-time
+          nullable: true
+          readOnly: true
+          x-speakeasy-param-suppress-computed-diff: true
+        created_at:
+          $ref: '#/components/schemas/CreatedAt'
+      additionalProperties: false
+      required:
+        - type
+        - id
+        - display_name
+        - created_at
     CustomFormFieldName:
       description: |
         A stable, URL-safe slug identifying the field (letters, digits,
@@ -52250,6 +52375,271 @@ components:
       default:
         - error
         - timeout
+    AIGatewayModelBalancerSessionAffinity:
+      description: |
+        Sends later requests in a conversation to the target that served the earlier turn, if that
+        target can still take the request. This improves reuse of the provider's prompt cache.
+        Requests are matched by conversation content and provider response IDs, not by a session
+        header. Requests with the same conversation content can go to the same target. If the
+        preferred target is not available, the balancer algorithm picks the target.
+      type: object
+      properties:
+        ttl:
+          description: The time in seconds that a conversation's preferred target is kept.
+          type: integer
+          default: 21600
+          maximum: 2147483646
+          minimum: 1
+        storage:
+          $ref: '#/components/schemas/AIGatewaySessionAffinityStorage'
+        enabled:
+          description: Whether session affinity is enabled.
+          type: boolean
+          default: true
+      example:
+        enabled: true
+        ttl: 21600
+        storage:
+          type: redis
+      additionalProperties: false
+      x-min-runtime-version: '2.4'
+      x-speakeasy-param-computed: false
+    AIGatewaySessionAffinityStorage:
+      description: Where session affinity state is stored.
+      discriminator:
+        propertyName: type
+        mapping:
+          local: '#/components/schemas/AIGatewaySessionAffinityStorageLocal'
+          redis: '#/components/schemas/AIGatewaySessionAffinityStorageRedis'
+      oneOf:
+        - $ref: '#/components/schemas/AIGatewaySessionAffinityStorageLocal'
+        - $ref: '#/components/schemas/AIGatewaySessionAffinityStorageRedis'
+    AIGatewaySessionAffinityStorageLocal:
+      description: |
+        Stores session affinity state in the memory of each data plane node. A request that
+        reaches a different node does not find the earlier target, so the balancer algorithm
+        picks the target.
+      type: object
+      properties:
+        type:
+          type: string
+          const: local
+      example:
+        type: local
+      additionalProperties: false
+      required:
+        - type
+      title: AIGatewaySessionAffinityStorageLocal
+    AIGatewaySessionAffinityStorageRedis:
+      description: |
+        Stores session affinity state in Redis, so that all data plane nodes share it.
+        Set the inline connection details or reference a Datastore with purpose `session-affinity`.
+        The Datastore overrides the inline details and must have type `redis-ee`.
+      type: object
+      properties:
+        cluster:
+          description: Cluster configuration for the Redis connection.
+          type: object
+          additionalProperties: false
+          nullable: true
+          properties:
+            max_redirections:
+              description: Maximum retry attempts for redirection.
+              type: integer
+              default: 5
+              maximum: 2147483646
+              minimum: 0
+            nodes:
+              description: Cluster addresses to use for Redis connections when the `redis` strategy is defined. Defining this field implies using a Redis Cluster. The minimum length of the array is 1 element.
+              type: array
+              items:
+                type: object
+                properties:
+                  ip:
+                    description: 'A string representing a host name, such as example.com.'
+                    type: string
+                    default: 127.0.0.1
+                  port:
+                    description: 'An integer representing a port number between 0 and 65535, inclusive.'
+                    type: integer
+                    default: 6379
+                    maximum: 65535
+                    minimum: 0
+              minItems: 1
+              nullable: true
+              x-speakeasy-param-computed: false
+          x-speakeasy-param-computed: false
+        connect_timeout:
+          description: An integer representing a timeout in milliseconds. Must be between 0 and 2^31-2.
+          type: integer
+          default: 2000
+          maximum: 2147483646
+          minimum: 0
+        connection_is_proxied:
+          description: 'If the connection to Redis is proxied (e.g. Envoy), set it `true`. Set the `host` and `port` to point to the proxy address.'
+          type: boolean
+          default: false
+        database:
+          description: Database to use for the Redis connection when using the `redis` strategy
+          type: integer
+          default: 0
+          maximum: 2147483646
+          minimum: 0
+        host:
+          description: |
+            A string representing a host name, such as example.com.
+            This field is [referenceable](https://developer.konghq.com/gateway/entities/vault/#how-do-i-reference-secrets-stored-in-a-vault).
+          type: string
+          default: 127.0.0.1
+          x-referenceable: true
+        keepalive:
+          description: Keepalive configuration for the Redis connection.
+          type: object
+          additionalProperties: false
+          nullable: true
+          properties:
+            backlog:
+              description: 'Limits the total number of opened connections for a pool. If the connection pool is full, connection queues above the limit go into the backlog queue. If the backlog queue is full, subsequent connect operations fail and return `nil`. Queued operations (subject to set timeouts) resume once the number of connections in the pool is less than `pool_size`. If latency is high or throughput is low, try increasing this value. Empirically, this value is larger than `pool_size`.'
+              type: integer
+              maximum: 2147483646
+              minimum: 0
+              nullable: true
+              x-speakeasy-param-computed: false
+            pool_size:
+              description: 'The size limit for every cosocket connection pool associated with every remote server, per worker process. If neither `pool_size` nor `backlog` is specified, no pool is created. If `pool_size` isn''t specified but `backlog` is specified, then the pool uses the default value. Try to increase (e.g. 512) this value if latency is high or throughput is low.'
+              type: integer
+              default: 256
+              maximum: 2147483646
+              minimum: 1
+          x-speakeasy-param-computed: false
+        password:
+          description: |
+            Password to use for Redis connections. If undefined, no AUTH commands are sent to Redis.
+            This field is [referenceable](https://developer.konghq.com/gateway/entities/vault/#how-do-i-reference-secrets-stored-in-a-vault).
+          type: string
+          nullable: true
+          x-referenceable: true
+          x-speakeasy-param-computed: false
+        port:
+          description: |
+            An integer representing a port number between 0 and 65535, inclusive.
+            This field is [referenceable](https://developer.konghq.com/gateway/entities/vault/#how-do-i-reference-secrets-stored-in-a-vault).
+          type: string
+          example: 6379
+          default: '6379'
+          maximum: 65535
+          minimum: 0
+          x-go-type: types.Referenceable
+          x-go-type-import:
+            path: github.com/kong-konnect/koko-private/internal/server/public/openapi/controlplanesconfig/types
+            name: types
+          x-referenceable: true
+        read_timeout:
+          description: An integer representing a timeout in milliseconds. Must be between 0 and 2^31-2.
+          type: integer
+          default: 2000
+          maximum: 2147483646
+          minimum: 0
+        send_timeout:
+          description: An integer representing a timeout in milliseconds. Must be between 0 and 2^31-2.
+          type: integer
+          default: 2000
+          maximum: 2147483646
+          minimum: 0
+        sentinel:
+          description: Configuration for Redis Sentinel.
+          type: object
+          additionalProperties: false
+          nullable: true
+          properties:
+            master:
+              description: Sentinel master to use for Redis connections. Defining this value implies using Redis Sentinel.
+              type: string
+              nullable: true
+              x-speakeasy-param-computed: false
+            nodes:
+              description: Sentinel node addresses to use for Redis connections when the `redis` strategy is defined. Defining this field implies using a Redis Sentinel. The minimum length of the array is 1 element.
+              type: array
+              items:
+                type: object
+                properties:
+                  host:
+                    description: 'A string representing a host name, such as example.com.'
+                    type: string
+                    default: 127.0.0.1
+                  port:
+                    description: 'An integer representing a port number between 0 and 65535, inclusive.'
+                    type: integer
+                    default: 6379
+                    maximum: 65535
+                    minimum: 0
+              minItems: 1
+              nullable: true
+              x-speakeasy-param-computed: false
+            password:
+              description: |
+                Sentinel password to authenticate with a Redis Sentinel instance. If undefined, no AUTH commands are sent to Redis Sentinels.
+                This field is [referenceable](https://developer.konghq.com/gateway/entities/vault/#how-do-i-reference-secrets-stored-in-a-vault).
+              type: string
+              nullable: true
+              x-referenceable: true
+              x-speakeasy-param-computed: false
+            role:
+              description: Sentinel role to use for Redis connections when the `redis` strategy is defined. Defining this value implies using Redis Sentinel.
+              type: string
+              enum:
+                - any
+                - master
+                - slave
+              x-speakeasy-unknown-values: allow
+            username:
+              description: |
+                Sentinel username to authenticate with a Redis Sentinel instance. If undefined, ACL authentication won't be performed. This requires Redis v6.2.0+.
+                This field is [referenceable](https://developer.konghq.com/gateway/entities/vault/#how-do-i-reference-secrets-stored-in-a-vault).
+              type: string
+              nullable: true
+              x-referenceable: true
+              x-speakeasy-param-computed: false
+          x-speakeasy-param-computed: false
+        server_name:
+          description: |
+            A string representing an SNI (server name indication) value for TLS.
+            This field is [referenceable](https://developer.konghq.com/gateway/entities/vault/#how-do-i-reference-secrets-stored-in-a-vault).
+          type: string
+          nullable: true
+          x-referenceable: true
+          x-speakeasy-param-computed: false
+        ssl:
+          description: 'If set to true, uses SSL to connect to Redis.'
+          type: boolean
+          default: true
+        ssl_verify:
+          description: 'If set to true, verifies the validity of the server SSL certificate. If setting this parameter, also configure `lua_ssl_trusted_certificate` in `kong.conf` to specify the CA (or server) certificate used by your Redis server. You may also need to configure `lua_ssl_verify_depth` accordingly.'
+          type: boolean
+          default: true
+        username:
+          description: |
+            Username to use for Redis connections. If undefined, ACL authentication won't be performed. This requires Redis v6.0.0+. To be compatible with Redis v5.x.y, you can set it to `default`.
+            This field is [referenceable](https://developer.konghq.com/gateway/entities/vault/#how-do-i-reference-secrets-stored-in-a-vault).
+          type: string
+          nullable: true
+          x-referenceable: true
+          x-speakeasy-param-computed: false
+        cloud_authentication:
+          $ref: '#/components/schemas/AIGatewayRedisCloudAuthentication'
+        type:
+          type: string
+          const: redis
+      additionalProperties: false
+      required:
+        - type
+      x-speakeasy-transform-from-api:
+        jq: |
+          if has("port") then .port |= if type == "number" then tostring else . end else . end
+      x-speakeasy-transform-to-api:
+        jq: |
+          if has("port") then if (.port | type) == "string" and (.port | test("^[0-9]+$")) then .port |= tonumber else . end else . end
+      x-terraform-no-default-null: true
     AIGatewayModelBalancerConsistentHashingConfig:
       type: object
       properties:
@@ -52351,6 +52741,8 @@ components:
         algorithm:
           type: string
           const: least-connections
+        session_affinity:
+          $ref: '#/components/schemas/AIGatewayModelBalancerSessionAffinity'
       additionalProperties: false
       required:
         - algorithm
@@ -52409,6 +52801,8 @@ components:
             - e2e
             - tpot
           x-speakeasy-unknown-values: allow
+        session_affinity:
+          $ref: '#/components/schemas/AIGatewayModelBalancerSessionAffinity'
       additionalProperties: false
       required:
         - algorithm
@@ -52471,6 +52865,8 @@ components:
             - prompt-tokens
             - total-tokens
           x-speakeasy-unknown-values: allow
+        session_affinity:
+          $ref: '#/components/schemas/AIGatewayModelBalancerSessionAffinity'
       additionalProperties: false
       required:
         - algorithm
@@ -52522,6 +52918,8 @@ components:
         algorithm:
           type: string
           const: priority
+        session_affinity:
+          $ref: '#/components/schemas/AIGatewayModelBalancerSessionAffinity'
       additionalProperties: false
       required:
         - algorithm
@@ -52572,6 +52970,8 @@ components:
         algorithm:
           type: string
           const: round-robin
+        session_affinity:
+          $ref: '#/components/schemas/AIGatewayModelBalancerSessionAffinity'
       additionalProperties: false
       required:
         - algorithm
@@ -52646,6 +53046,8 @@ components:
             - config
         vectordb:
           $ref: '#/components/schemas/AIGatewayModelVectorDBConfig'
+        session_affinity:
+          $ref: '#/components/schemas/AIGatewayModelBalancerSessionAffinity'
       additionalProperties: false
       required:
         - algorithm
@@ -52854,18 +53256,6 @@ components:
           description: the default similarity threshold for accepting semantic search results (float). Higher threshold means more results are considered similar.
           type: number
           x-speakeasy-param-computed: false
-        cloud_authentication:
-          description: Auth related config for connecting to a Cloud Provider's Redis instance.
-          discriminator:
-            propertyName: type
-            mapping:
-              aws: '#/components/schemas/AIGatewayRedisAWSAuthentication'
-              azure: '#/components/schemas/AIGatewayRedisAzureAuthentication'
-              gcp: '#/components/schemas/AIGatewayRedisGCPAuthentication'
-          oneOf:
-            - $ref: '#/components/schemas/AIGatewayRedisAWSAuthentication'
-            - $ref: '#/components/schemas/AIGatewayRedisAzureAuthentication'
-            - $ref: '#/components/schemas/AIGatewayRedisGCPAuthentication'
         cluster:
           description: Cluster configuration for the Redis connection.
           type: object
@@ -53054,6 +53444,8 @@ components:
           nullable: true
           x-referenceable: true
           x-speakeasy-param-computed: false
+        cloud_authentication:
+          $ref: '#/components/schemas/AIGatewayRedisCloudAuthentication'
       additionalProperties: false
       required:
         - type
@@ -54483,10 +54875,12 @@ components:
         workspace_instance_id:
           description: The Databricks workspace instance ID.
           type: string
+          default: null
           minLength: 1
+          nullable: true
+          x-speakeasy-param-computed: false
       required:
         - type
-        - workspace_instance_id
     AIGatewayTargetDeepseekConfig:
       description: Deepseek-specific configuration for a model.
       type: object
@@ -55287,7 +55681,6 @@ components:
       required:
         - type
         - format
-        - upstream_url
     AIGatewayTargetMetaConfig:
       description: |-
         Meta-specific configuration for a model served by Meta's hosted Model API. Requests are
@@ -56065,7 +56458,6 @@ components:
           const: vllm
       required:
         - type
-        - upstream_url
     AIGatewayTargetXaiConfig:
       description: Xai-specific configuration for a model.
       type: object
@@ -56545,9 +56937,18 @@ components:
       type: object
       properties:
         api_endpoint:
-          description: The custom API endpoint for the Gemini model.
+          description: |
+            The Vertex AI API endpoint (hostname) for the Gemini model.
+            When unset, it is derived from `location_id` as `aiplatform.googleapis.com`
+            when the location is `global`, `aiplatform.{us,eu}.rep.googleapis.com`
+            when the location is `us` or `eu`, and `{location_id}-aiplatform.googleapis.com`
+            otherwise.
+            An explicitly set value always takes precedence over the derived endpoint.
           type: string
+          default: null
           minLength: 1
+          nullable: true
+          x-speakeasy-param-computed: false
         location_id:
           description: The Google Cloud location ID for the model endpoint.
           type: string
@@ -56557,7 +56958,6 @@ components:
           type: string
           minLength: 1
       required:
-        - api_endpoint
         - location_id
         - project_id
     AIGatewayACLS:
@@ -61405,18 +61805,6 @@ components:
       description: Config for connecting to a Cloud Provider's Redis instance.
       type: object
       properties:
-        cloud_authentication:
-          description: Auth related config for connecting to a Cloud Provider's Redis instance.
-          discriminator:
-            propertyName: type
-            mapping:
-              aws: '#/components/schemas/AIGatewayRedisAWSAuthentication'
-              azure: '#/components/schemas/AIGatewayRedisAzureAuthentication'
-              gcp: '#/components/schemas/AIGatewayRedisGCPAuthentication'
-          oneOf:
-            - $ref: '#/components/schemas/AIGatewayRedisAWSAuthentication'
-            - $ref: '#/components/schemas/AIGatewayRedisAzureAuthentication'
-            - $ref: '#/components/schemas/AIGatewayRedisGCPAuthentication'
         cluster:
           description: Cluster configuration for the Redis connection.
           type: object
@@ -61605,6 +61993,8 @@ components:
           nullable: true
           x-referenceable: true
           x-speakeasy-param-computed: false
+        cloud_authentication:
+          $ref: '#/components/schemas/AIGatewayRedisCloudAuthentication'
       additionalProperties: false
       x-speakeasy-transform-from-api:
         jq: |
@@ -63242,6 +63632,18 @@ components:
               type: string
               readOnly: true
               x-speakeasy-param-suppress-computed-diff: true
+            header_auth_schemes:
+              description: |-
+                An optional array of authentication schemes, such as `Bearer`. When set, the plugin only accepts a header value that starts with one of the schemes followed by a space, and uses the rest of the value as the key. Applies to headers only.
+
+                **Requires a minimum runtime version of `2.4`**.
+              type: array
+              items:
+                minLength: 1
+                type: string
+              nullable: true
+              x-min-runtime-version: '2.4'
+              x-speakeasy-param-computed: false
             hide_credentials:
               description: 'An optional boolean value telling the plugin to show or hide the credential from the upstream service. If `true`, the plugin strips the credential from the request.'
               type: boolean
@@ -63306,15 +63708,6 @@ components:
                   type: boolean
                   default: true
               x-speakeasy-param-computed: true
-            realm:
-              description: When authentication fails the plugin sends `WWW-Authenticate` header with `realm` attribute value.
-              type: string
-              nullable: true
-              x-speakeasy-param-computed: false
-            run_on_preflight:
-              description: 'A boolean value that indicates whether the plugin should run (and try to authenticate) on `OPTIONS` preflight requests. If set to `false`, then `OPTIONS` requests are always allowed.'
-              type: boolean
-              default: true
             principals_cache:
               description: |-
                 Shared Redis cache for Kong Identity principal lookups.
@@ -63327,12 +63720,268 @@ components:
                   description: |
                     The secret key for the HMAC-SHA256 that names the entries in the shared principal cache.
                   type: string
+                  minLength: 32
                   nullable: true
                   writeOnly: true
                   x-encrypted: true
+                  x-referenceable: true
                   x-speakeasy-param-computed: false
+                redis:
+                  description: 'The Redis connection for the shared principal cache. If you do not set it, each node uses only its own cache.'
+                  type: object
+                  nullable: true
+                  properties:
+                    cloud_authentication:
+                      description: Cloud auth related configs for connecting to a Cloud Provider's Redis instance.
+                      type: object
+                      nullable: true
+                      properties:
+                        auth_provider:
+                          description: Auth providers to be used to authenticate to a Cloud Provider's Redis instance.
+                          type: string
+                          enum:
+                            - aws
+                            - azure
+                            - gcp
+                          x-referenceable: true
+                          x-speakeasy-unknown-values: allow
+                        aws_access_key_id:
+                          description: AWS Access Key ID to be used for authentication when `auth_provider` is set to `aws`.
+                          type: string
+                          nullable: true
+                          x-encrypted: true
+                          x-referenceable: true
+                          x-speakeasy-param-computed: false
+                        aws_assume_role_arn:
+                          description: The ARN of the IAM role to assume for generating ElastiCache IAM authentication tokens.
+                          type: string
+                          nullable: true
+                          x-encrypted: true
+                          x-referenceable: true
+                          x-speakeasy-param-computed: false
+                        aws_cache_name:
+                          description: The name of the AWS Elasticache cluster when `auth_provider` is set to `aws`.
+                          type: string
+                          nullable: true
+                          x-referenceable: true
+                          x-speakeasy-param-computed: false
+                        aws_is_serverless:
+                          description: This flag specifies whether the cluster is serverless when auth_provider is set to `aws`.
+                          type: boolean
+                          default: true
+                        aws_region:
+                          description: The region of the AWS ElastiCache cluster when `auth_provider` is set to `aws`.
+                          type: string
+                          nullable: true
+                          x-referenceable: true
+                          x-speakeasy-param-computed: false
+                        aws_role_session_name:
+                          description: The session name for the temporary credentials when assuming the IAM role.
+                          type: string
+                          nullable: true
+                          x-encrypted: true
+                          x-referenceable: true
+                          x-speakeasy-param-computed: false
+                        aws_secret_access_key:
+                          description: AWS Secret Access Key to be used for authentication when `auth_provider` is set to `aws`.
+                          type: string
+                          nullable: true
+                          x-encrypted: true
+                          x-referenceable: true
+                          x-speakeasy-param-computed: false
+                        azure_client_id:
+                          description: Azure Client ID to be used for authentication when `auth_provider` is set to `azure`.
+                          type: string
+                          nullable: true
+                          x-encrypted: true
+                          x-referenceable: true
+                          x-speakeasy-param-computed: false
+                        azure_client_secret:
+                          description: Azure Client Secret to be used for authentication when `auth_provider` is set to `azure`.
+                          type: string
+                          nullable: true
+                          x-encrypted: true
+                          x-referenceable: true
+                          x-speakeasy-param-computed: false
+                        azure_tenant_id:
+                          description: Azure Tenant ID to be used for authentication when `auth_provider` is set to `azure`.
+                          type: string
+                          nullable: true
+                          x-encrypted: true
+                          x-referenceable: true
+                          x-speakeasy-param-computed: false
+                        gcp_service_account_json:
+                          description: GCP Service Account JSON to be used for authentication when `auth_provider` is set to `gcp`.
+                          type: string
+                          nullable: true
+                          x-encrypted: true
+                          x-referenceable: true
+                          x-speakeasy-param-computed: false
+                      x-speakeasy-param-computed: false
+                    cluster_max_redirections:
+                      description: Maximum retry attempts for redirection.
+                      type: integer
+                      default: 5
+                    cluster_nodes:
+                      description: Cluster addresses to use for Redis connections when the `redis` strategy is defined. Defining this field implies using a Redis Cluster. The minimum length of the array is 1 element.
+                      type: array
+                      items:
+                        properties:
+                          ip:
+                            description: 'A string representing a host name, such as example.com.'
+                            type: string
+                            default: 127.0.0.1
+                          port:
+                            description: 'An integer representing a port number between 0 and 65535, inclusive.'
+                            type: integer
+                            default: 6379
+                            maximum: 65535
+                            minimum: 0
+                        type: object
+                      minItems: 1
+                      nullable: true
+                      x-speakeasy-param-computed: false
+                    connect_timeout:
+                      description: An integer representing a timeout in milliseconds. Must be between 0 and 2^31-2.
+                      type: integer
+                      default: 2000
+                      maximum: 2147483646
+                      minimum: 0
+                    connection_is_proxied:
+                      description: 'If the connection to Redis is proxied (e.g. Envoy), set it `true`. Set the `host` and `port` to point to the proxy address.'
+                      type: boolean
+                      default: false
+                    database:
+                      description: Database to use for the Redis connection when using the `redis` strategy
+                      type: integer
+                      default: 0
+                    host:
+                      description: 'A string representing a host name, such as example.com.'
+                      type: string
+                      default: 127.0.0.1
+                      x-referenceable: true
+                    keepalive_backlog:
+                      description: 'Limits the total number of opened connections for a pool. If the connection pool is full, connection queues above the limit go into the backlog queue. If the backlog queue is full, subsequent connect operations fail and return `nil`. Queued operations (subject to set timeouts) resume once the number of connections in the pool is less than `keepalive_pool_size`. If latency is high or throughput is low, try increasing this value. Empirically, this value is larger than `keepalive_pool_size`.'
+                      type: integer
+                      maximum: 2147483646
+                      minimum: 0
+                      nullable: true
+                      x-speakeasy-param-computed: false
+                    keepalive_pool_size:
+                      description: 'The size limit for every cosocket connection pool associated with every remote server, per worker process. If neither `keepalive_pool_size` nor `keepalive_backlog` is specified, no pool is created. If `keepalive_pool_size` isn''t specified but `keepalive_backlog` is specified, then the pool uses the default value. Try to increase (e.g. 512) this value if latency is high or throughput is low.'
+                      type: integer
+                      default: 256
+                      maximum: 2147483646
+                      minimum: 1
+                    password:
+                      description: 'Password to use for Redis connections. If undefined, no AUTH commands are sent to Redis.'
+                      type: string
+                      nullable: true
+                      x-encrypted: true
+                      x-referenceable: true
+                      x-speakeasy-param-computed: false
+                    port:
+                      description: 'An integer representing a port number between 0 and 65535, inclusive.'
+                      type: string
+                      default: '6379'
+                      maximum: 65535
+                      minimum: 0
+                      x-referenceable: true
+                    read_timeout:
+                      description: An integer representing a timeout in milliseconds. Must be between 0 and 2^31-2.
+                      type: integer
+                      default: 2000
+                      maximum: 2147483646
+                      minimum: 0
+                    send_timeout:
+                      description: An integer representing a timeout in milliseconds. Must be between 0 and 2^31-2.
+                      type: integer
+                      default: 2000
+                      maximum: 2147483646
+                      minimum: 0
+                    sentinel_master:
+                      description: Sentinel master to use for Redis connections. Defining this value implies using Redis Sentinel.
+                      type: string
+                      nullable: true
+                      x-speakeasy-param-computed: false
+                    sentinel_nodes:
+                      description: Sentinel node addresses to use for Redis connections when the `redis` strategy is defined. Defining this field implies using a Redis Sentinel. The minimum length of the array is 1 element.
+                      type: array
+                      items:
+                        properties:
+                          host:
+                            description: 'A string representing a host name, such as example.com.'
+                            type: string
+                            default: 127.0.0.1
+                          port:
+                            description: 'An integer representing a port number between 0 and 65535, inclusive.'
+                            type: integer
+                            default: 6379
+                            maximum: 65535
+                            minimum: 0
+                        type: object
+                      minItems: 1
+                      nullable: true
+                      x-speakeasy-param-computed: false
+                    sentinel_password:
+                      description: 'Sentinel password to authenticate with a Redis Sentinel instance. If undefined, no AUTH commands are sent to Redis Sentinels.'
+                      type: string
+                      nullable: true
+                      x-encrypted: true
+                      x-referenceable: true
+                      x-speakeasy-param-computed: false
+                    sentinel_role:
+                      description: Sentinel role to use for Redis connections when the `redis` strategy is defined. Defining this value implies using Redis Sentinel.
+                      type: string
+                      enum:
+                        - any
+                        - master
+                        - slave
+                      x-speakeasy-unknown-values: allow
+                    sentinel_username:
+                      description: 'Sentinel username to authenticate with a Redis Sentinel instance. If undefined, ACL authentication won''t be performed. This requires Redis v6.2.0+.'
+                      type: string
+                      nullable: true
+                      x-referenceable: true
+                      x-speakeasy-param-computed: false
+                    server_name:
+                      description: A string representing an SNI (server name indication) value for TLS.
+                      type: string
+                      nullable: true
+                      x-referenceable: true
+                      x-speakeasy-param-computed: false
+                    ssl:
+                      description: 'If set to true, uses SSL to connect to Redis.'
+                      type: boolean
+                      default: false
+                    ssl_verify:
+                      description: 'If set to true, verifies the validity of the server SSL certificate. If setting this parameter, also configure `lua_ssl_trusted_certificate` in `kong.conf` to specify the CA (or server) certificate used by your Redis server. You may also need to configure `lua_ssl_verify_depth` accordingly.'
+                      type: boolean
+                      default: true
+                    username:
+                      description: 'Username to use for Redis connections. If undefined, ACL authentication won''t be performed. This requires Redis v6.0.0+. To be compatible with Redis v5.x.y, you can set it to `default`.'
+                      type: string
+                      nullable: true
+                      x-referenceable: true
+                      x-speakeasy-param-computed: false
+                  x-speakeasy-param-computed: false
+                  x-speakeasy-transform-from-api:
+                    jq: |
+                      if has("port") then .port |= if type == "number" then tostring else . end else . end
+                  x-speakeasy-transform-to-api:
+                    jq: |
+                      if has("port") then if (.port | type) == "string" and (.port | test("^[0-9]+$")) then .port |= tonumber else . end else . end
               x-min-runtime-version: '2.4'
               x-speakeasy-param-computed: false
+            realm:
+              description: When authentication fails the plugin sends `WWW-Authenticate` header with `realm` attribute value.
+              type: string
+              nullable: true
+              x-speakeasy-param-computed: false
+            run_on_preflight:
+              description: 'A boolean value that indicates whether the plugin should run (and try to authenticate) on `OPTIONS` preflight requests. If set to `false`, then `OPTIONS` requests are always allowed.'
+              type: boolean
+              default: true
           x-speakeasy-param-computed: true
           x-terraform-no-default-null: true
       required:
@@ -64654,6 +65303,60 @@ components:
               description: Configuration for Kong Identity principal hydration after token verification.
               type: object
               properties:
+                actors:
+                  description: |-
+                    Resolve the entities that act on behalf of the subject (for example an AI agent or a workload) as Kong Identity principals. Kong exposes them with `kong.client.get_actors()`. Requires principals.enabled.
+
+                    **Requires a minimum runtime version of `2.4`**.
+                  type: object
+                  properties:
+                    enabled:
+                      description: 'When true, resolve the actors named by sources after the subject principal is found.'
+                      type: boolean
+                      default: false
+                    principal_by:
+                      description: 'Custom identity name for the actor lookups. When absent, principals.principal_by applies.'
+                      type: string
+                      minLength: 1
+                      nullable: true
+                      x-speakeasy-param-computed: false
+                    sources:
+                      description: Ordered list of places to find actors. The order of the sources is the order of the actors. A source that finds nothing in the token adds no actor.
+                      type: array
+                      items:
+                        properties:
+                          claim:
+                            description: Path of the claim that holds the actor identifier. Required for `claim`. Not allowed for the other types.
+                            type: array
+                            items:
+                              minLength: 1
+                              type: string
+                            minItems: 1
+                            nullable: true
+                            x-speakeasy-param-computed: false
+                          max_depth:
+                            description: Maximum number of `act` levels to resolve. Used by `act_chain` only. Other source types ignore it.
+                            type: integer
+                            default: 5
+                            maximum: 10
+                            minimum: 1
+                          type:
+                            description: '`client_id` uses the client id that the plugin selected for the request. `claim` uses the value of the claim in `claim`. `act_chain` uses `act.sub`, `act.act.sub`, and so on (RFC 8693). A verified `act.iss` at a level selects the issuer of that actor lookup. A level with no `act.iss` uses the token issuer.'
+                            type: string
+                            enum:
+                              - act_chain
+                              - claim
+                              - client_id
+                            x-speakeasy-unknown-values: allow
+                        required:
+                          - type
+                        type: object
+                      maxItems: 5
+                      minItems: 1
+                      nullable: true
+                      x-speakeasy-param-computed: false
+                  x-min-runtime-version: '2.4'
+                  x-speakeasy-param-computed: false
                 directory:
                   description: The Kong Identity directory instance to look up against.
                   type: string
@@ -64713,6 +65416,26 @@ components:
                   nullable: true
                   x-speakeasy-param-computed: false
               x-speakeasy-param-computed: true
+            principals_cache:
+              description: |-
+                Shared Redis cache for Kong Identity principal lookups.
+
+                **Requires a minimum runtime version of `2.4`**.
+              type: object
+              additionalProperties: false
+              properties:
+                pepper:
+                  description: |
+                    The secret key for the HMAC-SHA256 that names the entries in the shared principal cache.
+                  type: string
+                  minLength: 32
+                  nullable: true
+                  writeOnly: true
+                  x-encrypted: true
+                  x-referenceable: true
+                  x-speakeasy-param-computed: false
+              x-min-runtime-version: '2.4'
+              x-speakeasy-param-computed: false
             proof_of_possession_auth_methods_validation:
               description: 'If set to true, only the auth_methods that are compatible with Proof of Possession (PoP) can be configured when PoP is enabled. If set to false, all auth_methods will be configurable and PoP checks will be silently skipped for those auth_methods that are not compatible with PoP.'
               type: boolean
@@ -65916,24 +66639,6 @@ components:
               default:
                 - sub
               x-speakeasy-param-computed: true
-            principals_cache:
-              description: |-
-                Shared Redis cache for Kong Identity principal lookups.
-
-                **Requires a minimum runtime version of `2.4`**.
-              type: object
-              additionalProperties: false
-              properties:
-                pepper:
-                  description: |
-                    The secret key for the HMAC-SHA256 that names the entries in the shared principal cache.
-                  type: string
-                  nullable: true
-                  writeOnly: true
-                  x-encrypted: true
-                  x-speakeasy-param-computed: false
-              x-min-runtime-version: '2.4'
-              x-speakeasy-param-computed: false
           required:
             - issuer
             - cache_tokens_salt
@@ -67789,6 +68494,18 @@ components:
               type: string
               readOnly: true
               x-speakeasy-param-suppress-computed-diff: true
+            header_auth_schemes:
+              description: |-
+                An optional array of authentication schemes, such as `Bearer`. When set, the plugin only accepts a header value that starts with one of the schemes followed by a space, and uses the rest of the value as the key. Applies to headers only.
+
+                **Requires a minimum runtime version of `2.4`**.
+              type: array
+              items:
+                minLength: 1
+                type: string
+              nullable: true
+              x-min-runtime-version: '2.4'
+              x-speakeasy-param-computed: false
             hide_credentials:
               description: 'An optional boolean value telling the plugin to show or hide the credential from the upstream service. If `true`, the plugin strips the credential from the request.'
               type: boolean
@@ -67853,15 +68570,6 @@ components:
                   type: boolean
                   default: true
               x-speakeasy-param-computed: true
-            realm:
-              description: When authentication fails the plugin sends `WWW-Authenticate` header with `realm` attribute value.
-              type: string
-              nullable: true
-              x-speakeasy-param-computed: false
-            run_on_preflight:
-              description: 'A boolean value that indicates whether the plugin should run (and try to authenticate) on `OPTIONS` preflight requests. If set to `false`, then `OPTIONS` requests are always allowed.'
-              type: boolean
-              default: true
             principals_cache:
               description: |-
                 Shared Redis cache for Kong Identity principal lookups.
@@ -67874,12 +68582,268 @@ components:
                   description: |
                     The secret key for the HMAC-SHA256 that names the entries in the shared principal cache.
                   type: string
+                  minLength: 32
                   nullable: true
                   writeOnly: true
                   x-encrypted: true
+                  x-referenceable: true
                   x-speakeasy-param-computed: false
+                redis:
+                  description: 'The Redis connection for the shared principal cache. If you do not set it, each node uses only its own cache.'
+                  type: object
+                  nullable: true
+                  properties:
+                    cloud_authentication:
+                      description: Cloud auth related configs for connecting to a Cloud Provider's Redis instance.
+                      type: object
+                      nullable: true
+                      properties:
+                        auth_provider:
+                          description: Auth providers to be used to authenticate to a Cloud Provider's Redis instance.
+                          type: string
+                          enum:
+                            - aws
+                            - azure
+                            - gcp
+                          x-referenceable: true
+                          x-speakeasy-unknown-values: allow
+                        aws_access_key_id:
+                          description: AWS Access Key ID to be used for authentication when `auth_provider` is set to `aws`.
+                          type: string
+                          nullable: true
+                          x-encrypted: true
+                          x-referenceable: true
+                          x-speakeasy-param-computed: false
+                        aws_assume_role_arn:
+                          description: The ARN of the IAM role to assume for generating ElastiCache IAM authentication tokens.
+                          type: string
+                          nullable: true
+                          x-encrypted: true
+                          x-referenceable: true
+                          x-speakeasy-param-computed: false
+                        aws_cache_name:
+                          description: The name of the AWS Elasticache cluster when `auth_provider` is set to `aws`.
+                          type: string
+                          nullable: true
+                          x-referenceable: true
+                          x-speakeasy-param-computed: false
+                        aws_is_serverless:
+                          description: This flag specifies whether the cluster is serverless when auth_provider is set to `aws`.
+                          type: boolean
+                          default: true
+                        aws_region:
+                          description: The region of the AWS ElastiCache cluster when `auth_provider` is set to `aws`.
+                          type: string
+                          nullable: true
+                          x-referenceable: true
+                          x-speakeasy-param-computed: false
+                        aws_role_session_name:
+                          description: The session name for the temporary credentials when assuming the IAM role.
+                          type: string
+                          nullable: true
+                          x-encrypted: true
+                          x-referenceable: true
+                          x-speakeasy-param-computed: false
+                        aws_secret_access_key:
+                          description: AWS Secret Access Key to be used for authentication when `auth_provider` is set to `aws`.
+                          type: string
+                          nullable: true
+                          x-encrypted: true
+                          x-referenceable: true
+                          x-speakeasy-param-computed: false
+                        azure_client_id:
+                          description: Azure Client ID to be used for authentication when `auth_provider` is set to `azure`.
+                          type: string
+                          nullable: true
+                          x-encrypted: true
+                          x-referenceable: true
+                          x-speakeasy-param-computed: false
+                        azure_client_secret:
+                          description: Azure Client Secret to be used for authentication when `auth_provider` is set to `azure`.
+                          type: string
+                          nullable: true
+                          x-encrypted: true
+                          x-referenceable: true
+                          x-speakeasy-param-computed: false
+                        azure_tenant_id:
+                          description: Azure Tenant ID to be used for authentication when `auth_provider` is set to `azure`.
+                          type: string
+                          nullable: true
+                          x-encrypted: true
+                          x-referenceable: true
+                          x-speakeasy-param-computed: false
+                        gcp_service_account_json:
+                          description: GCP Service Account JSON to be used for authentication when `auth_provider` is set to `gcp`.
+                          type: string
+                          nullable: true
+                          x-encrypted: true
+                          x-referenceable: true
+                          x-speakeasy-param-computed: false
+                      x-speakeasy-param-computed: false
+                    cluster_max_redirections:
+                      description: Maximum retry attempts for redirection.
+                      type: integer
+                      default: 5
+                    cluster_nodes:
+                      description: Cluster addresses to use for Redis connections when the `redis` strategy is defined. Defining this field implies using a Redis Cluster. The minimum length of the array is 1 element.
+                      type: array
+                      items:
+                        properties:
+                          ip:
+                            description: 'A string representing a host name, such as example.com.'
+                            type: string
+                            default: 127.0.0.1
+                          port:
+                            description: 'An integer representing a port number between 0 and 65535, inclusive.'
+                            type: integer
+                            default: 6379
+                            maximum: 65535
+                            minimum: 0
+                        type: object
+                      minItems: 1
+                      nullable: true
+                      x-speakeasy-param-computed: false
+                    connect_timeout:
+                      description: An integer representing a timeout in milliseconds. Must be between 0 and 2^31-2.
+                      type: integer
+                      default: 2000
+                      maximum: 2147483646
+                      minimum: 0
+                    connection_is_proxied:
+                      description: 'If the connection to Redis is proxied (e.g. Envoy), set it `true`. Set the `host` and `port` to point to the proxy address.'
+                      type: boolean
+                      default: false
+                    database:
+                      description: Database to use for the Redis connection when using the `redis` strategy
+                      type: integer
+                      default: 0
+                    host:
+                      description: 'A string representing a host name, such as example.com.'
+                      type: string
+                      default: 127.0.0.1
+                      x-referenceable: true
+                    keepalive_backlog:
+                      description: 'Limits the total number of opened connections for a pool. If the connection pool is full, connection queues above the limit go into the backlog queue. If the backlog queue is full, subsequent connect operations fail and return `nil`. Queued operations (subject to set timeouts) resume once the number of connections in the pool is less than `keepalive_pool_size`. If latency is high or throughput is low, try increasing this value. Empirically, this value is larger than `keepalive_pool_size`.'
+                      type: integer
+                      maximum: 2147483646
+                      minimum: 0
+                      nullable: true
+                      x-speakeasy-param-computed: false
+                    keepalive_pool_size:
+                      description: 'The size limit for every cosocket connection pool associated with every remote server, per worker process. If neither `keepalive_pool_size` nor `keepalive_backlog` is specified, no pool is created. If `keepalive_pool_size` isn''t specified but `keepalive_backlog` is specified, then the pool uses the default value. Try to increase (e.g. 512) this value if latency is high or throughput is low.'
+                      type: integer
+                      default: 256
+                      maximum: 2147483646
+                      minimum: 1
+                    password:
+                      description: 'Password to use for Redis connections. If undefined, no AUTH commands are sent to Redis.'
+                      type: string
+                      nullable: true
+                      x-encrypted: true
+                      x-referenceable: true
+                      x-speakeasy-param-computed: false
+                    port:
+                      description: 'An integer representing a port number between 0 and 65535, inclusive.'
+                      type: string
+                      default: '6379'
+                      maximum: 65535
+                      minimum: 0
+                      x-referenceable: true
+                    read_timeout:
+                      description: An integer representing a timeout in milliseconds. Must be between 0 and 2^31-2.
+                      type: integer
+                      default: 2000
+                      maximum: 2147483646
+                      minimum: 0
+                    send_timeout:
+                      description: An integer representing a timeout in milliseconds. Must be between 0 and 2^31-2.
+                      type: integer
+                      default: 2000
+                      maximum: 2147483646
+                      minimum: 0
+                    sentinel_master:
+                      description: Sentinel master to use for Redis connections. Defining this value implies using Redis Sentinel.
+                      type: string
+                      nullable: true
+                      x-speakeasy-param-computed: false
+                    sentinel_nodes:
+                      description: Sentinel node addresses to use for Redis connections when the `redis` strategy is defined. Defining this field implies using a Redis Sentinel. The minimum length of the array is 1 element.
+                      type: array
+                      items:
+                        properties:
+                          host:
+                            description: 'A string representing a host name, such as example.com.'
+                            type: string
+                            default: 127.0.0.1
+                          port:
+                            description: 'An integer representing a port number between 0 and 65535, inclusive.'
+                            type: integer
+                            default: 6379
+                            maximum: 65535
+                            minimum: 0
+                        type: object
+                      minItems: 1
+                      nullable: true
+                      x-speakeasy-param-computed: false
+                    sentinel_password:
+                      description: 'Sentinel password to authenticate with a Redis Sentinel instance. If undefined, no AUTH commands are sent to Redis Sentinels.'
+                      type: string
+                      nullable: true
+                      x-encrypted: true
+                      x-referenceable: true
+                      x-speakeasy-param-computed: false
+                    sentinel_role:
+                      description: Sentinel role to use for Redis connections when the `redis` strategy is defined. Defining this value implies using Redis Sentinel.
+                      type: string
+                      enum:
+                        - any
+                        - master
+                        - slave
+                      x-speakeasy-unknown-values: allow
+                    sentinel_username:
+                      description: 'Sentinel username to authenticate with a Redis Sentinel instance. If undefined, ACL authentication won''t be performed. This requires Redis v6.2.0+.'
+                      type: string
+                      nullable: true
+                      x-referenceable: true
+                      x-speakeasy-param-computed: false
+                    server_name:
+                      description: A string representing an SNI (server name indication) value for TLS.
+                      type: string
+                      nullable: true
+                      x-referenceable: true
+                      x-speakeasy-param-computed: false
+                    ssl:
+                      description: 'If set to true, uses SSL to connect to Redis.'
+                      type: boolean
+                      default: false
+                    ssl_verify:
+                      description: 'If set to true, verifies the validity of the server SSL certificate. If setting this parameter, also configure `lua_ssl_trusted_certificate` in `kong.conf` to specify the CA (or server) certificate used by your Redis server. You may also need to configure `lua_ssl_verify_depth` accordingly.'
+                      type: boolean
+                      default: true
+                    username:
+                      description: 'Username to use for Redis connections. If undefined, ACL authentication won''t be performed. This requires Redis v6.0.0+. To be compatible with Redis v5.x.y, you can set it to `default`.'
+                      type: string
+                      nullable: true
+                      x-referenceable: true
+                      x-speakeasy-param-computed: false
+                  x-speakeasy-param-computed: false
+                  x-speakeasy-transform-from-api:
+                    jq: |
+                      if has("port") then .port |= if type == "number" then tostring else . end else . end
+                  x-speakeasy-transform-to-api:
+                    jq: |
+                      if has("port") then if (.port | type) == "string" and (.port | test("^[0-9]+$")) then .port |= tonumber else . end else . end
               x-min-runtime-version: '2.4'
               x-speakeasy-param-computed: false
+            realm:
+              description: When authentication fails the plugin sends `WWW-Authenticate` header with `realm` attribute value.
+              type: string
+              nullable: true
+              x-speakeasy-param-computed: false
+            run_on_preflight:
+              description: 'A boolean value that indicates whether the plugin should run (and try to authenticate) on `OPTIONS` preflight requests. If set to `false`, then `OPTIONS` requests are always allowed.'
+              type: boolean
+              default: true
           x-speakeasy-param-computed: true
           x-terraform-no-default-null: true
         id:
@@ -69210,6 +70174,60 @@ components:
               description: Configuration for Kong Identity principal hydration after token verification.
               type: object
               properties:
+                actors:
+                  description: |-
+                    Resolve the entities that act on behalf of the subject (for example an AI agent or a workload) as Kong Identity principals. Kong exposes them with `kong.client.get_actors()`. Requires principals.enabled.
+
+                    **Requires a minimum runtime version of `2.4`**.
+                  type: object
+                  properties:
+                    enabled:
+                      description: 'When true, resolve the actors named by sources after the subject principal is found.'
+                      type: boolean
+                      default: false
+                    principal_by:
+                      description: 'Custom identity name for the actor lookups. When absent, principals.principal_by applies.'
+                      type: string
+                      minLength: 1
+                      nullable: true
+                      x-speakeasy-param-computed: false
+                    sources:
+                      description: Ordered list of places to find actors. The order of the sources is the order of the actors. A source that finds nothing in the token adds no actor.
+                      type: array
+                      items:
+                        properties:
+                          claim:
+                            description: Path of the claim that holds the actor identifier. Required for `claim`. Not allowed for the other types.
+                            type: array
+                            items:
+                              minLength: 1
+                              type: string
+                            minItems: 1
+                            nullable: true
+                            x-speakeasy-param-computed: false
+                          max_depth:
+                            description: Maximum number of `act` levels to resolve. Used by `act_chain` only. Other source types ignore it.
+                            type: integer
+                            default: 5
+                            maximum: 10
+                            minimum: 1
+                          type:
+                            description: '`client_id` uses the client id that the plugin selected for the request. `claim` uses the value of the claim in `claim`. `act_chain` uses `act.sub`, `act.act.sub`, and so on (RFC 8693). A verified `act.iss` at a level selects the issuer of that actor lookup. A level with no `act.iss` uses the token issuer.'
+                            type: string
+                            enum:
+                              - act_chain
+                              - claim
+                              - client_id
+                            x-speakeasy-unknown-values: allow
+                        required:
+                          - type
+                        type: object
+                      maxItems: 5
+                      minItems: 1
+                      nullable: true
+                      x-speakeasy-param-computed: false
+                  x-min-runtime-version: '2.4'
+                  x-speakeasy-param-computed: false
                 directory:
                   description: The Kong Identity directory instance to look up against.
                   type: string
@@ -69269,6 +70287,26 @@ components:
                   nullable: true
                   x-speakeasy-param-computed: false
               x-speakeasy-param-computed: true
+            principals_cache:
+              description: |-
+                Shared Redis cache for Kong Identity principal lookups.
+
+                **Requires a minimum runtime version of `2.4`**.
+              type: object
+              additionalProperties: false
+              properties:
+                pepper:
+                  description: |
+                    The secret key for the HMAC-SHA256 that names the entries in the shared principal cache.
+                  type: string
+                  minLength: 32
+                  nullable: true
+                  writeOnly: true
+                  x-encrypted: true
+                  x-referenceable: true
+                  x-speakeasy-param-computed: false
+              x-min-runtime-version: '2.4'
+              x-speakeasy-param-computed: false
             proof_of_possession_auth_methods_validation:
               description: 'If set to true, only the auth_methods that are compatible with Proof of Possession (PoP) can be configured when PoP is enabled. If set to false, all auth_methods will be configurable and PoP checks will be silently skipped for those auth_methods that are not compatible with PoP.'
               type: boolean
@@ -70472,24 +71510,6 @@ components:
               default:
                 - sub
               x-speakeasy-param-computed: true
-            principals_cache:
-              description: |-
-                Shared Redis cache for Kong Identity principal lookups.
-
-                **Requires a minimum runtime version of `2.4`**.
-              type: object
-              additionalProperties: false
-              properties:
-                pepper:
-                  description: |
-                    The secret key for the HMAC-SHA256 that names the entries in the shared principal cache.
-                  type: string
-                  nullable: true
-                  writeOnly: true
-                  x-encrypted: true
-                  x-speakeasy-param-computed: false
-              x-min-runtime-version: '2.4'
-              x-speakeasy-param-computed: false
           required:
             - issuer
             - cache_tokens_salt
@@ -72217,6 +73237,12 @@ components:
           $ref: '#/components/schemas/KongPrincipalDescription'
         type:
           $ref: '#/components/schemas/KongPrincipalType'
+        kind:
+          description: |
+            Kind of the principal. When both `kind` and the deprecated `type` are omitted, the principal is a `principal`.
+            Immutable after creation. `kind` and the deprecated `type` may both be supplied only if they are identical; otherwise the request is rejected with a 400.
+          allOf:
+            - $ref: '#/components/schemas/KongPrincipalKind'
         metadata:
           $ref: '#/components/schemas/KongIdentityMetadata'
         labels:
@@ -72234,6 +73260,12 @@ components:
           $ref: '#/components/schemas/KongPrincipalDescription'
         type:
           $ref: '#/components/schemas/KongPrincipalType'
+        kind:
+          description: |
+            Kind of the principal. Immutable after creation: omit it to keep the current kind, or send the current kind;
+            any other value is rejected with a 400. `kind` and the deprecated `type` may both be supplied only if they are identical; otherwise the request is rejected with a 400.
+          allOf:
+            - $ref: '#/components/schemas/KongPrincipalKind'
         metadata:
           $ref: '#/components/schemas/KongIdentityMetadata'
         labels:
@@ -72244,11 +73276,12 @@ components:
           $ref: '#/components/schemas/KongPrincipalActive'
     CreateGroupType:
       description: |-
-        Classifies the kind of group to create. There are three group types
-        (`group`, `team`, `project`), but only `group` and `project` are
-        mutable through this API; teams come from the organization import.
+        Deprecated: use `kind`. Classifies the kind of group to create. Only `group` and
+        `project` can be created under its legacy name. Teams come from the organization import.
         When omitted or null, the group is a `group`.
+        In a request, `type` and `kind` may both be supplied only if they are identical; otherwise the request is rejected with a 400.
       type: string
+      deprecated: true
       enum:
         - group
       nullable: true
@@ -72264,10 +73297,17 @@ components:
           $ref: '#/components/schemas/KongGroupDescription'
         type:
           description: |
-            Type of the group. Immutable after creation.
+            Deprecated: use `kind`. Type of the group. Immutable after creation.
           allOf:
             - $ref: '#/components/schemas/CreateGroupType'
           x-speakeasy-param-force-new: true
+        kind:
+          description: |
+            Kind of the group. When both `kind` and the deprecated `type` are omitted, the group is a `group`.
+            Immutable after creation. `team` is not accepted: teams come from the organization import.
+            `kind` and the deprecated `type` may both be supplied only if they are identical; otherwise the request is rejected with a 400.
+          allOf:
+            - $ref: '#/components/schemas/KongGroupKind'
         metadata:
           $ref: '#/components/schemas/KongIdentityMetadata'
         labels:
@@ -72285,12 +73325,18 @@ components:
           $ref: '#/components/schemas/KongGroupDescription'
         type:
           description: |
-            Type of the group. Immutable after creation. Teams come from the
-            organization import; only `group` and `project` are mutable
-            through this API.
+            Deprecated: use `kind`. Type of the group. Immutable after creation. Teams come from the
+            organization import; only `group` and `project` are mutable under its legacy name.
           allOf:
             - $ref: '#/components/schemas/KongGroupType'
           x-speakeasy-param-force-new: true
+        kind:
+          description: |
+            Kind of the group. Immutable after creation: omit it to keep the current kind, or send the current kind;
+            any other value is rejected with a 400. `team` is not accepted: teams come from the organization import.
+            `kind` and the deprecated `type` may both be supplied only if they are identical; otherwise the request is rejected with a 400.
+          allOf:
+            - $ref: '#/components/schemas/KongGroupKind'
         metadata:
           $ref: '#/components/schemas/KongIdentityMetadata'
         labels:
@@ -72301,35 +73347,33 @@ components:
         - name
     KongGroupMembershipType:
       description: |
-        Classifies the kind of member referenced by a group membership entry.
+        Deprecated: use `entity_type`. Classifies the member referenced by a group membership entry.
       type: string
+      deprecated: true
       enum:
         - principal
         - group
       x-speakeasy-unknown-values: allow
-    KongGroupMember:
+    KongGroupMemberRequest:
       description: |
-        Identifies a single member (principal or group) of a group.
+        Identifies a single member (principal or group) to add to a group. Supply `entity_type`; the deprecated
+        `type` is accepted as an alias. Supplying both is rejected with a 400, and so is supplying neither.
+        If `entity_type` is present, `id` must refer to an entity of that type.
       type: object
       properties:
         id:
           $ref: '#/components/schemas/UUID_RW'
+        entity_type:
+          $ref: '#/components/schemas/KongEntityType'
         type:
           $ref: '#/components/schemas/KongGroupMembershipType'
-        display_name:
-          description: 'Human-readable name of the member. For a principal, its `display_name`; for a group, its `name`.'
-          type: string
-          nullable: true
-          readOnly: true
-          x-speakeasy-param-suppress-computed-diff: true
       required:
         - id
-        - type
     CreateGroupMembershipEntryBody:
       type: object
       properties:
         member:
-          $ref: '#/components/schemas/KongGroupMember'
+          $ref: '#/components/schemas/KongGroupMemberRequest'
       required:
         - member
     CreatePrincipalKeyBody:
@@ -72363,6 +73407,45 @@ components:
       x-terraform-no-default-null: true
     UpdatePrincipalKeyBody:
       description: 'Request body for updating an API key. When updating `metadata`, a present map replaces the stored map, and an absent or explicit `null` field keeps the stored map.'
+      type: object
+      properties:
+        name:
+          $ref: '#/components/schemas/KongPrincipalKeyName'
+        expires_at:
+          $ref: '#/components/schemas/ExpiresAtWritable'
+        managed_by:
+          $ref: '#/components/schemas/ManagedByUpdate'
+    CreateGroupKeyBody:
+      type: object
+      properties:
+        type:
+          type: string
+          enum:
+            - imported
+            - v1
+          x-speakeasy-unknown-values: allow
+        name:
+          $ref: '#/components/schemas/KongPrincipalKeyName'
+        secret:
+          description: Required if `type` is `imported`.
+          type: string
+          maxLength: 255
+          minLength: 1
+          nullable: true
+          writeOnly: true
+          x-sensitive: true
+          x-speakeasy-param-computed: false
+          x-speakeasy-param-sensitive: true
+        expires_at:
+          $ref: '#/components/schemas/ExpiresAtWritable'
+        managed_by:
+          $ref: '#/components/schemas/ManagedBy'
+      additionalProperties: false
+      required:
+        - type
+      x-terraform-no-default-null: true
+    UpdateGroupKeyBody:
+      description: 'Request body for updating a group API key. When updating `metadata`, a present map replaces the stored map, and an absent or explicit `null` field keeps the stored map.'
       type: object
       properties:
         name:
@@ -72511,7 +73594,7 @@ components:
         id:
           $ref: '#/components/schemas/UUID'
         member:
-          $ref: '#/components/schemas/KongGroupMember'
+          $ref: '#/components/schemas/KongGroupMemberRequest'
         created_at:
           $ref: '#/components/schemas/CreatedAt'
       required:
@@ -72545,6 +73628,62 @@ components:
     KongPrincipalKeyWithSecret:
       description: |
         An API key associated with a principal, returned at creation with its secret. `metadata` is always returned in key responses; it is never required on requests.
+      type: object
+      properties:
+        id:
+          $ref: '#/components/schemas/UUID'
+        name:
+          $ref: '#/components/schemas/KongPrincipalKeyName'
+        created_at:
+          $ref: '#/components/schemas/CreatedAt'
+        updated_at:
+          $ref: '#/components/schemas/UpdatedAt'
+        expires_at:
+          $ref: '#/components/schemas/ExpiresAtNullable'
+        managed_by:
+          $ref: '#/components/schemas/ManagedBy'
+        secret:
+          description: |
+            The API key secret value. This is only returned when the key is first created
+            and cannot be retrieved again later.
+          type: string
+          x-sensitive: true
+          x-speakeasy-param-sensitive: true
+      required:
+        - id
+        - name
+        - secret
+        - created_at
+        - updated_at
+        - expires_at
+        - managed_by
+    KongGroupKey:
+      description: |
+        An API key associated with a group. `metadata` is always returned in key responses; it is never required on requests.
+      type: object
+      properties:
+        id:
+          $ref: '#/components/schemas/UUID'
+        name:
+          $ref: '#/components/schemas/KongPrincipalKeyName'
+        created_at:
+          $ref: '#/components/schemas/CreatedAt'
+        updated_at:
+          $ref: '#/components/schemas/UpdatedAt'
+        expires_at:
+          $ref: '#/components/schemas/ExpiresAtNullable'
+        managed_by:
+          $ref: '#/components/schemas/ManagedBy'
+      required:
+        - id
+        - name
+        - created_at
+        - updated_at
+        - expires_at
+        - managed_by
+    KongGroupKeyWithSecret:
+      description: |
+        An API key associated with a group, returned at creation with its secret. `metadata` is always returned in key responses; it is never required on requests.
       type: object
       properties:
         id:
@@ -72653,16 +73792,40 @@ components:
         Optional description providing additional context about the principal's purpose or role.
       type: string
       maxLength: 255
+    KongPrincipalKind:
+      description: |
+        Classifies the kind of principal. `principal` is an unclassified principal, `user` is a human
+        in the organization, and `agent` is a deployed AI agent.
+        A stored type this API does not recognize is reported as `principal`.
+      type: string
+      enum:
+        - principal
+        - user
+        - agent
+      x-speakeasy-unknown-values: allow
     KongPrincipalType:
       description: |
-        Classifies the kind of principal. `agent` is a deployed AI agent,
-        `user` is a human in the organization, and null means not classified.
+        Deprecated: use `kind`. Classifies the kind of principal. `agent` is a deployed AI agent,
+        `user` is a human in the organization, and null means not classified (`kind` `principal`).
         Immutable after creation: on update or replace, omit it or send the current value.
+        In a request, `type` and `kind` may both be supplied only if they are identical; otherwise the request is rejected with a 400.
       type: string
+      deprecated: true
       enum:
         - agent
         - user
       nullable: true
+      x-speakeasy-unknown-values: allow
+    KongEntityType:
+      description: |
+        Which collection of endpoints manages the entity: a `principal` is managed under
+        `/directories/{directoryId}/principals/{principalId}`, a `group` under
+        `/directories/{directoryId}/groups/{groupId}`. This is distinct from `kind`, which classifies the entity.
+        A stored type this API does not recognize is reported as `principal`.
+      type: string
+      enum:
+        - principal
+        - group
       x-speakeasy-unknown-values: allow
     KongPrincipal:
       description: |
@@ -72678,6 +73841,8 @@ components:
           $ref: '#/components/schemas/KongPrincipalDescription'
         type:
           $ref: '#/components/schemas/KongPrincipalType'
+        kind:
+          $ref: '#/components/schemas/KongPrincipalKind'
         metadata:
           $ref: '#/components/schemas/KongIdentityMetadata'
         labels:
@@ -72704,6 +73869,7 @@ components:
         - managed_by
         - provisioned_by
         - active
+        - kind
     KongPrincipalActive:
       description: |
         Whether the principal is active. Inactive principals are treated as nonexistent when authenticating.
@@ -72761,10 +73927,10 @@ components:
     KongGroup:
       description: |
         A group organizes principals, or other groups, within a directory for authorization purposes.
-        Plain groups (`group`) accept members of any principal type.
+        Plain groups (`group`) accept members of any principal kind.
         Teams (`team`) are nodes of the organization chart whose members are
-        principals of type `user` and other `team` groups; they may carry an
-        `team_manager` custom identity referencing a principal of type `user`.
+        principals of kind `user` and other `team` groups; they may carry a
+        `team_manager` custom identity referencing a principal of kind `user`.
         Projects (`project`) group `user` and `agent` principals; projects
         cannot contain groups or be members of groups.
       type: object
@@ -72777,6 +73943,8 @@ components:
           $ref: '#/components/schemas/KongGroupDescription'
         type:
           $ref: '#/components/schemas/KongGroupType'
+        kind:
+          $ref: '#/components/schemas/KongGroupKind'
         metadata:
           $ref: '#/components/schemas/KongIdentityMetadata'
         labels:
@@ -72794,6 +73962,7 @@ components:
       required:
         - id
         - name
+        - kind
         - description
         - metadata
         - labels
@@ -73629,22 +74798,33 @@ components:
       x-speakeasy-unknown-values: allow
     KongGroupType:
       description: |-
-        Classifies the kind of group. There are three group types: `group`,
+        Deprecated: use `kind`. The group's kind under its legacy name: `group`, `team` or `project`.
+        When omitted or null, the group is a `group`. In a request, `type` and `kind` may both be
+        supplied only if they are identical; otherwise the request is rejected with a 400.
+      type: string
+      deprecated: true
+      enum:
+        - group
+        - team
+      nullable: true
+      x-speakeasy-unknown-values: allow
+    KongGroupKind:
+      description: |-
+        Classifies the kind of group. There are three group kinds: `group`,
         `team`, and `project`. `group` is the default policy-attachment point
         for access across principals. `team` is a node of the organization
-        chart: its members are principals of type `user` and other `team`
-        groups, and it may carry an `owner` custom identity referencing a
-        principal of type `user`. `project` groups `user` and `agent`
-        principals; projects cannot contain groups or be members of groups.
-        When omitted or null, the group is a `group`.
+        chart: its members are principals of kind `user` and other `team`
+        groups, and it may carry a `team_manager` custom identity referencing
+        a principal of kind `user`. `project` groups `user` and `agent`
+        principals. Groups do not admit groups or projects as members, and
+        projects cannot be members of groups.
 
-        Teams come from the organization import; of the three group types,
+        Teams come from the organization import; of the three group kinds,
         only `group` and `project` are mutable through this API.
       type: string
       enum:
         - group
         - team
-      nullable: true
       x-speakeasy-unknown-values: allow
     ExpiresAtWritable:
       description: An ISO-8601 timestamp representation of entity expiration date.
@@ -117815,6 +118995,18 @@ components:
         - provider_type
       x-speakeasy-transform-to-api:
         jq: del(.provider_type)
+    AIGatewayRedisCloudAuthentication:
+      description: Auth related config for connecting to a Cloud Provider's Redis instance.
+      discriminator:
+        propertyName: type
+        mapping:
+          aws: '#/components/schemas/AIGatewayRedisAWSAuthentication'
+          azure: '#/components/schemas/AIGatewayRedisAzureAuthentication'
+          gcp: '#/components/schemas/AIGatewayRedisGCPAuthentication'
+      oneOf:
+        - $ref: '#/components/schemas/AIGatewayRedisAWSAuthentication'
+        - $ref: '#/components/schemas/AIGatewayRedisAzureAuthentication'
+        - $ref: '#/components/schemas/AIGatewayRedisGCPAuthentication'
     AIGatewayMCPServerUpstreamConfig:
       $ref: '#/components/schemas/AIGatewayUpstreamConfig'
   requestBodies:
@@ -118491,6 +119683,13 @@ components:
         application/json:
           schema:
             $ref: '#/components/schemas/CreatePortalIdpTeamGroupMappingRequest'
+    ImportApplicationCredentialRequest:
+      description: Import an existing API key credential for an application.
+      required: true
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/ImportApplicationCredentialRequest'
     CreatePortalCustomDomain:
       description: Create a portal custom domain.
       required: true
@@ -119891,6 +121090,20 @@ components:
         application/json:
           schema:
             $ref: '#/components/schemas/UpdatePrincipalKeyBody'
+    CreateGroupKeyRequest:
+      description: Key to be created
+      required: true
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/CreateGroupKeyBody'
+    UpdateGroupKeyRequest:
+      description: Key to be updated
+      required: true
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/UpdateGroupKeyBody'
     CreateBasicAuthRequest:
       description: Basic auth credential to be created
       required: true
@@ -122203,6 +123416,18 @@ components:
         application/json:
           schema:
             $ref: '#/components/schemas/KongPrincipalKey'
+    KongGroupCreateKeyResponse:
+      description: A Kong Group Key
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/KongGroupKeyWithSecret'
+    KongGroupKeyResponse:
+      description: A Kong Group Key
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/KongGroupKey'
     KongBasicAuthResponse:
       description: A basic auth credential
       content:

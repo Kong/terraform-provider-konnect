@@ -8,9 +8,11 @@ import (
 
 // CreateGroupMembershipEntryBody - Member to add to a group's membership
 type CreateGroupMembershipEntryBody struct {
-	// Identifies a single member (principal or group) of a group.
+	// Identifies a single member (principal or group) to add to a group. Supply `entity_type`; the deprecated
+	// `type` is accepted as an alias. Supplying both is rejected with a 400, and so is supplying neither.
+	// If `entity_type` is present, `id` must refer to an entity of that type.
 	//
-	Member KongGroupMemberInput `json:"member"`
+	Member KongGroupMemberRequest `json:"member"`
 }
 
 func (c CreateGroupMembershipEntryBody) MarshalJSON() ([]byte, error) {
@@ -24,9 +26,9 @@ func (c *CreateGroupMembershipEntryBody) UnmarshalJSON(data []byte) error {
 	return nil
 }
 
-func (c *CreateGroupMembershipEntryBody) GetMember() KongGroupMemberInput {
+func (c *CreateGroupMembershipEntryBody) GetMember() KongGroupMemberRequest {
 	if c == nil {
-		return KongGroupMemberInput{}
+		return KongGroupMemberRequest{}
 	}
 	return c.Member
 }

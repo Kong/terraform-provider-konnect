@@ -28,6 +28,14 @@ func (r *AIGatewayAuthStrategyResourceModel) RefreshFromSharedAIGatewayAuthStrat
 				}
 				r.KeyAuth.Config = &tfTypes.AIGatewayAuthStrategyKeyAuthConfig{}
 				r.KeyAuth.Config.Anonymous = types.StringPointerValue(resp.AIGatewayAuthStrategyKeyAuthResponse.Config.Anonymous)
+				if resp.AIGatewayAuthStrategyKeyAuthResponse.Config.HeaderAuthSchemes != nil {
+					r.KeyAuth.Config.HeaderAuthSchemes = make([]types.String, 0, len(resp.AIGatewayAuthStrategyKeyAuthResponse.Config.HeaderAuthSchemes))
+					for _, v := range resp.AIGatewayAuthStrategyKeyAuthResponse.Config.HeaderAuthSchemes {
+						r.KeyAuth.Config.HeaderAuthSchemes = append(r.KeyAuth.Config.HeaderAuthSchemes, types.StringValue(v))
+					}
+				} else {
+					r.KeyAuth.Config.HeaderAuthSchemes = nil
+				}
 				r.KeyAuth.Config.HideCredentials = types.BoolPointerValue(resp.AIGatewayAuthStrategyKeyAuthResponse.Config.HideCredentials)
 				if resp.AIGatewayAuthStrategyKeyAuthResponse.Config.IdentityRealms != nil {
 					r.KeyAuth.Config.IdentityRealms = []tfTypes.IdentityRealms{}
@@ -71,6 +79,83 @@ func (r *AIGatewayAuthStrategyResourceModel) RefreshFromSharedAIGatewayAuthStrat
 						principalsCachePriorData = configPriorData.PrincipalsCache
 					}
 					r.KeyAuth.Config.PrincipalsCache = &tfTypes.PrincipalsCache{}
+					if resp.AIGatewayAuthStrategyKeyAuthResponse.Config.PrincipalsCache.Redis == nil {
+						r.KeyAuth.Config.PrincipalsCache.Redis = nil
+					} else {
+						r.KeyAuth.Config.PrincipalsCache.Redis = &tfTypes.AIGatewayAuthStrategyKeyAuthRedis{}
+						if resp.AIGatewayAuthStrategyKeyAuthResponse.Config.PrincipalsCache.Redis.CloudAuthentication == nil {
+							r.KeyAuth.Config.PrincipalsCache.Redis.CloudAuthentication = nil
+						} else {
+							r.KeyAuth.Config.PrincipalsCache.Redis.CloudAuthentication = &tfTypes.AIGatewayAuthStrategyKeyAuthCloudAuthentication{}
+							if resp.AIGatewayAuthStrategyKeyAuthResponse.Config.PrincipalsCache.Redis.CloudAuthentication.AuthProvider != nil {
+								r.KeyAuth.Config.PrincipalsCache.Redis.CloudAuthentication.AuthProvider = types.StringValue(string(*resp.AIGatewayAuthStrategyKeyAuthResponse.Config.PrincipalsCache.Redis.CloudAuthentication.AuthProvider))
+							} else {
+								r.KeyAuth.Config.PrincipalsCache.Redis.CloudAuthentication.AuthProvider = types.StringNull()
+							}
+							r.KeyAuth.Config.PrincipalsCache.Redis.CloudAuthentication.AwsAccessKeyID = types.StringPointerValue(resp.AIGatewayAuthStrategyKeyAuthResponse.Config.PrincipalsCache.Redis.CloudAuthentication.AwsAccessKeyID)
+							r.KeyAuth.Config.PrincipalsCache.Redis.CloudAuthentication.AwsAssumeRoleArn = types.StringPointerValue(resp.AIGatewayAuthStrategyKeyAuthResponse.Config.PrincipalsCache.Redis.CloudAuthentication.AwsAssumeRoleArn)
+							r.KeyAuth.Config.PrincipalsCache.Redis.CloudAuthentication.AwsCacheName = types.StringPointerValue(resp.AIGatewayAuthStrategyKeyAuthResponse.Config.PrincipalsCache.Redis.CloudAuthentication.AwsCacheName)
+							r.KeyAuth.Config.PrincipalsCache.Redis.CloudAuthentication.AwsIsServerless = types.BoolPointerValue(resp.AIGatewayAuthStrategyKeyAuthResponse.Config.PrincipalsCache.Redis.CloudAuthentication.AwsIsServerless)
+							r.KeyAuth.Config.PrincipalsCache.Redis.CloudAuthentication.AwsRegion = types.StringPointerValue(resp.AIGatewayAuthStrategyKeyAuthResponse.Config.PrincipalsCache.Redis.CloudAuthentication.AwsRegion)
+							r.KeyAuth.Config.PrincipalsCache.Redis.CloudAuthentication.AwsRoleSessionName = types.StringPointerValue(resp.AIGatewayAuthStrategyKeyAuthResponse.Config.PrincipalsCache.Redis.CloudAuthentication.AwsRoleSessionName)
+							r.KeyAuth.Config.PrincipalsCache.Redis.CloudAuthentication.AwsSecretAccessKey = types.StringPointerValue(resp.AIGatewayAuthStrategyKeyAuthResponse.Config.PrincipalsCache.Redis.CloudAuthentication.AwsSecretAccessKey)
+							r.KeyAuth.Config.PrincipalsCache.Redis.CloudAuthentication.AzureClientID = types.StringPointerValue(resp.AIGatewayAuthStrategyKeyAuthResponse.Config.PrincipalsCache.Redis.CloudAuthentication.AzureClientID)
+							r.KeyAuth.Config.PrincipalsCache.Redis.CloudAuthentication.AzureClientSecret = types.StringPointerValue(resp.AIGatewayAuthStrategyKeyAuthResponse.Config.PrincipalsCache.Redis.CloudAuthentication.AzureClientSecret)
+							r.KeyAuth.Config.PrincipalsCache.Redis.CloudAuthentication.AzureTenantID = types.StringPointerValue(resp.AIGatewayAuthStrategyKeyAuthResponse.Config.PrincipalsCache.Redis.CloudAuthentication.AzureTenantID)
+							r.KeyAuth.Config.PrincipalsCache.Redis.CloudAuthentication.GcpServiceAccountJSON = types.StringPointerValue(resp.AIGatewayAuthStrategyKeyAuthResponse.Config.PrincipalsCache.Redis.CloudAuthentication.GcpServiceAccountJSON)
+						}
+						r.KeyAuth.Config.PrincipalsCache.Redis.ClusterMaxRedirections = types.Int64PointerValue(resp.AIGatewayAuthStrategyKeyAuthResponse.Config.PrincipalsCache.Redis.ClusterMaxRedirections)
+						if resp.AIGatewayAuthStrategyKeyAuthResponse.Config.PrincipalsCache.Redis.ClusterNodes != nil {
+							r.KeyAuth.Config.PrincipalsCache.Redis.ClusterNodes = []tfTypes.AIGatewayAuthStrategyKeyAuthClusterNodes{}
+
+							for _, clusterNodesItem := range resp.AIGatewayAuthStrategyKeyAuthResponse.Config.PrincipalsCache.Redis.ClusterNodes {
+								var clusterNodes tfTypes.AIGatewayAuthStrategyKeyAuthClusterNodes
+
+								clusterNodes.IP = types.StringPointerValue(clusterNodesItem.IP)
+								clusterNodes.Port = types.Int64PointerValue(clusterNodesItem.Port)
+
+								r.KeyAuth.Config.PrincipalsCache.Redis.ClusterNodes = append(r.KeyAuth.Config.PrincipalsCache.Redis.ClusterNodes, clusterNodes)
+							}
+						} else {
+							r.KeyAuth.Config.PrincipalsCache.Redis.ClusterNodes = nil
+						}
+						r.KeyAuth.Config.PrincipalsCache.Redis.ConnectTimeout = types.Int64PointerValue(resp.AIGatewayAuthStrategyKeyAuthResponse.Config.PrincipalsCache.Redis.ConnectTimeout)
+						r.KeyAuth.Config.PrincipalsCache.Redis.ConnectionIsProxied = types.BoolPointerValue(resp.AIGatewayAuthStrategyKeyAuthResponse.Config.PrincipalsCache.Redis.ConnectionIsProxied)
+						r.KeyAuth.Config.PrincipalsCache.Redis.Database = types.Int64PointerValue(resp.AIGatewayAuthStrategyKeyAuthResponse.Config.PrincipalsCache.Redis.Database)
+						r.KeyAuth.Config.PrincipalsCache.Redis.Host = types.StringPointerValue(resp.AIGatewayAuthStrategyKeyAuthResponse.Config.PrincipalsCache.Redis.Host)
+						r.KeyAuth.Config.PrincipalsCache.Redis.KeepaliveBacklog = types.Int64PointerValue(resp.AIGatewayAuthStrategyKeyAuthResponse.Config.PrincipalsCache.Redis.KeepaliveBacklog)
+						r.KeyAuth.Config.PrincipalsCache.Redis.KeepalivePoolSize = types.Int64PointerValue(resp.AIGatewayAuthStrategyKeyAuthResponse.Config.PrincipalsCache.Redis.KeepalivePoolSize)
+						r.KeyAuth.Config.PrincipalsCache.Redis.Password = types.StringPointerValue(resp.AIGatewayAuthStrategyKeyAuthResponse.Config.PrincipalsCache.Redis.Password)
+						r.KeyAuth.Config.PrincipalsCache.Redis.Port = types.StringPointerValue(resp.AIGatewayAuthStrategyKeyAuthResponse.Config.PrincipalsCache.Redis.Port)
+						r.KeyAuth.Config.PrincipalsCache.Redis.ReadTimeout = types.Int64PointerValue(resp.AIGatewayAuthStrategyKeyAuthResponse.Config.PrincipalsCache.Redis.ReadTimeout)
+						r.KeyAuth.Config.PrincipalsCache.Redis.SendTimeout = types.Int64PointerValue(resp.AIGatewayAuthStrategyKeyAuthResponse.Config.PrincipalsCache.Redis.SendTimeout)
+						r.KeyAuth.Config.PrincipalsCache.Redis.SentinelMaster = types.StringPointerValue(resp.AIGatewayAuthStrategyKeyAuthResponse.Config.PrincipalsCache.Redis.SentinelMaster)
+						if resp.AIGatewayAuthStrategyKeyAuthResponse.Config.PrincipalsCache.Redis.SentinelNodes != nil {
+							r.KeyAuth.Config.PrincipalsCache.Redis.SentinelNodes = []tfTypes.AIGatewayAuthStrategyKeyAuthSentinelNodes{}
+
+							for _, sentinelNodesItem := range resp.AIGatewayAuthStrategyKeyAuthResponse.Config.PrincipalsCache.Redis.SentinelNodes {
+								var sentinelNodes tfTypes.AIGatewayAuthStrategyKeyAuthSentinelNodes
+
+								sentinelNodes.Host = types.StringPointerValue(sentinelNodesItem.Host)
+								sentinelNodes.Port = types.Int64PointerValue(sentinelNodesItem.Port)
+
+								r.KeyAuth.Config.PrincipalsCache.Redis.SentinelNodes = append(r.KeyAuth.Config.PrincipalsCache.Redis.SentinelNodes, sentinelNodes)
+							}
+						} else {
+							r.KeyAuth.Config.PrincipalsCache.Redis.SentinelNodes = nil
+						}
+						r.KeyAuth.Config.PrincipalsCache.Redis.SentinelPassword = types.StringPointerValue(resp.AIGatewayAuthStrategyKeyAuthResponse.Config.PrincipalsCache.Redis.SentinelPassword)
+						if resp.AIGatewayAuthStrategyKeyAuthResponse.Config.PrincipalsCache.Redis.SentinelRole != nil {
+							r.KeyAuth.Config.PrincipalsCache.Redis.SentinelRole = types.StringValue(string(*resp.AIGatewayAuthStrategyKeyAuthResponse.Config.PrincipalsCache.Redis.SentinelRole))
+						} else {
+							r.KeyAuth.Config.PrincipalsCache.Redis.SentinelRole = types.StringNull()
+						}
+						r.KeyAuth.Config.PrincipalsCache.Redis.SentinelUsername = types.StringPointerValue(resp.AIGatewayAuthStrategyKeyAuthResponse.Config.PrincipalsCache.Redis.SentinelUsername)
+						r.KeyAuth.Config.PrincipalsCache.Redis.ServerName = types.StringPointerValue(resp.AIGatewayAuthStrategyKeyAuthResponse.Config.PrincipalsCache.Redis.ServerName)
+						r.KeyAuth.Config.PrincipalsCache.Redis.Ssl = types.BoolPointerValue(resp.AIGatewayAuthStrategyKeyAuthResponse.Config.PrincipalsCache.Redis.Ssl)
+						r.KeyAuth.Config.PrincipalsCache.Redis.SslVerify = types.BoolPointerValue(resp.AIGatewayAuthStrategyKeyAuthResponse.Config.PrincipalsCache.Redis.SslVerify)
+						r.KeyAuth.Config.PrincipalsCache.Redis.Username = types.StringPointerValue(resp.AIGatewayAuthStrategyKeyAuthResponse.Config.PrincipalsCache.Redis.Username)
+					}
 					if principalsCachePriorData != nil {
 						r.KeyAuth.Config.PrincipalsCache.Pepper = principalsCachePriorData.Pepper
 					}
@@ -298,11 +383,11 @@ func (r *AIGatewayAuthStrategyResourceModel) RefreshFromSharedAIGatewayAuthStrat
 				if resp.AIGatewayAuthStrategyOpenIDConnectResponse.Config.ClusterCacheRedis == nil {
 					r.OpenidConnect.Config.ClusterCacheRedis = nil
 				} else {
-					r.OpenidConnect.Config.ClusterCacheRedis = &tfTypes.ClusterCacheRedis{}
+					r.OpenidConnect.Config.ClusterCacheRedis = &tfTypes.AIGatewayAuthStrategyKeyAuthRedis{}
 					if resp.AIGatewayAuthStrategyOpenIDConnectResponse.Config.ClusterCacheRedis.CloudAuthentication == nil {
 						r.OpenidConnect.Config.ClusterCacheRedis.CloudAuthentication = nil
 					} else {
-						r.OpenidConnect.Config.ClusterCacheRedis.CloudAuthentication = &tfTypes.AIGatewayAuthStrategyOpenIDConnectConfigCloudAuthentication{}
+						r.OpenidConnect.Config.ClusterCacheRedis.CloudAuthentication = &tfTypes.AIGatewayAuthStrategyKeyAuthCloudAuthentication{}
 						if resp.AIGatewayAuthStrategyOpenIDConnectResponse.Config.ClusterCacheRedis.CloudAuthentication.AuthProvider != nil {
 							r.OpenidConnect.Config.ClusterCacheRedis.CloudAuthentication.AuthProvider = types.StringValue(string(*resp.AIGatewayAuthStrategyOpenIDConnectResponse.Config.ClusterCacheRedis.CloudAuthentication.AuthProvider))
 						} else {
@@ -322,15 +407,15 @@ func (r *AIGatewayAuthStrategyResourceModel) RefreshFromSharedAIGatewayAuthStrat
 					}
 					r.OpenidConnect.Config.ClusterCacheRedis.ClusterMaxRedirections = types.Int64PointerValue(resp.AIGatewayAuthStrategyOpenIDConnectResponse.Config.ClusterCacheRedis.ClusterMaxRedirections)
 					if resp.AIGatewayAuthStrategyOpenIDConnectResponse.Config.ClusterCacheRedis.ClusterNodes != nil {
-						r.OpenidConnect.Config.ClusterCacheRedis.ClusterNodes = []tfTypes.AIGatewayAuthStrategyOpenIDConnectConfigClusterNodes{}
+						r.OpenidConnect.Config.ClusterCacheRedis.ClusterNodes = []tfTypes.AIGatewayAuthStrategyKeyAuthClusterNodes{}
 
-						for _, clusterNodesItem := range resp.AIGatewayAuthStrategyOpenIDConnectResponse.Config.ClusterCacheRedis.ClusterNodes {
-							var clusterNodes tfTypes.AIGatewayAuthStrategyOpenIDConnectConfigClusterNodes
+						for _, clusterNodesItem1 := range resp.AIGatewayAuthStrategyOpenIDConnectResponse.Config.ClusterCacheRedis.ClusterNodes {
+							var clusterNodes1 tfTypes.AIGatewayAuthStrategyKeyAuthClusterNodes
 
-							clusterNodes.IP = types.StringPointerValue(clusterNodesItem.IP)
-							clusterNodes.Port = types.Int64PointerValue(clusterNodesItem.Port)
+							clusterNodes1.IP = types.StringPointerValue(clusterNodesItem1.IP)
+							clusterNodes1.Port = types.Int64PointerValue(clusterNodesItem1.Port)
 
-							r.OpenidConnect.Config.ClusterCacheRedis.ClusterNodes = append(r.OpenidConnect.Config.ClusterCacheRedis.ClusterNodes, clusterNodes)
+							r.OpenidConnect.Config.ClusterCacheRedis.ClusterNodes = append(r.OpenidConnect.Config.ClusterCacheRedis.ClusterNodes, clusterNodes1)
 						}
 					} else {
 						r.OpenidConnect.Config.ClusterCacheRedis.ClusterNodes = nil
@@ -347,15 +432,15 @@ func (r *AIGatewayAuthStrategyResourceModel) RefreshFromSharedAIGatewayAuthStrat
 					r.OpenidConnect.Config.ClusterCacheRedis.SendTimeout = types.Int64PointerValue(resp.AIGatewayAuthStrategyOpenIDConnectResponse.Config.ClusterCacheRedis.SendTimeout)
 					r.OpenidConnect.Config.ClusterCacheRedis.SentinelMaster = types.StringPointerValue(resp.AIGatewayAuthStrategyOpenIDConnectResponse.Config.ClusterCacheRedis.SentinelMaster)
 					if resp.AIGatewayAuthStrategyOpenIDConnectResponse.Config.ClusterCacheRedis.SentinelNodes != nil {
-						r.OpenidConnect.Config.ClusterCacheRedis.SentinelNodes = []tfTypes.AIGatewayAuthStrategyOpenIDConnectConfigSentinelNodes{}
+						r.OpenidConnect.Config.ClusterCacheRedis.SentinelNodes = []tfTypes.AIGatewayAuthStrategyKeyAuthSentinelNodes{}
 
-						for _, sentinelNodesItem := range resp.AIGatewayAuthStrategyOpenIDConnectResponse.Config.ClusterCacheRedis.SentinelNodes {
-							var sentinelNodes tfTypes.AIGatewayAuthStrategyOpenIDConnectConfigSentinelNodes
+						for _, sentinelNodesItem1 := range resp.AIGatewayAuthStrategyOpenIDConnectResponse.Config.ClusterCacheRedis.SentinelNodes {
+							var sentinelNodes1 tfTypes.AIGatewayAuthStrategyKeyAuthSentinelNodes
 
-							sentinelNodes.Host = types.StringPointerValue(sentinelNodesItem.Host)
-							sentinelNodes.Port = types.Int64PointerValue(sentinelNodesItem.Port)
+							sentinelNodes1.Host = types.StringPointerValue(sentinelNodesItem1.Host)
+							sentinelNodes1.Port = types.Int64PointerValue(sentinelNodesItem1.Port)
 
-							r.OpenidConnect.Config.ClusterCacheRedis.SentinelNodes = append(r.OpenidConnect.Config.ClusterCacheRedis.SentinelNodes, sentinelNodes)
+							r.OpenidConnect.Config.ClusterCacheRedis.SentinelNodes = append(r.OpenidConnect.Config.ClusterCacheRedis.SentinelNodes, sentinelNodes1)
 						}
 					} else {
 						r.OpenidConnect.Config.ClusterCacheRedis.SentinelNodes = nil
@@ -688,6 +773,35 @@ func (r *AIGatewayAuthStrategyResourceModel) RefreshFromSharedAIGatewayAuthStrat
 					r.OpenidConnect.Config.Principals = nil
 				} else {
 					r.OpenidConnect.Config.Principals = &tfTypes.AIGatewayAuthStrategyOpenIDConnectPrincipals{}
+					if resp.AIGatewayAuthStrategyOpenIDConnectResponse.Config.Principals.Actors == nil {
+						r.OpenidConnect.Config.Principals.Actors = nil
+					} else {
+						r.OpenidConnect.Config.Principals.Actors = &tfTypes.Actors{}
+						r.OpenidConnect.Config.Principals.Actors.Enabled = types.BoolPointerValue(resp.AIGatewayAuthStrategyOpenIDConnectResponse.Config.Principals.Actors.Enabled)
+						r.OpenidConnect.Config.Principals.Actors.PrincipalBy = types.StringPointerValue(resp.AIGatewayAuthStrategyOpenIDConnectResponse.Config.Principals.Actors.PrincipalBy)
+						if resp.AIGatewayAuthStrategyOpenIDConnectResponse.Config.Principals.Actors.Sources != nil {
+							r.OpenidConnect.Config.Principals.Actors.Sources = []tfTypes.AIGatewayAuthStrategyOpenIDConnectSources{}
+
+							for _, sourcesItem := range resp.AIGatewayAuthStrategyOpenIDConnectResponse.Config.Principals.Actors.Sources {
+								var sources tfTypes.AIGatewayAuthStrategyOpenIDConnectSources
+
+								if sourcesItem.Claim != nil {
+									sources.Claim = make([]types.String, 0, len(sourcesItem.Claim))
+									for _, v := range sourcesItem.Claim {
+										sources.Claim = append(sources.Claim, types.StringValue(v))
+									}
+								} else {
+									sources.Claim = nil
+								}
+								sources.MaxDepth = types.Int64PointerValue(sourcesItem.MaxDepth)
+								sources.Type = types.StringValue(string(sourcesItem.Type))
+
+								r.OpenidConnect.Config.Principals.Actors.Sources = append(r.OpenidConnect.Config.Principals.Actors.Sources, sources)
+							}
+						} else {
+							r.OpenidConnect.Config.Principals.Actors.Sources = nil
+						}
+					}
 					r.OpenidConnect.Config.Principals.Directory = types.StringPointerValue(resp.AIGatewayAuthStrategyOpenIDConnectResponse.Config.Principals.Directory)
 					r.OpenidConnect.Config.Principals.Enabled = types.BoolPointerValue(resp.AIGatewayAuthStrategyOpenIDConnectResponse.Config.Principals.Enabled)
 					r.OpenidConnect.Config.Principals.ErrorOnMiss = types.BoolPointerValue(resp.AIGatewayAuthStrategyOpenIDConnectResponse.Config.Principals.ErrorOnMiss)
@@ -720,11 +834,11 @@ func (r *AIGatewayAuthStrategyResourceModel) RefreshFromSharedAIGatewayAuthStrat
 				if resp.AIGatewayAuthStrategyOpenIDConnectResponse.Config.PrincipalsCache == nil {
 					r.OpenidConnect.Config.PrincipalsCache = nil
 				} else {
-					var principalsCachePriorData1 *tfTypes.PrincipalsCache
+					var principalsCachePriorData1 *tfTypes.AIGatewayAuthStrategyOpenIDConnectPrincipalsCache
 					if configPriorData1 != nil {
 						principalsCachePriorData1 = configPriorData1.PrincipalsCache
 					}
-					r.OpenidConnect.Config.PrincipalsCache = &tfTypes.PrincipalsCache{}
+					r.OpenidConnect.Config.PrincipalsCache = &tfTypes.AIGatewayAuthStrategyOpenIDConnectPrincipalsCache{}
 					if principalsCachePriorData1 != nil {
 						r.OpenidConnect.Config.PrincipalsCache.Pepper = principalsCachePriorData1.Pepper
 					}
@@ -780,7 +894,7 @@ func (r *AIGatewayAuthStrategyResourceModel) RefreshFromSharedAIGatewayAuthStrat
 					if resp.AIGatewayAuthStrategyOpenIDConnectResponse.Config.Redis.CloudAuthentication == nil {
 						r.OpenidConnect.Config.Redis.CloudAuthentication = nil
 					} else {
-						r.OpenidConnect.Config.Redis.CloudAuthentication = &tfTypes.AIGatewayAuthStrategyOpenIDConnectConfigCloudAuthentication{}
+						r.OpenidConnect.Config.Redis.CloudAuthentication = &tfTypes.AIGatewayAuthStrategyKeyAuthCloudAuthentication{}
 						if resp.AIGatewayAuthStrategyOpenIDConnectResponse.Config.Redis.CloudAuthentication.AuthProvider != nil {
 							r.OpenidConnect.Config.Redis.CloudAuthentication.AuthProvider = types.StringValue(string(*resp.AIGatewayAuthStrategyOpenIDConnectResponse.Config.Redis.CloudAuthentication.AuthProvider))
 						} else {
@@ -800,15 +914,15 @@ func (r *AIGatewayAuthStrategyResourceModel) RefreshFromSharedAIGatewayAuthStrat
 					}
 					r.OpenidConnect.Config.Redis.ClusterMaxRedirections = types.Int64PointerValue(resp.AIGatewayAuthStrategyOpenIDConnectResponse.Config.Redis.ClusterMaxRedirections)
 					if resp.AIGatewayAuthStrategyOpenIDConnectResponse.Config.Redis.ClusterNodes != nil {
-						r.OpenidConnect.Config.Redis.ClusterNodes = []tfTypes.AIGatewayAuthStrategyOpenIDConnectConfigClusterNodes{}
+						r.OpenidConnect.Config.Redis.ClusterNodes = []tfTypes.AIGatewayAuthStrategyKeyAuthClusterNodes{}
 
-						for _, clusterNodesItem1 := range resp.AIGatewayAuthStrategyOpenIDConnectResponse.Config.Redis.ClusterNodes {
-							var clusterNodes1 tfTypes.AIGatewayAuthStrategyOpenIDConnectConfigClusterNodes
+						for _, clusterNodesItem2 := range resp.AIGatewayAuthStrategyOpenIDConnectResponse.Config.Redis.ClusterNodes {
+							var clusterNodes2 tfTypes.AIGatewayAuthStrategyKeyAuthClusterNodes
 
-							clusterNodes1.IP = types.StringPointerValue(clusterNodesItem1.IP)
-							clusterNodes1.Port = types.Int64PointerValue(clusterNodesItem1.Port)
+							clusterNodes2.IP = types.StringPointerValue(clusterNodesItem2.IP)
+							clusterNodes2.Port = types.Int64PointerValue(clusterNodesItem2.Port)
 
-							r.OpenidConnect.Config.Redis.ClusterNodes = append(r.OpenidConnect.Config.Redis.ClusterNodes, clusterNodes1)
+							r.OpenidConnect.Config.Redis.ClusterNodes = append(r.OpenidConnect.Config.Redis.ClusterNodes, clusterNodes2)
 						}
 					} else {
 						r.OpenidConnect.Config.Redis.ClusterNodes = nil
@@ -826,15 +940,15 @@ func (r *AIGatewayAuthStrategyResourceModel) RefreshFromSharedAIGatewayAuthStrat
 					r.OpenidConnect.Config.Redis.SendTimeout = types.Int64PointerValue(resp.AIGatewayAuthStrategyOpenIDConnectResponse.Config.Redis.SendTimeout)
 					r.OpenidConnect.Config.Redis.SentinelMaster = types.StringPointerValue(resp.AIGatewayAuthStrategyOpenIDConnectResponse.Config.Redis.SentinelMaster)
 					if resp.AIGatewayAuthStrategyOpenIDConnectResponse.Config.Redis.SentinelNodes != nil {
-						r.OpenidConnect.Config.Redis.SentinelNodes = []tfTypes.AIGatewayAuthStrategyOpenIDConnectConfigSentinelNodes{}
+						r.OpenidConnect.Config.Redis.SentinelNodes = []tfTypes.AIGatewayAuthStrategyKeyAuthSentinelNodes{}
 
-						for _, sentinelNodesItem1 := range resp.AIGatewayAuthStrategyOpenIDConnectResponse.Config.Redis.SentinelNodes {
-							var sentinelNodes1 tfTypes.AIGatewayAuthStrategyOpenIDConnectConfigSentinelNodes
+						for _, sentinelNodesItem2 := range resp.AIGatewayAuthStrategyOpenIDConnectResponse.Config.Redis.SentinelNodes {
+							var sentinelNodes2 tfTypes.AIGatewayAuthStrategyKeyAuthSentinelNodes
 
-							sentinelNodes1.Host = types.StringPointerValue(sentinelNodesItem1.Host)
-							sentinelNodes1.Port = types.Int64PointerValue(sentinelNodesItem1.Port)
+							sentinelNodes2.Host = types.StringPointerValue(sentinelNodesItem2.Host)
+							sentinelNodes2.Port = types.Int64PointerValue(sentinelNodesItem2.Port)
 
-							r.OpenidConnect.Config.Redis.SentinelNodes = append(r.OpenidConnect.Config.Redis.SentinelNodes, sentinelNodes1)
+							r.OpenidConnect.Config.Redis.SentinelNodes = append(r.OpenidConnect.Config.Redis.SentinelNodes, sentinelNodes2)
 						}
 					} else {
 						r.OpenidConnect.Config.Redis.SentinelNodes = nil
@@ -1501,6 +1615,13 @@ func (r *AIGatewayAuthStrategyResourceModel) ToSharedCreateAIGatewayAuthStrategy
 		}
 		var config *shared.AIGatewayAuthStrategyKeyAuthConfig
 		if r.KeyAuth.Config != nil {
+			var headerAuthSchemes []string
+			if r.KeyAuth.Config.HeaderAuthSchemes != nil {
+				headerAuthSchemes = make([]string, 0, len(r.KeyAuth.Config.HeaderAuthSchemes))
+				for headerAuthSchemesIndex := range r.KeyAuth.Config.HeaderAuthSchemes {
+					headerAuthSchemes = append(headerAuthSchemes, r.KeyAuth.Config.HeaderAuthSchemes[headerAuthSchemesIndex].ValueString())
+				}
+			}
 			hideCredentials := new(bool)
 			if !r.KeyAuth.Config.HideCredentials.IsUnknown() && !r.KeyAuth.Config.HideCredentials.IsNull() {
 				*hideCredentials = r.KeyAuth.Config.HideCredentials.ValueBool()
@@ -1584,6 +1705,293 @@ func (r *AIGatewayAuthStrategyResourceModel) ToSharedCreateAIGatewayAuthStrategy
 					ErrorOnMiss: errorOnMiss,
 				}
 			}
+			var principalsCache *shared.PrincipalsCache
+			if r.KeyAuth.Config.PrincipalsCache != nil {
+				pepper := new(string)
+				if !r.KeyAuth.Config.PrincipalsCache.Pepper.IsUnknown() && !r.KeyAuth.Config.PrincipalsCache.Pepper.IsNull() {
+					*pepper = r.KeyAuth.Config.PrincipalsCache.Pepper.ValueString()
+				} else {
+					pepper = nil
+				}
+				var redis *shared.AIGatewayAuthStrategyKeyAuthRedis
+				if r.KeyAuth.Config.PrincipalsCache.Redis != nil {
+					var cloudAuthentication *shared.AIGatewayAuthStrategyKeyAuthCloudAuthentication
+					if r.KeyAuth.Config.PrincipalsCache.Redis.CloudAuthentication != nil {
+						authProvider := new(shared.AIGatewayAuthStrategyKeyAuthAuthProvider)
+						if !r.KeyAuth.Config.PrincipalsCache.Redis.CloudAuthentication.AuthProvider.IsUnknown() && !r.KeyAuth.Config.PrincipalsCache.Redis.CloudAuthentication.AuthProvider.IsNull() {
+							*authProvider = shared.AIGatewayAuthStrategyKeyAuthAuthProvider(r.KeyAuth.Config.PrincipalsCache.Redis.CloudAuthentication.AuthProvider.ValueString())
+						} else {
+							authProvider = nil
+						}
+						awsAccessKeyID := new(string)
+						if !r.KeyAuth.Config.PrincipalsCache.Redis.CloudAuthentication.AwsAccessKeyID.IsUnknown() && !r.KeyAuth.Config.PrincipalsCache.Redis.CloudAuthentication.AwsAccessKeyID.IsNull() {
+							*awsAccessKeyID = r.KeyAuth.Config.PrincipalsCache.Redis.CloudAuthentication.AwsAccessKeyID.ValueString()
+						} else {
+							awsAccessKeyID = nil
+						}
+						awsAssumeRoleArn := new(string)
+						if !r.KeyAuth.Config.PrincipalsCache.Redis.CloudAuthentication.AwsAssumeRoleArn.IsUnknown() && !r.KeyAuth.Config.PrincipalsCache.Redis.CloudAuthentication.AwsAssumeRoleArn.IsNull() {
+							*awsAssumeRoleArn = r.KeyAuth.Config.PrincipalsCache.Redis.CloudAuthentication.AwsAssumeRoleArn.ValueString()
+						} else {
+							awsAssumeRoleArn = nil
+						}
+						awsCacheName := new(string)
+						if !r.KeyAuth.Config.PrincipalsCache.Redis.CloudAuthentication.AwsCacheName.IsUnknown() && !r.KeyAuth.Config.PrincipalsCache.Redis.CloudAuthentication.AwsCacheName.IsNull() {
+							*awsCacheName = r.KeyAuth.Config.PrincipalsCache.Redis.CloudAuthentication.AwsCacheName.ValueString()
+						} else {
+							awsCacheName = nil
+						}
+						awsIsServerless := new(bool)
+						if !r.KeyAuth.Config.PrincipalsCache.Redis.CloudAuthentication.AwsIsServerless.IsUnknown() && !r.KeyAuth.Config.PrincipalsCache.Redis.CloudAuthentication.AwsIsServerless.IsNull() {
+							*awsIsServerless = r.KeyAuth.Config.PrincipalsCache.Redis.CloudAuthentication.AwsIsServerless.ValueBool()
+						} else {
+							awsIsServerless = nil
+						}
+						awsRegion := new(string)
+						if !r.KeyAuth.Config.PrincipalsCache.Redis.CloudAuthentication.AwsRegion.IsUnknown() && !r.KeyAuth.Config.PrincipalsCache.Redis.CloudAuthentication.AwsRegion.IsNull() {
+							*awsRegion = r.KeyAuth.Config.PrincipalsCache.Redis.CloudAuthentication.AwsRegion.ValueString()
+						} else {
+							awsRegion = nil
+						}
+						awsRoleSessionName := new(string)
+						if !r.KeyAuth.Config.PrincipalsCache.Redis.CloudAuthentication.AwsRoleSessionName.IsUnknown() && !r.KeyAuth.Config.PrincipalsCache.Redis.CloudAuthentication.AwsRoleSessionName.IsNull() {
+							*awsRoleSessionName = r.KeyAuth.Config.PrincipalsCache.Redis.CloudAuthentication.AwsRoleSessionName.ValueString()
+						} else {
+							awsRoleSessionName = nil
+						}
+						awsSecretAccessKey := new(string)
+						if !r.KeyAuth.Config.PrincipalsCache.Redis.CloudAuthentication.AwsSecretAccessKey.IsUnknown() && !r.KeyAuth.Config.PrincipalsCache.Redis.CloudAuthentication.AwsSecretAccessKey.IsNull() {
+							*awsSecretAccessKey = r.KeyAuth.Config.PrincipalsCache.Redis.CloudAuthentication.AwsSecretAccessKey.ValueString()
+						} else {
+							awsSecretAccessKey = nil
+						}
+						azureClientID := new(string)
+						if !r.KeyAuth.Config.PrincipalsCache.Redis.CloudAuthentication.AzureClientID.IsUnknown() && !r.KeyAuth.Config.PrincipalsCache.Redis.CloudAuthentication.AzureClientID.IsNull() {
+							*azureClientID = r.KeyAuth.Config.PrincipalsCache.Redis.CloudAuthentication.AzureClientID.ValueString()
+						} else {
+							azureClientID = nil
+						}
+						azureClientSecret := new(string)
+						if !r.KeyAuth.Config.PrincipalsCache.Redis.CloudAuthentication.AzureClientSecret.IsUnknown() && !r.KeyAuth.Config.PrincipalsCache.Redis.CloudAuthentication.AzureClientSecret.IsNull() {
+							*azureClientSecret = r.KeyAuth.Config.PrincipalsCache.Redis.CloudAuthentication.AzureClientSecret.ValueString()
+						} else {
+							azureClientSecret = nil
+						}
+						azureTenantID := new(string)
+						if !r.KeyAuth.Config.PrincipalsCache.Redis.CloudAuthentication.AzureTenantID.IsUnknown() && !r.KeyAuth.Config.PrincipalsCache.Redis.CloudAuthentication.AzureTenantID.IsNull() {
+							*azureTenantID = r.KeyAuth.Config.PrincipalsCache.Redis.CloudAuthentication.AzureTenantID.ValueString()
+						} else {
+							azureTenantID = nil
+						}
+						gcpServiceAccountJSON := new(string)
+						if !r.KeyAuth.Config.PrincipalsCache.Redis.CloudAuthentication.GcpServiceAccountJSON.IsUnknown() && !r.KeyAuth.Config.PrincipalsCache.Redis.CloudAuthentication.GcpServiceAccountJSON.IsNull() {
+							*gcpServiceAccountJSON = r.KeyAuth.Config.PrincipalsCache.Redis.CloudAuthentication.GcpServiceAccountJSON.ValueString()
+						} else {
+							gcpServiceAccountJSON = nil
+						}
+						cloudAuthentication = &shared.AIGatewayAuthStrategyKeyAuthCloudAuthentication{
+							AuthProvider:          authProvider,
+							AwsAccessKeyID:        awsAccessKeyID,
+							AwsAssumeRoleArn:      awsAssumeRoleArn,
+							AwsCacheName:          awsCacheName,
+							AwsIsServerless:       awsIsServerless,
+							AwsRegion:             awsRegion,
+							AwsRoleSessionName:    awsRoleSessionName,
+							AwsSecretAccessKey:    awsSecretAccessKey,
+							AzureClientID:         azureClientID,
+							AzureClientSecret:     azureClientSecret,
+							AzureTenantID:         azureTenantID,
+							GcpServiceAccountJSON: gcpServiceAccountJSON,
+						}
+					}
+					clusterMaxRedirections := new(int64)
+					if !r.KeyAuth.Config.PrincipalsCache.Redis.ClusterMaxRedirections.IsUnknown() && !r.KeyAuth.Config.PrincipalsCache.Redis.ClusterMaxRedirections.IsNull() {
+						*clusterMaxRedirections = r.KeyAuth.Config.PrincipalsCache.Redis.ClusterMaxRedirections.ValueInt64()
+					} else {
+						clusterMaxRedirections = nil
+					}
+					var clusterNodes []shared.AIGatewayAuthStrategyKeyAuthClusterNodes
+					if r.KeyAuth.Config.PrincipalsCache.Redis.ClusterNodes != nil {
+						clusterNodes = make([]shared.AIGatewayAuthStrategyKeyAuthClusterNodes, 0, len(r.KeyAuth.Config.PrincipalsCache.Redis.ClusterNodes))
+						for clusterNodesIndex := range r.KeyAuth.Config.PrincipalsCache.Redis.ClusterNodes {
+							ip := new(string)
+							if !r.KeyAuth.Config.PrincipalsCache.Redis.ClusterNodes[clusterNodesIndex].IP.IsUnknown() && !r.KeyAuth.Config.PrincipalsCache.Redis.ClusterNodes[clusterNodesIndex].IP.IsNull() {
+								*ip = r.KeyAuth.Config.PrincipalsCache.Redis.ClusterNodes[clusterNodesIndex].IP.ValueString()
+							} else {
+								ip = nil
+							}
+							port := new(int64)
+							if !r.KeyAuth.Config.PrincipalsCache.Redis.ClusterNodes[clusterNodesIndex].Port.IsUnknown() && !r.KeyAuth.Config.PrincipalsCache.Redis.ClusterNodes[clusterNodesIndex].Port.IsNull() {
+								*port = r.KeyAuth.Config.PrincipalsCache.Redis.ClusterNodes[clusterNodesIndex].Port.ValueInt64()
+							} else {
+								port = nil
+							}
+							clusterNodes = append(clusterNodes, shared.AIGatewayAuthStrategyKeyAuthClusterNodes{
+								IP:   ip,
+								Port: port,
+							})
+						}
+					}
+					connectTimeout := new(int64)
+					if !r.KeyAuth.Config.PrincipalsCache.Redis.ConnectTimeout.IsUnknown() && !r.KeyAuth.Config.PrincipalsCache.Redis.ConnectTimeout.IsNull() {
+						*connectTimeout = r.KeyAuth.Config.PrincipalsCache.Redis.ConnectTimeout.ValueInt64()
+					} else {
+						connectTimeout = nil
+					}
+					connectionIsProxied := new(bool)
+					if !r.KeyAuth.Config.PrincipalsCache.Redis.ConnectionIsProxied.IsUnknown() && !r.KeyAuth.Config.PrincipalsCache.Redis.ConnectionIsProxied.IsNull() {
+						*connectionIsProxied = r.KeyAuth.Config.PrincipalsCache.Redis.ConnectionIsProxied.ValueBool()
+					} else {
+						connectionIsProxied = nil
+					}
+					database := new(int64)
+					if !r.KeyAuth.Config.PrincipalsCache.Redis.Database.IsUnknown() && !r.KeyAuth.Config.PrincipalsCache.Redis.Database.IsNull() {
+						*database = r.KeyAuth.Config.PrincipalsCache.Redis.Database.ValueInt64()
+					} else {
+						database = nil
+					}
+					host := new(string)
+					if !r.KeyAuth.Config.PrincipalsCache.Redis.Host.IsUnknown() && !r.KeyAuth.Config.PrincipalsCache.Redis.Host.IsNull() {
+						*host = r.KeyAuth.Config.PrincipalsCache.Redis.Host.ValueString()
+					} else {
+						host = nil
+					}
+					keepaliveBacklog := new(int64)
+					if !r.KeyAuth.Config.PrincipalsCache.Redis.KeepaliveBacklog.IsUnknown() && !r.KeyAuth.Config.PrincipalsCache.Redis.KeepaliveBacklog.IsNull() {
+						*keepaliveBacklog = r.KeyAuth.Config.PrincipalsCache.Redis.KeepaliveBacklog.ValueInt64()
+					} else {
+						keepaliveBacklog = nil
+					}
+					keepalivePoolSize := new(int64)
+					if !r.KeyAuth.Config.PrincipalsCache.Redis.KeepalivePoolSize.IsUnknown() && !r.KeyAuth.Config.PrincipalsCache.Redis.KeepalivePoolSize.IsNull() {
+						*keepalivePoolSize = r.KeyAuth.Config.PrincipalsCache.Redis.KeepalivePoolSize.ValueInt64()
+					} else {
+						keepalivePoolSize = nil
+					}
+					password := new(string)
+					if !r.KeyAuth.Config.PrincipalsCache.Redis.Password.IsUnknown() && !r.KeyAuth.Config.PrincipalsCache.Redis.Password.IsNull() {
+						*password = r.KeyAuth.Config.PrincipalsCache.Redis.Password.ValueString()
+					} else {
+						password = nil
+					}
+					port1 := new(string)
+					if !r.KeyAuth.Config.PrincipalsCache.Redis.Port.IsUnknown() && !r.KeyAuth.Config.PrincipalsCache.Redis.Port.IsNull() {
+						*port1 = r.KeyAuth.Config.PrincipalsCache.Redis.Port.ValueString()
+					} else {
+						port1 = nil
+					}
+					readTimeout := new(int64)
+					if !r.KeyAuth.Config.PrincipalsCache.Redis.ReadTimeout.IsUnknown() && !r.KeyAuth.Config.PrincipalsCache.Redis.ReadTimeout.IsNull() {
+						*readTimeout = r.KeyAuth.Config.PrincipalsCache.Redis.ReadTimeout.ValueInt64()
+					} else {
+						readTimeout = nil
+					}
+					sendTimeout := new(int64)
+					if !r.KeyAuth.Config.PrincipalsCache.Redis.SendTimeout.IsUnknown() && !r.KeyAuth.Config.PrincipalsCache.Redis.SendTimeout.IsNull() {
+						*sendTimeout = r.KeyAuth.Config.PrincipalsCache.Redis.SendTimeout.ValueInt64()
+					} else {
+						sendTimeout = nil
+					}
+					sentinelMaster := new(string)
+					if !r.KeyAuth.Config.PrincipalsCache.Redis.SentinelMaster.IsUnknown() && !r.KeyAuth.Config.PrincipalsCache.Redis.SentinelMaster.IsNull() {
+						*sentinelMaster = r.KeyAuth.Config.PrincipalsCache.Redis.SentinelMaster.ValueString()
+					} else {
+						sentinelMaster = nil
+					}
+					var sentinelNodes []shared.AIGatewayAuthStrategyKeyAuthSentinelNodes
+					if r.KeyAuth.Config.PrincipalsCache.Redis.SentinelNodes != nil {
+						sentinelNodes = make([]shared.AIGatewayAuthStrategyKeyAuthSentinelNodes, 0, len(r.KeyAuth.Config.PrincipalsCache.Redis.SentinelNodes))
+						for sentinelNodesIndex := range r.KeyAuth.Config.PrincipalsCache.Redis.SentinelNodes {
+							host1 := new(string)
+							if !r.KeyAuth.Config.PrincipalsCache.Redis.SentinelNodes[sentinelNodesIndex].Host.IsUnknown() && !r.KeyAuth.Config.PrincipalsCache.Redis.SentinelNodes[sentinelNodesIndex].Host.IsNull() {
+								*host1 = r.KeyAuth.Config.PrincipalsCache.Redis.SentinelNodes[sentinelNodesIndex].Host.ValueString()
+							} else {
+								host1 = nil
+							}
+							port2 := new(int64)
+							if !r.KeyAuth.Config.PrincipalsCache.Redis.SentinelNodes[sentinelNodesIndex].Port.IsUnknown() && !r.KeyAuth.Config.PrincipalsCache.Redis.SentinelNodes[sentinelNodesIndex].Port.IsNull() {
+								*port2 = r.KeyAuth.Config.PrincipalsCache.Redis.SentinelNodes[sentinelNodesIndex].Port.ValueInt64()
+							} else {
+								port2 = nil
+							}
+							sentinelNodes = append(sentinelNodes, shared.AIGatewayAuthStrategyKeyAuthSentinelNodes{
+								Host: host1,
+								Port: port2,
+							})
+						}
+					}
+					sentinelPassword := new(string)
+					if !r.KeyAuth.Config.PrincipalsCache.Redis.SentinelPassword.IsUnknown() && !r.KeyAuth.Config.PrincipalsCache.Redis.SentinelPassword.IsNull() {
+						*sentinelPassword = r.KeyAuth.Config.PrincipalsCache.Redis.SentinelPassword.ValueString()
+					} else {
+						sentinelPassword = nil
+					}
+					sentinelRole := new(shared.AIGatewayAuthStrategyKeyAuthSentinelRole)
+					if !r.KeyAuth.Config.PrincipalsCache.Redis.SentinelRole.IsUnknown() && !r.KeyAuth.Config.PrincipalsCache.Redis.SentinelRole.IsNull() {
+						*sentinelRole = shared.AIGatewayAuthStrategyKeyAuthSentinelRole(r.KeyAuth.Config.PrincipalsCache.Redis.SentinelRole.ValueString())
+					} else {
+						sentinelRole = nil
+					}
+					sentinelUsername := new(string)
+					if !r.KeyAuth.Config.PrincipalsCache.Redis.SentinelUsername.IsUnknown() && !r.KeyAuth.Config.PrincipalsCache.Redis.SentinelUsername.IsNull() {
+						*sentinelUsername = r.KeyAuth.Config.PrincipalsCache.Redis.SentinelUsername.ValueString()
+					} else {
+						sentinelUsername = nil
+					}
+					serverName := new(string)
+					if !r.KeyAuth.Config.PrincipalsCache.Redis.ServerName.IsUnknown() && !r.KeyAuth.Config.PrincipalsCache.Redis.ServerName.IsNull() {
+						*serverName = r.KeyAuth.Config.PrincipalsCache.Redis.ServerName.ValueString()
+					} else {
+						serverName = nil
+					}
+					ssl := new(bool)
+					if !r.KeyAuth.Config.PrincipalsCache.Redis.Ssl.IsUnknown() && !r.KeyAuth.Config.PrincipalsCache.Redis.Ssl.IsNull() {
+						*ssl = r.KeyAuth.Config.PrincipalsCache.Redis.Ssl.ValueBool()
+					} else {
+						ssl = nil
+					}
+					sslVerify := new(bool)
+					if !r.KeyAuth.Config.PrincipalsCache.Redis.SslVerify.IsUnknown() && !r.KeyAuth.Config.PrincipalsCache.Redis.SslVerify.IsNull() {
+						*sslVerify = r.KeyAuth.Config.PrincipalsCache.Redis.SslVerify.ValueBool()
+					} else {
+						sslVerify = nil
+					}
+					username := new(string)
+					if !r.KeyAuth.Config.PrincipalsCache.Redis.Username.IsUnknown() && !r.KeyAuth.Config.PrincipalsCache.Redis.Username.IsNull() {
+						*username = r.KeyAuth.Config.PrincipalsCache.Redis.Username.ValueString()
+					} else {
+						username = nil
+					}
+					redis = &shared.AIGatewayAuthStrategyKeyAuthRedis{
+						CloudAuthentication:    cloudAuthentication,
+						ClusterMaxRedirections: clusterMaxRedirections,
+						ClusterNodes:           clusterNodes,
+						ConnectTimeout:         connectTimeout,
+						ConnectionIsProxied:    connectionIsProxied,
+						Database:               database,
+						Host:                   host,
+						KeepaliveBacklog:       keepaliveBacklog,
+						KeepalivePoolSize:      keepalivePoolSize,
+						Password:               password,
+						Port:                   port1,
+						ReadTimeout:            readTimeout,
+						SendTimeout:            sendTimeout,
+						SentinelMaster:         sentinelMaster,
+						SentinelNodes:          sentinelNodes,
+						SentinelPassword:       sentinelPassword,
+						SentinelRole:           sentinelRole,
+						SentinelUsername:       sentinelUsername,
+						ServerName:             serverName,
+						Ssl:                    ssl,
+						SslVerify:              sslVerify,
+						Username:               username,
+					}
+				}
+				principalsCache = &shared.PrincipalsCache{
+					Pepper: pepper,
+					Redis:  redis,
+				}
+			}
 			realm := new(string)
 			if !r.KeyAuth.Config.Realm.IsUnknown() && !r.KeyAuth.Config.Realm.IsNull() {
 				*realm = r.KeyAuth.Config.Realm.ValueString()
@@ -1596,29 +2004,18 @@ func (r *AIGatewayAuthStrategyResourceModel) ToSharedCreateAIGatewayAuthStrategy
 			} else {
 				runOnPreflight = nil
 			}
-			var principalsCache *shared.PrincipalsCache
-			if r.KeyAuth.Config.PrincipalsCache != nil {
-				pepper := new(string)
-				if !r.KeyAuth.Config.PrincipalsCache.Pepper.IsUnknown() && !r.KeyAuth.Config.PrincipalsCache.Pepper.IsNull() {
-					*pepper = r.KeyAuth.Config.PrincipalsCache.Pepper.ValueString()
-				} else {
-					pepper = nil
-				}
-				principalsCache = &shared.PrincipalsCache{
-					Pepper: pepper,
-				}
-			}
 			config = &shared.AIGatewayAuthStrategyKeyAuthConfig{
-				HideCredentials: hideCredentials,
-				IdentityRealms:  identityRealms,
-				KeyInBody:       keyInBody,
-				KeyInHeader:     keyInHeader,
-				KeyInQuery:      keyInQuery,
-				KeyNames:        keyNames,
-				Principals:      principals,
-				Realm:           realm,
-				RunOnPreflight:  runOnPreflight,
-				PrincipalsCache: principalsCache,
+				HeaderAuthSchemes: headerAuthSchemes,
+				HideCredentials:   hideCredentials,
+				IdentityRealms:    identityRealms,
+				KeyInBody:         keyInBody,
+				KeyInHeader:       keyInHeader,
+				KeyInQuery:        keyInQuery,
+				KeyNames:          keyNames,
+				Principals:        principals,
+				PrincipalsCache:   principalsCache,
+				Realm:             realm,
+				RunOnPreflight:    runOnPreflight,
 			}
 		}
 		aiGatewayAuthStrategyKeyAuth = &shared.AIGatewayAuthStrategyKeyAuth{
@@ -2095,276 +2492,276 @@ func (r *AIGatewayAuthStrategyResourceModel) ToSharedCreateAIGatewayAuthStrategy
 			}
 			var clusterCacheRedis *shared.ClusterCacheRedis
 			if r.OpenidConnect.Config.ClusterCacheRedis != nil {
-				var cloudAuthentication *shared.AIGatewayAuthStrategyOpenIDConnectConfigCloudAuthentication
+				var cloudAuthentication1 *shared.AIGatewayAuthStrategyOpenIDConnectConfigCloudAuthentication
 				if r.OpenidConnect.Config.ClusterCacheRedis.CloudAuthentication != nil {
-					authProvider := new(shared.AIGatewayAuthStrategyOpenIDConnectConfigAuthProvider)
+					authProvider1 := new(shared.AIGatewayAuthStrategyOpenIDConnectConfigAuthProvider)
 					if !r.OpenidConnect.Config.ClusterCacheRedis.CloudAuthentication.AuthProvider.IsUnknown() && !r.OpenidConnect.Config.ClusterCacheRedis.CloudAuthentication.AuthProvider.IsNull() {
-						*authProvider = shared.AIGatewayAuthStrategyOpenIDConnectConfigAuthProvider(r.OpenidConnect.Config.ClusterCacheRedis.CloudAuthentication.AuthProvider.ValueString())
+						*authProvider1 = shared.AIGatewayAuthStrategyOpenIDConnectConfigAuthProvider(r.OpenidConnect.Config.ClusterCacheRedis.CloudAuthentication.AuthProvider.ValueString())
 					} else {
-						authProvider = nil
+						authProvider1 = nil
 					}
-					awsAccessKeyID := new(string)
+					awsAccessKeyId1 := new(string)
 					if !r.OpenidConnect.Config.ClusterCacheRedis.CloudAuthentication.AwsAccessKeyID.IsUnknown() && !r.OpenidConnect.Config.ClusterCacheRedis.CloudAuthentication.AwsAccessKeyID.IsNull() {
-						*awsAccessKeyID = r.OpenidConnect.Config.ClusterCacheRedis.CloudAuthentication.AwsAccessKeyID.ValueString()
+						*awsAccessKeyId1 = r.OpenidConnect.Config.ClusterCacheRedis.CloudAuthentication.AwsAccessKeyID.ValueString()
 					} else {
-						awsAccessKeyID = nil
+						awsAccessKeyId1 = nil
 					}
-					awsAssumeRoleArn := new(string)
+					awsAssumeRoleArn1 := new(string)
 					if !r.OpenidConnect.Config.ClusterCacheRedis.CloudAuthentication.AwsAssumeRoleArn.IsUnknown() && !r.OpenidConnect.Config.ClusterCacheRedis.CloudAuthentication.AwsAssumeRoleArn.IsNull() {
-						*awsAssumeRoleArn = r.OpenidConnect.Config.ClusterCacheRedis.CloudAuthentication.AwsAssumeRoleArn.ValueString()
+						*awsAssumeRoleArn1 = r.OpenidConnect.Config.ClusterCacheRedis.CloudAuthentication.AwsAssumeRoleArn.ValueString()
 					} else {
-						awsAssumeRoleArn = nil
+						awsAssumeRoleArn1 = nil
 					}
-					awsCacheName := new(string)
+					awsCacheName1 := new(string)
 					if !r.OpenidConnect.Config.ClusterCacheRedis.CloudAuthentication.AwsCacheName.IsUnknown() && !r.OpenidConnect.Config.ClusterCacheRedis.CloudAuthentication.AwsCacheName.IsNull() {
-						*awsCacheName = r.OpenidConnect.Config.ClusterCacheRedis.CloudAuthentication.AwsCacheName.ValueString()
+						*awsCacheName1 = r.OpenidConnect.Config.ClusterCacheRedis.CloudAuthentication.AwsCacheName.ValueString()
 					} else {
-						awsCacheName = nil
+						awsCacheName1 = nil
 					}
-					awsIsServerless := new(bool)
+					awsIsServerless1 := new(bool)
 					if !r.OpenidConnect.Config.ClusterCacheRedis.CloudAuthentication.AwsIsServerless.IsUnknown() && !r.OpenidConnect.Config.ClusterCacheRedis.CloudAuthentication.AwsIsServerless.IsNull() {
-						*awsIsServerless = r.OpenidConnect.Config.ClusterCacheRedis.CloudAuthentication.AwsIsServerless.ValueBool()
+						*awsIsServerless1 = r.OpenidConnect.Config.ClusterCacheRedis.CloudAuthentication.AwsIsServerless.ValueBool()
 					} else {
-						awsIsServerless = nil
+						awsIsServerless1 = nil
 					}
-					awsRegion := new(string)
+					awsRegion1 := new(string)
 					if !r.OpenidConnect.Config.ClusterCacheRedis.CloudAuthentication.AwsRegion.IsUnknown() && !r.OpenidConnect.Config.ClusterCacheRedis.CloudAuthentication.AwsRegion.IsNull() {
-						*awsRegion = r.OpenidConnect.Config.ClusterCacheRedis.CloudAuthentication.AwsRegion.ValueString()
+						*awsRegion1 = r.OpenidConnect.Config.ClusterCacheRedis.CloudAuthentication.AwsRegion.ValueString()
 					} else {
-						awsRegion = nil
+						awsRegion1 = nil
 					}
-					awsRoleSessionName := new(string)
+					awsRoleSessionName1 := new(string)
 					if !r.OpenidConnect.Config.ClusterCacheRedis.CloudAuthentication.AwsRoleSessionName.IsUnknown() && !r.OpenidConnect.Config.ClusterCacheRedis.CloudAuthentication.AwsRoleSessionName.IsNull() {
-						*awsRoleSessionName = r.OpenidConnect.Config.ClusterCacheRedis.CloudAuthentication.AwsRoleSessionName.ValueString()
+						*awsRoleSessionName1 = r.OpenidConnect.Config.ClusterCacheRedis.CloudAuthentication.AwsRoleSessionName.ValueString()
 					} else {
-						awsRoleSessionName = nil
+						awsRoleSessionName1 = nil
 					}
-					awsSecretAccessKey := new(string)
+					awsSecretAccessKey1 := new(string)
 					if !r.OpenidConnect.Config.ClusterCacheRedis.CloudAuthentication.AwsSecretAccessKey.IsUnknown() && !r.OpenidConnect.Config.ClusterCacheRedis.CloudAuthentication.AwsSecretAccessKey.IsNull() {
-						*awsSecretAccessKey = r.OpenidConnect.Config.ClusterCacheRedis.CloudAuthentication.AwsSecretAccessKey.ValueString()
+						*awsSecretAccessKey1 = r.OpenidConnect.Config.ClusterCacheRedis.CloudAuthentication.AwsSecretAccessKey.ValueString()
 					} else {
-						awsSecretAccessKey = nil
+						awsSecretAccessKey1 = nil
 					}
-					azureClientID := new(string)
+					azureClientId1 := new(string)
 					if !r.OpenidConnect.Config.ClusterCacheRedis.CloudAuthentication.AzureClientID.IsUnknown() && !r.OpenidConnect.Config.ClusterCacheRedis.CloudAuthentication.AzureClientID.IsNull() {
-						*azureClientID = r.OpenidConnect.Config.ClusterCacheRedis.CloudAuthentication.AzureClientID.ValueString()
+						*azureClientId1 = r.OpenidConnect.Config.ClusterCacheRedis.CloudAuthentication.AzureClientID.ValueString()
 					} else {
-						azureClientID = nil
+						azureClientId1 = nil
 					}
-					azureClientSecret := new(string)
+					azureClientSecret1 := new(string)
 					if !r.OpenidConnect.Config.ClusterCacheRedis.CloudAuthentication.AzureClientSecret.IsUnknown() && !r.OpenidConnect.Config.ClusterCacheRedis.CloudAuthentication.AzureClientSecret.IsNull() {
-						*azureClientSecret = r.OpenidConnect.Config.ClusterCacheRedis.CloudAuthentication.AzureClientSecret.ValueString()
+						*azureClientSecret1 = r.OpenidConnect.Config.ClusterCacheRedis.CloudAuthentication.AzureClientSecret.ValueString()
 					} else {
-						azureClientSecret = nil
+						azureClientSecret1 = nil
 					}
-					azureTenantID := new(string)
+					azureTenantId1 := new(string)
 					if !r.OpenidConnect.Config.ClusterCacheRedis.CloudAuthentication.AzureTenantID.IsUnknown() && !r.OpenidConnect.Config.ClusterCacheRedis.CloudAuthentication.AzureTenantID.IsNull() {
-						*azureTenantID = r.OpenidConnect.Config.ClusterCacheRedis.CloudAuthentication.AzureTenantID.ValueString()
+						*azureTenantId1 = r.OpenidConnect.Config.ClusterCacheRedis.CloudAuthentication.AzureTenantID.ValueString()
 					} else {
-						azureTenantID = nil
+						azureTenantId1 = nil
 					}
-					gcpServiceAccountJSON := new(string)
+					gcpServiceAccountJson1 := new(string)
 					if !r.OpenidConnect.Config.ClusterCacheRedis.CloudAuthentication.GcpServiceAccountJSON.IsUnknown() && !r.OpenidConnect.Config.ClusterCacheRedis.CloudAuthentication.GcpServiceAccountJSON.IsNull() {
-						*gcpServiceAccountJSON = r.OpenidConnect.Config.ClusterCacheRedis.CloudAuthentication.GcpServiceAccountJSON.ValueString()
+						*gcpServiceAccountJson1 = r.OpenidConnect.Config.ClusterCacheRedis.CloudAuthentication.GcpServiceAccountJSON.ValueString()
 					} else {
-						gcpServiceAccountJSON = nil
+						gcpServiceAccountJson1 = nil
 					}
-					cloudAuthentication = &shared.AIGatewayAuthStrategyOpenIDConnectConfigCloudAuthentication{
-						AuthProvider:          authProvider,
-						AwsAccessKeyID:        awsAccessKeyID,
-						AwsAssumeRoleArn:      awsAssumeRoleArn,
-						AwsCacheName:          awsCacheName,
-						AwsIsServerless:       awsIsServerless,
-						AwsRegion:             awsRegion,
-						AwsRoleSessionName:    awsRoleSessionName,
-						AwsSecretAccessKey:    awsSecretAccessKey,
-						AzureClientID:         azureClientID,
-						AzureClientSecret:     azureClientSecret,
-						AzureTenantID:         azureTenantID,
-						GcpServiceAccountJSON: gcpServiceAccountJSON,
+					cloudAuthentication1 = &shared.AIGatewayAuthStrategyOpenIDConnectConfigCloudAuthentication{
+						AuthProvider:          authProvider1,
+						AwsAccessKeyID:        awsAccessKeyId1,
+						AwsAssumeRoleArn:      awsAssumeRoleArn1,
+						AwsCacheName:          awsCacheName1,
+						AwsIsServerless:       awsIsServerless1,
+						AwsRegion:             awsRegion1,
+						AwsRoleSessionName:    awsRoleSessionName1,
+						AwsSecretAccessKey:    awsSecretAccessKey1,
+						AzureClientID:         azureClientId1,
+						AzureClientSecret:     azureClientSecret1,
+						AzureTenantID:         azureTenantId1,
+						GcpServiceAccountJSON: gcpServiceAccountJson1,
 					}
 				}
-				clusterMaxRedirections := new(int64)
+				clusterMaxRedirections1 := new(int64)
 				if !r.OpenidConnect.Config.ClusterCacheRedis.ClusterMaxRedirections.IsUnknown() && !r.OpenidConnect.Config.ClusterCacheRedis.ClusterMaxRedirections.IsNull() {
-					*clusterMaxRedirections = r.OpenidConnect.Config.ClusterCacheRedis.ClusterMaxRedirections.ValueInt64()
+					*clusterMaxRedirections1 = r.OpenidConnect.Config.ClusterCacheRedis.ClusterMaxRedirections.ValueInt64()
 				} else {
-					clusterMaxRedirections = nil
+					clusterMaxRedirections1 = nil
 				}
-				var clusterNodes []shared.AIGatewayAuthStrategyOpenIDConnectConfigClusterNodes
+				var clusterNodes1 []shared.AIGatewayAuthStrategyOpenIDConnectConfigClusterNodes
 				if r.OpenidConnect.Config.ClusterCacheRedis.ClusterNodes != nil {
-					clusterNodes = make([]shared.AIGatewayAuthStrategyOpenIDConnectConfigClusterNodes, 0, len(r.OpenidConnect.Config.ClusterCacheRedis.ClusterNodes))
-					for clusterNodesIndex := range r.OpenidConnect.Config.ClusterCacheRedis.ClusterNodes {
-						ip := new(string)
-						if !r.OpenidConnect.Config.ClusterCacheRedis.ClusterNodes[clusterNodesIndex].IP.IsUnknown() && !r.OpenidConnect.Config.ClusterCacheRedis.ClusterNodes[clusterNodesIndex].IP.IsNull() {
-							*ip = r.OpenidConnect.Config.ClusterCacheRedis.ClusterNodes[clusterNodesIndex].IP.ValueString()
+					clusterNodes1 = make([]shared.AIGatewayAuthStrategyOpenIDConnectConfigClusterNodes, 0, len(r.OpenidConnect.Config.ClusterCacheRedis.ClusterNodes))
+					for clusterNodesIndex1 := range r.OpenidConnect.Config.ClusterCacheRedis.ClusterNodes {
+						ip1 := new(string)
+						if !r.OpenidConnect.Config.ClusterCacheRedis.ClusterNodes[clusterNodesIndex1].IP.IsUnknown() && !r.OpenidConnect.Config.ClusterCacheRedis.ClusterNodes[clusterNodesIndex1].IP.IsNull() {
+							*ip1 = r.OpenidConnect.Config.ClusterCacheRedis.ClusterNodes[clusterNodesIndex1].IP.ValueString()
 						} else {
-							ip = nil
+							ip1 = nil
 						}
-						port := new(int64)
-						if !r.OpenidConnect.Config.ClusterCacheRedis.ClusterNodes[clusterNodesIndex].Port.IsUnknown() && !r.OpenidConnect.Config.ClusterCacheRedis.ClusterNodes[clusterNodesIndex].Port.IsNull() {
-							*port = r.OpenidConnect.Config.ClusterCacheRedis.ClusterNodes[clusterNodesIndex].Port.ValueInt64()
+						port3 := new(int64)
+						if !r.OpenidConnect.Config.ClusterCacheRedis.ClusterNodes[clusterNodesIndex1].Port.IsUnknown() && !r.OpenidConnect.Config.ClusterCacheRedis.ClusterNodes[clusterNodesIndex1].Port.IsNull() {
+							*port3 = r.OpenidConnect.Config.ClusterCacheRedis.ClusterNodes[clusterNodesIndex1].Port.ValueInt64()
 						} else {
-							port = nil
+							port3 = nil
 						}
-						clusterNodes = append(clusterNodes, shared.AIGatewayAuthStrategyOpenIDConnectConfigClusterNodes{
-							IP:   ip,
-							Port: port,
+						clusterNodes1 = append(clusterNodes1, shared.AIGatewayAuthStrategyOpenIDConnectConfigClusterNodes{
+							IP:   ip1,
+							Port: port3,
 						})
 					}
 				}
-				connectTimeout := new(int64)
+				connectTimeout1 := new(int64)
 				if !r.OpenidConnect.Config.ClusterCacheRedis.ConnectTimeout.IsUnknown() && !r.OpenidConnect.Config.ClusterCacheRedis.ConnectTimeout.IsNull() {
-					*connectTimeout = r.OpenidConnect.Config.ClusterCacheRedis.ConnectTimeout.ValueInt64()
+					*connectTimeout1 = r.OpenidConnect.Config.ClusterCacheRedis.ConnectTimeout.ValueInt64()
 				} else {
-					connectTimeout = nil
+					connectTimeout1 = nil
 				}
-				connectionIsProxied := new(bool)
+				connectionIsProxied1 := new(bool)
 				if !r.OpenidConnect.Config.ClusterCacheRedis.ConnectionIsProxied.IsUnknown() && !r.OpenidConnect.Config.ClusterCacheRedis.ConnectionIsProxied.IsNull() {
-					*connectionIsProxied = r.OpenidConnect.Config.ClusterCacheRedis.ConnectionIsProxied.ValueBool()
+					*connectionIsProxied1 = r.OpenidConnect.Config.ClusterCacheRedis.ConnectionIsProxied.ValueBool()
 				} else {
-					connectionIsProxied = nil
+					connectionIsProxied1 = nil
 				}
-				database := new(int64)
+				database1 := new(int64)
 				if !r.OpenidConnect.Config.ClusterCacheRedis.Database.IsUnknown() && !r.OpenidConnect.Config.ClusterCacheRedis.Database.IsNull() {
-					*database = r.OpenidConnect.Config.ClusterCacheRedis.Database.ValueInt64()
+					*database1 = r.OpenidConnect.Config.ClusterCacheRedis.Database.ValueInt64()
 				} else {
-					database = nil
+					database1 = nil
 				}
-				host := new(string)
+				host2 := new(string)
 				if !r.OpenidConnect.Config.ClusterCacheRedis.Host.IsUnknown() && !r.OpenidConnect.Config.ClusterCacheRedis.Host.IsNull() {
-					*host = r.OpenidConnect.Config.ClusterCacheRedis.Host.ValueString()
+					*host2 = r.OpenidConnect.Config.ClusterCacheRedis.Host.ValueString()
 				} else {
-					host = nil
+					host2 = nil
 				}
-				keepaliveBacklog := new(int64)
+				keepaliveBacklog1 := new(int64)
 				if !r.OpenidConnect.Config.ClusterCacheRedis.KeepaliveBacklog.IsUnknown() && !r.OpenidConnect.Config.ClusterCacheRedis.KeepaliveBacklog.IsNull() {
-					*keepaliveBacklog = r.OpenidConnect.Config.ClusterCacheRedis.KeepaliveBacklog.ValueInt64()
+					*keepaliveBacklog1 = r.OpenidConnect.Config.ClusterCacheRedis.KeepaliveBacklog.ValueInt64()
 				} else {
-					keepaliveBacklog = nil
+					keepaliveBacklog1 = nil
 				}
-				keepalivePoolSize := new(int64)
+				keepalivePoolSize1 := new(int64)
 				if !r.OpenidConnect.Config.ClusterCacheRedis.KeepalivePoolSize.IsUnknown() && !r.OpenidConnect.Config.ClusterCacheRedis.KeepalivePoolSize.IsNull() {
-					*keepalivePoolSize = r.OpenidConnect.Config.ClusterCacheRedis.KeepalivePoolSize.ValueInt64()
+					*keepalivePoolSize1 = r.OpenidConnect.Config.ClusterCacheRedis.KeepalivePoolSize.ValueInt64()
 				} else {
-					keepalivePoolSize = nil
+					keepalivePoolSize1 = nil
 				}
-				password := new(string)
+				password1 := new(string)
 				if !r.OpenidConnect.Config.ClusterCacheRedis.Password.IsUnknown() && !r.OpenidConnect.Config.ClusterCacheRedis.Password.IsNull() {
-					*password = r.OpenidConnect.Config.ClusterCacheRedis.Password.ValueString()
+					*password1 = r.OpenidConnect.Config.ClusterCacheRedis.Password.ValueString()
 				} else {
-					password = nil
+					password1 = nil
 				}
-				port1 := new(string)
+				port4 := new(string)
 				if !r.OpenidConnect.Config.ClusterCacheRedis.Port.IsUnknown() && !r.OpenidConnect.Config.ClusterCacheRedis.Port.IsNull() {
-					*port1 = r.OpenidConnect.Config.ClusterCacheRedis.Port.ValueString()
+					*port4 = r.OpenidConnect.Config.ClusterCacheRedis.Port.ValueString()
 				} else {
-					port1 = nil
+					port4 = nil
 				}
-				readTimeout := new(int64)
+				readTimeout1 := new(int64)
 				if !r.OpenidConnect.Config.ClusterCacheRedis.ReadTimeout.IsUnknown() && !r.OpenidConnect.Config.ClusterCacheRedis.ReadTimeout.IsNull() {
-					*readTimeout = r.OpenidConnect.Config.ClusterCacheRedis.ReadTimeout.ValueInt64()
+					*readTimeout1 = r.OpenidConnect.Config.ClusterCacheRedis.ReadTimeout.ValueInt64()
 				} else {
-					readTimeout = nil
+					readTimeout1 = nil
 				}
-				sendTimeout := new(int64)
+				sendTimeout1 := new(int64)
 				if !r.OpenidConnect.Config.ClusterCacheRedis.SendTimeout.IsUnknown() && !r.OpenidConnect.Config.ClusterCacheRedis.SendTimeout.IsNull() {
-					*sendTimeout = r.OpenidConnect.Config.ClusterCacheRedis.SendTimeout.ValueInt64()
+					*sendTimeout1 = r.OpenidConnect.Config.ClusterCacheRedis.SendTimeout.ValueInt64()
 				} else {
-					sendTimeout = nil
+					sendTimeout1 = nil
 				}
-				sentinelMaster := new(string)
+				sentinelMaster1 := new(string)
 				if !r.OpenidConnect.Config.ClusterCacheRedis.SentinelMaster.IsUnknown() && !r.OpenidConnect.Config.ClusterCacheRedis.SentinelMaster.IsNull() {
-					*sentinelMaster = r.OpenidConnect.Config.ClusterCacheRedis.SentinelMaster.ValueString()
+					*sentinelMaster1 = r.OpenidConnect.Config.ClusterCacheRedis.SentinelMaster.ValueString()
 				} else {
-					sentinelMaster = nil
+					sentinelMaster1 = nil
 				}
-				var sentinelNodes []shared.AIGatewayAuthStrategyOpenIDConnectConfigSentinelNodes
+				var sentinelNodes1 []shared.AIGatewayAuthStrategyOpenIDConnectConfigSentinelNodes
 				if r.OpenidConnect.Config.ClusterCacheRedis.SentinelNodes != nil {
-					sentinelNodes = make([]shared.AIGatewayAuthStrategyOpenIDConnectConfigSentinelNodes, 0, len(r.OpenidConnect.Config.ClusterCacheRedis.SentinelNodes))
-					for sentinelNodesIndex := range r.OpenidConnect.Config.ClusterCacheRedis.SentinelNodes {
-						host1 := new(string)
-						if !r.OpenidConnect.Config.ClusterCacheRedis.SentinelNodes[sentinelNodesIndex].Host.IsUnknown() && !r.OpenidConnect.Config.ClusterCacheRedis.SentinelNodes[sentinelNodesIndex].Host.IsNull() {
-							*host1 = r.OpenidConnect.Config.ClusterCacheRedis.SentinelNodes[sentinelNodesIndex].Host.ValueString()
+					sentinelNodes1 = make([]shared.AIGatewayAuthStrategyOpenIDConnectConfigSentinelNodes, 0, len(r.OpenidConnect.Config.ClusterCacheRedis.SentinelNodes))
+					for sentinelNodesIndex1 := range r.OpenidConnect.Config.ClusterCacheRedis.SentinelNodes {
+						host3 := new(string)
+						if !r.OpenidConnect.Config.ClusterCacheRedis.SentinelNodes[sentinelNodesIndex1].Host.IsUnknown() && !r.OpenidConnect.Config.ClusterCacheRedis.SentinelNodes[sentinelNodesIndex1].Host.IsNull() {
+							*host3 = r.OpenidConnect.Config.ClusterCacheRedis.SentinelNodes[sentinelNodesIndex1].Host.ValueString()
 						} else {
-							host1 = nil
+							host3 = nil
 						}
-						port2 := new(int64)
-						if !r.OpenidConnect.Config.ClusterCacheRedis.SentinelNodes[sentinelNodesIndex].Port.IsUnknown() && !r.OpenidConnect.Config.ClusterCacheRedis.SentinelNodes[sentinelNodesIndex].Port.IsNull() {
-							*port2 = r.OpenidConnect.Config.ClusterCacheRedis.SentinelNodes[sentinelNodesIndex].Port.ValueInt64()
+						port5 := new(int64)
+						if !r.OpenidConnect.Config.ClusterCacheRedis.SentinelNodes[sentinelNodesIndex1].Port.IsUnknown() && !r.OpenidConnect.Config.ClusterCacheRedis.SentinelNodes[sentinelNodesIndex1].Port.IsNull() {
+							*port5 = r.OpenidConnect.Config.ClusterCacheRedis.SentinelNodes[sentinelNodesIndex1].Port.ValueInt64()
 						} else {
-							port2 = nil
+							port5 = nil
 						}
-						sentinelNodes = append(sentinelNodes, shared.AIGatewayAuthStrategyOpenIDConnectConfigSentinelNodes{
-							Host: host1,
-							Port: port2,
+						sentinelNodes1 = append(sentinelNodes1, shared.AIGatewayAuthStrategyOpenIDConnectConfigSentinelNodes{
+							Host: host3,
+							Port: port5,
 						})
 					}
 				}
-				sentinelPassword := new(string)
+				sentinelPassword1 := new(string)
 				if !r.OpenidConnect.Config.ClusterCacheRedis.SentinelPassword.IsUnknown() && !r.OpenidConnect.Config.ClusterCacheRedis.SentinelPassword.IsNull() {
-					*sentinelPassword = r.OpenidConnect.Config.ClusterCacheRedis.SentinelPassword.ValueString()
+					*sentinelPassword1 = r.OpenidConnect.Config.ClusterCacheRedis.SentinelPassword.ValueString()
 				} else {
-					sentinelPassword = nil
+					sentinelPassword1 = nil
 				}
-				sentinelRole := new(shared.AIGatewayAuthStrategyOpenIDConnectConfigSentinelRole)
+				sentinelRole1 := new(shared.AIGatewayAuthStrategyOpenIDConnectConfigSentinelRole)
 				if !r.OpenidConnect.Config.ClusterCacheRedis.SentinelRole.IsUnknown() && !r.OpenidConnect.Config.ClusterCacheRedis.SentinelRole.IsNull() {
-					*sentinelRole = shared.AIGatewayAuthStrategyOpenIDConnectConfigSentinelRole(r.OpenidConnect.Config.ClusterCacheRedis.SentinelRole.ValueString())
+					*sentinelRole1 = shared.AIGatewayAuthStrategyOpenIDConnectConfigSentinelRole(r.OpenidConnect.Config.ClusterCacheRedis.SentinelRole.ValueString())
 				} else {
-					sentinelRole = nil
+					sentinelRole1 = nil
 				}
-				sentinelUsername := new(string)
+				sentinelUsername1 := new(string)
 				if !r.OpenidConnect.Config.ClusterCacheRedis.SentinelUsername.IsUnknown() && !r.OpenidConnect.Config.ClusterCacheRedis.SentinelUsername.IsNull() {
-					*sentinelUsername = r.OpenidConnect.Config.ClusterCacheRedis.SentinelUsername.ValueString()
+					*sentinelUsername1 = r.OpenidConnect.Config.ClusterCacheRedis.SentinelUsername.ValueString()
 				} else {
-					sentinelUsername = nil
+					sentinelUsername1 = nil
 				}
-				serverName := new(string)
+				serverName1 := new(string)
 				if !r.OpenidConnect.Config.ClusterCacheRedis.ServerName.IsUnknown() && !r.OpenidConnect.Config.ClusterCacheRedis.ServerName.IsNull() {
-					*serverName = r.OpenidConnect.Config.ClusterCacheRedis.ServerName.ValueString()
+					*serverName1 = r.OpenidConnect.Config.ClusterCacheRedis.ServerName.ValueString()
 				} else {
-					serverName = nil
+					serverName1 = nil
 				}
-				ssl := new(bool)
+				ssl1 := new(bool)
 				if !r.OpenidConnect.Config.ClusterCacheRedis.Ssl.IsUnknown() && !r.OpenidConnect.Config.ClusterCacheRedis.Ssl.IsNull() {
-					*ssl = r.OpenidConnect.Config.ClusterCacheRedis.Ssl.ValueBool()
+					*ssl1 = r.OpenidConnect.Config.ClusterCacheRedis.Ssl.ValueBool()
 				} else {
-					ssl = nil
+					ssl1 = nil
 				}
-				sslVerify := new(bool)
+				sslVerify1 := new(bool)
 				if !r.OpenidConnect.Config.ClusterCacheRedis.SslVerify.IsUnknown() && !r.OpenidConnect.Config.ClusterCacheRedis.SslVerify.IsNull() {
-					*sslVerify = r.OpenidConnect.Config.ClusterCacheRedis.SslVerify.ValueBool()
+					*sslVerify1 = r.OpenidConnect.Config.ClusterCacheRedis.SslVerify.ValueBool()
 				} else {
-					sslVerify = nil
+					sslVerify1 = nil
 				}
-				username := new(string)
+				username1 := new(string)
 				if !r.OpenidConnect.Config.ClusterCacheRedis.Username.IsUnknown() && !r.OpenidConnect.Config.ClusterCacheRedis.Username.IsNull() {
-					*username = r.OpenidConnect.Config.ClusterCacheRedis.Username.ValueString()
+					*username1 = r.OpenidConnect.Config.ClusterCacheRedis.Username.ValueString()
 				} else {
-					username = nil
+					username1 = nil
 				}
 				clusterCacheRedis = &shared.ClusterCacheRedis{
-					CloudAuthentication:    cloudAuthentication,
-					ClusterMaxRedirections: clusterMaxRedirections,
-					ClusterNodes:           clusterNodes,
-					ConnectTimeout:         connectTimeout,
-					ConnectionIsProxied:    connectionIsProxied,
-					Database:               database,
-					Host:                   host,
-					KeepaliveBacklog:       keepaliveBacklog,
-					KeepalivePoolSize:      keepalivePoolSize,
-					Password:               password,
-					Port:                   port1,
-					ReadTimeout:            readTimeout,
-					SendTimeout:            sendTimeout,
-					SentinelMaster:         sentinelMaster,
-					SentinelNodes:          sentinelNodes,
-					SentinelPassword:       sentinelPassword,
-					SentinelRole:           sentinelRole,
-					SentinelUsername:       sentinelUsername,
-					ServerName:             serverName,
-					Ssl:                    ssl,
-					SslVerify:              sslVerify,
-					Username:               username,
+					CloudAuthentication:    cloudAuthentication1,
+					ClusterMaxRedirections: clusterMaxRedirections1,
+					ClusterNodes:           clusterNodes1,
+					ConnectTimeout:         connectTimeout1,
+					ConnectionIsProxied:    connectionIsProxied1,
+					Database:               database1,
+					Host:                   host2,
+					KeepaliveBacklog:       keepaliveBacklog1,
+					KeepalivePoolSize:      keepalivePoolSize1,
+					Password:               password1,
+					Port:                   port4,
+					ReadTimeout:            readTimeout1,
+					SendTimeout:            sendTimeout1,
+					SentinelMaster:         sentinelMaster1,
+					SentinelNodes:          sentinelNodes1,
+					SentinelPassword:       sentinelPassword1,
+					SentinelRole:           sentinelRole1,
+					SentinelUsername:       sentinelUsername1,
+					ServerName:             serverName1,
+					Ssl:                    ssl1,
+					SslVerify:              sslVerify1,
+					Username:               username1,
 				}
 			}
 			clusterCacheStrategy := new(shared.ClusterCacheStrategy)
@@ -2907,17 +3304,62 @@ func (r *AIGatewayAuthStrategyResourceModel) ToSharedCreateAIGatewayAuthStrategy
 			}
 			var principals1 *shared.AIGatewayAuthStrategyOpenIDConnectPrincipals
 			if r.OpenidConnect.Config.Principals != nil {
+				var actors *shared.Actors
+				if r.OpenidConnect.Config.Principals.Actors != nil {
+					enabled1 := new(bool)
+					if !r.OpenidConnect.Config.Principals.Actors.Enabled.IsUnknown() && !r.OpenidConnect.Config.Principals.Actors.Enabled.IsNull() {
+						*enabled1 = r.OpenidConnect.Config.Principals.Actors.Enabled.ValueBool()
+					} else {
+						enabled1 = nil
+					}
+					principalBy := new(string)
+					if !r.OpenidConnect.Config.Principals.Actors.PrincipalBy.IsUnknown() && !r.OpenidConnect.Config.Principals.Actors.PrincipalBy.IsNull() {
+						*principalBy = r.OpenidConnect.Config.Principals.Actors.PrincipalBy.ValueString()
+					} else {
+						principalBy = nil
+					}
+					var sources []shared.AIGatewayAuthStrategyOpenIDConnectSources
+					if r.OpenidConnect.Config.Principals.Actors.Sources != nil {
+						sources = make([]shared.AIGatewayAuthStrategyOpenIDConnectSources, 0, len(r.OpenidConnect.Config.Principals.Actors.Sources))
+						for sourcesIndex := range r.OpenidConnect.Config.Principals.Actors.Sources {
+							var claim []string
+							if r.OpenidConnect.Config.Principals.Actors.Sources[sourcesIndex].Claim != nil {
+								claim = make([]string, 0, len(r.OpenidConnect.Config.Principals.Actors.Sources[sourcesIndex].Claim))
+								for claimIndex := range r.OpenidConnect.Config.Principals.Actors.Sources[sourcesIndex].Claim {
+									claim = append(claim, r.OpenidConnect.Config.Principals.Actors.Sources[sourcesIndex].Claim[claimIndex].ValueString())
+								}
+							}
+							maxDepth := new(int64)
+							if !r.OpenidConnect.Config.Principals.Actors.Sources[sourcesIndex].MaxDepth.IsUnknown() && !r.OpenidConnect.Config.Principals.Actors.Sources[sourcesIndex].MaxDepth.IsNull() {
+								*maxDepth = r.OpenidConnect.Config.Principals.Actors.Sources[sourcesIndex].MaxDepth.ValueInt64()
+							} else {
+								maxDepth = nil
+							}
+							typeVar := shared.AIGatewayAuthStrategyOpenIDConnectType(r.OpenidConnect.Config.Principals.Actors.Sources[sourcesIndex].Type.ValueString())
+							sources = append(sources, shared.AIGatewayAuthStrategyOpenIDConnectSources{
+								Claim:    claim,
+								MaxDepth: maxDepth,
+								Type:     typeVar,
+							})
+						}
+					}
+					actors = &shared.Actors{
+						Enabled:     enabled1,
+						PrincipalBy: principalBy,
+						Sources:     sources,
+					}
+				}
 				directory1 := new(string)
 				if !r.OpenidConnect.Config.Principals.Directory.IsUnknown() && !r.OpenidConnect.Config.Principals.Directory.IsNull() {
 					*directory1 = r.OpenidConnect.Config.Principals.Directory.ValueString()
 				} else {
 					directory1 = nil
 				}
-				enabled1 := new(bool)
+				enabled2 := new(bool)
 				if !r.OpenidConnect.Config.Principals.Enabled.IsUnknown() && !r.OpenidConnect.Config.Principals.Enabled.IsNull() {
-					*enabled1 = r.OpenidConnect.Config.Principals.Enabled.ValueBool()
+					*enabled2 = r.OpenidConnect.Config.Principals.Enabled.ValueBool()
 				} else {
-					enabled1 = nil
+					enabled2 = nil
 				}
 				errorOnMiss1 := new(bool)
 				if !r.OpenidConnect.Config.Principals.ErrorOnMiss.IsUnknown() && !r.OpenidConnect.Config.Principals.ErrorOnMiss.IsNull() {
@@ -2957,11 +3399,11 @@ func (r *AIGatewayAuthStrategyResourceModel) ToSharedCreateAIGatewayAuthStrategy
 				} else {
 					matchConsumerGroups = nil
 				}
-				principalBy := new(string)
+				principalBy1 := new(string)
 				if !r.OpenidConnect.Config.Principals.PrincipalBy.IsUnknown() && !r.OpenidConnect.Config.Principals.PrincipalBy.IsNull() {
-					*principalBy = r.OpenidConnect.Config.Principals.PrincipalBy.ValueString()
+					*principalBy1 = r.OpenidConnect.Config.Principals.PrincipalBy.ValueString()
 				} else {
-					principalBy = nil
+					principalBy1 = nil
 				}
 				var principalClaim []string
 				if r.OpenidConnect.Config.Principals.PrincipalClaim != nil {
@@ -2971,14 +3413,27 @@ func (r *AIGatewayAuthStrategyResourceModel) ToSharedCreateAIGatewayAuthStrategy
 					}
 				}
 				principals1 = &shared.AIGatewayAuthStrategyOpenIDConnectPrincipals{
+					Actors:              actors,
 					Directory:           directory1,
-					Enabled:             enabled1,
+					Enabled:             enabled2,
 					ErrorOnMiss:         errorOnMiss1,
 					Jit:                 jit,
 					MatchConsumer:       matchConsumer,
 					MatchConsumerGroups: matchConsumerGroups,
-					PrincipalBy:         principalBy,
+					PrincipalBy:         principalBy1,
 					PrincipalClaim:      principalClaim,
+				}
+			}
+			var principalsCache1 *shared.AIGatewayAuthStrategyOpenIDConnectPrincipalsCache
+			if r.OpenidConnect.Config.PrincipalsCache != nil {
+				pepper1 := new(string)
+				if !r.OpenidConnect.Config.PrincipalsCache.Pepper.IsUnknown() && !r.OpenidConnect.Config.PrincipalsCache.Pepper.IsNull() {
+					*pepper1 = r.OpenidConnect.Config.PrincipalsCache.Pepper.ValueString()
+				} else {
+					pepper1 = nil
+				}
+				principalsCache1 = &shared.AIGatewayAuthStrategyOpenIDConnectPrincipalsCache{
+					Pepper: pepper1,
 				}
 			}
 			proofOfPossessionAuthMethodsValidation := new(bool)
@@ -3047,172 +3502,172 @@ func (r *AIGatewayAuthStrategyResourceModel) ToSharedCreateAIGatewayAuthStrategy
 					redirectURI = append(redirectURI, r.OpenidConnect.Config.RedirectURI[redirectURIIndex].ValueString())
 				}
 			}
-			var redis *shared.Redis
+			var redis1 *shared.Redis
 			if r.OpenidConnect.Config.Redis != nil {
-				var cloudAuthentication1 *shared.AIGatewayAuthStrategyOpenIDConnectCloudAuthentication
+				var cloudAuthentication2 *shared.AIGatewayAuthStrategyOpenIDConnectCloudAuthentication
 				if r.OpenidConnect.Config.Redis.CloudAuthentication != nil {
-					authProvider1 := new(shared.AIGatewayAuthStrategyOpenIDConnectAuthProvider)
+					authProvider2 := new(shared.AIGatewayAuthStrategyOpenIDConnectAuthProvider)
 					if !r.OpenidConnect.Config.Redis.CloudAuthentication.AuthProvider.IsUnknown() && !r.OpenidConnect.Config.Redis.CloudAuthentication.AuthProvider.IsNull() {
-						*authProvider1 = shared.AIGatewayAuthStrategyOpenIDConnectAuthProvider(r.OpenidConnect.Config.Redis.CloudAuthentication.AuthProvider.ValueString())
+						*authProvider2 = shared.AIGatewayAuthStrategyOpenIDConnectAuthProvider(r.OpenidConnect.Config.Redis.CloudAuthentication.AuthProvider.ValueString())
 					} else {
-						authProvider1 = nil
+						authProvider2 = nil
 					}
-					awsAccessKeyId1 := new(string)
+					awsAccessKeyId2 := new(string)
 					if !r.OpenidConnect.Config.Redis.CloudAuthentication.AwsAccessKeyID.IsUnknown() && !r.OpenidConnect.Config.Redis.CloudAuthentication.AwsAccessKeyID.IsNull() {
-						*awsAccessKeyId1 = r.OpenidConnect.Config.Redis.CloudAuthentication.AwsAccessKeyID.ValueString()
+						*awsAccessKeyId2 = r.OpenidConnect.Config.Redis.CloudAuthentication.AwsAccessKeyID.ValueString()
 					} else {
-						awsAccessKeyId1 = nil
+						awsAccessKeyId2 = nil
 					}
-					awsAssumeRoleArn1 := new(string)
+					awsAssumeRoleArn2 := new(string)
 					if !r.OpenidConnect.Config.Redis.CloudAuthentication.AwsAssumeRoleArn.IsUnknown() && !r.OpenidConnect.Config.Redis.CloudAuthentication.AwsAssumeRoleArn.IsNull() {
-						*awsAssumeRoleArn1 = r.OpenidConnect.Config.Redis.CloudAuthentication.AwsAssumeRoleArn.ValueString()
+						*awsAssumeRoleArn2 = r.OpenidConnect.Config.Redis.CloudAuthentication.AwsAssumeRoleArn.ValueString()
 					} else {
-						awsAssumeRoleArn1 = nil
+						awsAssumeRoleArn2 = nil
 					}
-					awsCacheName1 := new(string)
+					awsCacheName2 := new(string)
 					if !r.OpenidConnect.Config.Redis.CloudAuthentication.AwsCacheName.IsUnknown() && !r.OpenidConnect.Config.Redis.CloudAuthentication.AwsCacheName.IsNull() {
-						*awsCacheName1 = r.OpenidConnect.Config.Redis.CloudAuthentication.AwsCacheName.ValueString()
+						*awsCacheName2 = r.OpenidConnect.Config.Redis.CloudAuthentication.AwsCacheName.ValueString()
 					} else {
-						awsCacheName1 = nil
+						awsCacheName2 = nil
 					}
-					awsIsServerless1 := new(bool)
+					awsIsServerless2 := new(bool)
 					if !r.OpenidConnect.Config.Redis.CloudAuthentication.AwsIsServerless.IsUnknown() && !r.OpenidConnect.Config.Redis.CloudAuthentication.AwsIsServerless.IsNull() {
-						*awsIsServerless1 = r.OpenidConnect.Config.Redis.CloudAuthentication.AwsIsServerless.ValueBool()
+						*awsIsServerless2 = r.OpenidConnect.Config.Redis.CloudAuthentication.AwsIsServerless.ValueBool()
 					} else {
-						awsIsServerless1 = nil
+						awsIsServerless2 = nil
 					}
-					awsRegion1 := new(string)
+					awsRegion2 := new(string)
 					if !r.OpenidConnect.Config.Redis.CloudAuthentication.AwsRegion.IsUnknown() && !r.OpenidConnect.Config.Redis.CloudAuthentication.AwsRegion.IsNull() {
-						*awsRegion1 = r.OpenidConnect.Config.Redis.CloudAuthentication.AwsRegion.ValueString()
+						*awsRegion2 = r.OpenidConnect.Config.Redis.CloudAuthentication.AwsRegion.ValueString()
 					} else {
-						awsRegion1 = nil
+						awsRegion2 = nil
 					}
-					awsRoleSessionName1 := new(string)
+					awsRoleSessionName2 := new(string)
 					if !r.OpenidConnect.Config.Redis.CloudAuthentication.AwsRoleSessionName.IsUnknown() && !r.OpenidConnect.Config.Redis.CloudAuthentication.AwsRoleSessionName.IsNull() {
-						*awsRoleSessionName1 = r.OpenidConnect.Config.Redis.CloudAuthentication.AwsRoleSessionName.ValueString()
+						*awsRoleSessionName2 = r.OpenidConnect.Config.Redis.CloudAuthentication.AwsRoleSessionName.ValueString()
 					} else {
-						awsRoleSessionName1 = nil
+						awsRoleSessionName2 = nil
 					}
-					awsSecretAccessKey1 := new(string)
+					awsSecretAccessKey2 := new(string)
 					if !r.OpenidConnect.Config.Redis.CloudAuthentication.AwsSecretAccessKey.IsUnknown() && !r.OpenidConnect.Config.Redis.CloudAuthentication.AwsSecretAccessKey.IsNull() {
-						*awsSecretAccessKey1 = r.OpenidConnect.Config.Redis.CloudAuthentication.AwsSecretAccessKey.ValueString()
+						*awsSecretAccessKey2 = r.OpenidConnect.Config.Redis.CloudAuthentication.AwsSecretAccessKey.ValueString()
 					} else {
-						awsSecretAccessKey1 = nil
+						awsSecretAccessKey2 = nil
 					}
-					azureClientId1 := new(string)
+					azureClientId2 := new(string)
 					if !r.OpenidConnect.Config.Redis.CloudAuthentication.AzureClientID.IsUnknown() && !r.OpenidConnect.Config.Redis.CloudAuthentication.AzureClientID.IsNull() {
-						*azureClientId1 = r.OpenidConnect.Config.Redis.CloudAuthentication.AzureClientID.ValueString()
+						*azureClientId2 = r.OpenidConnect.Config.Redis.CloudAuthentication.AzureClientID.ValueString()
 					} else {
-						azureClientId1 = nil
+						azureClientId2 = nil
 					}
-					azureClientSecret1 := new(string)
+					azureClientSecret2 := new(string)
 					if !r.OpenidConnect.Config.Redis.CloudAuthentication.AzureClientSecret.IsUnknown() && !r.OpenidConnect.Config.Redis.CloudAuthentication.AzureClientSecret.IsNull() {
-						*azureClientSecret1 = r.OpenidConnect.Config.Redis.CloudAuthentication.AzureClientSecret.ValueString()
+						*azureClientSecret2 = r.OpenidConnect.Config.Redis.CloudAuthentication.AzureClientSecret.ValueString()
 					} else {
-						azureClientSecret1 = nil
+						azureClientSecret2 = nil
 					}
-					azureTenantId1 := new(string)
+					azureTenantId2 := new(string)
 					if !r.OpenidConnect.Config.Redis.CloudAuthentication.AzureTenantID.IsUnknown() && !r.OpenidConnect.Config.Redis.CloudAuthentication.AzureTenantID.IsNull() {
-						*azureTenantId1 = r.OpenidConnect.Config.Redis.CloudAuthentication.AzureTenantID.ValueString()
+						*azureTenantId2 = r.OpenidConnect.Config.Redis.CloudAuthentication.AzureTenantID.ValueString()
 					} else {
-						azureTenantId1 = nil
+						azureTenantId2 = nil
 					}
-					gcpServiceAccountJson1 := new(string)
+					gcpServiceAccountJson2 := new(string)
 					if !r.OpenidConnect.Config.Redis.CloudAuthentication.GcpServiceAccountJSON.IsUnknown() && !r.OpenidConnect.Config.Redis.CloudAuthentication.GcpServiceAccountJSON.IsNull() {
-						*gcpServiceAccountJson1 = r.OpenidConnect.Config.Redis.CloudAuthentication.GcpServiceAccountJSON.ValueString()
+						*gcpServiceAccountJson2 = r.OpenidConnect.Config.Redis.CloudAuthentication.GcpServiceAccountJSON.ValueString()
 					} else {
-						gcpServiceAccountJson1 = nil
+						gcpServiceAccountJson2 = nil
 					}
-					cloudAuthentication1 = &shared.AIGatewayAuthStrategyOpenIDConnectCloudAuthentication{
-						AuthProvider:          authProvider1,
-						AwsAccessKeyID:        awsAccessKeyId1,
-						AwsAssumeRoleArn:      awsAssumeRoleArn1,
-						AwsCacheName:          awsCacheName1,
-						AwsIsServerless:       awsIsServerless1,
-						AwsRegion:             awsRegion1,
-						AwsRoleSessionName:    awsRoleSessionName1,
-						AwsSecretAccessKey:    awsSecretAccessKey1,
-						AzureClientID:         azureClientId1,
-						AzureClientSecret:     azureClientSecret1,
-						AzureTenantID:         azureTenantId1,
-						GcpServiceAccountJSON: gcpServiceAccountJson1,
+					cloudAuthentication2 = &shared.AIGatewayAuthStrategyOpenIDConnectCloudAuthentication{
+						AuthProvider:          authProvider2,
+						AwsAccessKeyID:        awsAccessKeyId2,
+						AwsAssumeRoleArn:      awsAssumeRoleArn2,
+						AwsCacheName:          awsCacheName2,
+						AwsIsServerless:       awsIsServerless2,
+						AwsRegion:             awsRegion2,
+						AwsRoleSessionName:    awsRoleSessionName2,
+						AwsSecretAccessKey:    awsSecretAccessKey2,
+						AzureClientID:         azureClientId2,
+						AzureClientSecret:     azureClientSecret2,
+						AzureTenantID:         azureTenantId2,
+						GcpServiceAccountJSON: gcpServiceAccountJson2,
 					}
 				}
-				clusterMaxRedirections1 := new(int64)
+				clusterMaxRedirections2 := new(int64)
 				if !r.OpenidConnect.Config.Redis.ClusterMaxRedirections.IsUnknown() && !r.OpenidConnect.Config.Redis.ClusterMaxRedirections.IsNull() {
-					*clusterMaxRedirections1 = r.OpenidConnect.Config.Redis.ClusterMaxRedirections.ValueInt64()
+					*clusterMaxRedirections2 = r.OpenidConnect.Config.Redis.ClusterMaxRedirections.ValueInt64()
 				} else {
-					clusterMaxRedirections1 = nil
+					clusterMaxRedirections2 = nil
 				}
-				var clusterNodes1 []shared.AIGatewayAuthStrategyOpenIDConnectClusterNodes
+				var clusterNodes2 []shared.AIGatewayAuthStrategyOpenIDConnectClusterNodes
 				if r.OpenidConnect.Config.Redis.ClusterNodes != nil {
-					clusterNodes1 = make([]shared.AIGatewayAuthStrategyOpenIDConnectClusterNodes, 0, len(r.OpenidConnect.Config.Redis.ClusterNodes))
-					for clusterNodesIndex1 := range r.OpenidConnect.Config.Redis.ClusterNodes {
-						ip1 := new(string)
-						if !r.OpenidConnect.Config.Redis.ClusterNodes[clusterNodesIndex1].IP.IsUnknown() && !r.OpenidConnect.Config.Redis.ClusterNodes[clusterNodesIndex1].IP.IsNull() {
-							*ip1 = r.OpenidConnect.Config.Redis.ClusterNodes[clusterNodesIndex1].IP.ValueString()
+					clusterNodes2 = make([]shared.AIGatewayAuthStrategyOpenIDConnectClusterNodes, 0, len(r.OpenidConnect.Config.Redis.ClusterNodes))
+					for clusterNodesIndex2 := range r.OpenidConnect.Config.Redis.ClusterNodes {
+						ip2 := new(string)
+						if !r.OpenidConnect.Config.Redis.ClusterNodes[clusterNodesIndex2].IP.IsUnknown() && !r.OpenidConnect.Config.Redis.ClusterNodes[clusterNodesIndex2].IP.IsNull() {
+							*ip2 = r.OpenidConnect.Config.Redis.ClusterNodes[clusterNodesIndex2].IP.ValueString()
 						} else {
-							ip1 = nil
+							ip2 = nil
 						}
-						port3 := new(int64)
-						if !r.OpenidConnect.Config.Redis.ClusterNodes[clusterNodesIndex1].Port.IsUnknown() && !r.OpenidConnect.Config.Redis.ClusterNodes[clusterNodesIndex1].Port.IsNull() {
-							*port3 = r.OpenidConnect.Config.Redis.ClusterNodes[clusterNodesIndex1].Port.ValueInt64()
+						port6 := new(int64)
+						if !r.OpenidConnect.Config.Redis.ClusterNodes[clusterNodesIndex2].Port.IsUnknown() && !r.OpenidConnect.Config.Redis.ClusterNodes[clusterNodesIndex2].Port.IsNull() {
+							*port6 = r.OpenidConnect.Config.Redis.ClusterNodes[clusterNodesIndex2].Port.ValueInt64()
 						} else {
-							port3 = nil
+							port6 = nil
 						}
-						clusterNodes1 = append(clusterNodes1, shared.AIGatewayAuthStrategyOpenIDConnectClusterNodes{
-							IP:   ip1,
-							Port: port3,
+						clusterNodes2 = append(clusterNodes2, shared.AIGatewayAuthStrategyOpenIDConnectClusterNodes{
+							IP:   ip2,
+							Port: port6,
 						})
 					}
 				}
-				connectTimeout1 := new(int64)
+				connectTimeout2 := new(int64)
 				if !r.OpenidConnect.Config.Redis.ConnectTimeout.IsUnknown() && !r.OpenidConnect.Config.Redis.ConnectTimeout.IsNull() {
-					*connectTimeout1 = r.OpenidConnect.Config.Redis.ConnectTimeout.ValueInt64()
+					*connectTimeout2 = r.OpenidConnect.Config.Redis.ConnectTimeout.ValueInt64()
 				} else {
-					connectTimeout1 = nil
+					connectTimeout2 = nil
 				}
-				connectionIsProxied1 := new(bool)
+				connectionIsProxied2 := new(bool)
 				if !r.OpenidConnect.Config.Redis.ConnectionIsProxied.IsUnknown() && !r.OpenidConnect.Config.Redis.ConnectionIsProxied.IsNull() {
-					*connectionIsProxied1 = r.OpenidConnect.Config.Redis.ConnectionIsProxied.ValueBool()
+					*connectionIsProxied2 = r.OpenidConnect.Config.Redis.ConnectionIsProxied.ValueBool()
 				} else {
-					connectionIsProxied1 = nil
+					connectionIsProxied2 = nil
 				}
-				database1 := new(int64)
+				database2 := new(int64)
 				if !r.OpenidConnect.Config.Redis.Database.IsUnknown() && !r.OpenidConnect.Config.Redis.Database.IsNull() {
-					*database1 = r.OpenidConnect.Config.Redis.Database.ValueInt64()
+					*database2 = r.OpenidConnect.Config.Redis.Database.ValueInt64()
 				} else {
-					database1 = nil
+					database2 = nil
 				}
-				host2 := new(string)
+				host4 := new(string)
 				if !r.OpenidConnect.Config.Redis.Host.IsUnknown() && !r.OpenidConnect.Config.Redis.Host.IsNull() {
-					*host2 = r.OpenidConnect.Config.Redis.Host.ValueString()
+					*host4 = r.OpenidConnect.Config.Redis.Host.ValueString()
 				} else {
-					host2 = nil
+					host4 = nil
 				}
-				keepaliveBacklog1 := new(int64)
+				keepaliveBacklog2 := new(int64)
 				if !r.OpenidConnect.Config.Redis.KeepaliveBacklog.IsUnknown() && !r.OpenidConnect.Config.Redis.KeepaliveBacklog.IsNull() {
-					*keepaliveBacklog1 = r.OpenidConnect.Config.Redis.KeepaliveBacklog.ValueInt64()
+					*keepaliveBacklog2 = r.OpenidConnect.Config.Redis.KeepaliveBacklog.ValueInt64()
 				} else {
-					keepaliveBacklog1 = nil
+					keepaliveBacklog2 = nil
 				}
-				keepalivePoolSize1 := new(int64)
+				keepalivePoolSize2 := new(int64)
 				if !r.OpenidConnect.Config.Redis.KeepalivePoolSize.IsUnknown() && !r.OpenidConnect.Config.Redis.KeepalivePoolSize.IsNull() {
-					*keepalivePoolSize1 = r.OpenidConnect.Config.Redis.KeepalivePoolSize.ValueInt64()
+					*keepalivePoolSize2 = r.OpenidConnect.Config.Redis.KeepalivePoolSize.ValueInt64()
 				} else {
-					keepalivePoolSize1 = nil
+					keepalivePoolSize2 = nil
 				}
-				password1 := new(string)
+				password2 := new(string)
 				if !r.OpenidConnect.Config.Redis.Password.IsUnknown() && !r.OpenidConnect.Config.Redis.Password.IsNull() {
-					*password1 = r.OpenidConnect.Config.Redis.Password.ValueString()
+					*password2 = r.OpenidConnect.Config.Redis.Password.ValueString()
 				} else {
-					password1 = nil
+					password2 = nil
 				}
-				port4 := new(string)
+				port7 := new(string)
 				if !r.OpenidConnect.Config.Redis.Port.IsUnknown() && !r.OpenidConnect.Config.Redis.Port.IsNull() {
-					*port4 = r.OpenidConnect.Config.Redis.Port.ValueString()
+					*port7 = r.OpenidConnect.Config.Redis.Port.ValueString()
 				} else {
-					port4 = nil
+					port7 = nil
 				}
 				prefix := new(string)
 				if !r.OpenidConnect.Config.Redis.Prefix.IsUnknown() && !r.OpenidConnect.Config.Redis.Prefix.IsNull() {
@@ -3220,69 +3675,69 @@ func (r *AIGatewayAuthStrategyResourceModel) ToSharedCreateAIGatewayAuthStrategy
 				} else {
 					prefix = nil
 				}
-				readTimeout1 := new(int64)
+				readTimeout2 := new(int64)
 				if !r.OpenidConnect.Config.Redis.ReadTimeout.IsUnknown() && !r.OpenidConnect.Config.Redis.ReadTimeout.IsNull() {
-					*readTimeout1 = r.OpenidConnect.Config.Redis.ReadTimeout.ValueInt64()
+					*readTimeout2 = r.OpenidConnect.Config.Redis.ReadTimeout.ValueInt64()
 				} else {
-					readTimeout1 = nil
+					readTimeout2 = nil
 				}
-				sendTimeout1 := new(int64)
+				sendTimeout2 := new(int64)
 				if !r.OpenidConnect.Config.Redis.SendTimeout.IsUnknown() && !r.OpenidConnect.Config.Redis.SendTimeout.IsNull() {
-					*sendTimeout1 = r.OpenidConnect.Config.Redis.SendTimeout.ValueInt64()
+					*sendTimeout2 = r.OpenidConnect.Config.Redis.SendTimeout.ValueInt64()
 				} else {
-					sendTimeout1 = nil
+					sendTimeout2 = nil
 				}
-				sentinelMaster1 := new(string)
+				sentinelMaster2 := new(string)
 				if !r.OpenidConnect.Config.Redis.SentinelMaster.IsUnknown() && !r.OpenidConnect.Config.Redis.SentinelMaster.IsNull() {
-					*sentinelMaster1 = r.OpenidConnect.Config.Redis.SentinelMaster.ValueString()
+					*sentinelMaster2 = r.OpenidConnect.Config.Redis.SentinelMaster.ValueString()
 				} else {
-					sentinelMaster1 = nil
+					sentinelMaster2 = nil
 				}
-				var sentinelNodes1 []shared.AIGatewayAuthStrategyOpenIDConnectSentinelNodes
+				var sentinelNodes2 []shared.AIGatewayAuthStrategyOpenIDConnectSentinelNodes
 				if r.OpenidConnect.Config.Redis.SentinelNodes != nil {
-					sentinelNodes1 = make([]shared.AIGatewayAuthStrategyOpenIDConnectSentinelNodes, 0, len(r.OpenidConnect.Config.Redis.SentinelNodes))
-					for sentinelNodesIndex1 := range r.OpenidConnect.Config.Redis.SentinelNodes {
-						host3 := new(string)
-						if !r.OpenidConnect.Config.Redis.SentinelNodes[sentinelNodesIndex1].Host.IsUnknown() && !r.OpenidConnect.Config.Redis.SentinelNodes[sentinelNodesIndex1].Host.IsNull() {
-							*host3 = r.OpenidConnect.Config.Redis.SentinelNodes[sentinelNodesIndex1].Host.ValueString()
+					sentinelNodes2 = make([]shared.AIGatewayAuthStrategyOpenIDConnectSentinelNodes, 0, len(r.OpenidConnect.Config.Redis.SentinelNodes))
+					for sentinelNodesIndex2 := range r.OpenidConnect.Config.Redis.SentinelNodes {
+						host5 := new(string)
+						if !r.OpenidConnect.Config.Redis.SentinelNodes[sentinelNodesIndex2].Host.IsUnknown() && !r.OpenidConnect.Config.Redis.SentinelNodes[sentinelNodesIndex2].Host.IsNull() {
+							*host5 = r.OpenidConnect.Config.Redis.SentinelNodes[sentinelNodesIndex2].Host.ValueString()
 						} else {
-							host3 = nil
+							host5 = nil
 						}
-						port5 := new(int64)
-						if !r.OpenidConnect.Config.Redis.SentinelNodes[sentinelNodesIndex1].Port.IsUnknown() && !r.OpenidConnect.Config.Redis.SentinelNodes[sentinelNodesIndex1].Port.IsNull() {
-							*port5 = r.OpenidConnect.Config.Redis.SentinelNodes[sentinelNodesIndex1].Port.ValueInt64()
+						port8 := new(int64)
+						if !r.OpenidConnect.Config.Redis.SentinelNodes[sentinelNodesIndex2].Port.IsUnknown() && !r.OpenidConnect.Config.Redis.SentinelNodes[sentinelNodesIndex2].Port.IsNull() {
+							*port8 = r.OpenidConnect.Config.Redis.SentinelNodes[sentinelNodesIndex2].Port.ValueInt64()
 						} else {
-							port5 = nil
+							port8 = nil
 						}
-						sentinelNodes1 = append(sentinelNodes1, shared.AIGatewayAuthStrategyOpenIDConnectSentinelNodes{
-							Host: host3,
-							Port: port5,
+						sentinelNodes2 = append(sentinelNodes2, shared.AIGatewayAuthStrategyOpenIDConnectSentinelNodes{
+							Host: host5,
+							Port: port8,
 						})
 					}
 				}
-				sentinelPassword1 := new(string)
+				sentinelPassword2 := new(string)
 				if !r.OpenidConnect.Config.Redis.SentinelPassword.IsUnknown() && !r.OpenidConnect.Config.Redis.SentinelPassword.IsNull() {
-					*sentinelPassword1 = r.OpenidConnect.Config.Redis.SentinelPassword.ValueString()
+					*sentinelPassword2 = r.OpenidConnect.Config.Redis.SentinelPassword.ValueString()
 				} else {
-					sentinelPassword1 = nil
+					sentinelPassword2 = nil
 				}
-				sentinelRole1 := new(shared.AIGatewayAuthStrategyOpenIDConnectSentinelRole)
+				sentinelRole2 := new(shared.AIGatewayAuthStrategyOpenIDConnectSentinelRole)
 				if !r.OpenidConnect.Config.Redis.SentinelRole.IsUnknown() && !r.OpenidConnect.Config.Redis.SentinelRole.IsNull() {
-					*sentinelRole1 = shared.AIGatewayAuthStrategyOpenIDConnectSentinelRole(r.OpenidConnect.Config.Redis.SentinelRole.ValueString())
+					*sentinelRole2 = shared.AIGatewayAuthStrategyOpenIDConnectSentinelRole(r.OpenidConnect.Config.Redis.SentinelRole.ValueString())
 				} else {
-					sentinelRole1 = nil
+					sentinelRole2 = nil
 				}
-				sentinelUsername1 := new(string)
+				sentinelUsername2 := new(string)
 				if !r.OpenidConnect.Config.Redis.SentinelUsername.IsUnknown() && !r.OpenidConnect.Config.Redis.SentinelUsername.IsNull() {
-					*sentinelUsername1 = r.OpenidConnect.Config.Redis.SentinelUsername.ValueString()
+					*sentinelUsername2 = r.OpenidConnect.Config.Redis.SentinelUsername.ValueString()
 				} else {
-					sentinelUsername1 = nil
+					sentinelUsername2 = nil
 				}
-				serverName1 := new(string)
+				serverName2 := new(string)
 				if !r.OpenidConnect.Config.Redis.ServerName.IsUnknown() && !r.OpenidConnect.Config.Redis.ServerName.IsNull() {
-					*serverName1 = r.OpenidConnect.Config.Redis.ServerName.ValueString()
+					*serverName2 = r.OpenidConnect.Config.Redis.ServerName.ValueString()
 				} else {
-					serverName1 = nil
+					serverName2 = nil
 				}
 				socket := new(string)
 				if !r.OpenidConnect.Config.Redis.Socket.IsUnknown() && !r.OpenidConnect.Config.Redis.Socket.IsNull() {
@@ -3290,49 +3745,49 @@ func (r *AIGatewayAuthStrategyResourceModel) ToSharedCreateAIGatewayAuthStrategy
 				} else {
 					socket = nil
 				}
-				ssl1 := new(bool)
+				ssl2 := new(bool)
 				if !r.OpenidConnect.Config.Redis.Ssl.IsUnknown() && !r.OpenidConnect.Config.Redis.Ssl.IsNull() {
-					*ssl1 = r.OpenidConnect.Config.Redis.Ssl.ValueBool()
+					*ssl2 = r.OpenidConnect.Config.Redis.Ssl.ValueBool()
 				} else {
-					ssl1 = nil
+					ssl2 = nil
 				}
-				sslVerify1 := new(bool)
+				sslVerify2 := new(bool)
 				if !r.OpenidConnect.Config.Redis.SslVerify.IsUnknown() && !r.OpenidConnect.Config.Redis.SslVerify.IsNull() {
-					*sslVerify1 = r.OpenidConnect.Config.Redis.SslVerify.ValueBool()
+					*sslVerify2 = r.OpenidConnect.Config.Redis.SslVerify.ValueBool()
 				} else {
-					sslVerify1 = nil
+					sslVerify2 = nil
 				}
-				username1 := new(string)
+				username2 := new(string)
 				if !r.OpenidConnect.Config.Redis.Username.IsUnknown() && !r.OpenidConnect.Config.Redis.Username.IsNull() {
-					*username1 = r.OpenidConnect.Config.Redis.Username.ValueString()
+					*username2 = r.OpenidConnect.Config.Redis.Username.ValueString()
 				} else {
-					username1 = nil
+					username2 = nil
 				}
-				redis = &shared.Redis{
-					CloudAuthentication:    cloudAuthentication1,
-					ClusterMaxRedirections: clusterMaxRedirections1,
-					ClusterNodes:           clusterNodes1,
-					ConnectTimeout:         connectTimeout1,
-					ConnectionIsProxied:    connectionIsProxied1,
-					Database:               database1,
-					Host:                   host2,
-					KeepaliveBacklog:       keepaliveBacklog1,
-					KeepalivePoolSize:      keepalivePoolSize1,
-					Password:               password1,
-					Port:                   port4,
+				redis1 = &shared.Redis{
+					CloudAuthentication:    cloudAuthentication2,
+					ClusterMaxRedirections: clusterMaxRedirections2,
+					ClusterNodes:           clusterNodes2,
+					ConnectTimeout:         connectTimeout2,
+					ConnectionIsProxied:    connectionIsProxied2,
+					Database:               database2,
+					Host:                   host4,
+					KeepaliveBacklog:       keepaliveBacklog2,
+					KeepalivePoolSize:      keepalivePoolSize2,
+					Password:               password2,
+					Port:                   port7,
 					Prefix:                 prefix,
-					ReadTimeout:            readTimeout1,
-					SendTimeout:            sendTimeout1,
-					SentinelMaster:         sentinelMaster1,
-					SentinelNodes:          sentinelNodes1,
-					SentinelPassword:       sentinelPassword1,
-					SentinelRole:           sentinelRole1,
-					SentinelUsername:       sentinelUsername1,
-					ServerName:             serverName1,
+					ReadTimeout:            readTimeout2,
+					SendTimeout:            sendTimeout2,
+					SentinelMaster:         sentinelMaster2,
+					SentinelNodes:          sentinelNodes2,
+					SentinelPassword:       sentinelPassword2,
+					SentinelRole:           sentinelRole2,
+					SentinelUsername:       sentinelUsername2,
+					ServerName:             serverName2,
 					Socket:                 socket,
-					Ssl:                    ssl1,
-					SslVerify:              sslVerify1,
-					Username:               username1,
+					Ssl:                    ssl2,
+					SslVerify:              sslVerify2,
+					Username:               username2,
 				}
 			}
 			rediscoveryLifetime := new(float64)
@@ -3630,11 +4085,11 @@ func (r *AIGatewayAuthStrategyResourceModel) ToSharedCreateAIGatewayAuthStrategy
 			} else {
 				sessionStoreMetadata = nil
 			}
-			sslVerify2 := new(bool)
+			sslVerify3 := new(bool)
 			if !r.OpenidConnect.Config.SslVerify.IsUnknown() && !r.OpenidConnect.Config.SslVerify.IsNull() {
-				*sslVerify2 = r.OpenidConnect.Config.SslVerify.ValueBool()
+				*sslVerify3 = r.OpenidConnect.Config.SslVerify.ValueBool()
 			} else {
-				sslVerify2 = nil
+				sslVerify3 = nil
 			}
 			timeout := new(float64)
 			if !r.OpenidConnect.Config.Timeout.IsUnknown() && !r.OpenidConnect.Config.Timeout.IsNull() {
@@ -3676,11 +4131,11 @@ func (r *AIGatewayAuthStrategyResourceModel) ToSharedCreateAIGatewayAuthStrategy
 			if r.OpenidConnect.Config.TokenExchange != nil {
 				var cache *shared.AIGatewayAuthStrategyOpenIDConnectCache
 				if r.OpenidConnect.Config.TokenExchange.Cache != nil {
-					enabled2 := new(bool)
+					enabled3 := new(bool)
 					if !r.OpenidConnect.Config.TokenExchange.Cache.Enabled.IsUnknown() && !r.OpenidConnect.Config.TokenExchange.Cache.Enabled.IsNull() {
-						*enabled2 = r.OpenidConnect.Config.TokenExchange.Cache.Enabled.ValueBool()
+						*enabled3 = r.OpenidConnect.Config.TokenExchange.Cache.Enabled.ValueBool()
 					} else {
-						enabled2 = nil
+						enabled3 = nil
 					}
 					ttl := new(int64)
 					if !r.OpenidConnect.Config.TokenExchange.Cache.TTL.IsUnknown() && !r.OpenidConnect.Config.TokenExchange.Cache.TTL.IsNull() {
@@ -3689,7 +4144,7 @@ func (r *AIGatewayAuthStrategyResourceModel) ToSharedCreateAIGatewayAuthStrategy
 						ttl = nil
 					}
 					cache = &shared.AIGatewayAuthStrategyOpenIDConnectCache{
-						Enabled: enabled2,
+						Enabled: enabled3,
 						TTL:     ttl,
 					}
 				}
@@ -3733,17 +4188,17 @@ func (r *AIGatewayAuthStrategyResourceModel) ToSharedCreateAIGatewayAuthStrategy
 						} else {
 							staticToken = nil
 						}
-						typeVar := new(string)
+						typeVar1 := new(string)
 						if !r.OpenidConnect.Config.TokenExchange.Request.ActorToken.Type.IsUnknown() && !r.OpenidConnect.Config.TokenExchange.Request.ActorToken.Type.IsNull() {
-							*typeVar = r.OpenidConnect.Config.TokenExchange.Request.ActorToken.Type.ValueString()
+							*typeVar1 = r.OpenidConnect.Config.TokenExchange.Request.ActorToken.Type.ValueString()
 						} else {
-							typeVar = nil
+							typeVar1 = nil
 						}
 						actorToken = &shared.ActorToken{
 							HeaderName:  headerName,
 							Source:      source,
 							StaticToken: staticToken,
-							Type:        typeVar,
+							Type:        typeVar1,
 						}
 					}
 					var audience1 []string
@@ -4176,18 +4631,6 @@ func (r *AIGatewayAuthStrategyResourceModel) ToSharedCreateAIGatewayAuthStrategy
 			for credentialClaimIndex := range r.OpenidConnect.Config.CredentialClaim {
 				credentialClaim = append(credentialClaim, r.OpenidConnect.Config.CredentialClaim[credentialClaimIndex].ValueString())
 			}
-			var principalsCache1 *shared.AIGatewayAuthStrategyOpenIDConnectPrincipalsCache
-			if r.OpenidConnect.Config.PrincipalsCache != nil {
-				pepper1 := new(string)
-				if !r.OpenidConnect.Config.PrincipalsCache.Pepper.IsUnknown() && !r.OpenidConnect.Config.PrincipalsCache.Pepper.IsNull() {
-					*pepper1 = r.OpenidConnect.Config.PrincipalsCache.Pepper.ValueString()
-				} else {
-					pepper1 = nil
-				}
-				principalsCache1 = &shared.AIGatewayAuthStrategyOpenIDConnectPrincipalsCache{
-					Pepper: pepper1,
-				}
-			}
 			config1 = &shared.AIGatewayAuthStrategyOpenIDConnectConfig{
 				Anonymous:                              anonymous,
 				Audience:                               audience,
@@ -4316,6 +4759,7 @@ func (r *AIGatewayAuthStrategyResourceModel) ToSharedCreateAIGatewayAuthStrategy
 				PasswordParamType:                      passwordParamType,
 				PreserveQueryArgs:                      preserveQueryArgs,
 				Principals:                             principals1,
+				PrincipalsCache:                        principalsCache1,
 				ProofOfPossessionAuthMethodsValidation: proofOfPossessionAuthMethodsValidation,
 				ProofOfPossessionDpop:                  proofOfPossessionDpop,
 				ProofOfPossessionMtls:                  proofOfPossessionMtls,
@@ -4323,7 +4767,7 @@ func (r *AIGatewayAuthStrategyResourceModel) ToSharedCreateAIGatewayAuthStrategy
 				PushedAuthorizationRequestEndpoint:     pushedAuthorizationRequestEndpoint,
 				PushedAuthorizationRequestEndpointAuthMethod: pushedAuthorizationRequestEndpointAuthMethod,
 				RedirectURI:                        redirectURI,
-				Redis:                              redis,
+				Redis:                              redis1,
 				RediscoveryLifetime:                rediscoveryLifetime,
 				RefreshTokenParamName:              refreshTokenParamName,
 				RefreshTokenParamType:              refreshTokenParamType,
@@ -4374,7 +4818,7 @@ func (r *AIGatewayAuthStrategyResourceModel) ToSharedCreateAIGatewayAuthStrategy
 				SessionSecret:                      sessionSecret,
 				SessionStorage:                     sessionStorage,
 				SessionStoreMetadata:               sessionStoreMetadata,
-				SslVerify:                          sslVerify2,
+				SslVerify:                          sslVerify3,
 				Timeout:                            timeout,
 				TLSClientAuthCertID:                tlsClientAuthCertID,
 				TLSClientAuthSslVerify:             tlsClientAuthSslVerify,
@@ -4423,7 +4867,6 @@ func (r *AIGatewayAuthStrategyResourceModel) ToSharedCreateAIGatewayAuthStrategy
 				VerifyParameters:                   verifyParameters,
 				VerifySignature:                    verifySignature1,
 				CredentialClaim:                    credentialClaim,
-				PrincipalsCache:                    principalsCache1,
 			}
 		}
 		aiGatewayAuthStrategyOpenIDConnect = &shared.AIGatewayAuthStrategyOpenIDConnect{
@@ -4485,6 +4928,13 @@ func (r *AIGatewayAuthStrategyResourceModel) ToSharedUpdateAIGatewayAuthStrategy
 		}
 		var config *shared.AIGatewayAuthStrategyKeyAuthConfig
 		if r.KeyAuth.Config != nil {
+			var headerAuthSchemes []string
+			if r.KeyAuth.Config.HeaderAuthSchemes != nil {
+				headerAuthSchemes = make([]string, 0, len(r.KeyAuth.Config.HeaderAuthSchemes))
+				for headerAuthSchemesIndex := range r.KeyAuth.Config.HeaderAuthSchemes {
+					headerAuthSchemes = append(headerAuthSchemes, r.KeyAuth.Config.HeaderAuthSchemes[headerAuthSchemesIndex].ValueString())
+				}
+			}
 			hideCredentials := new(bool)
 			if !r.KeyAuth.Config.HideCredentials.IsUnknown() && !r.KeyAuth.Config.HideCredentials.IsNull() {
 				*hideCredentials = r.KeyAuth.Config.HideCredentials.ValueBool()
@@ -4568,6 +5018,293 @@ func (r *AIGatewayAuthStrategyResourceModel) ToSharedUpdateAIGatewayAuthStrategy
 					ErrorOnMiss: errorOnMiss,
 				}
 			}
+			var principalsCache *shared.PrincipalsCache
+			if r.KeyAuth.Config.PrincipalsCache != nil {
+				pepper := new(string)
+				if !r.KeyAuth.Config.PrincipalsCache.Pepper.IsUnknown() && !r.KeyAuth.Config.PrincipalsCache.Pepper.IsNull() {
+					*pepper = r.KeyAuth.Config.PrincipalsCache.Pepper.ValueString()
+				} else {
+					pepper = nil
+				}
+				var redis *shared.AIGatewayAuthStrategyKeyAuthRedis
+				if r.KeyAuth.Config.PrincipalsCache.Redis != nil {
+					var cloudAuthentication *shared.AIGatewayAuthStrategyKeyAuthCloudAuthentication
+					if r.KeyAuth.Config.PrincipalsCache.Redis.CloudAuthentication != nil {
+						authProvider := new(shared.AIGatewayAuthStrategyKeyAuthAuthProvider)
+						if !r.KeyAuth.Config.PrincipalsCache.Redis.CloudAuthentication.AuthProvider.IsUnknown() && !r.KeyAuth.Config.PrincipalsCache.Redis.CloudAuthentication.AuthProvider.IsNull() {
+							*authProvider = shared.AIGatewayAuthStrategyKeyAuthAuthProvider(r.KeyAuth.Config.PrincipalsCache.Redis.CloudAuthentication.AuthProvider.ValueString())
+						} else {
+							authProvider = nil
+						}
+						awsAccessKeyID := new(string)
+						if !r.KeyAuth.Config.PrincipalsCache.Redis.CloudAuthentication.AwsAccessKeyID.IsUnknown() && !r.KeyAuth.Config.PrincipalsCache.Redis.CloudAuthentication.AwsAccessKeyID.IsNull() {
+							*awsAccessKeyID = r.KeyAuth.Config.PrincipalsCache.Redis.CloudAuthentication.AwsAccessKeyID.ValueString()
+						} else {
+							awsAccessKeyID = nil
+						}
+						awsAssumeRoleArn := new(string)
+						if !r.KeyAuth.Config.PrincipalsCache.Redis.CloudAuthentication.AwsAssumeRoleArn.IsUnknown() && !r.KeyAuth.Config.PrincipalsCache.Redis.CloudAuthentication.AwsAssumeRoleArn.IsNull() {
+							*awsAssumeRoleArn = r.KeyAuth.Config.PrincipalsCache.Redis.CloudAuthentication.AwsAssumeRoleArn.ValueString()
+						} else {
+							awsAssumeRoleArn = nil
+						}
+						awsCacheName := new(string)
+						if !r.KeyAuth.Config.PrincipalsCache.Redis.CloudAuthentication.AwsCacheName.IsUnknown() && !r.KeyAuth.Config.PrincipalsCache.Redis.CloudAuthentication.AwsCacheName.IsNull() {
+							*awsCacheName = r.KeyAuth.Config.PrincipalsCache.Redis.CloudAuthentication.AwsCacheName.ValueString()
+						} else {
+							awsCacheName = nil
+						}
+						awsIsServerless := new(bool)
+						if !r.KeyAuth.Config.PrincipalsCache.Redis.CloudAuthentication.AwsIsServerless.IsUnknown() && !r.KeyAuth.Config.PrincipalsCache.Redis.CloudAuthentication.AwsIsServerless.IsNull() {
+							*awsIsServerless = r.KeyAuth.Config.PrincipalsCache.Redis.CloudAuthentication.AwsIsServerless.ValueBool()
+						} else {
+							awsIsServerless = nil
+						}
+						awsRegion := new(string)
+						if !r.KeyAuth.Config.PrincipalsCache.Redis.CloudAuthentication.AwsRegion.IsUnknown() && !r.KeyAuth.Config.PrincipalsCache.Redis.CloudAuthentication.AwsRegion.IsNull() {
+							*awsRegion = r.KeyAuth.Config.PrincipalsCache.Redis.CloudAuthentication.AwsRegion.ValueString()
+						} else {
+							awsRegion = nil
+						}
+						awsRoleSessionName := new(string)
+						if !r.KeyAuth.Config.PrincipalsCache.Redis.CloudAuthentication.AwsRoleSessionName.IsUnknown() && !r.KeyAuth.Config.PrincipalsCache.Redis.CloudAuthentication.AwsRoleSessionName.IsNull() {
+							*awsRoleSessionName = r.KeyAuth.Config.PrincipalsCache.Redis.CloudAuthentication.AwsRoleSessionName.ValueString()
+						} else {
+							awsRoleSessionName = nil
+						}
+						awsSecretAccessKey := new(string)
+						if !r.KeyAuth.Config.PrincipalsCache.Redis.CloudAuthentication.AwsSecretAccessKey.IsUnknown() && !r.KeyAuth.Config.PrincipalsCache.Redis.CloudAuthentication.AwsSecretAccessKey.IsNull() {
+							*awsSecretAccessKey = r.KeyAuth.Config.PrincipalsCache.Redis.CloudAuthentication.AwsSecretAccessKey.ValueString()
+						} else {
+							awsSecretAccessKey = nil
+						}
+						azureClientID := new(string)
+						if !r.KeyAuth.Config.PrincipalsCache.Redis.CloudAuthentication.AzureClientID.IsUnknown() && !r.KeyAuth.Config.PrincipalsCache.Redis.CloudAuthentication.AzureClientID.IsNull() {
+							*azureClientID = r.KeyAuth.Config.PrincipalsCache.Redis.CloudAuthentication.AzureClientID.ValueString()
+						} else {
+							azureClientID = nil
+						}
+						azureClientSecret := new(string)
+						if !r.KeyAuth.Config.PrincipalsCache.Redis.CloudAuthentication.AzureClientSecret.IsUnknown() && !r.KeyAuth.Config.PrincipalsCache.Redis.CloudAuthentication.AzureClientSecret.IsNull() {
+							*azureClientSecret = r.KeyAuth.Config.PrincipalsCache.Redis.CloudAuthentication.AzureClientSecret.ValueString()
+						} else {
+							azureClientSecret = nil
+						}
+						azureTenantID := new(string)
+						if !r.KeyAuth.Config.PrincipalsCache.Redis.CloudAuthentication.AzureTenantID.IsUnknown() && !r.KeyAuth.Config.PrincipalsCache.Redis.CloudAuthentication.AzureTenantID.IsNull() {
+							*azureTenantID = r.KeyAuth.Config.PrincipalsCache.Redis.CloudAuthentication.AzureTenantID.ValueString()
+						} else {
+							azureTenantID = nil
+						}
+						gcpServiceAccountJSON := new(string)
+						if !r.KeyAuth.Config.PrincipalsCache.Redis.CloudAuthentication.GcpServiceAccountJSON.IsUnknown() && !r.KeyAuth.Config.PrincipalsCache.Redis.CloudAuthentication.GcpServiceAccountJSON.IsNull() {
+							*gcpServiceAccountJSON = r.KeyAuth.Config.PrincipalsCache.Redis.CloudAuthentication.GcpServiceAccountJSON.ValueString()
+						} else {
+							gcpServiceAccountJSON = nil
+						}
+						cloudAuthentication = &shared.AIGatewayAuthStrategyKeyAuthCloudAuthentication{
+							AuthProvider:          authProvider,
+							AwsAccessKeyID:        awsAccessKeyID,
+							AwsAssumeRoleArn:      awsAssumeRoleArn,
+							AwsCacheName:          awsCacheName,
+							AwsIsServerless:       awsIsServerless,
+							AwsRegion:             awsRegion,
+							AwsRoleSessionName:    awsRoleSessionName,
+							AwsSecretAccessKey:    awsSecretAccessKey,
+							AzureClientID:         azureClientID,
+							AzureClientSecret:     azureClientSecret,
+							AzureTenantID:         azureTenantID,
+							GcpServiceAccountJSON: gcpServiceAccountJSON,
+						}
+					}
+					clusterMaxRedirections := new(int64)
+					if !r.KeyAuth.Config.PrincipalsCache.Redis.ClusterMaxRedirections.IsUnknown() && !r.KeyAuth.Config.PrincipalsCache.Redis.ClusterMaxRedirections.IsNull() {
+						*clusterMaxRedirections = r.KeyAuth.Config.PrincipalsCache.Redis.ClusterMaxRedirections.ValueInt64()
+					} else {
+						clusterMaxRedirections = nil
+					}
+					var clusterNodes []shared.AIGatewayAuthStrategyKeyAuthClusterNodes
+					if r.KeyAuth.Config.PrincipalsCache.Redis.ClusterNodes != nil {
+						clusterNodes = make([]shared.AIGatewayAuthStrategyKeyAuthClusterNodes, 0, len(r.KeyAuth.Config.PrincipalsCache.Redis.ClusterNodes))
+						for clusterNodesIndex := range r.KeyAuth.Config.PrincipalsCache.Redis.ClusterNodes {
+							ip := new(string)
+							if !r.KeyAuth.Config.PrincipalsCache.Redis.ClusterNodes[clusterNodesIndex].IP.IsUnknown() && !r.KeyAuth.Config.PrincipalsCache.Redis.ClusterNodes[clusterNodesIndex].IP.IsNull() {
+								*ip = r.KeyAuth.Config.PrincipalsCache.Redis.ClusterNodes[clusterNodesIndex].IP.ValueString()
+							} else {
+								ip = nil
+							}
+							port := new(int64)
+							if !r.KeyAuth.Config.PrincipalsCache.Redis.ClusterNodes[clusterNodesIndex].Port.IsUnknown() && !r.KeyAuth.Config.PrincipalsCache.Redis.ClusterNodes[clusterNodesIndex].Port.IsNull() {
+								*port = r.KeyAuth.Config.PrincipalsCache.Redis.ClusterNodes[clusterNodesIndex].Port.ValueInt64()
+							} else {
+								port = nil
+							}
+							clusterNodes = append(clusterNodes, shared.AIGatewayAuthStrategyKeyAuthClusterNodes{
+								IP:   ip,
+								Port: port,
+							})
+						}
+					}
+					connectTimeout := new(int64)
+					if !r.KeyAuth.Config.PrincipalsCache.Redis.ConnectTimeout.IsUnknown() && !r.KeyAuth.Config.PrincipalsCache.Redis.ConnectTimeout.IsNull() {
+						*connectTimeout = r.KeyAuth.Config.PrincipalsCache.Redis.ConnectTimeout.ValueInt64()
+					} else {
+						connectTimeout = nil
+					}
+					connectionIsProxied := new(bool)
+					if !r.KeyAuth.Config.PrincipalsCache.Redis.ConnectionIsProxied.IsUnknown() && !r.KeyAuth.Config.PrincipalsCache.Redis.ConnectionIsProxied.IsNull() {
+						*connectionIsProxied = r.KeyAuth.Config.PrincipalsCache.Redis.ConnectionIsProxied.ValueBool()
+					} else {
+						connectionIsProxied = nil
+					}
+					database := new(int64)
+					if !r.KeyAuth.Config.PrincipalsCache.Redis.Database.IsUnknown() && !r.KeyAuth.Config.PrincipalsCache.Redis.Database.IsNull() {
+						*database = r.KeyAuth.Config.PrincipalsCache.Redis.Database.ValueInt64()
+					} else {
+						database = nil
+					}
+					host := new(string)
+					if !r.KeyAuth.Config.PrincipalsCache.Redis.Host.IsUnknown() && !r.KeyAuth.Config.PrincipalsCache.Redis.Host.IsNull() {
+						*host = r.KeyAuth.Config.PrincipalsCache.Redis.Host.ValueString()
+					} else {
+						host = nil
+					}
+					keepaliveBacklog := new(int64)
+					if !r.KeyAuth.Config.PrincipalsCache.Redis.KeepaliveBacklog.IsUnknown() && !r.KeyAuth.Config.PrincipalsCache.Redis.KeepaliveBacklog.IsNull() {
+						*keepaliveBacklog = r.KeyAuth.Config.PrincipalsCache.Redis.KeepaliveBacklog.ValueInt64()
+					} else {
+						keepaliveBacklog = nil
+					}
+					keepalivePoolSize := new(int64)
+					if !r.KeyAuth.Config.PrincipalsCache.Redis.KeepalivePoolSize.IsUnknown() && !r.KeyAuth.Config.PrincipalsCache.Redis.KeepalivePoolSize.IsNull() {
+						*keepalivePoolSize = r.KeyAuth.Config.PrincipalsCache.Redis.KeepalivePoolSize.ValueInt64()
+					} else {
+						keepalivePoolSize = nil
+					}
+					password := new(string)
+					if !r.KeyAuth.Config.PrincipalsCache.Redis.Password.IsUnknown() && !r.KeyAuth.Config.PrincipalsCache.Redis.Password.IsNull() {
+						*password = r.KeyAuth.Config.PrincipalsCache.Redis.Password.ValueString()
+					} else {
+						password = nil
+					}
+					port1 := new(string)
+					if !r.KeyAuth.Config.PrincipalsCache.Redis.Port.IsUnknown() && !r.KeyAuth.Config.PrincipalsCache.Redis.Port.IsNull() {
+						*port1 = r.KeyAuth.Config.PrincipalsCache.Redis.Port.ValueString()
+					} else {
+						port1 = nil
+					}
+					readTimeout := new(int64)
+					if !r.KeyAuth.Config.PrincipalsCache.Redis.ReadTimeout.IsUnknown() && !r.KeyAuth.Config.PrincipalsCache.Redis.ReadTimeout.IsNull() {
+						*readTimeout = r.KeyAuth.Config.PrincipalsCache.Redis.ReadTimeout.ValueInt64()
+					} else {
+						readTimeout = nil
+					}
+					sendTimeout := new(int64)
+					if !r.KeyAuth.Config.PrincipalsCache.Redis.SendTimeout.IsUnknown() && !r.KeyAuth.Config.PrincipalsCache.Redis.SendTimeout.IsNull() {
+						*sendTimeout = r.KeyAuth.Config.PrincipalsCache.Redis.SendTimeout.ValueInt64()
+					} else {
+						sendTimeout = nil
+					}
+					sentinelMaster := new(string)
+					if !r.KeyAuth.Config.PrincipalsCache.Redis.SentinelMaster.IsUnknown() && !r.KeyAuth.Config.PrincipalsCache.Redis.SentinelMaster.IsNull() {
+						*sentinelMaster = r.KeyAuth.Config.PrincipalsCache.Redis.SentinelMaster.ValueString()
+					} else {
+						sentinelMaster = nil
+					}
+					var sentinelNodes []shared.AIGatewayAuthStrategyKeyAuthSentinelNodes
+					if r.KeyAuth.Config.PrincipalsCache.Redis.SentinelNodes != nil {
+						sentinelNodes = make([]shared.AIGatewayAuthStrategyKeyAuthSentinelNodes, 0, len(r.KeyAuth.Config.PrincipalsCache.Redis.SentinelNodes))
+						for sentinelNodesIndex := range r.KeyAuth.Config.PrincipalsCache.Redis.SentinelNodes {
+							host1 := new(string)
+							if !r.KeyAuth.Config.PrincipalsCache.Redis.SentinelNodes[sentinelNodesIndex].Host.IsUnknown() && !r.KeyAuth.Config.PrincipalsCache.Redis.SentinelNodes[sentinelNodesIndex].Host.IsNull() {
+								*host1 = r.KeyAuth.Config.PrincipalsCache.Redis.SentinelNodes[sentinelNodesIndex].Host.ValueString()
+							} else {
+								host1 = nil
+							}
+							port2 := new(int64)
+							if !r.KeyAuth.Config.PrincipalsCache.Redis.SentinelNodes[sentinelNodesIndex].Port.IsUnknown() && !r.KeyAuth.Config.PrincipalsCache.Redis.SentinelNodes[sentinelNodesIndex].Port.IsNull() {
+								*port2 = r.KeyAuth.Config.PrincipalsCache.Redis.SentinelNodes[sentinelNodesIndex].Port.ValueInt64()
+							} else {
+								port2 = nil
+							}
+							sentinelNodes = append(sentinelNodes, shared.AIGatewayAuthStrategyKeyAuthSentinelNodes{
+								Host: host1,
+								Port: port2,
+							})
+						}
+					}
+					sentinelPassword := new(string)
+					if !r.KeyAuth.Config.PrincipalsCache.Redis.SentinelPassword.IsUnknown() && !r.KeyAuth.Config.PrincipalsCache.Redis.SentinelPassword.IsNull() {
+						*sentinelPassword = r.KeyAuth.Config.PrincipalsCache.Redis.SentinelPassword.ValueString()
+					} else {
+						sentinelPassword = nil
+					}
+					sentinelRole := new(shared.AIGatewayAuthStrategyKeyAuthSentinelRole)
+					if !r.KeyAuth.Config.PrincipalsCache.Redis.SentinelRole.IsUnknown() && !r.KeyAuth.Config.PrincipalsCache.Redis.SentinelRole.IsNull() {
+						*sentinelRole = shared.AIGatewayAuthStrategyKeyAuthSentinelRole(r.KeyAuth.Config.PrincipalsCache.Redis.SentinelRole.ValueString())
+					} else {
+						sentinelRole = nil
+					}
+					sentinelUsername := new(string)
+					if !r.KeyAuth.Config.PrincipalsCache.Redis.SentinelUsername.IsUnknown() && !r.KeyAuth.Config.PrincipalsCache.Redis.SentinelUsername.IsNull() {
+						*sentinelUsername = r.KeyAuth.Config.PrincipalsCache.Redis.SentinelUsername.ValueString()
+					} else {
+						sentinelUsername = nil
+					}
+					serverName := new(string)
+					if !r.KeyAuth.Config.PrincipalsCache.Redis.ServerName.IsUnknown() && !r.KeyAuth.Config.PrincipalsCache.Redis.ServerName.IsNull() {
+						*serverName = r.KeyAuth.Config.PrincipalsCache.Redis.ServerName.ValueString()
+					} else {
+						serverName = nil
+					}
+					ssl := new(bool)
+					if !r.KeyAuth.Config.PrincipalsCache.Redis.Ssl.IsUnknown() && !r.KeyAuth.Config.PrincipalsCache.Redis.Ssl.IsNull() {
+						*ssl = r.KeyAuth.Config.PrincipalsCache.Redis.Ssl.ValueBool()
+					} else {
+						ssl = nil
+					}
+					sslVerify := new(bool)
+					if !r.KeyAuth.Config.PrincipalsCache.Redis.SslVerify.IsUnknown() && !r.KeyAuth.Config.PrincipalsCache.Redis.SslVerify.IsNull() {
+						*sslVerify = r.KeyAuth.Config.PrincipalsCache.Redis.SslVerify.ValueBool()
+					} else {
+						sslVerify = nil
+					}
+					username := new(string)
+					if !r.KeyAuth.Config.PrincipalsCache.Redis.Username.IsUnknown() && !r.KeyAuth.Config.PrincipalsCache.Redis.Username.IsNull() {
+						*username = r.KeyAuth.Config.PrincipalsCache.Redis.Username.ValueString()
+					} else {
+						username = nil
+					}
+					redis = &shared.AIGatewayAuthStrategyKeyAuthRedis{
+						CloudAuthentication:    cloudAuthentication,
+						ClusterMaxRedirections: clusterMaxRedirections,
+						ClusterNodes:           clusterNodes,
+						ConnectTimeout:         connectTimeout,
+						ConnectionIsProxied:    connectionIsProxied,
+						Database:               database,
+						Host:                   host,
+						KeepaliveBacklog:       keepaliveBacklog,
+						KeepalivePoolSize:      keepalivePoolSize,
+						Password:               password,
+						Port:                   port1,
+						ReadTimeout:            readTimeout,
+						SendTimeout:            sendTimeout,
+						SentinelMaster:         sentinelMaster,
+						SentinelNodes:          sentinelNodes,
+						SentinelPassword:       sentinelPassword,
+						SentinelRole:           sentinelRole,
+						SentinelUsername:       sentinelUsername,
+						ServerName:             serverName,
+						Ssl:                    ssl,
+						SslVerify:              sslVerify,
+						Username:               username,
+					}
+				}
+				principalsCache = &shared.PrincipalsCache{
+					Pepper: pepper,
+					Redis:  redis,
+				}
+			}
 			realm := new(string)
 			if !r.KeyAuth.Config.Realm.IsUnknown() && !r.KeyAuth.Config.Realm.IsNull() {
 				*realm = r.KeyAuth.Config.Realm.ValueString()
@@ -4580,29 +5317,18 @@ func (r *AIGatewayAuthStrategyResourceModel) ToSharedUpdateAIGatewayAuthStrategy
 			} else {
 				runOnPreflight = nil
 			}
-			var principalsCache *shared.PrincipalsCache
-			if r.KeyAuth.Config.PrincipalsCache != nil {
-				pepper := new(string)
-				if !r.KeyAuth.Config.PrincipalsCache.Pepper.IsUnknown() && !r.KeyAuth.Config.PrincipalsCache.Pepper.IsNull() {
-					*pepper = r.KeyAuth.Config.PrincipalsCache.Pepper.ValueString()
-				} else {
-					pepper = nil
-				}
-				principalsCache = &shared.PrincipalsCache{
-					Pepper: pepper,
-				}
-			}
 			config = &shared.AIGatewayAuthStrategyKeyAuthConfig{
-				HideCredentials: hideCredentials,
-				IdentityRealms:  identityRealms,
-				KeyInBody:       keyInBody,
-				KeyInHeader:     keyInHeader,
-				KeyInQuery:      keyInQuery,
-				KeyNames:        keyNames,
-				Principals:      principals,
-				Realm:           realm,
-				RunOnPreflight:  runOnPreflight,
-				PrincipalsCache: principalsCache,
+				HeaderAuthSchemes: headerAuthSchemes,
+				HideCredentials:   hideCredentials,
+				IdentityRealms:    identityRealms,
+				KeyInBody:         keyInBody,
+				KeyInHeader:       keyInHeader,
+				KeyInQuery:        keyInQuery,
+				KeyNames:          keyNames,
+				Principals:        principals,
+				PrincipalsCache:   principalsCache,
+				Realm:             realm,
+				RunOnPreflight:    runOnPreflight,
 			}
 		}
 		aiGatewayAuthStrategyKeyAuth = &shared.AIGatewayAuthStrategyKeyAuth{
@@ -5079,276 +5805,276 @@ func (r *AIGatewayAuthStrategyResourceModel) ToSharedUpdateAIGatewayAuthStrategy
 			}
 			var clusterCacheRedis *shared.ClusterCacheRedis
 			if r.OpenidConnect.Config.ClusterCacheRedis != nil {
-				var cloudAuthentication *shared.AIGatewayAuthStrategyOpenIDConnectConfigCloudAuthentication
+				var cloudAuthentication1 *shared.AIGatewayAuthStrategyOpenIDConnectConfigCloudAuthentication
 				if r.OpenidConnect.Config.ClusterCacheRedis.CloudAuthentication != nil {
-					authProvider := new(shared.AIGatewayAuthStrategyOpenIDConnectConfigAuthProvider)
+					authProvider1 := new(shared.AIGatewayAuthStrategyOpenIDConnectConfigAuthProvider)
 					if !r.OpenidConnect.Config.ClusterCacheRedis.CloudAuthentication.AuthProvider.IsUnknown() && !r.OpenidConnect.Config.ClusterCacheRedis.CloudAuthentication.AuthProvider.IsNull() {
-						*authProvider = shared.AIGatewayAuthStrategyOpenIDConnectConfigAuthProvider(r.OpenidConnect.Config.ClusterCacheRedis.CloudAuthentication.AuthProvider.ValueString())
+						*authProvider1 = shared.AIGatewayAuthStrategyOpenIDConnectConfigAuthProvider(r.OpenidConnect.Config.ClusterCacheRedis.CloudAuthentication.AuthProvider.ValueString())
 					} else {
-						authProvider = nil
+						authProvider1 = nil
 					}
-					awsAccessKeyID := new(string)
+					awsAccessKeyId1 := new(string)
 					if !r.OpenidConnect.Config.ClusterCacheRedis.CloudAuthentication.AwsAccessKeyID.IsUnknown() && !r.OpenidConnect.Config.ClusterCacheRedis.CloudAuthentication.AwsAccessKeyID.IsNull() {
-						*awsAccessKeyID = r.OpenidConnect.Config.ClusterCacheRedis.CloudAuthentication.AwsAccessKeyID.ValueString()
+						*awsAccessKeyId1 = r.OpenidConnect.Config.ClusterCacheRedis.CloudAuthentication.AwsAccessKeyID.ValueString()
 					} else {
-						awsAccessKeyID = nil
+						awsAccessKeyId1 = nil
 					}
-					awsAssumeRoleArn := new(string)
+					awsAssumeRoleArn1 := new(string)
 					if !r.OpenidConnect.Config.ClusterCacheRedis.CloudAuthentication.AwsAssumeRoleArn.IsUnknown() && !r.OpenidConnect.Config.ClusterCacheRedis.CloudAuthentication.AwsAssumeRoleArn.IsNull() {
-						*awsAssumeRoleArn = r.OpenidConnect.Config.ClusterCacheRedis.CloudAuthentication.AwsAssumeRoleArn.ValueString()
+						*awsAssumeRoleArn1 = r.OpenidConnect.Config.ClusterCacheRedis.CloudAuthentication.AwsAssumeRoleArn.ValueString()
 					} else {
-						awsAssumeRoleArn = nil
+						awsAssumeRoleArn1 = nil
 					}
-					awsCacheName := new(string)
+					awsCacheName1 := new(string)
 					if !r.OpenidConnect.Config.ClusterCacheRedis.CloudAuthentication.AwsCacheName.IsUnknown() && !r.OpenidConnect.Config.ClusterCacheRedis.CloudAuthentication.AwsCacheName.IsNull() {
-						*awsCacheName = r.OpenidConnect.Config.ClusterCacheRedis.CloudAuthentication.AwsCacheName.ValueString()
+						*awsCacheName1 = r.OpenidConnect.Config.ClusterCacheRedis.CloudAuthentication.AwsCacheName.ValueString()
 					} else {
-						awsCacheName = nil
+						awsCacheName1 = nil
 					}
-					awsIsServerless := new(bool)
+					awsIsServerless1 := new(bool)
 					if !r.OpenidConnect.Config.ClusterCacheRedis.CloudAuthentication.AwsIsServerless.IsUnknown() && !r.OpenidConnect.Config.ClusterCacheRedis.CloudAuthentication.AwsIsServerless.IsNull() {
-						*awsIsServerless = r.OpenidConnect.Config.ClusterCacheRedis.CloudAuthentication.AwsIsServerless.ValueBool()
+						*awsIsServerless1 = r.OpenidConnect.Config.ClusterCacheRedis.CloudAuthentication.AwsIsServerless.ValueBool()
 					} else {
-						awsIsServerless = nil
+						awsIsServerless1 = nil
 					}
-					awsRegion := new(string)
+					awsRegion1 := new(string)
 					if !r.OpenidConnect.Config.ClusterCacheRedis.CloudAuthentication.AwsRegion.IsUnknown() && !r.OpenidConnect.Config.ClusterCacheRedis.CloudAuthentication.AwsRegion.IsNull() {
-						*awsRegion = r.OpenidConnect.Config.ClusterCacheRedis.CloudAuthentication.AwsRegion.ValueString()
+						*awsRegion1 = r.OpenidConnect.Config.ClusterCacheRedis.CloudAuthentication.AwsRegion.ValueString()
 					} else {
-						awsRegion = nil
+						awsRegion1 = nil
 					}
-					awsRoleSessionName := new(string)
+					awsRoleSessionName1 := new(string)
 					if !r.OpenidConnect.Config.ClusterCacheRedis.CloudAuthentication.AwsRoleSessionName.IsUnknown() && !r.OpenidConnect.Config.ClusterCacheRedis.CloudAuthentication.AwsRoleSessionName.IsNull() {
-						*awsRoleSessionName = r.OpenidConnect.Config.ClusterCacheRedis.CloudAuthentication.AwsRoleSessionName.ValueString()
+						*awsRoleSessionName1 = r.OpenidConnect.Config.ClusterCacheRedis.CloudAuthentication.AwsRoleSessionName.ValueString()
 					} else {
-						awsRoleSessionName = nil
+						awsRoleSessionName1 = nil
 					}
-					awsSecretAccessKey := new(string)
+					awsSecretAccessKey1 := new(string)
 					if !r.OpenidConnect.Config.ClusterCacheRedis.CloudAuthentication.AwsSecretAccessKey.IsUnknown() && !r.OpenidConnect.Config.ClusterCacheRedis.CloudAuthentication.AwsSecretAccessKey.IsNull() {
-						*awsSecretAccessKey = r.OpenidConnect.Config.ClusterCacheRedis.CloudAuthentication.AwsSecretAccessKey.ValueString()
+						*awsSecretAccessKey1 = r.OpenidConnect.Config.ClusterCacheRedis.CloudAuthentication.AwsSecretAccessKey.ValueString()
 					} else {
-						awsSecretAccessKey = nil
+						awsSecretAccessKey1 = nil
 					}
-					azureClientID := new(string)
+					azureClientId1 := new(string)
 					if !r.OpenidConnect.Config.ClusterCacheRedis.CloudAuthentication.AzureClientID.IsUnknown() && !r.OpenidConnect.Config.ClusterCacheRedis.CloudAuthentication.AzureClientID.IsNull() {
-						*azureClientID = r.OpenidConnect.Config.ClusterCacheRedis.CloudAuthentication.AzureClientID.ValueString()
+						*azureClientId1 = r.OpenidConnect.Config.ClusterCacheRedis.CloudAuthentication.AzureClientID.ValueString()
 					} else {
-						azureClientID = nil
+						azureClientId1 = nil
 					}
-					azureClientSecret := new(string)
+					azureClientSecret1 := new(string)
 					if !r.OpenidConnect.Config.ClusterCacheRedis.CloudAuthentication.AzureClientSecret.IsUnknown() && !r.OpenidConnect.Config.ClusterCacheRedis.CloudAuthentication.AzureClientSecret.IsNull() {
-						*azureClientSecret = r.OpenidConnect.Config.ClusterCacheRedis.CloudAuthentication.AzureClientSecret.ValueString()
+						*azureClientSecret1 = r.OpenidConnect.Config.ClusterCacheRedis.CloudAuthentication.AzureClientSecret.ValueString()
 					} else {
-						azureClientSecret = nil
+						azureClientSecret1 = nil
 					}
-					azureTenantID := new(string)
+					azureTenantId1 := new(string)
 					if !r.OpenidConnect.Config.ClusterCacheRedis.CloudAuthentication.AzureTenantID.IsUnknown() && !r.OpenidConnect.Config.ClusterCacheRedis.CloudAuthentication.AzureTenantID.IsNull() {
-						*azureTenantID = r.OpenidConnect.Config.ClusterCacheRedis.CloudAuthentication.AzureTenantID.ValueString()
+						*azureTenantId1 = r.OpenidConnect.Config.ClusterCacheRedis.CloudAuthentication.AzureTenantID.ValueString()
 					} else {
-						azureTenantID = nil
+						azureTenantId1 = nil
 					}
-					gcpServiceAccountJSON := new(string)
+					gcpServiceAccountJson1 := new(string)
 					if !r.OpenidConnect.Config.ClusterCacheRedis.CloudAuthentication.GcpServiceAccountJSON.IsUnknown() && !r.OpenidConnect.Config.ClusterCacheRedis.CloudAuthentication.GcpServiceAccountJSON.IsNull() {
-						*gcpServiceAccountJSON = r.OpenidConnect.Config.ClusterCacheRedis.CloudAuthentication.GcpServiceAccountJSON.ValueString()
+						*gcpServiceAccountJson1 = r.OpenidConnect.Config.ClusterCacheRedis.CloudAuthentication.GcpServiceAccountJSON.ValueString()
 					} else {
-						gcpServiceAccountJSON = nil
+						gcpServiceAccountJson1 = nil
 					}
-					cloudAuthentication = &shared.AIGatewayAuthStrategyOpenIDConnectConfigCloudAuthentication{
-						AuthProvider:          authProvider,
-						AwsAccessKeyID:        awsAccessKeyID,
-						AwsAssumeRoleArn:      awsAssumeRoleArn,
-						AwsCacheName:          awsCacheName,
-						AwsIsServerless:       awsIsServerless,
-						AwsRegion:             awsRegion,
-						AwsRoleSessionName:    awsRoleSessionName,
-						AwsSecretAccessKey:    awsSecretAccessKey,
-						AzureClientID:         azureClientID,
-						AzureClientSecret:     azureClientSecret,
-						AzureTenantID:         azureTenantID,
-						GcpServiceAccountJSON: gcpServiceAccountJSON,
+					cloudAuthentication1 = &shared.AIGatewayAuthStrategyOpenIDConnectConfigCloudAuthentication{
+						AuthProvider:          authProvider1,
+						AwsAccessKeyID:        awsAccessKeyId1,
+						AwsAssumeRoleArn:      awsAssumeRoleArn1,
+						AwsCacheName:          awsCacheName1,
+						AwsIsServerless:       awsIsServerless1,
+						AwsRegion:             awsRegion1,
+						AwsRoleSessionName:    awsRoleSessionName1,
+						AwsSecretAccessKey:    awsSecretAccessKey1,
+						AzureClientID:         azureClientId1,
+						AzureClientSecret:     azureClientSecret1,
+						AzureTenantID:         azureTenantId1,
+						GcpServiceAccountJSON: gcpServiceAccountJson1,
 					}
 				}
-				clusterMaxRedirections := new(int64)
+				clusterMaxRedirections1 := new(int64)
 				if !r.OpenidConnect.Config.ClusterCacheRedis.ClusterMaxRedirections.IsUnknown() && !r.OpenidConnect.Config.ClusterCacheRedis.ClusterMaxRedirections.IsNull() {
-					*clusterMaxRedirections = r.OpenidConnect.Config.ClusterCacheRedis.ClusterMaxRedirections.ValueInt64()
+					*clusterMaxRedirections1 = r.OpenidConnect.Config.ClusterCacheRedis.ClusterMaxRedirections.ValueInt64()
 				} else {
-					clusterMaxRedirections = nil
+					clusterMaxRedirections1 = nil
 				}
-				var clusterNodes []shared.AIGatewayAuthStrategyOpenIDConnectConfigClusterNodes
+				var clusterNodes1 []shared.AIGatewayAuthStrategyOpenIDConnectConfigClusterNodes
 				if r.OpenidConnect.Config.ClusterCacheRedis.ClusterNodes != nil {
-					clusterNodes = make([]shared.AIGatewayAuthStrategyOpenIDConnectConfigClusterNodes, 0, len(r.OpenidConnect.Config.ClusterCacheRedis.ClusterNodes))
-					for clusterNodesIndex := range r.OpenidConnect.Config.ClusterCacheRedis.ClusterNodes {
-						ip := new(string)
-						if !r.OpenidConnect.Config.ClusterCacheRedis.ClusterNodes[clusterNodesIndex].IP.IsUnknown() && !r.OpenidConnect.Config.ClusterCacheRedis.ClusterNodes[clusterNodesIndex].IP.IsNull() {
-							*ip = r.OpenidConnect.Config.ClusterCacheRedis.ClusterNodes[clusterNodesIndex].IP.ValueString()
+					clusterNodes1 = make([]shared.AIGatewayAuthStrategyOpenIDConnectConfigClusterNodes, 0, len(r.OpenidConnect.Config.ClusterCacheRedis.ClusterNodes))
+					for clusterNodesIndex1 := range r.OpenidConnect.Config.ClusterCacheRedis.ClusterNodes {
+						ip1 := new(string)
+						if !r.OpenidConnect.Config.ClusterCacheRedis.ClusterNodes[clusterNodesIndex1].IP.IsUnknown() && !r.OpenidConnect.Config.ClusterCacheRedis.ClusterNodes[clusterNodesIndex1].IP.IsNull() {
+							*ip1 = r.OpenidConnect.Config.ClusterCacheRedis.ClusterNodes[clusterNodesIndex1].IP.ValueString()
 						} else {
-							ip = nil
+							ip1 = nil
 						}
-						port := new(int64)
-						if !r.OpenidConnect.Config.ClusterCacheRedis.ClusterNodes[clusterNodesIndex].Port.IsUnknown() && !r.OpenidConnect.Config.ClusterCacheRedis.ClusterNodes[clusterNodesIndex].Port.IsNull() {
-							*port = r.OpenidConnect.Config.ClusterCacheRedis.ClusterNodes[clusterNodesIndex].Port.ValueInt64()
+						port3 := new(int64)
+						if !r.OpenidConnect.Config.ClusterCacheRedis.ClusterNodes[clusterNodesIndex1].Port.IsUnknown() && !r.OpenidConnect.Config.ClusterCacheRedis.ClusterNodes[clusterNodesIndex1].Port.IsNull() {
+							*port3 = r.OpenidConnect.Config.ClusterCacheRedis.ClusterNodes[clusterNodesIndex1].Port.ValueInt64()
 						} else {
-							port = nil
+							port3 = nil
 						}
-						clusterNodes = append(clusterNodes, shared.AIGatewayAuthStrategyOpenIDConnectConfigClusterNodes{
-							IP:   ip,
-							Port: port,
+						clusterNodes1 = append(clusterNodes1, shared.AIGatewayAuthStrategyOpenIDConnectConfigClusterNodes{
+							IP:   ip1,
+							Port: port3,
 						})
 					}
 				}
-				connectTimeout := new(int64)
+				connectTimeout1 := new(int64)
 				if !r.OpenidConnect.Config.ClusterCacheRedis.ConnectTimeout.IsUnknown() && !r.OpenidConnect.Config.ClusterCacheRedis.ConnectTimeout.IsNull() {
-					*connectTimeout = r.OpenidConnect.Config.ClusterCacheRedis.ConnectTimeout.ValueInt64()
+					*connectTimeout1 = r.OpenidConnect.Config.ClusterCacheRedis.ConnectTimeout.ValueInt64()
 				} else {
-					connectTimeout = nil
+					connectTimeout1 = nil
 				}
-				connectionIsProxied := new(bool)
+				connectionIsProxied1 := new(bool)
 				if !r.OpenidConnect.Config.ClusterCacheRedis.ConnectionIsProxied.IsUnknown() && !r.OpenidConnect.Config.ClusterCacheRedis.ConnectionIsProxied.IsNull() {
-					*connectionIsProxied = r.OpenidConnect.Config.ClusterCacheRedis.ConnectionIsProxied.ValueBool()
+					*connectionIsProxied1 = r.OpenidConnect.Config.ClusterCacheRedis.ConnectionIsProxied.ValueBool()
 				} else {
-					connectionIsProxied = nil
+					connectionIsProxied1 = nil
 				}
-				database := new(int64)
+				database1 := new(int64)
 				if !r.OpenidConnect.Config.ClusterCacheRedis.Database.IsUnknown() && !r.OpenidConnect.Config.ClusterCacheRedis.Database.IsNull() {
-					*database = r.OpenidConnect.Config.ClusterCacheRedis.Database.ValueInt64()
+					*database1 = r.OpenidConnect.Config.ClusterCacheRedis.Database.ValueInt64()
 				} else {
-					database = nil
+					database1 = nil
 				}
-				host := new(string)
+				host2 := new(string)
 				if !r.OpenidConnect.Config.ClusterCacheRedis.Host.IsUnknown() && !r.OpenidConnect.Config.ClusterCacheRedis.Host.IsNull() {
-					*host = r.OpenidConnect.Config.ClusterCacheRedis.Host.ValueString()
+					*host2 = r.OpenidConnect.Config.ClusterCacheRedis.Host.ValueString()
 				} else {
-					host = nil
+					host2 = nil
 				}
-				keepaliveBacklog := new(int64)
+				keepaliveBacklog1 := new(int64)
 				if !r.OpenidConnect.Config.ClusterCacheRedis.KeepaliveBacklog.IsUnknown() && !r.OpenidConnect.Config.ClusterCacheRedis.KeepaliveBacklog.IsNull() {
-					*keepaliveBacklog = r.OpenidConnect.Config.ClusterCacheRedis.KeepaliveBacklog.ValueInt64()
+					*keepaliveBacklog1 = r.OpenidConnect.Config.ClusterCacheRedis.KeepaliveBacklog.ValueInt64()
 				} else {
-					keepaliveBacklog = nil
+					keepaliveBacklog1 = nil
 				}
-				keepalivePoolSize := new(int64)
+				keepalivePoolSize1 := new(int64)
 				if !r.OpenidConnect.Config.ClusterCacheRedis.KeepalivePoolSize.IsUnknown() && !r.OpenidConnect.Config.ClusterCacheRedis.KeepalivePoolSize.IsNull() {
-					*keepalivePoolSize = r.OpenidConnect.Config.ClusterCacheRedis.KeepalivePoolSize.ValueInt64()
+					*keepalivePoolSize1 = r.OpenidConnect.Config.ClusterCacheRedis.KeepalivePoolSize.ValueInt64()
 				} else {
-					keepalivePoolSize = nil
+					keepalivePoolSize1 = nil
 				}
-				password := new(string)
+				password1 := new(string)
 				if !r.OpenidConnect.Config.ClusterCacheRedis.Password.IsUnknown() && !r.OpenidConnect.Config.ClusterCacheRedis.Password.IsNull() {
-					*password = r.OpenidConnect.Config.ClusterCacheRedis.Password.ValueString()
+					*password1 = r.OpenidConnect.Config.ClusterCacheRedis.Password.ValueString()
 				} else {
-					password = nil
+					password1 = nil
 				}
-				port1 := new(string)
+				port4 := new(string)
 				if !r.OpenidConnect.Config.ClusterCacheRedis.Port.IsUnknown() && !r.OpenidConnect.Config.ClusterCacheRedis.Port.IsNull() {
-					*port1 = r.OpenidConnect.Config.ClusterCacheRedis.Port.ValueString()
+					*port4 = r.OpenidConnect.Config.ClusterCacheRedis.Port.ValueString()
 				} else {
-					port1 = nil
+					port4 = nil
 				}
-				readTimeout := new(int64)
+				readTimeout1 := new(int64)
 				if !r.OpenidConnect.Config.ClusterCacheRedis.ReadTimeout.IsUnknown() && !r.OpenidConnect.Config.ClusterCacheRedis.ReadTimeout.IsNull() {
-					*readTimeout = r.OpenidConnect.Config.ClusterCacheRedis.ReadTimeout.ValueInt64()
+					*readTimeout1 = r.OpenidConnect.Config.ClusterCacheRedis.ReadTimeout.ValueInt64()
 				} else {
-					readTimeout = nil
+					readTimeout1 = nil
 				}
-				sendTimeout := new(int64)
+				sendTimeout1 := new(int64)
 				if !r.OpenidConnect.Config.ClusterCacheRedis.SendTimeout.IsUnknown() && !r.OpenidConnect.Config.ClusterCacheRedis.SendTimeout.IsNull() {
-					*sendTimeout = r.OpenidConnect.Config.ClusterCacheRedis.SendTimeout.ValueInt64()
+					*sendTimeout1 = r.OpenidConnect.Config.ClusterCacheRedis.SendTimeout.ValueInt64()
 				} else {
-					sendTimeout = nil
+					sendTimeout1 = nil
 				}
-				sentinelMaster := new(string)
+				sentinelMaster1 := new(string)
 				if !r.OpenidConnect.Config.ClusterCacheRedis.SentinelMaster.IsUnknown() && !r.OpenidConnect.Config.ClusterCacheRedis.SentinelMaster.IsNull() {
-					*sentinelMaster = r.OpenidConnect.Config.ClusterCacheRedis.SentinelMaster.ValueString()
+					*sentinelMaster1 = r.OpenidConnect.Config.ClusterCacheRedis.SentinelMaster.ValueString()
 				} else {
-					sentinelMaster = nil
+					sentinelMaster1 = nil
 				}
-				var sentinelNodes []shared.AIGatewayAuthStrategyOpenIDConnectConfigSentinelNodes
+				var sentinelNodes1 []shared.AIGatewayAuthStrategyOpenIDConnectConfigSentinelNodes
 				if r.OpenidConnect.Config.ClusterCacheRedis.SentinelNodes != nil {
-					sentinelNodes = make([]shared.AIGatewayAuthStrategyOpenIDConnectConfigSentinelNodes, 0, len(r.OpenidConnect.Config.ClusterCacheRedis.SentinelNodes))
-					for sentinelNodesIndex := range r.OpenidConnect.Config.ClusterCacheRedis.SentinelNodes {
-						host1 := new(string)
-						if !r.OpenidConnect.Config.ClusterCacheRedis.SentinelNodes[sentinelNodesIndex].Host.IsUnknown() && !r.OpenidConnect.Config.ClusterCacheRedis.SentinelNodes[sentinelNodesIndex].Host.IsNull() {
-							*host1 = r.OpenidConnect.Config.ClusterCacheRedis.SentinelNodes[sentinelNodesIndex].Host.ValueString()
+					sentinelNodes1 = make([]shared.AIGatewayAuthStrategyOpenIDConnectConfigSentinelNodes, 0, len(r.OpenidConnect.Config.ClusterCacheRedis.SentinelNodes))
+					for sentinelNodesIndex1 := range r.OpenidConnect.Config.ClusterCacheRedis.SentinelNodes {
+						host3 := new(string)
+						if !r.OpenidConnect.Config.ClusterCacheRedis.SentinelNodes[sentinelNodesIndex1].Host.IsUnknown() && !r.OpenidConnect.Config.ClusterCacheRedis.SentinelNodes[sentinelNodesIndex1].Host.IsNull() {
+							*host3 = r.OpenidConnect.Config.ClusterCacheRedis.SentinelNodes[sentinelNodesIndex1].Host.ValueString()
 						} else {
-							host1 = nil
+							host3 = nil
 						}
-						port2 := new(int64)
-						if !r.OpenidConnect.Config.ClusterCacheRedis.SentinelNodes[sentinelNodesIndex].Port.IsUnknown() && !r.OpenidConnect.Config.ClusterCacheRedis.SentinelNodes[sentinelNodesIndex].Port.IsNull() {
-							*port2 = r.OpenidConnect.Config.ClusterCacheRedis.SentinelNodes[sentinelNodesIndex].Port.ValueInt64()
+						port5 := new(int64)
+						if !r.OpenidConnect.Config.ClusterCacheRedis.SentinelNodes[sentinelNodesIndex1].Port.IsUnknown() && !r.OpenidConnect.Config.ClusterCacheRedis.SentinelNodes[sentinelNodesIndex1].Port.IsNull() {
+							*port5 = r.OpenidConnect.Config.ClusterCacheRedis.SentinelNodes[sentinelNodesIndex1].Port.ValueInt64()
 						} else {
-							port2 = nil
+							port5 = nil
 						}
-						sentinelNodes = append(sentinelNodes, shared.AIGatewayAuthStrategyOpenIDConnectConfigSentinelNodes{
-							Host: host1,
-							Port: port2,
+						sentinelNodes1 = append(sentinelNodes1, shared.AIGatewayAuthStrategyOpenIDConnectConfigSentinelNodes{
+							Host: host3,
+							Port: port5,
 						})
 					}
 				}
-				sentinelPassword := new(string)
+				sentinelPassword1 := new(string)
 				if !r.OpenidConnect.Config.ClusterCacheRedis.SentinelPassword.IsUnknown() && !r.OpenidConnect.Config.ClusterCacheRedis.SentinelPassword.IsNull() {
-					*sentinelPassword = r.OpenidConnect.Config.ClusterCacheRedis.SentinelPassword.ValueString()
+					*sentinelPassword1 = r.OpenidConnect.Config.ClusterCacheRedis.SentinelPassword.ValueString()
 				} else {
-					sentinelPassword = nil
+					sentinelPassword1 = nil
 				}
-				sentinelRole := new(shared.AIGatewayAuthStrategyOpenIDConnectConfigSentinelRole)
+				sentinelRole1 := new(shared.AIGatewayAuthStrategyOpenIDConnectConfigSentinelRole)
 				if !r.OpenidConnect.Config.ClusterCacheRedis.SentinelRole.IsUnknown() && !r.OpenidConnect.Config.ClusterCacheRedis.SentinelRole.IsNull() {
-					*sentinelRole = shared.AIGatewayAuthStrategyOpenIDConnectConfigSentinelRole(r.OpenidConnect.Config.ClusterCacheRedis.SentinelRole.ValueString())
+					*sentinelRole1 = shared.AIGatewayAuthStrategyOpenIDConnectConfigSentinelRole(r.OpenidConnect.Config.ClusterCacheRedis.SentinelRole.ValueString())
 				} else {
-					sentinelRole = nil
+					sentinelRole1 = nil
 				}
-				sentinelUsername := new(string)
+				sentinelUsername1 := new(string)
 				if !r.OpenidConnect.Config.ClusterCacheRedis.SentinelUsername.IsUnknown() && !r.OpenidConnect.Config.ClusterCacheRedis.SentinelUsername.IsNull() {
-					*sentinelUsername = r.OpenidConnect.Config.ClusterCacheRedis.SentinelUsername.ValueString()
+					*sentinelUsername1 = r.OpenidConnect.Config.ClusterCacheRedis.SentinelUsername.ValueString()
 				} else {
-					sentinelUsername = nil
+					sentinelUsername1 = nil
 				}
-				serverName := new(string)
+				serverName1 := new(string)
 				if !r.OpenidConnect.Config.ClusterCacheRedis.ServerName.IsUnknown() && !r.OpenidConnect.Config.ClusterCacheRedis.ServerName.IsNull() {
-					*serverName = r.OpenidConnect.Config.ClusterCacheRedis.ServerName.ValueString()
+					*serverName1 = r.OpenidConnect.Config.ClusterCacheRedis.ServerName.ValueString()
 				} else {
-					serverName = nil
+					serverName1 = nil
 				}
-				ssl := new(bool)
+				ssl1 := new(bool)
 				if !r.OpenidConnect.Config.ClusterCacheRedis.Ssl.IsUnknown() && !r.OpenidConnect.Config.ClusterCacheRedis.Ssl.IsNull() {
-					*ssl = r.OpenidConnect.Config.ClusterCacheRedis.Ssl.ValueBool()
+					*ssl1 = r.OpenidConnect.Config.ClusterCacheRedis.Ssl.ValueBool()
 				} else {
-					ssl = nil
+					ssl1 = nil
 				}
-				sslVerify := new(bool)
+				sslVerify1 := new(bool)
 				if !r.OpenidConnect.Config.ClusterCacheRedis.SslVerify.IsUnknown() && !r.OpenidConnect.Config.ClusterCacheRedis.SslVerify.IsNull() {
-					*sslVerify = r.OpenidConnect.Config.ClusterCacheRedis.SslVerify.ValueBool()
+					*sslVerify1 = r.OpenidConnect.Config.ClusterCacheRedis.SslVerify.ValueBool()
 				} else {
-					sslVerify = nil
+					sslVerify1 = nil
 				}
-				username := new(string)
+				username1 := new(string)
 				if !r.OpenidConnect.Config.ClusterCacheRedis.Username.IsUnknown() && !r.OpenidConnect.Config.ClusterCacheRedis.Username.IsNull() {
-					*username = r.OpenidConnect.Config.ClusterCacheRedis.Username.ValueString()
+					*username1 = r.OpenidConnect.Config.ClusterCacheRedis.Username.ValueString()
 				} else {
-					username = nil
+					username1 = nil
 				}
 				clusterCacheRedis = &shared.ClusterCacheRedis{
-					CloudAuthentication:    cloudAuthentication,
-					ClusterMaxRedirections: clusterMaxRedirections,
-					ClusterNodes:           clusterNodes,
-					ConnectTimeout:         connectTimeout,
-					ConnectionIsProxied:    connectionIsProxied,
-					Database:               database,
-					Host:                   host,
-					KeepaliveBacklog:       keepaliveBacklog,
-					KeepalivePoolSize:      keepalivePoolSize,
-					Password:               password,
-					Port:                   port1,
-					ReadTimeout:            readTimeout,
-					SendTimeout:            sendTimeout,
-					SentinelMaster:         sentinelMaster,
-					SentinelNodes:          sentinelNodes,
-					SentinelPassword:       sentinelPassword,
-					SentinelRole:           sentinelRole,
-					SentinelUsername:       sentinelUsername,
-					ServerName:             serverName,
-					Ssl:                    ssl,
-					SslVerify:              sslVerify,
-					Username:               username,
+					CloudAuthentication:    cloudAuthentication1,
+					ClusterMaxRedirections: clusterMaxRedirections1,
+					ClusterNodes:           clusterNodes1,
+					ConnectTimeout:         connectTimeout1,
+					ConnectionIsProxied:    connectionIsProxied1,
+					Database:               database1,
+					Host:                   host2,
+					KeepaliveBacklog:       keepaliveBacklog1,
+					KeepalivePoolSize:      keepalivePoolSize1,
+					Password:               password1,
+					Port:                   port4,
+					ReadTimeout:            readTimeout1,
+					SendTimeout:            sendTimeout1,
+					SentinelMaster:         sentinelMaster1,
+					SentinelNodes:          sentinelNodes1,
+					SentinelPassword:       sentinelPassword1,
+					SentinelRole:           sentinelRole1,
+					SentinelUsername:       sentinelUsername1,
+					ServerName:             serverName1,
+					Ssl:                    ssl1,
+					SslVerify:              sslVerify1,
+					Username:               username1,
 				}
 			}
 			clusterCacheStrategy := new(shared.ClusterCacheStrategy)
@@ -5891,17 +6617,62 @@ func (r *AIGatewayAuthStrategyResourceModel) ToSharedUpdateAIGatewayAuthStrategy
 			}
 			var principals1 *shared.AIGatewayAuthStrategyOpenIDConnectPrincipals
 			if r.OpenidConnect.Config.Principals != nil {
+				var actors *shared.Actors
+				if r.OpenidConnect.Config.Principals.Actors != nil {
+					enabled1 := new(bool)
+					if !r.OpenidConnect.Config.Principals.Actors.Enabled.IsUnknown() && !r.OpenidConnect.Config.Principals.Actors.Enabled.IsNull() {
+						*enabled1 = r.OpenidConnect.Config.Principals.Actors.Enabled.ValueBool()
+					} else {
+						enabled1 = nil
+					}
+					principalBy := new(string)
+					if !r.OpenidConnect.Config.Principals.Actors.PrincipalBy.IsUnknown() && !r.OpenidConnect.Config.Principals.Actors.PrincipalBy.IsNull() {
+						*principalBy = r.OpenidConnect.Config.Principals.Actors.PrincipalBy.ValueString()
+					} else {
+						principalBy = nil
+					}
+					var sources []shared.AIGatewayAuthStrategyOpenIDConnectSources
+					if r.OpenidConnect.Config.Principals.Actors.Sources != nil {
+						sources = make([]shared.AIGatewayAuthStrategyOpenIDConnectSources, 0, len(r.OpenidConnect.Config.Principals.Actors.Sources))
+						for sourcesIndex := range r.OpenidConnect.Config.Principals.Actors.Sources {
+							var claim []string
+							if r.OpenidConnect.Config.Principals.Actors.Sources[sourcesIndex].Claim != nil {
+								claim = make([]string, 0, len(r.OpenidConnect.Config.Principals.Actors.Sources[sourcesIndex].Claim))
+								for claimIndex := range r.OpenidConnect.Config.Principals.Actors.Sources[sourcesIndex].Claim {
+									claim = append(claim, r.OpenidConnect.Config.Principals.Actors.Sources[sourcesIndex].Claim[claimIndex].ValueString())
+								}
+							}
+							maxDepth := new(int64)
+							if !r.OpenidConnect.Config.Principals.Actors.Sources[sourcesIndex].MaxDepth.IsUnknown() && !r.OpenidConnect.Config.Principals.Actors.Sources[sourcesIndex].MaxDepth.IsNull() {
+								*maxDepth = r.OpenidConnect.Config.Principals.Actors.Sources[sourcesIndex].MaxDepth.ValueInt64()
+							} else {
+								maxDepth = nil
+							}
+							typeVar := shared.AIGatewayAuthStrategyOpenIDConnectType(r.OpenidConnect.Config.Principals.Actors.Sources[sourcesIndex].Type.ValueString())
+							sources = append(sources, shared.AIGatewayAuthStrategyOpenIDConnectSources{
+								Claim:    claim,
+								MaxDepth: maxDepth,
+								Type:     typeVar,
+							})
+						}
+					}
+					actors = &shared.Actors{
+						Enabled:     enabled1,
+						PrincipalBy: principalBy,
+						Sources:     sources,
+					}
+				}
 				directory1 := new(string)
 				if !r.OpenidConnect.Config.Principals.Directory.IsUnknown() && !r.OpenidConnect.Config.Principals.Directory.IsNull() {
 					*directory1 = r.OpenidConnect.Config.Principals.Directory.ValueString()
 				} else {
 					directory1 = nil
 				}
-				enabled1 := new(bool)
+				enabled2 := new(bool)
 				if !r.OpenidConnect.Config.Principals.Enabled.IsUnknown() && !r.OpenidConnect.Config.Principals.Enabled.IsNull() {
-					*enabled1 = r.OpenidConnect.Config.Principals.Enabled.ValueBool()
+					*enabled2 = r.OpenidConnect.Config.Principals.Enabled.ValueBool()
 				} else {
-					enabled1 = nil
+					enabled2 = nil
 				}
 				errorOnMiss1 := new(bool)
 				if !r.OpenidConnect.Config.Principals.ErrorOnMiss.IsUnknown() && !r.OpenidConnect.Config.Principals.ErrorOnMiss.IsNull() {
@@ -5941,11 +6712,11 @@ func (r *AIGatewayAuthStrategyResourceModel) ToSharedUpdateAIGatewayAuthStrategy
 				} else {
 					matchConsumerGroups = nil
 				}
-				principalBy := new(string)
+				principalBy1 := new(string)
 				if !r.OpenidConnect.Config.Principals.PrincipalBy.IsUnknown() && !r.OpenidConnect.Config.Principals.PrincipalBy.IsNull() {
-					*principalBy = r.OpenidConnect.Config.Principals.PrincipalBy.ValueString()
+					*principalBy1 = r.OpenidConnect.Config.Principals.PrincipalBy.ValueString()
 				} else {
-					principalBy = nil
+					principalBy1 = nil
 				}
 				var principalClaim []string
 				if r.OpenidConnect.Config.Principals.PrincipalClaim != nil {
@@ -5955,14 +6726,27 @@ func (r *AIGatewayAuthStrategyResourceModel) ToSharedUpdateAIGatewayAuthStrategy
 					}
 				}
 				principals1 = &shared.AIGatewayAuthStrategyOpenIDConnectPrincipals{
+					Actors:              actors,
 					Directory:           directory1,
-					Enabled:             enabled1,
+					Enabled:             enabled2,
 					ErrorOnMiss:         errorOnMiss1,
 					Jit:                 jit,
 					MatchConsumer:       matchConsumer,
 					MatchConsumerGroups: matchConsumerGroups,
-					PrincipalBy:         principalBy,
+					PrincipalBy:         principalBy1,
 					PrincipalClaim:      principalClaim,
+				}
+			}
+			var principalsCache1 *shared.AIGatewayAuthStrategyOpenIDConnectPrincipalsCache
+			if r.OpenidConnect.Config.PrincipalsCache != nil {
+				pepper1 := new(string)
+				if !r.OpenidConnect.Config.PrincipalsCache.Pepper.IsUnknown() && !r.OpenidConnect.Config.PrincipalsCache.Pepper.IsNull() {
+					*pepper1 = r.OpenidConnect.Config.PrincipalsCache.Pepper.ValueString()
+				} else {
+					pepper1 = nil
+				}
+				principalsCache1 = &shared.AIGatewayAuthStrategyOpenIDConnectPrincipalsCache{
+					Pepper: pepper1,
 				}
 			}
 			proofOfPossessionAuthMethodsValidation := new(bool)
@@ -6031,172 +6815,172 @@ func (r *AIGatewayAuthStrategyResourceModel) ToSharedUpdateAIGatewayAuthStrategy
 					redirectURI = append(redirectURI, r.OpenidConnect.Config.RedirectURI[redirectURIIndex].ValueString())
 				}
 			}
-			var redis *shared.Redis
+			var redis1 *shared.Redis
 			if r.OpenidConnect.Config.Redis != nil {
-				var cloudAuthentication1 *shared.AIGatewayAuthStrategyOpenIDConnectCloudAuthentication
+				var cloudAuthentication2 *shared.AIGatewayAuthStrategyOpenIDConnectCloudAuthentication
 				if r.OpenidConnect.Config.Redis.CloudAuthentication != nil {
-					authProvider1 := new(shared.AIGatewayAuthStrategyOpenIDConnectAuthProvider)
+					authProvider2 := new(shared.AIGatewayAuthStrategyOpenIDConnectAuthProvider)
 					if !r.OpenidConnect.Config.Redis.CloudAuthentication.AuthProvider.IsUnknown() && !r.OpenidConnect.Config.Redis.CloudAuthentication.AuthProvider.IsNull() {
-						*authProvider1 = shared.AIGatewayAuthStrategyOpenIDConnectAuthProvider(r.OpenidConnect.Config.Redis.CloudAuthentication.AuthProvider.ValueString())
+						*authProvider2 = shared.AIGatewayAuthStrategyOpenIDConnectAuthProvider(r.OpenidConnect.Config.Redis.CloudAuthentication.AuthProvider.ValueString())
 					} else {
-						authProvider1 = nil
+						authProvider2 = nil
 					}
-					awsAccessKeyId1 := new(string)
+					awsAccessKeyId2 := new(string)
 					if !r.OpenidConnect.Config.Redis.CloudAuthentication.AwsAccessKeyID.IsUnknown() && !r.OpenidConnect.Config.Redis.CloudAuthentication.AwsAccessKeyID.IsNull() {
-						*awsAccessKeyId1 = r.OpenidConnect.Config.Redis.CloudAuthentication.AwsAccessKeyID.ValueString()
+						*awsAccessKeyId2 = r.OpenidConnect.Config.Redis.CloudAuthentication.AwsAccessKeyID.ValueString()
 					} else {
-						awsAccessKeyId1 = nil
+						awsAccessKeyId2 = nil
 					}
-					awsAssumeRoleArn1 := new(string)
+					awsAssumeRoleArn2 := new(string)
 					if !r.OpenidConnect.Config.Redis.CloudAuthentication.AwsAssumeRoleArn.IsUnknown() && !r.OpenidConnect.Config.Redis.CloudAuthentication.AwsAssumeRoleArn.IsNull() {
-						*awsAssumeRoleArn1 = r.OpenidConnect.Config.Redis.CloudAuthentication.AwsAssumeRoleArn.ValueString()
+						*awsAssumeRoleArn2 = r.OpenidConnect.Config.Redis.CloudAuthentication.AwsAssumeRoleArn.ValueString()
 					} else {
-						awsAssumeRoleArn1 = nil
+						awsAssumeRoleArn2 = nil
 					}
-					awsCacheName1 := new(string)
+					awsCacheName2 := new(string)
 					if !r.OpenidConnect.Config.Redis.CloudAuthentication.AwsCacheName.IsUnknown() && !r.OpenidConnect.Config.Redis.CloudAuthentication.AwsCacheName.IsNull() {
-						*awsCacheName1 = r.OpenidConnect.Config.Redis.CloudAuthentication.AwsCacheName.ValueString()
+						*awsCacheName2 = r.OpenidConnect.Config.Redis.CloudAuthentication.AwsCacheName.ValueString()
 					} else {
-						awsCacheName1 = nil
+						awsCacheName2 = nil
 					}
-					awsIsServerless1 := new(bool)
+					awsIsServerless2 := new(bool)
 					if !r.OpenidConnect.Config.Redis.CloudAuthentication.AwsIsServerless.IsUnknown() && !r.OpenidConnect.Config.Redis.CloudAuthentication.AwsIsServerless.IsNull() {
-						*awsIsServerless1 = r.OpenidConnect.Config.Redis.CloudAuthentication.AwsIsServerless.ValueBool()
+						*awsIsServerless2 = r.OpenidConnect.Config.Redis.CloudAuthentication.AwsIsServerless.ValueBool()
 					} else {
-						awsIsServerless1 = nil
+						awsIsServerless2 = nil
 					}
-					awsRegion1 := new(string)
+					awsRegion2 := new(string)
 					if !r.OpenidConnect.Config.Redis.CloudAuthentication.AwsRegion.IsUnknown() && !r.OpenidConnect.Config.Redis.CloudAuthentication.AwsRegion.IsNull() {
-						*awsRegion1 = r.OpenidConnect.Config.Redis.CloudAuthentication.AwsRegion.ValueString()
+						*awsRegion2 = r.OpenidConnect.Config.Redis.CloudAuthentication.AwsRegion.ValueString()
 					} else {
-						awsRegion1 = nil
+						awsRegion2 = nil
 					}
-					awsRoleSessionName1 := new(string)
+					awsRoleSessionName2 := new(string)
 					if !r.OpenidConnect.Config.Redis.CloudAuthentication.AwsRoleSessionName.IsUnknown() && !r.OpenidConnect.Config.Redis.CloudAuthentication.AwsRoleSessionName.IsNull() {
-						*awsRoleSessionName1 = r.OpenidConnect.Config.Redis.CloudAuthentication.AwsRoleSessionName.ValueString()
+						*awsRoleSessionName2 = r.OpenidConnect.Config.Redis.CloudAuthentication.AwsRoleSessionName.ValueString()
 					} else {
-						awsRoleSessionName1 = nil
+						awsRoleSessionName2 = nil
 					}
-					awsSecretAccessKey1 := new(string)
+					awsSecretAccessKey2 := new(string)
 					if !r.OpenidConnect.Config.Redis.CloudAuthentication.AwsSecretAccessKey.IsUnknown() && !r.OpenidConnect.Config.Redis.CloudAuthentication.AwsSecretAccessKey.IsNull() {
-						*awsSecretAccessKey1 = r.OpenidConnect.Config.Redis.CloudAuthentication.AwsSecretAccessKey.ValueString()
+						*awsSecretAccessKey2 = r.OpenidConnect.Config.Redis.CloudAuthentication.AwsSecretAccessKey.ValueString()
 					} else {
-						awsSecretAccessKey1 = nil
+						awsSecretAccessKey2 = nil
 					}
-					azureClientId1 := new(string)
+					azureClientId2 := new(string)
 					if !r.OpenidConnect.Config.Redis.CloudAuthentication.AzureClientID.IsUnknown() && !r.OpenidConnect.Config.Redis.CloudAuthentication.AzureClientID.IsNull() {
-						*azureClientId1 = r.OpenidConnect.Config.Redis.CloudAuthentication.AzureClientID.ValueString()
+						*azureClientId2 = r.OpenidConnect.Config.Redis.CloudAuthentication.AzureClientID.ValueString()
 					} else {
-						azureClientId1 = nil
+						azureClientId2 = nil
 					}
-					azureClientSecret1 := new(string)
+					azureClientSecret2 := new(string)
 					if !r.OpenidConnect.Config.Redis.CloudAuthentication.AzureClientSecret.IsUnknown() && !r.OpenidConnect.Config.Redis.CloudAuthentication.AzureClientSecret.IsNull() {
-						*azureClientSecret1 = r.OpenidConnect.Config.Redis.CloudAuthentication.AzureClientSecret.ValueString()
+						*azureClientSecret2 = r.OpenidConnect.Config.Redis.CloudAuthentication.AzureClientSecret.ValueString()
 					} else {
-						azureClientSecret1 = nil
+						azureClientSecret2 = nil
 					}
-					azureTenantId1 := new(string)
+					azureTenantId2 := new(string)
 					if !r.OpenidConnect.Config.Redis.CloudAuthentication.AzureTenantID.IsUnknown() && !r.OpenidConnect.Config.Redis.CloudAuthentication.AzureTenantID.IsNull() {
-						*azureTenantId1 = r.OpenidConnect.Config.Redis.CloudAuthentication.AzureTenantID.ValueString()
+						*azureTenantId2 = r.OpenidConnect.Config.Redis.CloudAuthentication.AzureTenantID.ValueString()
 					} else {
-						azureTenantId1 = nil
+						azureTenantId2 = nil
 					}
-					gcpServiceAccountJson1 := new(string)
+					gcpServiceAccountJson2 := new(string)
 					if !r.OpenidConnect.Config.Redis.CloudAuthentication.GcpServiceAccountJSON.IsUnknown() && !r.OpenidConnect.Config.Redis.CloudAuthentication.GcpServiceAccountJSON.IsNull() {
-						*gcpServiceAccountJson1 = r.OpenidConnect.Config.Redis.CloudAuthentication.GcpServiceAccountJSON.ValueString()
+						*gcpServiceAccountJson2 = r.OpenidConnect.Config.Redis.CloudAuthentication.GcpServiceAccountJSON.ValueString()
 					} else {
-						gcpServiceAccountJson1 = nil
+						gcpServiceAccountJson2 = nil
 					}
-					cloudAuthentication1 = &shared.AIGatewayAuthStrategyOpenIDConnectCloudAuthentication{
-						AuthProvider:          authProvider1,
-						AwsAccessKeyID:        awsAccessKeyId1,
-						AwsAssumeRoleArn:      awsAssumeRoleArn1,
-						AwsCacheName:          awsCacheName1,
-						AwsIsServerless:       awsIsServerless1,
-						AwsRegion:             awsRegion1,
-						AwsRoleSessionName:    awsRoleSessionName1,
-						AwsSecretAccessKey:    awsSecretAccessKey1,
-						AzureClientID:         azureClientId1,
-						AzureClientSecret:     azureClientSecret1,
-						AzureTenantID:         azureTenantId1,
-						GcpServiceAccountJSON: gcpServiceAccountJson1,
+					cloudAuthentication2 = &shared.AIGatewayAuthStrategyOpenIDConnectCloudAuthentication{
+						AuthProvider:          authProvider2,
+						AwsAccessKeyID:        awsAccessKeyId2,
+						AwsAssumeRoleArn:      awsAssumeRoleArn2,
+						AwsCacheName:          awsCacheName2,
+						AwsIsServerless:       awsIsServerless2,
+						AwsRegion:             awsRegion2,
+						AwsRoleSessionName:    awsRoleSessionName2,
+						AwsSecretAccessKey:    awsSecretAccessKey2,
+						AzureClientID:         azureClientId2,
+						AzureClientSecret:     azureClientSecret2,
+						AzureTenantID:         azureTenantId2,
+						GcpServiceAccountJSON: gcpServiceAccountJson2,
 					}
 				}
-				clusterMaxRedirections1 := new(int64)
+				clusterMaxRedirections2 := new(int64)
 				if !r.OpenidConnect.Config.Redis.ClusterMaxRedirections.IsUnknown() && !r.OpenidConnect.Config.Redis.ClusterMaxRedirections.IsNull() {
-					*clusterMaxRedirections1 = r.OpenidConnect.Config.Redis.ClusterMaxRedirections.ValueInt64()
+					*clusterMaxRedirections2 = r.OpenidConnect.Config.Redis.ClusterMaxRedirections.ValueInt64()
 				} else {
-					clusterMaxRedirections1 = nil
+					clusterMaxRedirections2 = nil
 				}
-				var clusterNodes1 []shared.AIGatewayAuthStrategyOpenIDConnectClusterNodes
+				var clusterNodes2 []shared.AIGatewayAuthStrategyOpenIDConnectClusterNodes
 				if r.OpenidConnect.Config.Redis.ClusterNodes != nil {
-					clusterNodes1 = make([]shared.AIGatewayAuthStrategyOpenIDConnectClusterNodes, 0, len(r.OpenidConnect.Config.Redis.ClusterNodes))
-					for clusterNodesIndex1 := range r.OpenidConnect.Config.Redis.ClusterNodes {
-						ip1 := new(string)
-						if !r.OpenidConnect.Config.Redis.ClusterNodes[clusterNodesIndex1].IP.IsUnknown() && !r.OpenidConnect.Config.Redis.ClusterNodes[clusterNodesIndex1].IP.IsNull() {
-							*ip1 = r.OpenidConnect.Config.Redis.ClusterNodes[clusterNodesIndex1].IP.ValueString()
+					clusterNodes2 = make([]shared.AIGatewayAuthStrategyOpenIDConnectClusterNodes, 0, len(r.OpenidConnect.Config.Redis.ClusterNodes))
+					for clusterNodesIndex2 := range r.OpenidConnect.Config.Redis.ClusterNodes {
+						ip2 := new(string)
+						if !r.OpenidConnect.Config.Redis.ClusterNodes[clusterNodesIndex2].IP.IsUnknown() && !r.OpenidConnect.Config.Redis.ClusterNodes[clusterNodesIndex2].IP.IsNull() {
+							*ip2 = r.OpenidConnect.Config.Redis.ClusterNodes[clusterNodesIndex2].IP.ValueString()
 						} else {
-							ip1 = nil
+							ip2 = nil
 						}
-						port3 := new(int64)
-						if !r.OpenidConnect.Config.Redis.ClusterNodes[clusterNodesIndex1].Port.IsUnknown() && !r.OpenidConnect.Config.Redis.ClusterNodes[clusterNodesIndex1].Port.IsNull() {
-							*port3 = r.OpenidConnect.Config.Redis.ClusterNodes[clusterNodesIndex1].Port.ValueInt64()
+						port6 := new(int64)
+						if !r.OpenidConnect.Config.Redis.ClusterNodes[clusterNodesIndex2].Port.IsUnknown() && !r.OpenidConnect.Config.Redis.ClusterNodes[clusterNodesIndex2].Port.IsNull() {
+							*port6 = r.OpenidConnect.Config.Redis.ClusterNodes[clusterNodesIndex2].Port.ValueInt64()
 						} else {
-							port3 = nil
+							port6 = nil
 						}
-						clusterNodes1 = append(clusterNodes1, shared.AIGatewayAuthStrategyOpenIDConnectClusterNodes{
-							IP:   ip1,
-							Port: port3,
+						clusterNodes2 = append(clusterNodes2, shared.AIGatewayAuthStrategyOpenIDConnectClusterNodes{
+							IP:   ip2,
+							Port: port6,
 						})
 					}
 				}
-				connectTimeout1 := new(int64)
+				connectTimeout2 := new(int64)
 				if !r.OpenidConnect.Config.Redis.ConnectTimeout.IsUnknown() && !r.OpenidConnect.Config.Redis.ConnectTimeout.IsNull() {
-					*connectTimeout1 = r.OpenidConnect.Config.Redis.ConnectTimeout.ValueInt64()
+					*connectTimeout2 = r.OpenidConnect.Config.Redis.ConnectTimeout.ValueInt64()
 				} else {
-					connectTimeout1 = nil
+					connectTimeout2 = nil
 				}
-				connectionIsProxied1 := new(bool)
+				connectionIsProxied2 := new(bool)
 				if !r.OpenidConnect.Config.Redis.ConnectionIsProxied.IsUnknown() && !r.OpenidConnect.Config.Redis.ConnectionIsProxied.IsNull() {
-					*connectionIsProxied1 = r.OpenidConnect.Config.Redis.ConnectionIsProxied.ValueBool()
+					*connectionIsProxied2 = r.OpenidConnect.Config.Redis.ConnectionIsProxied.ValueBool()
 				} else {
-					connectionIsProxied1 = nil
+					connectionIsProxied2 = nil
 				}
-				database1 := new(int64)
+				database2 := new(int64)
 				if !r.OpenidConnect.Config.Redis.Database.IsUnknown() && !r.OpenidConnect.Config.Redis.Database.IsNull() {
-					*database1 = r.OpenidConnect.Config.Redis.Database.ValueInt64()
+					*database2 = r.OpenidConnect.Config.Redis.Database.ValueInt64()
 				} else {
-					database1 = nil
+					database2 = nil
 				}
-				host2 := new(string)
+				host4 := new(string)
 				if !r.OpenidConnect.Config.Redis.Host.IsUnknown() && !r.OpenidConnect.Config.Redis.Host.IsNull() {
-					*host2 = r.OpenidConnect.Config.Redis.Host.ValueString()
+					*host4 = r.OpenidConnect.Config.Redis.Host.ValueString()
 				} else {
-					host2 = nil
+					host4 = nil
 				}
-				keepaliveBacklog1 := new(int64)
+				keepaliveBacklog2 := new(int64)
 				if !r.OpenidConnect.Config.Redis.KeepaliveBacklog.IsUnknown() && !r.OpenidConnect.Config.Redis.KeepaliveBacklog.IsNull() {
-					*keepaliveBacklog1 = r.OpenidConnect.Config.Redis.KeepaliveBacklog.ValueInt64()
+					*keepaliveBacklog2 = r.OpenidConnect.Config.Redis.KeepaliveBacklog.ValueInt64()
 				} else {
-					keepaliveBacklog1 = nil
+					keepaliveBacklog2 = nil
 				}
-				keepalivePoolSize1 := new(int64)
+				keepalivePoolSize2 := new(int64)
 				if !r.OpenidConnect.Config.Redis.KeepalivePoolSize.IsUnknown() && !r.OpenidConnect.Config.Redis.KeepalivePoolSize.IsNull() {
-					*keepalivePoolSize1 = r.OpenidConnect.Config.Redis.KeepalivePoolSize.ValueInt64()
+					*keepalivePoolSize2 = r.OpenidConnect.Config.Redis.KeepalivePoolSize.ValueInt64()
 				} else {
-					keepalivePoolSize1 = nil
+					keepalivePoolSize2 = nil
 				}
-				password1 := new(string)
+				password2 := new(string)
 				if !r.OpenidConnect.Config.Redis.Password.IsUnknown() && !r.OpenidConnect.Config.Redis.Password.IsNull() {
-					*password1 = r.OpenidConnect.Config.Redis.Password.ValueString()
+					*password2 = r.OpenidConnect.Config.Redis.Password.ValueString()
 				} else {
-					password1 = nil
+					password2 = nil
 				}
-				port4 := new(string)
+				port7 := new(string)
 				if !r.OpenidConnect.Config.Redis.Port.IsUnknown() && !r.OpenidConnect.Config.Redis.Port.IsNull() {
-					*port4 = r.OpenidConnect.Config.Redis.Port.ValueString()
+					*port7 = r.OpenidConnect.Config.Redis.Port.ValueString()
 				} else {
-					port4 = nil
+					port7 = nil
 				}
 				prefix := new(string)
 				if !r.OpenidConnect.Config.Redis.Prefix.IsUnknown() && !r.OpenidConnect.Config.Redis.Prefix.IsNull() {
@@ -6204,69 +6988,69 @@ func (r *AIGatewayAuthStrategyResourceModel) ToSharedUpdateAIGatewayAuthStrategy
 				} else {
 					prefix = nil
 				}
-				readTimeout1 := new(int64)
+				readTimeout2 := new(int64)
 				if !r.OpenidConnect.Config.Redis.ReadTimeout.IsUnknown() && !r.OpenidConnect.Config.Redis.ReadTimeout.IsNull() {
-					*readTimeout1 = r.OpenidConnect.Config.Redis.ReadTimeout.ValueInt64()
+					*readTimeout2 = r.OpenidConnect.Config.Redis.ReadTimeout.ValueInt64()
 				} else {
-					readTimeout1 = nil
+					readTimeout2 = nil
 				}
-				sendTimeout1 := new(int64)
+				sendTimeout2 := new(int64)
 				if !r.OpenidConnect.Config.Redis.SendTimeout.IsUnknown() && !r.OpenidConnect.Config.Redis.SendTimeout.IsNull() {
-					*sendTimeout1 = r.OpenidConnect.Config.Redis.SendTimeout.ValueInt64()
+					*sendTimeout2 = r.OpenidConnect.Config.Redis.SendTimeout.ValueInt64()
 				} else {
-					sendTimeout1 = nil
+					sendTimeout2 = nil
 				}
-				sentinelMaster1 := new(string)
+				sentinelMaster2 := new(string)
 				if !r.OpenidConnect.Config.Redis.SentinelMaster.IsUnknown() && !r.OpenidConnect.Config.Redis.SentinelMaster.IsNull() {
-					*sentinelMaster1 = r.OpenidConnect.Config.Redis.SentinelMaster.ValueString()
+					*sentinelMaster2 = r.OpenidConnect.Config.Redis.SentinelMaster.ValueString()
 				} else {
-					sentinelMaster1 = nil
+					sentinelMaster2 = nil
 				}
-				var sentinelNodes1 []shared.AIGatewayAuthStrategyOpenIDConnectSentinelNodes
+				var sentinelNodes2 []shared.AIGatewayAuthStrategyOpenIDConnectSentinelNodes
 				if r.OpenidConnect.Config.Redis.SentinelNodes != nil {
-					sentinelNodes1 = make([]shared.AIGatewayAuthStrategyOpenIDConnectSentinelNodes, 0, len(r.OpenidConnect.Config.Redis.SentinelNodes))
-					for sentinelNodesIndex1 := range r.OpenidConnect.Config.Redis.SentinelNodes {
-						host3 := new(string)
-						if !r.OpenidConnect.Config.Redis.SentinelNodes[sentinelNodesIndex1].Host.IsUnknown() && !r.OpenidConnect.Config.Redis.SentinelNodes[sentinelNodesIndex1].Host.IsNull() {
-							*host3 = r.OpenidConnect.Config.Redis.SentinelNodes[sentinelNodesIndex1].Host.ValueString()
+					sentinelNodes2 = make([]shared.AIGatewayAuthStrategyOpenIDConnectSentinelNodes, 0, len(r.OpenidConnect.Config.Redis.SentinelNodes))
+					for sentinelNodesIndex2 := range r.OpenidConnect.Config.Redis.SentinelNodes {
+						host5 := new(string)
+						if !r.OpenidConnect.Config.Redis.SentinelNodes[sentinelNodesIndex2].Host.IsUnknown() && !r.OpenidConnect.Config.Redis.SentinelNodes[sentinelNodesIndex2].Host.IsNull() {
+							*host5 = r.OpenidConnect.Config.Redis.SentinelNodes[sentinelNodesIndex2].Host.ValueString()
 						} else {
-							host3 = nil
+							host5 = nil
 						}
-						port5 := new(int64)
-						if !r.OpenidConnect.Config.Redis.SentinelNodes[sentinelNodesIndex1].Port.IsUnknown() && !r.OpenidConnect.Config.Redis.SentinelNodes[sentinelNodesIndex1].Port.IsNull() {
-							*port5 = r.OpenidConnect.Config.Redis.SentinelNodes[sentinelNodesIndex1].Port.ValueInt64()
+						port8 := new(int64)
+						if !r.OpenidConnect.Config.Redis.SentinelNodes[sentinelNodesIndex2].Port.IsUnknown() && !r.OpenidConnect.Config.Redis.SentinelNodes[sentinelNodesIndex2].Port.IsNull() {
+							*port8 = r.OpenidConnect.Config.Redis.SentinelNodes[sentinelNodesIndex2].Port.ValueInt64()
 						} else {
-							port5 = nil
+							port8 = nil
 						}
-						sentinelNodes1 = append(sentinelNodes1, shared.AIGatewayAuthStrategyOpenIDConnectSentinelNodes{
-							Host: host3,
-							Port: port5,
+						sentinelNodes2 = append(sentinelNodes2, shared.AIGatewayAuthStrategyOpenIDConnectSentinelNodes{
+							Host: host5,
+							Port: port8,
 						})
 					}
 				}
-				sentinelPassword1 := new(string)
+				sentinelPassword2 := new(string)
 				if !r.OpenidConnect.Config.Redis.SentinelPassword.IsUnknown() && !r.OpenidConnect.Config.Redis.SentinelPassword.IsNull() {
-					*sentinelPassword1 = r.OpenidConnect.Config.Redis.SentinelPassword.ValueString()
+					*sentinelPassword2 = r.OpenidConnect.Config.Redis.SentinelPassword.ValueString()
 				} else {
-					sentinelPassword1 = nil
+					sentinelPassword2 = nil
 				}
-				sentinelRole1 := new(shared.AIGatewayAuthStrategyOpenIDConnectSentinelRole)
+				sentinelRole2 := new(shared.AIGatewayAuthStrategyOpenIDConnectSentinelRole)
 				if !r.OpenidConnect.Config.Redis.SentinelRole.IsUnknown() && !r.OpenidConnect.Config.Redis.SentinelRole.IsNull() {
-					*sentinelRole1 = shared.AIGatewayAuthStrategyOpenIDConnectSentinelRole(r.OpenidConnect.Config.Redis.SentinelRole.ValueString())
+					*sentinelRole2 = shared.AIGatewayAuthStrategyOpenIDConnectSentinelRole(r.OpenidConnect.Config.Redis.SentinelRole.ValueString())
 				} else {
-					sentinelRole1 = nil
+					sentinelRole2 = nil
 				}
-				sentinelUsername1 := new(string)
+				sentinelUsername2 := new(string)
 				if !r.OpenidConnect.Config.Redis.SentinelUsername.IsUnknown() && !r.OpenidConnect.Config.Redis.SentinelUsername.IsNull() {
-					*sentinelUsername1 = r.OpenidConnect.Config.Redis.SentinelUsername.ValueString()
+					*sentinelUsername2 = r.OpenidConnect.Config.Redis.SentinelUsername.ValueString()
 				} else {
-					sentinelUsername1 = nil
+					sentinelUsername2 = nil
 				}
-				serverName1 := new(string)
+				serverName2 := new(string)
 				if !r.OpenidConnect.Config.Redis.ServerName.IsUnknown() && !r.OpenidConnect.Config.Redis.ServerName.IsNull() {
-					*serverName1 = r.OpenidConnect.Config.Redis.ServerName.ValueString()
+					*serverName2 = r.OpenidConnect.Config.Redis.ServerName.ValueString()
 				} else {
-					serverName1 = nil
+					serverName2 = nil
 				}
 				socket := new(string)
 				if !r.OpenidConnect.Config.Redis.Socket.IsUnknown() && !r.OpenidConnect.Config.Redis.Socket.IsNull() {
@@ -6274,49 +7058,49 @@ func (r *AIGatewayAuthStrategyResourceModel) ToSharedUpdateAIGatewayAuthStrategy
 				} else {
 					socket = nil
 				}
-				ssl1 := new(bool)
+				ssl2 := new(bool)
 				if !r.OpenidConnect.Config.Redis.Ssl.IsUnknown() && !r.OpenidConnect.Config.Redis.Ssl.IsNull() {
-					*ssl1 = r.OpenidConnect.Config.Redis.Ssl.ValueBool()
+					*ssl2 = r.OpenidConnect.Config.Redis.Ssl.ValueBool()
 				} else {
-					ssl1 = nil
+					ssl2 = nil
 				}
-				sslVerify1 := new(bool)
+				sslVerify2 := new(bool)
 				if !r.OpenidConnect.Config.Redis.SslVerify.IsUnknown() && !r.OpenidConnect.Config.Redis.SslVerify.IsNull() {
-					*sslVerify1 = r.OpenidConnect.Config.Redis.SslVerify.ValueBool()
+					*sslVerify2 = r.OpenidConnect.Config.Redis.SslVerify.ValueBool()
 				} else {
-					sslVerify1 = nil
+					sslVerify2 = nil
 				}
-				username1 := new(string)
+				username2 := new(string)
 				if !r.OpenidConnect.Config.Redis.Username.IsUnknown() && !r.OpenidConnect.Config.Redis.Username.IsNull() {
-					*username1 = r.OpenidConnect.Config.Redis.Username.ValueString()
+					*username2 = r.OpenidConnect.Config.Redis.Username.ValueString()
 				} else {
-					username1 = nil
+					username2 = nil
 				}
-				redis = &shared.Redis{
-					CloudAuthentication:    cloudAuthentication1,
-					ClusterMaxRedirections: clusterMaxRedirections1,
-					ClusterNodes:           clusterNodes1,
-					ConnectTimeout:         connectTimeout1,
-					ConnectionIsProxied:    connectionIsProxied1,
-					Database:               database1,
-					Host:                   host2,
-					KeepaliveBacklog:       keepaliveBacklog1,
-					KeepalivePoolSize:      keepalivePoolSize1,
-					Password:               password1,
-					Port:                   port4,
+				redis1 = &shared.Redis{
+					CloudAuthentication:    cloudAuthentication2,
+					ClusterMaxRedirections: clusterMaxRedirections2,
+					ClusterNodes:           clusterNodes2,
+					ConnectTimeout:         connectTimeout2,
+					ConnectionIsProxied:    connectionIsProxied2,
+					Database:               database2,
+					Host:                   host4,
+					KeepaliveBacklog:       keepaliveBacklog2,
+					KeepalivePoolSize:      keepalivePoolSize2,
+					Password:               password2,
+					Port:                   port7,
 					Prefix:                 prefix,
-					ReadTimeout:            readTimeout1,
-					SendTimeout:            sendTimeout1,
-					SentinelMaster:         sentinelMaster1,
-					SentinelNodes:          sentinelNodes1,
-					SentinelPassword:       sentinelPassword1,
-					SentinelRole:           sentinelRole1,
-					SentinelUsername:       sentinelUsername1,
-					ServerName:             serverName1,
+					ReadTimeout:            readTimeout2,
+					SendTimeout:            sendTimeout2,
+					SentinelMaster:         sentinelMaster2,
+					SentinelNodes:          sentinelNodes2,
+					SentinelPassword:       sentinelPassword2,
+					SentinelRole:           sentinelRole2,
+					SentinelUsername:       sentinelUsername2,
+					ServerName:             serverName2,
 					Socket:                 socket,
-					Ssl:                    ssl1,
-					SslVerify:              sslVerify1,
-					Username:               username1,
+					Ssl:                    ssl2,
+					SslVerify:              sslVerify2,
+					Username:               username2,
 				}
 			}
 			rediscoveryLifetime := new(float64)
@@ -6614,11 +7398,11 @@ func (r *AIGatewayAuthStrategyResourceModel) ToSharedUpdateAIGatewayAuthStrategy
 			} else {
 				sessionStoreMetadata = nil
 			}
-			sslVerify2 := new(bool)
+			sslVerify3 := new(bool)
 			if !r.OpenidConnect.Config.SslVerify.IsUnknown() && !r.OpenidConnect.Config.SslVerify.IsNull() {
-				*sslVerify2 = r.OpenidConnect.Config.SslVerify.ValueBool()
+				*sslVerify3 = r.OpenidConnect.Config.SslVerify.ValueBool()
 			} else {
-				sslVerify2 = nil
+				sslVerify3 = nil
 			}
 			timeout := new(float64)
 			if !r.OpenidConnect.Config.Timeout.IsUnknown() && !r.OpenidConnect.Config.Timeout.IsNull() {
@@ -6660,11 +7444,11 @@ func (r *AIGatewayAuthStrategyResourceModel) ToSharedUpdateAIGatewayAuthStrategy
 			if r.OpenidConnect.Config.TokenExchange != nil {
 				var cache *shared.AIGatewayAuthStrategyOpenIDConnectCache
 				if r.OpenidConnect.Config.TokenExchange.Cache != nil {
-					enabled2 := new(bool)
+					enabled3 := new(bool)
 					if !r.OpenidConnect.Config.TokenExchange.Cache.Enabled.IsUnknown() && !r.OpenidConnect.Config.TokenExchange.Cache.Enabled.IsNull() {
-						*enabled2 = r.OpenidConnect.Config.TokenExchange.Cache.Enabled.ValueBool()
+						*enabled3 = r.OpenidConnect.Config.TokenExchange.Cache.Enabled.ValueBool()
 					} else {
-						enabled2 = nil
+						enabled3 = nil
 					}
 					ttl := new(int64)
 					if !r.OpenidConnect.Config.TokenExchange.Cache.TTL.IsUnknown() && !r.OpenidConnect.Config.TokenExchange.Cache.TTL.IsNull() {
@@ -6673,7 +7457,7 @@ func (r *AIGatewayAuthStrategyResourceModel) ToSharedUpdateAIGatewayAuthStrategy
 						ttl = nil
 					}
 					cache = &shared.AIGatewayAuthStrategyOpenIDConnectCache{
-						Enabled: enabled2,
+						Enabled: enabled3,
 						TTL:     ttl,
 					}
 				}
@@ -6717,17 +7501,17 @@ func (r *AIGatewayAuthStrategyResourceModel) ToSharedUpdateAIGatewayAuthStrategy
 						} else {
 							staticToken = nil
 						}
-						typeVar := new(string)
+						typeVar1 := new(string)
 						if !r.OpenidConnect.Config.TokenExchange.Request.ActorToken.Type.IsUnknown() && !r.OpenidConnect.Config.TokenExchange.Request.ActorToken.Type.IsNull() {
-							*typeVar = r.OpenidConnect.Config.TokenExchange.Request.ActorToken.Type.ValueString()
+							*typeVar1 = r.OpenidConnect.Config.TokenExchange.Request.ActorToken.Type.ValueString()
 						} else {
-							typeVar = nil
+							typeVar1 = nil
 						}
 						actorToken = &shared.ActorToken{
 							HeaderName:  headerName,
 							Source:      source,
 							StaticToken: staticToken,
-							Type:        typeVar,
+							Type:        typeVar1,
 						}
 					}
 					var audience1 []string
@@ -7160,18 +7944,6 @@ func (r *AIGatewayAuthStrategyResourceModel) ToSharedUpdateAIGatewayAuthStrategy
 			for credentialClaimIndex := range r.OpenidConnect.Config.CredentialClaim {
 				credentialClaim = append(credentialClaim, r.OpenidConnect.Config.CredentialClaim[credentialClaimIndex].ValueString())
 			}
-			var principalsCache1 *shared.AIGatewayAuthStrategyOpenIDConnectPrincipalsCache
-			if r.OpenidConnect.Config.PrincipalsCache != nil {
-				pepper1 := new(string)
-				if !r.OpenidConnect.Config.PrincipalsCache.Pepper.IsUnknown() && !r.OpenidConnect.Config.PrincipalsCache.Pepper.IsNull() {
-					*pepper1 = r.OpenidConnect.Config.PrincipalsCache.Pepper.ValueString()
-				} else {
-					pepper1 = nil
-				}
-				principalsCache1 = &shared.AIGatewayAuthStrategyOpenIDConnectPrincipalsCache{
-					Pepper: pepper1,
-				}
-			}
 			config1 = &shared.AIGatewayAuthStrategyOpenIDConnectConfig{
 				Anonymous:                              anonymous,
 				Audience:                               audience,
@@ -7300,6 +8072,7 @@ func (r *AIGatewayAuthStrategyResourceModel) ToSharedUpdateAIGatewayAuthStrategy
 				PasswordParamType:                      passwordParamType,
 				PreserveQueryArgs:                      preserveQueryArgs,
 				Principals:                             principals1,
+				PrincipalsCache:                        principalsCache1,
 				ProofOfPossessionAuthMethodsValidation: proofOfPossessionAuthMethodsValidation,
 				ProofOfPossessionDpop:                  proofOfPossessionDpop,
 				ProofOfPossessionMtls:                  proofOfPossessionMtls,
@@ -7307,7 +8080,7 @@ func (r *AIGatewayAuthStrategyResourceModel) ToSharedUpdateAIGatewayAuthStrategy
 				PushedAuthorizationRequestEndpoint:     pushedAuthorizationRequestEndpoint,
 				PushedAuthorizationRequestEndpointAuthMethod: pushedAuthorizationRequestEndpointAuthMethod,
 				RedirectURI:                        redirectURI,
-				Redis:                              redis,
+				Redis:                              redis1,
 				RediscoveryLifetime:                rediscoveryLifetime,
 				RefreshTokenParamName:              refreshTokenParamName,
 				RefreshTokenParamType:              refreshTokenParamType,
@@ -7358,7 +8131,7 @@ func (r *AIGatewayAuthStrategyResourceModel) ToSharedUpdateAIGatewayAuthStrategy
 				SessionSecret:                      sessionSecret,
 				SessionStorage:                     sessionStorage,
 				SessionStoreMetadata:               sessionStoreMetadata,
-				SslVerify:                          sslVerify2,
+				SslVerify:                          sslVerify3,
 				Timeout:                            timeout,
 				TLSClientAuthCertID:                tlsClientAuthCertID,
 				TLSClientAuthSslVerify:             tlsClientAuthSslVerify,
@@ -7407,7 +8180,6 @@ func (r *AIGatewayAuthStrategyResourceModel) ToSharedUpdateAIGatewayAuthStrategy
 				VerifyParameters:                   verifyParameters,
 				VerifySignature:                    verifySignature1,
 				CredentialClaim:                    credentialClaim,
-				PrincipalsCache:                    principalsCache1,
 			}
 		}
 		aiGatewayAuthStrategyOpenIDConnect = &shared.AIGatewayAuthStrategyOpenIDConnect{

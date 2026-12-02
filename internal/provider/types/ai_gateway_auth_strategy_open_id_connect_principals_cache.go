@@ -6,7 +6,6 @@ import (
 	"github.com/hashicorp/terraform-plugin-framework/types"
 )
 
-type AIGatewayAuthStrategyOpenIDConnectConfigClusterNodes struct {
-	IP   types.String `tfsdk:"ip"`
-	Port types.Int64  `tfsdk:"port"`
+type AIGatewayAuthStrategyOpenIDConnectPrincipalsCache struct {
+	Pepper types.String `tfsdk:"pepper"`
 }

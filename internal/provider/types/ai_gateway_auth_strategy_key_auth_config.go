@@ -7,15 +7,16 @@ import (
 )
 
 type AIGatewayAuthStrategyKeyAuthConfig struct {
-	Anonymous       types.String     `tfsdk:"anonymous"`
-	HideCredentials types.Bool       `tfsdk:"hide_credentials"`
-	IdentityRealms  []IdentityRealms `tfsdk:"identity_realms"`
-	KeyInBody       types.Bool       `tfsdk:"key_in_body"`
-	KeyInHeader     types.Bool       `tfsdk:"key_in_header"`
-	KeyInQuery      types.Bool       `tfsdk:"key_in_query"`
-	KeyNames        []types.String   `tfsdk:"key_names"`
-	Principals      *Principals      `tfsdk:"principals"`
-	PrincipalsCache *PrincipalsCache `tfsdk:"principals_cache"`
-	Realm           types.String     `tfsdk:"realm"`
-	RunOnPreflight  types.Bool       `tfsdk:"run_on_preflight"`
+	Anonymous         types.String     `tfsdk:"anonymous"`
+	HeaderAuthSchemes []types.String   `tfsdk:"header_auth_schemes"`
+	HideCredentials   types.Bool       `tfsdk:"hide_credentials"`
+	IdentityRealms    []IdentityRealms `tfsdk:"identity_realms"`
+	KeyInBody         types.Bool       `tfsdk:"key_in_body"`
+	KeyInHeader       types.Bool       `tfsdk:"key_in_header"`
+	KeyInQuery        types.Bool       `tfsdk:"key_in_query"`
+	KeyNames          []types.String   `tfsdk:"key_names"`
+	Principals        *Principals      `tfsdk:"principals"`
+	PrincipalsCache   *PrincipalsCache `tfsdk:"principals_cache"`
+	Realm             types.String     `tfsdk:"realm"`
+	RunOnPreflight    types.Bool       `tfsdk:"run_on_preflight"`
 }

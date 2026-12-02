@@ -7,6 +7,7 @@ import (
 )
 
 type AppAuthStrategyConfigKeyAuth struct {
-	KeyNames []types.String `tfsdk:"key_names"`
-	TTL      *TTL           `tfsdk:"ttl"`
+	AllowKeyImport types.Bool     `tfsdk:"allow_key_import"`
+	KeyNames       []types.String `tfsdk:"key_names"`
+	TTL            *TTL           `tfsdk:"ttl"`
 }

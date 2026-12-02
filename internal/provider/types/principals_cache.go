@@ -7,5 +7,6 @@ import (
 )
 
 type PrincipalsCache struct {
-	Pepper types.String `tfsdk:"pepper"`
+	Pepper types.String                       `tfsdk:"pepper"`
+	Redis  *AIGatewayAuthStrategyKeyAuthRedis `tfsdk:"redis"`
 }

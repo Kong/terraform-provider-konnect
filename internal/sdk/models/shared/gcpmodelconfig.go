@@ -8,8 +8,14 @@ import (
 
 // GCPModelConfig - Configuration for a model hosted on Google Cloud Project.
 type GCPModelConfig struct {
-	// The custom API endpoint for the Gemini model.
-	APIEndpoint string `json:"api_endpoint"`
+	// The Vertex AI API endpoint (hostname) for the Gemini model.
+	// When unset, it is derived from `location_id` as `aiplatform.googleapis.com`
+	// when the location is `global`, `aiplatform.{us,eu}.rep.googleapis.com`
+	// when the location is `us` or `eu`, and `{location_id}-aiplatform.googleapis.com`
+	// otherwise.
+	// An explicitly set value always takes precedence over the derived endpoint.
+	//
+	APIEndpoint *string `default:"null" json:"api_endpoint"`
 	// The Google Cloud location ID for the model endpoint.
 	LocationID string `json:"location_id"`
 	// The Google Cloud project ID for the model endpoint.
@@ -21,15 +27,15 @@ func (g GCPModelConfig) MarshalJSON() ([]byte, error) {
 }
 
 func (g *GCPModelConfig) UnmarshalJSON(data []byte) error {
-	if err := utils.UnmarshalJSON(data, &g, "", false, []string{"api_endpoint", "location_id", "project_id"}); err != nil {
+	if err := utils.UnmarshalJSON(data, &g, "", false, []string{"location_id", "project_id"}); err != nil {
 		return err
 	}
 	return nil
 }
 
-func (g *GCPModelConfig) GetAPIEndpoint() string {
+func (g *GCPModelConfig) GetAPIEndpoint() *string {
 	if g == nil {
-		return ""
+		return nil
 	}
 	return g.APIEndpoint
 }

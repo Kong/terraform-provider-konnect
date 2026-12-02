@@ -16,6 +16,7 @@ IdentityGroup Resource
 resource "konnect_identity_group" "my_identitygroup" {
   description  = "...my_description..."
   directory_id = "307cd9e3-ea12-451b-8bb2-b6c398132110"
+  kind         = "team"
   labels = {
     key = "value"
   }
@@ -39,6 +40,10 @@ resource "konnect_identity_group" "my_identitygroup" {
 ### Optional
 
 - `description` (String) Optional description providing additional context about the group's purpose.
+- `kind` (String) Kind of the group. When both `kind` and the deprecated `type` are omitted, the group is a `group`.
+Immutable after creation. `team` is not accepted: teams come from the organization import.
+`kind` and the deprecated `type` may both be supplied only if they are identical; otherwise the request is rejected with a 400.
+possible known values include one of ["group", "team"]
 - `labels` (Map of String) Labels store metadata of an entity that can be used for filtering an entity list or for searching across entity types. 
 
 Keys must be of length 1-63 characters, and cannot start with "kong", "konnect", "mesh", "kic", or "_".
@@ -48,7 +53,7 @@ Keys must be 1–63 characters long, start and end with an alphanumeric characte
 Values must be 1–127 characters long and must not be empty.
 Keys and values must not contain spaces or control characters.
 - `metadata` (String) A map of metadata key-value pairs associated with this entity. This metadata is passed to the data plane to enrich the execution context. During authentication, metadata is inherited and overridden in a hierarchical manner: Directory metadata is inherited by Principals, which is then inherited and overridden by Credentials. Parsed as JSON.
-- `type` (String) Type of the group. Immutable after creation. must be "group"; Requires replacement if changed.
+- `type` (String, Deprecated) Deprecated: use `kind`. Type of the group. Immutable after creation. must be "group"; Requires replacement if changed.
 
 ### Read-Only
 

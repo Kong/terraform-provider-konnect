@@ -2,5 +2,5 @@
 
 package types
 
-type CreateAPIProductDocumentDTOMetadata struct {
+type AIGatewaySessionAffinityStorageLocal struct {
 }

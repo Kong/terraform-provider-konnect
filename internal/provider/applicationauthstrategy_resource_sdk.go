@@ -24,6 +24,7 @@ func (r *ApplicationAuthStrategyResourceModel) RefreshFromSharedCreateAppAuthStr
 			r.Active = r.KeyAuth.Active
 			r.KeyAuth.Configs = &tfTypes.Configs{}
 			r.KeyAuth.Configs.KeyAuth = &tfTypes.AppAuthStrategyConfigKeyAuth{}
+			r.KeyAuth.Configs.KeyAuth.AllowKeyImport = types.BoolPointerValue(resp.AppAuthStrategyKeyAuthResponse.Configs.KeyAuth.AllowKeyImport)
 			if resp.AppAuthStrategyKeyAuthResponse.Configs.KeyAuth.KeyNames != nil {
 				r.KeyAuth.Configs.KeyAuth.KeyNames = make([]types.String, 0, len(resp.AppAuthStrategyKeyAuthResponse.Configs.KeyAuth.KeyNames))
 				for _, v := range resp.AppAuthStrategyKeyAuthResponse.Configs.KeyAuth.KeyNames {
@@ -202,9 +203,16 @@ func (r *ApplicationAuthStrategyResourceModel) ToSharedCreateAppAuthStrategyRequ
 				Unit:  unit,
 			}
 		}
+		allowKeyImport := new(bool)
+		if !r.KeyAuth.Configs.KeyAuth.AllowKeyImport.IsUnknown() && !r.KeyAuth.Configs.KeyAuth.AllowKeyImport.IsNull() {
+			*allowKeyImport = r.KeyAuth.Configs.KeyAuth.AllowKeyImport.ValueBool()
+		} else {
+			allowKeyImport = nil
+		}
 		keyAuth := shared.AppAuthStrategyConfigKeyAuth{
-			KeyNames: keyNames,
-			TTL:      ttl,
+			KeyNames:       keyNames,
+			TTL:            ttl,
+			AllowKeyImport: allowKeyImport,
 		}
 		configs := shared.Configs{
 			KeyAuth: keyAuth,

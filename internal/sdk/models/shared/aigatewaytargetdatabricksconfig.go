@@ -53,7 +53,7 @@ type AIGatewayTargetDatabricksConfig struct {
 	//lint:ignore U1000 accessed via reflection for JSON marshaling
 	type_ string `const:"databricks" json:"type"`
 	// The Databricks workspace instance ID.
-	WorkspaceInstanceID string `json:"workspace_instance_id"`
+	WorkspaceInstanceID *string `default:"null" json:"workspace_instance_id"`
 }
 
 func (a AIGatewayTargetDatabricksConfig) MarshalJSON() ([]byte, error) {
@@ -61,7 +61,7 @@ func (a AIGatewayTargetDatabricksConfig) MarshalJSON() ([]byte, error) {
 }
 
 func (a *AIGatewayTargetDatabricksConfig) UnmarshalJSON(data []byte) error {
-	if err := utils.UnmarshalJSON(data, &a, "", false, []string{"type", "workspace_instance_id"}); err != nil {
+	if err := utils.UnmarshalJSON(data, &a, "", false, []string{"type"}); err != nil {
 		return err
 	}
 	return nil
@@ -190,9 +190,9 @@ func (a *AIGatewayTargetDatabricksConfig) GetType() string {
 	return "databricks"
 }
 
-func (a *AIGatewayTargetDatabricksConfig) GetWorkspaceInstanceID() string {
+func (a *AIGatewayTargetDatabricksConfig) GetWorkspaceInstanceID() *string {
 	if a == nil {
-		return ""
+		return nil
 	}
 	return a.WorkspaceInstanceID
 }

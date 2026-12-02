@@ -6,33 +6,7 @@ import (
 	"github.com/kong/terraform-provider-konnect/v3/internal/sdk/internal/utils"
 )
 
-// TokensCountStrategy - Methodology to use for token usage calculation.
-type TokensCountStrategy string
-
-const (
-	TokensCountStrategyCompletionTokens TokensCountStrategy = "completion-tokens"
-	TokensCountStrategyCost             TokensCountStrategy = "cost"
-	TokensCountStrategyLlmAccuracy      TokensCountStrategy = "llm-accuracy"
-	TokensCountStrategyPromptTokens     TokensCountStrategy = "prompt-tokens"
-	TokensCountStrategyTotalTokens      TokensCountStrategy = "total-tokens"
-)
-
-func (e TokensCountStrategy) ToPointer() *TokensCountStrategy {
-	return &e
-}
-
-// IsExact returns true if the value matches a known enum value, false otherwise.
-func (e *TokensCountStrategy) IsExact() bool {
-	if e != nil {
-		switch *e {
-		case "completion-tokens", "cost", "llm-accuracy", "prompt-tokens", "total-tokens":
-			return true
-		}
-	}
-	return false
-}
-
-type AIGatewayModelBalancerLowestUsageConfig struct {
+type AIGatewayModelBalancerLeastConnectionsConfigOutput struct {
 	ConnectTimeout *int64 `default:"60000" json:"connect_timeout"`
 	// The period of time (in milliseconds) the target will be considered unavailable after the number of unsuccessful attempts reaches `max_fails`.
 	FailTimeout *int64 `default:"10000" json:"fail_timeout"`
@@ -47,85 +21,90 @@ type AIGatewayModelBalancerLowestUsageConfig struct {
 	Slots        *int64 `default:"10000" json:"slots"`
 	WriteTimeout *int64 `default:"60000" json:"write_timeout"`
 	//lint:ignore U1000 accessed via reflection for JSON marshaling
-	algorithm string `const:"lowest-usage" json:"algorithm"`
-	// Methodology to use for token usage calculation.
-	TokensCountStrategy *TokensCountStrategy `default:"total-tokens" json:"tokens_count_strategy"`
+	algorithm string `const:"least-connections" json:"algorithm"`
+	// Sends later requests in a conversation to the target that served the earlier turn, if that
+	// target can still take the request. This improves reuse of the provider's prompt cache.
+	// Requests are matched by conversation content and provider response IDs, not by a session
+	// header. Requests with the same conversation content can go to the same target. If the
+	// preferred target is not available, the balancer algorithm picks the target.
+	//
+	SessionAffinity *AIGatewayModelBalancerSessionAffinityOutput `json:"session_affinity,omitempty"`
 }
 
-func (a AIGatewayModelBalancerLowestUsageConfig) MarshalJSON() ([]byte, error) {
+func (a AIGatewayModelBalancerLeastConnectionsConfigOutput) MarshalJSON() ([]byte, error) {
 	return utils.MarshalJSON(a, "", false)
 }
 
-func (a *AIGatewayModelBalancerLowestUsageConfig) UnmarshalJSON(data []byte) error {
+func (a *AIGatewayModelBalancerLeastConnectionsConfigOutput) UnmarshalJSON(data []byte) error {
 	if err := utils.UnmarshalJSON(data, &a, "", false, []string{"algorithm"}); err != nil {
 		return err
 	}
 	return nil
 }
 
-func (a *AIGatewayModelBalancerLowestUsageConfig) GetConnectTimeout() *int64 {
+func (a *AIGatewayModelBalancerLeastConnectionsConfigOutput) GetConnectTimeout() *int64 {
 	if a == nil {
 		return nil
 	}
 	return a.ConnectTimeout
 }
 
-func (a *AIGatewayModelBalancerLowestUsageConfig) GetFailTimeout() *int64 {
+func (a *AIGatewayModelBalancerLeastConnectionsConfigOutput) GetFailTimeout() *int64 {
 	if a == nil {
 		return nil
 	}
 	return a.FailTimeout
 }
 
-func (a *AIGatewayModelBalancerLowestUsageConfig) GetFailoverCriteria() []AIGatewayFailoverCriteria {
+func (a *AIGatewayModelBalancerLeastConnectionsConfigOutput) GetFailoverCriteria() []AIGatewayFailoverCriteria {
 	if a == nil {
 		return nil
 	}
 	return a.FailoverCriteria
 }
 
-func (a *AIGatewayModelBalancerLowestUsageConfig) GetMaxFails() *int64 {
+func (a *AIGatewayModelBalancerLeastConnectionsConfigOutput) GetMaxFails() *int64 {
 	if a == nil {
 		return nil
 	}
 	return a.MaxFails
 }
 
-func (a *AIGatewayModelBalancerLowestUsageConfig) GetReadTimeout() *int64 {
+func (a *AIGatewayModelBalancerLeastConnectionsConfigOutput) GetReadTimeout() *int64 {
 	if a == nil {
 		return nil
 	}
 	return a.ReadTimeout
 }
 
-func (a *AIGatewayModelBalancerLowestUsageConfig) GetRetries() *int64 {
+func (a *AIGatewayModelBalancerLeastConnectionsConfigOutput) GetRetries() *int64 {
 	if a == nil {
 		return nil
 	}
 	return a.Retries
 }
 
-func (a *AIGatewayModelBalancerLowestUsageConfig) GetSlots() *int64 {
+func (a *AIGatewayModelBalancerLeastConnectionsConfigOutput) GetSlots() *int64 {
 	if a == nil {
 		return nil
 	}
 	return a.Slots
 }
 
-func (a *AIGatewayModelBalancerLowestUsageConfig) GetWriteTimeout() *int64 {
+func (a *AIGatewayModelBalancerLeastConnectionsConfigOutput) GetWriteTimeout() *int64 {
 	if a == nil {
 		return nil
 	}
 	return a.WriteTimeout
 }
 
-func (a *AIGatewayModelBalancerLowestUsageConfig) GetAlgorithm() string {
-	return "lowest-usage"
+func (a *AIGatewayModelBalancerLeastConnectionsConfigOutput) GetAlgorithm() string {
+	return "least-connections"
 }
 
-func (a *AIGatewayModelBalancerLowestUsageConfig) GetTokensCountStrategy() *TokensCountStrategy {
+func (a *AIGatewayModelBalancerLeastConnectionsConfigOutput) GetSessionAffinity() *AIGatewayModelBalancerSessionAffinityOutput {
 	if a == nil {
 		return nil
 	}
-	return a.TokensCountStrategy
+	return a.SessionAffinity
 }

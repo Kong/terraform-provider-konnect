@@ -22,6 +22,13 @@ type AIGatewayModelBalancerLeastConnectionsConfig struct {
 	WriteTimeout *int64 `default:"60000" json:"write_timeout"`
 	//lint:ignore U1000 accessed via reflection for JSON marshaling
 	algorithm string `const:"least-connections" json:"algorithm"`
+	// Sends later requests in a conversation to the target that served the earlier turn, if that
+	// target can still take the request. This improves reuse of the provider's prompt cache.
+	// Requests are matched by conversation content and provider response IDs, not by a session
+	// header. Requests with the same conversation content can go to the same target. If the
+	// preferred target is not available, the balancer algorithm picks the target.
+	//
+	SessionAffinity *AIGatewayModelBalancerSessionAffinity `json:"session_affinity,omitempty"`
 }
 
 func (a AIGatewayModelBalancerLeastConnectionsConfig) MarshalJSON() ([]byte, error) {
@@ -93,4 +100,11 @@ func (a *AIGatewayModelBalancerLeastConnectionsConfig) GetWriteTimeout() *int64 
 
 func (a *AIGatewayModelBalancerLeastConnectionsConfig) GetAlgorithm() string {
 	return "least-connections"
+}
+
+func (a *AIGatewayModelBalancerLeastConnectionsConfig) GetSessionAffinity() *AIGatewayModelBalancerSessionAffinity {
+	if a == nil {
+		return nil
+	}
+	return a.SessionAffinity
 }

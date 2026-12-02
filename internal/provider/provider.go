@@ -413,6 +413,7 @@ func (p *KonnectProvider) Resources(ctx context.Context) []func() resource.Resou
 		NewPortalResource,
 		NewPortalAppearanceResource,
 		NewPortalApplicationResource,
+		NewPortalApplicationCredentialResource,
 		NewPortalApplicationRegistrationResource,
 		NewPortalAuditLogWebhookResource,
 		NewPortalAuthResource,

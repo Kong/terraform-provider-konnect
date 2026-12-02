@@ -6,6 +6,31 @@ import (
 	"github.com/kong/terraform-provider-konnect/v3/internal/sdk/internal/utils"
 )
 
+// CreatePrincipalBodyKind - Kind of the principal. When both `kind` and the deprecated `type` are omitted, the principal is a `principal`.
+// Immutable after creation. `kind` and the deprecated `type` may both be supplied only if they are identical; otherwise the request is rejected with a 400.
+type CreatePrincipalBodyKind string
+
+const (
+	CreatePrincipalBodyKindPrincipal CreatePrincipalBodyKind = "principal"
+	CreatePrincipalBodyKindUser      CreatePrincipalBodyKind = "user"
+	CreatePrincipalBodyKindAgent     CreatePrincipalBodyKind = "agent"
+)
+
+func (e CreatePrincipalBodyKind) ToPointer() *CreatePrincipalBodyKind {
+	return &e
+}
+
+// IsExact returns true if the value matches a known enum value, false otherwise.
+func (e *CreatePrincipalBodyKind) IsExact() bool {
+	if e != nil {
+		switch *e {
+		case "principal", "user", "agent":
+			return true
+		}
+	}
+	return false
+}
+
 // CreatePrincipalBody - Principal to be created
 type CreatePrincipalBody struct {
 	// Human-readable name of the principal.
@@ -14,11 +39,18 @@ type CreatePrincipalBody struct {
 	// Optional description providing additional context about the principal's purpose or role.
 	//
 	Description *string `json:"description,omitempty"`
-	// Classifies the kind of principal. `agent` is a deployed AI agent,
-	// `user` is a human in the organization, and null means not classified.
+	// Deprecated: use `kind`. Classifies the kind of principal. `agent` is a deployed AI agent,
+	// `user` is a human in the organization, and null means not classified (`kind` `principal`).
 	// Immutable after creation: on update or replace, omit it or send the current value.
+	// In a request, `type` and `kind` may both be supplied only if they are identical; otherwise the request is rejected with a 400.
 	//
+	//
+	// Deprecated: This will be removed in a future release, please migrate away from it as soon as possible.
 	Type *KongPrincipalType `json:"type,omitempty"`
+	// Kind of the principal. When both `kind` and the deprecated `type` are omitted, the principal is a `principal`.
+	// Immutable after creation. `kind` and the deprecated `type` may both be supplied only if they are identical; otherwise the request is rejected with a 400.
+	//
+	Kind *CreatePrincipalBodyKind `json:"kind,omitempty"`
 	// A map of metadata key-value pairs associated with this entity. This metadata is passed to the data plane to enrich the execution context. During authentication, metadata is inherited and overridden in a hierarchical manner: Directory metadata is inherited by Principals, which is then inherited and overridden by Credentials.
 	Metadata any `json:"metadata,omitempty"`
 	// Labels store metadata of an entity that can be used for filtering an entity list or for searching across entity types.
@@ -70,6 +102,13 @@ func (c *CreatePrincipalBody) GetType() *KongPrincipalType {
 		return nil
 	}
 	return c.Type
+}
+
+func (c *CreatePrincipalBody) GetKind() *CreatePrincipalBodyKind {
+	if c == nil {
+		return nil
+	}
+	return c.Kind
 }
 
 func (c *CreatePrincipalBody) GetMetadata() any {

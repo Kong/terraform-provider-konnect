@@ -6,7 +6,7 @@ import (
 	"github.com/hashicorp/terraform-plugin-framework/types"
 )
 
-type AIGatewayAuthStrategyOpenIDConnectConfigSentinelNodes struct {
+type AIGatewayAuthStrategyKeyAuthSentinelNodes struct {
 	Host types.String `tfsdk:"host"`
 	Port types.Int64  `tfsdk:"port"`
 }

@@ -56,8 +56,8 @@ type GetGroupKeyResponse struct {
 	StatusCode int
 	// Raw HTTP response; suitable for custom response parsing
 	RawResponse *http.Response
-	// A Kong Principal Key
-	KongPrincipalKey *shared.KongPrincipalKey
+	// A Kong Group Key
+	KongGroupKey *shared.KongGroupKey
 	// Unauthorized
 	UnauthorizedError *shared.UnauthorizedError
 	// Forbidden
@@ -98,11 +98,11 @@ func (g *GetGroupKeyResponse) GetRawResponse() *http.Response {
 	return g.RawResponse
 }
 
-func (g *GetGroupKeyResponse) GetKongPrincipalKey() *shared.KongPrincipalKey {
+func (g *GetGroupKeyResponse) GetKongGroupKey() *shared.KongGroupKey {
 	if g == nil {
 		return nil
 	}
-	return g.KongPrincipalKey
+	return g.KongGroupKey
 }
 
 func (g *GetGroupKeyResponse) GetUnauthorizedError() *shared.UnauthorizedError {

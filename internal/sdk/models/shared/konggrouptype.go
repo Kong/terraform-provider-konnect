@@ -2,17 +2,11 @@
 
 package shared
 
-// KongGroupType - Classifies the kind of group. There are three group types: `group`,
-// `team`, and `project`. `group` is the default policy-attachment point
-// for access across principals. `team` is a node of the organization
-// chart: its members are principals of type `user` and other `team`
-// groups, and it may carry an `owner` custom identity referencing a
-// principal of type `user`. `project` groups `user` and `agent`
-// principals; projects cannot contain groups or be members of groups.
-// When omitted or null, the group is a `group`.
+// KongGroupType - Deprecated: use `kind`. The group's kind under its legacy name: `group`, `team` or `project`.
+// When omitted or null, the group is a `group`. In a request, `type` and `kind` may both be
+// supplied only if they are identical; otherwise the request is rejected with a 400.
 //
-// Teams come from the organization import; of the three group types,
-// only `group` and `project` are mutable through this API.
+// Deprecated: This will be removed in a future release, please migrate away from it as soon as possible.
 type KongGroupType string
 
 const (

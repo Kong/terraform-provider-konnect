@@ -16,7 +16,7 @@ type UpdateGroupKeyRequest struct {
 	// Unique identifier of the API key (UUID format)
 	APIKeyID string `pathParam:"style=simple,explode=false,name=apiKeyId"`
 	// Key to be updated
-	UpdatePrincipalKeyBody shared.UpdatePrincipalKeyBody `request:"mediaType=application/json"`
+	UpdateGroupKeyBody shared.UpdateGroupKeyBody `request:"mediaType=application/json"`
 }
 
 func (u UpdateGroupKeyRequest) MarshalJSON() ([]byte, error) {
@@ -24,7 +24,7 @@ func (u UpdateGroupKeyRequest) MarshalJSON() ([]byte, error) {
 }
 
 func (u *UpdateGroupKeyRequest) UnmarshalJSON(data []byte) error {
-	if err := utils.UnmarshalJSON(data, &u, "", false, []string{"directoryId", "groupId", "apiKeyId", "UpdatePrincipalKeyBody"}); err != nil {
+	if err := utils.UnmarshalJSON(data, &u, "", false, []string{"directoryId", "groupId", "apiKeyId", "UpdateGroupKeyBody"}); err != nil {
 		return err
 	}
 	return nil
@@ -51,11 +51,11 @@ func (u *UpdateGroupKeyRequest) GetAPIKeyID() string {
 	return u.APIKeyID
 }
 
-func (u *UpdateGroupKeyRequest) GetUpdatePrincipalKeyBody() shared.UpdatePrincipalKeyBody {
+func (u *UpdateGroupKeyRequest) GetUpdateGroupKeyBody() shared.UpdateGroupKeyBody {
 	if u == nil {
-		return shared.UpdatePrincipalKeyBody{}
+		return shared.UpdateGroupKeyBody{}
 	}
-	return u.UpdatePrincipalKeyBody
+	return u.UpdateGroupKeyBody
 }
 
 type UpdateGroupKeyResponse struct {
@@ -65,8 +65,8 @@ type UpdateGroupKeyResponse struct {
 	StatusCode int
 	// Raw HTTP response; suitable for custom response parsing
 	RawResponse *http.Response
-	// A Kong Principal Key
-	KongPrincipalKey *shared.KongPrincipalKey
+	// A Kong Group Key
+	KongGroupKey *shared.KongGroupKey
 	// Bad Request
 	BadRequestError *shared.BadRequestError
 	// Unauthorized
@@ -111,11 +111,11 @@ func (u *UpdateGroupKeyResponse) GetRawResponse() *http.Response {
 	return u.RawResponse
 }
 
-func (u *UpdateGroupKeyResponse) GetKongPrincipalKey() *shared.KongPrincipalKey {
+func (u *UpdateGroupKeyResponse) GetKongGroupKey() *shared.KongGroupKey {
 	if u == nil {
 		return nil
 	}
-	return u.KongPrincipalKey
+	return u.KongGroupKey
 }
 
 func (u *UpdateGroupKeyResponse) GetBadRequestError() *shared.BadRequestError {
