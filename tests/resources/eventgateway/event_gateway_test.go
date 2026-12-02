@@ -282,9 +282,7 @@ func TestEventGatewayReusable(t *testing.T) {
 
 				key_sources = [
 				  {
-					static = {
-					  name = "tf-test-static-key"
-					}
+					static = {}
 				  }
 				]
 				part_of_record = ["key"]

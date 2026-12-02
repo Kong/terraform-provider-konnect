@@ -12,7 +12,7 @@ resource "konnect_team" "my_team" {
 
 resource "konnect_team_user" "my_teamuser" {
   team_id = konnect_team.my_team.id
-  user_id = "df5404e1-5c36-414b-a40b-903387226475" // creating user via TF is not possible due to email verification requirement.
+  user_id = "09c51a5c-f824-477b-abe8-8b546c0cf2c8" // Existing organization owner; creating users requires email verification.
 }
 
 resource "konnect_user_role" "my_userrole" {

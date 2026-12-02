@@ -4,5 +4,5 @@ resource "konnect_user_role" "my_userrole" {
   entity_region    = "us"
   entity_type_name = "Control Planes"
   role_name        = "Viewer"
-  user_id          = "df5404e1-5c36-414b-a40b-903387226475"
+  user_id          = "09c51a5c-f824-477b-abe8-8b546c0cf2c8"
 }

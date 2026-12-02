@@ -1,6 +1,7 @@
 package identityorg
 
 import (
+	"regexp"
 	"testing"
 
 	"github.com/hashicorp/terraform-plugin-testing/config"
@@ -45,10 +46,8 @@ func TestTeam(t *testing.T) {
 				{
 					Config:          providerConfigUs,
 					ConfigDirectory: config.TestNameDirectory(),
-					Check: resource.ComposeAggregateTestCheckFunc(
-						resource.TestCheckOutput("team_id", "0d591155-3e7f-4352-992d-eaea72fdf7b1"),
-					),
 					ConfigStateChecks: []statecheck.StateCheck{
+						statecheck.ExpectKnownOutputValue("team_id", knownvalue.StringRegexp(regexp.MustCompile(`^[0-9a-f-]{36}$`))),
 						statecheck.ExpectKnownOutputValueAtPath(
 							"teams",
 							tfjsonpath.New("data").AtSliceIndex(0).AtMapKey("name"),

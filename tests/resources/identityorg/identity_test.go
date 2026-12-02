@@ -2,13 +2,20 @@ package identityorg
 
 import (
 	"fmt"
+	"strings"
 	"testing"
+	"time"
 
 	"github.com/Kong/shared-speakeasy/hclbuilder"
 	"github.com/hashicorp/terraform-plugin-testing/helper/resource"
 	"github.com/hashicorp/terraform-plugin-testing/plancheck"
 	"github.com/stretchr/testify/require"
 )
+
+func newIdentityAuthServerConfig() (string, string) {
+	name := fmt.Sprintf("tf-acc-identity-%d", time.Now().UnixNano())
+	return strings.Replace(identityAuthServer, `"my-auth-server"`, `"`+name+`"`, 1), name
+}
 
 const (
 	identityAuthServer = `
@@ -73,7 +80,8 @@ func TestIdentityResources(t *testing.T) {
 		builder := hclbuilder.NewWithProvider(hclbuilder.Konnect, fmt.Sprintf(providerConfigTemplate, serverScheme, serverHost, serverPort))
 		builder.ProviderProperty = hclbuilder.Konnect
 
-		authServer, err := hclbuilder.FromString(identityAuthServer)
+		authServerConfig, authServerName := newIdentityAuthServerConfig()
+		authServer, err := hclbuilder.FromString(authServerConfig)
 		require.NoError(t, err)
 
 		resource.Test(t, resource.TestCase{
@@ -87,7 +95,7 @@ func TestIdentityResources(t *testing.T) {
 						},
 					},
 					Check: resource.ComposeAggregateTestCheckFunc(
-						resource.TestCheckResourceAttr("konnect_identity_auth_server.my_authserver", "name", "my-auth-server"),
+						resource.TestCheckResourceAttr("konnect_identity_auth_server.my_authserver", "name", authServerName),
 						resource.TestCheckResourceAttr("konnect_identity_auth_server.my_authserver", "audience", "local-demo"),
 						resource.TestCheckResourceAttrSet("konnect_identity_auth_server.my_authserver", "issuer"),
 						resource.TestCheckResourceAttrSet("konnect_identity_auth_server.my_authserver", "metadata_uri"),
@@ -109,7 +117,8 @@ func TestIdentityResources(t *testing.T) {
 		builder := hclbuilder.NewWithProvider(hclbuilder.Konnect, fmt.Sprintf(providerConfigTemplate, serverScheme, serverHost, serverPort))
 		builder.ProviderProperty = hclbuilder.Konnect
 
-		authServer, err := hclbuilder.FromString(identityAuthServer)
+		authServerConfig, _ := newIdentityAuthServerConfig()
+		authServer, err := hclbuilder.FromString(authServerConfig)
 		require.NoError(t, err)
 
 		scope, err := hclbuilder.FromString(identityAuthServerScope)
@@ -148,7 +157,8 @@ func TestIdentityResources(t *testing.T) {
 		builder := hclbuilder.NewWithProvider(hclbuilder.Konnect, fmt.Sprintf(providerConfigTemplate, serverScheme, serverHost, serverPort))
 		builder.ProviderProperty = hclbuilder.Konnect
 
-		authServer, err := hclbuilder.FromString(identityAuthServer)
+		authServerConfig, _ := newIdentityAuthServerConfig()
+		authServer, err := hclbuilder.FromString(authServerConfig)
 		require.NoError(t, err)
 
 		scope, err := hclbuilder.FromString(identityAuthServerScope)
@@ -192,7 +202,8 @@ func TestIdentityResources(t *testing.T) {
 		builder := hclbuilder.NewWithProvider(hclbuilder.Konnect, fmt.Sprintf(providerConfigTemplate, serverScheme, serverHost, serverPort))
 		builder.ProviderProperty = hclbuilder.Konnect
 
-		authServer, err := hclbuilder.FromString(identityAuthServer)
+		authServerConfig, _ := newIdentityAuthServerConfig()
+		authServer, err := hclbuilder.FromString(authServerConfig)
 		require.NoError(t, err)
 
 		client, err := hclbuilder.FromString(identityAuthServerClient)

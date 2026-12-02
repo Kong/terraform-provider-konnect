@@ -41,9 +41,16 @@ data "konnect_identity_provider_list" "my_list_identity_provider" {
 }
 
 output "identity_provider_list" {
-  value = data.konnect_identity_provider_list.my_list_identity_provider
+  sensitive = true
+  value = {
+    data        = [for provider in data.konnect_identity_provider_list.my_list_identity_provider.data : provider.type]
+    login_paths = [for provider in data.konnect_identity_provider_list.my_list_identity_provider.data : provider.login_path]
+  }
 }
 
 output "identity_provider" {
-  value = data.konnect_identity_provider.my_identity_provider
+  value = {
+    type       = data.konnect_identity_provider.my_identity_provider.type
+    login_path = data.konnect_identity_provider.my_identity_provider.login_path
+  }
 }

@@ -7,8 +7,8 @@ import (
 	"github.com/hashicorp/terraform-plugin-testing/helper/resource"
 )
 
-// Identity directories are limited per org, so every resource that hangs off a
-// directory is exercised against a single directory in one test.
+// Identity directories are limited per org, so use the existing directory and
+// exercise all directory-scoped resources in one test.
 func TestIdentityDirectory(t *testing.T) {
 	t.Run("CRUD", func(t *testing.T) {
 
@@ -19,7 +19,7 @@ func TestIdentityDirectory(t *testing.T) {
 					Config:          providerConfigUs,
 					ConfigDirectory: config.TestNameDirectory(),
 					Check: resource.ComposeAggregateTestCheckFunc(
-						resource.TestCheckResourceAttr("konnect_identity_directory.my_identitydirectory", "name", "tf-test-identity-directory"),
+						resource.TestCheckResourceAttr("data.konnect_identity_directory_list.existing", "data.0.name", "default"),
 						resource.TestCheckResourceAttr("konnect_identity_group.my_identitygroup", "name", "tftestgroup"),
 						resource.TestCheckResourceAttr("konnect_identity_principal.my_identityprincipal", "display_name", "TF Test Principal"),
 						resource.TestCheckResourceAttrPair(
@@ -38,11 +38,10 @@ func TestIdentityDirectory(t *testing.T) {
 					),
 				},
 				{
-					// Update description / display_name on the directory, group, principal and trusted IdP
+					// Update the group, principal and trusted IdP.
 					Config:          providerConfigUs,
 					ConfigDirectory: config.TestStepDirectory(),
 					Check: resource.ComposeAggregateTestCheckFunc(
-						resource.TestCheckResourceAttr("konnect_identity_directory.my_identitydirectory", "description", "TF test directory updated"),
 						resource.TestCheckResourceAttr("konnect_identity_group.my_identitygroup", "description", "TF test group updated"),
 						resource.TestCheckResourceAttr("konnect_identity_principal.my_identityprincipal", "description", "TF test principal updated"),
 						resource.TestCheckResourceAttr("konnect_identity_trusted_idp.my_identitytrustedidp", "display_name", "TF Test Trusted IdP Updated"),

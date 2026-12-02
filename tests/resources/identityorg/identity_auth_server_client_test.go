@@ -3,6 +3,7 @@ package identityorg
 import (
 	"fmt"
 	"testing"
+	"time"
 
 	"github.com/Kong/shared-speakeasy/hclbuilder"
 	"github.com/hashicorp/terraform-plugin-testing/plancheck"
@@ -14,7 +15,7 @@ import (
 const (
 	testAuthServer = `
 resource "konnect_identity_auth_server" "my_authserver" {
-  name     = "tf-ci-testing-authserver-for-client"
+  name     = "tf-ci-testing-authserver-for-client-%d"
   audience = "local-demo"
   force_destroy = true
 }
@@ -28,7 +29,7 @@ func TestIdentityAuthServerClient(t *testing.T) {
 		builder := hclbuilder.NewWithProvider(hclbuilder.Konnect, fmt.Sprintf("%s://%s:%d", serverScheme, serverHost, serverPort))
 		builder.ProviderProperty = hclbuilder.Konnect
 
-		authServer, err := hclbuilder.FromString(testAuthServer)
+		authServer, err := hclbuilder.FromString(fmt.Sprintf(testAuthServer, time.Now().UnixNano()))
 		require.NoError(t, err)
 
 		authServerClient, err := hclbuilder.FromString(`resource "konnect_identity_auth_server_client" "my_client" {
@@ -87,7 +88,7 @@ func TestIdentityAuthServerClient(t *testing.T) {
 		builder := hclbuilder.NewWithProvider(hclbuilder.Konnect, fmt.Sprintf("%s://%s:%d", serverScheme, serverHost, serverPort))
 		builder.ProviderProperty = hclbuilder.Konnect
 
-		authServer, err := hclbuilder.FromString(testAuthServer)
+		authServer, err := hclbuilder.FromString(fmt.Sprintf(testAuthServer, time.Now().UnixNano()))
 		require.NoError(t, err)
 
 		authServerClient, err := hclbuilder.FromString(`resource "konnect_identity_auth_server_client" "my_client" {

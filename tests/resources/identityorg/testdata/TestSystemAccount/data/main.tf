@@ -1,7 +1,12 @@
+resource "konnect_system_account" "test" {
+  name        = "TFAcceptanceSystemAccountDataName"
+  description = "System account created for the data source acceptance test."
+}
+
 data "konnect_system_account" "my_systemaccount" {
   filter = {
     name = {
-      eq = "Sample System Account"
+      eq = konnect_system_account.test.name
     }
   }
 }
@@ -9,7 +14,7 @@ data "konnect_system_account" "my_systemaccount" {
 data "konnect_system_account_list" "my_systemaccountlist" {
   filter = {
     name = {
-      eq = "Sample System Account"
+      eq = konnect_system_account.test.name
     }
   }
 }

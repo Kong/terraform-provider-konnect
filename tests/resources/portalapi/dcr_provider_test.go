@@ -25,7 +25,7 @@ func TestDcrProvider(t *testing.T) {
 						resource.TestCheckResourceAttr("konnect_dcr_provider.my_dcrprovider", "kong_identity.name", "my-dcr-provider"),
 						resource.TestCheckResourceAttr("konnect_dcr_provider.my_dcrprovider", "kong_identity.issuer", "https://issuer.example.com"),
 						resource.TestCheckResourceAttr("konnect_dcr_provider.my_dcrprovider", "kong_identity.labels.team", "platform"),
-						resource.TestCheckResourceAttr("konnect_dcr_provider.my_dcrprovider", "kong_identity.active", "false"),
+						resource.TestCheckResourceAttr("konnect_dcr_provider.my_dcrprovider", "active", "false"),
 					),
 				},
 				{
@@ -51,7 +51,7 @@ func TestDcrProvider(t *testing.T) {
 						},
 					},
 					Check: resource.ComposeAggregateTestCheckFunc(
-						resource.TestCheckResourceAttr("konnect_dcr_provider.my_dcrprovider", "kong_identity.active", "true"),
+						resource.TestCheckResourceAttr("konnect_dcr_provider.my_dcrprovider", "active", "true"),
 						resource.TestCheckResourceAttrPair(
 							"konnect_application_auth_strategy.my_authstrategy", "openid_connect.dcr_provider_id",
 							"konnect_dcr_provider.my_dcrprovider", "id",

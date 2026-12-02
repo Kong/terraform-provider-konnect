@@ -120,7 +120,7 @@ resource "konnect_api_publication" "test_api_publication" {
   visibility                 = "public"
   auto_approve_registrations = false
   auth_strategy_ids          = [konnect_application_auth_strategy.test_auth_strategy.id]
-  form_id                    = konnect_portal_form.test_api_form.api_registration.id
+  form_id                    = konnect_portal_form.test_api_form.id
 }
 
 resource "konnect_portal_application" "test_application" {

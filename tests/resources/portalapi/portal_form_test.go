@@ -37,10 +37,10 @@ func TestPortalForm(t *testing.T) {
 						resource.TestCheckResourceAttr(form, "developer_registration.fields.2.text.name", "custom"),
 						resource.TestCheckResourceAttr(form, "developer_registration.fields.2.text.label", "custom"),
 						resource.TestCheckResourceAttr(form, "developer_registration.fields.2.text.required", "true"),
-						resource.TestCheckResourceAttrSet(apiForm, "api_registration.id"),
+						resource.TestCheckResourceAttrSet(apiForm, "id"),
 						resource.TestCheckResourceAttr(apiForm, "api_registration.name", "tftest-api-registration"),
 						resource.TestCheckResourceAttr(apiForm, "api_registration.status", "published"),
-						resource.TestCheckResourceAttrPair(pub, "form_id", apiForm, "api_registration.id"),
+						resource.TestCheckResourceAttrPair(pub, "form_id", apiForm, "id"),
 						resource.TestCheckResourceAttrSet(reg, "id"),
 						resource.TestCheckResourceAttr(reg, "status", "approved"),
 						resource.TestCheckResourceAttrWith(reg, "additional_data", func(v string) error {

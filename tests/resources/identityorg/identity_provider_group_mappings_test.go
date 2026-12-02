@@ -30,12 +30,12 @@ func TestIdentityProviderTeamGroupMapping(t *testing.T) {
 					ConfigStateChecks: []statecheck.StateCheck{
 						statecheck.ExpectKnownOutputValueAtPath(
 							"identity_provider_list",
-							tfjsonpath.New("data").AtSliceIndex(0).AtMapKey("type"),
+							tfjsonpath.New("data").AtSliceIndex(0),
 							knownvalue.StringExact("oidc"),
 						),
 						statecheck.ExpectKnownOutputValueAtPath(
 							"identity_provider_list",
-							tfjsonpath.New("data").AtSliceIndex(0).AtMapKey("login_path"),
+							tfjsonpath.New("login_paths").AtSliceIndex(0),
 							knownvalue.StringExact("testoidcmapping"),
 						),
 						statecheck.ExpectKnownOutputValueAtPath(
@@ -76,12 +76,12 @@ func TestIdentityProviderTeamGroupMapping(t *testing.T) {
 					ConfigStateChecks: []statecheck.StateCheck{
 						statecheck.ExpectKnownOutputValueAtPath(
 							"identity_provider_list",
-							tfjsonpath.New("data").AtSliceIndex(0).AtMapKey("type"),
+							tfjsonpath.New("data").AtSliceIndex(0),
 							knownvalue.StringExact("saml"),
 						),
 						statecheck.ExpectKnownOutputValueAtPath(
 							"identity_provider_list",
-							tfjsonpath.New("data").AtSliceIndex(0).AtMapKey("login_path"),
+							tfjsonpath.New("login_paths").AtSliceIndex(0),
 							knownvalue.StringExact("testsamlmapping"),
 						),
 						statecheck.ExpectKnownOutputValueAtPath(
