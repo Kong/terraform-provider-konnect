@@ -24959,6 +24959,7 @@ components:
           default: ''
           nullable: true
         default_application_auth_strategy_id:
+          default: 84c02891-f819-4f8b-8218-f244bf7ff822
           $ref: '#/components/schemas/V2DefaultApplicationAuthStratID'
         labels:
           $ref: '#/components/schemas/Labels'
@@ -25076,6 +25077,7 @@ components:
           nullable: true
           x-speakeasy-param-computed: false
         default_application_auth_strategy_id:
+          default: 84c02891-f819-4f8b-8218-f244bf7ff822
           $ref: '#/components/schemas/V2DefaultApplicationAuthStratID'
         labels:
           $ref: '#/components/schemas/Labels'
@@ -25152,6 +25154,7 @@ components:
           nullable: true
           x-speakeasy-param-computed: false
         default_application_auth_strategy_id:
+          default: 84c02891-f819-4f8b-8218-f244bf7ff822
           $ref: '#/components/schemas/V2DefaultApplicationAuthStratID'
         labels:
           $ref: '#/components/schemas/LabelsUpdate'
@@ -33638,9 +33641,7 @@ components:
           items:
             type: string
             example: foo.example.com
-          default: null
-          nullable: true
-          x-speakeasy-param-computed: false
+          nullable: false
         https_redirect_status_code:
           description: 'The status code Kong responds with when all properties of a route match except the protocol i.e. if the protocol of the request is `HTTP` instead of `HTTPS`. `Location` header is injected by Kong if the field is set to 301, 302, 307 or 308. Note: This config applies only if the route is configured to only accept the `https` protocol.'
           type: integer
@@ -33652,17 +33653,13 @@ components:
           type: array
           items:
             type: string
-          default: null
-          nullable: true
-          x-speakeasy-param-computed: false
+          nullable: false
         paths:
           description: A list of paths that match this route.
           type: array
           items:
             type: string
-          default: null
-          nullable: true
-          x-speakeasy-param-computed: false
+          nullable: false
         preserve_host:
           description: 'When matching a route via one of the `hosts` domain names, use the request `Host` header in the upstream request headers. If set to `false`, the upstream `Host` header will be that of the service''s `host`.'
           type: boolean
@@ -33698,9 +33695,7 @@ components:
           type: array
           items:
             type: string
-          default: null
-          nullable: true
-          x-speakeasy-param-computed: false
+          nullable: false
         model:
           $ref: '#/components/schemas/AIGatewayModelSelectorConfig'
       additionalProperties: false
@@ -33745,6 +33740,7 @@ components:
           x-speakeasy-param-computed: false
       additionalProperties: false
       title: AIGatewayModelSelectorConfig
+      x-gen-no-default-null: true
     AIGatewayModelBalancerConfig:
       description: Configuration for a model's load balancer when multiple target models are configured.
       discriminator:
@@ -40512,11 +40508,9 @@ components:
               maximum: 2147483646
               minimum: 0
             logging:
-              description: Configuration for AI Gateway logging.
               type: object
-              default: null
               additionalProperties: false
-              nullable: true
+              nullable: false
               properties:
                 payloads:
                   type: boolean
@@ -40529,8 +40523,6 @@ components:
                   exclusiveMinimum: true
                   maximum: 2147483646
                   minimum: 0
-              x-gen-optional-computed: true
-              x-speakeasy-param-computed: false
             certificates:
               description: |
                 Client certificates used for mutual TLS (mTLS) authentication with the upstream agent
@@ -40632,11 +40624,9 @@ components:
               maximum: 2147483646
               minimum: 0
             logging:
-              description: Configuration for AI Gateway logging.
               type: object
-              default: null
               additionalProperties: false
-              nullable: true
+              nullable: false
               properties:
                 payloads:
                   type: boolean
@@ -40649,8 +40639,6 @@ components:
                   exclusiveMinimum: true
                   maximum: 2147483646
                   minimum: 0
-              x-gen-optional-computed: true
-              x-speakeasy-param-computed: false
             certificates:
               description: |
                 Client certificates used for mutual TLS (mTLS) authentication with the upstream agent
@@ -40752,11 +40740,9 @@ components:
               maximum: 2147483646
               minimum: 0
             logging:
-              description: Configuration for AI Gateway logging.
               type: object
-              default: null
               additionalProperties: false
-              nullable: true
+              nullable: false
               properties:
                 payloads:
                   type: boolean
@@ -40769,8 +40755,6 @@ components:
                   exclusiveMinimum: true
                   maximum: 2147483646
                   minimum: 0
-              x-gen-optional-computed: true
-              x-speakeasy-param-computed: false
             certificates:
               description: |
                 Client certificates used for mutual TLS (mTLS) authentication with the upstream agent
@@ -42549,9 +42533,7 @@ components:
           items:
             type: string
             example: foo.example.com
-          default: null
-          nullable: true
-          x-speakeasy-param-computed: false
+          nullable: false
         https_redirect_status_code:
           description: 'The status code Kong responds with when all properties of a route match except the protocol i.e. if the protocol of the request is `HTTP` instead of `HTTPS`. `Location` header is injected by Kong if the field is set to 301, 302, 307 or 308. Note: This config applies only if the route is configured to only accept the `https` protocol.'
           type: integer
@@ -42563,17 +42545,13 @@ components:
           type: array
           items:
             type: string
-          default: null
-          nullable: true
-          x-speakeasy-param-computed: false
+          nullable: false
         paths:
           description: A list of paths that match this route.
           type: array
           items:
             type: string
-          default: null
-          nullable: true
-          x-speakeasy-param-computed: false
+          nullable: false
         preserve_host:
           description: 'When matching a route via one of the `hosts` domain names, use the request `Host` header in the upstream request headers. If set to `false`, the upstream `Host` header will be that of the service''s `host`.'
           type: boolean
@@ -42609,9 +42587,7 @@ components:
           type: array
           items:
             type: string
-          default: null
-          nullable: true
-          x-speakeasy-param-computed: false
+          nullable: false
       additionalProperties: false
     AIGatewayLoggingConfig:
       description: Configuration for AI Gateway logging.
@@ -56064,6 +56040,7 @@ components:
                   type: string
                   example: '{vault://env/ADDON_MANAGED_CACHE_AZURE_TENANT_ID}'
           readOnly: true
+          x-declarative-suppress-computed-diff: true
           x-speakeasy-param-suppress-computed-diff: true
       additionalProperties: false
       required:
@@ -56197,9 +56174,75 @@ components:
         name:
           $ref: '#/components/schemas/AddOnName'
         owner:
-          $ref: '#/components/schemas/AddOnOwner'
+          description: Owner for the add-on. Set the fields for the owner kind selected by `kind`.
+          type: object
+          additionalProperties: false
+          properties:
+            kind:
+              type: string
+              enum:
+                - control-plane
+                - control-plane-group
+              x-speakeasy-unknown-values: allow
+            type:
+              $ref: '#/components/schemas/ControlPlaneAddOnOwnerType'
+            control_plane_id:
+              type: string
+              format: uuid
+              default: null
+              nullable: true
+              x-speakeasy-param-computed: false
+            control_plane_geo:
+              $ref: '#/components/schemas/ControlPlaneGeo'
+            control_plane_group_id:
+              type: string
+              format: uuid
+              default: null
+              nullable: true
+              x-speakeasy-param-computed: false
+            control_plane_group_geo:
+              $ref: '#/components/schemas/ControlPlaneGeo'
+          required:
+            - kind
         config:
-          $ref: '#/components/schemas/CreateAddOnConfig'
+          description: Configuration for a managed cache add-on.
+          type: object
+          additionalProperties: false
+          properties:
+            kind:
+              type: string
+              enum:
+                - managed-cache.v0
+            capacity_config:
+              description: Capacity tier for a managed cache add-on.
+              type: object
+              additionalProperties: false
+              properties:
+                kind:
+                  type: string
+                  enum:
+                    - tiered
+                tier:
+                  type: string
+                  enum:
+                    - micro
+                    - small
+                    - medium
+                    - large
+                    - xlarge
+                    - 2xlarge
+                    - 4xlarge
+                    - 8xlarge
+                    - 12xlarge
+                    - 16xlarge
+                    - 24xlarge
+                  x-speakeasy-unknown-values: allow
+              required:
+                - kind
+                - tier
+          required:
+            - kind
+            - capacity_config
       additionalProperties: false
       required:
         - name
@@ -56280,60 +56323,53 @@ components:
         - control_plane_group_geo
       title: ControlPlaneGroupAddOnOwner
       x-speakeasy-name-override: control_plane_group
-    CreateAddOnConfig:
-      description: Configuration for creating different types of add-ons.
-      type: object
-      oneOf:
-        - $ref: '#/components/schemas/CreateManagedCacheAddOnConfig'
-      title: CreateAddOnConfig
-    CreateManagedCacheAddOnConfig:
-      description: Configuration for creating a managed cache add-on.
-      type: object
-      properties:
-        kind:
-          description: Type of add-on configuration.
-          type: string
-          const: managed-cache.v0
-        capacity_config:
-          $ref: '#/components/schemas/ManagedCacheCapacityConfig'
-      additionalProperties: false
-      required:
-        - kind
-        - capacity_config
-      title: CreateManagedCacheAddOnConfig
-      x-speakeasy-name-override: managed_cache
     UpdateAddOnRequest:
       description: Request body for updating an add-on.
       type: object
       properties:
         config:
-          $ref: '#/components/schemas/UpdateAddOnConfig'
+          description: Updated managed cache add-on configuration.
+          type: object
+          additionalProperties: false
+          properties:
+            kind:
+              type: string
+              enum:
+                - managed-cache.v0
+            capacity_config:
+              description: Capacity tier for a managed cache add-on.
+              type: object
+              additionalProperties: false
+              properties:
+                kind:
+                  type: string
+                  enum:
+                    - tiered
+                tier:
+                  type: string
+                  enum:
+                    - micro
+                    - small
+                    - medium
+                    - large
+                    - xlarge
+                    - 2xlarge
+                    - 4xlarge
+                    - 8xlarge
+                    - 12xlarge
+                    - 16xlarge
+                    - 24xlarge
+                  x-speakeasy-unknown-values: allow
+              required:
+                - kind
+                - tier
+          required:
+            - kind
+            - capacity_config
       additionalProperties: false
       required:
         - config
       title: UpdateAddOnRequest
-    UpdateAddOnConfig:
-      description: Configuration for updating different types of add-ons.
-      type: object
-      oneOf:
-        - $ref: '#/components/schemas/UpdateManagedCacheAddOnConfig'
-      title: UpdateAddOnConfig
-    UpdateManagedCacheAddOnConfig:
-      description: Configuration for updating a managed cache add-on.
-      type: object
-      properties:
-        kind:
-          description: Type of add-on configuration.
-          type: string
-          const: managed-cache.v0
-        capacity_config:
-          $ref: '#/components/schemas/ManagedCacheCapacityConfig'
-      additionalProperties: false
-      required:
-        - kind
-        - capacity_config
-      title: UpdateManagedCacheAddOnConfig
-      x-speakeasy-name-override: managed_cache
     ManagedCacheCapacityConfig:
       description: Configuration for managed cache capacity and performance characteristics.
       type: object
@@ -56432,6 +56468,8 @@ components:
       properties:
         id:
           type: string
+          readOnly: true
+          x-speakeasy-param-suppress-computed-diff: true
         type:
           $ref: '#/components/schemas/KeyTypeEnum'
         secret:
@@ -56462,6 +56500,8 @@ components:
       properties:
         id:
           type: string
+          readOnly: true
+          x-speakeasy-param-suppress-computed-diff: true
         created_at:
           $ref: '#/components/schemas/CreatedAt'
         tags:
@@ -56544,10 +56584,9 @@ components:
           items:
             type: string
             uniqueItems: true
-          default: null
+          default: []
           nullable: true
           title: ConsumerGroups
-          x-speakeasy-param-computed: false
           x-speakeasy-param-suppress-computed-diff: true
         type:
           $ref: '#/components/schemas/ConsumerType'
@@ -56645,6 +56684,7 @@ components:
       type: array
       items:
         type: string
+      default: []
       uniqueItems: true
       x-speakeasy-param-suppress-computed-diff: true
     ConsumerGroups:
@@ -56655,6 +56695,7 @@ components:
       items:
         type: string
         uniqueItems: true
+      default: []
       title: ConsumerGroups
       x-speakeasy-param-suppress-computed-diff: true
     CentralizedConsumer:
@@ -56717,6 +56758,7 @@ components:
         type: string
         uniqueItems: true
       format: set
+      default: []
       title: RealmConsumerGroups
       x-speakeasy-param-suppress-computed-diff: true
     IpAddressesResponse:
@@ -80614,6 +80656,7 @@ components:
             cluster_name:
               description: 'An identifier for the Kafka cluster. By default, this field generates a random string. You can also set your own custom cluster identifier.  If more than one Kafka plugin is configured without a `cluster_name` (that is, if the default autogenerated value is removed), these plugins will use the same producer, and by extension, the same cluster. Logs will be sent to the leader of the cluster.'
               type: string
+              x-declarative-suppress-computed-diff: true
               x-speakeasy-param-computed: true
             compression_type:
               description: The compression codec the producer uses to compress message batches before sending them to the Kafka broker. This applies only to the Kong-to-broker hop and is independent of any HTTP-level `Content-Encoding`. Defaults to `none` (compression disabled); `lz4` is the recommended codec when enabling compression.
@@ -83132,6 +83175,7 @@ components:
             cache_tokens_salt:
               description: Salt used for generating the cache key that is used for caching the token endpoint requests.
               type: string
+              x-declarative-suppress-computed-diff: true
               x-speakeasy-param-computed: true
             cache_ttl:
               description: The default cache ttl in seconds that is used in case the cached object does not specify the expiry.
