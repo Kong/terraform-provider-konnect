@@ -15,7 +15,7 @@ type AppAuthStrategyOpenIDConnectRequest struct {
 	ID                          types.String                                `tfsdk:"id"`
 	Labels                      map[string]types.String                     `tfsdk:"labels"`
 	Name                        types.String                                `tfsdk:"name"`
-	Principals                  *AuthStrategyPrincipals                     `tfsdk:"principals"`
+	Principals                  *AIGatewaySettingsAccessPolicyEngine        `tfsdk:"principals"`
 	StrategyType                types.String                                `tfsdk:"strategy_type"`
 	SupportsMultipleCredentials types.Bool                                  `tfsdk:"supports_multiple_credentials"`
 	UpdatedAt                   types.String                                `tfsdk:"updated_at"`

@@ -2900,6 +2900,68 @@ paths:
           $ref: '#/components/responses/TooManyRequests'
       tags:
         - AI Gateway Policies
+  '/v1/ai-gateways/{gatewayId}/settings':
+    parameters:
+      - $ref: '#/components/parameters/AIGatewayId'
+    get:
+      x-speakeasy-entity-operation:
+        terraform-resource: AIGatewaySettings#read
+        terraform-datasource: null
+      operationId: get-ai-gateway-settings
+      summary: Get AI Gateway Settings
+      description: |
+        Returns the settings of an AI Gateway.
+
+        By default, only the settings that have been set are returned. If no settings have been set,
+        an empty document is returned. Use `view=effective` to return every setting, with the
+        default value for each setting that has not been set.
+      parameters:
+        - $ref: '#/components/parameters/AIGatewaySettingsView'
+      responses:
+        '200':
+          $ref: '#/components/responses/AIGatewaySettingsResponse'
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '404':
+          $ref: '#/components/responses/NotFound'
+        '429':
+          $ref: '#/components/responses/TooManyRequests'
+      tags:
+        - AI Gateway Settings
+    put:
+      x-speakeasy-entity-operation:
+        terraform-resource: 'AIGatewaySettings#create,update'
+        terraform-datasource: null
+      operationId: update-ai-gateway-settings
+      summary: Update AI Gateway Settings
+      description: |
+        Replaces the settings of an AI Gateway. A setting that is omitted from the request is unset
+        and takes its default value.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/UpdateAIGatewaySettingsRequest'
+      responses:
+        '200':
+          $ref: '#/components/responses/AIGatewaySettingsResponse'
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '404':
+          $ref: '#/components/responses/NotFound'
+        '429':
+          $ref: '#/components/responses/TooManyRequests'
+      tags:
+        - AI Gateway Settings
   '/v1/ai-gateways/{gatewayId}/snis':
     parameters:
       - $ref: '#/components/parameters/AIGatewayId'
@@ -7396,6 +7458,105 @@ paths:
           $ref: '#/components/responses/MeshControlPlaneNotFoundError'
       tags:
         - Mesh
+  /v1/policies/acls:
+    post:
+      x-speakeasy-entity-operation:
+        terraform-resource: IdentityACL#create
+        terraform-datasource: null
+      operationId: createIdentityAcl
+      summary: Create an ACL
+      description: |
+        Creates a new access control list entry.
+
+        An anchored ACL (`anchor` present) applies to the anchored principal (a group, a user, an agent, a project, or a base principal; an anchor without an id applies to every principal of that type) and is compiled into a CEDAR policy bound to that principal; the `directory_id` inside the anchor must be the anchored principal's directory. The anchor's `type` must be the principal's own type, the type the identity auth API reports for it: a base principal, a principal with no type, is anchored as `principal`. An anchor whose principal does not exist in that directory, or whose `type` does not match the principal's type, is rejected with a 404. An ACL without an anchor applies to the whole organization: a definition-form ACL's generated policy is unscoped, while a raw ACL's own `cedar_policy` text decides its coverage.
+
+        The definition form (`effect` and a list of `resources`) is compiled into a CEDAR policy, one statement per resource. All resources of an ACL currently share one `type`. A resource's `type` selects its shape: `Model` targets an upstream AI model, matched by `name` (exact or wildcard pattern, for example `glm-*`, or `*` for every model) and optionally constrained by the `provider` — a set provider keeps only the models of that provider, through ancestry; `McpServer` targets a Model Context Protocol server by id, either the whole server's tools or a granular tool selection by name — a tool selection matches the tool name on every server exposing it, not only the named one.
+
+        Alternatively a raw `cedar_policy` may be supplied, but only for an un-anchored ACL: an anchored ACL is always generated from its definition, and a raw ACL never carries a definition. Every ACL without an anchor id, raw or generated, is served to every principal and compiled as one set, so their combined `cedar_policy` bytes stay under the gateway's compile cap (256 KiB): a write that would push the organization over it is rejected with a 400.
+
+        When `effect` is `allow` the generated policy permits the matched resource; when it is `deny` the policy forbids it.
+      requestBody:
+        $ref: '#/components/requestBodies/CreateAclRequest'
+      responses:
+        '201':
+          $ref: '#/components/responses/KongAclResponse'
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '404':
+          $ref: '#/components/responses/NotFound'
+      tags:
+        - Identity ACLs
+  '/v1/policies/acls/{aclId}':
+    parameters:
+      - $ref: '#/components/parameters/IdentityACLIdMatchingParam'
+    get:
+      x-speakeasy-entity-operation:
+        terraform-resource: IdentityACL#read
+        terraform-datasource: null
+      operationId: getIdentityAcl
+      summary: Get an ACL
+      description: Retrieves a specific ACL by its ID.
+      responses:
+        '200':
+          $ref: '#/components/responses/KongAclResponse'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '404':
+          $ref: '#/components/responses/NotFound'
+      tags:
+        - Identity ACLs
+    put:
+      x-speakeasy-entity-operation:
+        terraform-resource: IdentityACL#update
+        terraform-datasource: null
+      operationId: replaceIdentityAcl
+      summary: Replace an ACL
+      description: |
+        Completely replaces an existing ACL with the provided data.
+
+        All fields must be specified; any omitted optional fields will be reset to their defaults. The same policy forms as creation apply: an anchored ACL carries its definition, an un-anchored ACL carries either a definition or a raw `cedar_policy`. A definition's CEDAR policy is regenerated from the new definition; a raw policy set is stored verbatim.
+
+        The body's `anchor` replaces the stored one, so a replace can add, change or remove the anchor. A new anchor is validated as on creation (a 404 when its principal does not exist in its directory or its `type` does not match the principal's type), and a raw `cedar_policy` body with an `anchor` is rejected with a 400.
+      requestBody:
+        $ref: '#/components/requestBodies/ReplaceAclRequest'
+      responses:
+        '200':
+          $ref: '#/components/responses/KongAclResponse'
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '404':
+          $ref: '#/components/responses/NotFound'
+      tags:
+        - Identity ACLs
+    delete:
+      x-speakeasy-entity-operation:
+        terraform-resource: IdentityACL#delete
+        terraform-datasource: null
+      operationId: deleteIdentityAcl
+      summary: Delete an ACL
+      description: |
+        Permanently deletes an ACL.
+      responses:
+        '204':
+          description: Success
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '404':
+          $ref: '#/components/responses/NotFound'
+      tags:
+        - Identity ACLs
   /v1/realms:
     post:
       x-speakeasy-entity-operation:
@@ -28485,6 +28646,21 @@ components:
       x-speakeasy-match: id
       schema:
         $ref: '#/components/schemas/UUID'
+    AIGatewaySettingsView:
+      name: view
+      in: query
+      required: false
+      description: |
+        Selects which settings are returned.
+        - `stored`: only the settings that have been set.
+        - `effective`: every setting, with the default value for each setting that has not been set.
+      schema:
+        type: string
+        default: stored
+        enum:
+          - stored
+          - effective
+        x-speakeasy-unknown-values: allow
     AIGatewaySNIIdMatchingParam:
       name: sniIdOrName
       in: path
@@ -28988,6 +29164,15 @@ components:
       schema:
         type: string
       x-speakeasy-match: id
+    IdentityACLIdMatchingParam:
+      name: aclId
+      in: path
+      required: true
+      description: Unique identifier of the ACL (UUID format)
+      x-speakeasy-match: id
+      schema:
+        type: string
+        format: uuid
     IdentityAPIKeyIdMatchingParam:
       name: apiKeyId
       in: path
@@ -71529,6 +71714,116 @@ components:
         - created_at
         - updated_at
       title: AIGatewayAuthStrategyOpenIDConnectConfig
+    AIGatewaySettingsObservability:
+      description: |-
+        Observability for all traffic of the AI Gateway. Traces, access logs and captured payloads
+        are sent to Konnect.
+
+        **Requires a minimum runtime version of `2.4`**.
+      type: object
+      properties:
+        access_logs:
+          $ref: '#/components/schemas/AIGatewaySettingsObservabilityAccessLogs'
+        payload_capture:
+          $ref: '#/components/schemas/AIGatewaySettingsObservabilityPayloadCapture'
+      additionalProperties: false
+      nullable: true
+      title: AIGatewaySettingsObservability
+      x-min-runtime-version: '2.4'
+      x-speakeasy-param-computed: false
+    AIGatewaySettingsObservabilityAccessLogs:
+      description: Access logs for all traffic of the AI Gateway.
+      type: object
+      properties:
+        enabled:
+          description: Whether access logs are recorded.
+          type: boolean
+          example: true
+          default: false
+      additionalProperties: false
+      title: AIGatewaySettingsObservabilityAccessLogs
+      x-speakeasy-param-computed: false
+    AIGatewaySettingsObservabilityPayloadCapture:
+      description: |
+        Payload capture for all traffic of the AI Gateway. It adds to the payload logging of models,
+        agents and MCP servers: a payload is captured when the entity that serves the request logs
+        payloads, or when payload capture is enabled and the request matches `sampling_rule`.
+      type: object
+      properties:
+        enabled:
+          description: Whether request payloads are captured.
+          type: boolean
+          example: true
+          default: false
+        sampling_rule:
+          description: |
+            A CEL boolean expression evaluated against the request context, with the same variables
+            as the `allow_when` and `deny_when` access rules. Only requests that match the expression
+            are captured. If omitted, every request is captured.
+          type: string
+          example: consumer.username == 'support-bot'
+          default: null
+          maxLength: 1024
+          minLength: 1
+          nullable: true
+          x-expression:
+            type: boolean
+          x-speakeasy-param-computed: false
+      additionalProperties: false
+      title: AIGatewaySettingsObservabilityPayloadCapture
+      x-speakeasy-param-computed: false
+    AIGatewaySettingsAccessPolicyEngine:
+      description: |-
+        The access policy engine for all traffic of the AI Gateway. When enabled, the access
+        policies of the organization are evaluated on every request of the AI Gateway.
+
+        **Requires a minimum runtime version of `2.4`**.
+      type: object
+      properties:
+        enabled:
+          description: Whether access policies are evaluated on every request.
+          type: boolean
+          example: true
+          default: false
+      additionalProperties: false
+      nullable: true
+      title: AIGatewaySettingsAccessPolicyEngine
+      x-min-runtime-version: '2.4'
+      x-speakeasy-param-computed: false
+    UpdateAIGatewaySettingsRequest:
+      description: |
+        Settings that apply to all traffic of an AI Gateway. Settings are grouped into records.
+        Each record and each field in a record is optional and has a default value.
+      type: object
+      properties:
+        observability:
+          $ref: '#/components/schemas/AIGatewaySettingsObservability'
+        access_policy_engine:
+          $ref: '#/components/schemas/AIGatewaySettingsAccessPolicyEngine'
+        labels:
+          $ref: '#/components/schemas/PublicLabels'
+        managed_by:
+          $ref: '#/components/schemas/ManagedBy'
+      additionalProperties: false
+    AIGatewaySettings:
+      description: |
+        Settings that apply to all traffic of an AI Gateway. Settings are grouped into records.
+        Each record and each field in a record is optional and has a default value.
+      type: object
+      properties:
+        observability:
+          $ref: '#/components/schemas/AIGatewaySettingsObservability'
+        access_policy_engine:
+          $ref: '#/components/schemas/AIGatewaySettingsAccessPolicyEngine'
+        labels:
+          $ref: '#/components/schemas/PublicLabels'
+        managed_by:
+          $ref: '#/components/schemas/ManagedBy'
+        created_at:
+          $ref: '#/components/schemas/CreatedAt'
+        updated_at:
+          $ref: '#/components/schemas/UpdatedAt'
+      additionalProperties: false
     TooManyRequestsError:
       description: standard error
       type: object
@@ -74835,6 +75130,195 @@ components:
       nullable: true
       title: ExpiresAt
       x-speakeasy-param-computed: false
+    AclEffect:
+      description: |
+        Whether the ACL allows or denies access to the matched resources. An `allow` ACL generates a CEDAR `permit` policy, a `deny` ACL generates a `forbid` policy. The ACL's effect is distinct from the CEDAR `action` it guards (`CallModel` for models; `CallTool` for tools and `Connect` for an MCP server's session), which the ACL does not choose. For a request the gateway enforces ACLs on — model calls, and MCP requests when MCP enforcement is enabled — a request no `allow` ACL matches is denied, and when an `allow` and a `deny` ACL both match, the deny applies.
+      type: string
+      enum:
+        - allow
+        - deny
+      x-speakeasy-param-computed: false
+      x-speakeasy-unknown-values: allow
+    AclAnchor:
+      description: |
+        The principal the ACL is anchored to — or, with the id omitted, the principal type. The anchor's `type` must be the anchored principal's own type, as the identity auth API reports it. The anchor scopes the ACL: a group anchor with an id applies to every principal that is a member of it; any other anchor with an id applies to that principal. An anchor without an id applies to every principal of that type in the organization, and to nothing else.
+      type: object
+      properties:
+        type:
+          description: The type of the anchored principal.
+          type: string
+          enum:
+            - group
+            - user
+            - agent
+            - project
+            - principal
+          x-speakeasy-unknown-values: allow
+        id:
+          description: 'The id of the anchored principal. Omitted, the ACL applies to every principal of the anchor type in the organization.'
+          type: string
+          format: uuid
+          x-speakeasy-param-computed: false
+        directory_id:
+          description: The directory the principal lives in. Required with the id and omitted without it.
+          type: string
+          format: uuid
+          default: null
+          nullable: true
+          x-speakeasy-param-computed: false
+        display_name:
+          description: 'The name of the anchored principal, read when the ACL is returned.'
+          type: string
+          nullable: true
+          readOnly: true
+          x-speakeasy-param-suppress-computed-diff: true
+      required:
+        - type
+      x-speakeasy-param-computed: false
+    AclCedarPolicy:
+      description: |
+        A raw CEDAR policy set, stored and served as the ACL's policy verbatim. Only valid on an ACL without an `anchor` — an anchored ACL is always compiled from its definition, never from raw policy text. The policy set must parse and validate against the ACL CEDAR schema; a policy that does not is rejected. A `forbid` scoped `principal is OIDC` or `principal == OIDC::"…"` is rejected too: a token linked to an identity makes the identity the request principal, with the OIDC entity as its parent, so that forbid would not match it. Scope it `principal in OIDC::"…"` instead. A `permit` written that way is accepted, since it only under-grants.
+
+        The ACL CEDAR schema declares the principal entities `User`, `Agent`, `Project`, `Group`, `Principal` (a base principal, with no type) and `OIDC`. The `type` the auth API reports selects the entity type. Every identity entity carries `id`, `display_name`, `type` and `metadata`; users, agents and base principals are members of their `Group` entities, and a project belongs to nothing. `metadata` is a `PrincipalMetadata` entity holding one tag per metadata key, read with `principal.metadata.hasTag("k") && principal.metadata.getTag("k").strings.contains("v")`; a tag carries `strings`, `booleans` and `numbers` sets. `OIDC` carries `sub`, `iss` and `claims`, an `OIDCClaims` entity read the same way. The resources are `Model` (`name`, whose provider is the parent entity `Provider`, selected with `resource in Provider::"id"`), `MCP` (an MCP server, `name`) and `Tool` (`name`, a member of its `MCP` server); the actions are `CallModel` on `Model`, `CallTool` on `Tool` and `Connect` on `MCP`. Every action takes any of those principals and the same request context: `source_ip`, `forwarded_for`, `host`, `method`, `path`, `scheme`, `port`, `headers` (a set of `{name, value}` records), `cost_tags` (a set of `{key, value}` records, always present), `deployment` (`gateway_id`), and the delegation fields `actors` and `calling_actor`. A tag comes from a request header, so a caller chooses it: grant on the principal, and use a tag to narrow a grant or key a deny. The gateway provides entity names and MCP server ids in lower case, so a raw policy must match them in lower case.
+      type: string
+      maxLength: 65536
+      minLength: 1
+    AclResourceName:
+      description: |
+        Name of the resource targeted by the ACL: either an exact name (for example `claude-sonnet-4-5`) or a wildcard pattern (for example `glm-*`), where `*` matches any sequence and may not lead the name. Besides letters and digits, a name may carry `.`, `_`, `-`, `/` and `:` (for example `meta-llama/llama-3-70b`). A literal `*` in a name is escaped as `\*`: the name `\*foo` matches exactly the resource named `*foo`, not every resource whose name ends in `foo`. Matching is case-insensitive: names are normalized to lower case in the generated CEDAR policy.
+      type: string
+      maxLength: 255
+      minLength: 1
+      pattern: '^([a-zA-Z0-9]|\\\*)([a-zA-Z0-9._:/-]|\\\*|\*)*$'
+    AclResourceDimension:
+      description: |
+        Exact id of the `provider` constraining the resource selection. Wildcards are not supported. Matching is case-insensitive: ids are normalized to lower case in the generated CEDAR policy.
+      type: string
+      maxLength: 255
+      minLength: 1
+      pattern: '^[a-zA-Z0-9][a-zA-Z0-9._:/-]*$'
+      x-speakeasy-param-computed: false
+    AclResource:
+      description: |
+        A resource the ACL targets, discriminated by its `type`: a `Model` selected by name, or an `McpServer` selected by id with an optional tool selection.
+      type: object
+      properties:
+        type:
+          description: 'The type of the resource, either an upstream AI model or an MCP server.'
+          type: string
+          enum:
+            - Model
+            - McpServer
+          x-speakeasy-unknown-values: allow
+        name:
+          description: 'The name of the model, or the id of the MCP server. `*` alone selects every model or every MCP server.'
+          type: string
+          maxLength: 255
+          minLength: 1
+        provider:
+          $ref: '#/components/schemas/AclResourceDimension'
+        tools:
+          description: The tools the ACL selects on an `McpServer` resource. Absent covers the whole server. Not allowed on a `Model` resource.
+          type: array
+          items:
+            $ref: '#/components/schemas/AclResourceName'
+          default: null
+          maxItems: 64
+          minItems: 1
+          nullable: true
+          x-speakeasy-param-computed: false
+      required:
+        - type
+        - name
+    AclResourceList:
+      description: |
+        The resources the ACL targets, one CEDAR statement each. An ACL for a single resource carries a one-item list. All items must currently share one `type`; a list mixing types is rejected with a 400.
+      type: array
+      items:
+        $ref: '#/components/schemas/AclResource'
+      maxItems: 64
+      minItems: 1
+      x-speakeasy-param-computed: false
+    AclDisplayName:
+      description: Human readable name of the ACL.
+      type: string
+      maxLength: 255
+      minLength: 1
+    CreateAclBody:
+      description: |
+        An ACL carries either a definition — `effect` and its `resources` — or a raw `cedar_policy`, never both. A raw policy set is only valid without an `anchor`; an anchored ACL is always compiled from its definition. The definition form is valid with or without an `anchor`.
+      type: object
+      properties:
+        display_name:
+          $ref: '#/components/schemas/AclDisplayName'
+        anchor:
+          $ref: '#/components/schemas/AclAnchor'
+        effect:
+          $ref: '#/components/schemas/AclEffect'
+        resources:
+          $ref: '#/components/schemas/AclResourceList'
+        cedar_policy:
+          $ref: '#/components/schemas/AclCedarPolicy'
+        labels:
+          $ref: '#/components/schemas/Labels'
+        managed_by:
+          $ref: '#/components/schemas/ManagedBy'
+      required:
+        - display_name
+    ReplaceAclBody:
+      description: |
+        An ACL carries either a definition — `effect` and its `resources` — or a raw `cedar_policy`, never both. A raw policy set is only valid without an `anchor`; an anchored ACL is always compiled from its definition. The definition form is valid with or without an `anchor`. All fields must be specified; any omitted optional fields will be reset to their defaults.
+      type: object
+      properties:
+        display_name:
+          $ref: '#/components/schemas/AclDisplayName'
+        anchor:
+          $ref: '#/components/schemas/AclAnchor'
+        effect:
+          $ref: '#/components/schemas/AclEffect'
+        resources:
+          $ref: '#/components/schemas/AclResourceList'
+        cedar_policy:
+          $ref: '#/components/schemas/AclCedarPolicy'
+        labels:
+          $ref: '#/components/schemas/Labels'
+        managed_by:
+          $ref: '#/components/schemas/ManagedBy'
+      required:
+        - display_name
+    KongAcl:
+      description: |
+        An access control entry. An anchored ACL applies to the anchored principal or principal type (a group, user, agent, project, or base principal); an ACL without an anchor applies to the whole organization, with a raw ACL's coverage decided by its own `cedar_policy` text. Definition-form ACLs carry `effect` and their `resources`. Every ACL carries a `cedar_policy`: generated from the definition, or the text as submitted for a raw ACL.
+      type: object
+      properties:
+        id:
+          $ref: '#/components/schemas/UUID'
+        display_name:
+          $ref: '#/components/schemas/AclDisplayName'
+        anchor:
+          $ref: '#/components/schemas/AclAnchor'
+        effect:
+          $ref: '#/components/schemas/AclEffect'
+        resources:
+          $ref: '#/components/schemas/AclResourceList'
+        cedar_policy:
+          $ref: '#/components/schemas/AclCedarPolicy'
+        labels:
+          $ref: '#/components/schemas/Labels'
+        created_at:
+          $ref: '#/components/schemas/CreatedAt'
+        updated_at:
+          $ref: '#/components/schemas/UpdatedAt'
+        managed_by:
+          $ref: '#/components/schemas/ManagedBy'
+      required:
+        - id
+        - display_name
+        - cedar_policy
+        - labels
+        - created_at
+        - updated_at
+        - managed_by
     DataPlaneClientCertificate:
       x-speakeasy-entity: GatewayDataPlaneClientCertificate
       type: object
@@ -121202,6 +121686,20 @@ components:
         application/json:
           schema:
             $ref: '#/components/schemas/ReplaceTrustedIdpBody'
+    CreateAclRequest:
+      description: ACL to be created
+      required: true
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/CreateAclBody'
+    ReplaceAclRequest:
+      description: ACL to be replaced
+      required: true
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/ReplaceAclBody'
     DataPlaneClientCertificateRequest:
       content:
         application/json:
@@ -123374,6 +123872,12 @@ components:
         application/json:
           schema:
             $ref: '#/components/schemas/AIGatewayAuthStrategy'
+    AIGatewaySettingsResponse:
+      description: The settings of the AI Gateway.
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/AIGatewaySettings'
     TooManyRequests:
       description: Too Many Requests
       content:
@@ -123482,6 +123986,12 @@ components:
         application/json:
           schema:
             $ref: '#/components/schemas/TrustedIdp'
+    KongAclResponse:
+      description: Response containing a single ACL object
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/KongAcl'
     DataPlaneClientCertificateResponse:
       description: Response body for retrieving a dp-client-certificate.
       content:
@@ -123874,6 +124384,8 @@ tags:
     description: MCP Servers that expose tools for AI Gateway integrations.
   - name: AI Gateway Model Providers
     description: Model providers that define the backend AI service connections for the AI Gateway.
+  - name: AI Gateway Settings
+    description: Settings that apply to all traffic of an AI Gateway.
   - name: budgets
     description: 'Budgets set spending limits, or exemptions from them, for parts of the organization''s usage. These operations manage budgets and their notification rules, and read balances, firings, and notification events.'
   - name: notification-channels
@@ -123912,6 +124424,9 @@ tags:
     description: |
       Trusted IdPs configure the external identity providers a token-vault enabled directory trusts when
       validating tokens. A directory can trust several IdPs, each with a distinct issuer.
+  - name: Identity ACLs
+    description: |
+      ACLs define access control entries that allow or deny access to a resource type. An ACL is anchored to a principal (a group, user, agent, project, or base principal) through its `anchor` and applies to that principal (for a group with an id, every principal that is a member of it) or, for an anchor without an id, to every principal of that type in the organization; an ACL without an anchor applies to the whole organization — a definition-form ACL's generated policy is unscoped, while a raw ACL's own `cedar_policy` text decides its coverage. Supports `Model` ACLs on upstream AI models and `McpServer` ACLs on Model Context Protocol servers and their tools.
   - description: DP Certificates
     name: DP Certificates
   - description: Custom Plugin Schemas

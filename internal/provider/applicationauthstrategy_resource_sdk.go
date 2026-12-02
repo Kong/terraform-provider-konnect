@@ -57,7 +57,7 @@ func (r *ApplicationAuthStrategyResourceModel) RefreshFromSharedCreateAppAuthStr
 			if resp.AppAuthStrategyKeyAuthResponse.Principals == nil {
 				r.KeyAuth.Principals = nil
 			} else {
-				r.KeyAuth.Principals = &tfTypes.AuthStrategyPrincipals{}
+				r.KeyAuth.Principals = &tfTypes.AIGatewaySettingsAccessPolicyEngine{}
 				r.KeyAuth.Principals.Enabled = types.BoolPointerValue(resp.AppAuthStrategyKeyAuthResponse.Principals.Enabled)
 			}
 			r.KeyAuth.StrategyType = types.StringValue(string(resp.AppAuthStrategyKeyAuthResponse.StrategyType))
@@ -110,7 +110,7 @@ func (r *ApplicationAuthStrategyResourceModel) RefreshFromSharedCreateAppAuthStr
 			if resp.AppAuthStrategyOpenIDConnectResponse.Principals == nil {
 				r.OpenidConnect.Principals = nil
 			} else {
-				r.OpenidConnect.Principals = &tfTypes.AuthStrategyPrincipals{}
+				r.OpenidConnect.Principals = &tfTypes.AIGatewaySettingsAccessPolicyEngine{}
 				r.OpenidConnect.Principals.Enabled = types.BoolPointerValue(resp.AppAuthStrategyOpenIDConnectResponse.Principals.Enabled)
 			}
 			r.OpenidConnect.StrategyType = types.StringValue(string(resp.AppAuthStrategyOpenIDConnectResponse.StrategyType))

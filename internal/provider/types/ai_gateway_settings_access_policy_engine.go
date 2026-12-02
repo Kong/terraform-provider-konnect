@@ -6,6 +6,6 @@ import (
 	"github.com/hashicorp/terraform-plugin-framework/types"
 )
 
-type AuthStrategyPrincipals struct {
+type AIGatewaySettingsAccessPolicyEngine struct {
 	Enabled types.Bool `tfsdk:"enabled"`
 }
