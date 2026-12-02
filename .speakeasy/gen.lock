@@ -5,12 +5,12 @@ management:
   docVersion: 2.0.0
   speakeasyVersion: 1.811.0
   generationVersion: 2.968.1
-  releaseVersion: 3.30.0
-  configChecksum: 30f308d4b5db042596c7bbcc2d999635
+  releaseVersion: 3.31.0
+  configChecksum: 986b872d4eef0df900d8580a5dac0985
 persistentEdits:
-  generation_id: 45abaa1b-d752-4bb0-8e4d-7bef05274f71
-  pristine_commit_hash: 62dc1ec9208c669624e58bcf9fd209c7f13aa9fd
-  pristine_tree_hash: fa8011d5caba23cb215821bfa4a93484cd147e6e
+  generation_id: f6da47fd-05a3-498e-8709-d4cdaa2090f1
+  pristine_commit_hash: bfd7f25ab35708dc3dadddf83e6080e261205da0
+  pristine_tree_hash: cf3ca4a608834b9fb7ee79ff287255cfc3baf0d7
 features:
   terraform:
     additionalDependencies: 0.1.0
@@ -110,8 +110,8 @@ trackedFiles:
     pristine_git_object: 789a06eeee2dbb35228b4769d2ee9b62c99349b5
   examples/provider/provider.tf:
     id: 954e955c0240
-    last_write_checksum: sha1:afc492eba90af9a348445ec26960f0c6becdec36
-    pristine_git_object: efc83de9cc64540371eb659346daf95c35d97626
+    last_write_checksum: sha1:7b0df1d9fe547922ac19da2f4ff8ffed7f6d3413
+    pristine_git_object: 5bc4b9beeb17c2eee2cec89d1605970783cf6f96
   examples/resources/konnect_ai_cost_budget/import-by-string-id.tf:
     id: 89b0262e3675
     last_write_checksum: sha1:22da3ed2a37be034f22412bd96ed571dab991d1a
@@ -9754,8 +9754,8 @@ trackedFiles:
     pristine_git_object: 0cc33c05be457d0aa9e62887de89994dc15832e6
   internal/sdk/konnect.go:
     id: defee4f1aaf8
-    last_write_checksum: sha1:391c0ffd904de8ea811c533b92ffed4481f92ae3
-    pristine_git_object: 03c09354cb43c1411fccccfb80e4e872e05c5fd4
+    last_write_checksum: sha1:23584bd7ff0a303330098caaec08cb135247a74a
+    pristine_git_object: 3056b50543b5a6d138eae8345f607b08b52da119
   internal/sdk/mesh.go:
     id: c3f36614baba
     last_write_checksum: sha1:debb643dd2f4706132d47584ec6eaea61339bd17
