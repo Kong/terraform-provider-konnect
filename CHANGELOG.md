@@ -1,7 +1,7 @@
 # Changelog
 
 ## 3.31.0
-> Released 2026/??/??
+> Released 2026/12/02
 
 # BREAKING CHANGES
 * NA
