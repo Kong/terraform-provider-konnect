@@ -1,7 +1,15 @@
+variable "dcr_test_issuer" {
+  type = string
+}
+
+variable "dcr_test_issuer_two" {
+  type = string
+}
+
 resource "konnect_dcr_provider" "my_dcrprovider" {
   kong_identity = {
     dcr_config = {}
-    issuer     = "https://issuer.example.com"
+    issuer = var.dcr_test_issuer
     name       = "my-dcr-provider"
     labels = {
       team = "platform"
@@ -19,7 +27,7 @@ resource "konnect_application_auth_strategy" "my_authstrategy" {
 
     configs = {
       openid_connect = {
-        issuer           = "https://issuer.example.com"
+        issuer = var.dcr_test_issuer
         credential_claim = ["sub"]
         auth_methods     = ["client_credentials"]
         scopes           = ["openid"]

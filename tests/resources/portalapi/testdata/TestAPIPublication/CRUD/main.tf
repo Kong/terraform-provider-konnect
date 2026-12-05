@@ -1,6 +1,6 @@
 resource "konnect_api" "my_api" {
   description = "My API Description"
-  name         = "MyAPI for Documents"
+  name         = "MyAPI for Publication"
   slug         = "my-api-v1-publication"
   version      = "v1"
 }

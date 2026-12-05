@@ -1,7 +1,14 @@
 package portalapi
 
 import (
+	"bytes"
+	"encoding/json"
+	"fmt"
+	"net/http"
+	"os"
+	"strings"
 	"testing"
+	"time"
 
 	"github.com/hashicorp/terraform-plugin-testing/compare"
 	"github.com/hashicorp/terraform-plugin-testing/config"
@@ -12,7 +19,11 @@ import (
 )
 
 func TestDcrProvider(t *testing.T) {
-	t.Parallel()
+	nonce := fmt.Sprintf("%d", time.Now().UnixNano())
+	issuerOne := createDCRTestAuthServer(t, "one-"+nonce)
+	issuerTwo := createDCRTestAuthServer(t, "two-"+nonce)
+	t.Setenv("TF_VAR_dcr_test_issuer", issuerOne)
+	t.Setenv("TF_VAR_dcr_test_issuer_two", issuerTwo)
 
 	t.Run("kong_identity", func(t *testing.T) {
 		resource.Test(t, resource.TestCase{
@@ -23,7 +34,7 @@ func TestDcrProvider(t *testing.T) {
 					ConfigDirectory: config.TestStepDirectory(),
 					Check: resource.ComposeAggregateTestCheckFunc(
 						resource.TestCheckResourceAttr("konnect_dcr_provider.my_dcrprovider", "kong_identity.name", "my-dcr-provider"),
-						resource.TestCheckResourceAttr("konnect_dcr_provider.my_dcrprovider", "kong_identity.issuer", "https://issuer.example.com"),
+						resource.TestCheckResourceAttr("konnect_dcr_provider.my_dcrprovider", "kong_identity.issuer", issuerOne),
 						resource.TestCheckResourceAttr("konnect_dcr_provider.my_dcrprovider", "kong_identity.labels.team", "platform"),
 						resource.TestCheckResourceAttr("konnect_dcr_provider.my_dcrprovider", "active", "false"),
 					),
@@ -136,7 +147,7 @@ func TestDcrProvider(t *testing.T) {
 					ConfigPlanChecks:  replacePlan,
 					ConfigStateChecks: idState(),
 					Check: resource.ComposeAggregateTestCheckFunc(
-						resource.TestCheckResourceAttr("konnect_dcr_provider.my_dcrprovider", "kong_identity.issuer", "https://issuer-changed.example.com"),
+						resource.TestCheckResourceAttr("konnect_dcr_provider.my_dcrprovider", "kong_identity.issuer", issuerTwo),
 					),
 				},
 				{
@@ -152,4 +163,61 @@ func TestDcrProvider(t *testing.T) {
 			},
 		})
 	})
+}
+
+func createDCRTestAuthServer(t *testing.T, name string) string {
+	t.Helper()
+	token := os.Getenv("KONNECT_TOKEN")
+	if token == "" {
+		t.Fatal("KONNECT_TOKEN is required to create Kong Identity auth servers for DCR acceptance tests")
+	}
+	server := os.Getenv("E2E_SERVER_URL")
+	if server == "" {
+		server = "https://us.api.konghq.com"
+	} else if !strings.HasPrefix(server, "http://") && !strings.HasPrefix(server, "https://") {
+		server = "https://" + server
+	}
+	body, err := json.Marshal(map[string]string{"name": "tf-dcr-acceptance-" + name, "audience": "local-demo"})
+	if err != nil {
+		t.Fatal(err)
+	}
+	request, err := http.NewRequest(http.MethodPost, strings.TrimRight(server, "/")+"/v1/auth-servers", bytes.NewReader(body))
+	if err != nil {
+		t.Fatal(err)
+	}
+	request.Header.Set("Authorization", "Bearer "+token)
+	request.Header.Set("Content-Type", "application/json")
+	response, err := http.DefaultClient.Do(request)
+	if err != nil {
+		t.Fatalf("create Kong Identity auth server: %v", err)
+	}
+	defer response.Body.Close()
+	var created struct {
+		ID     string `json:"id"`
+		Issuer string `json:"issuer"`
+	}
+	if err := json.NewDecoder(response.Body).Decode(&created); err != nil {
+		t.Fatalf("decode Kong Identity auth server response (HTTP %d): %v", response.StatusCode, err)
+	}
+	if response.StatusCode < 200 || response.StatusCode >= 300 || created.ID == "" || created.Issuer == "" {
+		t.Fatalf("create Kong Identity auth server returned HTTP %d without an id and issuer", response.StatusCode)
+	}
+	t.Cleanup(func() {
+		deleteRequest, err := http.NewRequest(http.MethodDelete, strings.TrimRight(server, "/")+"/v1/auth-servers/"+created.ID+"?force=true", nil)
+		if err != nil {
+			t.Errorf("build Kong Identity auth server cleanup request: %v", err)
+			return
+		}
+		deleteRequest.Header.Set("Authorization", "Bearer "+token)
+		deleteResponse, err := http.DefaultClient.Do(deleteRequest)
+		if err != nil {
+			t.Errorf("delete Kong Identity auth server: %v", err)
+			return
+		}
+		deleteResponse.Body.Close()
+		if deleteResponse.StatusCode < 200 || deleteResponse.StatusCode >= 300 {
+			t.Errorf("delete Kong Identity auth server returned HTTP %d", deleteResponse.StatusCode)
+		}
+	})
+	return created.Issuer
 }
