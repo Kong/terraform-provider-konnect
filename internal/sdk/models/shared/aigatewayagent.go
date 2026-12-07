@@ -3,6 +3,8 @@
 package shared
 
 import (
+	"errors"
+	"fmt"
 	"github.com/kong/terraform-provider-konnect/v3/internal/sdk/internal/utils"
 	"time"
 )
@@ -115,6 +117,77 @@ func (e *AIGatewayAgentProtocol) IsExact() bool {
 	return false
 }
 
+type AIGatewayAgentRouteType string
+
+const (
+	AIGatewayAgentRouteTypeAIGatewayRouteConfig AIGatewayAgentRouteType = "AIGatewayRouteConfig"
+)
+
+// AIGatewayAgentRoute - The route of the agent.
+type AIGatewayAgentRoute struct {
+	AIGatewayRouteConfig *AIGatewayRouteConfig `queryParam:"inline" union:"member"`
+
+	Type AIGatewayAgentRouteType
+}
+
+func CreateAIGatewayAgentRouteAIGatewayRouteConfig(aiGatewayRouteConfig AIGatewayRouteConfig) AIGatewayAgentRoute {
+	typ := AIGatewayAgentRouteTypeAIGatewayRouteConfig
+
+	return AIGatewayAgentRoute{
+		AIGatewayRouteConfig: &aiGatewayRouteConfig,
+		Type:                 typ,
+	}
+}
+
+func (u *AIGatewayAgentRoute) UnmarshalJSON(data []byte) (err error) {
+	previous := *u
+	*u = AIGatewayAgentRoute{}
+	defer func() {
+		if err != nil {
+			*u = previous
+		}
+	}()
+
+	var candidates []utils.UnionCandidate
+
+	// Collect all valid candidates
+	var aiGatewayRouteConfig AIGatewayRouteConfig = AIGatewayRouteConfig{}
+	if err := utils.UnmarshalJSON(data, &aiGatewayRouteConfig, "", true, nil); err == nil {
+		candidates = append(candidates, utils.UnionCandidate{
+			Type:  AIGatewayAgentRouteTypeAIGatewayRouteConfig,
+			Value: &aiGatewayRouteConfig,
+		})
+	}
+
+	if len(candidates) == 0 {
+		return fmt.Errorf("could not unmarshal `%s` into any supported union types for AIGatewayAgentRoute", string(data))
+	}
+
+	// Pick the best candidate using multi-stage filtering
+	best := utils.PickBestUnionCandidate(candidates, data)
+	if best == nil {
+		return fmt.Errorf("could not unmarshal `%s` into any supported union types for AIGatewayAgentRoute", string(data))
+	}
+
+	// Set the union type and value based on the best candidate
+	u.Type = best.Type.(AIGatewayAgentRouteType)
+	switch best.Type {
+	case AIGatewayAgentRouteTypeAIGatewayRouteConfig:
+		u.AIGatewayRouteConfig = best.Value.(*AIGatewayRouteConfig)
+		return nil
+	}
+
+	return fmt.Errorf("could not unmarshal `%s` into any supported union types for AIGatewayAgentRoute", string(data))
+}
+
+func (u AIGatewayAgentRoute) MarshalJSON() ([]byte, error) {
+	if u.AIGatewayRouteConfig != nil {
+		return utils.MarshalJSON(u.AIGatewayRouteConfig, "", true)
+	}
+
+	return nil, errors.New("could not marshal union type AIGatewayAgentRoute: all fields are null")
+}
+
 // AIGatewayAgentLogging - Configuration for AI Gateway logging.
 type AIGatewayAgentLogging struct {
 	Payloads *bool `default:"false" json:"payloads"`
@@ -172,8 +245,8 @@ type AIGatewayAgentConfig struct {
 	Path *string `json:"path,omitempty"`
 	// Configuration applied when proxying to the upstream service, including authentication.
 	Upstream *AIGatewayMCPServerUpstreamConfigOutput `json:"upstream,omitempty"`
-	// Configuration for an AI Gateway route.
-	Route *AIGatewayRouteConfig `json:"route,omitempty"`
+	// The route of the agent.
+	Route *AIGatewayAgentRoute `json:"route,omitempty"`
 	// HTTP/HTTPS proxy configuration for outbound requests to the upstream AI provider.
 	Proxy *AIGatewayProxyConfigOutput `json:"proxy,omitempty"`
 	// Maximum size of request body to parse. Set to 0 for unlimited.
@@ -257,7 +330,7 @@ func (a *AIGatewayAgentConfig) GetUpstream() *AIGatewayMCPServerUpstreamConfigOu
 	return a.Upstream
 }
 
-func (a *AIGatewayAgentConfig) GetRoute() *AIGatewayRouteConfig {
+func (a *AIGatewayAgentConfig) GetRoute() *AIGatewayAgentRoute {
 	if a == nil {
 		return nil
 	}

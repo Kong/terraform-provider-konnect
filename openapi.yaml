@@ -277,6 +277,7 @@ paths:
         - `effect` can't change. If the request changes it, it fails with `400` naming `effect`.
         - A changed `limit`, `scope`, or `window` applies to the whole current budget window.
         - Removing `scope.each` while the notification rule's message uses `{{entity.field}}` or `{{entity.value}}` fails with `400` naming `scope.each`. Change the message first.
+        - A `scope` that leaves the notification rule with a recipient it can't have fails with `400` naming `scope`: any recipient on a budget that is no longer for a person or a team, or `recipients.subject` on a budget that became a team's. Turn the recipient off in the rule first. Moving a budget from one person to another, or from one team to another, succeeds.
         - Every replacement evaluates the budget's notification rule against the stored budget. A threshold that spend in the current budget window has reached fires at once, unless it already fired for that window and limit. A changed limit, or a changed window that moves the current window's start, therefore lets the thresholds fire again. A changed scope doesn't, but a changed `each` can fire for derived values new to the window. The evaluation runs after the budget is stored, so if it fails, retrying the same request completes it.
         - A caller whose access covers only particular principals or groups replaces a budget that lies within its groups alone, or one within its principals and groups that it created. Replacing any other budget it can see fails with `403`. The replacement's `scope` must keep the budget replaceable by the caller, or the request fails with `400` naming `scope`.
         - The server assigns identifiers, so if the organization has no budget with this identifier that the caller can see, or the identifier isn't a valid UUID, the request fails with `404` and doesn't create one.
@@ -385,7 +386,7 @@ paths:
       operationId: get-cost-notification-rule
       summary: Get a budget's notification rule
       description: |-
-        Returns a limit budget's notification rule: the thresholds at which it fires, the channels that receive the alerts, and the wording of its messages. A budget has at most one rule.
+        Returns a limit budget's notification rule: its actions, each with the thresholds at which it alerts and the channels and recipients that receive the alerts, and the wording of its messages. A budget has at most one rule.
 
         If the budget has no rule, the organization has no budget with this identifier that the caller can see, or the identifier isn't a valid UUID, the request fails with `404`. An exemption has no rule, so if the budget is an exemption, the request fails with `400`.
       parameters:
@@ -438,12 +439,16 @@ paths:
       operationId: upsert-cost-notification-rule
       summary: Create or replace a notification rule
       description: |-
-        Creates a limit budget's notification rule, or replaces its `thresholds`, `channels`, and `message`, and returns the rule. The response status is `201` when the request creates the rule and `200` when it replaces one.
+        Creates a limit budget's notification rule, or replaces its actions and `message`, and returns the rule. The response status is `201` when the request creates the rule and `200` when it replaces one.
 
+        - A rule has one or more actions, each with its own thresholds, channels, and recipients. Send them in `actions`, or send one action as `thresholds` with the optional `channels` and `recipients`. A request with `actions` and any of those three fails with `400`, and `invalid_parameters` names `actions`.
+        - An action sends only the highest of its thresholds crossed so far. When spend crosses thresholds of several actions at once, each of those actions sends its own alert.
         - The service evaluates the rule at once, so a threshold that spend in the current budget window has already reached fires right away. A threshold already recorded for this budget window, derived budget, and limit doesn't fire again. The evaluation runs after the rule is stored, so if it fails, retrying the same request completes it.
-        - Omitting `message` or sending `null` restores the built-in wording. An omitted `managed_by` resets to `{}`.
-        - Removing a threshold or channel keeps the firings and deliveries already recorded, and pending deliveries are still sent.
-        - If a listed channel doesn't exist in the organization, the request fails with `400`, and `invalid_parameters` names `channels[i].id` with the rule `missing_reference`.
+        - Omitting `message` or sending `null` restores the built-in wording. An omitted `managed_by` resets to `{}`, and an omitted `recipients` turns both recipients off.
+        - Removing a threshold, channel, recipient, or action keeps the firings and deliveries already recorded, and pending deliveries are still sent.
+        - If `recipients` turns on a recipient that the budget's scope can't have, the request fails with `400`. `invalid_parameters` names `recipients.subject` or `recipients.team_manager` with the rule `dependent_fields` and `dependents: ["scope"]`. `subject` needs a budget for a person, and `team_manager` needs a budget for a person or a team. A member of an action is named by the action's position, such as `actions[1].recipients.subject`.
+        - Until alert recipients are enabled for the organization, a request that turns on a recipient the stored rule has on in no action fails with `400` naming that field. A request that keeps a stored recipient, moves it to another action, changes its `levels`, or turns it off succeeds. Until then a request with several actions also fails with `400` naming `actions`, unless the stored rule has several.
+        - If a listed channel doesn't exist in the organization, the request fails with `400`, and `invalid_parameters` names `channels[i].id`, or `actions[i].channels[j].id` for a channel of an action, with the rule `missing_reference`.
         - If `message` has an unknown placeholder or a `{{` without a closing `}}`, the request fails with `400`. It fails the same way when `message` uses `{{entity.field}}` or `{{entity.value}}` on a budget without `each`.
         - If the budget is an exemption, the request fails with `400`. If the organization has no budget with this identifier that the caller can see, or the identifier isn't a valid UUID, the request fails with `404`.
       parameters:
@@ -467,14 +472,17 @@ paths:
                   description: |-
                     The shares of the limit at which the rule fires. Each threshold fires at most once per budget window, derived budget, and limit, and changing the limit lets the thresholds fire again.
 
-                    1 to 10 thresholds, each with a different `percent`.
+                    1 to 10 thresholds, each with a different `percent`. Required unless the request sends `actions`.
                   type: array
                   items:
                     $ref: '#/components/schemas/AICostNotificationThreshold'
                   format: set
+                  default: null
                   maxItems: 10
                   minItems: 1
+                  nullable: true
                   uniqueItems: true
+                  x-speakeasy-param-computed: false
                 channels:
                   description: |-
                     The channels that receive the rule's alerts.
@@ -495,6 +503,27 @@ paths:
                   format: set
                   default: []
                   maxItems: 10
+                recipients:
+                  default:
+                    subject: false
+                    team_manager: null
+                  allOf:
+                    - $ref: '#/components/schemas/AICostNotificationRuleRecipientsInput'
+                actions:
+                  description: |-
+                    The rule's actions. Each action has its own thresholds, channels, and recipients, so different thresholds can alert different people.
+
+                    Send either `actions`, or `thresholds` with the optional `channels` and `recipients`, which describe one action. A request with `actions` and any of those three fails with `400`. One action in `actions` means the same as the three members.
+
+                    1 to 10 actions. Together they hold at most 10 different percents and at most 10 different channels. A rule can have several actions once alert recipients are enabled for the organization, which `alert_recipients` on `GET /v1/ai-cost-management/me` reports; before that a request with several fails with `400`.
+                  type: array
+                  items:
+                    $ref: '#/components/schemas/AICostNotificationRuleActionInput'
+                  default: null
+                  maxItems: 10
+                  minItems: 1
+                  nullable: true
+                  x-speakeasy-param-computed: false
                 message:
                   description: |-
                     The wording of the rule's alerts on every channel, or `null` for the built-in wording.
@@ -581,8 +610,6 @@ paths:
                   allOf:
                     - $ref: '#/components/schemas/ManagedBy'
               additionalProperties: false
-              required:
-                - thresholds
       responses:
         '200':
           description: The notification rule after the replacement.
@@ -882,7 +909,9 @@ paths:
       description: |-
         Creates a notification channel in the organization and returns it. The server assigns the identifier.
 
-        `type` selects the kind of channel: an email channel takes its recipients in `email`, and a Slack channel takes an incoming webhook URL in `slack`. The response shows the webhook URL with its secret token replaced by `…`. If the body is invalid, such as a webhook URL that isn't a Slack incoming webhook URL, the request fails with `400`.
+        `type` selects the kind of channel: an email channel takes its recipients in `email`, a Slack channel takes an incoming webhook URL in `slack`, and a Konnect webhook channel takes a Konnect Notification Hub destination id in `konnect_webhook.destination_id`. The response shows a Slack webhook URL with its secret token replaced by `…`. If the body is invalid, such as a webhook URL that isn't a Slack incoming webhook URL, the request fails with `400`.
+
+        Creating a Konnect webhook channel is available while Konnect webhooks are enabled for the organization; otherwise the request fails with `400` naming `type`. This service never calls Konnect Notification Hub. The caller creates the destination first, then this channel, then one subscription for `ai_cost_management.budget_threshold_reached` with `destination_ids: [<destination id>]`, `regions: ["*"]`, and `entities: [<channel id>]`. The entity is the channel's own id, never `*`, so the subscription receives that channel's events alone. The subscription must exist before a rule lists the channel, because Hub drops an event that is older than its subscription. Hub starts the destination in `pending_verification`, delivers to it at once, and sets it to `enabled` after the first request that the endpoint answers with a `2xx` status; Hub's destination test, `POST /v1/notifications/destinations/{destinationId}/test`, checks the endpoint. In the console, an organization admin picks a destination that exists in Konnect Notifications, and the console creates the channel and its subscription. The admin then sends a test from the channel's page.
       requestBody:
         required: true
         content:
@@ -893,9 +922,11 @@ paths:
                 mapping:
                   email: '#/components/schemas/AICostEmailNotificationChannelInput'
                   slack: '#/components/schemas/AICostSlackNotificationChannelInput'
+                  konnect_webhook: '#/components/schemas/AICostKonnectWebhookNotificationChannelInput'
               oneOf:
                 - $ref: '#/components/schemas/AICostEmailNotificationChannelInput'
                 - $ref: '#/components/schemas/AICostSlackNotificationChannelInput'
+                - $ref: '#/components/schemas/AICostKonnectWebhookNotificationChannelInput'
       responses:
         '201':
           description: The created notification channel.
@@ -978,6 +1009,7 @@ paths:
 
         - The request carries the full channel, so an omitted `labels` or `managed_by` clears it.
         - A Slack channel keeps its stored webhook URL when the request omits `slack.webhook_url`. This is the only exception to full replacement, because reads never return the full URL.
+        - A Konnect webhook channel keeps its stored `konnect_webhook.destination_id`; a different id fails with `400` naming `konnect_webhook.destination_id`, because the channel's Hub subscriptions can't move to another destination.
         - If `type` differs from the stored type, the request fails with `400`, and `invalid_parameters` names `type`.
         - If the organization has no notification channel with this identifier, or the identifier isn't a valid UUID, the request fails with `404`. The request never creates a channel.
       parameters:
@@ -999,9 +1031,11 @@ paths:
                 mapping:
                   email: '#/components/schemas/AICostEmailNotificationChannelInput'
                   slack: '#/components/schemas/AICostSlackNotificationChannelReplaceInput'
+                  konnect_webhook: '#/components/schemas/AICostKonnectWebhookNotificationChannelReplaceInput'
               oneOf:
                 - $ref: '#/components/schemas/AICostEmailNotificationChannelInput'
                 - $ref: '#/components/schemas/AICostSlackNotificationChannelReplaceInput'
+                - $ref: '#/components/schemas/AICostKonnectWebhookNotificationChannelReplaceInput'
       responses:
         '200':
           description: The notification channel after the replacement.
@@ -1010,7 +1044,7 @@ paths:
               schema:
                 $ref: '#/components/schemas/AICostNotificationChannel'
         '400':
-          description: The request body is invalid. `invalid_parameters` names each invalid field. Changing the channel's `type` is invalid too.
+          description: The request body is invalid. `invalid_parameters` names each invalid field. Changing the channel's `type` or a Konnect webhook channel's `konnect_webhook.destination_id` is invalid too.
           content:
             application/problem+json:
               schema:
@@ -1043,6 +1077,8 @@ paths:
       summary: Delete a notification channel
       description: |-
         Deletes a notification channel, removes it from every notification rule that lists it, and deletes its deliveries and channel tests, including any still pending.
+
+        Deleting a Konnect webhook channel leaves its Konnect Notification Hub destination and subscription in place, because this service never calls Hub. Delete the channel's subscription in Hub, the one whose `entities` lists the channel's id. Keep the destination while anything else uses it: a destination can serve other subscriptions. The console removes that subscription for a channel deleted there, and never the destination.
 
         If the organization has no notification channel with this identifier, or the identifier isn't a valid UUID, the request fails with `404`. This includes deleting the same channel again.
       parameters:
@@ -1258,6 +1294,8 @@ paths:
           $ref: '#/components/responses/Forbidden'
         '404':
           $ref: '#/components/responses/NotFound'
+        '409':
+          $ref: '#/components/responses/Conflict'
         '429':
           $ref: '#/components/responses/TooManyRequests'
       tags:
@@ -2555,6 +2593,8 @@ paths:
           $ref: '#/components/responses/Forbidden'
         '404':
           $ref: '#/components/responses/NotFound'
+        '409':
+          $ref: '#/components/responses/Conflict'
         '429':
           $ref: '#/components/responses/TooManyRequests'
       tags:
@@ -2769,6 +2809,8 @@ paths:
           $ref: '#/components/responses/Forbidden'
         '404':
           $ref: '#/components/responses/NotFound'
+        '409':
+          $ref: '#/components/responses/Conflict'
         '429':
           $ref: '#/components/responses/TooManyRequests'
       tags:
@@ -39053,7 +39095,7 @@ components:
           nullable: true
           x-speakeasy-param-computed: false
       example:
-        key: sk_live_abc123def456ghi789jkl012mno345
+        key: example-key-4f8a2c9e1b7d3056af92ce48bd710e5c
         display_name: My API Key
       additionalProperties: false
       required:
@@ -39071,7 +39113,6 @@ components:
           description: A description of the application.
           type: string
           maxLength: 255
-          minLength: 1
           nullable: false
         labels:
           $ref: '#/components/schemas/LabelsUpdate'
@@ -60148,7 +60189,9 @@ components:
             upstream:
               $ref: '#/components/schemas/AIGatewayUpstreamConfig'
             route:
-              $ref: '#/components/schemas/AIGatewayRouteConfig'
+              description: The route of the agent.
+              oneOf:
+                - $ref: '#/components/schemas/AIGatewayRouteConfig'
             proxy:
               $ref: '#/components/schemas/AIGatewayProxyConfig'
             max_request_body_size:
@@ -60306,7 +60349,9 @@ components:
             upstream:
               $ref: '#/components/schemas/AIGatewayUpstreamConfig'
             route:
-              $ref: '#/components/schemas/AIGatewayRouteConfig'
+              description: The route of the agent.
+              oneOf:
+                - $ref: '#/components/schemas/AIGatewayRouteConfig'
             proxy:
               $ref: '#/components/schemas/AIGatewayProxyConfig'
             max_request_body_size:
@@ -60464,7 +60509,9 @@ components:
             upstream:
               $ref: '#/components/schemas/AIGatewayUpstreamConfig'
             route:
-              $ref: '#/components/schemas/AIGatewayRouteConfig'
+              description: The route of the agent.
+              oneOf:
+                - $ref: '#/components/schemas/AIGatewayRouteConfig'
             proxy:
               $ref: '#/components/schemas/AIGatewayProxyConfig'
             max_request_body_size:
@@ -66662,6 +66709,7 @@ components:
               description: The upstream access token header.
               type: string
               default: 'authorization:bearer'
+              nullable: true
             upstream_access_token_jwk_header:
               description: The upstream access token JWK header.
               type: string
@@ -71533,6 +71581,7 @@ components:
               description: The upstream access token header.
               type: string
               default: 'authorization:bearer'
+              nullable: true
             upstream_access_token_jwk_header:
               description: The upstream access token JWK header.
               type: string
@@ -71935,7 +71984,7 @@ components:
             - filters
             - each
         priority:
-          description: 'The budget''s priority, from 1 (highest) to 100 (lowest). You can filter and sort the budget list by it.'
+          description: 'The budget''s priority, from 1 (highest) to 100 (lowest). When an AI Gateway decides whether to block a request, only the matching budgets with the highest priority apply, so a higher-priority limit or exemption replaces lower-priority caps for the requests it covers. You can filter and sort the budget list by it.'
           type: integer
           maximum: 100
           minimum: 1
@@ -71980,7 +72029,7 @@ components:
             - interval
             - anchored_at
         posture:
-          description: What the budget does when spend reaches its limit.
+          description: What the budget does when spend reaches the limit. `enforcement` says whether `enforce` applies.
           allOf:
             - $ref: '#/components/schemas/AICostBudgetPosture'
         validity:
@@ -71989,6 +72038,8 @@ components:
           enum:
             - null
           nullable: true
+        enforcement:
+          $ref: '#/components/schemas/AICostBudgetEnforcement'
         value:
           description: 'The amount in major units of `currency`, as a canonical decimal string such as `4125.5` or `0.004372`: at most 9 fractional digits, no trailing fractional zeros, no exponent, and a leading `-` only when the amount is negative.'
           type: string
@@ -72059,7 +72110,7 @@ components:
       properties:
         field:
           description: 'The usage field to compare: one of the fixed usage fields, or `tags.<key>` for the value of the tag `<key>`, such as `tags.project`.'
-          anyOf:
+          oneOf:
             - $ref: '#/components/schemas/AICostBudgetScopeField'
             - type: string
               pattern: '^tags\.[a-z0-9._-]{1,128}$'
@@ -72088,7 +72139,7 @@ components:
         - `subject_type`: the subject's identity system: `principal`, `consumer`, or `oidc`.
         - `group`: the usage's group references. Usage can carry several groups. `eq` and `in` match when any of them matches. `neq` and `nin` match only usage with at least one group, and exclude it when any of its groups matches.
         - `team`: the usage's Kong Identity team references, with the membership rules of `group`.
-        - `model`: the model that the provider reports as served.
+        - `model`: the model the producer chose to call. For a gateway, that is the model of the target that handled the invocation.
         - `provider`: the provider that served the invocation.
         - `request_mode`: how the invocation was served: `stream`, `oneshot`, or `realtime`.
         - `cost_center`: the person's Kong Identity cost center at the time of the request, as the gateway reported it. It isn't the ledger of a funded budget. Usage has at most one, so `neq` and `nin` match only usage with a cost center, and the budgets that `each` derives from it don't overlap.
@@ -72127,7 +72178,7 @@ components:
       properties:
         field:
           description: 'The usage field to compare: one of the fixed usage fields, or `tags.<key>` for the value of the tag `<key>`, such as `tags.project`.'
-          anyOf:
+          oneOf:
             - $ref: '#/components/schemas/AICostBudgetScopeField'
             - type: string
               pattern: '^tags\.[a-z0-9._-]{1,128}$'
@@ -72172,7 +72223,7 @@ components:
       properties:
         field:
           description: 'The usage field to compare: one of the fixed usage fields, or `tags.<key>` for the value of the tag `<key>`, such as `tags.project`.'
-          anyOf:
+          oneOf:
             - $ref: '#/components/schemas/AICostBudgetScopeField'
             - type: string
               pattern: '^tags\.[a-z0-9._-]{1,128}$'
@@ -72198,7 +72249,7 @@ components:
       properties:
         field:
           description: 'The usage field to compare: one of the fixed usage fields, or `tags.<key>` for the value of the tag `<key>`, such as `tags.project`.'
-          anyOf:
+          oneOf:
             - $ref: '#/components/schemas/AICostBudgetScopeField'
             - type: string
               pattern: '^tags\.[a-z0-9._-]{1,128}$'
@@ -72240,12 +72291,97 @@ components:
         - op
         - filters
     AICostBudgetPosture:
-      description: 'What a limit budget does when spend reaches its limit. `advisory` changes nothing at the limit. `enforce` belongs to budget blocking, which is in development. No request is refused because of `posture`.'
+      description: |-
+        What a limit budget does when spend reaches its limit. With `advisory`, spend can continue past the limit. With `enforce`, the AI Gateways that have budget blocking turned on refuse the requests the budget covers until its window ends.
+
+        A budget's `enforcement` says whether its `enforce` applies: whether any gateway has blocking turned on, and whether a rule can be written for the budget. A budget blocks only the requests that a gateway can tell it covers, and `enforcement.unread_fields` names the scope fields a gateway can't always read. Balances and notification rules ignore posture.
       type: string
       enum:
         - advisory
         - enforce
       x-speakeasy-unknown-values: allow
+    AICostBudgetEnforcement:
+      description: 'Whether the budget can block requests at the AI Gateways, and if it can''t, why. The service computes it; a request can''t set it.'
+      type: object
+      properties:
+        state:
+          description: |-
+            Whether the budget can block requests.
+
+            - `off`: the budget is `advisory`, or it is an exemption.
+            - `not_enforced`: the budget is set to `enforce`, but no blocking rule can be written for it. `reason` says why.
+            - `blocking`: the budget has reached its limit, or with `each`, at least one caller has reached theirs, and the gateways are told to refuse the requests that limit covers.
+            - `armed`: the budget is enforced and blocks no one yet. It starts blocking once spend reaches its limit.
+
+            The state describes the rules this service computed, not what each gateway has loaded. Each gateway reports its own delivery status on its enforcement plugin.
+          type: string
+          enum:
+            - 'off'
+            - not_enforced
+            - blocking
+            - armed
+          x-speakeasy-unknown-values: allow
+        reason:
+          description: |-
+            Why a `not_enforced` budget blocks nothing, and `null` in every other state.
+
+            - `no_gateway`: the organization has budget blocking turned on for no AI Gateway.
+            - `scope_not_evaluable`: a gateway can't tell for any request that the budget covers it, because of the fields in `unread_fields`, or the budget's window is longer than 12 months.
+            - `outranked`: a higher-priority budget, named in `outranked_by`, could cover every caller, so this budget's rule could never apply.
+            - `rule_limit`: the budget has reached its limit, but the size limits on the gateway's rules leave no room for its rule.
+          type: string
+          enum:
+            - no_gateway
+            - scope_not_evaluable
+            - outranked
+            - rule_limit
+            - null
+          nullable: true
+          x-speakeasy-unknown-values: allow
+        outranked_by:
+          description: 'The higher-priority budget that outranks this one when `reason` is `outranked`, and `null` otherwise.'
+          oneOf:
+            - $ref: '#/components/schemas/AICostBudgetReference'
+            - type: string
+              nullable: true
+              enum:
+                - null
+        withheld_count:
+          description: 'For a `blocking` or `armed` budget with `each`, how many of the values that have reached its limit are not blocked, because the size limits on the gateway''s rules leave them out. It is `0` when there are none, and `null` in the other states.'
+          type: integer
+          minimum: 0
+          nullable: true
+        unread_fields:
+          description: |-
+            The fields of the budget's scope, and its `each` field, that a gateway can't always read from a request, in the order the scope names them. It is `null` when a gateway reads every field, and in the `off` state.
+
+            A budget that is `armed` or `blocking` with fields here blocks only part of the usage it counts. A gateway refuses a request only when it can tell that the budget covers it. For a request it can't tell that about, such as one whose match depends on a cost center, the request passes and still counts against the budget.
+          type: array
+          items:
+            oneOf:
+              - $ref: '#/components/schemas/AICostBudgetScopeField'
+              - type: string
+                pattern: '^tags\.[a-z0-9._-]{1,128}$'
+          nullable: true
+      readOnly: true
+      required:
+        - state
+        - reason
+        - outranked_by
+        - withheld_count
+        - unread_fields
+      x-speakeasy-param-suppress-computed-diff: true
+    AICostBudgetReference:
+      description: A reference to one of the organization's budgets by its `id`.
+      type: object
+      properties:
+        id:
+          description: 'The `id` of the budget, which the budget operations take as `budgetId`.'
+          type: string
+          format: uuid
+      additionalProperties: false
+      required:
+        - id
     AICostExemptBudget:
       description: 'An exemption declares that the usage in its scope is exempt from limits for a limited time. It sets no limit. The service stores and lists exemptions, but they change no balance or notification.'
       type: object
@@ -72288,7 +72424,7 @@ components:
             - filters
             - each
         priority:
-          description: 'The budget''s priority, from 1 (highest) to 100 (lowest). You can filter and sort the budget list by it.'
+          description: 'The budget''s priority, from 1 (highest) to 100 (lowest). When an AI Gateway decides whether to block a request, only the matching budgets with the highest priority apply, so a higher-priority limit or exemption replaces lower-priority caps for the requests it covers. You can filter and sort the budget list by it.'
           type: integer
           maximum: 100
           minimum: 1
@@ -72344,6 +72480,8 @@ components:
           required:
             - starts_at
             - ends_at
+        enforcement:
+          $ref: '#/components/schemas/AICostBudgetEnforcement'
       required:
         - id
         - name
@@ -72359,17 +72497,7 @@ components:
         - window
         - posture
         - validity
-    AICostBudgetReference:
-      description: A reference to one of the organization's budgets by its `id`.
-      type: object
-      properties:
-        id:
-          description: 'The `id` of the budget, which the budget operations take as `budgetId`.'
-          type: string
-          format: uuid
-      additionalProperties: false
-      required:
-        - id
+        - enforcement
     AICostNotificationRule:
       type: object
       properties:
@@ -72381,16 +72509,16 @@ components:
           description: |-
             The shares of the limit at which the rule fires. Each threshold fires at most once per budget window, derived budget, and limit, and changing the limit lets the thresholds fire again.
 
-            Ordered by `percent`, lowest first.
+            Every `percent` of the rule's actions, each listed once and ordered lowest first.
           type: array
           items:
             $ref: '#/components/schemas/AICostNotificationThreshold'
           format: set
         channels:
           description: |-
-            The channels that receive the rule's alerts.
+            The channels of a rule with one action, ordered by channel name. At most 10 channels, each listed once.
 
-            At most 10 channels, each listed once. Reads return them ordered by channel name.
+            For a rule with several actions, every channel of every action, each listed once in the order of the actions. `actions` says which thresholds each channel receives. A request that sends this list back with `thresholds` makes one action of them, so every channel then receives every threshold.
           type: array
           items:
             type: object
@@ -72404,6 +72532,18 @@ components:
             additionalProperties: false
           format: set
           maxItems: 10
+        recipients:
+          description: 'The recipients of a rule with one action. For a rule with several actions, a recipient is on when any action has it on, and `team_manager.levels` is the largest of the actions''. `actions` says which thresholds each recipient receives.'
+          allOf:
+            - $ref: '#/components/schemas/AICostNotificationRuleRecipients'
+        actions:
+          description: |-
+            The rule's actions. Each action has its own thresholds, channels, and recipients, so different thresholds can alert different people.
+
+            In the order they were written. A rule written with `thresholds`, `channels`, and `recipients` has the one action they describe.
+          type: array
+          items:
+            $ref: '#/components/schemas/AICostNotificationRuleAction'
         message:
           description: 'The wording of the rule''s alerts, or `null` when the rule uses the built-in wording.'
           type: object
@@ -72433,6 +72573,8 @@ components:
         - budget
         - thresholds
         - channels
+        - recipients
+        - actions
         - message
         - managed_by
         - created_at
@@ -72452,19 +72594,92 @@ components:
       additionalProperties: false
       required:
         - percent
+    AICostNotificationRuleRecipients:
+      description: |-
+        Who receives the rule's alerts by email beside its channels. The service looks the addresses up in the organization's Kong Identity directory each time it sends an alert, and it never stores them.
+
+        A recipient depends on the budget's scope. A request that turns one on for a budget that can't have it fails with `400`, and so does a budget replacement that would leave the rule with one. Turning a recipient on is available once alert recipients are enabled for the organization, which `alert_recipients` on `GET /v1/ai-cost-management/me` reports; before that it fails with `400`.
+      type: object
+      properties:
+        subject:
+          description: |-
+            Whether the person an alert is about receives it by email, at the address the organization's Kong Identity directory holds for them.
+
+            Only a budget for a person: one with `each: subject`, or one without `each` whose scope selects one Kong Identity principal with `subject eq` in every branch, can turn it on.
+          type: boolean
+        team_manager:
+          description: |-
+            Whether team managers receive the alert by email, or `null` for off. On a budget for a person, the alert goes to the manager of each team the person is a direct member of. On a budget for a team, it goes to the team's own manager. `levels` adds the managers above them. An inactive manager receives no alert, and the managers of their teams take their place.
+
+            Only a budget for a person: one with `each: subject`, or one without `each` whose scope selects one Kong Identity principal with `subject eq` in every branch, or a budget for a team: one with `each: team`, or one without `each` whose scope selects one Kong Identity team with `team eq` in every branch, can turn it on.
+          type: object
+          default: null
+          additionalProperties: false
+          nullable: true
+          properties:
+            levels:
+              description: |-
+                How many levels of managers above the team manager also receive the alert. `0` alerts the team manager alone, and `1` adds the managers of that manager's teams. An inactive manager takes no level.
+
+                0 to 10.
+              type: integer
+              maximum: 10
+              minimum: 0
+          required:
+            - levels
+          x-speakeasy-param-computed: false
+      additionalProperties: false
+      required:
+        - subject
+        - team_manager
+    AICostNotificationRuleAction:
+      description: |-
+        One action of a notification rule: some thresholds, with the channels and recipients they alert.
+
+        An action sends only the highest of its thresholds crossed so far in a budget window. Two actions alert independently, so spend that crosses a threshold of each at once sends an alert for each.
+      type: object
+      properties:
+        thresholds:
+          description: 'The shares of the limit at which the action alerts, ordered by `percent`, lowest first.'
+          type: array
+          items:
+            $ref: '#/components/schemas/AICostNotificationThreshold'
+        channels:
+          description: 'The channels that receive the action''s alerts, ordered by channel name.'
+          type: array
+          items:
+            type: object
+            properties:
+              id:
+                description: The identifier of one of the organization's notification channels.
+                type: string
+                format: uuid
+            required:
+              - id
+            additionalProperties: false
+          maxItems: 10
+          uniqueItems: true
+        recipients:
+          $ref: '#/components/schemas/AICostNotificationRuleRecipients'
+      required:
+        - thresholds
+        - channels
+        - recipients
     AICostNotificationChannel:
       description: |-
-        A notification channel is a destination for budget alerts: a list of email addresses or a Slack incoming webhook. A budget's notification rule sends its alerts to the channels it lists, and one channel can serve many rules.
+        A notification channel is a destination for budget alerts: a list of email addresses, a Slack incoming webhook, or a Konnect Notification Hub destination. A budget's notification rule sends its alerts to the channels it lists, and one channel can serve many rules.
 
-        `type` tells the two kinds apart. An email channel carries its settings in `email`, and a Slack channel carries them in `slack`.
+        `type` tells the kinds apart. An email channel carries its settings in `email`, a Slack channel carries them in `slack`, and a Konnect webhook channel carries its destination id in `konnect_webhook`.
       discriminator:
         propertyName: type
         mapping:
           email: '#/components/schemas/AICostEmailNotificationChannel'
           slack: '#/components/schemas/AICostSlackNotificationChannel'
+          konnect_webhook: '#/components/schemas/AICostKonnectWebhookNotificationChannel'
       oneOf:
         - $ref: '#/components/schemas/AICostEmailNotificationChannel'
         - $ref: '#/components/schemas/AICostSlackNotificationChannel'
+        - $ref: '#/components/schemas/AICostKonnectWebhookNotificationChannel'
     AICostEmailNotificationChannel:
       description: A notification channel that emails each message to its recipients through Konnect's email service.
       type: object
@@ -72547,6 +72762,63 @@ components:
         - created_at
         - updated_at
         - type
+    AICostKonnectWebhookNotificationChannel:
+      description: |-
+        A Konnect webhook channel stores the id of a Konnect Notification Hub destination and publishes each delivery to it as a Hub event. An organization admin creates that destination in Konnect Notifications and picks it in the console, which creates its subscription; this service never calls Konnect Notification Hub.
+
+        A caller who creates a channel through the API does the same steps with an organization admin's credentials:
+
+        1. Create the destination with `POST /v1/notifications/destinations` on Hub's global API, with `type: http`, its URL, and any custom headers. Hub returns its id and its signing secret once.
+        2. Create the channel through this operation with `konnect_webhook: { destination_id }`.
+        3. Create the subscription with `POST /v1/notifications/configurations/organization/ai_cost_management.budget_threshold_reached/subscriptions`, with `destination_ids: [<destination id>]`, `regions: ["*"]`, `entities: [<channel id>]`, and `enabled: true`. The entity is the channel's own id, never `*`, which would send every webhook channel's events to the destination. Create it before a rule lists the channel, because Hub drops an event that is older than its subscription.
+
+        Hub starts the destination in `pending_verification`, delivers to it at once, and sets it to `enabled` after the first request that the endpoint answers with a `2xx` status. Add the signing secret to the endpoint, then check it with Hub's destination test, `POST /v1/notifications/destinations/{destinationId}/test`. Hub disables a destination whose deliveries keep failing, also while it is `pending_verification`; `PATCH /v1/notifications/destinations/{id}` with `state: enabled` enables it again.
+
+        A rule lists a webhook channel like any other channel and needs nothing in Hub. Deleting the channel here leaves the destination and its subscription in Hub. Delete the subscription there, the one whose `entities` lists the channel's id, and keep the destination while anything else uses it. This service has no test for a webhook channel: its channel-test operation answers `400` for one, and Hub's destination test is its test.
+      type: object
+      properties:
+        id:
+          $ref: '#/components/schemas/UUID'
+        name:
+          description: A human-readable name for the channel. Several channels can share a name.
+          type: string
+        labels:
+          description: Key-value metadata on the channel. The channel list can filter by label.
+          allOf:
+            - $ref: '#/components/schemas/Labels'
+        managed_by:
+          description: 'Identifies the tool that manages this resource, such as `{"tool": "terraform-provider-konnect"}`. The service stores the value and never acts on it.'
+          allOf:
+            - $ref: '#/components/schemas/ManagedBy'
+        created_at:
+          $ref: '#/components/schemas/CreatedAt'
+        updated_at:
+          $ref: '#/components/schemas/UpdatedAt'
+        type:
+          description: 'Always `konnect_webhook` for a Konnect webhook channel, which stores a Konnect Notification Hub destination id in `konnect_webhook`.'
+          type: string
+          const: konnect_webhook
+        konnect_webhook:
+          description: The Konnect Notification Hub destination that delivers the channel's events.
+          type: object
+          additionalProperties: false
+          properties:
+            destination_id:
+              description: The id of the Konnect Notification Hub destination that delivers this channel's events. It can't change after the channel is created.
+              type: string
+              format: uuid
+          required:
+            - destination_id
+      additionalProperties: false
+      required:
+        - id
+        - name
+        - labels
+        - managed_by
+        - created_at
+        - updated_at
+        - type
+        - konnect_webhook
     AICostExportDataset:
       description: |-
         The data an export holds, which also decides how its files divide the range.
@@ -72593,13 +72865,10 @@ components:
             minLength: 1
             maxLength: 128
             pattern: '^[a-z0-9._-]*$'
-      default: null
-      nullable: true
       required:
         - version
         - charge_period
         - tag_keys
-      x-speakeasy-param-computed: false
     AICostFocusVersion:
       description: |-
         A version of the FinOps FOCUS standard, which decides what a file's cost columns hold. FOCUS reserves those columns for amounts that the invoice issuer bills. The service doesn't invoice model usage, and its only cost is the estimate that the gateway reports for each event.
@@ -72691,6 +72960,7 @@ components:
                 `null` unless `dataset` is `focus`.
               allOf:
                 - $ref: '#/components/schemas/AICostFocusOptions'
+              nullable: true
             format:
               description: The file format of each export's data files.
               allOf:
@@ -72778,7 +73048,7 @@ components:
       properties:
         field:
           description: 'The usage field to compare: one of the fixed usage fields, or `tags.<key>` for the value of the tag `<key>`, such as `tags.project`.'
-          anyOf:
+          oneOf:
             - $ref: '#/components/schemas/AICostBudgetScopeField'
             - type: string
               pattern: '^tags\.[a-z0-9._-]{1,128}$'
@@ -72843,7 +73113,7 @@ components:
       properties:
         field:
           description: 'The usage field to compare: one of the fixed usage fields, or `tags.<key>` for the value of the tag `<key>`, such as `tags.project`.'
-          anyOf:
+          oneOf:
             - $ref: '#/components/schemas/AICostBudgetScopeField'
             - type: string
               pattern: '^tags\.[a-z0-9._-]{1,128}$'
@@ -72889,7 +73159,7 @@ components:
       properties:
         field:
           description: 'The usage field to compare: one of the fixed usage fields, or `tags.<key>` for the value of the tag `<key>`, such as `tags.project`.'
-          anyOf:
+          oneOf:
             - $ref: '#/components/schemas/AICostBudgetScopeField'
             - type: string
               pattern: '^tags\.[a-z0-9._-]{1,128}$'
@@ -72919,7 +73189,7 @@ components:
       properties:
         field:
           description: 'The usage field to compare: one of the fixed usage fields, or `tags.<key>` for the value of the tag `<key>`, such as `tags.project`.'
-          anyOf:
+          oneOf:
             - $ref: '#/components/schemas/AICostBudgetScopeField'
             - type: string
               pattern: '^tags\.[a-z0-9._-]{1,128}$'
@@ -73008,7 +73278,7 @@ components:
             - $ref: '#/components/schemas/ManagedBy'
         priority:
           description: |-
-            The budget's priority, from 1 (highest) to 100 (lowest). You can filter and sort the budget list by it.
+            The budget's priority, from 1 (highest) to 100 (lowest). When an AI Gateway decides whether to block a request, only the matching budgets with the highest priority apply, so a higher-priority limit or exemption replaces lower-priority caps for the requests it covers. You can filter and sort the budget list by it.
 
             Defaults to `100`.
           type: integer
@@ -73208,6 +73478,105 @@ components:
       additionalProperties: false
       required:
         - version
+    AICostKonnectWebhookNotificationChannelInput:
+      description: |-
+        The body of a request that creates a Konnect webhook channel.
+
+        A Konnect webhook channel stores the id of a Konnect Notification Hub destination and publishes each delivery to it as a Hub event. An organization admin creates that destination in Konnect Notifications and picks it in the console, which creates its subscription; this service never calls Konnect Notification Hub.
+
+        A caller who creates a channel through the API does the same steps with an organization admin's credentials:
+
+        1. Create the destination with `POST /v1/notifications/destinations` on Hub's global API, with `type: http`, its URL, and any custom headers. Hub returns its id and its signing secret once.
+        2. Create the channel through this operation with `konnect_webhook: { destination_id }`.
+        3. Create the subscription with `POST /v1/notifications/configurations/organization/ai_cost_management.budget_threshold_reached/subscriptions`, with `destination_ids: [<destination id>]`, `regions: ["*"]`, `entities: [<channel id>]`, and `enabled: true`. The entity is the channel's own id, never `*`, which would send every webhook channel's events to the destination. Create it before a rule lists the channel, because Hub drops an event that is older than its subscription.
+
+        Hub starts the destination in `pending_verification`, delivers to it at once, and sets it to `enabled` after the first request that the endpoint answers with a `2xx` status. Add the signing secret to the endpoint, then check it with Hub's destination test, `POST /v1/notifications/destinations/{destinationId}/test`. Hub disables a destination whose deliveries keep failing, also while it is `pending_verification`; `PATCH /v1/notifications/destinations/{id}` with `state: enabled` enables it again.
+
+        A rule lists a webhook channel like any other channel and needs nothing in Hub. Deleting the channel here leaves the destination and its subscription in Hub. Delete the subscription there, the one whose `entities` lists the channel's id, and keep the destination while anything else uses it. This service has no test for a webhook channel: its channel-test operation answers `400` for one, and Hub's destination test is its test.
+
+        Creating one is available while Konnect webhooks are enabled for the organization; otherwise the request fails with `400` naming `type`.
+      type: object
+      properties:
+        name:
+          description: |-
+            A human-readable name for the channel.
+
+            1 to 100 characters after the server removes leading and trailing whitespace. Several channels can share a name.
+          type: string
+          maxLength: 100
+          minLength: 1
+        labels:
+          default: {}
+          allOf:
+            - $ref: '#/components/schemas/Labels'
+        managed_by:
+          description: 'Identifies the tool that manages this resource, such as `{"tool": "terraform-provider-konnect"}`. The service stores the value and never acts on it. An omitted value on replacement resets to `{}`.'
+          default: {}
+          allOf:
+            - $ref: '#/components/schemas/ManagedBy'
+        type:
+          description: 'Always `konnect_webhook` for a Konnect webhook channel, which stores a Konnect Notification Hub destination id in `konnect_webhook`.'
+          type: string
+          const: konnect_webhook
+        konnect_webhook:
+          description: The Konnect Notification Hub destination that delivers the channel's events.
+          type: object
+          additionalProperties: false
+          properties:
+            destination_id:
+              description: The id of the Konnect Notification Hub destination that delivers this channel's events. It can't change after the channel is created.
+              type: string
+              format: uuid
+              pattern: '^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$'
+          required:
+            - destination_id
+      additionalProperties: false
+      required:
+        - name
+        - type
+        - konnect_webhook
+    AICostKonnectWebhookNotificationChannelReplaceInput:
+      description: 'The body of a request that replaces a Konnect webhook channel. Only `name`, `labels`, and `managed_by` change: `konnect_webhook.destination_id` must equal the stored id, and a different one fails with `400`.'
+      type: object
+      properties:
+        name:
+          description: |-
+            A human-readable name for the channel.
+
+            1 to 100 characters after the server removes leading and trailing whitespace. Several channels can share a name.
+          type: string
+          maxLength: 100
+          minLength: 1
+        labels:
+          default: {}
+          allOf:
+            - $ref: '#/components/schemas/Labels'
+        managed_by:
+          description: 'Identifies the tool that manages this resource, such as `{"tool": "terraform-provider-konnect"}`. The service stores the value and never acts on it. An omitted value on replacement resets to `{}`.'
+          default: {}
+          allOf:
+            - $ref: '#/components/schemas/ManagedBy'
+        type:
+          description: 'Always `konnect_webhook` for a Konnect webhook channel, which stores a Konnect Notification Hub destination id in `konnect_webhook`.'
+          type: string
+          const: konnect_webhook
+        konnect_webhook:
+          description: The Konnect Notification Hub destination that delivers the channel's events.
+          type: object
+          additionalProperties: false
+          properties:
+            destination_id:
+              description: The id of the Konnect Notification Hub destination that delivers this channel's events. It can't change after the channel is created.
+              type: string
+              format: uuid
+              pattern: '^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$'
+          required:
+            - destination_id
+      additionalProperties: false
+      required:
+        - name
+        - type
+        - konnect_webhook
     AICostLimitBudgetInput:
       description: The body of a request that creates or replaces a limit budget.
       type: object
@@ -73231,7 +73600,7 @@ components:
             - $ref: '#/components/schemas/ManagedBy'
         priority:
           description: |-
-            The budget's priority, from 1 (highest) to 100 (lowest). You can filter and sort the budget list by it.
+            The budget's priority, from 1 (highest) to 100 (lowest). When an AI Gateway decides whether to block a request, only the matching budgets with the highest priority apply, so a higher-priority limit or exemption replaces lower-priority caps for the requests it covers. You can filter and sort the budget list by it.
 
             Defaults to `100`.
           type: integer
@@ -73307,7 +73676,10 @@ components:
             - interval
             - anchored_at
         posture:
-          description: 'What the budget does when spend reaches its limit. `advisory`, the default, changes nothing at the limit. `enforce` belongs to budget blocking, which is in development: a request that sets it fails with `400` unless the organization has budget blocking turned on or a replacement keeps a budget''s stored `enforce`. No request is refused because of `posture`.'
+          description: |-
+            What the budget does when spend reaches the limit. `advisory`, the default, lets spend continue past it. `enforce` refuses the requests the budget covers at the AI Gateways that have budget blocking turned on. The budget's `enforcement` says whether `enforce` applies.
+
+            A request that sets `enforce` fails with `400` unless the organization has budget blocking turned on or a replacement keeps a budget's stored `enforce`. With `enforce`, the window must be at most 12 months.
           type: string
           default: advisory
           enum:
@@ -73335,6 +73707,89 @@ components:
         - window
       x-speakeasy-transform-to-api:
         jq: '.limit = {value: .value, currency: .currency} | del(.value, .currency)'
+    AICostNotificationRuleActionInput:
+      description: |-
+        One action of a notification rule: some thresholds, with the channels and recipients they alert.
+
+        An action sends only the highest of its thresholds crossed so far in a budget window. Two actions alert independently, so spend that crosses a threshold of each at once sends an alert for each.
+      type: object
+      properties:
+        thresholds:
+          description: |-
+            The shares of the limit at which the action alerts.
+
+            1 to 10 thresholds, each with a different `percent`. Two actions of a rule can hold the same `percent`.
+          type: array
+          items:
+            $ref: '#/components/schemas/AICostNotificationThreshold'
+          maxItems: 10
+          minItems: 1
+          uniqueItems: true
+        channels:
+          description: |-
+            The channels that receive the action's alerts.
+
+            At most 10 channels, each listed once. Reads return them ordered by channel name. Defaults to `[]`.
+          type: array
+          items:
+            type: object
+            properties:
+              id:
+                description: The identifier of one of the organization's notification channels.
+                type: string
+                format: uuid
+                pattern: '^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$'
+            required:
+              - id
+            additionalProperties: false
+          default: []
+          maxItems: 10
+          uniqueItems: true
+        recipients:
+          default:
+            subject: false
+            team_manager: null
+          allOf:
+            - $ref: '#/components/schemas/AICostNotificationRuleRecipientsInput'
+      additionalProperties: false
+      required:
+        - thresholds
+    AICostNotificationRuleRecipientsInput:
+      description: |-
+        Who receives the rule's alerts by email beside its channels. The service looks the addresses up in the organization's Kong Identity directory each time it sends an alert, and it never stores them.
+
+        A recipient depends on the budget's scope. A request that turns one on for a budget that can't have it fails with `400`, and so does a budget replacement that would leave the rule with one. Turning a recipient on is available once alert recipients are enabled for the organization, which `alert_recipients` on `GET /v1/ai-cost-management/me` reports; before that it fails with `400`.
+      type: object
+      properties:
+        subject:
+          description: |-
+            Whether the person an alert is about receives it by email, at the address the organization's Kong Identity directory holds for them.
+
+            Only a budget for a person: one with `each: subject`, or one without `each` whose scope selects one Kong Identity principal with `subject eq` in every branch, can turn it on. Defaults to `false`.
+          type: boolean
+          default: false
+        team_manager:
+          description: |-
+            Whether team managers receive the alert by email, or `null` for off. On a budget for a person, the alert goes to the manager of each team the person is a direct member of. On a budget for a team, it goes to the team's own manager. `levels` adds the managers above them. An inactive manager receives no alert, and the managers of their teams take their place.
+
+            Only a budget for a person: one with `each: subject`, or one without `each` whose scope selects one Kong Identity principal with `subject eq` in every branch, or a budget for a team: one with `each: team`, or one without `each` whose scope selects one Kong Identity team with `team eq` in every branch, can turn it on. Defaults to `null`.
+          type: object
+          default: null
+          additionalProperties: false
+          nullable: true
+          properties:
+            levels:
+              description: |-
+                How many levels of managers above the team manager also receive the alert. `0` alerts the team manager alone, and `1` adds the managers of that manager's teams. An inactive manager takes no level.
+
+                0 to 10.
+              type: integer
+              maximum: 10
+              minimum: 0
+          required:
+            - levels
+          x-speakeasy-param-computed: false
+      additionalProperties: false
     AICostSlackNotificationChannelInput:
       description: The body of a request that creates a Slack channel.
       type: object
@@ -75263,6 +75718,11 @@ components:
           $ref: '#/components/schemas/Labels'
         managed_by:
           $ref: '#/components/schemas/ManagedBy'
+      discriminator:
+        propertyName: type
+        mapping:
+          definition: '#/components/schemas/AclDefinition'
+          raw: '#/components/schemas/AclCedarBody'
       required:
         - display_name
     ReplaceAclBody:
@@ -75284,6 +75744,11 @@ components:
           $ref: '#/components/schemas/Labels'
         managed_by:
           $ref: '#/components/schemas/ManagedBy'
+      discriminator:
+        propertyName: type
+        mapping:
+          definition: '#/components/schemas/AclDefinition'
+          raw: '#/components/schemas/AclCedarBody'
       required:
         - display_name
     KongAcl:
@@ -75311,6 +75776,11 @@ components:
           $ref: '#/components/schemas/UpdatedAt'
         managed_by:
           $ref: '#/components/schemas/ManagedBy'
+      discriminator:
+        propertyName: type
+        mapping:
+          definition: '#/components/schemas/KongAclDefinitionEntry'
+          raw: '#/components/schemas/KongAclCedarEntry'
       required:
         - id
         - display_name
@@ -124389,7 +124859,7 @@ tags:
   - name: budgets
     description: 'Budgets set spending limits, or exemptions from them, for parts of the organization''s usage. These operations manage budgets and their notification rules, and read balances, firings, and notification events.'
   - name: notification-channels
-    description: Notification channels are the email recipient lists and Slack incoming webhooks that budget alerts go to. These operations manage the channels and send test messages.
+    description: 'Notification channels are the email recipient lists, Slack incoming webhooks, and Konnect webhook channels that budget alerts go to. These operations manage the channels and send test messages.'
   - name: exports
     description: 'Exports copy the organization''s cost and usage data into files to download. These operations manage one-time exports and export schedules, and download the files.'
   - name: Kong Identity Directories

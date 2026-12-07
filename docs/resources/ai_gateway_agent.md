@@ -71,30 +71,32 @@ resource "konnect_ai_gateway_agent" "my_aigatewayagent" {
       proxy_scheme = "http"
     }
     route = {
-      headers = {
-        key = jsonencode("value")
+      ai_gateway_route_config = {
+        headers = {
+          key = jsonencode("value")
+        }
+        hosts = [
+          "foo.example.com"
+        ]
+        https_redirect_status_code = 426
+        methods = [
+          "..."
+        ]
+        paths = [
+          "..."
+        ]
+        preserve_host = false
+        protocols = [
+          "..."
+        ]
+        regex_priority     = 0
+        request_buffering  = true
+        response_buffering = true
+        strip_path         = true
+        tags = [
+          "..."
+        ]
       }
-      hosts = [
-        "foo.example.com"
-      ]
-      https_redirect_status_code = 426
-      methods = [
-        "..."
-      ]
-      paths = [
-        "..."
-      ]
-      preserve_host = false
-      protocols = [
-        "..."
-      ]
-      regex_priority     = 0
-      request_buffering  = true
-      response_buffering = true
-      strip_path         = true
-      tags = [
-        "..."
-      ]
     }
     targets = [
       {
@@ -204,7 +206,7 @@ If unset, no client certificate is presented to the upstream.
 **Requires a minimum runtime version of `2.4`**.
 possible known values include one of ["http", "https"]
 - `proxy` (Attributes) HTTP/HTTPS proxy configuration for outbound requests to the upstream AI provider. (see [below for nested schema](#nestedatt--config--proxy))
-- `route` (Attributes) Configuration for an AI Gateway route. (see [below for nested schema](#nestedatt--config--route))
+- `route` (Attributes) The route of the agent. (see [below for nested schema](#nestedatt--config--route))
 - `targets` (Attributes List) List of targets the upstream load balances requests across.
 Replaces `url`: set exactly one of `url` or `targets`.
 
@@ -282,6 +284,13 @@ Optional:
 
 Optional:
 
+- `ai_gateway_route_config` (Attributes) Configuration for an AI Gateway route. (see [below for nested schema](#nestedatt--config--route--ai_gateway_route_config))
+
+<a id="nestedatt--config--route--ai_gateway_route_config"></a>
+### Nested Schema for `config.route.ai_gateway_route_config`
+
+Optional:
+
 - `headers` (Map of String) One or more lists of values indexed by header name that will cause this route to match if present in the request. The `Host` header cannot be used with this attribute: hosts should be specified using the `hosts` attribute. When `headers` contains only one value and that value starts with the special prefix `~*`, the value is interpreted as a regular expression.
 - `hosts` (List of String) A list of domain names that match this route. Note that the hosts value is case sensitive.
 - `https_redirect_status_code` (Number) The status code Kong responds with when all properties of a route match except the protocol i.e. if the protocol of the request is `HTTP` instead of `HTTPS`. `Location` header is injected by Kong if the field is set to 301, 302, 307 or 308. Note: This config applies only if the route is configured to only accept the `https` protocol. Default: 426
@@ -294,6 +303,7 @@ Optional:
 - `response_buffering` (Boolean) Whether to enable response body buffering or not. With HTTP 1.1, it may make sense to turn this off on services that send data with chunked transfer encoding. Default: true
 - `strip_path` (Boolean) When matching a route via one of the `paths`, strip the matching prefix from the upstream request URL. Default: true
 - `tags` (List of String) An optional set of strings associated with the route for grouping and filtering.
+
 
 
 <a id="nestedatt--config--targets"></a>

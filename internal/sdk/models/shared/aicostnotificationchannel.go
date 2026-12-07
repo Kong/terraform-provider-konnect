@@ -12,16 +12,18 @@ import (
 type AICostNotificationChannelType string
 
 const (
-	AICostNotificationChannelTypeEmail AICostNotificationChannelType = "email"
-	AICostNotificationChannelTypeSlack AICostNotificationChannelType = "slack"
+	AICostNotificationChannelTypeEmail          AICostNotificationChannelType = "email"
+	AICostNotificationChannelTypeSlack          AICostNotificationChannelType = "slack"
+	AICostNotificationChannelTypeKonnectWebhook AICostNotificationChannelType = "konnect_webhook"
 )
 
-// AICostNotificationChannel - A notification channel is a destination for budget alerts: a list of email addresses or a Slack incoming webhook. A budget's notification rule sends its alerts to the channels it lists, and one channel can serve many rules.
+// AICostNotificationChannel - A notification channel is a destination for budget alerts: a list of email addresses, a Slack incoming webhook, or a Konnect Notification Hub destination. A budget's notification rule sends its alerts to the channels it lists, and one channel can serve many rules.
 //
-// `type` tells the two kinds apart. An email channel carries its settings in `email`, and a Slack channel carries them in `slack`.
+// `type` tells the kinds apart. An email channel carries its settings in `email`, a Slack channel carries them in `slack`, and a Konnect webhook channel carries its destination id in `konnect_webhook`.
 type AICostNotificationChannel struct {
-	AICostEmailNotificationChannel *AICostEmailNotificationChannel `queryParam:"inline" union:"member"`
-	AICostSlackNotificationChannel *AICostSlackNotificationChannel `queryParam:"inline" union:"member"`
+	AICostEmailNotificationChannel          *AICostEmailNotificationChannel          `queryParam:"inline" union:"member"`
+	AICostSlackNotificationChannel          *AICostSlackNotificationChannel          `queryParam:"inline" union:"member"`
+	AICostKonnectWebhookNotificationChannel *AICostKonnectWebhookNotificationChannel `queryParam:"inline" union:"member"`
 
 	Type AICostNotificationChannelType
 }
@@ -41,6 +43,15 @@ func CreateAICostNotificationChannelSlack(slack AICostSlackNotificationChannel) 
 	return AICostNotificationChannel{
 		AICostSlackNotificationChannel: &slack,
 		Type:                           typ,
+	}
+}
+
+func CreateAICostNotificationChannelKonnectWebhook(konnectWebhook AICostKonnectWebhookNotificationChannel) AICostNotificationChannel {
+	typ := AICostNotificationChannelTypeKonnectWebhook
+
+	return AICostNotificationChannel{
+		AICostKonnectWebhookNotificationChannel: &konnectWebhook,
+		Type:                                    typ,
 	}
 }
 
@@ -81,6 +92,15 @@ func (u *AICostNotificationChannel) UnmarshalJSON(data []byte) (err error) {
 		u.AICostSlackNotificationChannel = aiCostSlackNotificationChannel
 		u.Type = AICostNotificationChannelTypeSlack
 		return nil
+	case "konnect_webhook":
+		aiCostKonnectWebhookNotificationChannel := new(AICostKonnectWebhookNotificationChannel)
+		if err := utils.UnmarshalJSON(data, &aiCostKonnectWebhookNotificationChannel, "", true, nil); err != nil {
+			return fmt.Errorf("could not unmarshal `%s` into expected (Type == konnect_webhook) type AICostKonnectWebhookNotificationChannel within AICostNotificationChannel: %w", string(data), err)
+		}
+
+		u.AICostKonnectWebhookNotificationChannel = aiCostKonnectWebhookNotificationChannel
+		u.Type = AICostNotificationChannelTypeKonnectWebhook
+		return nil
 	}
 
 	return fmt.Errorf("could not unmarshal `%s` into any supported union types for AICostNotificationChannel", string(data))
@@ -93,6 +113,10 @@ func (u AICostNotificationChannel) MarshalJSON() ([]byte, error) {
 
 	if u.AICostSlackNotificationChannel != nil {
 		return utils.MarshalJSON(u.AICostSlackNotificationChannel, "", true)
+	}
+
+	if u.AICostKonnectWebhookNotificationChannel != nil {
+		return utils.MarshalJSON(u.AICostKonnectWebhookNotificationChannel, "", true)
 	}
 
 	return nil, errors.New("could not marshal union type AICostNotificationChannel: all fields are null")

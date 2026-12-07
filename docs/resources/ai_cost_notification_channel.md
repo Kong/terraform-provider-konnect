@@ -14,15 +14,17 @@ AICostNotificationChannel Resource
 
 ```terraform
 resource "konnect_ai_cost_notification_channel" "my_aicostnotificationchannel" {
-  slack = {
+  konnect_webhook = {
+    konnect_webhook = {
+      destination_id = "78287571-b797-4a08-95cc-9cbdd87e765b"
+    }
     labels = {
       key = "value"
     }
     managed_by = {
       key = "value"
     }
-    name        = "...my_name..."
-    webhook_url = "https://hooks.slack.com/services/T0000000/B0000000/XXXXXXXXXXXXXXXXXXXXXXXX"
+    name = "...my_name..."
   }
 }
 ```
@@ -33,6 +35,7 @@ resource "konnect_ai_cost_notification_channel" "my_aicostnotificationchannel" {
 ### Optional
 
 - `email` (Attributes) The body of a request that creates or replaces an email channel. (see [below for nested schema](#nestedatt--email))
+- `konnect_webhook` (Attributes) The body of a request that replaces a Konnect webhook channel. Only `name`, `labels`, and `managed_by` change: `konnect_webhook.destination_id` must equal the stored id, and a different one fails with `400`. (see [below for nested schema](#nestedatt--konnect_webhook))
 - `slack` (Attributes) The body of a request that replaces a Slack channel. (see [below for nested schema](#nestedatt--slack))
 
 ### Read-Only
@@ -63,6 +66,34 @@ Read-Only:
 - `created_at` (String) An ISO-8601 timestamp representation of entity creation date.
 - `id` (String) Contains a unique identifier used for this resource.
 - `updated_at` (String) An ISO-8601 timestamp representation of entity update date.
+
+
+<a id="nestedatt--konnect_webhook"></a>
+### Nested Schema for `konnect_webhook`
+
+Optional:
+
+- `konnect_webhook` (Attributes) The Konnect Notification Hub destination that delivers the channel's events. Not Null (see [below for nested schema](#nestedatt--konnect_webhook--konnect_webhook))
+- `labels` (Map of String) Key-value metadata on the channel. The channel list can filter by label.
+- `managed_by` (Map of String) Identifies the tool that manages this resource, such as `{"tool": "terraform-provider-konnect"}`. The service stores the value and never acts on it. An omitted value on replacement resets to `{}`.
+- `name` (String) A human-readable name for the channel.
+
+1 to 100 characters after the server removes leading and trailing whitespace. Several channels can share a name.
+Not Null
+
+Read-Only:
+
+- `created_at` (String) An ISO-8601 timestamp representation of entity creation date.
+- `id` (String) Contains a unique identifier used for this resource.
+- `updated_at` (String) An ISO-8601 timestamp representation of entity update date.
+
+<a id="nestedatt--konnect_webhook--konnect_webhook"></a>
+### Nested Schema for `konnect_webhook.konnect_webhook`
+
+Optional:
+
+- `destination_id` (String) The id of the Konnect Notification Hub destination that delivers this channel's events. It can't change after the channel is created. Not Null
+
 
 
 <a id="nestedatt--slack"></a>

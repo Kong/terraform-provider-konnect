@@ -51,8 +51,8 @@ resource "konnect_ai_cost_budget" "my_aicostbudget" {
 `null` for a budget created before the service recorded creators.
 - `id` (String) Contains a unique identifier used for this resource.
 - `name` (String) A human-readable name for the budget.
-- `posture` (String) What the budget does when spend reaches its limit.
-- `priority` (Number) The budget's priority, from 1 (highest) to 100 (lowest). You can filter and sort the budget list by it.
+- `posture` (String) What the budget does when spend reaches the limit. `enforcement` says whether `enforce` applies.
+- `priority` (Number) The budget's priority, from 1 (highest) to 100 (lowest). When an AI Gateway decides whether to block a request, only the matching budgets with the highest priority apply, so a higher-priority limit or exemption replaces lower-priority caps for the requests it covers. You can filter and sort the budget list by it.
 - `updated_at` (String) An ISO-8601 timestamp representation of entity update date.
 
 <a id="nestedatt--exempt"></a>
@@ -66,7 +66,7 @@ Optional:
 
 1 to 255 characters.
 Not Null
-- `priority` (Number) The budget's priority, from 1 (highest) to 100 (lowest). You can filter and sort the budget list by it.
+- `priority` (Number) The budget's priority, from 1 (highest) to 100 (lowest). When an AI Gateway decides whether to block a request, only the matching budgets with the highest priority apply, so a higher-priority limit or exemption replaces lower-priority caps for the requests it covers. You can filter and sort the budget list by it.
 
 Defaults to `100`.
 Default: 100
@@ -82,6 +82,7 @@ Read-Only:
 - `created_by` (String) The `id` of the user or system account that created the budget, which the server records. A person with a budget of their own can replace and delete only the budgets they created.
 
 `null` for a budget created before the service recorded creators.
+- `enforcement` (Attributes) Whether the budget can block requests at the AI Gateways, and if it can't, why. The service computes it; a request can't set it. (see [below for nested schema](#nestedatt--exempt--enforcement))
 - `id` (String) Contains a unique identifier used for this resource.
 - `posture` (String) Always `null`, because an exemption has no posture.
 - `updated_at` (String) An ISO-8601 timestamp representation of entity update date.
@@ -114,6 +115,70 @@ Not Null
 The service converts an RFC 3339 timestamp to UTC and keeps a date-time's IANA time zone. Defaults to the budget's `created_at`, also when a replacement omits it.
 
 
+<a id="nestedatt--exempt--enforcement"></a>
+### Nested Schema for `exempt.enforcement`
+
+Read-Only:
+
+- `outranked_by` (Attributes) The higher-priority budget that outranks this one when `reason` is `outranked`, and `null` otherwise. (see [below for nested schema](#nestedatt--exempt--enforcement--outranked_by))
+- `reason` (String) Why a `not_enforced` budget blocks nothing, and `null` in every other state.
+
+- `no_gateway`: the organization has budget blocking turned on for no AI Gateway.
+- `scope_not_evaluable`: a gateway can't tell for any request that the budget covers it, because of the fields in `unread_fields`, or the budget's window is longer than 12 months.
+- `outranked`: a higher-priority budget, named in `outranked_by`, could cover every caller, so this budget's rule could never apply.
+- `rule_limit`: the budget has reached its limit, but the size limits on the gateway's rules leave no room for its rule.
+- `state` (String) Whether the budget can block requests.
+
+- `off`: the budget is `advisory`, or it is an exemption.
+- `not_enforced`: the budget is set to `enforce`, but no blocking rule can be written for it. `reason` says why.
+- `blocking`: the budget has reached its limit, or with `each`, at least one caller has reached theirs, and the gateways are told to refuse the requests that limit covers.
+- `armed`: the budget is enforced and blocks no one yet. It starts blocking once spend reaches its limit.
+
+The state describes the rules this service computed, not what each gateway has loaded. Each gateway reports its own delivery status on its enforcement plugin.
+- `unread_fields` (Attributes List) The fields of the budget's scope, and its `each` field, that a gateway can't always read from a request, in the order the scope names them. It is `null` when a gateway reads every field, and in the `off` state.
+
+A budget that is `armed` or `blocking` with fields here blocks only part of the usage it counts. A gateway refuses a request only when it can tell that the budget covers it. For a request it can't tell that about, such as one whose match depends on a cost center, the request passes and still counts against the budget. (see [below for nested schema](#nestedatt--exempt--enforcement--unread_fields))
+- `withheld_count` (Number) For a `blocking` or `armed` budget with `each`, how many of the values that have reached its limit are not blocked, because the size limits on the gateway's rules leave them out. It is `0` when there are none, and `null` in the other states.
+
+<a id="nestedatt--exempt--enforcement--outranked_by"></a>
+### Nested Schema for `exempt.enforcement.outranked_by`
+
+Read-Only:
+
+- `ai_cost_budget_reference` (Attributes) A reference to one of the organization's budgets by its `id`. (see [below for nested schema](#nestedatt--exempt--enforcement--outranked_by--ai_cost_budget_reference))
+- `str` (String)
+
+<a id="nestedatt--exempt--enforcement--outranked_by--ai_cost_budget_reference"></a>
+### Nested Schema for `exempt.enforcement.outranked_by.ai_cost_budget_reference`
+
+Read-Only:
+
+- `id` (String) The `id` of the budget, which the budget operations take as `budgetId`.
+
+
+
+<a id="nestedatt--exempt--enforcement--unread_fields"></a>
+### Nested Schema for `exempt.enforcement.unread_fields`
+
+Read-Only:
+
+- `ai_cost_budget_scope_field` (String) A usage field that a budget scope can filter on, and that `each` can split a budget by:
+
+- `subject`: the subject reference, such as `principal/{uuid}`. Equal identifiers from different identity systems stay distinct.
+- `subject_id`: the subject's identifier without its type, which pools equal identifiers across identity systems.
+- `subject_type`: the subject's identity system: `principal`, `consumer`, or `oidc`.
+- `group`: the usage's group references. Usage can carry several groups. `eq` and `in` match when any of them matches. `neq` and `nin` match only usage with at least one group, and exclude it when any of its groups matches.
+- `team`: the usage's Kong Identity team references, with the membership rules of `group`.
+- `model`: the model the producer chose to call. For a gateway, that is the model of the target that handled the invocation.
+- `provider`: the provider that served the invocation.
+- `request_mode`: how the invocation was served: `stream`, `oneshot`, or `realtime`.
+- `cost_center`: the person's Kong Identity cost center at the time of the request, as the gateway reported it. It isn't the ledger of a funded budget. Usage has at most one, so `neq` and `nin` match only usage with a cost center, and the budgets that `each` derives from it don't overlap.
+
+A scope can also use `tags.<key>` for the value of one tag.
+- `str` (String)
+
+
+
 
 <a id="nestedatt--limit"></a>
 ### Nested Schema for `limit`
@@ -127,8 +192,11 @@ Optional:
 
 1 to 255 characters.
 Not Null
-- `posture` (String) What the budget does when spend reaches its limit. `advisory`, the default, changes nothing at the limit. `enforce` belongs to budget blocking, which is in development: a request that sets it fails with `400` unless the organization has budget blocking turned on or a replacement keeps a budget's stored `enforce`. No request is refused because of `posture`. possible known values include one of ["advisory", "enforce"]; Default: "advisory"
-- `priority` (Number) The budget's priority, from 1 (highest) to 100 (lowest). You can filter and sort the budget list by it.
+- `posture` (String) What the budget does when spend reaches the limit. `advisory`, the default, lets spend continue past it. `enforce` refuses the requests the budget covers at the AI Gateways that have budget blocking turned on. The budget's `enforcement` says whether `enforce` applies.
+
+A request that sets `enforce` fails with `400` unless the organization has budget blocking turned on or a replacement keeps a budget's stored `enforce`. With `enforce`, the window must be at most 12 months.
+possible known values include one of ["advisory", "enforce"]; Default: "advisory"
+- `priority` (Number) The budget's priority, from 1 (highest) to 100 (lowest). When an AI Gateway decides whether to block a request, only the matching budgets with the highest priority apply, so a higher-priority limit or exemption replaces lower-priority caps for the requests it covers. You can filter and sort the budget list by it.
 
 Defaults to `100`.
 Default: 100
@@ -151,6 +219,7 @@ Read-Only:
 - `created_by` (String) The `id` of the user or system account that created the budget, which the server records. A person with a budget of their own can replace and delete only the budgets they created.
 
 `null` for a budget created before the service recorded creators.
+- `enforcement` (Attributes) Whether the budget can block requests at the AI Gateways, and if it can't, why. The service computes it; a request can't set it. (see [below for nested schema](#nestedatt--limit--enforcement))
 - `id` (String) Contains a unique identifier used for this resource.
 - `updated_at` (String) An ISO-8601 timestamp representation of entity update date.
 
@@ -181,6 +250,69 @@ Not Null
 
 From 1 second to 100 years, in whole milliseconds.
 Not Null
+
+
+<a id="nestedatt--limit--enforcement"></a>
+### Nested Schema for `limit.enforcement`
+
+Read-Only:
+
+- `outranked_by` (Attributes) The higher-priority budget that outranks this one when `reason` is `outranked`, and `null` otherwise. (see [below for nested schema](#nestedatt--limit--enforcement--outranked_by))
+- `reason` (String) Why a `not_enforced` budget blocks nothing, and `null` in every other state.
+
+- `no_gateway`: the organization has budget blocking turned on for no AI Gateway.
+- `scope_not_evaluable`: a gateway can't tell for any request that the budget covers it, because of the fields in `unread_fields`, or the budget's window is longer than 12 months.
+- `outranked`: a higher-priority budget, named in `outranked_by`, could cover every caller, so this budget's rule could never apply.
+- `rule_limit`: the budget has reached its limit, but the size limits on the gateway's rules leave no room for its rule.
+- `state` (String) Whether the budget can block requests.
+
+- `off`: the budget is `advisory`, or it is an exemption.
+- `not_enforced`: the budget is set to `enforce`, but no blocking rule can be written for it. `reason` says why.
+- `blocking`: the budget has reached its limit, or with `each`, at least one caller has reached theirs, and the gateways are told to refuse the requests that limit covers.
+- `armed`: the budget is enforced and blocks no one yet. It starts blocking once spend reaches its limit.
+
+The state describes the rules this service computed, not what each gateway has loaded. Each gateway reports its own delivery status on its enforcement plugin.
+- `unread_fields` (Attributes List) The fields of the budget's scope, and its `each` field, that a gateway can't always read from a request, in the order the scope names them. It is `null` when a gateway reads every field, and in the `off` state.
+
+A budget that is `armed` or `blocking` with fields here blocks only part of the usage it counts. A gateway refuses a request only when it can tell that the budget covers it. For a request it can't tell that about, such as one whose match depends on a cost center, the request passes and still counts against the budget. (see [below for nested schema](#nestedatt--limit--enforcement--unread_fields))
+- `withheld_count` (Number) For a `blocking` or `armed` budget with `each`, how many of the values that have reached its limit are not blocked, because the size limits on the gateway's rules leave them out. It is `0` when there are none, and `null` in the other states.
+
+<a id="nestedatt--limit--enforcement--outranked_by"></a>
+### Nested Schema for `limit.enforcement.outranked_by`
+
+Read-Only:
+
+- `ai_cost_budget_reference` (Attributes) A reference to one of the organization's budgets by its `id`. (see [below for nested schema](#nestedatt--limit--enforcement--outranked_by--ai_cost_budget_reference))
+- `str` (String)
+
+<a id="nestedatt--limit--enforcement--outranked_by--ai_cost_budget_reference"></a>
+### Nested Schema for `limit.enforcement.outranked_by.ai_cost_budget_reference`
+
+Read-Only:
+
+- `id` (String) The `id` of the budget, which the budget operations take as `budgetId`.
+
+
+
+<a id="nestedatt--limit--enforcement--unread_fields"></a>
+### Nested Schema for `limit.enforcement.unread_fields`
+
+Read-Only:
+
+- `ai_cost_budget_scope_field` (String) A usage field that a budget scope can filter on, and that `each` can split a budget by:
+
+- `subject`: the subject reference, such as `principal/{uuid}`. Equal identifiers from different identity systems stay distinct.
+- `subject_id`: the subject's identifier without its type, which pools equal identifiers across identity systems.
+- `subject_type`: the subject's identity system: `principal`, `consumer`, or `oidc`.
+- `group`: the usage's group references. Usage can carry several groups. `eq` and `in` match when any of them matches. `neq` and `nin` match only usage with at least one group, and exclude it when any of its groups matches.
+- `team`: the usage's Kong Identity team references, with the membership rules of `group`.
+- `model`: the model the producer chose to call. For a gateway, that is the model of the target that handled the invocation.
+- `provider`: the provider that served the invocation.
+- `request_mode`: how the invocation was served: `stream`, `oneshot`, or `realtime`.
+- `cost_center`: the person's Kong Identity cost center at the time of the request, as the gateway reported it. It isn't the ledger of a funded budget. Usage has at most one, so `neq` and `nin` match only usage with a cost center, and the budgets that `each` derives from it don't overlap.
+
+A scope can also use `tags.<key>` for the value of one tag.
+- `str` (String)
 
 ## Import
 

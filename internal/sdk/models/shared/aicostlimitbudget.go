@@ -84,7 +84,7 @@ func (a *AICostLimitBudgetWindow) GetAnchoredAt() string {
 	return a.AnchoredAt
 }
 
-// AICostLimitBudgetPosture - What the budget does when spend reaches its limit.
+// AICostLimitBudgetPosture - What the budget does when spend reaches the limit. `enforcement` says whether `enforce` applies.
 type AICostLimitBudgetPosture string
 
 const (
@@ -119,7 +119,7 @@ type AICostLimitBudget struct {
 	ManagedBy map[string]string `json:"managed_by,omitempty"`
 	// The usage the budget covers.
 	Scope AICostLimitBudgetScope `json:"scope"`
-	// The budget's priority, from 1 (highest) to 100 (lowest). You can filter and sort the budget list by it.
+	// The budget's priority, from 1 (highest) to 100 (lowest). When an AI Gateway decides whether to block a request, only the matching budgets with the highest priority apply, so a higher-priority limit or exemption replaces lower-priority caps for the requests it covers. You can filter and sort the budget list by it.
 	Priority int64 `json:"priority"`
 	// The `id` of the user or system account that created the budget, which the server records. A person with a budget of their own can replace and delete only the budgets they created.
 	//
@@ -134,11 +134,13 @@ type AICostLimitBudget struct {
 	effect string `const:"limit" json:"effect"`
 	// The budget window: the period the limit applies to, such as a calendar month. When one window ends, the next starts.
 	Window AICostLimitBudgetWindow `json:"window"`
-	// What the budget does when spend reaches its limit.
+	// What the budget does when spend reaches the limit. `enforcement` says whether `enforce` applies.
 	Posture AICostLimitBudgetPosture `json:"posture"`
 	// Always `null`, because only an exemption has `validity`.
 	//lint:ignore U1000 accessed via reflection for JSON marshaling
 	validity *string `const:"null" json:"validity"`
+	// Whether the budget can block requests at the AI Gateways, and if it can't, why. The service computes it; a request can't set it.
+	Enforcement *AICostBudgetEnforcement `json:"enforcement,omitempty"`
 	// The amount in major units of `currency`, as a canonical decimal string such as `4125.5` or `0.004372`: at most 9 fractional digits, no trailing fractional zeros, no exponent, and a leading `-` only when the amount is negative.
 	Value string `json:"value"`
 	// The currency of `value`.
@@ -244,6 +246,13 @@ func (a *AICostLimitBudget) GetPosture() AICostLimitBudgetPosture {
 
 func (a *AICostLimitBudget) GetValidity() *string {
 	return nil
+}
+
+func (a *AICostLimitBudget) GetEnforcement() *AICostBudgetEnforcement {
+	if a == nil {
+		return nil
+	}
+	return a.Enforcement
 }
 
 func (a *AICostLimitBudget) GetValue() string {
