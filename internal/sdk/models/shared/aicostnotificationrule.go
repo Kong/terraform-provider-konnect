@@ -68,12 +68,18 @@ type AICostNotificationRule struct {
 	Budget AICostBudgetReference `json:"budget"`
 	// The shares of the limit at which the rule fires. Each threshold fires at most once per budget window, derived budget, and limit, and changing the limit lets the thresholds fire again.
 	//
-	// Ordered by `percent`, lowest first.
+	// Every `percent` of the rule's actions, each listed once and ordered lowest first.
 	Thresholds []AICostNotificationThreshold `json:"thresholds"`
-	// The channels that receive the rule's alerts.
+	// The channels of a rule with one action, ordered by channel name. At most 10 channels, each listed once.
 	//
-	// At most 10 channels, each listed once. Reads return them ordered by channel name.
+	// For a rule with several actions, every channel of every action, each listed once in the order of the actions. `actions` says which thresholds each channel receives. A request that sends this list back with `thresholds` makes one action of them, so every channel then receives every threshold.
 	Channels []Channels `json:"channels"`
+	// The recipients of a rule with one action. For a rule with several actions, a recipient is on when any action has it on, and `team_manager.levels` is the largest of the actions'. `actions` says which thresholds each recipient receives.
+	Recipients AICostNotificationRuleRecipients `json:"recipients"`
+	// The rule's actions. Each action has its own thresholds, channels, and recipients, so different thresholds can alert different people.
+	//
+	// In the order they were written. A rule written with `thresholds`, `channels`, and `recipients` has the one action they describe.
+	Actions []AICostNotificationRuleAction `json:"actions"`
 	// The wording of the rule's alerts, or `null` when the rule uses the built-in wording.
 	Message *Message `json:"message"`
 	// Identifies the tool that manages this resource, such as `{"tool": "terraform-provider-konnect"}`. The service stores the value and never acts on it.
@@ -89,7 +95,7 @@ func (a AICostNotificationRule) MarshalJSON() ([]byte, error) {
 }
 
 func (a *AICostNotificationRule) UnmarshalJSON(data []byte) error {
-	if err := utils.UnmarshalJSON(data, &a, "", false, []string{"budget", "thresholds", "channels", "managed_by", "created_at", "updated_at"}); err != nil {
+	if err := utils.UnmarshalJSON(data, &a, "", false, []string{"budget", "thresholds", "channels", "recipients", "actions", "managed_by", "created_at", "updated_at"}); err != nil {
 		return err
 	}
 	return nil
@@ -114,6 +120,20 @@ func (a *AICostNotificationRule) GetChannels() []Channels {
 		return []Channels{}
 	}
 	return a.Channels
+}
+
+func (a *AICostNotificationRule) GetRecipients() AICostNotificationRuleRecipients {
+	if a == nil {
+		return AICostNotificationRuleRecipients{}
+	}
+	return a.Recipients
+}
+
+func (a *AICostNotificationRule) GetActions() []AICostNotificationRuleAction {
+	if a == nil {
+		return []AICostNotificationRuleAction{}
+	}
+	return a.Actions
 }
 
 func (a *AICostNotificationRule) GetMessage() *Message {

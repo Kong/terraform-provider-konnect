@@ -3,6 +3,8 @@
 package shared
 
 import (
+	"errors"
+	"fmt"
 	"github.com/kong/terraform-provider-konnect/v3/internal/sdk/internal/utils"
 	"time"
 )
@@ -28,6 +30,162 @@ func (e *AIGatewayAgentType) IsExact() bool {
 		}
 	}
 	return false
+}
+
+type AIGatewayAgentAlgorithm string
+
+const (
+	AIGatewayAgentAlgorithmConsistentHashing AIGatewayAgentAlgorithm = "consistent-hashing"
+	AIGatewayAgentAlgorithmLeastConnections  AIGatewayAgentAlgorithm = "least-connections"
+	AIGatewayAgentAlgorithmLowestLatency     AIGatewayAgentAlgorithm = "lowest-latency"
+	AIGatewayAgentAlgorithmRoundRobin        AIGatewayAgentAlgorithm = "round-robin"
+)
+
+func (e AIGatewayAgentAlgorithm) ToPointer() *AIGatewayAgentAlgorithm {
+	return &e
+}
+
+// IsExact returns true if the value matches a known enum value, false otherwise.
+func (e *AIGatewayAgentAlgorithm) IsExact() bool {
+	if e != nil {
+		switch *e {
+		case "consistent-hashing", "least-connections", "lowest-latency", "round-robin":
+			return true
+		}
+	}
+	return false
+}
+
+// AIGatewayAgentBalancer - Load balancing configuration for `targets`. Only valid with `targets`.
+//
+// **Requires a minimum runtime version of `2.4`**.
+type AIGatewayAgentBalancer struct {
+	Algorithm AIGatewayAgentAlgorithm `json:"algorithm"`
+	// The request header whose value selects the target. Requests without the header all hash to the same target.
+	//
+	// Required if `algorithm` is `consistent-hashing`.
+	HashOnHeader *string `json:"hash_on_header,omitempty"`
+}
+
+func (a AIGatewayAgentBalancer) MarshalJSON() ([]byte, error) {
+	return utils.MarshalJSON(a, "", false)
+}
+
+func (a *AIGatewayAgentBalancer) UnmarshalJSON(data []byte) error {
+	if err := utils.UnmarshalJSON(data, &a, "", false, []string{"algorithm"}); err != nil {
+		return err
+	}
+	return nil
+}
+
+func (a *AIGatewayAgentBalancer) GetAlgorithm() AIGatewayAgentAlgorithm {
+	if a == nil {
+		return AIGatewayAgentAlgorithm("")
+	}
+	return a.Algorithm
+}
+
+func (a *AIGatewayAgentBalancer) GetHashOnHeader() *string {
+	if a == nil {
+		return nil
+	}
+	return a.HashOnHeader
+}
+
+// AIGatewayAgentProtocol - The protocol used to reach the `targets`. Only valid with `targets`. If unset, the gateway uses `https`.
+//
+// **Requires a minimum runtime version of `2.4`**.
+type AIGatewayAgentProtocol string
+
+const (
+	AIGatewayAgentProtocolHTTP  AIGatewayAgentProtocol = "http"
+	AIGatewayAgentProtocolHTTPS AIGatewayAgentProtocol = "https"
+)
+
+func (e AIGatewayAgentProtocol) ToPointer() *AIGatewayAgentProtocol {
+	return &e
+}
+
+// IsExact returns true if the value matches a known enum value, false otherwise.
+func (e *AIGatewayAgentProtocol) IsExact() bool {
+	if e != nil {
+		switch *e {
+		case "http", "https":
+			return true
+		}
+	}
+	return false
+}
+
+type AIGatewayAgentRouteType string
+
+const (
+	AIGatewayAgentRouteTypeAIGatewayRouteConfig AIGatewayAgentRouteType = "AIGatewayRouteConfig"
+)
+
+// AIGatewayAgentRoute - The route of the agent.
+type AIGatewayAgentRoute struct {
+	AIGatewayRouteConfig *AIGatewayRouteConfig `queryParam:"inline" union:"member"`
+
+	Type AIGatewayAgentRouteType
+}
+
+func CreateAIGatewayAgentRouteAIGatewayRouteConfig(aiGatewayRouteConfig AIGatewayRouteConfig) AIGatewayAgentRoute {
+	typ := AIGatewayAgentRouteTypeAIGatewayRouteConfig
+
+	return AIGatewayAgentRoute{
+		AIGatewayRouteConfig: &aiGatewayRouteConfig,
+		Type:                 typ,
+	}
+}
+
+func (u *AIGatewayAgentRoute) UnmarshalJSON(data []byte) (err error) {
+	previous := *u
+	*u = AIGatewayAgentRoute{}
+	defer func() {
+		if err != nil {
+			*u = previous
+		}
+	}()
+
+	var candidates []utils.UnionCandidate
+
+	// Collect all valid candidates
+	var aiGatewayRouteConfig AIGatewayRouteConfig = AIGatewayRouteConfig{}
+	if err := utils.UnmarshalJSON(data, &aiGatewayRouteConfig, "", true, nil); err == nil {
+		candidates = append(candidates, utils.UnionCandidate{
+			Type:  AIGatewayAgentRouteTypeAIGatewayRouteConfig,
+			Value: &aiGatewayRouteConfig,
+		})
+	}
+
+	if len(candidates) == 0 {
+		return fmt.Errorf("could not unmarshal `%s` into any supported union types for AIGatewayAgentRoute", string(data))
+	}
+
+	// Pick the best candidate using multi-stage filtering
+	best := utils.PickBestUnionCandidate(candidates, data)
+	if best == nil {
+		return fmt.Errorf("could not unmarshal `%s` into any supported union types for AIGatewayAgentRoute", string(data))
+	}
+
+	// Set the union type and value based on the best candidate
+	u.Type = best.Type.(AIGatewayAgentRouteType)
+	switch best.Type {
+	case AIGatewayAgentRouteTypeAIGatewayRouteConfig:
+		u.AIGatewayRouteConfig = best.Value.(*AIGatewayRouteConfig)
+		return nil
+	}
+
+	return fmt.Errorf("could not unmarshal `%s` into any supported union types for AIGatewayAgentRoute", string(data))
+}
+
+func (u AIGatewayAgentRoute) MarshalJSON() ([]byte, error) {
+	if u.AIGatewayRouteConfig != nil {
+		return utils.MarshalJSON(u.AIGatewayRouteConfig, "", true)
+	}
+
+	return nil, errors.New("could not marshal union type AIGatewayAgentRoute: all fields are null")
 }
 
 // AIGatewayAgentLogging - Configuration for AI Gateway logging.
@@ -67,11 +225,28 @@ type AIGatewayAgentConfig struct {
 	// Helper field to set protocol, host, port and path of the upstream A2A Agent using a URL.
 	// This is the same as a Kong Gateway Service URL: ${scheme}://${host}:${port}/${path}
 	//
-	URL *string `default:"null" json:"url"`
+	URL *string `json:"url,omitempty"`
+	// List of targets the upstream load balances requests across.
+	// Replaces `url`: set exactly one of `url` or `targets`.
+	//
+	// **Requires a minimum runtime version of `2.4`**.
+	Targets []AIGatewayUpstreamTarget `json:"targets,omitempty"`
+	// Load balancing configuration for `targets`. Only valid with `targets`.
+	//
+	// **Requires a minimum runtime version of `2.4`**.
+	Balancer *AIGatewayAgentBalancer `json:"balancer,omitempty"`
+	// The protocol used to reach the `targets`. Only valid with `targets`. If unset, the gateway uses `https`.
+	//
+	// **Requires a minimum runtime version of `2.4`**.
+	Protocol *AIGatewayAgentProtocol `json:"protocol,omitempty"`
+	// The path prefix of requests sent to the `targets`. Only valid with `targets`.
+	//
+	// **Requires a minimum runtime version of `2.4`**.
+	Path *string `json:"path,omitempty"`
 	// Configuration applied when proxying to the upstream service, including authentication.
-	Upstream *AIGatewayUpstreamConfigOutput `json:"upstream,omitempty"`
-	// Configuration for an AI Gateway route.
-	Route *AIGatewayRouteConfig `json:"route,omitempty"`
+	Upstream *AIGatewayMCPServerUpstreamConfigOutput `json:"upstream,omitempty"`
+	// The route of the agent.
+	Route *AIGatewayAgentRoute `json:"route,omitempty"`
 	// HTTP/HTTPS proxy configuration for outbound requests to the upstream AI provider.
 	Proxy *AIGatewayProxyConfigOutput `json:"proxy,omitempty"`
 	// Maximum size of request body to parse. Set to 0 for unlimited.
@@ -120,14 +295,42 @@ func (a *AIGatewayAgentConfig) GetURL() *string {
 	return a.URL
 }
 
-func (a *AIGatewayAgentConfig) GetUpstream() *AIGatewayUpstreamConfigOutput {
+func (a *AIGatewayAgentConfig) GetTargets() []AIGatewayUpstreamTarget {
+	if a == nil {
+		return nil
+	}
+	return a.Targets
+}
+
+func (a *AIGatewayAgentConfig) GetBalancer() *AIGatewayAgentBalancer {
+	if a == nil {
+		return nil
+	}
+	return a.Balancer
+}
+
+func (a *AIGatewayAgentConfig) GetProtocol() *AIGatewayAgentProtocol {
+	if a == nil {
+		return nil
+	}
+	return a.Protocol
+}
+
+func (a *AIGatewayAgentConfig) GetPath() *string {
+	if a == nil {
+		return nil
+	}
+	return a.Path
+}
+
+func (a *AIGatewayAgentConfig) GetUpstream() *AIGatewayMCPServerUpstreamConfigOutput {
 	if a == nil {
 		return nil
 	}
 	return a.Upstream
 }
 
-func (a *AIGatewayAgentConfig) GetRoute() *AIGatewayRouteConfig {
+func (a *AIGatewayAgentConfig) GetRoute() *AIGatewayAgentRoute {
 	if a == nil {
 		return nil
 	}

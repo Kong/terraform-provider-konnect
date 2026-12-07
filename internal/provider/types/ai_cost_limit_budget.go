@@ -7,17 +7,18 @@ import (
 )
 
 type AICostLimitBudget struct {
-	CreatedAt types.String                  `tfsdk:"created_at"`
-	CreatedBy types.String                  `tfsdk:"created_by"`
-	Currency  types.String                  `tfsdk:"currency"`
-	ID        types.String                  `tfsdk:"id"`
-	Labels    map[string]types.String       `tfsdk:"labels"`
-	ManagedBy map[string]types.String       `tfsdk:"managed_by"`
-	Name      types.String                  `tfsdk:"name"`
-	Posture   types.String                  `tfsdk:"posture"`
-	Priority  types.Int64                   `tfsdk:"priority"`
-	Scope     *AICostExemptBudgetInputScope `tfsdk:"scope"`
-	UpdatedAt types.String                  `tfsdk:"updated_at"`
-	Value     types.String                  `tfsdk:"value"`
-	Window    *Window                       `tfsdk:"window"`
+	CreatedAt   types.String                  `tfsdk:"created_at"`
+	CreatedBy   types.String                  `tfsdk:"created_by"`
+	Currency    types.String                  `tfsdk:"currency"`
+	Enforcement *AICostBudgetEnforcement      `tfsdk:"enforcement"`
+	ID          types.String                  `tfsdk:"id"`
+	Labels      map[string]types.String       `tfsdk:"labels"`
+	ManagedBy   map[string]types.String       `tfsdk:"managed_by"`
+	Name        types.String                  `tfsdk:"name"`
+	Posture     types.String                  `tfsdk:"posture"`
+	Priority    types.Int64                   `tfsdk:"priority"`
+	Scope       *AICostExemptBudgetInputScope `tfsdk:"scope"`
+	UpdatedAt   types.String                  `tfsdk:"updated_at"`
+	Value       types.String                  `tfsdk:"value"`
+	Window      *Window                       `tfsdk:"window"`
 }

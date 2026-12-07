@@ -89,7 +89,7 @@ type AICostExemptBudget struct {
 	ManagedBy map[string]string `json:"managed_by"`
 	// The usage the budget covers.
 	Scope AICostExemptBudgetScope `json:"scope"`
-	// The budget's priority, from 1 (highest) to 100 (lowest). You can filter and sort the budget list by it.
+	// The budget's priority, from 1 (highest) to 100 (lowest). When an AI Gateway decides whether to block a request, only the matching budgets with the highest priority apply, so a higher-priority limit or exemption replaces lower-priority caps for the requests it covers. You can filter and sort the budget list by it.
 	Priority int64 `json:"priority"`
 	// The `id` of the user or system account that created the budget, which the server records. A person with a budget of their own can replace and delete only the budgets they created.
 	//
@@ -112,6 +112,8 @@ type AICostExemptBudget struct {
 	Posture *string `default:"null" json:"posture"`
 	// The period the exemption covers, from `starts_at` until `ends_at`.
 	Validity AICostExemptBudgetValidity `json:"validity"`
+	// Whether the budget can block requests at the AI Gateways, and if it can't, why. The service computes it; a request can't set it.
+	Enforcement AICostBudgetEnforcement `json:"enforcement"`
 }
 
 func (a AICostExemptBudget) MarshalJSON() ([]byte, error) {
@@ -119,7 +121,7 @@ func (a AICostExemptBudget) MarshalJSON() ([]byte, error) {
 }
 
 func (a *AICostExemptBudget) UnmarshalJSON(data []byte) error {
-	if err := utils.UnmarshalJSON(data, &a, "", false, []string{"id", "name", "labels", "managed_by", "scope", "priority", "created_at", "updated_at", "effect", "validity"}); err != nil {
+	if err := utils.UnmarshalJSON(data, &a, "", false, []string{"id", "name", "labels", "managed_by", "scope", "priority", "created_at", "updated_at", "effect", "validity", "enforcement"}); err != nil {
 		return err
 	}
 	return nil
@@ -212,4 +214,11 @@ func (a *AICostExemptBudget) GetValidity() AICostExemptBudgetValidity {
 		return AICostExemptBudgetValidity{}
 	}
 	return a.Validity
+}
+
+func (a *AICostExemptBudget) GetEnforcement() AICostBudgetEnforcement {
+	if a == nil {
+		return AICostBudgetEnforcement{}
+	}
+	return a.Enforcement
 }

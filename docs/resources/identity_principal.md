@@ -18,6 +18,7 @@ resource "konnect_identity_principal" "my_identityprincipal" {
   description  = "...my_description..."
   directory_id = "7ce7d7f7-55e9-4ce9-a436-233262cc9be9"
   display_name = "...my_display_name..."
+  kind         = "agent"
   labels = {
     key = "value"
   }
@@ -43,6 +44,9 @@ Defaults to `true` on create; omitting it on update or replace keeps the current
 Setting it to `false` sets `provisioned_by` to `konnect_user`. Principals provisioned by the developer portal cannot be deactivated.
 - `description` (String) Optional description providing additional context about the principal's purpose or role.
 - `display_name` (String) Human-readable name of the principal.
+- `kind` (String) Kind of the principal. When both `kind` and the deprecated `type` are omitted, the principal is a `principal`.
+Immutable after creation. `kind` and the deprecated `type` may both be supplied only if they are identical; otherwise the request is rejected with a 400.
+possible known values include one of ["principal", "user", "agent"]
 - `labels` (Map of String) Labels store metadata of an entity that can be used for filtering an entity list or for searching across entity types. 
 
 Keys must be of length 1-63 characters, and cannot start with "kong", "konnect", "mesh", "kic", or "_".
@@ -52,9 +56,10 @@ Keys must be 1–63 characters long, start and end with an alphanumeric characte
 Values must be 1–127 characters long and must not be empty.
 Keys and values must not contain spaces or control characters.
 - `metadata` (String) A map of metadata key-value pairs associated with this entity. This metadata is passed to the data plane to enrich the execution context. During authentication, metadata is inherited and overridden in a hierarchical manner: Directory metadata is inherited by Principals, which is then inherited and overridden by Credentials. Parsed as JSON.
-- `type` (String) Classifies the kind of principal. `agent` is a deployed AI agent,
-`user` is a human in the organization, and null means not classified.
+- `type` (String, Deprecated) Deprecated: use `kind`. Classifies the kind of principal. `agent` is a deployed AI agent,
+`user` is a human in the organization, and null means not classified (`kind` `principal`).
 Immutable after creation: on update or replace, omit it or send the current value.
+In a request, `type` and `kind` may both be supplied only if they are identical; otherwise the request is rejected with a 400.
 possible known values include one of ["agent", "user"]
 
 ### Read-Only

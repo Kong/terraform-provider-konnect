@@ -23,6 +23,7 @@ import (
 	speakeasy_stringplanmodifier "github.com/kong/terraform-provider-konnect/v3/internal/planmodifiers/stringplanmodifier"
 	tfTypes "github.com/kong/terraform-provider-konnect/v3/internal/provider/types"
 	"github.com/kong/terraform-provider-konnect/v3/internal/sdk"
+	speakeasy_stringvalidators "github.com/kong/terraform-provider-konnect/v3/internal/validators/stringvalidators"
 )
 
 // Ensure provider defined types fully satisfy framework interfaces.
@@ -106,6 +107,7 @@ func (r *AICostExportScheduleResource) Schema(ctx context.Context, req resource.
 					`Parsed as JSON.`,
 			},
 			"focus": schema.SingleNestedAttribute{
+				Computed: true,
 				Optional: true,
 				Attributes: map[string]schema.Attribute{
 					"charge_period": schema.StringAttribute{
@@ -132,8 +134,12 @@ func (r *AICostExportScheduleResource) Schema(ctx context.Context, req resource.
 						},
 					},
 					"version": schema.StringAttribute{
-						Required:    true,
-						Description: `The FOCUS version of the files, which decides what their cost columns hold. possible known values include one of ["1.3", "1.4"]`,
+						Computed:    true,
+						Optional:    true,
+						Description: `The FOCUS version of the files, which decides what their cost columns hold. possible known values include one of ["1.3", "1.4"]; Not Null`,
+						Validators: []validator.String{
+							speakeasy_stringvalidators.NotNull(),
+						},
 					},
 				},
 				MarkdownDescription: `The FOCUS options of each export.` + "\n" +

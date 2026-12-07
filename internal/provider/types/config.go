@@ -7,12 +7,16 @@ import (
 )
 
 type Config struct {
-	CaCertificates     []types.String                      `tfsdk:"ca_certificates"`
-	Certificates       []types.String                      `tfsdk:"certificates"`
-	Logging            *CreateAIGatewayAgentRequestLogging `tfsdk:"logging"`
-	MaxRequestBodySize types.Int64                         `tfsdk:"max_request_body_size"`
-	Proxy              *AIGatewayProxyConfig               `tfsdk:"proxy"`
-	Route              *AIGatewayRouteConfig               `tfsdk:"route"`
-	Upstream           *AIGatewayUpstreamConfig            `tfsdk:"upstream"`
-	URL                types.String                        `tfsdk:"url"`
+	Balancer           *CreateAIGatewayAgentRequestBalancer `tfsdk:"balancer"`
+	CaCertificates     []types.String                       `tfsdk:"ca_certificates"`
+	Certificates       []types.String                       `tfsdk:"certificates"`
+	Logging            *CreateAIGatewayAgentRequestLogging  `tfsdk:"logging"`
+	MaxRequestBodySize types.Int64                          `tfsdk:"max_request_body_size"`
+	Path               types.String                         `tfsdk:"path"`
+	Protocol           types.String                         `tfsdk:"protocol"`
+	Proxy              *AIGatewayProxyConfig                `tfsdk:"proxy"`
+	Route              *CreateAIGatewayAgentRequestRoute    `tfsdk:"route"`
+	Targets            []AIGatewayUpstreamTarget            `tfsdk:"targets"`
+	Upstream           *AIGatewayMCPServerUpstreamConfig    `tfsdk:"upstream"`
+	URL                types.String                         `tfsdk:"url"`
 }

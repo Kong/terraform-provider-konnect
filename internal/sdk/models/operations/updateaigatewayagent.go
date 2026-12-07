@@ -65,6 +65,8 @@ type UpdateAiGatewayAgentResponse struct {
 	ForbiddenError *shared.ForbiddenError
 	// Not Found
 	NotFoundError *shared.NotFoundError
+	// Conflict
+	ConflictError *shared.ConflictError
 	// Too Many Requests
 	TooManyRequestsError *shared.TooManyRequestsError
 }
@@ -134,6 +136,13 @@ func (u *UpdateAiGatewayAgentResponse) GetNotFoundError() *shared.NotFoundError 
 		return nil
 	}
 	return u.NotFoundError
+}
+
+func (u *UpdateAiGatewayAgentResponse) GetConflictError() *shared.ConflictError {
+	if u == nil {
+		return nil
+	}
+	return u.ConflictError
 }
 
 func (u *UpdateAiGatewayAgentResponse) GetTooManyRequestsError() *shared.TooManyRequestsError {

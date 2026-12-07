@@ -369,28 +369,28 @@ func (e *AiProxyAdvancedPluginAlgorithm) IsExact() bool {
 	return false
 }
 
-type AiProxyAdvancedPluginFailoverCriteria string
+type FailoverCriteria string
 
 const (
-	AiProxyAdvancedPluginFailoverCriteriaError         AiProxyAdvancedPluginFailoverCriteria = "error"
-	AiProxyAdvancedPluginFailoverCriteriaHttp403       AiProxyAdvancedPluginFailoverCriteria = "http_403"
-	AiProxyAdvancedPluginFailoverCriteriaHttp404       AiProxyAdvancedPluginFailoverCriteria = "http_404"
-	AiProxyAdvancedPluginFailoverCriteriaHttp429       AiProxyAdvancedPluginFailoverCriteria = "http_429"
-	AiProxyAdvancedPluginFailoverCriteriaHttp500       AiProxyAdvancedPluginFailoverCriteria = "http_500"
-	AiProxyAdvancedPluginFailoverCriteriaHttp502       AiProxyAdvancedPluginFailoverCriteria = "http_502"
-	AiProxyAdvancedPluginFailoverCriteriaHttp503       AiProxyAdvancedPluginFailoverCriteria = "http_503"
-	AiProxyAdvancedPluginFailoverCriteriaHttp504       AiProxyAdvancedPluginFailoverCriteria = "http_504"
-	AiProxyAdvancedPluginFailoverCriteriaInvalidHeader AiProxyAdvancedPluginFailoverCriteria = "invalid_header"
-	AiProxyAdvancedPluginFailoverCriteriaNonIdempotent AiProxyAdvancedPluginFailoverCriteria = "non_idempotent"
-	AiProxyAdvancedPluginFailoverCriteriaTimeout       AiProxyAdvancedPluginFailoverCriteria = "timeout"
+	FailoverCriteriaError         FailoverCriteria = "error"
+	FailoverCriteriaHttp403       FailoverCriteria = "http_403"
+	FailoverCriteriaHttp404       FailoverCriteria = "http_404"
+	FailoverCriteriaHttp429       FailoverCriteria = "http_429"
+	FailoverCriteriaHttp500       FailoverCriteria = "http_500"
+	FailoverCriteriaHttp502       FailoverCriteria = "http_502"
+	FailoverCriteriaHttp503       FailoverCriteria = "http_503"
+	FailoverCriteriaHttp504       FailoverCriteria = "http_504"
+	FailoverCriteriaInvalidHeader FailoverCriteria = "invalid_header"
+	FailoverCriteriaNonIdempotent FailoverCriteria = "non_idempotent"
+	FailoverCriteriaTimeout       FailoverCriteria = "timeout"
 )
 
-func (e AiProxyAdvancedPluginFailoverCriteria) ToPointer() *AiProxyAdvancedPluginFailoverCriteria {
+func (e FailoverCriteria) ToPointer() *FailoverCriteria {
 	return &e
 }
 
 // IsExact returns true if the value matches a known enum value, false otherwise.
-func (e *AiProxyAdvancedPluginFailoverCriteria) IsExact() bool {
+func (e *FailoverCriteria) IsExact() bool {
 	if e != nil {
 		switch *e {
 		case "error", "http_403", "http_404", "http_429", "http_500", "http_502", "http_503", "http_504", "invalid_header", "non_idempotent", "timeout":
@@ -449,14 +449,14 @@ func (e *AiProxyAdvancedPluginTokensCountStrategy) IsExact() bool {
 	return false
 }
 
-type Balancer struct {
+type AiProxyAdvancedPluginBalancer struct {
 	// Which load balancing algorithm to use.
 	Algorithm      *AiProxyAdvancedPluginAlgorithm `default:"round-robin" json:"algorithm"`
 	ConnectTimeout *int64                          `default:"60000" json:"connect_timeout"`
 	// The period of time (in milliseconds) the target will be considered unavailable after the number of unsuccessful attempts reaches `max_fails`.
 	FailTimeout *int64 `default:"10000" json:"fail_timeout"`
 	// Specifies in which cases an upstream response should be failover to the next target. Each option in the array is equivalent to the function of http://nginx.org/en/docs/http/ngx_http_proxy_module.html#proxy_next_upstream
-	FailoverCriteria []AiProxyAdvancedPluginFailoverCriteria `json:"failover_criteria,omitempty"`
+	FailoverCriteria []FailoverCriteria `json:"failover_criteria,omitempty"`
 	// The header to use for consistent-hashing.
 	HashOnHeader *string `default:"X-Kong-LLM-Request-ID" json:"hash_on_header"`
 	// What metrics to use for latency. Available values are: `tpot` (time-per-output-token) and `e2e`.
@@ -473,99 +473,99 @@ type Balancer struct {
 	WriteTimeout        *int64                                    `default:"60000" json:"write_timeout"`
 }
 
-func (b Balancer) MarshalJSON() ([]byte, error) {
-	return utils.MarshalJSON(b, "", false)
+func (a AiProxyAdvancedPluginBalancer) MarshalJSON() ([]byte, error) {
+	return utils.MarshalJSON(a, "", false)
 }
 
-func (b *Balancer) UnmarshalJSON(data []byte) error {
-	if err := utils.UnmarshalJSON(data, &b, "", false, nil); err != nil {
+func (a *AiProxyAdvancedPluginBalancer) UnmarshalJSON(data []byte) error {
+	if err := utils.UnmarshalJSON(data, &a, "", false, nil); err != nil {
 		return err
 	}
 	return nil
 }
 
-func (b *Balancer) GetAlgorithm() *AiProxyAdvancedPluginAlgorithm {
-	if b == nil {
+func (a *AiProxyAdvancedPluginBalancer) GetAlgorithm() *AiProxyAdvancedPluginAlgorithm {
+	if a == nil {
 		return nil
 	}
-	return b.Algorithm
+	return a.Algorithm
 }
 
-func (b *Balancer) GetConnectTimeout() *int64 {
-	if b == nil {
+func (a *AiProxyAdvancedPluginBalancer) GetConnectTimeout() *int64 {
+	if a == nil {
 		return nil
 	}
-	return b.ConnectTimeout
+	return a.ConnectTimeout
 }
 
-func (b *Balancer) GetFailTimeout() *int64 {
-	if b == nil {
+func (a *AiProxyAdvancedPluginBalancer) GetFailTimeout() *int64 {
+	if a == nil {
 		return nil
 	}
-	return b.FailTimeout
+	return a.FailTimeout
 }
 
-func (b *Balancer) GetFailoverCriteria() []AiProxyAdvancedPluginFailoverCriteria {
-	if b == nil {
+func (a *AiProxyAdvancedPluginBalancer) GetFailoverCriteria() []FailoverCriteria {
+	if a == nil {
 		return nil
 	}
-	return b.FailoverCriteria
+	return a.FailoverCriteria
 }
 
-func (b *Balancer) GetHashOnHeader() *string {
-	if b == nil {
+func (a *AiProxyAdvancedPluginBalancer) GetHashOnHeader() *string {
+	if a == nil {
 		return nil
 	}
-	return b.HashOnHeader
+	return a.HashOnHeader
 }
 
-func (b *Balancer) GetLatencyStrategy() *AiProxyAdvancedPluginLatencyStrategy {
-	if b == nil {
+func (a *AiProxyAdvancedPluginBalancer) GetLatencyStrategy() *AiProxyAdvancedPluginLatencyStrategy {
+	if a == nil {
 		return nil
 	}
-	return b.LatencyStrategy
+	return a.LatencyStrategy
 }
 
-func (b *Balancer) GetMaxFails() *int64 {
-	if b == nil {
+func (a *AiProxyAdvancedPluginBalancer) GetMaxFails() *int64 {
+	if a == nil {
 		return nil
 	}
-	return b.MaxFails
+	return a.MaxFails
 }
 
-func (b *Balancer) GetReadTimeout() *int64 {
-	if b == nil {
+func (a *AiProxyAdvancedPluginBalancer) GetReadTimeout() *int64 {
+	if a == nil {
 		return nil
 	}
-	return b.ReadTimeout
+	return a.ReadTimeout
 }
 
-func (b *Balancer) GetRetries() *int64 {
-	if b == nil {
+func (a *AiProxyAdvancedPluginBalancer) GetRetries() *int64 {
+	if a == nil {
 		return nil
 	}
-	return b.Retries
+	return a.Retries
 }
 
-func (b *Balancer) GetSlots() *int64 {
-	if b == nil {
+func (a *AiProxyAdvancedPluginBalancer) GetSlots() *int64 {
+	if a == nil {
 		return nil
 	}
-	return b.Slots
+	return a.Slots
 }
 
-func (b *Balancer) GetTokensCountStrategy() *AiProxyAdvancedPluginTokensCountStrategy {
-	if b == nil {
+func (a *AiProxyAdvancedPluginBalancer) GetTokensCountStrategy() *AiProxyAdvancedPluginTokensCountStrategy {
+	if a == nil {
 		return nil
 	}
-	return b.TokensCountStrategy
+	return a.TokensCountStrategy
 }
 
-func (b *Balancer) GetWriteTimeout() *int64 {
-	if b == nil {
+func (a *AiProxyAdvancedPluginBalancer) GetWriteTimeout() *int64 {
+	if a == nil {
 		return nil
 	}
-	return b.WriteTimeout
+	return a.WriteTimeout
 }
 
 // AiProxyAdvancedPluginParamLocation - Specify whether the 'param_name' and 'param_value' options go in a query string, or the POST form/JSON body.
@@ -3225,7 +3225,7 @@ func (v *Vectordb) GetThreshold() *float64 {
 type AiProxyAdvancedPluginConfig struct {
 	// Optional ACL rules. Deny rules take precedence over allow rules.
 	Acls       *Acls                            `json:"acls"`
-	Balancer   *Balancer                        `json:"balancer,omitempty"`
+	Balancer   *AiProxyAdvancedPluginBalancer   `json:"balancer,omitempty"`
 	Embeddings *AiProxyAdvancedPluginEmbeddings `json:"embeddings"`
 	// Generative AI category of the request
 	GenaiCategory *AiProxyAdvancedPluginGenaiCategory `default:"text/generation" json:"genai_category"`
@@ -3259,7 +3259,7 @@ func (a *AiProxyAdvancedPluginConfig) GetAcls() *Acls {
 	return a.Acls
 }
 
-func (a *AiProxyAdvancedPluginConfig) GetBalancer() *Balancer {
+func (a *AiProxyAdvancedPluginConfig) GetBalancer() *AiProxyAdvancedPluginBalancer {
 	if a == nil {
 		return nil
 	}

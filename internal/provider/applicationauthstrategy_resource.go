@@ -108,6 +108,12 @@ func (r *ApplicationAuthStrategyResource) Schema(ctx context.Context, req resour
 								Computed: true,
 								Optional: true,
 								Attributes: map[string]schema.Attribute{
+									"allow_key_import": schema.BoolAttribute{
+										Computed:    true,
+										Optional:    true,
+										Default:     booldefault.StaticBool(false),
+										Description: `Whether admin-imported API keys are accepted for applications using this strategy (the admin key-import endpoint returns 403 while this is false). Defaults to false. Default: false`,
+									},
 									"key_names": schema.ListAttribute{
 										Optional:    true,
 										ElementType: types.StringType,

@@ -91,7 +91,7 @@ type AICostExemptBudgetInput struct {
 	Labels map[string]*string `json:"labels,omitempty"`
 	// Identifies the tool that manages this resource, such as `{"tool": "terraform-provider-konnect"}`. The service stores the value and never acts on it. An omitted value on replacement resets to `{}`.
 	ManagedBy map[string]string `json:"managed_by,omitempty"`
-	// The budget's priority, from 1 (highest) to 100 (lowest). You can filter and sort the budget list by it.
+	// The budget's priority, from 1 (highest) to 100 (lowest). When an AI Gateway decides whether to block a request, only the matching budgets with the highest priority apply, so a higher-priority limit or exemption replaces lower-priority caps for the requests it covers. You can filter and sort the budget list by it.
 	//
 	// Defaults to `100`.
 	Priority *int64 `default:"100" json:"priority"`

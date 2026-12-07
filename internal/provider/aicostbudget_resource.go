@@ -19,6 +19,8 @@ import (
 	"github.com/hashicorp/terraform-plugin-framework/types"
 	"github.com/hashicorp/terraform-plugin-framework/types/basetypes"
 	speakeasy_int64planmodifier "github.com/kong/terraform-provider-konnect/v3/internal/planmodifiers/int64planmodifier"
+	speakeasy_listplanmodifier "github.com/kong/terraform-provider-konnect/v3/internal/planmodifiers/listplanmodifier"
+	speakeasy_objectplanmodifier "github.com/kong/terraform-provider-konnect/v3/internal/planmodifiers/objectplanmodifier"
 	speakeasy_stringplanmodifier "github.com/kong/terraform-provider-konnect/v3/internal/planmodifiers/stringplanmodifier"
 	speakeasy_planmodifierutils "github.com/kong/terraform-provider-konnect/v3/internal/planmodifiers/utils"
 	tfTypes "github.com/kong/terraform-provider-konnect/v3/internal/provider/types"
@@ -95,6 +97,105 @@ func (r *AICostBudgetResource) Schema(ctx context.Context, req resource.SchemaRe
 							`` + "\n" +
 							`` + "`" + `null` + "`" + ` for a budget created before the service recorded creators.`,
 					},
+					"enforcement": schema.SingleNestedAttribute{
+						Computed: true,
+						PlanModifiers: []planmodifier.Object{
+							speakeasy_objectplanmodifier.SuppressDiff(speakeasy_objectplanmodifier.ExplicitSuppress),
+						},
+						Attributes: map[string]schema.Attribute{
+							"outranked_by": schema.SingleNestedAttribute{
+								Computed: true,
+								PlanModifiers: []planmodifier.Object{
+									speakeasy_objectplanmodifier.SuppressDiff(speakeasy_objectplanmodifier.ExplicitSuppress),
+								},
+								Attributes: map[string]schema.Attribute{
+									"ai_cost_budget_reference": schema.SingleNestedAttribute{
+										Computed: true,
+										Attributes: map[string]schema.Attribute{
+											"id": schema.StringAttribute{
+												Computed:    true,
+												Description: `The ` + "`" + `id` + "`" + ` of the budget, which the budget operations take as ` + "`" + `budgetId` + "`" + `.`,
+											},
+										},
+										Description: `A reference to one of the organization's budgets by its ` + "`" + `id` + "`" + `.`,
+									},
+									"str": schema.StringAttribute{
+										Computed: true,
+									},
+								},
+								Description: `The higher-priority budget that outranks this one when ` + "`" + `reason` + "`" + ` is ` + "`" + `outranked` + "`" + `, and ` + "`" + `null` + "`" + ` otherwise.`,
+							},
+							"reason": schema.StringAttribute{
+								Computed: true,
+								PlanModifiers: []planmodifier.String{
+									speakeasy_stringplanmodifier.SuppressDiff(speakeasy_stringplanmodifier.ExplicitSuppress),
+								},
+								MarkdownDescription: `Why a ` + "`" + `not_enforced` + "`" + ` budget blocks nothing, and ` + "`" + `null` + "`" + ` in every other state.` + "\n" +
+									`` + "\n" +
+									`- ` + "`" + `no_gateway` + "`" + `: the organization has budget blocking turned on for no AI Gateway.` + "\n" +
+									`- ` + "`" + `scope_not_evaluable` + "`" + `: a gateway can't tell for any request that the budget covers it, because of the fields in ` + "`" + `unread_fields` + "`" + `, or the budget's window is longer than 12 months.` + "\n" +
+									`- ` + "`" + `outranked` + "`" + `: a higher-priority budget, named in ` + "`" + `outranked_by` + "`" + `, could cover every caller, so this budget's rule could never apply.` + "\n" +
+									`- ` + "`" + `rule_limit` + "`" + `: the budget has reached its limit, but the size limits on the gateway's rules leave no room for its rule.`,
+							},
+							"state": schema.StringAttribute{
+								Computed: true,
+								PlanModifiers: []planmodifier.String{
+									speakeasy_stringplanmodifier.SuppressDiff(speakeasy_stringplanmodifier.ExplicitSuppress),
+								},
+								MarkdownDescription: `Whether the budget can block requests.` + "\n" +
+									`` + "\n" +
+									`- ` + "`" + `off` + "`" + `: the budget is ` + "`" + `advisory` + "`" + `, or it is an exemption.` + "\n" +
+									`- ` + "`" + `not_enforced` + "`" + `: the budget is set to ` + "`" + `enforce` + "`" + `, but no blocking rule can be written for it. ` + "`" + `reason` + "`" + ` says why.` + "\n" +
+									`- ` + "`" + `blocking` + "`" + `: the budget has reached its limit, or with ` + "`" + `each` + "`" + `, at least one caller has reached theirs, and the gateways are told to refuse the requests that limit covers.` + "\n" +
+									`- ` + "`" + `armed` + "`" + `: the budget is enforced and blocks no one yet. It starts blocking once spend reaches its limit.` + "\n" +
+									`` + "\n" +
+									`The state describes the rules this service computed, not what each gateway has loaded. Each gateway reports its own delivery status on its enforcement plugin.`,
+							},
+							"unread_fields": schema.ListNestedAttribute{
+								Computed: true,
+								PlanModifiers: []planmodifier.List{
+									speakeasy_listplanmodifier.SuppressDiff(speakeasy_listplanmodifier.ExplicitSuppress),
+								},
+								NestedObject: schema.NestedAttributeObject{
+									PlanModifiers: []planmodifier.Object{
+										speakeasy_objectplanmodifier.SuppressDiff(speakeasy_objectplanmodifier.ExplicitSuppress),
+									},
+									Attributes: map[string]schema.Attribute{
+										"ai_cost_budget_scope_field": schema.StringAttribute{
+											Computed: true,
+											MarkdownDescription: `A usage field that a budget scope can filter on, and that ` + "`" + `each` + "`" + ` can split a budget by:` + "\n" +
+												`` + "\n" +
+												`- ` + "`" + `subject` + "`" + `: the subject reference, such as ` + "`" + `principal/{uuid}` + "`" + `. Equal identifiers from different identity systems stay distinct.` + "\n" +
+												`- ` + "`" + `subject_id` + "`" + `: the subject's identifier without its type, which pools equal identifiers across identity systems.` + "\n" +
+												`- ` + "`" + `subject_type` + "`" + `: the subject's identity system: ` + "`" + `principal` + "`" + `, ` + "`" + `consumer` + "`" + `, or ` + "`" + `oidc` + "`" + `.` + "\n" +
+												`- ` + "`" + `group` + "`" + `: the usage's group references. Usage can carry several groups. ` + "`" + `eq` + "`" + ` and ` + "`" + `in` + "`" + ` match when any of them matches. ` + "`" + `neq` + "`" + ` and ` + "`" + `nin` + "`" + ` match only usage with at least one group, and exclude it when any of its groups matches.` + "\n" +
+												`- ` + "`" + `team` + "`" + `: the usage's Kong Identity team references, with the membership rules of ` + "`" + `group` + "`" + `.` + "\n" +
+												`- ` + "`" + `model` + "`" + `: the model the producer chose to call. For a gateway, that is the model of the target that handled the invocation.` + "\n" +
+												`- ` + "`" + `provider` + "`" + `: the provider that served the invocation.` + "\n" +
+												`- ` + "`" + `request_mode` + "`" + `: how the invocation was served: ` + "`" + `stream` + "`" + `, ` + "`" + `oneshot` + "`" + `, or ` + "`" + `realtime` + "`" + `.` + "\n" +
+												`- ` + "`" + `cost_center` + "`" + `: the person's Kong Identity cost center at the time of the request, as the gateway reported it. It isn't the ledger of a funded budget. Usage has at most one, so ` + "`" + `neq` + "`" + ` and ` + "`" + `nin` + "`" + ` match only usage with a cost center, and the budgets that ` + "`" + `each` + "`" + ` derives from it don't overlap.` + "\n" +
+												`` + "\n" +
+												`A scope can also use ` + "`" + `tags.<key>` + "`" + ` for the value of one tag.`,
+										},
+										"str": schema.StringAttribute{
+											Computed: true,
+										},
+									},
+								},
+								MarkdownDescription: `The fields of the budget's scope, and its ` + "`" + `each` + "`" + ` field, that a gateway can't always read from a request, in the order the scope names them. It is ` + "`" + `null` + "`" + ` when a gateway reads every field, and in the ` + "`" + `off` + "`" + ` state.` + "\n" +
+									`` + "\n" +
+									`A budget that is ` + "`" + `armed` + "`" + ` or ` + "`" + `blocking` + "`" + ` with fields here blocks only part of the usage it counts. A gateway refuses a request only when it can tell that the budget covers it. For a request it can't tell that about, such as one whose match depends on a cost center, the request passes and still counts against the budget.`,
+							},
+							"withheld_count": schema.Int64Attribute{
+								Computed: true,
+								PlanModifiers: []planmodifier.Int64{
+									speakeasy_int64planmodifier.SuppressDiff(speakeasy_int64planmodifier.ExplicitSuppress),
+								},
+								Description: `For a ` + "`" + `blocking` + "`" + ` or ` + "`" + `armed` + "`" + ` budget with ` + "`" + `each` + "`" + `, how many of the values that have reached its limit are not blocked, because the size limits on the gateway's rules leave them out. It is ` + "`" + `0` + "`" + ` when there are none, and ` + "`" + `null` + "`" + ` in the other states.`,
+							},
+						},
+						Description: `Whether the budget can block requests at the AI Gateways, and if it can't, why. The service computes it; a request can't set it.`,
+					},
 					"id": schema.StringAttribute{
 						Computed: true,
 						PlanModifiers: []planmodifier.String{
@@ -134,7 +235,7 @@ func (r *AICostBudgetResource) Schema(ctx context.Context, req resource.SchemaRe
 						Computed: true,
 						Optional: true,
 						Default:  int64default.StaticInt64(100),
-						MarkdownDescription: `The budget's priority, from 1 (highest) to 100 (lowest). You can filter and sort the budget list by it.` + "\n" +
+						MarkdownDescription: `The budget's priority, from 1 (highest) to 100 (lowest). When an AI Gateway decides whether to block a request, only the matching budgets with the highest priority apply, so a higher-priority limit or exemption replaces lower-priority caps for the requests it covers. You can filter and sort the budget list by it.` + "\n" +
 							`` + "\n" +
 							`Defaults to ` + "`" + `100` + "`" + `.` + "\n" +
 							`Default: 100`,
@@ -250,6 +351,105 @@ func (r *AICostBudgetResource) Schema(ctx context.Context, req resource.SchemaRe
 							stringvalidator.OneOf("USD"),
 						},
 					},
+					"enforcement": schema.SingleNestedAttribute{
+						Computed: true,
+						PlanModifiers: []planmodifier.Object{
+							speakeasy_objectplanmodifier.SuppressDiff(speakeasy_objectplanmodifier.ExplicitSuppress),
+						},
+						Attributes: map[string]schema.Attribute{
+							"outranked_by": schema.SingleNestedAttribute{
+								Computed: true,
+								PlanModifiers: []planmodifier.Object{
+									speakeasy_objectplanmodifier.SuppressDiff(speakeasy_objectplanmodifier.ExplicitSuppress),
+								},
+								Attributes: map[string]schema.Attribute{
+									"ai_cost_budget_reference": schema.SingleNestedAttribute{
+										Computed: true,
+										Attributes: map[string]schema.Attribute{
+											"id": schema.StringAttribute{
+												Computed:    true,
+												Description: `The ` + "`" + `id` + "`" + ` of the budget, which the budget operations take as ` + "`" + `budgetId` + "`" + `.`,
+											},
+										},
+										Description: `A reference to one of the organization's budgets by its ` + "`" + `id` + "`" + `.`,
+									},
+									"str": schema.StringAttribute{
+										Computed: true,
+									},
+								},
+								Description: `The higher-priority budget that outranks this one when ` + "`" + `reason` + "`" + ` is ` + "`" + `outranked` + "`" + `, and ` + "`" + `null` + "`" + ` otherwise.`,
+							},
+							"reason": schema.StringAttribute{
+								Computed: true,
+								PlanModifiers: []planmodifier.String{
+									speakeasy_stringplanmodifier.SuppressDiff(speakeasy_stringplanmodifier.ExplicitSuppress),
+								},
+								MarkdownDescription: `Why a ` + "`" + `not_enforced` + "`" + ` budget blocks nothing, and ` + "`" + `null` + "`" + ` in every other state.` + "\n" +
+									`` + "\n" +
+									`- ` + "`" + `no_gateway` + "`" + `: the organization has budget blocking turned on for no AI Gateway.` + "\n" +
+									`- ` + "`" + `scope_not_evaluable` + "`" + `: a gateway can't tell for any request that the budget covers it, because of the fields in ` + "`" + `unread_fields` + "`" + `, or the budget's window is longer than 12 months.` + "\n" +
+									`- ` + "`" + `outranked` + "`" + `: a higher-priority budget, named in ` + "`" + `outranked_by` + "`" + `, could cover every caller, so this budget's rule could never apply.` + "\n" +
+									`- ` + "`" + `rule_limit` + "`" + `: the budget has reached its limit, but the size limits on the gateway's rules leave no room for its rule.`,
+							},
+							"state": schema.StringAttribute{
+								Computed: true,
+								PlanModifiers: []planmodifier.String{
+									speakeasy_stringplanmodifier.SuppressDiff(speakeasy_stringplanmodifier.ExplicitSuppress),
+								},
+								MarkdownDescription: `Whether the budget can block requests.` + "\n" +
+									`` + "\n" +
+									`- ` + "`" + `off` + "`" + `: the budget is ` + "`" + `advisory` + "`" + `, or it is an exemption.` + "\n" +
+									`- ` + "`" + `not_enforced` + "`" + `: the budget is set to ` + "`" + `enforce` + "`" + `, but no blocking rule can be written for it. ` + "`" + `reason` + "`" + ` says why.` + "\n" +
+									`- ` + "`" + `blocking` + "`" + `: the budget has reached its limit, or with ` + "`" + `each` + "`" + `, at least one caller has reached theirs, and the gateways are told to refuse the requests that limit covers.` + "\n" +
+									`- ` + "`" + `armed` + "`" + `: the budget is enforced and blocks no one yet. It starts blocking once spend reaches its limit.` + "\n" +
+									`` + "\n" +
+									`The state describes the rules this service computed, not what each gateway has loaded. Each gateway reports its own delivery status on its enforcement plugin.`,
+							},
+							"unread_fields": schema.ListNestedAttribute{
+								Computed: true,
+								PlanModifiers: []planmodifier.List{
+									speakeasy_listplanmodifier.SuppressDiff(speakeasy_listplanmodifier.ExplicitSuppress),
+								},
+								NestedObject: schema.NestedAttributeObject{
+									PlanModifiers: []planmodifier.Object{
+										speakeasy_objectplanmodifier.SuppressDiff(speakeasy_objectplanmodifier.ExplicitSuppress),
+									},
+									Attributes: map[string]schema.Attribute{
+										"ai_cost_budget_scope_field": schema.StringAttribute{
+											Computed: true,
+											MarkdownDescription: `A usage field that a budget scope can filter on, and that ` + "`" + `each` + "`" + ` can split a budget by:` + "\n" +
+												`` + "\n" +
+												`- ` + "`" + `subject` + "`" + `: the subject reference, such as ` + "`" + `principal/{uuid}` + "`" + `. Equal identifiers from different identity systems stay distinct.` + "\n" +
+												`- ` + "`" + `subject_id` + "`" + `: the subject's identifier without its type, which pools equal identifiers across identity systems.` + "\n" +
+												`- ` + "`" + `subject_type` + "`" + `: the subject's identity system: ` + "`" + `principal` + "`" + `, ` + "`" + `consumer` + "`" + `, or ` + "`" + `oidc` + "`" + `.` + "\n" +
+												`- ` + "`" + `group` + "`" + `: the usage's group references. Usage can carry several groups. ` + "`" + `eq` + "`" + ` and ` + "`" + `in` + "`" + ` match when any of them matches. ` + "`" + `neq` + "`" + ` and ` + "`" + `nin` + "`" + ` match only usage with at least one group, and exclude it when any of its groups matches.` + "\n" +
+												`- ` + "`" + `team` + "`" + `: the usage's Kong Identity team references, with the membership rules of ` + "`" + `group` + "`" + `.` + "\n" +
+												`- ` + "`" + `model` + "`" + `: the model the producer chose to call. For a gateway, that is the model of the target that handled the invocation.` + "\n" +
+												`- ` + "`" + `provider` + "`" + `: the provider that served the invocation.` + "\n" +
+												`- ` + "`" + `request_mode` + "`" + `: how the invocation was served: ` + "`" + `stream` + "`" + `, ` + "`" + `oneshot` + "`" + `, or ` + "`" + `realtime` + "`" + `.` + "\n" +
+												`- ` + "`" + `cost_center` + "`" + `: the person's Kong Identity cost center at the time of the request, as the gateway reported it. It isn't the ledger of a funded budget. Usage has at most one, so ` + "`" + `neq` + "`" + ` and ` + "`" + `nin` + "`" + ` match only usage with a cost center, and the budgets that ` + "`" + `each` + "`" + ` derives from it don't overlap.` + "\n" +
+												`` + "\n" +
+												`A scope can also use ` + "`" + `tags.<key>` + "`" + ` for the value of one tag.`,
+										},
+										"str": schema.StringAttribute{
+											Computed: true,
+										},
+									},
+								},
+								MarkdownDescription: `The fields of the budget's scope, and its ` + "`" + `each` + "`" + ` field, that a gateway can't always read from a request, in the order the scope names them. It is ` + "`" + `null` + "`" + ` when a gateway reads every field, and in the ` + "`" + `off` + "`" + ` state.` + "\n" +
+									`` + "\n" +
+									`A budget that is ` + "`" + `armed` + "`" + ` or ` + "`" + `blocking` + "`" + ` with fields here blocks only part of the usage it counts. A gateway refuses a request only when it can tell that the budget covers it. For a request it can't tell that about, such as one whose match depends on a cost center, the request passes and still counts against the budget.`,
+							},
+							"withheld_count": schema.Int64Attribute{
+								Computed: true,
+								PlanModifiers: []planmodifier.Int64{
+									speakeasy_int64planmodifier.SuppressDiff(speakeasy_int64planmodifier.ExplicitSuppress),
+								},
+								Description: `For a ` + "`" + `blocking` + "`" + ` or ` + "`" + `armed` + "`" + ` budget with ` + "`" + `each` + "`" + `, how many of the values that have reached its limit are not blocked, because the size limits on the gateway's rules leave them out. It is ` + "`" + `0` + "`" + ` when there are none, and ` + "`" + `null` + "`" + ` in the other states.`,
+							},
+						},
+						Description: `Whether the budget can block requests at the AI Gateways, and if it can't, why. The service computes it; a request can't set it.`,
+					},
 					"id": schema.StringAttribute{
 						Computed: true,
 						PlanModifiers: []planmodifier.String{
@@ -282,16 +482,19 @@ func (r *AICostBudgetResource) Schema(ctx context.Context, req resource.SchemaRe
 						},
 					},
 					"posture": schema.StringAttribute{
-						Computed:    true,
-						Optional:    true,
-						Default:     stringdefault.StaticString(`advisory`),
-						Description: `What the budget does when spend reaches its limit. ` + "`" + `advisory` + "`" + `, the default, changes nothing at the limit. ` + "`" + `enforce` + "`" + ` belongs to budget blocking, which is in development: a request that sets it fails with ` + "`" + `400` + "`" + ` unless the organization has budget blocking turned on or a replacement keeps a budget's stored ` + "`" + `enforce` + "`" + `. No request is refused because of ` + "`" + `posture` + "`" + `. possible known values include one of ["advisory", "enforce"]; Default: "advisory"`,
+						Computed: true,
+						Optional: true,
+						Default:  stringdefault.StaticString(`advisory`),
+						MarkdownDescription: `What the budget does when spend reaches the limit. ` + "`" + `advisory` + "`" + `, the default, lets spend continue past it. ` + "`" + `enforce` + "`" + ` refuses the requests the budget covers at the AI Gateways that have budget blocking turned on. The budget's ` + "`" + `enforcement` + "`" + ` says whether ` + "`" + `enforce` + "`" + ` applies.` + "\n" +
+							`` + "\n" +
+							`A request that sets ` + "`" + `enforce` + "`" + ` fails with ` + "`" + `400` + "`" + ` unless the organization has budget blocking turned on or a replacement keeps a budget's stored ` + "`" + `enforce` + "`" + `. With ` + "`" + `enforce` + "`" + `, the window must be at most 12 months.` + "\n" +
+							`possible known values include one of ["advisory", "enforce"]; Default: "advisory"`,
 					},
 					"priority": schema.Int64Attribute{
 						Computed: true,
 						Optional: true,
 						Default:  int64default.StaticInt64(100),
-						MarkdownDescription: `The budget's priority, from 1 (highest) to 100 (lowest). You can filter and sort the budget list by it.` + "\n" +
+						MarkdownDescription: `The budget's priority, from 1 (highest) to 100 (lowest). When an AI Gateway decides whether to block a request, only the matching budgets with the highest priority apply, so a higher-priority limit or exemption replaces lower-priority caps for the requests it covers. You can filter and sort the budget list by it.` + "\n" +
 							`` + "\n" +
 							`Defaults to ` + "`" + `100` + "`" + `.` + "\n" +
 							`Default: 100`,
@@ -408,14 +611,14 @@ func (r *AICostBudgetResource) Schema(ctx context.Context, req resource.SchemaRe
 				PlanModifiers: []planmodifier.String{
 					speakeasy_stringplanmodifier.UseHoistedValue([]speakeasy_planmodifierutils.HoistedSource{speakeasy_planmodifierutils.HoistedSource{AssociatedTypePath: path.Root("limit"), FieldPath: path.Root("limit").AtName("posture")}, speakeasy_planmodifierutils.HoistedSource{AssociatedTypePath: path.Root("exempt"), FieldPath: path.Root("exempt").AtName("posture")}}),
 				},
-				Description: `What the budget does when spend reaches its limit.`,
+				Description: `What the budget does when spend reaches the limit. ` + "`" + `enforcement` + "`" + ` says whether ` + "`" + `enforce` + "`" + ` applies.`,
 			},
 			"priority": schema.Int64Attribute{
 				Computed: true,
 				PlanModifiers: []planmodifier.Int64{
 					speakeasy_int64planmodifier.UseHoistedValue([]speakeasy_planmodifierutils.HoistedSource{speakeasy_planmodifierutils.HoistedSource{AssociatedTypePath: path.Root("limit"), FieldPath: path.Root("limit").AtName("priority")}, speakeasy_planmodifierutils.HoistedSource{AssociatedTypePath: path.Root("exempt"), FieldPath: path.Root("exempt").AtName("priority")}}),
 				},
-				Description: `The budget's priority, from 1 (highest) to 100 (lowest). You can filter and sort the budget list by it.`,
+				Description: `The budget's priority, from 1 (highest) to 100 (lowest). When an AI Gateway decides whether to block a request, only the matching budgets with the highest priority apply, so a higher-priority limit or exemption replaces lower-priority caps for the requests it covers. You can filter and sort the budget list by it.`,
 			},
 			"updated_at": schema.StringAttribute{
 				Computed: true,

@@ -1198,6 +1198,115 @@ func (e *AIGatewayAuthStrategyOpenIDConnectResponsePasswordParamType) IsExact() 
 	return false
 }
 
+// AIGatewayAuthStrategyOpenIDConnectResponseType - `client_id` uses the client id that the plugin selected for the request. `claim` uses the value of the claim in `claim`. `act_chain` uses `act.sub`, `act.act.sub`, and so on (RFC 8693). A verified `act.iss` at a level selects the issuer of that actor lookup. A level with no `act.iss` uses the token issuer.
+type AIGatewayAuthStrategyOpenIDConnectResponseType string
+
+const (
+	AIGatewayAuthStrategyOpenIDConnectResponseTypeActChain AIGatewayAuthStrategyOpenIDConnectResponseType = "act_chain"
+	AIGatewayAuthStrategyOpenIDConnectResponseTypeClaim    AIGatewayAuthStrategyOpenIDConnectResponseType = "claim"
+	AIGatewayAuthStrategyOpenIDConnectResponseTypeClientID AIGatewayAuthStrategyOpenIDConnectResponseType = "client_id"
+)
+
+func (e AIGatewayAuthStrategyOpenIDConnectResponseType) ToPointer() *AIGatewayAuthStrategyOpenIDConnectResponseType {
+	return &e
+}
+
+// IsExact returns true if the value matches a known enum value, false otherwise.
+func (e *AIGatewayAuthStrategyOpenIDConnectResponseType) IsExact() bool {
+	if e != nil {
+		switch *e {
+		case "act_chain", "claim", "client_id":
+			return true
+		}
+	}
+	return false
+}
+
+type AIGatewayAuthStrategyOpenIDConnectResponseSources struct {
+	// Path of the claim that holds the actor identifier. Required for `claim`. Not allowed for the other types.
+	Claim []string `json:"claim,omitempty"`
+	// Maximum number of `act` levels to resolve. Used by `act_chain` only. Other source types ignore it.
+	MaxDepth *int64 `default:"5" json:"max_depth"`
+	// `client_id` uses the client id that the plugin selected for the request. `claim` uses the value of the claim in `claim`. `act_chain` uses `act.sub`, `act.act.sub`, and so on (RFC 8693). A verified `act.iss` at a level selects the issuer of that actor lookup. A level with no `act.iss` uses the token issuer.
+	Type AIGatewayAuthStrategyOpenIDConnectResponseType `json:"type"`
+}
+
+func (a AIGatewayAuthStrategyOpenIDConnectResponseSources) MarshalJSON() ([]byte, error) {
+	return utils.MarshalJSON(a, "", false)
+}
+
+func (a *AIGatewayAuthStrategyOpenIDConnectResponseSources) UnmarshalJSON(data []byte) error {
+	if err := utils.UnmarshalJSON(data, &a, "", false, []string{"type"}); err != nil {
+		return err
+	}
+	return nil
+}
+
+func (a *AIGatewayAuthStrategyOpenIDConnectResponseSources) GetClaim() []string {
+	if a == nil {
+		return nil
+	}
+	return a.Claim
+}
+
+func (a *AIGatewayAuthStrategyOpenIDConnectResponseSources) GetMaxDepth() *int64 {
+	if a == nil {
+		return nil
+	}
+	return a.MaxDepth
+}
+
+func (a *AIGatewayAuthStrategyOpenIDConnectResponseSources) GetType() AIGatewayAuthStrategyOpenIDConnectResponseType {
+	if a == nil {
+		return AIGatewayAuthStrategyOpenIDConnectResponseType("")
+	}
+	return a.Type
+}
+
+// AIGatewayAuthStrategyOpenIDConnectResponseActors - Resolve the entities that act on behalf of the subject (for example an AI agent or a workload) as Kong Identity principals. Kong exposes them with `kong.client.get_actors()`. Requires principals.enabled.
+//
+// **Requires a minimum runtime version of `2.4`**.
+type AIGatewayAuthStrategyOpenIDConnectResponseActors struct {
+	// When true, resolve the actors named by sources after the subject principal is found.
+	Enabled *bool `default:"false" json:"enabled"`
+	// Custom identity name for the actor lookups. When absent, principals.principal_by applies.
+	PrincipalBy *string `json:"principal_by,omitempty"`
+	// Ordered list of places to find actors. The order of the sources is the order of the actors. A source that finds nothing in the token adds no actor.
+	Sources []AIGatewayAuthStrategyOpenIDConnectResponseSources `json:"sources,omitempty"`
+}
+
+func (a AIGatewayAuthStrategyOpenIDConnectResponseActors) MarshalJSON() ([]byte, error) {
+	return utils.MarshalJSON(a, "", false)
+}
+
+func (a *AIGatewayAuthStrategyOpenIDConnectResponseActors) UnmarshalJSON(data []byte) error {
+	if err := utils.UnmarshalJSON(data, &a, "", false, nil); err != nil {
+		return err
+	}
+	return nil
+}
+
+func (a *AIGatewayAuthStrategyOpenIDConnectResponseActors) GetEnabled() *bool {
+	if a == nil {
+		return nil
+	}
+	return a.Enabled
+}
+
+func (a *AIGatewayAuthStrategyOpenIDConnectResponseActors) GetPrincipalBy() *string {
+	if a == nil {
+		return nil
+	}
+	return a.PrincipalBy
+}
+
+func (a *AIGatewayAuthStrategyOpenIDConnectResponseActors) GetSources() []AIGatewayAuthStrategyOpenIDConnectResponseSources {
+	if a == nil {
+		return nil
+	}
+	return a.Sources
+}
+
 // AIGatewayAuthStrategyOpenIDConnectResponseJit - Token claims to share with the Kong Identity principal lookup. Kong Identity, not this plugin, decides whether the claims are used: a trusted IdP with JIT provisioning enabled in Konnect maps them onto a principal provisioned just in time. By default the lookup only carries the principal claim (e.g. 'sub') and no additional claims are shared.
 //
 // **Requires a minimum runtime version of `2.3`**.
@@ -1235,6 +1344,10 @@ func (a *AIGatewayAuthStrategyOpenIDConnectResponseJit) GetClaims() []string {
 
 // AIGatewayAuthStrategyOpenIDConnectResponsePrincipals - Configuration for Kong Identity principal hydration after token verification.
 type AIGatewayAuthStrategyOpenIDConnectResponsePrincipals struct {
+	// Resolve the entities that act on behalf of the subject (for example an AI agent or a workload) as Kong Identity principals. Kong exposes them with `kong.client.get_actors()`. Requires principals.enabled.
+	//
+	// **Requires a minimum runtime version of `2.4`**.
+	Actors *AIGatewayAuthStrategyOpenIDConnectResponseActors `json:"actors,omitempty"`
 	// The Kong Identity directory instance to look up against.
 	Directory *string `default:"default" json:"directory"`
 	// When true, query Kong Identity to map a Principal after token verification.
@@ -1264,6 +1377,13 @@ func (a *AIGatewayAuthStrategyOpenIDConnectResponsePrincipals) UnmarshalJSON(dat
 		return err
 	}
 	return nil
+}
+
+func (a *AIGatewayAuthStrategyOpenIDConnectResponsePrincipals) GetActors() *AIGatewayAuthStrategyOpenIDConnectResponseActors {
+	if a == nil {
+		return nil
+	}
+	return a.Actors
 }
 
 func (a *AIGatewayAuthStrategyOpenIDConnectResponsePrincipals) GetDirectory() *string {
@@ -1320,6 +1440,23 @@ func (a *AIGatewayAuthStrategyOpenIDConnectResponsePrincipals) GetPrincipalClaim
 		return nil
 	}
 	return a.PrincipalClaim
+}
+
+// AIGatewayAuthStrategyOpenIDConnectResponsePrincipalsCache - Shared Redis cache for Kong Identity principal lookups.
+//
+// **Requires a minimum runtime version of `2.4`**.
+type AIGatewayAuthStrategyOpenIDConnectResponsePrincipalsCache struct {
+}
+
+func (a AIGatewayAuthStrategyOpenIDConnectResponsePrincipalsCache) MarshalJSON() ([]byte, error) {
+	return utils.MarshalJSON(a, "", false)
+}
+
+func (a *AIGatewayAuthStrategyOpenIDConnectResponsePrincipalsCache) UnmarshalJSON(data []byte) error {
+	if err := utils.UnmarshalJSON(data, &a, "", false, nil); err != nil {
+		return err
+	}
+	return nil
 }
 
 // AIGatewayAuthStrategyOpenIDConnectResponseProofOfPossessionDpop - Enable Demonstrating Proof-of-Possession (DPoP). If set to strict, all request are verified despite the presence of the DPoP key claim (cnf.jkt). If set to optional, only tokens bound with DPoP's key are verified with the proof.
@@ -3001,6 +3138,10 @@ type AIGatewayAuthStrategyOpenIDConnectResponseConfig struct {
 	PreserveQueryArgs *bool `default:"false" json:"preserve_query_args"`
 	// Configuration for Kong Identity principal hydration after token verification.
 	Principals *AIGatewayAuthStrategyOpenIDConnectResponsePrincipals `json:"principals,omitempty"`
+	// Shared Redis cache for Kong Identity principal lookups.
+	//
+	// **Requires a minimum runtime version of `2.4`**.
+	PrincipalsCache *AIGatewayAuthStrategyOpenIDConnectResponsePrincipalsCache `json:"principals_cache,omitempty"`
 	// If set to true, only the auth_methods that are compatible with Proof of Possession (PoP) can be configured when PoP is enabled. If set to false, all auth_methods will be configurable and PoP checks will be silently skipped for those auth_methods that are not compatible with PoP.
 	ProofOfPossessionAuthMethodsValidation *bool `default:"true" json:"proof_of_possession_auth_methods_validation"`
 	// Enable Demonstrating Proof-of-Possession (DPoP). If set to strict, all request are verified despite the presence of the DPoP key claim (cnf.jkt). If set to optional, only tokens bound with DPoP's key are verified with the proof.
@@ -4097,6 +4238,13 @@ func (a *AIGatewayAuthStrategyOpenIDConnectResponseConfig) GetPrincipals() *AIGa
 	return a.Principals
 }
 
+func (a *AIGatewayAuthStrategyOpenIDConnectResponseConfig) GetPrincipalsCache() *AIGatewayAuthStrategyOpenIDConnectResponsePrincipalsCache {
+	if a == nil {
+		return nil
+	}
+	return a.PrincipalsCache
+}
+
 func (a *AIGatewayAuthStrategyOpenIDConnectResponseConfig) GetProofOfPossessionAuthMethodsValidation() *bool {
 	if a == nil {
 		return nil
@@ -4866,10 +5014,9 @@ type AIGatewayAuthStrategyOpenIDConnectResponse struct {
 	// Keys and values must not contain spaces or control characters.
 	//
 	ManagedBy map[string]string `json:"managed_by,omitempty"`
-	// The Token Vault Datastore holding this entity's credential storage: the directory credentials
-	// are written to, and the encryption keys that seal them. Required when `token_vault` is set
-	// (on an auth strategy, when its credential manager is enabled), and the referenced Datastore
-	// must have type `token-vault`. Only one Datastore can be referenced.
+	// The Datastores this auth strategy references. At most one datastore of each supported type
+	// can be specified (`token-vault` or `redis-ee`). A `token-vault` Datastore holds the credential
+	// storage and is required when `token_vault` is set.
 	//
 	// **Requires a minimum runtime version of `2.3`**.
 	Datastores []AIGatewayDatastoreRef `json:"datastores,omitempty"`

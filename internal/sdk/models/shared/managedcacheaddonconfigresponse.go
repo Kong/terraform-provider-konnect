@@ -6,8 +6,8 @@ import (
 	"github.com/kong/terraform-provider-konnect/v3/internal/sdk/internal/utils"
 )
 
-// ManagedCacheAddOnConfigResponseCloudAuthentication - Metadata describing the cloud authentication details for managed cache add-on.
-type ManagedCacheAddOnConfigResponseCloudAuthentication struct {
+// CloudAuthentication - Metadata describing the cloud authentication details for managed cache add-on.
+type CloudAuthentication struct {
 	// Env vault path to cache auth provider.
 	AuthProvider *string `json:"auth_provider,omitempty"`
 	// Env vault path to aws cache name.
@@ -20,50 +20,50 @@ type ManagedCacheAddOnConfigResponseCloudAuthentication struct {
 	AzureTenantID *string `json:"azure_tenant_id,omitempty"`
 }
 
-func (m ManagedCacheAddOnConfigResponseCloudAuthentication) MarshalJSON() ([]byte, error) {
-	return utils.MarshalJSON(m, "", false)
+func (c CloudAuthentication) MarshalJSON() ([]byte, error) {
+	return utils.MarshalJSON(c, "", false)
 }
 
-func (m *ManagedCacheAddOnConfigResponseCloudAuthentication) UnmarshalJSON(data []byte) error {
-	if err := utils.UnmarshalJSON(data, &m, "", false, nil); err != nil {
+func (c *CloudAuthentication) UnmarshalJSON(data []byte) error {
+	if err := utils.UnmarshalJSON(data, &c, "", false, nil); err != nil {
 		return err
 	}
 	return nil
 }
 
-func (m *ManagedCacheAddOnConfigResponseCloudAuthentication) GetAuthProvider() *string {
-	if m == nil {
+func (c *CloudAuthentication) GetAuthProvider() *string {
+	if c == nil {
 		return nil
 	}
-	return m.AuthProvider
+	return c.AuthProvider
 }
 
-func (m *ManagedCacheAddOnConfigResponseCloudAuthentication) GetAwsCacheName() *string {
-	if m == nil {
+func (c *CloudAuthentication) GetAwsCacheName() *string {
+	if c == nil {
 		return nil
 	}
-	return m.AwsCacheName
+	return c.AwsCacheName
 }
 
-func (m *ManagedCacheAddOnConfigResponseCloudAuthentication) GetAwsRegion() *string {
-	if m == nil {
+func (c *CloudAuthentication) GetAwsRegion() *string {
+	if c == nil {
 		return nil
 	}
-	return m.AwsRegion
+	return c.AwsRegion
 }
 
-func (m *ManagedCacheAddOnConfigResponseCloudAuthentication) GetAwsAssumeRoleArn() *string {
-	if m == nil {
+func (c *CloudAuthentication) GetAwsAssumeRoleArn() *string {
+	if c == nil {
 		return nil
 	}
-	return m.AwsAssumeRoleArn
+	return c.AwsAssumeRoleArn
 }
 
-func (m *ManagedCacheAddOnConfigResponseCloudAuthentication) GetAzureTenantID() *string {
-	if m == nil {
+func (c *CloudAuthentication) GetAzureTenantID() *string {
+	if c == nil {
 		return nil
 	}
-	return m.AzureTenantID
+	return c.AzureTenantID
 }
 
 // ManagedCacheAddOnConfigResponseStateMetadata - Metadata describing the state of the managed cache add-on.
@@ -80,7 +80,7 @@ type ManagedCacheAddOnConfigResponseStateMetadata struct {
 	CacheUsername *string `json:"cache_username,omitempty"`
 	// Metadata describing the cloud authentication details for managed cache add-on.
 	//
-	CloudAuthentication *ManagedCacheAddOnConfigResponseCloudAuthentication `json:"cloud_authentication,omitempty"`
+	CloudAuthentication *CloudAuthentication `json:"cloud_authentication,omitempty"`
 }
 
 func (m ManagedCacheAddOnConfigResponseStateMetadata) MarshalJSON() ([]byte, error) {
@@ -129,7 +129,7 @@ func (m *ManagedCacheAddOnConfigResponseStateMetadata) GetCacheUsername() *strin
 	return m.CacheUsername
 }
 
-func (m *ManagedCacheAddOnConfigResponseStateMetadata) GetCloudAuthentication() *ManagedCacheAddOnConfigResponseCloudAuthentication {
+func (m *ManagedCacheAddOnConfigResponseStateMetadata) GetCloudAuthentication() *CloudAuthentication {
 	if m == nil {
 		return nil
 	}

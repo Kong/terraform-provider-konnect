@@ -201,11 +201,11 @@ func (r *IdentityGroupAPIKeyResource) Create(ctx context.Context, req resource.C
 		resp.Diagnostics.AddError(fmt.Sprintf("unexpected response from API. Got an unexpected response code %v", res.StatusCode), debugResponse(res.RawResponse))
 		return
 	}
-	if !(res.KongPrincipalKeyWithSecret != nil) {
+	if !(res.KongGroupKeyWithSecret != nil) {
 		resp.Diagnostics.AddError("unexpected response from API. Got an unexpected response body", debugResponse(res.RawResponse))
 		return
 	}
-	resp.Diagnostics.Append(data.RefreshFromSharedKongPrincipalKeyWithSecret(ctx, res.KongPrincipalKeyWithSecret)...)
+	resp.Diagnostics.Append(data.RefreshFromSharedKongGroupKeyWithSecret(ctx, res.KongGroupKeyWithSecret)...)
 
 	if resp.Diagnostics.HasError() {
 		return
@@ -267,11 +267,11 @@ func (r *IdentityGroupAPIKeyResource) Read(ctx context.Context, req resource.Rea
 		resp.Diagnostics.AddError(fmt.Sprintf("unexpected response from API. Got an unexpected response code %v", res.StatusCode), debugResponse(res.RawResponse))
 		return
 	}
-	if !(res.KongPrincipalKey != nil) {
+	if !(res.KongGroupKey != nil) {
 		resp.Diagnostics.AddError("unexpected response from API. Got an unexpected response body", debugResponse(res.RawResponse))
 		return
 	}
-	resp.Diagnostics.Append(data.RefreshFromSharedKongPrincipalKey(ctx, res.KongPrincipalKey)...)
+	resp.Diagnostics.Append(data.RefreshFromSharedKongGroupKey(ctx, res.KongGroupKey)...)
 
 	if resp.Diagnostics.HasError() {
 		return
@@ -319,11 +319,11 @@ func (r *IdentityGroupAPIKeyResource) Update(ctx context.Context, req resource.U
 		resp.Diagnostics.AddError(fmt.Sprintf("unexpected response from API. Got an unexpected response code %v", res.StatusCode), debugResponse(res.RawResponse))
 		return
 	}
-	if !(res.KongPrincipalKey != nil) {
+	if !(res.KongGroupKey != nil) {
 		resp.Diagnostics.AddError("unexpected response from API. Got an unexpected response body", debugResponse(res.RawResponse))
 		return
 	}
-	resp.Diagnostics.Append(data.RefreshFromSharedKongPrincipalKey(ctx, res.KongPrincipalKey)...)
+	resp.Diagnostics.Append(data.RefreshFromSharedKongGroupKey(ctx, res.KongGroupKey)...)
 
 	if resp.Diagnostics.HasError() {
 		return

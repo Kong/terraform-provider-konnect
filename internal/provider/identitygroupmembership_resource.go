@@ -37,11 +37,11 @@ type IdentityGroupMembershipResource struct {
 
 // IdentityGroupMembershipResourceModel describes the resource data model.
 type IdentityGroupMembershipResourceModel struct {
-	CreatedAt   types.String             `tfsdk:"created_at"`
-	DirectoryID types.String             `tfsdk:"directory_id"`
-	GroupID     types.String             `tfsdk:"group_id"`
-	ID          types.String             `tfsdk:"id"`
-	Member      *tfTypes.KongGroupMember `tfsdk:"member"`
+	CreatedAt   types.String                    `tfsdk:"created_at"`
+	DirectoryID types.String                    `tfsdk:"directory_id"`
+	GroupID     types.String                    `tfsdk:"group_id"`
+	ID          types.String                    `tfsdk:"id"`
+	Member      *tfTypes.KongGroupMemberRequest `tfsdk:"member"`
 }
 
 func (r *IdentityGroupMembershipResource) Metadata(ctx context.Context, req resource.MetadataRequest, resp *resource.MetadataResponse) {
@@ -87,12 +87,18 @@ func (r *IdentityGroupMembershipResource) Schema(ctx context.Context, req resour
 					speakeasy_objectplanmodifier.SuppressDiff(speakeasy_objectplanmodifier.ExplicitSuppress),
 				},
 				Attributes: map[string]schema.Attribute{
-					"display_name": schema.StringAttribute{
+					"entity_type": schema.StringAttribute{
 						Computed: true,
+						Optional: true,
 						PlanModifiers: []planmodifier.String{
+							stringplanmodifier.RequiresReplaceIfConfigured(),
 							speakeasy_stringplanmodifier.SuppressDiff(speakeasy_stringplanmodifier.ExplicitSuppress),
 						},
-						Description: `Human-readable name of the member. For a principal, its ` + "`" + `display_name` + "`" + `; for a group, its ` + "`" + `name` + "`" + `.`,
+						MarkdownDescription: `Which collection of endpoints manages the entity: a ` + "`" + `principal` + "`" + ` is managed under` + "\n" +
+							`` + "`" + `/directories/{directoryId}/principals/{principalId}` + "`" + `, a ` + "`" + `group` + "`" + ` under` + "\n" +
+							`` + "`" + `/directories/{directoryId}/groups/{groupId}` + "`" + `. This is distinct from ` + "`" + `kind` + "`" + `, which classifies the entity.` + "\n" +
+							`A stored type this API does not recognize is reported as ` + "`" + `principal` + "`" + `.` + "\n" +
+							`possible known values include one of ["principal", "group"]; Requires replacement if changed.`,
 					},
 					"id": schema.StringAttribute{
 						Required: true,
@@ -103,15 +109,20 @@ func (r *IdentityGroupMembershipResource) Schema(ctx context.Context, req resour
 						Description: `Contains a unique identifier used for this resource. Requires replacement if changed.`,
 					},
 					"type": schema.StringAttribute{
-						Required: true,
+						Computed: true,
+						Optional: true,
 						PlanModifiers: []planmodifier.String{
 							stringplanmodifier.RequiresReplaceIfConfigured(),
 							speakeasy_stringplanmodifier.SuppressDiff(speakeasy_stringplanmodifier.ExplicitSuppress),
 						},
-						Description: `Classifies the kind of member referenced by a group membership entry. possible known values include one of ["principal", "group"]; Requires replacement if changed.`,
+						DeprecationMessage: `This will be removed in a future release, please migrate away from it as soon as possible`,
+						Description:        `Deprecated: use ` + "`" + `entity_type` + "`" + `. Classifies the member referenced by a group membership entry. possible known values include one of ["principal", "group"]; Requires replacement if changed.`,
 					},
 				},
-				Description: `Identifies a single member (principal or group) of a group. Requires replacement if changed.`,
+				MarkdownDescription: `Identifies a single member (principal or group) to add to a group. Supply ` + "`" + `entity_type` + "`" + `; the deprecated` + "\n" +
+					`` + "`" + `type` + "`" + ` is accepted as an alias. Supplying both is rejected with a 400, and so is supplying neither.` + "\n" +
+					`If ` + "`" + `entity_type` + "`" + ` is present, ` + "`" + `id` + "`" + ` must refer to an entity of that type.` + "\n" +
+					`Requires replacement if changed.`,
 			},
 		},
 	}

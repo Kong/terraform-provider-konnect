@@ -37,6 +37,91 @@ func (a *AIGatewayMCPServerConversionListenerLogging) GetAudits() *bool {
 	return a.Audits
 }
 
+type AIGatewayMCPServerConversionListenerAlgorithm string
+
+const (
+	AIGatewayMCPServerConversionListenerAlgorithmConsistentHashing AIGatewayMCPServerConversionListenerAlgorithm = "consistent-hashing"
+	AIGatewayMCPServerConversionListenerAlgorithmLeastConnections  AIGatewayMCPServerConversionListenerAlgorithm = "least-connections"
+	AIGatewayMCPServerConversionListenerAlgorithmLowestLatency     AIGatewayMCPServerConversionListenerAlgorithm = "lowest-latency"
+	AIGatewayMCPServerConversionListenerAlgorithmRoundRobin        AIGatewayMCPServerConversionListenerAlgorithm = "round-robin"
+)
+
+func (e AIGatewayMCPServerConversionListenerAlgorithm) ToPointer() *AIGatewayMCPServerConversionListenerAlgorithm {
+	return &e
+}
+
+// IsExact returns true if the value matches a known enum value, false otherwise.
+func (e *AIGatewayMCPServerConversionListenerAlgorithm) IsExact() bool {
+	if e != nil {
+		switch *e {
+		case "consistent-hashing", "least-connections", "lowest-latency", "round-robin":
+			return true
+		}
+	}
+	return false
+}
+
+// AIGatewayMCPServerConversionListenerBalancer - Load balancing configuration for `targets`. Only valid with `targets`.
+//
+// **Requires a minimum runtime version of `2.4`**.
+type AIGatewayMCPServerConversionListenerBalancer struct {
+	Algorithm AIGatewayMCPServerConversionListenerAlgorithm `json:"algorithm"`
+	// The request header whose value selects the target. Requests without the header all hash to the same target.
+	//
+	// Required if `algorithm` is `consistent-hashing`.
+	HashOnHeader *string `json:"hash_on_header,omitempty"`
+}
+
+func (a AIGatewayMCPServerConversionListenerBalancer) MarshalJSON() ([]byte, error) {
+	return utils.MarshalJSON(a, "", false)
+}
+
+func (a *AIGatewayMCPServerConversionListenerBalancer) UnmarshalJSON(data []byte) error {
+	if err := utils.UnmarshalJSON(data, &a, "", false, []string{"algorithm"}); err != nil {
+		return err
+	}
+	return nil
+}
+
+func (a *AIGatewayMCPServerConversionListenerBalancer) GetAlgorithm() AIGatewayMCPServerConversionListenerAlgorithm {
+	if a == nil {
+		return AIGatewayMCPServerConversionListenerAlgorithm("")
+	}
+	return a.Algorithm
+}
+
+func (a *AIGatewayMCPServerConversionListenerBalancer) GetHashOnHeader() *string {
+	if a == nil {
+		return nil
+	}
+	return a.HashOnHeader
+}
+
+// AIGatewayMCPServerConversionListenerProtocol - The protocol used to reach the `targets`. Only valid with `targets`. If unset, the gateway uses `https`.
+//
+// **Requires a minimum runtime version of `2.4`**.
+type AIGatewayMCPServerConversionListenerProtocol string
+
+const (
+	AIGatewayMCPServerConversionListenerProtocolHTTP  AIGatewayMCPServerConversionListenerProtocol = "http"
+	AIGatewayMCPServerConversionListenerProtocolHTTPS AIGatewayMCPServerConversionListenerProtocol = "https"
+)
+
+func (e AIGatewayMCPServerConversionListenerProtocol) ToPointer() *AIGatewayMCPServerConversionListenerProtocol {
+	return &e
+}
+
+// IsExact returns true if the value matches a known enum value, false otherwise.
+func (e *AIGatewayMCPServerConversionListenerProtocol) IsExact() bool {
+	if e != nil {
+		switch *e {
+		case "http", "https":
+			return true
+		}
+	}
+	return false
+}
+
 type AllowedVersions string
 
 const (
@@ -114,6 +199,23 @@ type AIGatewayMCPServerKongListenerConfig struct {
 	// This is the same as a Kong Gateway Service URL: ${scheme}://${host}:${port}/${path}
 	//
 	URL *string `json:"url,omitempty"`
+	// List of targets the upstream load balances requests across.
+	// Replaces `url`: set exactly one of `url` or `targets`.
+	//
+	// **Requires a minimum runtime version of `2.4`**.
+	Targets []AIGatewayUpstreamTarget `json:"targets,omitempty"`
+	// Load balancing configuration for `targets`. Only valid with `targets`.
+	//
+	// **Requires a minimum runtime version of `2.4`**.
+	Balancer *AIGatewayMCPServerConversionListenerBalancer `json:"balancer,omitempty"`
+	// The protocol used to reach the `targets`. Only valid with `targets`. If unset, the gateway uses `https`.
+	//
+	// **Requires a minimum runtime version of `2.4`**.
+	Protocol *AIGatewayMCPServerConversionListenerProtocol `json:"protocol,omitempty"`
+	// The path prefix of requests sent to the `targets`. Only valid with `targets`.
+	//
+	// **Requires a minimum runtime version of `2.4`**.
+	Path *string `json:"path,omitempty"`
 	// Client certificates used for mutual TLS (mTLS) authentication with the upstream MCP server,
 	// referenced by name. Each entry must be the `name` of an existing AI Certificate on the same
 	// AI Gateway.
@@ -195,6 +297,34 @@ func (a *AIGatewayMCPServerKongListenerConfig) GetURL() *string {
 		return nil
 	}
 	return a.URL
+}
+
+func (a *AIGatewayMCPServerKongListenerConfig) GetTargets() []AIGatewayUpstreamTarget {
+	if a == nil {
+		return nil
+	}
+	return a.Targets
+}
+
+func (a *AIGatewayMCPServerKongListenerConfig) GetBalancer() *AIGatewayMCPServerConversionListenerBalancer {
+	if a == nil {
+		return nil
+	}
+	return a.Balancer
+}
+
+func (a *AIGatewayMCPServerKongListenerConfig) GetProtocol() *AIGatewayMCPServerConversionListenerProtocol {
+	if a == nil {
+		return nil
+	}
+	return a.Protocol
+}
+
+func (a *AIGatewayMCPServerKongListenerConfig) GetPath() *string {
+	if a == nil {
+		return nil
+	}
+	return a.Path
 }
 
 func (a *AIGatewayMCPServerKongListenerConfig) GetCertificates() []string {
