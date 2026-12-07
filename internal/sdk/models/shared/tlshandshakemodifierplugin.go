@@ -132,6 +132,13 @@ const (
 func (e TLSClientCertificate) ToPointer() *TLSClientCertificate {
 	return &e
 }
+
+// TLSClientCertificateValues returns every known TLSClientCertificate value in schema order.
+func TLSClientCertificateValues() []TLSClientCertificate {
+	return []TLSClientCertificate{
+		TLSClientCertificateRequest,
+	}
+}
 func (e *TLSClientCertificate) UnmarshalJSON(data []byte) error {
 	var v string
 	if err := json.Unmarshal(data, &v); err != nil {
@@ -179,6 +186,15 @@ const (
 
 func (e TLSHandshakeModifierPluginProtocols) ToPointer() *TLSHandshakeModifierPluginProtocols {
 	return &e
+}
+
+// TLSHandshakeModifierPluginProtocolsValues returns every known TLSHandshakeModifierPluginProtocols value in schema order.
+func TLSHandshakeModifierPluginProtocolsValues() []TLSHandshakeModifierPluginProtocols {
+	return []TLSHandshakeModifierPluginProtocols{
+		TLSHandshakeModifierPluginProtocolsGrpcs,
+		TLSHandshakeModifierPluginProtocolsHTTPS,
+		TLSHandshakeModifierPluginProtocolsTLS,
+	}
 }
 
 // IsExact returns true if the value matches a known enum value, false otherwise.

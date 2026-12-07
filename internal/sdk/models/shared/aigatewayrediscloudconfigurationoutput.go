@@ -149,6 +149,15 @@ func (e Role) ToPointer() *Role {
 	return &e
 }
 
+// RoleValues returns every known Role value in schema order.
+func RoleValues() []Role {
+	return []Role{
+		RoleAny,
+		RoleMaster,
+		RoleSlave,
+	}
+}
+
 // IsExact returns true if the value matches a known enum value, false otherwise.
 func (e *Role) IsExact() bool {
 	if e != nil {

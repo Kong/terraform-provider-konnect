@@ -75,6 +75,14 @@ func (e AIGatewayMCPServerWithUpstreamConfigStrategy) ToPointer() *AIGatewayMCPS
 	return &e
 }
 
+// AIGatewayMCPServerWithUpstreamConfigStrategyValues returns every known AIGatewayMCPServerWithUpstreamConfigStrategy value in schema order.
+func AIGatewayMCPServerWithUpstreamConfigStrategyValues() []AIGatewayMCPServerWithUpstreamConfigStrategy {
+	return []AIGatewayMCPServerWithUpstreamConfigStrategy{
+		AIGatewayMCPServerWithUpstreamConfigStrategyClient,
+		AIGatewayMCPServerWithUpstreamConfigStrategyRedis,
+	}
+}
+
 // IsExact returns true if the value matches a known enum value, false otherwise.
 func (e *AIGatewayMCPServerWithUpstreamConfigStrategy) IsExact() bool {
 	if e != nil {
@@ -204,6 +212,16 @@ func (e AIGatewayMCPServerWithUpstreamConfigAlgorithm) ToPointer() *AIGatewayMCP
 	return &e
 }
 
+// AIGatewayMCPServerWithUpstreamConfigAlgorithmValues returns every known AIGatewayMCPServerWithUpstreamConfigAlgorithm value in schema order.
+func AIGatewayMCPServerWithUpstreamConfigAlgorithmValues() []AIGatewayMCPServerWithUpstreamConfigAlgorithm {
+	return []AIGatewayMCPServerWithUpstreamConfigAlgorithm{
+		AIGatewayMCPServerWithUpstreamConfigAlgorithmConsistentHashing,
+		AIGatewayMCPServerWithUpstreamConfigAlgorithmLeastConnections,
+		AIGatewayMCPServerWithUpstreamConfigAlgorithmLowestLatency,
+		AIGatewayMCPServerWithUpstreamConfigAlgorithmRoundRobin,
+	}
+}
+
 // IsExact returns true if the value matches a known enum value, false otherwise.
 func (e *AIGatewayMCPServerWithUpstreamConfigAlgorithm) IsExact() bool {
 	if e != nil {
@@ -263,6 +281,14 @@ const (
 
 func (e AIGatewayMCPServerWithUpstreamConfigProtocol) ToPointer() *AIGatewayMCPServerWithUpstreamConfigProtocol {
 	return &e
+}
+
+// AIGatewayMCPServerWithUpstreamConfigProtocolValues returns every known AIGatewayMCPServerWithUpstreamConfigProtocol value in schema order.
+func AIGatewayMCPServerWithUpstreamConfigProtocolValues() []AIGatewayMCPServerWithUpstreamConfigProtocol {
+	return []AIGatewayMCPServerWithUpstreamConfigProtocol{
+		AIGatewayMCPServerWithUpstreamConfigProtocolHTTP,
+		AIGatewayMCPServerWithUpstreamConfigProtocolHTTPS,
+	}
 }
 
 // IsExact returns true if the value matches a known enum value, false otherwise.

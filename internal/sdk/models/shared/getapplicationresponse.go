@@ -67,6 +67,15 @@ func (e GetApplicationResponseCredentialType) ToPointer() *GetApplicationRespons
 	return &e
 }
 
+// GetApplicationResponseCredentialTypeValues returns every known GetApplicationResponseCredentialType value in schema order.
+func GetApplicationResponseCredentialTypeValues() []GetApplicationResponseCredentialType {
+	return []GetApplicationResponseCredentialType{
+		GetApplicationResponseCredentialTypeKeyAuth,
+		GetApplicationResponseCredentialTypeClientCredentials,
+		GetApplicationResponseCredentialTypeSelfManagedClientCredentials,
+	}
+}
+
 // IsExact returns true if the value matches a known enum value, false otherwise.
 func (e *GetApplicationResponseCredentialType) IsExact() bool {
 	if e != nil {
@@ -88,6 +97,15 @@ const (
 
 func (e GetApplicationResponseUnit) ToPointer() *GetApplicationResponseUnit {
 	return &e
+}
+
+// GetApplicationResponseUnitValues returns every known GetApplicationResponseUnit value in schema order.
+func GetApplicationResponseUnitValues() []GetApplicationResponseUnit {
+	return []GetApplicationResponseUnit{
+		GetApplicationResponseUnitDays,
+		GetApplicationResponseUnitWeeks,
+		GetApplicationResponseUnitYears,
+	}
 }
 
 // IsExact returns true if the value matches a known enum value, false otherwise.

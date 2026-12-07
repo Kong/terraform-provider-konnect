@@ -18,6 +18,14 @@ func (e CreateGroupKeyBodyType) ToPointer() *CreateGroupKeyBodyType {
 	return &e
 }
 
+// CreateGroupKeyBodyTypeValues returns every known CreateGroupKeyBodyType value in schema order.
+func CreateGroupKeyBodyTypeValues() []CreateGroupKeyBodyType {
+	return []CreateGroupKeyBodyType{
+		CreateGroupKeyBodyTypeImported,
+		CreateGroupKeyBodyTypeV1,
+	}
+}
+
 // IsExact returns true if the value matches a known enum value, false otherwise.
 func (e *CreateGroupKeyBodyType) IsExact() bool {
 	if e != nil {

@@ -18,6 +18,14 @@ func (e Kv) ToPointer() *Kv {
 	return &e
 }
 
+// KvValues returns every known Kv value in schema order.
+func KvValues() []Kv {
+	return []Kv{
+		KvV1,
+		KvV2,
+	}
+}
+
 // IsExact returns true if the value matches a known enum value, false otherwise.
 func (e *Kv) IsExact() bool {
 	if e != nil {
@@ -39,6 +47,14 @@ const (
 
 func (e HashiCorpVaultTokenConfigProtocol) ToPointer() *HashiCorpVaultTokenConfigProtocol {
 	return &e
+}
+
+// HashiCorpVaultTokenConfigProtocolValues returns every known HashiCorpVaultTokenConfigProtocol value in schema order.
+func HashiCorpVaultTokenConfigProtocolValues() []HashiCorpVaultTokenConfigProtocol {
+	return []HashiCorpVaultTokenConfigProtocol{
+		HashiCorpVaultTokenConfigProtocolHTTP,
+		HashiCorpVaultTokenConfigProtocolHTTPS,
+	}
 }
 
 // IsExact returns true if the value matches a known enum value, false otherwise.

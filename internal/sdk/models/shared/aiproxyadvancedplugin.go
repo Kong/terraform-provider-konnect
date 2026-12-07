@@ -137,6 +137,19 @@ func (e AiProxyAdvancedPluginType) ToPointer() *AiProxyAdvancedPluginType {
 	return &e
 }
 
+// AiProxyAdvancedPluginTypeValues returns every known AiProxyAdvancedPluginType value in schema order.
+func AiProxyAdvancedPluginTypeValues() []AiProxyAdvancedPluginType {
+	return []AiProxyAdvancedPluginType{
+		AiProxyAdvancedPluginTypeConsumer,
+		AiProxyAdvancedPluginTypeConsumerGroup,
+		AiProxyAdvancedPluginTypeHeader,
+		AiProxyAdvancedPluginTypeIP,
+		AiProxyAdvancedPluginTypeModel,
+		AiProxyAdvancedPluginTypePath,
+		AiProxyAdvancedPluginTypeProvider,
+	}
+}
+
 // IsExact returns true if the value matches a known enum value, false otherwise.
 func (e *AiProxyAdvancedPluginType) IsExact() bool {
 	if e != nil {
@@ -229,6 +242,19 @@ const (
 
 func (e AiProxyAdvancedPluginConfigType) ToPointer() *AiProxyAdvancedPluginConfigType {
 	return &e
+}
+
+// AiProxyAdvancedPluginConfigTypeValues returns every known AiProxyAdvancedPluginConfigType value in schema order.
+func AiProxyAdvancedPluginConfigTypeValues() []AiProxyAdvancedPluginConfigType {
+	return []AiProxyAdvancedPluginConfigType{
+		AiProxyAdvancedPluginConfigTypeConsumer,
+		AiProxyAdvancedPluginConfigTypeConsumerGroup,
+		AiProxyAdvancedPluginConfigTypeHeader,
+		AiProxyAdvancedPluginConfigTypeIP,
+		AiProxyAdvancedPluginConfigTypeModel,
+		AiProxyAdvancedPluginConfigTypePath,
+		AiProxyAdvancedPluginConfigTypeProvider,
+	}
 }
 
 // IsExact returns true if the value matches a known enum value, false otherwise.
@@ -358,6 +384,19 @@ func (e AiProxyAdvancedPluginAlgorithm) ToPointer() *AiProxyAdvancedPluginAlgori
 	return &e
 }
 
+// AiProxyAdvancedPluginAlgorithmValues returns every known AiProxyAdvancedPluginAlgorithm value in schema order.
+func AiProxyAdvancedPluginAlgorithmValues() []AiProxyAdvancedPluginAlgorithm {
+	return []AiProxyAdvancedPluginAlgorithm{
+		AiProxyAdvancedPluginAlgorithmConsistentHashing,
+		AiProxyAdvancedPluginAlgorithmLeastConnections,
+		AiProxyAdvancedPluginAlgorithmLowestLatency,
+		AiProxyAdvancedPluginAlgorithmLowestUsage,
+		AiProxyAdvancedPluginAlgorithmPriority,
+		AiProxyAdvancedPluginAlgorithmRoundRobin,
+		AiProxyAdvancedPluginAlgorithmSemantic,
+	}
+}
+
 // IsExact returns true if the value matches a known enum value, false otherwise.
 func (e *AiProxyAdvancedPluginAlgorithm) IsExact() bool {
 	if e != nil {
@@ -389,6 +428,23 @@ func (e FailoverCriteria) ToPointer() *FailoverCriteria {
 	return &e
 }
 
+// FailoverCriteriaValues returns every known FailoverCriteria value in schema order.
+func FailoverCriteriaValues() []FailoverCriteria {
+	return []FailoverCriteria{
+		FailoverCriteriaError,
+		FailoverCriteriaHttp403,
+		FailoverCriteriaHttp404,
+		FailoverCriteriaHttp429,
+		FailoverCriteriaHttp500,
+		FailoverCriteriaHttp502,
+		FailoverCriteriaHttp503,
+		FailoverCriteriaHttp504,
+		FailoverCriteriaInvalidHeader,
+		FailoverCriteriaNonIdempotent,
+		FailoverCriteriaTimeout,
+	}
+}
+
 // IsExact returns true if the value matches a known enum value, false otherwise.
 func (e *FailoverCriteria) IsExact() bool {
 	if e != nil {
@@ -410,6 +466,14 @@ const (
 
 func (e AiProxyAdvancedPluginLatencyStrategy) ToPointer() *AiProxyAdvancedPluginLatencyStrategy {
 	return &e
+}
+
+// AiProxyAdvancedPluginLatencyStrategyValues returns every known AiProxyAdvancedPluginLatencyStrategy value in schema order.
+func AiProxyAdvancedPluginLatencyStrategyValues() []AiProxyAdvancedPluginLatencyStrategy {
+	return []AiProxyAdvancedPluginLatencyStrategy{
+		AiProxyAdvancedPluginLatencyStrategyE2e,
+		AiProxyAdvancedPluginLatencyStrategyTpot,
+	}
 }
 
 // IsExact returns true if the value matches a known enum value, false otherwise.
@@ -436,6 +500,17 @@ const (
 
 func (e AiProxyAdvancedPluginTokensCountStrategy) ToPointer() *AiProxyAdvancedPluginTokensCountStrategy {
 	return &e
+}
+
+// AiProxyAdvancedPluginTokensCountStrategyValues returns every known AiProxyAdvancedPluginTokensCountStrategy value in schema order.
+func AiProxyAdvancedPluginTokensCountStrategyValues() []AiProxyAdvancedPluginTokensCountStrategy {
+	return []AiProxyAdvancedPluginTokensCountStrategy{
+		AiProxyAdvancedPluginTokensCountStrategyCompletionTokens,
+		AiProxyAdvancedPluginTokensCountStrategyCost,
+		AiProxyAdvancedPluginTokensCountStrategyLlmAccuracy,
+		AiProxyAdvancedPluginTokensCountStrategyPromptTokens,
+		AiProxyAdvancedPluginTokensCountStrategyTotalTokens,
+	}
 }
 
 // IsExact returns true if the value matches a known enum value, false otherwise.
@@ -578,6 +653,14 @@ const (
 
 func (e AiProxyAdvancedPluginParamLocation) ToPointer() *AiProxyAdvancedPluginParamLocation {
 	return &e
+}
+
+// AiProxyAdvancedPluginParamLocationValues returns every known AiProxyAdvancedPluginParamLocation value in schema order.
+func AiProxyAdvancedPluginParamLocationValues() []AiProxyAdvancedPluginParamLocation {
+	return []AiProxyAdvancedPluginParamLocation{
+		AiProxyAdvancedPluginParamLocationBody,
+		AiProxyAdvancedPluginParamLocationQuery,
+	}
 }
 
 // IsExact returns true if the value matches a known enum value, false otherwise.
@@ -1031,6 +1114,19 @@ func (e AiProxyAdvancedPluginProvider) ToPointer() *AiProxyAdvancedPluginProvide
 	return &e
 }
 
+// AiProxyAdvancedPluginProviderValues returns every known AiProxyAdvancedPluginProvider value in schema order.
+func AiProxyAdvancedPluginProviderValues() []AiProxyAdvancedPluginProvider {
+	return []AiProxyAdvancedPluginProvider{
+		AiProxyAdvancedPluginProviderAzure,
+		AiProxyAdvancedPluginProviderBedrock,
+		AiProxyAdvancedPluginProviderGemini,
+		AiProxyAdvancedPluginProviderHuggingface,
+		AiProxyAdvancedPluginProviderMistral,
+		AiProxyAdvancedPluginProviderOllama,
+		AiProxyAdvancedPluginProviderOpenai,
+	}
+}
+
 // IsExact returns true if the value matches a known enum value, false otherwise.
 func (e *AiProxyAdvancedPluginProvider) IsExact() bool {
 	if e != nil {
@@ -1130,6 +1226,19 @@ func (e AiProxyAdvancedPluginGenaiCategory) ToPointer() *AiProxyAdvancedPluginGe
 	return &e
 }
 
+// AiProxyAdvancedPluginGenaiCategoryValues returns every known AiProxyAdvancedPluginGenaiCategory value in schema order.
+func AiProxyAdvancedPluginGenaiCategoryValues() []AiProxyAdvancedPluginGenaiCategory {
+	return []AiProxyAdvancedPluginGenaiCategory{
+		AiProxyAdvancedPluginGenaiCategoryAudioSpeech,
+		AiProxyAdvancedPluginGenaiCategoryAudioTranscription,
+		AiProxyAdvancedPluginGenaiCategoryImageGeneration,
+		AiProxyAdvancedPluginGenaiCategoryRealtimeGeneration,
+		AiProxyAdvancedPluginGenaiCategoryTextEmbeddings,
+		AiProxyAdvancedPluginGenaiCategoryTextGeneration,
+		AiProxyAdvancedPluginGenaiCategoryVideoGeneration,
+	}
+}
+
 // IsExact returns true if the value matches a known enum value, false otherwise.
 func (e *AiProxyAdvancedPluginGenaiCategory) IsExact() bool {
 	if e != nil {
@@ -1157,6 +1266,18 @@ func (e AiProxyAdvancedPluginLlmFormat) ToPointer() *AiProxyAdvancedPluginLlmFor
 	return &e
 }
 
+// AiProxyAdvancedPluginLlmFormatValues returns every known AiProxyAdvancedPluginLlmFormat value in schema order.
+func AiProxyAdvancedPluginLlmFormatValues() []AiProxyAdvancedPluginLlmFormat {
+	return []AiProxyAdvancedPluginLlmFormat{
+		AiProxyAdvancedPluginLlmFormatAnthropic,
+		AiProxyAdvancedPluginLlmFormatBedrock,
+		AiProxyAdvancedPluginLlmFormatCohere,
+		AiProxyAdvancedPluginLlmFormatGemini,
+		AiProxyAdvancedPluginLlmFormatHuggingface,
+		AiProxyAdvancedPluginLlmFormatOpenai,
+	}
+}
+
 // IsExact returns true if the value matches a known enum value, false otherwise.
 func (e *AiProxyAdvancedPluginLlmFormat) IsExact() bool {
 	if e != nil {
@@ -1181,6 +1302,15 @@ func (e AiProxyAdvancedPluginResponseStreaming) ToPointer() *AiProxyAdvancedPlug
 	return &e
 }
 
+// AiProxyAdvancedPluginResponseStreamingValues returns every known AiProxyAdvancedPluginResponseStreaming value in schema order.
+func AiProxyAdvancedPluginResponseStreamingValues() []AiProxyAdvancedPluginResponseStreaming {
+	return []AiProxyAdvancedPluginResponseStreaming{
+		AiProxyAdvancedPluginResponseStreamingAllow,
+		AiProxyAdvancedPluginResponseStreamingAlways,
+		AiProxyAdvancedPluginResponseStreamingDeny,
+	}
+}
+
 // IsExact returns true if the value matches a known enum value, false otherwise.
 func (e *AiProxyAdvancedPluginResponseStreaming) IsExact() bool {
 	if e != nil {
@@ -1202,6 +1332,14 @@ const (
 
 func (e AiProxyAdvancedPluginConfigParamLocation) ToPointer() *AiProxyAdvancedPluginConfigParamLocation {
 	return &e
+}
+
+// AiProxyAdvancedPluginConfigParamLocationValues returns every known AiProxyAdvancedPluginConfigParamLocation value in schema order.
+func AiProxyAdvancedPluginConfigParamLocationValues() []AiProxyAdvancedPluginConfigParamLocation {
+	return []AiProxyAdvancedPluginConfigParamLocation{
+		AiProxyAdvancedPluginConfigParamLocationBody,
+		AiProxyAdvancedPluginConfigParamLocationQuery,
+	}
 }
 
 // IsExact returns true if the value matches a known enum value, false otherwise.
@@ -1545,6 +1683,17 @@ func (e AiProxyAdvancedPluginEmbeddingInputType) ToPointer() *AiProxyAdvancedPlu
 	return &e
 }
 
+// AiProxyAdvancedPluginEmbeddingInputTypeValues returns every known AiProxyAdvancedPluginEmbeddingInputType value in schema order.
+func AiProxyAdvancedPluginEmbeddingInputTypeValues() []AiProxyAdvancedPluginEmbeddingInputType {
+	return []AiProxyAdvancedPluginEmbeddingInputType{
+		AiProxyAdvancedPluginEmbeddingInputTypeClassification,
+		AiProxyAdvancedPluginEmbeddingInputTypeClustering,
+		AiProxyAdvancedPluginEmbeddingInputTypeImage,
+		AiProxyAdvancedPluginEmbeddingInputTypeSearchDocument,
+		AiProxyAdvancedPluginEmbeddingInputTypeSearchQuery,
+	}
+}
+
 // IsExact returns true if the value matches a known enum value, false otherwise.
 func (e *AiProxyAdvancedPluginEmbeddingInputType) IsExact() bool {
 	if e != nil {
@@ -1769,6 +1918,15 @@ func (e AiProxyAdvancedPluginLlama2Format) ToPointer() *AiProxyAdvancedPluginLla
 	return &e
 }
 
+// AiProxyAdvancedPluginLlama2FormatValues returns every known AiProxyAdvancedPluginLlama2Format value in schema order.
+func AiProxyAdvancedPluginLlama2FormatValues() []AiProxyAdvancedPluginLlama2Format {
+	return []AiProxyAdvancedPluginLlama2Format{
+		AiProxyAdvancedPluginLlama2FormatOllama,
+		AiProxyAdvancedPluginLlama2FormatOpenai,
+		AiProxyAdvancedPluginLlama2FormatRaw,
+	}
+}
+
 // IsExact returns true if the value matches a known enum value, false otherwise.
 func (e *AiProxyAdvancedPluginLlama2Format) IsExact() bool {
 	if e != nil {
@@ -1790,6 +1948,14 @@ const (
 
 func (e AiProxyAdvancedPluginMistralFormat) ToPointer() *AiProxyAdvancedPluginMistralFormat {
 	return &e
+}
+
+// AiProxyAdvancedPluginMistralFormatValues returns every known AiProxyAdvancedPluginMistralFormat value in schema order.
+func AiProxyAdvancedPluginMistralFormatValues() []AiProxyAdvancedPluginMistralFormat {
+	return []AiProxyAdvancedPluginMistralFormat{
+		AiProxyAdvancedPluginMistralFormatOllama,
+		AiProxyAdvancedPluginMistralFormatOpenai,
+	}
 }
 
 // IsExact returns true if the value matches a known enum value, false otherwise.
@@ -2103,6 +2269,28 @@ func (e AiProxyAdvancedPluginConfigProvider) ToPointer() *AiProxyAdvancedPluginC
 	return &e
 }
 
+// AiProxyAdvancedPluginConfigProviderValues returns every known AiProxyAdvancedPluginConfigProvider value in schema order.
+func AiProxyAdvancedPluginConfigProviderValues() []AiProxyAdvancedPluginConfigProvider {
+	return []AiProxyAdvancedPluginConfigProvider{
+		AiProxyAdvancedPluginConfigProviderAnthropic,
+		AiProxyAdvancedPluginConfigProviderAzure,
+		AiProxyAdvancedPluginConfigProviderBedrock,
+		AiProxyAdvancedPluginConfigProviderCerebras,
+		AiProxyAdvancedPluginConfigProviderCohere,
+		AiProxyAdvancedPluginConfigProviderDashscope,
+		AiProxyAdvancedPluginConfigProviderDatabricks,
+		AiProxyAdvancedPluginConfigProviderDeepseek,
+		AiProxyAdvancedPluginConfigProviderGemini,
+		AiProxyAdvancedPluginConfigProviderHuggingface,
+		AiProxyAdvancedPluginConfigProviderLlama2,
+		AiProxyAdvancedPluginConfigProviderMistral,
+		AiProxyAdvancedPluginConfigProviderOllama,
+		AiProxyAdvancedPluginConfigProviderOpenai,
+		AiProxyAdvancedPluginConfigProviderVllm,
+		AiProxyAdvancedPluginConfigProviderXai,
+	}
+}
+
 // IsExact returns true if the value matches a known enum value, false otherwise.
 func (e *AiProxyAdvancedPluginConfigProvider) IsExact() bool {
 	if e != nil {
@@ -2187,6 +2375,27 @@ const (
 
 func (e AiProxyAdvancedPluginRouteType) ToPointer() *AiProxyAdvancedPluginRouteType {
 	return &e
+}
+
+// AiProxyAdvancedPluginRouteTypeValues returns every known AiProxyAdvancedPluginRouteType value in schema order.
+func AiProxyAdvancedPluginRouteTypeValues() []AiProxyAdvancedPluginRouteType {
+	return []AiProxyAdvancedPluginRouteType{
+		AiProxyAdvancedPluginRouteTypeAudioV1AudioSpeech,
+		AiProxyAdvancedPluginRouteTypeAudioV1AudioTranscriptions,
+		AiProxyAdvancedPluginRouteTypeAudioV1AudioTranslations,
+		AiProxyAdvancedPluginRouteTypeImageV1ImagesEdits,
+		AiProxyAdvancedPluginRouteTypeImageV1ImagesGenerations,
+		AiProxyAdvancedPluginRouteTypeLlmV1Assistants,
+		AiProxyAdvancedPluginRouteTypeLlmV1Batches,
+		AiProxyAdvancedPluginRouteTypeLlmV1Chat,
+		AiProxyAdvancedPluginRouteTypeLlmV1Completions,
+		AiProxyAdvancedPluginRouteTypeLlmV1Embeddings,
+		AiProxyAdvancedPluginRouteTypeLlmV1Files,
+		AiProxyAdvancedPluginRouteTypeLlmV1Responses,
+		AiProxyAdvancedPluginRouteTypePreserve,
+		AiProxyAdvancedPluginRouteTypeRealtimeV1Realtime,
+		AiProxyAdvancedPluginRouteTypeVideoV1VideosGenerations,
+	}
 }
 
 // IsExact returns true if the value matches a known enum value, false otherwise.
@@ -2286,6 +2495,14 @@ func (e AiProxyAdvancedPluginDistanceMetric) ToPointer() *AiProxyAdvancedPluginD
 	return &e
 }
 
+// AiProxyAdvancedPluginDistanceMetricValues returns every known AiProxyAdvancedPluginDistanceMetric value in schema order.
+func AiProxyAdvancedPluginDistanceMetricValues() []AiProxyAdvancedPluginDistanceMetric {
+	return []AiProxyAdvancedPluginDistanceMetric{
+		AiProxyAdvancedPluginDistanceMetricCosine,
+		AiProxyAdvancedPluginDistanceMetricEuclidean,
+	}
+}
+
 // IsExact returns true if the value matches a known enum value, false otherwise.
 func (e *AiProxyAdvancedPluginDistanceMetric) IsExact() bool {
 	if e != nil {
@@ -2308,6 +2525,15 @@ const (
 
 func (e SslVersion) ToPointer() *SslVersion {
 	return &e
+}
+
+// SslVersionValues returns every known SslVersion value in schema order.
+func SslVersionValues() []SslVersion {
+	return []SslVersion{
+		SslVersionAny,
+		SslVersionTlsv12,
+		SslVersionTlsv13,
+	}
 }
 
 // IsExact returns true if the value matches a known enum value, false otherwise.
@@ -2457,6 +2683,16 @@ func (e AiProxyAdvancedPluginAuthProvider) ToPointer() *AiProxyAdvancedPluginAut
 	return &e
 }
 
+// AiProxyAdvancedPluginAuthProviderValues returns every known AiProxyAdvancedPluginAuthProvider value in schema order.
+func AiProxyAdvancedPluginAuthProviderValues() []AiProxyAdvancedPluginAuthProvider {
+	return []AiProxyAdvancedPluginAuthProvider{
+		AiProxyAdvancedPluginAuthProviderAws,
+		AiProxyAdvancedPluginAuthProviderAzure,
+		AiProxyAdvancedPluginAuthProviderGcp,
+		AiProxyAdvancedPluginAuthProviderOauth,
+	}
+}
+
 // IsExact returns true if the value matches a known enum value, false otherwise.
 func (e *AiProxyAdvancedPluginAuthProvider) IsExact() bool {
 	if e != nil {
@@ -2479,6 +2715,15 @@ const (
 
 func (e AiProxyAdvancedPluginAuthMethod) ToPointer() *AiProxyAdvancedPluginAuthMethod {
 	return &e
+}
+
+// AiProxyAdvancedPluginAuthMethodValues returns every known AiProxyAdvancedPluginAuthMethod value in schema order.
+func AiProxyAdvancedPluginAuthMethodValues() []AiProxyAdvancedPluginAuthMethod {
+	return []AiProxyAdvancedPluginAuthMethod{
+		AiProxyAdvancedPluginAuthMethodClientSecretBasic,
+		AiProxyAdvancedPluginAuthMethodClientSecretJwt,
+		AiProxyAdvancedPluginAuthMethodClientSecretPost,
+	}
 }
 
 // IsExact returns true if the value matches a known enum value, false otherwise.
@@ -2504,6 +2749,14 @@ func (e AiProxyAdvancedPluginClientSecretJwtAlg) ToPointer() *AiProxyAdvancedPlu
 	return &e
 }
 
+// AiProxyAdvancedPluginClientSecretJwtAlgValues returns every known AiProxyAdvancedPluginClientSecretJwtAlg value in schema order.
+func AiProxyAdvancedPluginClientSecretJwtAlgValues() []AiProxyAdvancedPluginClientSecretJwtAlg {
+	return []AiProxyAdvancedPluginClientSecretJwtAlg{
+		AiProxyAdvancedPluginClientSecretJwtAlgHs256,
+		AiProxyAdvancedPluginClientSecretJwtAlgHs512,
+	}
+}
+
 // IsExact returns true if the value matches a known enum value, false otherwise.
 func (e *AiProxyAdvancedPluginClientSecretJwtAlg) IsExact() bool {
 	if e != nil {
@@ -2525,6 +2778,14 @@ const (
 
 func (e AiProxyAdvancedPluginGrantType) ToPointer() *AiProxyAdvancedPluginGrantType {
 	return &e
+}
+
+// AiProxyAdvancedPluginGrantTypeValues returns every known AiProxyAdvancedPluginGrantType value in schema order.
+func AiProxyAdvancedPluginGrantTypeValues() []AiProxyAdvancedPluginGrantType {
+	return []AiProxyAdvancedPluginGrantType{
+		AiProxyAdvancedPluginGrantTypeClientCredentials,
+		AiProxyAdvancedPluginGrantTypePassword,
+	}
 }
 
 // IsExact returns true if the value matches a known enum value, false otherwise.
@@ -2897,6 +3158,15 @@ func (e AiProxyAdvancedPluginSentinelRole) ToPointer() *AiProxyAdvancedPluginSen
 	return &e
 }
 
+// AiProxyAdvancedPluginSentinelRoleValues returns every known AiProxyAdvancedPluginSentinelRole value in schema order.
+func AiProxyAdvancedPluginSentinelRoleValues() []AiProxyAdvancedPluginSentinelRole {
+	return []AiProxyAdvancedPluginSentinelRole{
+		AiProxyAdvancedPluginSentinelRoleAny,
+		AiProxyAdvancedPluginSentinelRoleMaster,
+		AiProxyAdvancedPluginSentinelRoleSlave,
+	}
+}
+
 // IsExact returns true if the value matches a known enum value, false otherwise.
 func (e *AiProxyAdvancedPluginSentinelRole) IsExact() bool {
 	if e != nil {
@@ -3145,6 +3415,14 @@ func (e AiProxyAdvancedPluginStrategy) ToPointer() *AiProxyAdvancedPluginStrateg
 	return &e
 }
 
+// AiProxyAdvancedPluginStrategyValues returns every known AiProxyAdvancedPluginStrategy value in schema order.
+func AiProxyAdvancedPluginStrategyValues() []AiProxyAdvancedPluginStrategy {
+	return []AiProxyAdvancedPluginStrategy{
+		AiProxyAdvancedPluginStrategyPgvector,
+		AiProxyAdvancedPluginStrategyRedis,
+	}
+}
+
 // IsExact returns true if the value matches a known enum value, false otherwise.
 func (e *AiProxyAdvancedPluginStrategy) IsExact() bool {
 	if e != nil {
@@ -3381,6 +3659,18 @@ const (
 
 func (e AiProxyAdvancedPluginProtocols) ToPointer() *AiProxyAdvancedPluginProtocols {
 	return &e
+}
+
+// AiProxyAdvancedPluginProtocolsValues returns every known AiProxyAdvancedPluginProtocols value in schema order.
+func AiProxyAdvancedPluginProtocolsValues() []AiProxyAdvancedPluginProtocols {
+	return []AiProxyAdvancedPluginProtocols{
+		AiProxyAdvancedPluginProtocolsGrpc,
+		AiProxyAdvancedPluginProtocolsGrpcs,
+		AiProxyAdvancedPluginProtocolsHTTP,
+		AiProxyAdvancedPluginProtocolsHTTPS,
+		AiProxyAdvancedPluginProtocolsWs,
+		AiProxyAdvancedPluginProtocolsWss,
+	}
 }
 
 // IsExact returns true if the value matches a known enum value, false otherwise.

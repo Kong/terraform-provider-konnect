@@ -165,6 +165,14 @@ func (e CertType) ToPointer() *CertType {
 	return &e
 }
 
+// CertTypeValues returns every known CertType value in schema order.
+func CertTypeValues() []CertType {
+	return []CertType{
+		CertTypeEcc,
+		CertTypeRsa,
+	}
+}
+
 // IsExact returns true if the value matches a known enum value, false otherwise.
 func (e *CertType) IsExact() bool {
 	if e != nil {
@@ -187,6 +195,15 @@ const (
 
 func (e RsaKeySize) ToPointer() *RsaKeySize {
 	return &e
+}
+
+// RsaKeySizeValues returns every known RsaKeySize value in schema order.
+func RsaKeySizeValues() []RsaKeySize {
+	return []RsaKeySize{
+		RsaKeySizeTwoThousandAndFortyEight,
+		RsaKeySizeThreeThousandAndSeventyTwo,
+		RsaKeySizeFourThousandAndNinetySix,
+	}
 }
 
 // IsExact returns true if the value matches a known enum value, false otherwise.
@@ -213,6 +230,17 @@ const (
 
 func (e Storage) ToPointer() *Storage {
 	return &e
+}
+
+// StorageValues returns every known Storage value in schema order.
+func StorageValues() []Storage {
+	return []Storage{
+		StorageConsul,
+		StorageKong,
+		StorageRedis,
+		StorageShm,
+		StorageVault,
+	}
 }
 
 // IsExact returns true if the value matches a known enum value, false otherwise.
@@ -308,6 +336,16 @@ func (e AcmePluginAuthProvider) ToPointer() *AcmePluginAuthProvider {
 	return &e
 }
 
+// AcmePluginAuthProviderValues returns every known AcmePluginAuthProvider value in schema order.
+func AcmePluginAuthProviderValues() []AcmePluginAuthProvider {
+	return []AcmePluginAuthProvider{
+		AcmePluginAuthProviderAws,
+		AcmePluginAuthProviderAzure,
+		AcmePluginAuthProviderGcp,
+		AcmePluginAuthProviderOauth,
+	}
+}
+
 // IsExact returns true if the value matches a known enum value, false otherwise.
 func (e *AcmePluginAuthProvider) IsExact() bool {
 	if e != nil {
@@ -330,6 +368,15 @@ const (
 
 func (e AcmePluginConfigAuthMethod) ToPointer() *AcmePluginConfigAuthMethod {
 	return &e
+}
+
+// AcmePluginConfigAuthMethodValues returns every known AcmePluginConfigAuthMethod value in schema order.
+func AcmePluginConfigAuthMethodValues() []AcmePluginConfigAuthMethod {
+	return []AcmePluginConfigAuthMethod{
+		AcmePluginConfigAuthMethodClientSecretBasic,
+		AcmePluginConfigAuthMethodClientSecretJwt,
+		AcmePluginConfigAuthMethodClientSecretPost,
+	}
 }
 
 // IsExact returns true if the value matches a known enum value, false otherwise.
@@ -355,6 +402,14 @@ func (e AcmePluginClientSecretJwtAlg) ToPointer() *AcmePluginClientSecretJwtAlg 
 	return &e
 }
 
+// AcmePluginClientSecretJwtAlgValues returns every known AcmePluginClientSecretJwtAlg value in schema order.
+func AcmePluginClientSecretJwtAlgValues() []AcmePluginClientSecretJwtAlg {
+	return []AcmePluginClientSecretJwtAlg{
+		AcmePluginClientSecretJwtAlgHs256,
+		AcmePluginClientSecretJwtAlgHs512,
+	}
+}
+
 // IsExact returns true if the value matches a known enum value, false otherwise.
 func (e *AcmePluginClientSecretJwtAlg) IsExact() bool {
 	if e != nil {
@@ -376,6 +431,14 @@ const (
 
 func (e AcmePluginGrantType) ToPointer() *AcmePluginGrantType {
 	return &e
+}
+
+// AcmePluginGrantTypeValues returns every known AcmePluginGrantType value in schema order.
+func AcmePluginGrantTypeValues() []AcmePluginGrantType {
+	return []AcmePluginGrantType{
+		AcmePluginGrantTypeClientCredentials,
+		AcmePluginGrantTypePassword,
+	}
 }
 
 // IsExact returns true if the value matches a known enum value, false otherwise.
@@ -865,6 +928,14 @@ func (e AcmePluginAuthMethod) ToPointer() *AcmePluginAuthMethod {
 	return &e
 }
 
+// AcmePluginAuthMethodValues returns every known AcmePluginAuthMethod value in schema order.
+func AcmePluginAuthMethodValues() []AcmePluginAuthMethod {
+	return []AcmePluginAuthMethod{
+		AcmePluginAuthMethodKubernetes,
+		AcmePluginAuthMethodToken,
+	}
+}
+
 // IsExact returns true if the value matches a known enum value, false otherwise.
 func (e *AcmePluginAuthMethod) IsExact() bool {
 	if e != nil {
@@ -1221,6 +1292,16 @@ const (
 
 func (e AcmePluginProtocols) ToPointer() *AcmePluginProtocols {
 	return &e
+}
+
+// AcmePluginProtocolsValues returns every known AcmePluginProtocols value in schema order.
+func AcmePluginProtocolsValues() []AcmePluginProtocols {
+	return []AcmePluginProtocols{
+		AcmePluginProtocolsGrpc,
+		AcmePluginProtocolsGrpcs,
+		AcmePluginProtocolsHTTP,
+		AcmePluginProtocolsHTTPS,
+	}
 }
 
 // IsExact returns true if the value matches a known enum value, false otherwise.

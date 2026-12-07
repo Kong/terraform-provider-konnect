@@ -20,6 +20,13 @@ const (
 func (e CreateGroupBodyType) ToPointer() *CreateGroupBodyType {
 	return &e
 }
+
+// CreateGroupBodyTypeValues returns every known CreateGroupBodyType value in schema order.
+func CreateGroupBodyTypeValues() []CreateGroupBodyType {
+	return []CreateGroupBodyType{
+		CreateGroupBodyTypeGroup,
+	}
+}
 func (e *CreateGroupBodyType) UnmarshalJSON(data []byte) error {
 	var v string
 	if err := json.Unmarshal(data, &v); err != nil {
@@ -46,6 +53,14 @@ const (
 
 func (e CreateGroupBodyKind) ToPointer() *CreateGroupBodyKind {
 	return &e
+}
+
+// CreateGroupBodyKindValues returns every known CreateGroupBodyKind value in schema order.
+func CreateGroupBodyKindValues() []CreateGroupBodyKind {
+	return []CreateGroupBodyKind{
+		CreateGroupBodyKindGroup,
+		CreateGroupBodyKindTeam,
+	}
 }
 
 // IsExact returns true if the value matches a known enum value, false otherwise.

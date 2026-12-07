@@ -50,6 +50,16 @@ func (e AIGatewayMCPServerWithUpstreamNoProxyConfigNoServerConfigAlgorithm) ToPo
 	return &e
 }
 
+// AIGatewayMCPServerWithUpstreamNoProxyConfigNoServerConfigAlgorithmValues returns every known AIGatewayMCPServerWithUpstreamNoProxyConfigNoServerConfigAlgorithm value in schema order.
+func AIGatewayMCPServerWithUpstreamNoProxyConfigNoServerConfigAlgorithmValues() []AIGatewayMCPServerWithUpstreamNoProxyConfigNoServerConfigAlgorithm {
+	return []AIGatewayMCPServerWithUpstreamNoProxyConfigNoServerConfigAlgorithm{
+		AIGatewayMCPServerWithUpstreamNoProxyConfigNoServerConfigAlgorithmConsistentHashing,
+		AIGatewayMCPServerWithUpstreamNoProxyConfigNoServerConfigAlgorithmLeastConnections,
+		AIGatewayMCPServerWithUpstreamNoProxyConfigNoServerConfigAlgorithmLowestLatency,
+		AIGatewayMCPServerWithUpstreamNoProxyConfigNoServerConfigAlgorithmRoundRobin,
+	}
+}
+
 // IsExact returns true if the value matches a known enum value, false otherwise.
 func (e *AIGatewayMCPServerWithUpstreamNoProxyConfigNoServerConfigAlgorithm) IsExact() bool {
 	if e != nil {
@@ -109,6 +119,14 @@ const (
 
 func (e Protocol) ToPointer() *Protocol {
 	return &e
+}
+
+// ProtocolValues returns every known Protocol value in schema order.
+func ProtocolValues() []Protocol {
+	return []Protocol{
+		ProtocolHTTP,
+		ProtocolHTTPS,
+	}
 }
 
 // IsExact returns true if the value matches a known enum value, false otherwise.

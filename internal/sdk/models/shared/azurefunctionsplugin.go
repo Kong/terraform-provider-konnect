@@ -267,6 +267,22 @@ func (e AzureFunctionsPluginProtocols) ToPointer() *AzureFunctionsPluginProtocol
 	return &e
 }
 
+// AzureFunctionsPluginProtocolsValues returns every known AzureFunctionsPluginProtocols value in schema order.
+func AzureFunctionsPluginProtocolsValues() []AzureFunctionsPluginProtocols {
+	return []AzureFunctionsPluginProtocols{
+		AzureFunctionsPluginProtocolsGrpc,
+		AzureFunctionsPluginProtocolsGrpcs,
+		AzureFunctionsPluginProtocolsHTTP,
+		AzureFunctionsPluginProtocolsHTTPS,
+		AzureFunctionsPluginProtocolsTCP,
+		AzureFunctionsPluginProtocolsTLS,
+		AzureFunctionsPluginProtocolsTLSPassthrough,
+		AzureFunctionsPluginProtocolsUDP,
+		AzureFunctionsPluginProtocolsWs,
+		AzureFunctionsPluginProtocolsWss,
+	}
+}
+
 // IsExact returns true if the value matches a known enum value, false otherwise.
 func (e *AzureFunctionsPluginProtocols) IsExact() bool {
 	if e != nil {

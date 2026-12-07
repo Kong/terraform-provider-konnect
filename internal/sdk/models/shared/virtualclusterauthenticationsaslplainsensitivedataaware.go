@@ -18,6 +18,14 @@ func (e VirtualClusterAuthenticationSaslPlainSensitiveDataAwareMediation) ToPoin
 	return &e
 }
 
+// VirtualClusterAuthenticationSaslPlainSensitiveDataAwareMediationValues returns every known VirtualClusterAuthenticationSaslPlainSensitiveDataAwareMediation value in schema order.
+func VirtualClusterAuthenticationSaslPlainSensitiveDataAwareMediationValues() []VirtualClusterAuthenticationSaslPlainSensitiveDataAwareMediation {
+	return []VirtualClusterAuthenticationSaslPlainSensitiveDataAwareMediation{
+		VirtualClusterAuthenticationSaslPlainSensitiveDataAwareMediationPassthrough,
+		VirtualClusterAuthenticationSaslPlainSensitiveDataAwareMediationTerminate,
+	}
+}
+
 // IsExact returns true if the value matches a known enum value, false otherwise.
 func (e *VirtualClusterAuthenticationSaslPlainSensitiveDataAwareMediation) IsExact() bool {
 	if e != nil {

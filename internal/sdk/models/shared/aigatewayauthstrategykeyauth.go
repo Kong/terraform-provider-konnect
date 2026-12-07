@@ -17,6 +17,14 @@ func (e AIGatewayAuthStrategyKeyAuthScope) ToPointer() *AIGatewayAuthStrategyKey
 	return &e
 }
 
+// AIGatewayAuthStrategyKeyAuthScopeValues returns every known AIGatewayAuthStrategyKeyAuthScope value in schema order.
+func AIGatewayAuthStrategyKeyAuthScopeValues() []AIGatewayAuthStrategyKeyAuthScope {
+	return []AIGatewayAuthStrategyKeyAuthScope{
+		AIGatewayAuthStrategyKeyAuthScopeCp,
+		AIGatewayAuthStrategyKeyAuthScopeRealm,
+	}
+}
+
 // IsExact returns true if the value matches a known enum value, false otherwise.
 func (e *AIGatewayAuthStrategyKeyAuthScope) IsExact() bool {
 	if e != nil {
@@ -119,6 +127,15 @@ const (
 
 func (e AIGatewayAuthStrategyKeyAuthAuthProvider) ToPointer() *AIGatewayAuthStrategyKeyAuthAuthProvider {
 	return &e
+}
+
+// AIGatewayAuthStrategyKeyAuthAuthProviderValues returns every known AIGatewayAuthStrategyKeyAuthAuthProvider value in schema order.
+func AIGatewayAuthStrategyKeyAuthAuthProviderValues() []AIGatewayAuthStrategyKeyAuthAuthProvider {
+	return []AIGatewayAuthStrategyKeyAuthAuthProvider{
+		AIGatewayAuthStrategyKeyAuthAuthProviderAws,
+		AIGatewayAuthStrategyKeyAuthAuthProviderAzure,
+		AIGatewayAuthStrategyKeyAuthAuthProviderGcp,
+	}
 }
 
 // IsExact returns true if the value matches a known enum value, false otherwise.
@@ -330,6 +347,15 @@ const (
 
 func (e AIGatewayAuthStrategyKeyAuthSentinelRole) ToPointer() *AIGatewayAuthStrategyKeyAuthSentinelRole {
 	return &e
+}
+
+// AIGatewayAuthStrategyKeyAuthSentinelRoleValues returns every known AIGatewayAuthStrategyKeyAuthSentinelRole value in schema order.
+func AIGatewayAuthStrategyKeyAuthSentinelRoleValues() []AIGatewayAuthStrategyKeyAuthSentinelRole {
+	return []AIGatewayAuthStrategyKeyAuthSentinelRole{
+		AIGatewayAuthStrategyKeyAuthSentinelRoleAny,
+		AIGatewayAuthStrategyKeyAuthSentinelRoleMaster,
+		AIGatewayAuthStrategyKeyAuthSentinelRoleSlave,
+	}
 }
 
 // IsExact returns true if the value matches a known enum value, false otherwise.

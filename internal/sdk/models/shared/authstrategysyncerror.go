@@ -19,6 +19,16 @@ func (e Value) ToPointer() *Value {
 	return &e
 }
 
+// ValueValues returns every known Value value in schema order.
+func ValueValues() []Value {
+	return []Value{
+		ValuePluginSyncErrorComm,
+		ValuePluginSyncErrorUnknown,
+		ValuePluginSyncErrorFatal,
+		ValuePluginSyncErrorUpdatingPluginRefs,
+	}
+}
+
 // IsExact returns true if the value matches a known enum value, false otherwise.
 func (e *Value) IsExact() bool {
 	if e != nil {

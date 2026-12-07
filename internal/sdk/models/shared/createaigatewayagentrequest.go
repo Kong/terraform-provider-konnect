@@ -20,6 +20,14 @@ func (e Type) ToPointer() *Type {
 	return &e
 }
 
+// TypeValues returns every known Type value in schema order.
+func TypeValues() []Type {
+	return []Type{
+		TypeA2a,
+		TypeHTTP,
+	}
+}
+
 // IsExact returns true if the value matches a known enum value, false otherwise.
 func (e *Type) IsExact() bool {
 	if e != nil {
@@ -42,6 +50,16 @@ const (
 
 func (e CreateAIGatewayAgentRequestAlgorithm) ToPointer() *CreateAIGatewayAgentRequestAlgorithm {
 	return &e
+}
+
+// CreateAIGatewayAgentRequestAlgorithmValues returns every known CreateAIGatewayAgentRequestAlgorithm value in schema order.
+func CreateAIGatewayAgentRequestAlgorithmValues() []CreateAIGatewayAgentRequestAlgorithm {
+	return []CreateAIGatewayAgentRequestAlgorithm{
+		CreateAIGatewayAgentRequestAlgorithmConsistentHashing,
+		CreateAIGatewayAgentRequestAlgorithmLeastConnections,
+		CreateAIGatewayAgentRequestAlgorithmLowestLatency,
+		CreateAIGatewayAgentRequestAlgorithmRoundRobin,
+	}
 }
 
 // IsExact returns true if the value matches a known enum value, false otherwise.
@@ -103,6 +121,14 @@ const (
 
 func (e CreateAIGatewayAgentRequestProtocol) ToPointer() *CreateAIGatewayAgentRequestProtocol {
 	return &e
+}
+
+// CreateAIGatewayAgentRequestProtocolValues returns every known CreateAIGatewayAgentRequestProtocol value in schema order.
+func CreateAIGatewayAgentRequestProtocolValues() []CreateAIGatewayAgentRequestProtocol {
+	return []CreateAIGatewayAgentRequestProtocol{
+		CreateAIGatewayAgentRequestProtocolHTTP,
+		CreateAIGatewayAgentRequestProtocolHTTPS,
+	}
 }
 
 // IsExact returns true if the value matches a known enum value, false otherwise.

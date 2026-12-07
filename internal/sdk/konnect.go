@@ -2,7 +2,7 @@
 
 package sdk
 
-// Generated from OpenAPI doc version 2.0.0 and generator version 2.968.1
+// Generated from OpenAPI doc version 2.0.0 and generator version 2.969.7
 
 import (
 	"bytes"
@@ -519,9 +519,9 @@ func New(opts ...SDKOption) *Konnect {
 	sdk := &Konnect{
 		SDKVersion: "3.31.0",
 		sdkConfiguration: config.SDKConfiguration{
-			UserAgent:         "speakeasy-sdk/terraform 3.31.0 2.968.1 2.0.0 github.com/kong/terraform-provider-konnect/v3/internal/sdk",
+			UserAgent:         "speakeasy-sdk/terraform 3.31.0 2.969.7 2.0.0 github.com/kong/terraform-provider-konnect/v3/internal/sdk",
 			SDKVersion:        "3.31.0",
-			GenVersion:        "2.968.1",
+			GenVersion:        "2.969.7",
 			OpenAPIDocVersion: "2.0.0",
 			ServerList:        ServerList,
 		},

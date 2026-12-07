@@ -20,6 +20,15 @@ func (e AIGatewayDeploymentType) ToPointer() *AIGatewayDeploymentType {
 	return &e
 }
 
+// AIGatewayDeploymentTypeValues returns every known AIGatewayDeploymentType value in schema order.
+func AIGatewayDeploymentTypeValues() []AIGatewayDeploymentType {
+	return []AIGatewayDeploymentType{
+		AIGatewayDeploymentTypeHybrid,
+		AIGatewayDeploymentTypeManaged,
+		AIGatewayDeploymentTypeServerless,
+	}
+}
+
 // IsExact returns true if the value matches a known enum value, false otherwise.
 func (e *AIGatewayDeploymentType) IsExact() bool {
 	if e != nil {

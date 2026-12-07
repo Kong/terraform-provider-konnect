@@ -157,6 +157,16 @@ func (e ProxyCacheAdvancedPluginAuthProvider) ToPointer() *ProxyCacheAdvancedPlu
 	return &e
 }
 
+// ProxyCacheAdvancedPluginAuthProviderValues returns every known ProxyCacheAdvancedPluginAuthProvider value in schema order.
+func ProxyCacheAdvancedPluginAuthProviderValues() []ProxyCacheAdvancedPluginAuthProvider {
+	return []ProxyCacheAdvancedPluginAuthProvider{
+		ProxyCacheAdvancedPluginAuthProviderAws,
+		ProxyCacheAdvancedPluginAuthProviderAzure,
+		ProxyCacheAdvancedPluginAuthProviderGcp,
+		ProxyCacheAdvancedPluginAuthProviderOauth,
+	}
+}
+
 // IsExact returns true if the value matches a known enum value, false otherwise.
 func (e *ProxyCacheAdvancedPluginAuthProvider) IsExact() bool {
 	if e != nil {
@@ -179,6 +189,15 @@ const (
 
 func (e ProxyCacheAdvancedPluginAuthMethod) ToPointer() *ProxyCacheAdvancedPluginAuthMethod {
 	return &e
+}
+
+// ProxyCacheAdvancedPluginAuthMethodValues returns every known ProxyCacheAdvancedPluginAuthMethod value in schema order.
+func ProxyCacheAdvancedPluginAuthMethodValues() []ProxyCacheAdvancedPluginAuthMethod {
+	return []ProxyCacheAdvancedPluginAuthMethod{
+		ProxyCacheAdvancedPluginAuthMethodClientSecretBasic,
+		ProxyCacheAdvancedPluginAuthMethodClientSecretJwt,
+		ProxyCacheAdvancedPluginAuthMethodClientSecretPost,
+	}
 }
 
 // IsExact returns true if the value matches a known enum value, false otherwise.
@@ -204,6 +223,14 @@ func (e ProxyCacheAdvancedPluginClientSecretJwtAlg) ToPointer() *ProxyCacheAdvan
 	return &e
 }
 
+// ProxyCacheAdvancedPluginClientSecretJwtAlgValues returns every known ProxyCacheAdvancedPluginClientSecretJwtAlg value in schema order.
+func ProxyCacheAdvancedPluginClientSecretJwtAlgValues() []ProxyCacheAdvancedPluginClientSecretJwtAlg {
+	return []ProxyCacheAdvancedPluginClientSecretJwtAlg{
+		ProxyCacheAdvancedPluginClientSecretJwtAlgHs256,
+		ProxyCacheAdvancedPluginClientSecretJwtAlgHs512,
+	}
+}
+
 // IsExact returns true if the value matches a known enum value, false otherwise.
 func (e *ProxyCacheAdvancedPluginClientSecretJwtAlg) IsExact() bool {
 	if e != nil {
@@ -225,6 +252,14 @@ const (
 
 func (e ProxyCacheAdvancedPluginGrantType) ToPointer() *ProxyCacheAdvancedPluginGrantType {
 	return &e
+}
+
+// ProxyCacheAdvancedPluginGrantTypeValues returns every known ProxyCacheAdvancedPluginGrantType value in schema order.
+func ProxyCacheAdvancedPluginGrantTypeValues() []ProxyCacheAdvancedPluginGrantType {
+	return []ProxyCacheAdvancedPluginGrantType{
+		ProxyCacheAdvancedPluginGrantTypeClientCredentials,
+		ProxyCacheAdvancedPluginGrantTypePassword,
+	}
 }
 
 // IsExact returns true if the value matches a known enum value, false otherwise.
@@ -597,6 +632,15 @@ func (e ProxyCacheAdvancedPluginSentinelRole) ToPointer() *ProxyCacheAdvancedPlu
 	return &e
 }
 
+// ProxyCacheAdvancedPluginSentinelRoleValues returns every known ProxyCacheAdvancedPluginSentinelRole value in schema order.
+func ProxyCacheAdvancedPluginSentinelRoleValues() []ProxyCacheAdvancedPluginSentinelRole {
+	return []ProxyCacheAdvancedPluginSentinelRole{
+		ProxyCacheAdvancedPluginSentinelRoleAny,
+		ProxyCacheAdvancedPluginSentinelRoleMaster,
+		ProxyCacheAdvancedPluginSentinelRoleSlave,
+	}
+}
+
 // IsExact returns true if the value matches a known enum value, false otherwise.
 func (e *ProxyCacheAdvancedPluginSentinelRole) IsExact() bool {
 	if e != nil {
@@ -847,6 +891,17 @@ func (e ProxyCacheAdvancedPluginRequestMethod) ToPointer() *ProxyCacheAdvancedPl
 	return &e
 }
 
+// ProxyCacheAdvancedPluginRequestMethodValues returns every known ProxyCacheAdvancedPluginRequestMethod value in schema order.
+func ProxyCacheAdvancedPluginRequestMethodValues() []ProxyCacheAdvancedPluginRequestMethod {
+	return []ProxyCacheAdvancedPluginRequestMethod{
+		ProxyCacheAdvancedPluginRequestMethodGet,
+		ProxyCacheAdvancedPluginRequestMethodHead,
+		ProxyCacheAdvancedPluginRequestMethodPatch,
+		ProxyCacheAdvancedPluginRequestMethodPost,
+		ProxyCacheAdvancedPluginRequestMethodPut,
+	}
+}
+
 // IsExact returns true if the value matches a known enum value, false otherwise.
 func (e *ProxyCacheAdvancedPluginRequestMethod) IsExact() bool {
 	if e != nil {
@@ -907,6 +962,14 @@ const (
 
 func (e ProxyCacheAdvancedPluginStrategy) ToPointer() *ProxyCacheAdvancedPluginStrategy {
 	return &e
+}
+
+// ProxyCacheAdvancedPluginStrategyValues returns every known ProxyCacheAdvancedPluginStrategy value in schema order.
+func ProxyCacheAdvancedPluginStrategyValues() []ProxyCacheAdvancedPluginStrategy {
+	return []ProxyCacheAdvancedPluginStrategy{
+		ProxyCacheAdvancedPluginStrategyMemory,
+		ProxyCacheAdvancedPluginStrategyRedis,
+	}
 }
 
 // IsExact returns true if the value matches a known enum value, false otherwise.
@@ -1124,6 +1187,16 @@ const (
 
 func (e ProxyCacheAdvancedPluginProtocols) ToPointer() *ProxyCacheAdvancedPluginProtocols {
 	return &e
+}
+
+// ProxyCacheAdvancedPluginProtocolsValues returns every known ProxyCacheAdvancedPluginProtocols value in schema order.
+func ProxyCacheAdvancedPluginProtocolsValues() []ProxyCacheAdvancedPluginProtocols {
+	return []ProxyCacheAdvancedPluginProtocols{
+		ProxyCacheAdvancedPluginProtocolsGrpc,
+		ProxyCacheAdvancedPluginProtocolsGrpcs,
+		ProxyCacheAdvancedPluginProtocolsHTTP,
+		ProxyCacheAdvancedPluginProtocolsHTTPS,
+	}
 }
 
 // IsExact returns true if the value matches a known enum value, false otherwise.

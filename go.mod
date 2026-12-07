@@ -1,6 +1,6 @@
 module github.com/kong/terraform-provider-konnect/v3
 
-go 1.26.10
+go 1.27.4
 
 require (
 	github.com/Kong/shared-speakeasy/customtypes v0.3.0

@@ -17,6 +17,14 @@ func (e KongEntityType) ToPointer() *KongEntityType {
 	return &e
 }
 
+// KongEntityTypeValues returns every known KongEntityType value in schema order.
+func KongEntityTypeValues() []KongEntityType {
+	return []KongEntityType{
+		KongEntityTypePrincipal,
+		KongEntityTypeGroup,
+	}
+}
+
 // IsExact returns true if the value matches a known enum value, false otherwise.
 func (e *KongEntityType) IsExact() bool {
 	if e != nil {

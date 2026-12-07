@@ -20,6 +20,15 @@ func (e CreatePrincipalBodyKind) ToPointer() *CreatePrincipalBodyKind {
 	return &e
 }
 
+// CreatePrincipalBodyKindValues returns every known CreatePrincipalBodyKind value in schema order.
+func CreatePrincipalBodyKindValues() []CreatePrincipalBodyKind {
+	return []CreatePrincipalBodyKind{
+		CreatePrincipalBodyKindPrincipal,
+		CreatePrincipalBodyKindUser,
+		CreatePrincipalBodyKindAgent,
+	}
+}
+
 // IsExact returns true if the value matches a known enum value, false otherwise.
 func (e *CreatePrincipalBodyKind) IsExact() bool {
 	if e != nil {

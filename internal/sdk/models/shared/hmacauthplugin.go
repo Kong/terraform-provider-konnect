@@ -134,6 +134,17 @@ func (e Algorithms) ToPointer() *Algorithms {
 	return &e
 }
 
+// AlgorithmsValues returns every known Algorithms value in schema order.
+func AlgorithmsValues() []Algorithms {
+	return []Algorithms{
+		AlgorithmsHmacSha1,
+		AlgorithmsHmacSha224,
+		AlgorithmsHmacSha256,
+		AlgorithmsHmacSha384,
+		AlgorithmsHmacSha512,
+	}
+}
+
 // IsExact returns true if the value matches a known enum value, false otherwise.
 func (e *Algorithms) IsExact() bool {
 	if e != nil {
@@ -235,6 +246,18 @@ const (
 
 func (e HmacAuthPluginProtocols) ToPointer() *HmacAuthPluginProtocols {
 	return &e
+}
+
+// HmacAuthPluginProtocolsValues returns every known HmacAuthPluginProtocols value in schema order.
+func HmacAuthPluginProtocolsValues() []HmacAuthPluginProtocols {
+	return []HmacAuthPluginProtocols{
+		HmacAuthPluginProtocolsGrpc,
+		HmacAuthPluginProtocolsGrpcs,
+		HmacAuthPluginProtocolsHTTP,
+		HmacAuthPluginProtocolsHTTPS,
+		HmacAuthPluginProtocolsWs,
+		HmacAuthPluginProtocolsWss,
+	}
 }
 
 // IsExact returns true if the value matches a known enum value, false otherwise.

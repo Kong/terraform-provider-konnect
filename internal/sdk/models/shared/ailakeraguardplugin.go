@@ -133,6 +133,15 @@ func (e AiLakeraGuardPluginGuardingMode) ToPointer() *AiLakeraGuardPluginGuardin
 	return &e
 }
 
+// AiLakeraGuardPluginGuardingModeValues returns every known AiLakeraGuardPluginGuardingMode value in schema order.
+func AiLakeraGuardPluginGuardingModeValues() []AiLakeraGuardPluginGuardingMode {
+	return []AiLakeraGuardPluginGuardingMode{
+		AiLakeraGuardPluginGuardingModeBoth,
+		AiLakeraGuardPluginGuardingModeInput,
+		AiLakeraGuardPluginGuardingModeOutput,
+	}
+}
+
 // IsExact returns true if the value matches a known enum value, false otherwise.
 func (e *AiLakeraGuardPluginGuardingMode) IsExact() bool {
 	if e != nil {
@@ -155,6 +164,15 @@ const (
 
 func (e AiLakeraGuardPluginTextSource) ToPointer() *AiLakeraGuardPluginTextSource {
 	return &e
+}
+
+// AiLakeraGuardPluginTextSourceValues returns every known AiLakeraGuardPluginTextSource value in schema order.
+func AiLakeraGuardPluginTextSourceValues() []AiLakeraGuardPluginTextSource {
+	return []AiLakeraGuardPluginTextSource{
+		AiLakeraGuardPluginTextSourceConcatenateAllContent,
+		AiLakeraGuardPluginTextSourceConcatenateUserContent,
+		AiLakeraGuardPluginTextSourceLastMessage,
+	}
 }
 
 // IsExact returns true if the value matches a known enum value, false otherwise.
@@ -356,6 +374,16 @@ const (
 
 func (e AiLakeraGuardPluginProtocols) ToPointer() *AiLakeraGuardPluginProtocols {
 	return &e
+}
+
+// AiLakeraGuardPluginProtocolsValues returns every known AiLakeraGuardPluginProtocols value in schema order.
+func AiLakeraGuardPluginProtocolsValues() []AiLakeraGuardPluginProtocols {
+	return []AiLakeraGuardPluginProtocols{
+		AiLakeraGuardPluginProtocolsGrpc,
+		AiLakeraGuardPluginProtocolsGrpcs,
+		AiLakeraGuardPluginProtocolsHTTP,
+		AiLakeraGuardPluginProtocolsHTTPS,
+	}
 }
 
 // IsExact returns true if the value matches a known enum value, false otherwise.

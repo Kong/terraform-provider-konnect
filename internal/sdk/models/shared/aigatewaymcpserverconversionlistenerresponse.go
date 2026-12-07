@@ -51,6 +51,16 @@ func (e AIGatewayMCPServerConversionListenerResponseAlgorithm) ToPointer() *AIGa
 	return &e
 }
 
+// AIGatewayMCPServerConversionListenerResponseAlgorithmValues returns every known AIGatewayMCPServerConversionListenerResponseAlgorithm value in schema order.
+func AIGatewayMCPServerConversionListenerResponseAlgorithmValues() []AIGatewayMCPServerConversionListenerResponseAlgorithm {
+	return []AIGatewayMCPServerConversionListenerResponseAlgorithm{
+		AIGatewayMCPServerConversionListenerResponseAlgorithmConsistentHashing,
+		AIGatewayMCPServerConversionListenerResponseAlgorithmLeastConnections,
+		AIGatewayMCPServerConversionListenerResponseAlgorithmLowestLatency,
+		AIGatewayMCPServerConversionListenerResponseAlgorithmRoundRobin,
+	}
+}
+
 // IsExact returns true if the value matches a known enum value, false otherwise.
 func (e *AIGatewayMCPServerConversionListenerResponseAlgorithm) IsExact() bool {
 	if e != nil {
@@ -112,6 +122,14 @@ func (e AIGatewayMCPServerConversionListenerResponseProtocol) ToPointer() *AIGat
 	return &e
 }
 
+// AIGatewayMCPServerConversionListenerResponseProtocolValues returns every known AIGatewayMCPServerConversionListenerResponseProtocol value in schema order.
+func AIGatewayMCPServerConversionListenerResponseProtocolValues() []AIGatewayMCPServerConversionListenerResponseProtocol {
+	return []AIGatewayMCPServerConversionListenerResponseProtocol{
+		AIGatewayMCPServerConversionListenerResponseProtocolHTTP,
+		AIGatewayMCPServerConversionListenerResponseProtocolHTTPS,
+	}
+}
+
 // IsExact returns true if the value matches a known enum value, false otherwise.
 func (e *AIGatewayMCPServerConversionListenerResponseProtocol) IsExact() bool {
 	if e != nil {
@@ -134,6 +152,16 @@ const (
 
 func (e AIGatewayMCPServerConversionListenerResponseAllowedVersions) ToPointer() *AIGatewayMCPServerConversionListenerResponseAllowedVersions {
 	return &e
+}
+
+// AIGatewayMCPServerConversionListenerResponseAllowedVersionsValues returns every known AIGatewayMCPServerConversionListenerResponseAllowedVersions value in schema order.
+func AIGatewayMCPServerConversionListenerResponseAllowedVersionsValues() []AIGatewayMCPServerConversionListenerResponseAllowedVersions {
+	return []AIGatewayMCPServerConversionListenerResponseAllowedVersions{
+		AIGatewayMCPServerConversionListenerResponseAllowedVersionsTwoThousandAndTwentySixMinus07Minus28,
+		AIGatewayMCPServerConversionListenerResponseAllowedVersionsTwoThousandAndTwentyFiveMinus11Minus25,
+		AIGatewayMCPServerConversionListenerResponseAllowedVersionsTwoThousandAndTwentyFiveMinus06Minus18,
+		AIGatewayMCPServerConversionListenerResponseAllowedVersionsTwoThousandAndTwentyFiveMinus03Minus26,
+	}
 }
 
 // IsExact returns true if the value matches a known enum value, false otherwise.

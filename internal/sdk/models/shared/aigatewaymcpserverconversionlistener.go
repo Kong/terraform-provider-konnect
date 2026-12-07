@@ -50,6 +50,16 @@ func (e AIGatewayMCPServerConversionListenerAlgorithm) ToPointer() *AIGatewayMCP
 	return &e
 }
 
+// AIGatewayMCPServerConversionListenerAlgorithmValues returns every known AIGatewayMCPServerConversionListenerAlgorithm value in schema order.
+func AIGatewayMCPServerConversionListenerAlgorithmValues() []AIGatewayMCPServerConversionListenerAlgorithm {
+	return []AIGatewayMCPServerConversionListenerAlgorithm{
+		AIGatewayMCPServerConversionListenerAlgorithmConsistentHashing,
+		AIGatewayMCPServerConversionListenerAlgorithmLeastConnections,
+		AIGatewayMCPServerConversionListenerAlgorithmLowestLatency,
+		AIGatewayMCPServerConversionListenerAlgorithmRoundRobin,
+	}
+}
+
 // IsExact returns true if the value matches a known enum value, false otherwise.
 func (e *AIGatewayMCPServerConversionListenerAlgorithm) IsExact() bool {
 	if e != nil {
@@ -111,6 +121,14 @@ func (e AIGatewayMCPServerConversionListenerProtocol) ToPointer() *AIGatewayMCPS
 	return &e
 }
 
+// AIGatewayMCPServerConversionListenerProtocolValues returns every known AIGatewayMCPServerConversionListenerProtocol value in schema order.
+func AIGatewayMCPServerConversionListenerProtocolValues() []AIGatewayMCPServerConversionListenerProtocol {
+	return []AIGatewayMCPServerConversionListenerProtocol{
+		AIGatewayMCPServerConversionListenerProtocolHTTP,
+		AIGatewayMCPServerConversionListenerProtocolHTTPS,
+	}
+}
+
 // IsExact returns true if the value matches a known enum value, false otherwise.
 func (e *AIGatewayMCPServerConversionListenerProtocol) IsExact() bool {
 	if e != nil {
@@ -133,6 +151,16 @@ const (
 
 func (e AllowedVersions) ToPointer() *AllowedVersions {
 	return &e
+}
+
+// AllowedVersionsValues returns every known AllowedVersions value in schema order.
+func AllowedVersionsValues() []AllowedVersions {
+	return []AllowedVersions{
+		AllowedVersionsTwoThousandAndTwentySixMinus07Minus28,
+		AllowedVersionsTwoThousandAndTwentyFiveMinus11Minus25,
+		AllowedVersionsTwoThousandAndTwentyFiveMinus06Minus18,
+		AllowedVersionsTwoThousandAndTwentyFiveMinus03Minus26,
+	}
 }
 
 // IsExact returns true if the value matches a known enum value, false otherwise.

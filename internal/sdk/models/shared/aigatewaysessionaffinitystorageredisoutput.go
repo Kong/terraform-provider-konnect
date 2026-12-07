@@ -149,6 +149,15 @@ func (e AIGatewaySessionAffinityStorageRedisRole) ToPointer() *AIGatewaySessionA
 	return &e
 }
 
+// AIGatewaySessionAffinityStorageRedisRoleValues returns every known AIGatewaySessionAffinityStorageRedisRole value in schema order.
+func AIGatewaySessionAffinityStorageRedisRoleValues() []AIGatewaySessionAffinityStorageRedisRole {
+	return []AIGatewaySessionAffinityStorageRedisRole{
+		AIGatewaySessionAffinityStorageRedisRoleAny,
+		AIGatewaySessionAffinityStorageRedisRoleMaster,
+		AIGatewaySessionAffinityStorageRedisRoleSlave,
+	}
+}
+
 // IsExact returns true if the value matches a known enum value, false otherwise.
 func (e *AIGatewaySessionAffinityStorageRedisRole) IsExact() bool {
 	if e != nil {

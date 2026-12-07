@@ -133,6 +133,15 @@ func (e SizeUnit) ToPointer() *SizeUnit {
 	return &e
 }
 
+// SizeUnitValues returns every known SizeUnit value in schema order.
+func SizeUnitValues() []SizeUnit {
+	return []SizeUnit{
+		SizeUnitBytes,
+		SizeUnitKilobytes,
+		SizeUnitMegabytes,
+	}
+}
+
 // IsExact returns true if the value matches a known enum value, false otherwise.
 func (e *SizeUnit) IsExact() bool {
 	if e != nil {
@@ -219,6 +228,16 @@ const (
 
 func (e RequestSizeLimitingPluginProtocols) ToPointer() *RequestSizeLimitingPluginProtocols {
 	return &e
+}
+
+// RequestSizeLimitingPluginProtocolsValues returns every known RequestSizeLimitingPluginProtocols value in schema order.
+func RequestSizeLimitingPluginProtocolsValues() []RequestSizeLimitingPluginProtocols {
+	return []RequestSizeLimitingPluginProtocols{
+		RequestSizeLimitingPluginProtocolsGrpc,
+		RequestSizeLimitingPluginProtocolsGrpcs,
+		RequestSizeLimitingPluginProtocolsHTTP,
+		RequestSizeLimitingPluginProtocolsHTTPS,
+	}
 }
 
 // IsExact returns true if the value matches a known enum value, false otherwise.

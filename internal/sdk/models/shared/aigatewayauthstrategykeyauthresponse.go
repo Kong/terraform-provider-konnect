@@ -18,6 +18,14 @@ func (e AIGatewayAuthStrategyKeyAuthResponseScope) ToPointer() *AIGatewayAuthStr
 	return &e
 }
 
+// AIGatewayAuthStrategyKeyAuthResponseScopeValues returns every known AIGatewayAuthStrategyKeyAuthResponseScope value in schema order.
+func AIGatewayAuthStrategyKeyAuthResponseScopeValues() []AIGatewayAuthStrategyKeyAuthResponseScope {
+	return []AIGatewayAuthStrategyKeyAuthResponseScope{
+		AIGatewayAuthStrategyKeyAuthResponseScopeCp,
+		AIGatewayAuthStrategyKeyAuthResponseScopeRealm,
+	}
+}
+
 // IsExact returns true if the value matches a known enum value, false otherwise.
 func (e *AIGatewayAuthStrategyKeyAuthResponseScope) IsExact() bool {
 	if e != nil {
@@ -120,6 +128,15 @@ const (
 
 func (e AIGatewayAuthStrategyKeyAuthResponseAuthProvider) ToPointer() *AIGatewayAuthStrategyKeyAuthResponseAuthProvider {
 	return &e
+}
+
+// AIGatewayAuthStrategyKeyAuthResponseAuthProviderValues returns every known AIGatewayAuthStrategyKeyAuthResponseAuthProvider value in schema order.
+func AIGatewayAuthStrategyKeyAuthResponseAuthProviderValues() []AIGatewayAuthStrategyKeyAuthResponseAuthProvider {
+	return []AIGatewayAuthStrategyKeyAuthResponseAuthProvider{
+		AIGatewayAuthStrategyKeyAuthResponseAuthProviderAws,
+		AIGatewayAuthStrategyKeyAuthResponseAuthProviderAzure,
+		AIGatewayAuthStrategyKeyAuthResponseAuthProviderGcp,
+	}
 }
 
 // IsExact returns true if the value matches a known enum value, false otherwise.
@@ -331,6 +348,15 @@ const (
 
 func (e AIGatewayAuthStrategyKeyAuthResponseSentinelRole) ToPointer() *AIGatewayAuthStrategyKeyAuthResponseSentinelRole {
 	return &e
+}
+
+// AIGatewayAuthStrategyKeyAuthResponseSentinelRoleValues returns every known AIGatewayAuthStrategyKeyAuthResponseSentinelRole value in schema order.
+func AIGatewayAuthStrategyKeyAuthResponseSentinelRoleValues() []AIGatewayAuthStrategyKeyAuthResponseSentinelRole {
+	return []AIGatewayAuthStrategyKeyAuthResponseSentinelRole{
+		AIGatewayAuthStrategyKeyAuthResponseSentinelRoleAny,
+		AIGatewayAuthStrategyKeyAuthResponseSentinelRoleMaster,
+		AIGatewayAuthStrategyKeyAuthResponseSentinelRoleSlave,
+	}
 }
 
 // IsExact returns true if the value matches a known enum value, false otherwise.

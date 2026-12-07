@@ -21,6 +21,14 @@ func (e PartialModelParamLocation) ToPointer() *PartialModelParamLocation {
 	return &e
 }
 
+// PartialModelParamLocationValues returns every known PartialModelParamLocation value in schema order.
+func PartialModelParamLocationValues() []PartialModelParamLocation {
+	return []PartialModelParamLocation{
+		PartialModelParamLocationBody,
+		PartialModelParamLocationQuery,
+	}
+}
+
 // IsExact returns true if the value matches a known enum value, false otherwise.
 func (e *PartialModelParamLocation) IsExact() bool {
 	if e != nil {
@@ -362,6 +370,17 @@ func (e PartialModelEmbeddingInputType) ToPointer() *PartialModelEmbeddingInputT
 	return &e
 }
 
+// PartialModelEmbeddingInputTypeValues returns every known PartialModelEmbeddingInputType value in schema order.
+func PartialModelEmbeddingInputTypeValues() []PartialModelEmbeddingInputType {
+	return []PartialModelEmbeddingInputType{
+		PartialModelEmbeddingInputTypeClassification,
+		PartialModelEmbeddingInputTypeClustering,
+		PartialModelEmbeddingInputTypeImage,
+		PartialModelEmbeddingInputTypeSearchDocument,
+		PartialModelEmbeddingInputTypeSearchQuery,
+	}
+}
+
 // IsExact returns true if the value matches a known enum value, false otherwise.
 func (e *PartialModelEmbeddingInputType) IsExact() bool {
 	if e != nil {
@@ -586,6 +605,15 @@ func (e PartialModelLlama2Format) ToPointer() *PartialModelLlama2Format {
 	return &e
 }
 
+// PartialModelLlama2FormatValues returns every known PartialModelLlama2Format value in schema order.
+func PartialModelLlama2FormatValues() []PartialModelLlama2Format {
+	return []PartialModelLlama2Format{
+		PartialModelLlama2FormatOllama,
+		PartialModelLlama2FormatOpenai,
+		PartialModelLlama2FormatRaw,
+	}
+}
+
 // IsExact returns true if the value matches a known enum value, false otherwise.
 func (e *PartialModelLlama2Format) IsExact() bool {
 	if e != nil {
@@ -607,6 +635,14 @@ const (
 
 func (e PartialModelMistralFormat) ToPointer() *PartialModelMistralFormat {
 	return &e
+}
+
+// PartialModelMistralFormatValues returns every known PartialModelMistralFormat value in schema order.
+func PartialModelMistralFormatValues() []PartialModelMistralFormat {
+	return []PartialModelMistralFormat{
+		PartialModelMistralFormatOllama,
+		PartialModelMistralFormatOpenai,
+	}
 }
 
 // IsExact returns true if the value matches a known enum value, false otherwise.
@@ -920,6 +956,28 @@ func (e PartialModelProvider) ToPointer() *PartialModelProvider {
 	return &e
 }
 
+// PartialModelProviderValues returns every known PartialModelProvider value in schema order.
+func PartialModelProviderValues() []PartialModelProvider {
+	return []PartialModelProvider{
+		PartialModelProviderAnthropic,
+		PartialModelProviderAzure,
+		PartialModelProviderBedrock,
+		PartialModelProviderCerebras,
+		PartialModelProviderCohere,
+		PartialModelProviderDashscope,
+		PartialModelProviderDatabricks,
+		PartialModelProviderDeepseek,
+		PartialModelProviderGemini,
+		PartialModelProviderHuggingface,
+		PartialModelProviderLlama2,
+		PartialModelProviderMistral,
+		PartialModelProviderOllama,
+		PartialModelProviderOpenai,
+		PartialModelProviderVllm,
+		PartialModelProviderXai,
+	}
+}
+
 // IsExact returns true if the value matches a known enum value, false otherwise.
 func (e *PartialModelProvider) IsExact() bool {
 	if e != nil {
@@ -1004,6 +1062,27 @@ const (
 
 func (e PartialModelRouteType) ToPointer() *PartialModelRouteType {
 	return &e
+}
+
+// PartialModelRouteTypeValues returns every known PartialModelRouteType value in schema order.
+func PartialModelRouteTypeValues() []PartialModelRouteType {
+	return []PartialModelRouteType{
+		PartialModelRouteTypeAudioV1AudioSpeech,
+		PartialModelRouteTypeAudioV1AudioTranscriptions,
+		PartialModelRouteTypeAudioV1AudioTranslations,
+		PartialModelRouteTypeImageV1ImagesEdits,
+		PartialModelRouteTypeImageV1ImagesGenerations,
+		PartialModelRouteTypeLlmV1Assistants,
+		PartialModelRouteTypeLlmV1Batches,
+		PartialModelRouteTypeLlmV1Chat,
+		PartialModelRouteTypeLlmV1Completions,
+		PartialModelRouteTypeLlmV1Embeddings,
+		PartialModelRouteTypeLlmV1Files,
+		PartialModelRouteTypeLlmV1Responses,
+		PartialModelRouteTypePreserve,
+		PartialModelRouteTypeRealtimeV1Realtime,
+		PartialModelRouteTypeVideoV1VideosGenerations,
+	}
 }
 
 // IsExact returns true if the value matches a known enum value, false otherwise.
@@ -1174,6 +1253,14 @@ const (
 
 func (e PartialEmbeddingsParamLocation) ToPointer() *PartialEmbeddingsParamLocation {
 	return &e
+}
+
+// PartialEmbeddingsParamLocationValues returns every known PartialEmbeddingsParamLocation value in schema order.
+func PartialEmbeddingsParamLocationValues() []PartialEmbeddingsParamLocation {
+	return []PartialEmbeddingsParamLocation{
+		PartialEmbeddingsParamLocationBody,
+		PartialEmbeddingsParamLocationQuery,
+	}
 }
 
 // IsExact returns true if the value matches a known enum value, false otherwise.
@@ -1627,6 +1714,19 @@ func (e PartialEmbeddingsProvider) ToPointer() *PartialEmbeddingsProvider {
 	return &e
 }
 
+// PartialEmbeddingsProviderValues returns every known PartialEmbeddingsProvider value in schema order.
+func PartialEmbeddingsProviderValues() []PartialEmbeddingsProvider {
+	return []PartialEmbeddingsProvider{
+		PartialEmbeddingsProviderAzure,
+		PartialEmbeddingsProviderBedrock,
+		PartialEmbeddingsProviderGemini,
+		PartialEmbeddingsProviderHuggingface,
+		PartialEmbeddingsProviderMistral,
+		PartialEmbeddingsProviderOllama,
+		PartialEmbeddingsProviderOpenai,
+	}
+}
+
 // IsExact returns true if the value matches a known enum value, false otherwise.
 func (e *PartialEmbeddingsProvider) IsExact() bool {
 	if e != nil {
@@ -1794,6 +1894,14 @@ func (e PartialVectordbDistanceMetric) ToPointer() *PartialVectordbDistanceMetri
 	return &e
 }
 
+// PartialVectordbDistanceMetricValues returns every known PartialVectordbDistanceMetric value in schema order.
+func PartialVectordbDistanceMetricValues() []PartialVectordbDistanceMetric {
+	return []PartialVectordbDistanceMetric{
+		PartialVectordbDistanceMetricCosine,
+		PartialVectordbDistanceMetricEuclidean,
+	}
+}
+
 // IsExact returns true if the value matches a known enum value, false otherwise.
 func (e *PartialVectordbDistanceMetric) IsExact() bool {
 	if e != nil {
@@ -1816,6 +1924,15 @@ const (
 
 func (e PartialVectordbSslVersion) ToPointer() *PartialVectordbSslVersion {
 	return &e
+}
+
+// PartialVectordbSslVersionValues returns every known PartialVectordbSslVersion value in schema order.
+func PartialVectordbSslVersionValues() []PartialVectordbSslVersion {
+	return []PartialVectordbSslVersion{
+		PartialVectordbSslVersionAny,
+		PartialVectordbSslVersionTlsv12,
+		PartialVectordbSslVersionTlsv13,
+	}
 }
 
 // IsExact returns true if the value matches a known enum value, false otherwise.
@@ -1965,6 +2082,16 @@ func (e PartialVectordbAuthProvider) ToPointer() *PartialVectordbAuthProvider {
 	return &e
 }
 
+// PartialVectordbAuthProviderValues returns every known PartialVectordbAuthProvider value in schema order.
+func PartialVectordbAuthProviderValues() []PartialVectordbAuthProvider {
+	return []PartialVectordbAuthProvider{
+		PartialVectordbAuthProviderAws,
+		PartialVectordbAuthProviderAzure,
+		PartialVectordbAuthProviderGcp,
+		PartialVectordbAuthProviderOauth,
+	}
+}
+
 // IsExact returns true if the value matches a known enum value, false otherwise.
 func (e *PartialVectordbAuthProvider) IsExact() bool {
 	if e != nil {
@@ -1987,6 +2114,15 @@ const (
 
 func (e PartialVectordbAuthMethod) ToPointer() *PartialVectordbAuthMethod {
 	return &e
+}
+
+// PartialVectordbAuthMethodValues returns every known PartialVectordbAuthMethod value in schema order.
+func PartialVectordbAuthMethodValues() []PartialVectordbAuthMethod {
+	return []PartialVectordbAuthMethod{
+		PartialVectordbAuthMethodClientSecretBasic,
+		PartialVectordbAuthMethodClientSecretJwt,
+		PartialVectordbAuthMethodClientSecretPost,
+	}
 }
 
 // IsExact returns true if the value matches a known enum value, false otherwise.
@@ -2012,6 +2148,14 @@ func (e PartialVectordbClientSecretJwtAlg) ToPointer() *PartialVectordbClientSec
 	return &e
 }
 
+// PartialVectordbClientSecretJwtAlgValues returns every known PartialVectordbClientSecretJwtAlg value in schema order.
+func PartialVectordbClientSecretJwtAlgValues() []PartialVectordbClientSecretJwtAlg {
+	return []PartialVectordbClientSecretJwtAlg{
+		PartialVectordbClientSecretJwtAlgHs256,
+		PartialVectordbClientSecretJwtAlgHs512,
+	}
+}
+
 // IsExact returns true if the value matches a known enum value, false otherwise.
 func (e *PartialVectordbClientSecretJwtAlg) IsExact() bool {
 	if e != nil {
@@ -2033,6 +2177,14 @@ const (
 
 func (e PartialVectordbGrantType) ToPointer() *PartialVectordbGrantType {
 	return &e
+}
+
+// PartialVectordbGrantTypeValues returns every known PartialVectordbGrantType value in schema order.
+func PartialVectordbGrantTypeValues() []PartialVectordbGrantType {
+	return []PartialVectordbGrantType{
+		PartialVectordbGrantTypeClientCredentials,
+		PartialVectordbGrantTypePassword,
+	}
 }
 
 // IsExact returns true if the value matches a known enum value, false otherwise.
@@ -2405,6 +2557,15 @@ func (e PartialVectordbSentinelRole) ToPointer() *PartialVectordbSentinelRole {
 	return &e
 }
 
+// PartialVectordbSentinelRoleValues returns every known PartialVectordbSentinelRole value in schema order.
+func PartialVectordbSentinelRoleValues() []PartialVectordbSentinelRole {
+	return []PartialVectordbSentinelRole{
+		PartialVectordbSentinelRoleAny,
+		PartialVectordbSentinelRoleMaster,
+		PartialVectordbSentinelRoleSlave,
+	}
+}
+
 // IsExact returns true if the value matches a known enum value, false otherwise.
 func (e *PartialVectordbSentinelRole) IsExact() bool {
 	if e != nil {
@@ -2653,6 +2814,14 @@ func (e PartialVectordbStrategy) ToPointer() *PartialVectordbStrategy {
 	return &e
 }
 
+// PartialVectordbStrategyValues returns every known PartialVectordbStrategy value in schema order.
+func PartialVectordbStrategyValues() []PartialVectordbStrategy {
+	return []PartialVectordbStrategy{
+		PartialVectordbStrategyPgvector,
+		PartialVectordbStrategyRedis,
+	}
+}
+
 // IsExact returns true if the value matches a known enum value, false otherwise.
 func (e *PartialVectordbStrategy) IsExact() bool {
 	if e != nil {
@@ -2817,6 +2986,16 @@ func (e PartialRedisEeAuthProvider) ToPointer() *PartialRedisEeAuthProvider {
 	return &e
 }
 
+// PartialRedisEeAuthProviderValues returns every known PartialRedisEeAuthProvider value in schema order.
+func PartialRedisEeAuthProviderValues() []PartialRedisEeAuthProvider {
+	return []PartialRedisEeAuthProvider{
+		PartialRedisEeAuthProviderAws,
+		PartialRedisEeAuthProviderAzure,
+		PartialRedisEeAuthProviderGcp,
+		PartialRedisEeAuthProviderOauth,
+	}
+}
+
 // IsExact returns true if the value matches a known enum value, false otherwise.
 func (e *PartialRedisEeAuthProvider) IsExact() bool {
 	if e != nil {
@@ -2839,6 +3018,15 @@ const (
 
 func (e PartialRedisEeAuthMethod) ToPointer() *PartialRedisEeAuthMethod {
 	return &e
+}
+
+// PartialRedisEeAuthMethodValues returns every known PartialRedisEeAuthMethod value in schema order.
+func PartialRedisEeAuthMethodValues() []PartialRedisEeAuthMethod {
+	return []PartialRedisEeAuthMethod{
+		PartialRedisEeAuthMethodClientSecretBasic,
+		PartialRedisEeAuthMethodClientSecretJwt,
+		PartialRedisEeAuthMethodClientSecretPost,
+	}
 }
 
 // IsExact returns true if the value matches a known enum value, false otherwise.
@@ -2864,6 +3052,14 @@ func (e PartialRedisEeClientSecretJwtAlg) ToPointer() *PartialRedisEeClientSecre
 	return &e
 }
 
+// PartialRedisEeClientSecretJwtAlgValues returns every known PartialRedisEeClientSecretJwtAlg value in schema order.
+func PartialRedisEeClientSecretJwtAlgValues() []PartialRedisEeClientSecretJwtAlg {
+	return []PartialRedisEeClientSecretJwtAlg{
+		PartialRedisEeClientSecretJwtAlgHs256,
+		PartialRedisEeClientSecretJwtAlgHs512,
+	}
+}
+
 // IsExact returns true if the value matches a known enum value, false otherwise.
 func (e *PartialRedisEeClientSecretJwtAlg) IsExact() bool {
 	if e != nil {
@@ -2885,6 +3081,14 @@ const (
 
 func (e PartialRedisEeGrantType) ToPointer() *PartialRedisEeGrantType {
 	return &e
+}
+
+// PartialRedisEeGrantTypeValues returns every known PartialRedisEeGrantType value in schema order.
+func PartialRedisEeGrantTypeValues() []PartialRedisEeGrantType {
+	return []PartialRedisEeGrantType{
+		PartialRedisEeGrantTypeClientCredentials,
+		PartialRedisEeGrantTypePassword,
+	}
 }
 
 // IsExact returns true if the value matches a known enum value, false otherwise.
@@ -3257,6 +3461,15 @@ func (e PartialRedisEeSentinelRole) ToPointer() *PartialRedisEeSentinelRole {
 	return &e
 }
 
+// PartialRedisEeSentinelRoleValues returns every known PartialRedisEeSentinelRole value in schema order.
+func PartialRedisEeSentinelRoleValues() []PartialRedisEeSentinelRole {
+	return []PartialRedisEeSentinelRole{
+		PartialRedisEeSentinelRoleAny,
+		PartialRedisEeSentinelRoleMaster,
+		PartialRedisEeSentinelRoleSlave,
+	}
+}
+
 // IsExact returns true if the value matches a known enum value, false otherwise.
 func (e *PartialRedisEeSentinelRole) IsExact() bool {
 	if e != nil {
@@ -3580,6 +3793,16 @@ func (e PartialRedisCeAuthProvider) ToPointer() *PartialRedisCeAuthProvider {
 	return &e
 }
 
+// PartialRedisCeAuthProviderValues returns every known PartialRedisCeAuthProvider value in schema order.
+func PartialRedisCeAuthProviderValues() []PartialRedisCeAuthProvider {
+	return []PartialRedisCeAuthProvider{
+		PartialRedisCeAuthProviderAws,
+		PartialRedisCeAuthProviderAzure,
+		PartialRedisCeAuthProviderGcp,
+		PartialRedisCeAuthProviderOauth,
+	}
+}
+
 // IsExact returns true if the value matches a known enum value, false otherwise.
 func (e *PartialRedisCeAuthProvider) IsExact() bool {
 	if e != nil {
@@ -3602,6 +3825,15 @@ const (
 
 func (e PartialRedisCeAuthMethod) ToPointer() *PartialRedisCeAuthMethod {
 	return &e
+}
+
+// PartialRedisCeAuthMethodValues returns every known PartialRedisCeAuthMethod value in schema order.
+func PartialRedisCeAuthMethodValues() []PartialRedisCeAuthMethod {
+	return []PartialRedisCeAuthMethod{
+		PartialRedisCeAuthMethodClientSecretBasic,
+		PartialRedisCeAuthMethodClientSecretJwt,
+		PartialRedisCeAuthMethodClientSecretPost,
+	}
 }
 
 // IsExact returns true if the value matches a known enum value, false otherwise.
@@ -3627,6 +3859,14 @@ func (e PartialRedisCeClientSecretJwtAlg) ToPointer() *PartialRedisCeClientSecre
 	return &e
 }
 
+// PartialRedisCeClientSecretJwtAlgValues returns every known PartialRedisCeClientSecretJwtAlg value in schema order.
+func PartialRedisCeClientSecretJwtAlgValues() []PartialRedisCeClientSecretJwtAlg {
+	return []PartialRedisCeClientSecretJwtAlg{
+		PartialRedisCeClientSecretJwtAlgHs256,
+		PartialRedisCeClientSecretJwtAlgHs512,
+	}
+}
+
 // IsExact returns true if the value matches a known enum value, false otherwise.
 func (e *PartialRedisCeClientSecretJwtAlg) IsExact() bool {
 	if e != nil {
@@ -3648,6 +3888,14 @@ const (
 
 func (e PartialRedisCeGrantType) ToPointer() *PartialRedisCeGrantType {
 	return &e
+}
+
+// PartialRedisCeGrantTypeValues returns every known PartialRedisCeGrantType value in schema order.
+func PartialRedisCeGrantTypeValues() []PartialRedisCeGrantType {
+	return []PartialRedisCeGrantType{
+		PartialRedisCeGrantTypeClientCredentials,
+		PartialRedisCeGrantTypePassword,
+	}
 }
 
 // IsExact returns true if the value matches a known enum value, false otherwise.

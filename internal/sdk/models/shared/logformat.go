@@ -15,6 +15,15 @@ func (e LogFormat) ToPointer() *LogFormat {
 	return &e
 }
 
+// LogFormatValues returns every known LogFormat value in schema order.
+func LogFormatValues() []LogFormat {
+	return []LogFormat{
+		LogFormatCef,
+		LogFormatJSON,
+		LogFormatCps,
+	}
+}
+
 // IsExact returns true if the value matches a known enum value, false otherwise.
 func (e *LogFormat) IsExact() bool {
 	if e != nil {

@@ -20,6 +20,16 @@ func (e NamedArgumentFormat) ToPointer() *NamedArgumentFormat {
 	return &e
 }
 
+// NamedArgumentFormatValues returns every known NamedArgumentFormat value in schema order.
+func NamedArgumentFormatValues() []NamedArgumentFormat {
+	return []NamedArgumentFormat{
+		NamedArgumentFormatString,
+		NamedArgumentFormatNumber,
+		NamedArgumentFormatBoolean,
+		NamedArgumentFormatFilepath,
+	}
+}
+
 // IsExact returns true if the value matches a known enum value, false otherwise.
 func (e *NamedArgumentFormat) IsExact() bool {
 	if e != nil {

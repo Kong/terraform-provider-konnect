@@ -202,6 +202,16 @@ func (e RouteTransformerAdvancedPluginProtocols) ToPointer() *RouteTransformerAd
 	return &e
 }
 
+// RouteTransformerAdvancedPluginProtocolsValues returns every known RouteTransformerAdvancedPluginProtocols value in schema order.
+func RouteTransformerAdvancedPluginProtocolsValues() []RouteTransformerAdvancedPluginProtocols {
+	return []RouteTransformerAdvancedPluginProtocols{
+		RouteTransformerAdvancedPluginProtocolsGrpc,
+		RouteTransformerAdvancedPluginProtocolsGrpcs,
+		RouteTransformerAdvancedPluginProtocolsHTTP,
+		RouteTransformerAdvancedPluginProtocolsHTTPS,
+	}
+}
+
 // IsExact returns true if the value matches a known enum value, false otherwise.
 func (e *RouteTransformerAdvancedPluginProtocols) IsExact() bool {
 	if e != nil {

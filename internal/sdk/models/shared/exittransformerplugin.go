@@ -196,6 +196,16 @@ func (e ExitTransformerPluginProtocols) ToPointer() *ExitTransformerPluginProtoc
 	return &e
 }
 
+// ExitTransformerPluginProtocolsValues returns every known ExitTransformerPluginProtocols value in schema order.
+func ExitTransformerPluginProtocolsValues() []ExitTransformerPluginProtocols {
+	return []ExitTransformerPluginProtocols{
+		ExitTransformerPluginProtocolsGrpc,
+		ExitTransformerPluginProtocolsGrpcs,
+		ExitTransformerPluginProtocolsHTTP,
+		ExitTransformerPluginProtocolsHTTPS,
+	}
+}
+
 // IsExact returns true if the value matches a known enum value, false otherwise.
 func (e *ExitTransformerPluginProtocols) IsExact() bool {
 	if e != nil {

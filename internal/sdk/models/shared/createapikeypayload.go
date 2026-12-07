@@ -17,6 +17,14 @@ func (e CreateAPIKeyPayloadType) ToPointer() *CreateAPIKeyPayloadType {
 	return &e
 }
 
+// CreateAPIKeyPayloadTypeValues returns every known CreateAPIKeyPayloadType value in schema order.
+func CreateAPIKeyPayloadTypeValues() []CreateAPIKeyPayloadType {
+	return []CreateAPIKeyPayloadType{
+		CreateAPIKeyPayloadTypeNew,
+		CreateAPIKeyPayloadTypeLegacy,
+	}
+}
+
 // IsExact returns true if the value matches a known enum value, false otherwise.
 func (e *CreateAPIKeyPayloadType) IsExact() bool {
 	if e != nil {

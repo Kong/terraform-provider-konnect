@@ -13,6 +13,14 @@ func (e AIGatewaySettingsView) ToPointer() *AIGatewaySettingsView {
 	return &e
 }
 
+// AIGatewaySettingsViewValues returns every known AIGatewaySettingsView value in schema order.
+func AIGatewaySettingsViewValues() []AIGatewaySettingsView {
+	return []AIGatewaySettingsView{
+		AIGatewaySettingsViewStored,
+		AIGatewaySettingsViewEffective,
+	}
+}
+
 // IsExact returns true if the value matches a known enum value, false otherwise.
 func (e *AIGatewaySettingsView) IsExact() bool {
 	if e != nil {

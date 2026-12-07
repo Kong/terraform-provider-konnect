@@ -234,6 +234,22 @@ func (e PostFunctionPluginProtocols) ToPointer() *PostFunctionPluginProtocols {
 	return &e
 }
 
+// PostFunctionPluginProtocolsValues returns every known PostFunctionPluginProtocols value in schema order.
+func PostFunctionPluginProtocolsValues() []PostFunctionPluginProtocols {
+	return []PostFunctionPluginProtocols{
+		PostFunctionPluginProtocolsGrpc,
+		PostFunctionPluginProtocolsGrpcs,
+		PostFunctionPluginProtocolsHTTP,
+		PostFunctionPluginProtocolsHTTPS,
+		PostFunctionPluginProtocolsTCP,
+		PostFunctionPluginProtocolsTLS,
+		PostFunctionPluginProtocolsTLSPassthrough,
+		PostFunctionPluginProtocolsUDP,
+		PostFunctionPluginProtocolsWs,
+		PostFunctionPluginProtocolsWss,
+	}
+}
+
 // IsExact returns true if the value matches a known enum value, false otherwise.
 func (e *PostFunctionPluginProtocols) IsExact() bool {
 	if e != nil {

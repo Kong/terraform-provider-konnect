@@ -132,6 +132,14 @@ func (e AiSemanticCachePluginParamLocation) ToPointer() *AiSemanticCachePluginPa
 	return &e
 }
 
+// AiSemanticCachePluginParamLocationValues returns every known AiSemanticCachePluginParamLocation value in schema order.
+func AiSemanticCachePluginParamLocationValues() []AiSemanticCachePluginParamLocation {
+	return []AiSemanticCachePluginParamLocation{
+		AiSemanticCachePluginParamLocationBody,
+		AiSemanticCachePluginParamLocationQuery,
+	}
+}
+
 // IsExact returns true if the value matches a known enum value, false otherwise.
 func (e *AiSemanticCachePluginParamLocation) IsExact() bool {
 	if e != nil {
@@ -583,6 +591,19 @@ func (e AiSemanticCachePluginProvider) ToPointer() *AiSemanticCachePluginProvide
 	return &e
 }
 
+// AiSemanticCachePluginProviderValues returns every known AiSemanticCachePluginProvider value in schema order.
+func AiSemanticCachePluginProviderValues() []AiSemanticCachePluginProvider {
+	return []AiSemanticCachePluginProvider{
+		AiSemanticCachePluginProviderAzure,
+		AiSemanticCachePluginProviderBedrock,
+		AiSemanticCachePluginProviderGemini,
+		AiSemanticCachePluginProviderHuggingface,
+		AiSemanticCachePluginProviderMistral,
+		AiSemanticCachePluginProviderOllama,
+		AiSemanticCachePluginProviderOpenai,
+	}
+}
+
 // IsExact returns true if the value matches a known enum value, false otherwise.
 func (e *AiSemanticCachePluginProvider) IsExact() bool {
 	if e != nil {
@@ -681,6 +702,18 @@ func (e AiSemanticCachePluginLlmFormat) ToPointer() *AiSemanticCachePluginLlmFor
 	return &e
 }
 
+// AiSemanticCachePluginLlmFormatValues returns every known AiSemanticCachePluginLlmFormat value in schema order.
+func AiSemanticCachePluginLlmFormatValues() []AiSemanticCachePluginLlmFormat {
+	return []AiSemanticCachePluginLlmFormat{
+		AiSemanticCachePluginLlmFormatAnthropic,
+		AiSemanticCachePluginLlmFormatBedrock,
+		AiSemanticCachePluginLlmFormatCohere,
+		AiSemanticCachePluginLlmFormatGemini,
+		AiSemanticCachePluginLlmFormatHuggingface,
+		AiSemanticCachePluginLlmFormatOpenai,
+	}
+}
+
 // IsExact returns true if the value matches a known enum value, false otherwise.
 func (e *AiSemanticCachePluginLlmFormat) IsExact() bool {
 	if e != nil {
@@ -702,6 +735,14 @@ const (
 
 func (e AiSemanticCachePluginDistanceMetric) ToPointer() *AiSemanticCachePluginDistanceMetric {
 	return &e
+}
+
+// AiSemanticCachePluginDistanceMetricValues returns every known AiSemanticCachePluginDistanceMetric value in schema order.
+func AiSemanticCachePluginDistanceMetricValues() []AiSemanticCachePluginDistanceMetric {
+	return []AiSemanticCachePluginDistanceMetric{
+		AiSemanticCachePluginDistanceMetricCosine,
+		AiSemanticCachePluginDistanceMetricEuclidean,
+	}
 }
 
 // IsExact returns true if the value matches a known enum value, false otherwise.
@@ -726,6 +767,15 @@ const (
 
 func (e AiSemanticCachePluginSslVersion) ToPointer() *AiSemanticCachePluginSslVersion {
 	return &e
+}
+
+// AiSemanticCachePluginSslVersionValues returns every known AiSemanticCachePluginSslVersion value in schema order.
+func AiSemanticCachePluginSslVersionValues() []AiSemanticCachePluginSslVersion {
+	return []AiSemanticCachePluginSslVersion{
+		AiSemanticCachePluginSslVersionAny,
+		AiSemanticCachePluginSslVersionTlsv12,
+		AiSemanticCachePluginSslVersionTlsv13,
+	}
 }
 
 // IsExact returns true if the value matches a known enum value, false otherwise.
@@ -875,6 +925,16 @@ func (e AiSemanticCachePluginAuthProvider) ToPointer() *AiSemanticCachePluginAut
 	return &e
 }
 
+// AiSemanticCachePluginAuthProviderValues returns every known AiSemanticCachePluginAuthProvider value in schema order.
+func AiSemanticCachePluginAuthProviderValues() []AiSemanticCachePluginAuthProvider {
+	return []AiSemanticCachePluginAuthProvider{
+		AiSemanticCachePluginAuthProviderAws,
+		AiSemanticCachePluginAuthProviderAzure,
+		AiSemanticCachePluginAuthProviderGcp,
+		AiSemanticCachePluginAuthProviderOauth,
+	}
+}
+
 // IsExact returns true if the value matches a known enum value, false otherwise.
 func (e *AiSemanticCachePluginAuthProvider) IsExact() bool {
 	if e != nil {
@@ -897,6 +957,15 @@ const (
 
 func (e AiSemanticCachePluginAuthMethod) ToPointer() *AiSemanticCachePluginAuthMethod {
 	return &e
+}
+
+// AiSemanticCachePluginAuthMethodValues returns every known AiSemanticCachePluginAuthMethod value in schema order.
+func AiSemanticCachePluginAuthMethodValues() []AiSemanticCachePluginAuthMethod {
+	return []AiSemanticCachePluginAuthMethod{
+		AiSemanticCachePluginAuthMethodClientSecretBasic,
+		AiSemanticCachePluginAuthMethodClientSecretJwt,
+		AiSemanticCachePluginAuthMethodClientSecretPost,
+	}
 }
 
 // IsExact returns true if the value matches a known enum value, false otherwise.
@@ -922,6 +991,14 @@ func (e AiSemanticCachePluginClientSecretJwtAlg) ToPointer() *AiSemanticCachePlu
 	return &e
 }
 
+// AiSemanticCachePluginClientSecretJwtAlgValues returns every known AiSemanticCachePluginClientSecretJwtAlg value in schema order.
+func AiSemanticCachePluginClientSecretJwtAlgValues() []AiSemanticCachePluginClientSecretJwtAlg {
+	return []AiSemanticCachePluginClientSecretJwtAlg{
+		AiSemanticCachePluginClientSecretJwtAlgHs256,
+		AiSemanticCachePluginClientSecretJwtAlgHs512,
+	}
+}
+
 // IsExact returns true if the value matches a known enum value, false otherwise.
 func (e *AiSemanticCachePluginClientSecretJwtAlg) IsExact() bool {
 	if e != nil {
@@ -943,6 +1020,14 @@ const (
 
 func (e AiSemanticCachePluginGrantType) ToPointer() *AiSemanticCachePluginGrantType {
 	return &e
+}
+
+// AiSemanticCachePluginGrantTypeValues returns every known AiSemanticCachePluginGrantType value in schema order.
+func AiSemanticCachePluginGrantTypeValues() []AiSemanticCachePluginGrantType {
+	return []AiSemanticCachePluginGrantType{
+		AiSemanticCachePluginGrantTypeClientCredentials,
+		AiSemanticCachePluginGrantTypePassword,
+	}
 }
 
 // IsExact returns true if the value matches a known enum value, false otherwise.
@@ -1315,6 +1400,15 @@ func (e AiSemanticCachePluginSentinelRole) ToPointer() *AiSemanticCachePluginSen
 	return &e
 }
 
+// AiSemanticCachePluginSentinelRoleValues returns every known AiSemanticCachePluginSentinelRole value in schema order.
+func AiSemanticCachePluginSentinelRoleValues() []AiSemanticCachePluginSentinelRole {
+	return []AiSemanticCachePluginSentinelRole{
+		AiSemanticCachePluginSentinelRoleAny,
+		AiSemanticCachePluginSentinelRoleMaster,
+		AiSemanticCachePluginSentinelRoleSlave,
+	}
+}
+
 // IsExact returns true if the value matches a known enum value, false otherwise.
 func (e *AiSemanticCachePluginSentinelRole) IsExact() bool {
 	if e != nil {
@@ -1563,6 +1657,14 @@ func (e AiSemanticCachePluginStrategy) ToPointer() *AiSemanticCachePluginStrateg
 	return &e
 }
 
+// AiSemanticCachePluginStrategyValues returns every known AiSemanticCachePluginStrategy value in schema order.
+func AiSemanticCachePluginStrategyValues() []AiSemanticCachePluginStrategy {
+	return []AiSemanticCachePluginStrategy{
+		AiSemanticCachePluginStrategyPgvector,
+		AiSemanticCachePluginStrategyRedis,
+	}
+}
+
 // IsExact returns true if the value matches a known enum value, false otherwise.
 func (e *AiSemanticCachePluginStrategy) IsExact() bool {
 	if e != nil {
@@ -1808,6 +1910,16 @@ const (
 
 func (e AiSemanticCachePluginProtocols) ToPointer() *AiSemanticCachePluginProtocols {
 	return &e
+}
+
+// AiSemanticCachePluginProtocolsValues returns every known AiSemanticCachePluginProtocols value in schema order.
+func AiSemanticCachePluginProtocolsValues() []AiSemanticCachePluginProtocols {
+	return []AiSemanticCachePluginProtocols{
+		AiSemanticCachePluginProtocolsGrpc,
+		AiSemanticCachePluginProtocolsGrpcs,
+		AiSemanticCachePluginProtocolsHTTP,
+		AiSemanticCachePluginProtocolsHTTPS,
+	}
 }
 
 // IsExact returns true if the value matches a known enum value, false otherwise.

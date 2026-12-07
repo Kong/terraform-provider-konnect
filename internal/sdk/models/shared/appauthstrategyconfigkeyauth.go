@@ -18,6 +18,15 @@ func (e Unit) ToPointer() *Unit {
 	return &e
 }
 
+// UnitValues returns every known Unit value in schema order.
+func UnitValues() []Unit {
+	return []Unit{
+		UnitDays,
+		UnitWeeks,
+		UnitYears,
+	}
+}
+
 // IsExact returns true if the value matches a known enum value, false otherwise.
 func (e *Unit) IsExact() bool {
 	if e != nil {

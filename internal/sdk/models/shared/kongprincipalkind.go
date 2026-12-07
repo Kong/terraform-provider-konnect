@@ -17,6 +17,15 @@ func (e KongPrincipalKind) ToPointer() *KongPrincipalKind {
 	return &e
 }
 
+// KongPrincipalKindValues returns every known KongPrincipalKind value in schema order.
+func KongPrincipalKindValues() []KongPrincipalKind {
+	return []KongPrincipalKind{
+		KongPrincipalKindPrincipal,
+		KongPrincipalKindUser,
+		KongPrincipalKindAgent,
+	}
+}
+
 // IsExact returns true if the value matches a known enum value, false otherwise.
 func (e *KongPrincipalKind) IsExact() bool {
 	if e != nil {

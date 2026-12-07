@@ -18,6 +18,14 @@ func (e CreatePrincipalKeyBodyType) ToPointer() *CreatePrincipalKeyBodyType {
 	return &e
 }
 
+// CreatePrincipalKeyBodyTypeValues returns every known CreatePrincipalKeyBodyType value in schema order.
+func CreatePrincipalKeyBodyTypeValues() []CreatePrincipalKeyBodyType {
+	return []CreatePrincipalKeyBodyType{
+		CreatePrincipalKeyBodyTypeImported,
+		CreatePrincipalKeyBodyTypeV1,
+	}
+}
+
 // IsExact returns true if the value matches a known enum value, false otherwise.
 func (e *CreatePrincipalKeyBodyType) IsExact() bool {
 	if e != nil {

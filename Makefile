@@ -2,8 +2,11 @@
 
 all: speakeasy
 
+GO_VERSION ?= 1.27.4
+
 speakeasy: check-speakeasy
 	speakeasy run --skip-versioning --output console --minimal
+	@go mod edit -go=$(GO_VERSION)
 	@go mod tidy
 	@go generate .
 	@git clean -fd examples > /dev/null

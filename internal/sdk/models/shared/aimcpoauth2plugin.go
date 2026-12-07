@@ -187,6 +187,25 @@ func (e AiMcpOauth2PluginClientAlg) ToPointer() *AiMcpOauth2PluginClientAlg {
 	return &e
 }
 
+// AiMcpOauth2PluginClientAlgValues returns every known AiMcpOauth2PluginClientAlg value in schema order.
+func AiMcpOauth2PluginClientAlgValues() []AiMcpOauth2PluginClientAlg {
+	return []AiMcpOauth2PluginClientAlg{
+		AiMcpOauth2PluginClientAlgEs256,
+		AiMcpOauth2PluginClientAlgEs384,
+		AiMcpOauth2PluginClientAlgEs512,
+		AiMcpOauth2PluginClientAlgEdDsa,
+		AiMcpOauth2PluginClientAlgHs256,
+		AiMcpOauth2PluginClientAlgHs384,
+		AiMcpOauth2PluginClientAlgHs512,
+		AiMcpOauth2PluginClientAlgPs256,
+		AiMcpOauth2PluginClientAlgPs384,
+		AiMcpOauth2PluginClientAlgPs512,
+		AiMcpOauth2PluginClientAlgRs256,
+		AiMcpOauth2PluginClientAlgRs384,
+		AiMcpOauth2PluginClientAlgRs512,
+	}
+}
+
 // IsExact returns true if the value matches a known enum value, false otherwise.
 func (e *AiMcpOauth2PluginClientAlg) IsExact() bool {
 	if e != nil {
@@ -215,6 +234,19 @@ func (e AiMcpOauth2PluginClientAuth) ToPointer() *AiMcpOauth2PluginClientAuth {
 	return &e
 }
 
+// AiMcpOauth2PluginClientAuthValues returns every known AiMcpOauth2PluginClientAuth value in schema order.
+func AiMcpOauth2PluginClientAuthValues() []AiMcpOauth2PluginClientAuth {
+	return []AiMcpOauth2PluginClientAuth{
+		AiMcpOauth2PluginClientAuthClientSecretBasic,
+		AiMcpOauth2PluginClientAuthClientSecretJwt,
+		AiMcpOauth2PluginClientAuthClientSecretPost,
+		AiMcpOauth2PluginClientAuthNone,
+		AiMcpOauth2PluginClientAuthPrivateKeyJwt,
+		AiMcpOauth2PluginClientAuthSelfSignedTLSClientAuth,
+		AiMcpOauth2PluginClientAuthTLSClientAuth,
+	}
+}
+
 // IsExact returns true if the value matches a known enum value, false otherwise.
 func (e *AiMcpOauth2PluginClientAuth) IsExact() bool {
 	if e != nil {
@@ -236,6 +268,15 @@ const (
 
 func (e AiMcpOauth2PluginConsumerBy) ToPointer() *AiMcpOauth2PluginConsumerBy {
 	return &e
+}
+
+// AiMcpOauth2PluginConsumerByValues returns every known AiMcpOauth2PluginConsumerBy value in schema order.
+func AiMcpOauth2PluginConsumerByValues() []AiMcpOauth2PluginConsumerBy {
+	return []AiMcpOauth2PluginConsumerBy{
+		AiMcpOauth2PluginConsumerByCustomID,
+		AiMcpOauth2PluginConsumerByID,
+		AiMcpOauth2PluginConsumerByUsername,
+	}
 }
 
 // IsExact returns true if the value matches a known enum value, false otherwise.
@@ -260,6 +301,15 @@ const (
 
 func (e IntrospectionFormat) ToPointer() *IntrospectionFormat {
 	return &e
+}
+
+// IntrospectionFormatValues returns every known IntrospectionFormat value in schema order.
+func IntrospectionFormatValues() []IntrospectionFormat {
+	return []IntrospectionFormat{
+		IntrospectionFormatBase64,
+		IntrospectionFormatBase64url,
+		IntrospectionFormatString,
+	}
 }
 
 // IsExact returns true if the value matches a known enum value, false otherwise.
@@ -322,6 +372,16 @@ func (e AiMcpOauth2PluginConfigClientAuth) ToPointer() *AiMcpOauth2PluginConfigC
 	return &e
 }
 
+// AiMcpOauth2PluginConfigClientAuthValues returns every known AiMcpOauth2PluginConfigClientAuth value in schema order.
+func AiMcpOauth2PluginConfigClientAuthValues() []AiMcpOauth2PluginConfigClientAuth {
+	return []AiMcpOauth2PluginConfigClientAuth{
+		AiMcpOauth2PluginConfigClientAuthClientSecretBasic,
+		AiMcpOauth2PluginConfigClientAuthClientSecretPost,
+		AiMcpOauth2PluginConfigClientAuthInherit,
+		AiMcpOauth2PluginConfigClientAuthNone,
+	}
+}
+
 // IsExact returns true if the value matches a known enum value, false otherwise.
 func (e *AiMcpOauth2PluginConfigClientAuth) IsExact() bool {
 	if e != nil {
@@ -344,6 +404,15 @@ const (
 
 func (e ActorTokenSource) ToPointer() *ActorTokenSource {
 	return &e
+}
+
+// ActorTokenSourceValues returns every known ActorTokenSource value in schema order.
+func ActorTokenSourceValues() []ActorTokenSource {
+	return []ActorTokenSource{
+		ActorTokenSourceConfig,
+		ActorTokenSourceHeader,
+		ActorTokenSourceNone,
+	}
 }
 
 // IsExact returns true if the value matches a known enum value, false otherwise.
@@ -1001,6 +1070,16 @@ const (
 
 func (e AiMcpOauth2PluginProtocols) ToPointer() *AiMcpOauth2PluginProtocols {
 	return &e
+}
+
+// AiMcpOauth2PluginProtocolsValues returns every known AiMcpOauth2PluginProtocols value in schema order.
+func AiMcpOauth2PluginProtocolsValues() []AiMcpOauth2PluginProtocols {
+	return []AiMcpOauth2PluginProtocols{
+		AiMcpOauth2PluginProtocolsGrpc,
+		AiMcpOauth2PluginProtocolsGrpcs,
+		AiMcpOauth2PluginProtocolsHTTP,
+		AiMcpOauth2PluginProtocolsHTTPS,
+	}
 }
 
 // IsExact returns true if the value matches a known enum value, false otherwise.

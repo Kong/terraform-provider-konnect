@@ -50,6 +50,16 @@ func (e AIGatewayMCPServerUpstreamServerConfigAlgorithm) ToPointer() *AIGatewayM
 	return &e
 }
 
+// AIGatewayMCPServerUpstreamServerConfigAlgorithmValues returns every known AIGatewayMCPServerUpstreamServerConfigAlgorithm value in schema order.
+func AIGatewayMCPServerUpstreamServerConfigAlgorithmValues() []AIGatewayMCPServerUpstreamServerConfigAlgorithm {
+	return []AIGatewayMCPServerUpstreamServerConfigAlgorithm{
+		AIGatewayMCPServerUpstreamServerConfigAlgorithmConsistentHashing,
+		AIGatewayMCPServerUpstreamServerConfigAlgorithmLeastConnections,
+		AIGatewayMCPServerUpstreamServerConfigAlgorithmLowestLatency,
+		AIGatewayMCPServerUpstreamServerConfigAlgorithmRoundRobin,
+	}
+}
+
 // IsExact returns true if the value matches a known enum value, false otherwise.
 func (e *AIGatewayMCPServerUpstreamServerConfigAlgorithm) IsExact() bool {
 	if e != nil {
@@ -109,6 +119,14 @@ const (
 
 func (e AIGatewayMCPServerUpstreamServerConfigProtocol) ToPointer() *AIGatewayMCPServerUpstreamServerConfigProtocol {
 	return &e
+}
+
+// AIGatewayMCPServerUpstreamServerConfigProtocolValues returns every known AIGatewayMCPServerUpstreamServerConfigProtocol value in schema order.
+func AIGatewayMCPServerUpstreamServerConfigProtocolValues() []AIGatewayMCPServerUpstreamServerConfigProtocol {
+	return []AIGatewayMCPServerUpstreamServerConfigProtocol{
+		AIGatewayMCPServerUpstreamServerConfigProtocolHTTP,
+		AIGatewayMCPServerUpstreamServerConfigProtocolHTTPS,
+	}
 }
 
 // IsExact returns true if the value matches a known enum value, false otherwise.

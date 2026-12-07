@@ -166,6 +166,16 @@ func (e AiRagInjectorPluginConsumerIdentifier) ToPointer() *AiRagInjectorPluginC
 	return &e
 }
 
+// AiRagInjectorPluginConsumerIdentifierValues returns every known AiRagInjectorPluginConsumerIdentifier value in schema order.
+func AiRagInjectorPluginConsumerIdentifierValues() []AiRagInjectorPluginConsumerIdentifier {
+	return []AiRagInjectorPluginConsumerIdentifier{
+		AiRagInjectorPluginConsumerIdentifierConsumerGroup,
+		AiRagInjectorPluginConsumerIdentifierConsumerID,
+		AiRagInjectorPluginConsumerIdentifierCustomID,
+		AiRagInjectorPluginConsumerIdentifierUsername,
+	}
+}
+
 // IsExact returns true if the value matches a known enum value, false otherwise.
 func (e *AiRagInjectorPluginConsumerIdentifier) IsExact() bool {
 	if e != nil {
@@ -187,6 +197,14 @@ const (
 
 func (e AiRagInjectorPluginParamLocation) ToPointer() *AiRagInjectorPluginParamLocation {
 	return &e
+}
+
+// AiRagInjectorPluginParamLocationValues returns every known AiRagInjectorPluginParamLocation value in schema order.
+func AiRagInjectorPluginParamLocationValues() []AiRagInjectorPluginParamLocation {
+	return []AiRagInjectorPluginParamLocation{
+		AiRagInjectorPluginParamLocationBody,
+		AiRagInjectorPluginParamLocationQuery,
+	}
 }
 
 // IsExact returns true if the value matches a known enum value, false otherwise.
@@ -640,6 +658,19 @@ func (e AiRagInjectorPluginProvider) ToPointer() *AiRagInjectorPluginProvider {
 	return &e
 }
 
+// AiRagInjectorPluginProviderValues returns every known AiRagInjectorPluginProvider value in schema order.
+func AiRagInjectorPluginProviderValues() []AiRagInjectorPluginProvider {
+	return []AiRagInjectorPluginProvider{
+		AiRagInjectorPluginProviderAzure,
+		AiRagInjectorPluginProviderBedrock,
+		AiRagInjectorPluginProviderGemini,
+		AiRagInjectorPluginProviderHuggingface,
+		AiRagInjectorPluginProviderMistral,
+		AiRagInjectorPluginProviderOllama,
+		AiRagInjectorPluginProviderOpenai,
+	}
+}
+
 // IsExact returns true if the value matches a known enum value, false otherwise.
 func (e *AiRagInjectorPluginProvider) IsExact() bool {
 	if e != nil {
@@ -734,6 +765,14 @@ func (e FilterMode) ToPointer() *FilterMode {
 	return &e
 }
 
+// FilterModeValues returns every known FilterMode value in schema order.
+func FilterModeValues() []FilterMode {
+	return []FilterMode{
+		FilterModeCompatible,
+		FilterModeStrict,
+	}
+}
+
 // IsExact returns true if the value matches a known enum value, false otherwise.
 func (e *FilterMode) IsExact() bool {
 	if e != nil {
@@ -790,6 +829,15 @@ func (e InjectAsRole) ToPointer() *InjectAsRole {
 	return &e
 }
 
+// InjectAsRoleValues returns every known InjectAsRole value in schema order.
+func InjectAsRoleValues() []InjectAsRole {
+	return []InjectAsRole{
+		InjectAsRoleAssistant,
+		InjectAsRoleSystem,
+		InjectAsRoleUser,
+	}
+}
+
 // IsExact returns true if the value matches a known enum value, false otherwise.
 func (e *InjectAsRole) IsExact() bool {
 	if e != nil {
@@ -811,6 +859,14 @@ const (
 
 func (e AiRagInjectorPluginDistanceMetric) ToPointer() *AiRagInjectorPluginDistanceMetric {
 	return &e
+}
+
+// AiRagInjectorPluginDistanceMetricValues returns every known AiRagInjectorPluginDistanceMetric value in schema order.
+func AiRagInjectorPluginDistanceMetricValues() []AiRagInjectorPluginDistanceMetric {
+	return []AiRagInjectorPluginDistanceMetric{
+		AiRagInjectorPluginDistanceMetricCosine,
+		AiRagInjectorPluginDistanceMetricEuclidean,
+	}
 }
 
 // IsExact returns true if the value matches a known enum value, false otherwise.
@@ -835,6 +891,15 @@ const (
 
 func (e AiRagInjectorPluginSslVersion) ToPointer() *AiRagInjectorPluginSslVersion {
 	return &e
+}
+
+// AiRagInjectorPluginSslVersionValues returns every known AiRagInjectorPluginSslVersion value in schema order.
+func AiRagInjectorPluginSslVersionValues() []AiRagInjectorPluginSslVersion {
+	return []AiRagInjectorPluginSslVersion{
+		AiRagInjectorPluginSslVersionAny,
+		AiRagInjectorPluginSslVersionTlsv12,
+		AiRagInjectorPluginSslVersionTlsv13,
+	}
 }
 
 // IsExact returns true if the value matches a known enum value, false otherwise.
@@ -984,6 +1049,16 @@ func (e AiRagInjectorPluginAuthProvider) ToPointer() *AiRagInjectorPluginAuthPro
 	return &e
 }
 
+// AiRagInjectorPluginAuthProviderValues returns every known AiRagInjectorPluginAuthProvider value in schema order.
+func AiRagInjectorPluginAuthProviderValues() []AiRagInjectorPluginAuthProvider {
+	return []AiRagInjectorPluginAuthProvider{
+		AiRagInjectorPluginAuthProviderAws,
+		AiRagInjectorPluginAuthProviderAzure,
+		AiRagInjectorPluginAuthProviderGcp,
+		AiRagInjectorPluginAuthProviderOauth,
+	}
+}
+
 // IsExact returns true if the value matches a known enum value, false otherwise.
 func (e *AiRagInjectorPluginAuthProvider) IsExact() bool {
 	if e != nil {
@@ -1006,6 +1081,15 @@ const (
 
 func (e AiRagInjectorPluginAuthMethod) ToPointer() *AiRagInjectorPluginAuthMethod {
 	return &e
+}
+
+// AiRagInjectorPluginAuthMethodValues returns every known AiRagInjectorPluginAuthMethod value in schema order.
+func AiRagInjectorPluginAuthMethodValues() []AiRagInjectorPluginAuthMethod {
+	return []AiRagInjectorPluginAuthMethod{
+		AiRagInjectorPluginAuthMethodClientSecretBasic,
+		AiRagInjectorPluginAuthMethodClientSecretJwt,
+		AiRagInjectorPluginAuthMethodClientSecretPost,
+	}
 }
 
 // IsExact returns true if the value matches a known enum value, false otherwise.
@@ -1031,6 +1115,14 @@ func (e AiRagInjectorPluginClientSecretJwtAlg) ToPointer() *AiRagInjectorPluginC
 	return &e
 }
 
+// AiRagInjectorPluginClientSecretJwtAlgValues returns every known AiRagInjectorPluginClientSecretJwtAlg value in schema order.
+func AiRagInjectorPluginClientSecretJwtAlgValues() []AiRagInjectorPluginClientSecretJwtAlg {
+	return []AiRagInjectorPluginClientSecretJwtAlg{
+		AiRagInjectorPluginClientSecretJwtAlgHs256,
+		AiRagInjectorPluginClientSecretJwtAlgHs512,
+	}
+}
+
 // IsExact returns true if the value matches a known enum value, false otherwise.
 func (e *AiRagInjectorPluginClientSecretJwtAlg) IsExact() bool {
 	if e != nil {
@@ -1052,6 +1144,14 @@ const (
 
 func (e AiRagInjectorPluginGrantType) ToPointer() *AiRagInjectorPluginGrantType {
 	return &e
+}
+
+// AiRagInjectorPluginGrantTypeValues returns every known AiRagInjectorPluginGrantType value in schema order.
+func AiRagInjectorPluginGrantTypeValues() []AiRagInjectorPluginGrantType {
+	return []AiRagInjectorPluginGrantType{
+		AiRagInjectorPluginGrantTypeClientCredentials,
+		AiRagInjectorPluginGrantTypePassword,
+	}
 }
 
 // IsExact returns true if the value matches a known enum value, false otherwise.
@@ -1424,6 +1524,15 @@ func (e AiRagInjectorPluginSentinelRole) ToPointer() *AiRagInjectorPluginSentine
 	return &e
 }
 
+// AiRagInjectorPluginSentinelRoleValues returns every known AiRagInjectorPluginSentinelRole value in schema order.
+func AiRagInjectorPluginSentinelRoleValues() []AiRagInjectorPluginSentinelRole {
+	return []AiRagInjectorPluginSentinelRole{
+		AiRagInjectorPluginSentinelRoleAny,
+		AiRagInjectorPluginSentinelRoleMaster,
+		AiRagInjectorPluginSentinelRoleSlave,
+	}
+}
+
 // IsExact returns true if the value matches a known enum value, false otherwise.
 func (e *AiRagInjectorPluginSentinelRole) IsExact() bool {
 	if e != nil {
@@ -1670,6 +1779,14 @@ const (
 
 func (e AiRagInjectorPluginStrategy) ToPointer() *AiRagInjectorPluginStrategy {
 	return &e
+}
+
+// AiRagInjectorPluginStrategyValues returns every known AiRagInjectorPluginStrategy value in schema order.
+func AiRagInjectorPluginStrategyValues() []AiRagInjectorPluginStrategy {
+	return []AiRagInjectorPluginStrategy{
+		AiRagInjectorPluginStrategyPgvector,
+		AiRagInjectorPluginStrategyRedis,
+	}
 }
 
 // IsExact returns true if the value matches a known enum value, false otherwise.
@@ -1933,6 +2050,16 @@ const (
 
 func (e AiRagInjectorPluginProtocols) ToPointer() *AiRagInjectorPluginProtocols {
 	return &e
+}
+
+// AiRagInjectorPluginProtocolsValues returns every known AiRagInjectorPluginProtocols value in schema order.
+func AiRagInjectorPluginProtocolsValues() []AiRagInjectorPluginProtocols {
+	return []AiRagInjectorPluginProtocols{
+		AiRagInjectorPluginProtocolsGrpc,
+		AiRagInjectorPluginProtocolsGrpcs,
+		AiRagInjectorPluginProtocolsHTTP,
+		AiRagInjectorPluginProtocolsHTTPS,
+	}
 }
 
 // IsExact returns true if the value matches a known enum value, false otherwise.

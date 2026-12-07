@@ -21,6 +21,14 @@ func (e ReplaceGroupBodyType) ToPointer() *ReplaceGroupBodyType {
 	return &e
 }
 
+// ReplaceGroupBodyTypeValues returns every known ReplaceGroupBodyType value in schema order.
+func ReplaceGroupBodyTypeValues() []ReplaceGroupBodyType {
+	return []ReplaceGroupBodyType{
+		ReplaceGroupBodyTypeGroup,
+		ReplaceGroupBodyTypeTeam,
+	}
+}
+
 // IsExact returns true if the value matches a known enum value, false otherwise.
 func (e *ReplaceGroupBodyType) IsExact() bool {
 	if e != nil {
@@ -44,6 +52,14 @@ const (
 
 func (e ReplaceGroupBodyKind) ToPointer() *ReplaceGroupBodyKind {
 	return &e
+}
+
+// ReplaceGroupBodyKindValues returns every known ReplaceGroupBodyKind value in schema order.
+func ReplaceGroupBodyKindValues() []ReplaceGroupBodyKind {
+	return []ReplaceGroupBodyKind{
+		ReplaceGroupBodyKindGroup,
+		ReplaceGroupBodyKindTeam,
+	}
 }
 
 // IsExact returns true if the value matches a known enum value, false otherwise.

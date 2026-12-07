@@ -138,6 +138,20 @@ func (e LimitBy) ToPointer() *LimitBy {
 	return &e
 }
 
+// LimitByValues returns every known LimitBy value in schema order.
+func LimitByValues() []LimitBy {
+	return []LimitBy{
+		LimitByConsumer,
+		LimitByConsumerGroup,
+		LimitByCredential,
+		LimitByHeader,
+		LimitByIP,
+		LimitByPath,
+		LimitByPrincipal,
+		LimitByService,
+	}
+}
+
 // IsExact returns true if the value matches a known enum value, false otherwise.
 func (e *LimitBy) IsExact() bool {
 	if e != nil {
@@ -160,6 +174,15 @@ const (
 
 func (e Policy) ToPointer() *Policy {
 	return &e
+}
+
+// PolicyValues returns every known Policy value in schema order.
+func PolicyValues() []Policy {
+	return []Policy{
+		PolicyCluster,
+		PolicyLocal,
+		PolicyRedis,
+	}
 }
 
 // IsExact returns true if the value matches a known enum value, false otherwise.
@@ -187,6 +210,16 @@ func (e RateLimitingPluginAuthProvider) ToPointer() *RateLimitingPluginAuthProvi
 	return &e
 }
 
+// RateLimitingPluginAuthProviderValues returns every known RateLimitingPluginAuthProvider value in schema order.
+func RateLimitingPluginAuthProviderValues() []RateLimitingPluginAuthProvider {
+	return []RateLimitingPluginAuthProvider{
+		RateLimitingPluginAuthProviderAws,
+		RateLimitingPluginAuthProviderAzure,
+		RateLimitingPluginAuthProviderGcp,
+		RateLimitingPluginAuthProviderOauth,
+	}
+}
+
 // IsExact returns true if the value matches a known enum value, false otherwise.
 func (e *RateLimitingPluginAuthProvider) IsExact() bool {
 	if e != nil {
@@ -209,6 +242,15 @@ const (
 
 func (e RateLimitingPluginAuthMethod) ToPointer() *RateLimitingPluginAuthMethod {
 	return &e
+}
+
+// RateLimitingPluginAuthMethodValues returns every known RateLimitingPluginAuthMethod value in schema order.
+func RateLimitingPluginAuthMethodValues() []RateLimitingPluginAuthMethod {
+	return []RateLimitingPluginAuthMethod{
+		RateLimitingPluginAuthMethodClientSecretBasic,
+		RateLimitingPluginAuthMethodClientSecretJwt,
+		RateLimitingPluginAuthMethodClientSecretPost,
+	}
 }
 
 // IsExact returns true if the value matches a known enum value, false otherwise.
@@ -234,6 +276,14 @@ func (e RateLimitingPluginClientSecretJwtAlg) ToPointer() *RateLimitingPluginCli
 	return &e
 }
 
+// RateLimitingPluginClientSecretJwtAlgValues returns every known RateLimitingPluginClientSecretJwtAlg value in schema order.
+func RateLimitingPluginClientSecretJwtAlgValues() []RateLimitingPluginClientSecretJwtAlg {
+	return []RateLimitingPluginClientSecretJwtAlg{
+		RateLimitingPluginClientSecretJwtAlgHs256,
+		RateLimitingPluginClientSecretJwtAlgHs512,
+	}
+}
+
 // IsExact returns true if the value matches a known enum value, false otherwise.
 func (e *RateLimitingPluginClientSecretJwtAlg) IsExact() bool {
 	if e != nil {
@@ -255,6 +305,14 @@ const (
 
 func (e RateLimitingPluginGrantType) ToPointer() *RateLimitingPluginGrantType {
 	return &e
+}
+
+// RateLimitingPluginGrantTypeValues returns every known RateLimitingPluginGrantType value in schema order.
+func RateLimitingPluginGrantTypeValues() []RateLimitingPluginGrantType {
+	return []RateLimitingPluginGrantType{
+		RateLimitingPluginGrantTypeClientCredentials,
+		RateLimitingPluginGrantTypePassword,
+	}
 }
 
 // IsExact returns true if the value matches a known enum value, false otherwise.
@@ -962,6 +1020,16 @@ const (
 
 func (e RateLimitingPluginProtocols) ToPointer() *RateLimitingPluginProtocols {
 	return &e
+}
+
+// RateLimitingPluginProtocolsValues returns every known RateLimitingPluginProtocols value in schema order.
+func RateLimitingPluginProtocolsValues() []RateLimitingPluginProtocols {
+	return []RateLimitingPluginProtocols{
+		RateLimitingPluginProtocolsGrpc,
+		RateLimitingPluginProtocolsGrpcs,
+		RateLimitingPluginProtocolsHTTP,
+		RateLimitingPluginProtocolsHTTPS,
+	}
 }
 
 // IsExact returns true if the value matches a known enum value, false otherwise.

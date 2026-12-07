@@ -204,6 +204,22 @@ func (e FileLogPluginProtocols) ToPointer() *FileLogPluginProtocols {
 	return &e
 }
 
+// FileLogPluginProtocolsValues returns every known FileLogPluginProtocols value in schema order.
+func FileLogPluginProtocolsValues() []FileLogPluginProtocols {
+	return []FileLogPluginProtocols{
+		FileLogPluginProtocolsGrpc,
+		FileLogPluginProtocolsGrpcs,
+		FileLogPluginProtocolsHTTP,
+		FileLogPluginProtocolsHTTPS,
+		FileLogPluginProtocolsTCP,
+		FileLogPluginProtocolsTLS,
+		FileLogPluginProtocolsTLSPassthrough,
+		FileLogPluginProtocolsUDP,
+		FileLogPluginProtocolsWs,
+		FileLogPluginProtocolsWss,
+	}
+}
+
 // IsExact returns true if the value matches a known enum value, false otherwise.
 func (e *FileLogPluginProtocols) IsExact() bool {
 	if e != nil {

@@ -18,6 +18,14 @@ func (e AIGatewayModelVectorDBConfigRedisDistanceMetric) ToPointer() *AIGatewayM
 	return &e
 }
 
+// AIGatewayModelVectorDBConfigRedisDistanceMetricValues returns every known AIGatewayModelVectorDBConfigRedisDistanceMetric value in schema order.
+func AIGatewayModelVectorDBConfigRedisDistanceMetricValues() []AIGatewayModelVectorDBConfigRedisDistanceMetric {
+	return []AIGatewayModelVectorDBConfigRedisDistanceMetric{
+		AIGatewayModelVectorDBConfigRedisDistanceMetricCosine,
+		AIGatewayModelVectorDBConfigRedisDistanceMetricEuclidean,
+	}
+}
+
 // IsExact returns true if the value matches a known enum value, false otherwise.
 func (e *AIGatewayModelVectorDBConfigRedisDistanceMetric) IsExact() bool {
 	if e != nil {
@@ -170,6 +178,15 @@ const (
 
 func (e AIGatewayModelVectorDBConfigRedisRole) ToPointer() *AIGatewayModelVectorDBConfigRedisRole {
 	return &e
+}
+
+// AIGatewayModelVectorDBConfigRedisRoleValues returns every known AIGatewayModelVectorDBConfigRedisRole value in schema order.
+func AIGatewayModelVectorDBConfigRedisRoleValues() []AIGatewayModelVectorDBConfigRedisRole {
+	return []AIGatewayModelVectorDBConfigRedisRole{
+		AIGatewayModelVectorDBConfigRedisRoleAny,
+		AIGatewayModelVectorDBConfigRedisRoleMaster,
+		AIGatewayModelVectorDBConfigRedisRoleSlave,
+	}
 }
 
 // IsExact returns true if the value matches a known enum value, false otherwise.

@@ -133,6 +133,15 @@ func (e ResponseRatelimitingPluginLimitBy) ToPointer() *ResponseRatelimitingPlug
 	return &e
 }
 
+// ResponseRatelimitingPluginLimitByValues returns every known ResponseRatelimitingPluginLimitBy value in schema order.
+func ResponseRatelimitingPluginLimitByValues() []ResponseRatelimitingPluginLimitBy {
+	return []ResponseRatelimitingPluginLimitBy{
+		ResponseRatelimitingPluginLimitByConsumer,
+		ResponseRatelimitingPluginLimitByCredential,
+		ResponseRatelimitingPluginLimitByIP,
+	}
+}
+
 // IsExact returns true if the value matches a known enum value, false otherwise.
 func (e *ResponseRatelimitingPluginLimitBy) IsExact() bool {
 	if e != nil {
@@ -219,6 +228,15 @@ func (e ResponseRatelimitingPluginPolicy) ToPointer() *ResponseRatelimitingPlugi
 	return &e
 }
 
+// ResponseRatelimitingPluginPolicyValues returns every known ResponseRatelimitingPluginPolicy value in schema order.
+func ResponseRatelimitingPluginPolicyValues() []ResponseRatelimitingPluginPolicy {
+	return []ResponseRatelimitingPluginPolicy{
+		ResponseRatelimitingPluginPolicyCluster,
+		ResponseRatelimitingPluginPolicyLocal,
+		ResponseRatelimitingPluginPolicyRedis,
+	}
+}
+
 // IsExact returns true if the value matches a known enum value, false otherwise.
 func (e *ResponseRatelimitingPluginPolicy) IsExact() bool {
 	if e != nil {
@@ -242,6 +260,16 @@ const (
 
 func (e ResponseRatelimitingPluginAuthProvider) ToPointer() *ResponseRatelimitingPluginAuthProvider {
 	return &e
+}
+
+// ResponseRatelimitingPluginAuthProviderValues returns every known ResponseRatelimitingPluginAuthProvider value in schema order.
+func ResponseRatelimitingPluginAuthProviderValues() []ResponseRatelimitingPluginAuthProvider {
+	return []ResponseRatelimitingPluginAuthProvider{
+		ResponseRatelimitingPluginAuthProviderAws,
+		ResponseRatelimitingPluginAuthProviderAzure,
+		ResponseRatelimitingPluginAuthProviderGcp,
+		ResponseRatelimitingPluginAuthProviderOauth,
+	}
 }
 
 // IsExact returns true if the value matches a known enum value, false otherwise.
@@ -268,6 +296,15 @@ func (e ResponseRatelimitingPluginAuthMethod) ToPointer() *ResponseRatelimitingP
 	return &e
 }
 
+// ResponseRatelimitingPluginAuthMethodValues returns every known ResponseRatelimitingPluginAuthMethod value in schema order.
+func ResponseRatelimitingPluginAuthMethodValues() []ResponseRatelimitingPluginAuthMethod {
+	return []ResponseRatelimitingPluginAuthMethod{
+		ResponseRatelimitingPluginAuthMethodClientSecretBasic,
+		ResponseRatelimitingPluginAuthMethodClientSecretJwt,
+		ResponseRatelimitingPluginAuthMethodClientSecretPost,
+	}
+}
+
 // IsExact returns true if the value matches a known enum value, false otherwise.
 func (e *ResponseRatelimitingPluginAuthMethod) IsExact() bool {
 	if e != nil {
@@ -291,6 +328,14 @@ func (e ResponseRatelimitingPluginClientSecretJwtAlg) ToPointer() *ResponseRatel
 	return &e
 }
 
+// ResponseRatelimitingPluginClientSecretJwtAlgValues returns every known ResponseRatelimitingPluginClientSecretJwtAlg value in schema order.
+func ResponseRatelimitingPluginClientSecretJwtAlgValues() []ResponseRatelimitingPluginClientSecretJwtAlg {
+	return []ResponseRatelimitingPluginClientSecretJwtAlg{
+		ResponseRatelimitingPluginClientSecretJwtAlgHs256,
+		ResponseRatelimitingPluginClientSecretJwtAlgHs512,
+	}
+}
+
 // IsExact returns true if the value matches a known enum value, false otherwise.
 func (e *ResponseRatelimitingPluginClientSecretJwtAlg) IsExact() bool {
 	if e != nil {
@@ -312,6 +357,14 @@ const (
 
 func (e ResponseRatelimitingPluginGrantType) ToPointer() *ResponseRatelimitingPluginGrantType {
 	return &e
+}
+
+// ResponseRatelimitingPluginGrantTypeValues returns every known ResponseRatelimitingPluginGrantType value in schema order.
+func ResponseRatelimitingPluginGrantTypeValues() []ResponseRatelimitingPluginGrantType {
+	return []ResponseRatelimitingPluginGrantType{
+		ResponseRatelimitingPluginGrantTypeClientCredentials,
+		ResponseRatelimitingPluginGrantTypePassword,
+	}
 }
 
 // IsExact returns true if the value matches a known enum value, false otherwise.
@@ -845,6 +898,16 @@ const (
 
 func (e ResponseRatelimitingPluginProtocols) ToPointer() *ResponseRatelimitingPluginProtocols {
 	return &e
+}
+
+// ResponseRatelimitingPluginProtocolsValues returns every known ResponseRatelimitingPluginProtocols value in schema order.
+func ResponseRatelimitingPluginProtocolsValues() []ResponseRatelimitingPluginProtocols {
+	return []ResponseRatelimitingPluginProtocols{
+		ResponseRatelimitingPluginProtocolsGrpc,
+		ResponseRatelimitingPluginProtocolsGrpcs,
+		ResponseRatelimitingPluginProtocolsHTTP,
+		ResponseRatelimitingPluginProtocolsHTTPS,
+	}
 }
 
 // IsExact returns true if the value matches a known enum value, false otherwise.

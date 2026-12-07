@@ -96,6 +96,14 @@ func (e AICostLimitBudgetPosture) ToPointer() *AICostLimitBudgetPosture {
 	return &e
 }
 
+// AICostLimitBudgetPostureValues returns every known AICostLimitBudgetPosture value in schema order.
+func AICostLimitBudgetPostureValues() []AICostLimitBudgetPosture {
+	return []AICostLimitBudgetPosture{
+		AICostLimitBudgetPostureAdvisory,
+		AICostLimitBudgetPostureEnforce,
+	}
+}
+
 // IsExact returns true if the value matches a known enum value, false otherwise.
 func (e *AICostLimitBudgetPosture) IsExact() bool {
 	if e != nil {

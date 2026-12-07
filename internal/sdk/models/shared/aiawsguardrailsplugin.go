@@ -133,6 +133,15 @@ func (e GuardingMode) ToPointer() *GuardingMode {
 	return &e
 }
 
+// GuardingModeValues returns every known GuardingMode value in schema order.
+func GuardingModeValues() []GuardingMode {
+	return []GuardingMode{
+		GuardingModeBoth,
+		GuardingModeInput,
+		GuardingModeOutput,
+	}
+}
+
 // IsExact returns true if the value matches a known enum value, false otherwise.
 func (e *GuardingMode) IsExact() bool {
 	if e != nil {
@@ -155,6 +164,15 @@ const (
 
 func (e TextSource) ToPointer() *TextSource {
 	return &e
+}
+
+// TextSourceValues returns every known TextSource value in schema order.
+func TextSourceValues() []TextSource {
+	return []TextSource{
+		TextSourceConcatenateAllContent,
+		TextSourceConcatenateUserContent,
+		TextSourceLastMessage,
+	}
 }
 
 // IsExact returns true if the value matches a known enum value, false otherwise.
@@ -383,6 +401,16 @@ const (
 
 func (e AiAwsGuardrailsPluginProtocols) ToPointer() *AiAwsGuardrailsPluginProtocols {
 	return &e
+}
+
+// AiAwsGuardrailsPluginProtocolsValues returns every known AiAwsGuardrailsPluginProtocols value in schema order.
+func AiAwsGuardrailsPluginProtocolsValues() []AiAwsGuardrailsPluginProtocols {
+	return []AiAwsGuardrailsPluginProtocols{
+		AiAwsGuardrailsPluginProtocolsGrpc,
+		AiAwsGuardrailsPluginProtocolsGrpcs,
+		AiAwsGuardrailsPluginProtocolsHTTP,
+		AiAwsGuardrailsPluginProtocolsHTTPS,
+	}
 }
 
 // IsExact returns true if the value matches a known enum value, false otherwise.

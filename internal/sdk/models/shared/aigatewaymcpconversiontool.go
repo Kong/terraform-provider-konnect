@@ -21,6 +21,17 @@ func (e Method) ToPointer() *Method {
 	return &e
 }
 
+// MethodValues returns every known Method value in schema order.
+func MethodValues() []Method {
+	return []Method{
+		MethodDelete,
+		MethodGet,
+		MethodPatch,
+		MethodPost,
+		MethodPut,
+	}
+}
+
 // IsExact returns true if the value matches a known enum value, false otherwise.
 func (e *Method) IsExact() bool {
 	if e != nil {
@@ -42,6 +53,14 @@ const (
 
 func (e Scheme) ToPointer() *Scheme {
 	return &e
+}
+
+// SchemeValues returns every known Scheme value in schema order.
+func SchemeValues() []Scheme {
+	return []Scheme{
+		SchemeHTTP,
+		SchemeHTTPS,
+	}
 }
 
 // IsExact returns true if the value matches a known enum value, false otherwise.

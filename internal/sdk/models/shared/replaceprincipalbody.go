@@ -20,6 +20,15 @@ func (e ReplacePrincipalBodyKind) ToPointer() *ReplacePrincipalBodyKind {
 	return &e
 }
 
+// ReplacePrincipalBodyKindValues returns every known ReplacePrincipalBodyKind value in schema order.
+func ReplacePrincipalBodyKindValues() []ReplacePrincipalBodyKind {
+	return []ReplacePrincipalBodyKind{
+		ReplacePrincipalBodyKindPrincipal,
+		ReplacePrincipalBodyKindUser,
+		ReplacePrincipalBodyKindAgent,
+	}
+}
+
 // IsExact returns true if the value matches a known enum value, false otherwise.
 func (e *ReplacePrincipalBodyKind) IsExact() bool {
 	if e != nil {

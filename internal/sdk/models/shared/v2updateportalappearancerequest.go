@@ -21,6 +21,15 @@ func (e V2UpdatePortalAppearanceRequestThemeName) ToPointer() *V2UpdatePortalApp
 	return &e
 }
 
+// V2UpdatePortalAppearanceRequestThemeNameValues returns every known V2UpdatePortalAppearanceRequestThemeName value in schema order.
+func V2UpdatePortalAppearanceRequestThemeNameValues() []V2UpdatePortalAppearanceRequestThemeName {
+	return []V2UpdatePortalAppearanceRequestThemeName{
+		V2UpdatePortalAppearanceRequestThemeNameMintRocket,
+		V2UpdatePortalAppearanceRequestThemeNameDarkMode,
+		V2UpdatePortalAppearanceRequestThemeNameCustom,
+	}
+}
+
 // IsExact returns true if the value matches a known enum value, false otherwise.
 func (e *V2UpdatePortalAppearanceRequestThemeName) IsExact() bool {
 	if e != nil {

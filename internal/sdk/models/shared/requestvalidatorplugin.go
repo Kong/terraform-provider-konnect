@@ -132,6 +132,14 @@ func (e RequestValidatorPluginEnforcementMode) ToPointer() *RequestValidatorPlug
 	return &e
 }
 
+// RequestValidatorPluginEnforcementModeValues returns every known RequestValidatorPluginEnforcementMode value in schema order.
+func RequestValidatorPluginEnforcementModeValues() []RequestValidatorPluginEnforcementMode {
+	return []RequestValidatorPluginEnforcementMode{
+		RequestValidatorPluginEnforcementModeBlock,
+		RequestValidatorPluginEnforcementModeLogOnly,
+	}
+}
+
 // IsExact returns true if the value matches a known enum value, false otherwise.
 func (e *RequestValidatorPluginEnforcementMode) IsExact() bool {
 	if e != nil {
@@ -154,6 +162,15 @@ const (
 
 func (e RequestValidatorPluginIn) ToPointer() *RequestValidatorPluginIn {
 	return &e
+}
+
+// RequestValidatorPluginInValues returns every known RequestValidatorPluginIn value in schema order.
+func RequestValidatorPluginInValues() []RequestValidatorPluginIn {
+	return []RequestValidatorPluginIn{
+		RequestValidatorPluginInHeader,
+		RequestValidatorPluginInPath,
+		RequestValidatorPluginInQuery,
+	}
 }
 
 // IsExact returns true if the value matches a known enum value, false otherwise.
@@ -182,6 +199,19 @@ const (
 
 func (e Style) ToPointer() *Style {
 	return &e
+}
+
+// StyleValues returns every known Style value in schema order.
+func StyleValues() []Style {
+	return []Style{
+		StyleDeepObject,
+		StyleForm,
+		StyleLabel,
+		StyleMatrix,
+		StylePipeDelimited,
+		StyleSimple,
+		StyleSpaceDelimited,
+	}
 }
 
 // IsExact returns true if the value matches a known enum value, false otherwise.
@@ -277,6 +307,18 @@ const (
 
 func (e RequestValidatorPluginVersion) ToPointer() *RequestValidatorPluginVersion {
 	return &e
+}
+
+// RequestValidatorPluginVersionValues returns every known RequestValidatorPluginVersion value in schema order.
+func RequestValidatorPluginVersionValues() []RequestValidatorPluginVersion {
+	return []RequestValidatorPluginVersion{
+		RequestValidatorPluginVersionDraft201909,
+		RequestValidatorPluginVersionDraft202012,
+		RequestValidatorPluginVersionDraft4,
+		RequestValidatorPluginVersionDraft6,
+		RequestValidatorPluginVersionDraft7,
+		RequestValidatorPluginVersionKong,
+	}
 }
 
 // IsExact returns true if the value matches a known enum value, false otherwise.
@@ -410,6 +452,16 @@ const (
 
 func (e RequestValidatorPluginProtocols) ToPointer() *RequestValidatorPluginProtocols {
 	return &e
+}
+
+// RequestValidatorPluginProtocolsValues returns every known RequestValidatorPluginProtocols value in schema order.
+func RequestValidatorPluginProtocolsValues() []RequestValidatorPluginProtocols {
+	return []RequestValidatorPluginProtocols{
+		RequestValidatorPluginProtocolsGrpc,
+		RequestValidatorPluginProtocolsGrpcs,
+		RequestValidatorPluginProtocolsHTTP,
+		RequestValidatorPluginProtocolsHTTPS,
+	}
 }
 
 // IsExact returns true if the value matches a known enum value, false otherwise.

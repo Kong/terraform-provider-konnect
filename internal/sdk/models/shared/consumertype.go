@@ -16,6 +16,16 @@ func (e ConsumerType) ToPointer() *ConsumerType {
 	return &e
 }
 
+// ConsumerTypeValues returns every known ConsumerType value in schema order.
+func ConsumerTypeValues() []ConsumerType {
+	return []ConsumerType{
+		ConsumerTypeProxy,
+		ConsumerTypeDeveloper,
+		ConsumerTypeAdmin,
+		ConsumerTypeApplication,
+	}
+}
+
 // IsExact returns true if the value matches a known enum value, false otherwise.
 func (e *ConsumerType) IsExact() bool {
 	if e != nil {

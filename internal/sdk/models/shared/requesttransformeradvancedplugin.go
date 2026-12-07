@@ -132,6 +132,15 @@ func (e JSONTypes) ToPointer() *JSONTypes {
 	return &e
 }
 
+// JSONTypesValues returns every known JSONTypes value in schema order.
+func JSONTypesValues() []JSONTypes {
+	return []JSONTypes{
+		JSONTypesBoolean,
+		JSONTypesNumber,
+		JSONTypesString,
+	}
+}
+
 // IsExact returns true if the value matches a known enum value, false otherwise.
 func (e *JSONTypes) IsExact() bool {
 	if e != nil {
@@ -221,6 +230,15 @@ const (
 
 func (e RequestTransformerAdvancedPluginJSONTypes) ToPointer() *RequestTransformerAdvancedPluginJSONTypes {
 	return &e
+}
+
+// RequestTransformerAdvancedPluginJSONTypesValues returns every known RequestTransformerAdvancedPluginJSONTypes value in schema order.
+func RequestTransformerAdvancedPluginJSONTypesValues() []RequestTransformerAdvancedPluginJSONTypes {
+	return []RequestTransformerAdvancedPluginJSONTypes{
+		RequestTransformerAdvancedPluginJSONTypesBoolean,
+		RequestTransformerAdvancedPluginJSONTypesNumber,
+		RequestTransformerAdvancedPluginJSONTypesString,
+	}
 }
 
 // IsExact returns true if the value matches a known enum value, false otherwise.
@@ -366,6 +384,15 @@ const (
 
 func (e RequestTransformerAdvancedPluginConfigJSONTypes) ToPointer() *RequestTransformerAdvancedPluginConfigJSONTypes {
 	return &e
+}
+
+// RequestTransformerAdvancedPluginConfigJSONTypesValues returns every known RequestTransformerAdvancedPluginConfigJSONTypes value in schema order.
+func RequestTransformerAdvancedPluginConfigJSONTypesValues() []RequestTransformerAdvancedPluginConfigJSONTypes {
+	return []RequestTransformerAdvancedPluginConfigJSONTypes{
+		RequestTransformerAdvancedPluginConfigJSONTypesBoolean,
+		RequestTransformerAdvancedPluginConfigJSONTypesNumber,
+		RequestTransformerAdvancedPluginConfigJSONTypesString,
+	}
 }
 
 // IsExact returns true if the value matches a known enum value, false otherwise.
@@ -579,6 +606,16 @@ const (
 
 func (e RequestTransformerAdvancedPluginProtocols) ToPointer() *RequestTransformerAdvancedPluginProtocols {
 	return &e
+}
+
+// RequestTransformerAdvancedPluginProtocolsValues returns every known RequestTransformerAdvancedPluginProtocols value in schema order.
+func RequestTransformerAdvancedPluginProtocolsValues() []RequestTransformerAdvancedPluginProtocols {
+	return []RequestTransformerAdvancedPluginProtocols{
+		RequestTransformerAdvancedPluginProtocolsGrpc,
+		RequestTransformerAdvancedPluginProtocolsGrpcs,
+		RequestTransformerAdvancedPluginProtocolsHTTP,
+		RequestTransformerAdvancedPluginProtocolsHTTPS,
+	}
 }
 
 // IsExact returns true if the value matches a known enum value, false otherwise.

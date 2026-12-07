@@ -143,6 +143,18 @@ func (e Hash) ToPointer() *Hash {
 	return &e
 }
 
+// HashValues returns every known Hash value in schema order.
+func HashValues() []Hash {
+	return []Hash{
+		HashAllow,
+		HashConsumer,
+		HashDeny,
+		HashHeader,
+		HashIP,
+		HashNone,
+	}
+}
+
 // IsExact returns true if the value matches a known enum value, false otherwise.
 func (e *Hash) IsExact() bool {
 	if e != nil {
@@ -294,6 +306,16 @@ const (
 
 func (e CanaryPluginProtocols) ToPointer() *CanaryPluginProtocols {
 	return &e
+}
+
+// CanaryPluginProtocolsValues returns every known CanaryPluginProtocols value in schema order.
+func CanaryPluginProtocolsValues() []CanaryPluginProtocols {
+	return []CanaryPluginProtocols{
+		CanaryPluginProtocolsGrpc,
+		CanaryPluginProtocolsGrpcs,
+		CanaryPluginProtocolsHTTP,
+		CanaryPluginProtocolsHTTPS,
+	}
 }
 
 // IsExact returns true if the value matches a known enum value, false otherwise.

@@ -17,6 +17,13 @@ const (
 func (e CredentialType) ToPointer() *CredentialType {
 	return &e
 }
+
+// CredentialTypeValues returns every known CredentialType value in schema order.
+func CredentialTypeValues() []CredentialType {
+	return []CredentialType{
+		CredentialTypeKeyAuth,
+	}
+}
 func (e *CredentialType) UnmarshalJSON(data []byte) error {
 	var v string
 	if err := json.Unmarshal(data, &v); err != nil {
@@ -41,6 +48,15 @@ const (
 
 func (e AuthStrategyKeyAuthUnit) ToPointer() *AuthStrategyKeyAuthUnit {
 	return &e
+}
+
+// AuthStrategyKeyAuthUnitValues returns every known AuthStrategyKeyAuthUnit value in schema order.
+func AuthStrategyKeyAuthUnitValues() []AuthStrategyKeyAuthUnit {
+	return []AuthStrategyKeyAuthUnit{
+		AuthStrategyKeyAuthUnitDays,
+		AuthStrategyKeyAuthUnitWeeks,
+		AuthStrategyKeyAuthUnitYears,
+	}
 }
 
 // IsExact returns true if the value matches a known enum value, false otherwise.

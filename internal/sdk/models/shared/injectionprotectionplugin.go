@@ -164,6 +164,14 @@ func (e EnforcementMode) ToPointer() *EnforcementMode {
 	return &e
 }
 
+// EnforcementModeValues returns every known EnforcementMode value in schema order.
+func EnforcementModeValues() []EnforcementMode {
+	return []EnforcementMode{
+		EnforcementModeBlock,
+		EnforcementModeLogOnly,
+	}
+}
+
 // IsExact returns true if the value matches a known enum value, false otherwise.
 func (e *EnforcementMode) IsExact() bool {
 	if e != nil {
@@ -191,6 +199,19 @@ func (e InjectionTypes) ToPointer() *InjectionTypes {
 	return &e
 }
 
+// InjectionTypesValues returns every known InjectionTypes value in schema order.
+func InjectionTypesValues() []InjectionTypes {
+	return []InjectionTypes{
+		InjectionTypesJavaException,
+		InjectionTypesJs,
+		InjectionTypesSQL,
+		InjectionTypesSQLLowSensitivity,
+		InjectionTypesSsi,
+		InjectionTypesXpathAbbreviated,
+		InjectionTypesXpathExtended,
+	}
+}
+
 // IsExact returns true if the value matches a known enum value, false otherwise.
 func (e *InjectionTypes) IsExact() bool {
 	if e != nil {
@@ -214,6 +235,17 @@ const (
 
 func (e Locations) ToPointer() *Locations {
 	return &e
+}
+
+// LocationsValues returns every known Locations value in schema order.
+func LocationsValues() []Locations {
+	return []Locations{
+		LocationsBody,
+		LocationsHeaders,
+		LocationsPath,
+		LocationsPathAndQuery,
+		LocationsQuery,
+	}
 }
 
 // IsExact returns true if the value matches a known enum value, false otherwise.
@@ -306,6 +338,16 @@ const (
 
 func (e InjectionProtectionPluginProtocols) ToPointer() *InjectionProtectionPluginProtocols {
 	return &e
+}
+
+// InjectionProtectionPluginProtocolsValues returns every known InjectionProtectionPluginProtocols value in schema order.
+func InjectionProtectionPluginProtocolsValues() []InjectionProtectionPluginProtocols {
+	return []InjectionProtectionPluginProtocols{
+		InjectionProtectionPluginProtocolsGrpc,
+		InjectionProtectionPluginProtocolsGrpcs,
+		InjectionProtectionPluginProtocolsHTTP,
+		InjectionProtectionPluginProtocolsHTTPS,
+	}
 }
 
 // IsExact returns true if the value matches a known enum value, false otherwise.

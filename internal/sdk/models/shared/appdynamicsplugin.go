@@ -156,6 +156,16 @@ func (e AppDynamicsPluginProtocols) ToPointer() *AppDynamicsPluginProtocols {
 	return &e
 }
 
+// AppDynamicsPluginProtocolsValues returns every known AppDynamicsPluginProtocols value in schema order.
+func AppDynamicsPluginProtocolsValues() []AppDynamicsPluginProtocols {
+	return []AppDynamicsPluginProtocols{
+		AppDynamicsPluginProtocolsGrpc,
+		AppDynamicsPluginProtocolsGrpcs,
+		AppDynamicsPluginProtocolsHTTP,
+		AppDynamicsPluginProtocolsHTTPS,
+	}
+}
+
 // IsExact returns true if the value matches a known enum value, false otherwise.
 func (e *AppDynamicsPluginProtocols) IsExact() bool {
 	if e != nil {
