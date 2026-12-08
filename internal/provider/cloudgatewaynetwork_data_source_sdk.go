@@ -46,6 +46,12 @@ func (r *CloudGatewayNetworkDataSourceModel) RefreshFromSharedNetwork(ctx contex
 	r.Default = types.BoolValue(resp.Default)
 	r.EntityVersion = types.Int64Value(resp.EntityVersion)
 	r.ID = types.StringValue(resp.ID)
+	if len(resp.ManagedBy) > 0 {
+		r.ManagedBy = make(map[string]types.String, len(resp.ManagedBy))
+		for key, value := range resp.ManagedBy {
+			r.ManagedBy[key] = types.StringValue(value)
+		}
+	}
 	r.Name = types.StringValue(resp.Name)
 	r.ProviderMetadata = &tfTypes.NetworkProviderMetadata{}
 	r.ProviderMetadata.SubnetIds = make([]types.String, 0, len(resp.ProviderMetadata.SubnetIds))
@@ -117,9 +123,37 @@ func (r *CloudGatewayNetworkDataSourceModel) ToOperationsListNetworksRequest(ctx
 				Oeq: oeq1,
 			}
 		}
+		managedBy := make(map[string]shared.LegacyStringFieldFilterWithExists)
+		for managedByKey := range r.Filter.ManagedBy {
+			eq1 := new(string)
+			if !r.Filter.ManagedBy[managedByKey].Eq.IsUnknown() && !r.Filter.ManagedBy[managedByKey].Eq.IsNull() {
+				*eq1 = r.Filter.ManagedBy[managedByKey].Eq.ValueString()
+			} else {
+				eq1 = nil
+			}
+			contains1 := new(string)
+			if !r.Filter.ManagedBy[managedByKey].Contains.IsUnknown() && !r.Filter.ManagedBy[managedByKey].Contains.IsNull() {
+				*contains1 = r.Filter.ManagedBy[managedByKey].Contains.ValueString()
+			} else {
+				contains1 = nil
+			}
+			exists := new(bool)
+			if !r.Filter.ManagedBy[managedByKey].Exists.IsUnknown() && !r.Filter.ManagedBy[managedByKey].Exists.IsNull() {
+				*exists = r.Filter.ManagedBy[managedByKey].Exists.ValueBool()
+			} else {
+				exists = nil
+			}
+			managedByInst := shared.LegacyStringFieldFilterWithExists{
+				Eq:       eq1,
+				Contains: contains1,
+				Exists:   exists,
+			}
+			managedBy[managedByKey] = managedByInst
+		}
 		filter = &shared.NetworksFilterParameters{
-			Name:  name,
-			State: state,
+			Name:      name,
+			State:     state,
+			ManagedBy: managedBy,
 		}
 	}
 	out := operations.ListNetworksRequest{

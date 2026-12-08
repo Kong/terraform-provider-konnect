@@ -16,7 +16,10 @@ SystemAccount Resource
 resource "konnect_system_account" "my_systemaccount" {
   description     = "...my_description..."
   konnect_managed = false
-  name            = "...my_name..."
+  managed_by = {
+    key = "value"
+  }
+  name = "...my_name..."
 }
 ```
 
@@ -31,6 +34,11 @@ resource "konnect_system_account" "my_systemaccount" {
 ### Optional
 
 - `konnect_managed` (Boolean) The system account is managed by Konnect (true/false). Requires replacement if changed.
+- `managed_by` (Map of String) Stores information about what manages this entity, such as the tool or system responsible for its lifecycle (for example, `terraform`).
+
+Keys must be 1–63 characters long, start and end with an alphanumeric character, and may contain dashes (`-`), underscores (`_`), and dots (`.`).
+Values must be 1–127 characters long and must not be empty.
+Keys and values must not contain spaces or control characters.
 
 ### Read-Only
 

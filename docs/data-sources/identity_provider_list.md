@@ -15,6 +15,13 @@ IdentityProviderList DataSource
 ```terraform
 data "konnect_identity_provider_list" "my_identityproviderlist" {
   filter = {
+    managed_by = {
+      key = {
+        contains = "...my_contains..."
+        eq       = "...my_eq..."
+        exists   = false
+      }
+    }
     type = {
       eq = "...my_eq..."
     }
@@ -38,7 +45,21 @@ data "konnect_identity_provider_list" "my_identityproviderlist" {
 
 Optional:
 
+- `managed_by` (Attributes Map) Filters on the resource's `managed_by` field using dot-notation, for example
+`filter[managed_by.tool]=terraform`.
+Supported operators are `eq`, `contains`, and `exists`. Well-known keys are `tool`,
+`service`, `version`, `repository`, and `namespace`. (see [below for nested schema](#nestedatt--filter--managed_by))
 - `type` (Attributes) Filters on the given string field value by exact match. (see [below for nested schema](#nestedatt--filter--type))
+
+<a id="nestedatt--filter--managed_by"></a>
+### Nested Schema for `filter.managed_by`
+
+Optional:
+
+- `contains` (String) The field contains the provided value.
+- `eq` (String) The field exactly matches the provided value.
+- `exists` (Boolean, Deprecated) Filters on whether the given field exists.
+
 
 <a id="nestedatt--filter--type"></a>
 ### Nested Schema for `filter.type`
@@ -60,6 +81,11 @@ Read-Only:
 Only one identity provider can be active at a time, such as SAML or OIDC.
 - `id` (String) Contains a unique identifier used for this resource.
 - `login_path` (String) The path used for initiating login requests with the identity provider.
+- `managed_by` (Map of String) Stores information about what manages this entity, such as the tool or system responsible for its lifecycle (for example, `terraform`).
+
+Keys must be 1–63 characters long, start and end with an alphanumeric character, and may contain dashes (`-`), underscores (`_`), and dots (`.`).
+Values must be 1–127 characters long and must not be empty.
+Keys and values must not contain spaces or control characters.
 - `type` (String) Specifies the type of identity provider.
 - `updated_at` (String) An ISO-8601 timestamp representation of entity update date.
 

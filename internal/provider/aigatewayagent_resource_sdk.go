@@ -133,43 +133,42 @@ func (r *AIGatewayAgentResourceModel) RefreshFromSharedAIGatewayAgent(ctx contex
 				r.Config.Proxy.ProxyScheme = types.StringNull()
 			}
 		}
-		if resp.Config.Route != nil {
-			r.Config.Route = &tfTypes.CreateAIGatewayAgentRequestRoute{}
-			if resp.Config.Route.AIGatewayRouteConfig != nil {
-				r.Config.Route.AIGatewayRouteConfig = &tfTypes.AIGatewayRouteConfig{}
-				if len(resp.Config.Route.AIGatewayRouteConfig.Headers) > 0 {
-					r.Config.Route.AIGatewayRouteConfig.Headers = make(map[string]jsontypes.Normalized, len(resp.Config.Route.AIGatewayRouteConfig.Headers))
-					for key, value := range resp.Config.Route.AIGatewayRouteConfig.Headers {
-						result, _ := json.Marshal(value)
-						r.Config.Route.AIGatewayRouteConfig.Headers[key] = jsontypes.NewNormalizedValue(string(result))
-					}
+		if resp.Config.Route == nil {
+			r.Config.Route = nil
+		} else {
+			r.Config.Route = &tfTypes.AIGatewayRouteConfig{}
+			if len(resp.Config.Route.Headers) > 0 {
+				r.Config.Route.Headers = make(map[string]jsontypes.Normalized, len(resp.Config.Route.Headers))
+				for key, value := range resp.Config.Route.Headers {
+					result, _ := json.Marshal(value)
+					r.Config.Route.Headers[key] = jsontypes.NewNormalizedValue(string(result))
 				}
-				r.Config.Route.AIGatewayRouteConfig.Hosts = make([]types.String, 0, len(resp.Config.Route.AIGatewayRouteConfig.Hosts))
-				for _, v := range resp.Config.Route.AIGatewayRouteConfig.Hosts {
-					r.Config.Route.AIGatewayRouteConfig.Hosts = append(r.Config.Route.AIGatewayRouteConfig.Hosts, types.StringValue(v))
-				}
-				r.Config.Route.AIGatewayRouteConfig.HTTPSRedirectStatusCode = types.Int64PointerValue(resp.Config.Route.AIGatewayRouteConfig.HTTPSRedirectStatusCode)
-				r.Config.Route.AIGatewayRouteConfig.Methods = make([]types.String, 0, len(resp.Config.Route.AIGatewayRouteConfig.Methods))
-				for _, v := range resp.Config.Route.AIGatewayRouteConfig.Methods {
-					r.Config.Route.AIGatewayRouteConfig.Methods = append(r.Config.Route.AIGatewayRouteConfig.Methods, types.StringValue(v))
-				}
-				r.Config.Route.AIGatewayRouteConfig.Paths = make([]types.String, 0, len(resp.Config.Route.AIGatewayRouteConfig.Paths))
-				for _, v := range resp.Config.Route.AIGatewayRouteConfig.Paths {
-					r.Config.Route.AIGatewayRouteConfig.Paths = append(r.Config.Route.AIGatewayRouteConfig.Paths, types.StringValue(v))
-				}
-				r.Config.Route.AIGatewayRouteConfig.PreserveHost = types.BoolPointerValue(resp.Config.Route.AIGatewayRouteConfig.PreserveHost)
-				r.Config.Route.AIGatewayRouteConfig.Protocols = make([]types.String, 0, len(resp.Config.Route.AIGatewayRouteConfig.Protocols))
-				for _, v := range resp.Config.Route.AIGatewayRouteConfig.Protocols {
-					r.Config.Route.AIGatewayRouteConfig.Protocols = append(r.Config.Route.AIGatewayRouteConfig.Protocols, types.StringValue(v))
-				}
-				r.Config.Route.AIGatewayRouteConfig.RegexPriority = types.Int64PointerValue(resp.Config.Route.AIGatewayRouteConfig.RegexPriority)
-				r.Config.Route.AIGatewayRouteConfig.RequestBuffering = types.BoolPointerValue(resp.Config.Route.AIGatewayRouteConfig.RequestBuffering)
-				r.Config.Route.AIGatewayRouteConfig.ResponseBuffering = types.BoolPointerValue(resp.Config.Route.AIGatewayRouteConfig.ResponseBuffering)
-				r.Config.Route.AIGatewayRouteConfig.StripPath = types.BoolPointerValue(resp.Config.Route.AIGatewayRouteConfig.StripPath)
-				r.Config.Route.AIGatewayRouteConfig.Tags = make([]types.String, 0, len(resp.Config.Route.AIGatewayRouteConfig.Tags))
-				for _, v := range resp.Config.Route.AIGatewayRouteConfig.Tags {
-					r.Config.Route.AIGatewayRouteConfig.Tags = append(r.Config.Route.AIGatewayRouteConfig.Tags, types.StringValue(v))
-				}
+			}
+			r.Config.Route.Hosts = make([]types.String, 0, len(resp.Config.Route.Hosts))
+			for _, v := range resp.Config.Route.Hosts {
+				r.Config.Route.Hosts = append(r.Config.Route.Hosts, types.StringValue(v))
+			}
+			r.Config.Route.HTTPSRedirectStatusCode = types.Int64PointerValue(resp.Config.Route.HTTPSRedirectStatusCode)
+			r.Config.Route.Methods = make([]types.String, 0, len(resp.Config.Route.Methods))
+			for _, v := range resp.Config.Route.Methods {
+				r.Config.Route.Methods = append(r.Config.Route.Methods, types.StringValue(v))
+			}
+			r.Config.Route.Paths = make([]types.String, 0, len(resp.Config.Route.Paths))
+			for _, v := range resp.Config.Route.Paths {
+				r.Config.Route.Paths = append(r.Config.Route.Paths, types.StringValue(v))
+			}
+			r.Config.Route.PreserveHost = types.BoolPointerValue(resp.Config.Route.PreserveHost)
+			r.Config.Route.Protocols = make([]types.String, 0, len(resp.Config.Route.Protocols))
+			for _, v := range resp.Config.Route.Protocols {
+				r.Config.Route.Protocols = append(r.Config.Route.Protocols, types.StringValue(v))
+			}
+			r.Config.Route.RegexPriority = types.Int64PointerValue(resp.Config.Route.RegexPriority)
+			r.Config.Route.RequestBuffering = types.BoolPointerValue(resp.Config.Route.RequestBuffering)
+			r.Config.Route.ResponseBuffering = types.BoolPointerValue(resp.Config.Route.ResponseBuffering)
+			r.Config.Route.StripPath = types.BoolPointerValue(resp.Config.Route.StripPath)
+			r.Config.Route.Tags = make([]types.String, 0, len(resp.Config.Route.Tags))
+			for _, v := range resp.Config.Route.Tags {
+				r.Config.Route.Tags = append(r.Config.Route.Tags, types.StringValue(v))
 			}
 		}
 		if resp.Config.Targets != nil {
@@ -518,91 +517,83 @@ func (r *AIGatewayAgentResourceModel) ToSharedCreateAIGatewayAgentRequest(ctx co
 			Auth: auth,
 		}
 	}
-	var route *shared.CreateAIGatewayAgentRequestRoute
+	var route *shared.AIGatewayRouteConfig
 	if r.Config.Route != nil {
-		var aiGatewayRouteConfig *shared.AIGatewayRouteConfig
-		if r.Config.Route.AIGatewayRouteConfig != nil {
-			headers := make(map[string]interface{})
-			for headersKey := range r.Config.Route.AIGatewayRouteConfig.Headers {
-				var headersInst interface{}
-				_ = json.Unmarshal([]byte(r.Config.Route.AIGatewayRouteConfig.Headers[headersKey].ValueString()), &headersInst)
-				headers[headersKey] = headersInst
-			}
-			hosts := make([]string, 0, len(r.Config.Route.AIGatewayRouteConfig.Hosts))
-			for hostsIndex := range r.Config.Route.AIGatewayRouteConfig.Hosts {
-				hosts = append(hosts, r.Config.Route.AIGatewayRouteConfig.Hosts[hostsIndex].ValueString())
-			}
-			httpsRedirectStatusCode := new(int64)
-			if !r.Config.Route.AIGatewayRouteConfig.HTTPSRedirectStatusCode.IsUnknown() && !r.Config.Route.AIGatewayRouteConfig.HTTPSRedirectStatusCode.IsNull() {
-				*httpsRedirectStatusCode = r.Config.Route.AIGatewayRouteConfig.HTTPSRedirectStatusCode.ValueInt64()
-			} else {
-				httpsRedirectStatusCode = nil
-			}
-			methods := make([]string, 0, len(r.Config.Route.AIGatewayRouteConfig.Methods))
-			for methodsIndex := range r.Config.Route.AIGatewayRouteConfig.Methods {
-				methods = append(methods, r.Config.Route.AIGatewayRouteConfig.Methods[methodsIndex].ValueString())
-			}
-			paths := make([]string, 0, len(r.Config.Route.AIGatewayRouteConfig.Paths))
-			for pathsIndex := range r.Config.Route.AIGatewayRouteConfig.Paths {
-				paths = append(paths, r.Config.Route.AIGatewayRouteConfig.Paths[pathsIndex].ValueString())
-			}
-			preserveHost := new(bool)
-			if !r.Config.Route.AIGatewayRouteConfig.PreserveHost.IsUnknown() && !r.Config.Route.AIGatewayRouteConfig.PreserveHost.IsNull() {
-				*preserveHost = r.Config.Route.AIGatewayRouteConfig.PreserveHost.ValueBool()
-			} else {
-				preserveHost = nil
-			}
-			protocols := make([]string, 0, len(r.Config.Route.AIGatewayRouteConfig.Protocols))
-			for protocolsIndex := range r.Config.Route.AIGatewayRouteConfig.Protocols {
-				protocols = append(protocols, r.Config.Route.AIGatewayRouteConfig.Protocols[protocolsIndex].ValueString())
-			}
-			regexPriority := new(int64)
-			if !r.Config.Route.AIGatewayRouteConfig.RegexPriority.IsUnknown() && !r.Config.Route.AIGatewayRouteConfig.RegexPriority.IsNull() {
-				*regexPriority = r.Config.Route.AIGatewayRouteConfig.RegexPriority.ValueInt64()
-			} else {
-				regexPriority = nil
-			}
-			requestBuffering := new(bool)
-			if !r.Config.Route.AIGatewayRouteConfig.RequestBuffering.IsUnknown() && !r.Config.Route.AIGatewayRouteConfig.RequestBuffering.IsNull() {
-				*requestBuffering = r.Config.Route.AIGatewayRouteConfig.RequestBuffering.ValueBool()
-			} else {
-				requestBuffering = nil
-			}
-			responseBuffering := new(bool)
-			if !r.Config.Route.AIGatewayRouteConfig.ResponseBuffering.IsUnknown() && !r.Config.Route.AIGatewayRouteConfig.ResponseBuffering.IsNull() {
-				*responseBuffering = r.Config.Route.AIGatewayRouteConfig.ResponseBuffering.ValueBool()
-			} else {
-				responseBuffering = nil
-			}
-			stripPath := new(bool)
-			if !r.Config.Route.AIGatewayRouteConfig.StripPath.IsUnknown() && !r.Config.Route.AIGatewayRouteConfig.StripPath.IsNull() {
-				*stripPath = r.Config.Route.AIGatewayRouteConfig.StripPath.ValueBool()
-			} else {
-				stripPath = nil
-			}
-			tags := make([]string, 0, len(r.Config.Route.AIGatewayRouteConfig.Tags))
-			for tagsIndex := range r.Config.Route.AIGatewayRouteConfig.Tags {
-				tags = append(tags, r.Config.Route.AIGatewayRouteConfig.Tags[tagsIndex].ValueString())
-			}
-			aiGatewayRouteConfig = &shared.AIGatewayRouteConfig{
-				Headers:                 headers,
-				Hosts:                   hosts,
-				HTTPSRedirectStatusCode: httpsRedirectStatusCode,
-				Methods:                 methods,
-				Paths:                   paths,
-				PreserveHost:            preserveHost,
-				Protocols:               protocols,
-				RegexPriority:           regexPriority,
-				RequestBuffering:        requestBuffering,
-				ResponseBuffering:       responseBuffering,
-				StripPath:               stripPath,
-				Tags:                    tags,
-			}
+		headers := make(map[string]interface{})
+		for headersKey := range r.Config.Route.Headers {
+			var headersInst interface{}
+			_ = json.Unmarshal([]byte(r.Config.Route.Headers[headersKey].ValueString()), &headersInst)
+			headers[headersKey] = headersInst
 		}
-		if aiGatewayRouteConfig != nil {
-			route = &shared.CreateAIGatewayAgentRequestRoute{
-				AIGatewayRouteConfig: aiGatewayRouteConfig,
-			}
+		hosts := make([]string, 0, len(r.Config.Route.Hosts))
+		for hostsIndex := range r.Config.Route.Hosts {
+			hosts = append(hosts, r.Config.Route.Hosts[hostsIndex].ValueString())
+		}
+		httpsRedirectStatusCode := new(int64)
+		if !r.Config.Route.HTTPSRedirectStatusCode.IsUnknown() && !r.Config.Route.HTTPSRedirectStatusCode.IsNull() {
+			*httpsRedirectStatusCode = r.Config.Route.HTTPSRedirectStatusCode.ValueInt64()
+		} else {
+			httpsRedirectStatusCode = nil
+		}
+		methods := make([]string, 0, len(r.Config.Route.Methods))
+		for methodsIndex := range r.Config.Route.Methods {
+			methods = append(methods, r.Config.Route.Methods[methodsIndex].ValueString())
+		}
+		paths := make([]string, 0, len(r.Config.Route.Paths))
+		for pathsIndex := range r.Config.Route.Paths {
+			paths = append(paths, r.Config.Route.Paths[pathsIndex].ValueString())
+		}
+		preserveHost := new(bool)
+		if !r.Config.Route.PreserveHost.IsUnknown() && !r.Config.Route.PreserveHost.IsNull() {
+			*preserveHost = r.Config.Route.PreserveHost.ValueBool()
+		} else {
+			preserveHost = nil
+		}
+		protocols := make([]string, 0, len(r.Config.Route.Protocols))
+		for protocolsIndex := range r.Config.Route.Protocols {
+			protocols = append(protocols, r.Config.Route.Protocols[protocolsIndex].ValueString())
+		}
+		regexPriority := new(int64)
+		if !r.Config.Route.RegexPriority.IsUnknown() && !r.Config.Route.RegexPriority.IsNull() {
+			*regexPriority = r.Config.Route.RegexPriority.ValueInt64()
+		} else {
+			regexPriority = nil
+		}
+		requestBuffering := new(bool)
+		if !r.Config.Route.RequestBuffering.IsUnknown() && !r.Config.Route.RequestBuffering.IsNull() {
+			*requestBuffering = r.Config.Route.RequestBuffering.ValueBool()
+		} else {
+			requestBuffering = nil
+		}
+		responseBuffering := new(bool)
+		if !r.Config.Route.ResponseBuffering.IsUnknown() && !r.Config.Route.ResponseBuffering.IsNull() {
+			*responseBuffering = r.Config.Route.ResponseBuffering.ValueBool()
+		} else {
+			responseBuffering = nil
+		}
+		stripPath := new(bool)
+		if !r.Config.Route.StripPath.IsUnknown() && !r.Config.Route.StripPath.IsNull() {
+			*stripPath = r.Config.Route.StripPath.ValueBool()
+		} else {
+			stripPath = nil
+		}
+		tags := make([]string, 0, len(r.Config.Route.Tags))
+		for tagsIndex := range r.Config.Route.Tags {
+			tags = append(tags, r.Config.Route.Tags[tagsIndex].ValueString())
+		}
+		route = &shared.AIGatewayRouteConfig{
+			Headers:                 headers,
+			Hosts:                   hosts,
+			HTTPSRedirectStatusCode: httpsRedirectStatusCode,
+			Methods:                 methods,
+			Paths:                   paths,
+			PreserveHost:            preserveHost,
+			Protocols:               protocols,
+			RegexPriority:           regexPriority,
+			RequestBuffering:        requestBuffering,
+			ResponseBuffering:       responseBuffering,
+			StripPath:               stripPath,
+			Tags:                    tags,
 		}
 	}
 	var proxy *shared.AIGatewayProxyConfig
@@ -953,91 +944,83 @@ func (r *AIGatewayAgentResourceModel) ToSharedUpdateAIGatewayAgentRequest(ctx co
 			Auth: auth,
 		}
 	}
-	var route *shared.UpdateAIGatewayAgentRequestRoute
+	var route *shared.AIGatewayRouteConfig
 	if r.Config.Route != nil {
-		var aiGatewayRouteConfig *shared.AIGatewayRouteConfig
-		if r.Config.Route.AIGatewayRouteConfig != nil {
-			headers := make(map[string]interface{})
-			for headersKey := range r.Config.Route.AIGatewayRouteConfig.Headers {
-				var headersInst interface{}
-				_ = json.Unmarshal([]byte(r.Config.Route.AIGatewayRouteConfig.Headers[headersKey].ValueString()), &headersInst)
-				headers[headersKey] = headersInst
-			}
-			hosts := make([]string, 0, len(r.Config.Route.AIGatewayRouteConfig.Hosts))
-			for hostsIndex := range r.Config.Route.AIGatewayRouteConfig.Hosts {
-				hosts = append(hosts, r.Config.Route.AIGatewayRouteConfig.Hosts[hostsIndex].ValueString())
-			}
-			httpsRedirectStatusCode := new(int64)
-			if !r.Config.Route.AIGatewayRouteConfig.HTTPSRedirectStatusCode.IsUnknown() && !r.Config.Route.AIGatewayRouteConfig.HTTPSRedirectStatusCode.IsNull() {
-				*httpsRedirectStatusCode = r.Config.Route.AIGatewayRouteConfig.HTTPSRedirectStatusCode.ValueInt64()
-			} else {
-				httpsRedirectStatusCode = nil
-			}
-			methods := make([]string, 0, len(r.Config.Route.AIGatewayRouteConfig.Methods))
-			for methodsIndex := range r.Config.Route.AIGatewayRouteConfig.Methods {
-				methods = append(methods, r.Config.Route.AIGatewayRouteConfig.Methods[methodsIndex].ValueString())
-			}
-			paths := make([]string, 0, len(r.Config.Route.AIGatewayRouteConfig.Paths))
-			for pathsIndex := range r.Config.Route.AIGatewayRouteConfig.Paths {
-				paths = append(paths, r.Config.Route.AIGatewayRouteConfig.Paths[pathsIndex].ValueString())
-			}
-			preserveHost := new(bool)
-			if !r.Config.Route.AIGatewayRouteConfig.PreserveHost.IsUnknown() && !r.Config.Route.AIGatewayRouteConfig.PreserveHost.IsNull() {
-				*preserveHost = r.Config.Route.AIGatewayRouteConfig.PreserveHost.ValueBool()
-			} else {
-				preserveHost = nil
-			}
-			protocols := make([]string, 0, len(r.Config.Route.AIGatewayRouteConfig.Protocols))
-			for protocolsIndex := range r.Config.Route.AIGatewayRouteConfig.Protocols {
-				protocols = append(protocols, r.Config.Route.AIGatewayRouteConfig.Protocols[protocolsIndex].ValueString())
-			}
-			regexPriority := new(int64)
-			if !r.Config.Route.AIGatewayRouteConfig.RegexPriority.IsUnknown() && !r.Config.Route.AIGatewayRouteConfig.RegexPriority.IsNull() {
-				*regexPriority = r.Config.Route.AIGatewayRouteConfig.RegexPriority.ValueInt64()
-			} else {
-				regexPriority = nil
-			}
-			requestBuffering := new(bool)
-			if !r.Config.Route.AIGatewayRouteConfig.RequestBuffering.IsUnknown() && !r.Config.Route.AIGatewayRouteConfig.RequestBuffering.IsNull() {
-				*requestBuffering = r.Config.Route.AIGatewayRouteConfig.RequestBuffering.ValueBool()
-			} else {
-				requestBuffering = nil
-			}
-			responseBuffering := new(bool)
-			if !r.Config.Route.AIGatewayRouteConfig.ResponseBuffering.IsUnknown() && !r.Config.Route.AIGatewayRouteConfig.ResponseBuffering.IsNull() {
-				*responseBuffering = r.Config.Route.AIGatewayRouteConfig.ResponseBuffering.ValueBool()
-			} else {
-				responseBuffering = nil
-			}
-			stripPath := new(bool)
-			if !r.Config.Route.AIGatewayRouteConfig.StripPath.IsUnknown() && !r.Config.Route.AIGatewayRouteConfig.StripPath.IsNull() {
-				*stripPath = r.Config.Route.AIGatewayRouteConfig.StripPath.ValueBool()
-			} else {
-				stripPath = nil
-			}
-			tags := make([]string, 0, len(r.Config.Route.AIGatewayRouteConfig.Tags))
-			for tagsIndex := range r.Config.Route.AIGatewayRouteConfig.Tags {
-				tags = append(tags, r.Config.Route.AIGatewayRouteConfig.Tags[tagsIndex].ValueString())
-			}
-			aiGatewayRouteConfig = &shared.AIGatewayRouteConfig{
-				Headers:                 headers,
-				Hosts:                   hosts,
-				HTTPSRedirectStatusCode: httpsRedirectStatusCode,
-				Methods:                 methods,
-				Paths:                   paths,
-				PreserveHost:            preserveHost,
-				Protocols:               protocols,
-				RegexPriority:           regexPriority,
-				RequestBuffering:        requestBuffering,
-				ResponseBuffering:       responseBuffering,
-				StripPath:               stripPath,
-				Tags:                    tags,
-			}
+		headers := make(map[string]interface{})
+		for headersKey := range r.Config.Route.Headers {
+			var headersInst interface{}
+			_ = json.Unmarshal([]byte(r.Config.Route.Headers[headersKey].ValueString()), &headersInst)
+			headers[headersKey] = headersInst
 		}
-		if aiGatewayRouteConfig != nil {
-			route = &shared.UpdateAIGatewayAgentRequestRoute{
-				AIGatewayRouteConfig: aiGatewayRouteConfig,
-			}
+		hosts := make([]string, 0, len(r.Config.Route.Hosts))
+		for hostsIndex := range r.Config.Route.Hosts {
+			hosts = append(hosts, r.Config.Route.Hosts[hostsIndex].ValueString())
+		}
+		httpsRedirectStatusCode := new(int64)
+		if !r.Config.Route.HTTPSRedirectStatusCode.IsUnknown() && !r.Config.Route.HTTPSRedirectStatusCode.IsNull() {
+			*httpsRedirectStatusCode = r.Config.Route.HTTPSRedirectStatusCode.ValueInt64()
+		} else {
+			httpsRedirectStatusCode = nil
+		}
+		methods := make([]string, 0, len(r.Config.Route.Methods))
+		for methodsIndex := range r.Config.Route.Methods {
+			methods = append(methods, r.Config.Route.Methods[methodsIndex].ValueString())
+		}
+		paths := make([]string, 0, len(r.Config.Route.Paths))
+		for pathsIndex := range r.Config.Route.Paths {
+			paths = append(paths, r.Config.Route.Paths[pathsIndex].ValueString())
+		}
+		preserveHost := new(bool)
+		if !r.Config.Route.PreserveHost.IsUnknown() && !r.Config.Route.PreserveHost.IsNull() {
+			*preserveHost = r.Config.Route.PreserveHost.ValueBool()
+		} else {
+			preserveHost = nil
+		}
+		protocols := make([]string, 0, len(r.Config.Route.Protocols))
+		for protocolsIndex := range r.Config.Route.Protocols {
+			protocols = append(protocols, r.Config.Route.Protocols[protocolsIndex].ValueString())
+		}
+		regexPriority := new(int64)
+		if !r.Config.Route.RegexPriority.IsUnknown() && !r.Config.Route.RegexPriority.IsNull() {
+			*regexPriority = r.Config.Route.RegexPriority.ValueInt64()
+		} else {
+			regexPriority = nil
+		}
+		requestBuffering := new(bool)
+		if !r.Config.Route.RequestBuffering.IsUnknown() && !r.Config.Route.RequestBuffering.IsNull() {
+			*requestBuffering = r.Config.Route.RequestBuffering.ValueBool()
+		} else {
+			requestBuffering = nil
+		}
+		responseBuffering := new(bool)
+		if !r.Config.Route.ResponseBuffering.IsUnknown() && !r.Config.Route.ResponseBuffering.IsNull() {
+			*responseBuffering = r.Config.Route.ResponseBuffering.ValueBool()
+		} else {
+			responseBuffering = nil
+		}
+		stripPath := new(bool)
+		if !r.Config.Route.StripPath.IsUnknown() && !r.Config.Route.StripPath.IsNull() {
+			*stripPath = r.Config.Route.StripPath.ValueBool()
+		} else {
+			stripPath = nil
+		}
+		tags := make([]string, 0, len(r.Config.Route.Tags))
+		for tagsIndex := range r.Config.Route.Tags {
+			tags = append(tags, r.Config.Route.Tags[tagsIndex].ValueString())
+		}
+		route = &shared.AIGatewayRouteConfig{
+			Headers:                 headers,
+			Hosts:                   hosts,
+			HTTPSRedirectStatusCode: httpsRedirectStatusCode,
+			Methods:                 methods,
+			Paths:                   paths,
+			PreserveHost:            preserveHost,
+			Protocols:               protocols,
+			RegexPriority:           regexPriority,
+			RequestBuffering:        requestBuffering,
+			ResponseBuffering:       responseBuffering,
+			StripPath:               stripPath,
+			Tags:                    tags,
 		}
 	}
 	var proxy *shared.AIGatewayProxyConfig

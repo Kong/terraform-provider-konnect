@@ -43,6 +43,13 @@ func (a *AwsPrivateDNSResolverResponsePrivateDNSStateMetadata) GetReason() *stri
 
 type AwsPrivateDNSResolverResponse struct {
 	ID string `json:"id"`
+	// Stores information about what manages this entity, such as the tool or system responsible for its lifecycle (for example, `terraform`).
+	//
+	// Keys must be 1–63 characters long, start and end with an alphanumeric character, and may contain dashes (`-`), underscores (`_`), and dots (`.`).
+	// Values must be 1–127 characters long and must not be empty.
+	// Keys and values must not contain spaces or control characters.
+	//
+	ManagedBy map[string]string `json:"managed_by,omitempty"`
 	// The current state of the Private DNS attachment. Possible values:
 	// - `created` - The attachment has been created but is not attached to Private DNS.
 	// - `initializing` - The attachment is in the process of being initialized and is setting up necessary resources.
@@ -85,6 +92,13 @@ func (a *AwsPrivateDNSResolverResponse) GetID() string {
 		return ""
 	}
 	return a.ID
+}
+
+func (a *AwsPrivateDNSResolverResponse) GetManagedBy() map[string]string {
+	if a == nil {
+		return nil
+	}
+	return a.ManagedBy
 }
 
 func (a *AwsPrivateDNSResolverResponse) GetState() PrivateDNSState {

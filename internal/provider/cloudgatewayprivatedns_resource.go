@@ -51,6 +51,7 @@ type CloudGatewayPrivateDNSResourceModel struct {
 	EntityVersion                   types.Int64                             `tfsdk:"entity_version"`
 	GcpPrivateHostedZoneResponse    *tfTypes.GcpPrivateHostedZoneResponse   `queryParam:"inline" tfsdk:"gcp_private_hosted_zone_response"`
 	ID                              types.String                            `tfsdk:"id"`
+	ManagedBy                       map[string]types.String                 `tfsdk:"managed_by"`
 	Name                            types.String                            `tfsdk:"name"`
 	NetworkID                       types.String                            `tfsdk:"network_id"`
 	PrivateDNSAttachmentConfig      *tfTypes.PrivateDNSAttachmentConfig     `tfsdk:"private_dns_attachment_config"`
@@ -89,6 +90,15 @@ func (r *CloudGatewayPrivateDNSResource) Schema(ctx context.Context, req resourc
 						PlanModifiers: []planmodifier.String{
 							speakeasy_stringplanmodifier.SuppressDiff(speakeasy_stringplanmodifier.ExplicitSuppress),
 						},
+					},
+					"managed_by": schema.MapAttribute{
+						Computed:    true,
+						ElementType: types.StringType,
+						MarkdownDescription: `Stores information about what manages this entity, such as the tool or system responsible for its lifecycle (for example, ` + "`" + `terraform` + "`" + `).` + "\n" +
+							`` + "\n" +
+							`Keys must be 1–63 characters long, start and end with an alphanumeric character, and may contain dashes (` + "`" + `-` + "`" + `), underscores (` + "`" + `_` + "`" + `), and dots (` + "`" + `.` + "`" + `).` + "\n" +
+							`Values must be 1–127 characters long and must not be empty.` + "\n" +
+							`Keys and values must not contain spaces or control characters.`,
 					},
 					"name": schema.StringAttribute{
 						Computed:    true,
@@ -173,6 +183,15 @@ func (r *CloudGatewayPrivateDNSResource) Schema(ctx context.Context, req resourc
 							speakeasy_stringplanmodifier.SuppressDiff(speakeasy_stringplanmodifier.ExplicitSuppress),
 						},
 					},
+					"managed_by": schema.MapAttribute{
+						Computed:    true,
+						ElementType: types.StringType,
+						MarkdownDescription: `Stores information about what manages this entity, such as the tool or system responsible for its lifecycle (for example, ` + "`" + `terraform` + "`" + `).` + "\n" +
+							`` + "\n" +
+							`Keys must be 1–63 characters long, start and end with an alphanumeric character, and may contain dashes (` + "`" + `-` + "`" + `), underscores (` + "`" + `_` + "`" + `), and dots (` + "`" + `.` + "`" + `).` + "\n" +
+							`Values must be 1–127 characters long and must not be empty.` + "\n" +
+							`Keys and values must not contain spaces or control characters.`,
+					},
 					"name": schema.StringAttribute{
 						Computed:    true,
 						Description: `Human-readable name of the Private DNS.`,
@@ -246,6 +265,15 @@ func (r *CloudGatewayPrivateDNSResource) Schema(ctx context.Context, req resourc
 						PlanModifiers: []planmodifier.String{
 							speakeasy_stringplanmodifier.SuppressDiff(speakeasy_stringplanmodifier.ExplicitSuppress),
 						},
+					},
+					"managed_by": schema.MapAttribute{
+						Computed:    true,
+						ElementType: types.StringType,
+						MarkdownDescription: `Stores information about what manages this entity, such as the tool or system responsible for its lifecycle (for example, ` + "`" + `terraform` + "`" + `).` + "\n" +
+							`` + "\n" +
+							`Keys must be 1–63 characters long, start and end with an alphanumeric character, and may contain dashes (` + "`" + `-` + "`" + `), underscores (` + "`" + `_` + "`" + `), and dots (` + "`" + `.` + "`" + `).` + "\n" +
+							`Values must be 1–127 characters long and must not be empty.` + "\n" +
+							`Keys and values must not contain spaces or control characters.`,
 					},
 					"name": schema.StringAttribute{
 						Computed:    true,
@@ -329,6 +357,15 @@ func (r *CloudGatewayPrivateDNSResource) Schema(ctx context.Context, req resourc
 						PlanModifiers: []planmodifier.String{
 							speakeasy_stringplanmodifier.SuppressDiff(speakeasy_stringplanmodifier.ExplicitSuppress),
 						},
+					},
+					"managed_by": schema.MapAttribute{
+						Computed:    true,
+						ElementType: types.StringType,
+						MarkdownDescription: `Stores information about what manages this entity, such as the tool or system responsible for its lifecycle (for example, ` + "`" + `terraform` + "`" + `).` + "\n" +
+							`` + "\n" +
+							`Keys must be 1–63 characters long, start and end with an alphanumeric character, and may contain dashes (` + "`" + `-` + "`" + `), underscores (` + "`" + `_` + "`" + `), and dots (` + "`" + `.` + "`" + `).` + "\n" +
+							`Values must be 1–127 characters long and must not be empty.` + "\n" +
+							`Keys and values must not contain spaces or control characters.`,
 					},
 					"name": schema.StringAttribute{
 						Computed:    true,
@@ -435,6 +472,15 @@ func (r *CloudGatewayPrivateDNSResource) Schema(ctx context.Context, req resourc
 							speakeasy_stringplanmodifier.SuppressDiff(speakeasy_stringplanmodifier.ExplicitSuppress),
 						},
 					},
+					"managed_by": schema.MapAttribute{
+						Computed:    true,
+						ElementType: types.StringType,
+						MarkdownDescription: `Stores information about what manages this entity, such as the tool or system responsible for its lifecycle (for example, ` + "`" + `terraform` + "`" + `).` + "\n" +
+							`` + "\n" +
+							`Keys must be 1–63 characters long, start and end with an alphanumeric character, and may contain dashes (` + "`" + `-` + "`" + `), underscores (` + "`" + `_` + "`" + `), and dots (` + "`" + `.` + "`" + `).` + "\n" +
+							`Values must be 1–127 characters long and must not be empty.` + "\n" +
+							`Keys and values must not contain spaces or control characters.`,
+					},
 					"name": schema.StringAttribute{
 						Computed:    true,
 						Description: `Human-readable name of the Private DNS.`,
@@ -498,6 +544,19 @@ func (r *CloudGatewayPrivateDNSResource) Schema(ctx context.Context, req resourc
 				PlanModifiers: []planmodifier.String{
 					speakeasy_stringplanmodifier.UseHoistedValue([]speakeasy_planmodifierutils.HoistedSource{speakeasy_planmodifierutils.HoistedSource{AssociatedTypePath: path.Root("aws_private_hosted_zone_response"), FieldPath: path.Root("aws_private_hosted_zone_response").AtName("id")}, speakeasy_planmodifierutils.HoistedSource{AssociatedTypePath: path.Root("aws_private_dns_resolver_response"), FieldPath: path.Root("aws_private_dns_resolver_response").AtName("id")}, speakeasy_planmodifierutils.HoistedSource{AssociatedTypePath: path.Root("gcp_private_hosted_zone_response"), FieldPath: path.Root("gcp_private_hosted_zone_response").AtName("id")}, speakeasy_planmodifierutils.HoistedSource{AssociatedTypePath: path.Root("azure_private_hosted_zone_response"), FieldPath: path.Root("azure_private_hosted_zone_response").AtName("id")}, speakeasy_planmodifierutils.HoistedSource{AssociatedTypePath: path.Root("azure_private_dns_resolver_response"), FieldPath: path.Root("azure_private_dns_resolver_response").AtName("id")}}),
 				},
+			},
+			"managed_by": schema.MapAttribute{
+				Optional: true,
+				PlanModifiers: []planmodifier.Map{
+					mapplanmodifier.RequiresReplaceIfConfigured(),
+				},
+				ElementType: types.StringType,
+				MarkdownDescription: `Stores information about what manages this entity, such as the tool or system responsible for its lifecycle (for example, ` + "`" + `terraform` + "`" + `).` + "\n" +
+					`` + "\n" +
+					`Keys must be 1–63 characters long, start and end with an alphanumeric character, and may contain dashes (` + "`" + `-` + "`" + `), underscores (` + "`" + `_` + "`" + `), and dots (` + "`" + `.` + "`" + `).` + "\n" +
+					`Values must be 1–127 characters long and must not be empty.` + "\n" +
+					`Keys and values must not contain spaces or control characters.` + "\n" +
+					`Requires replacement if changed.`,
 			},
 			"name": schema.StringAttribute{
 				Computed: true,

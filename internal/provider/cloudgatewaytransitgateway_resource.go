@@ -13,6 +13,7 @@ import (
 	"github.com/hashicorp/terraform-plugin-framework/resource"
 	"github.com/hashicorp/terraform-plugin-framework/resource/schema"
 	"github.com/hashicorp/terraform-plugin-framework/resource/schema/listplanmodifier"
+	"github.com/hashicorp/terraform-plugin-framework/resource/schema/mapplanmodifier"
 	"github.com/hashicorp/terraform-plugin-framework/resource/schema/objectplanmodifier"
 	"github.com/hashicorp/terraform-plugin-framework/resource/schema/planmodifier"
 	"github.com/hashicorp/terraform-plugin-framework/resource/schema/stringplanmodifier"
@@ -108,6 +109,15 @@ func (r *CloudGatewayTransitGatewayResource) Schema(ctx context.Context, req res
 						MarkdownDescription: `List of mappings from remote DNS server IP address sets to proxied internal domains, for a transit gateway` + "\n" +
 							`attachment.` + "\n" +
 							`Requires replacement if changed.`,
+					},
+					"managed_by": schema.MapAttribute{
+						Optional:    true,
+						ElementType: types.StringType,
+						MarkdownDescription: `Stores information about what manages this entity, such as the tool or system responsible for its lifecycle (for example, ` + "`" + `terraform` + "`" + `).` + "\n" +
+							`` + "\n" +
+							`Keys must be 1–63 characters long, start and end with an alphanumeric character, and may contain dashes (` + "`" + `-` + "`" + `), underscores (` + "`" + `_` + "`" + `), and dots (` + "`" + `.` + "`" + `).` + "\n" +
+							`Values must be 1–127 characters long and must not be empty.` + "\n" +
+							`Keys and values must not contain spaces or control characters.`,
 					},
 					"name": schema.StringAttribute{
 						Required: true,
@@ -214,6 +224,15 @@ func (r *CloudGatewayTransitGatewayResource) Schema(ctx context.Context, req res
 						PlanModifiers: []planmodifier.String{
 							speakeasy_stringplanmodifier.SuppressDiff(speakeasy_stringplanmodifier.ExplicitSuppress),
 						},
+					},
+					"managed_by": schema.MapAttribute{
+						Computed:    true,
+						ElementType: types.StringType,
+						MarkdownDescription: `Stores information about what manages this entity, such as the tool or system responsible for its lifecycle (for example, ` + "`" + `terraform` + "`" + `).` + "\n" +
+							`` + "\n" +
+							`Keys must be 1–63 characters long, start and end with an alphanumeric character, and may contain dashes (` + "`" + `-` + "`" + `), underscores (` + "`" + `_` + "`" + `), and dots (` + "`" + `.` + "`" + `).` + "\n" +
+							`Values must be 1–127 characters long and must not be empty.` + "\n" +
+							`Keys and values must not contain spaces or control characters.`,
 					},
 					"name": schema.StringAttribute{
 						Computed:    true,
@@ -349,6 +368,15 @@ func (r *CloudGatewayTransitGatewayResource) Schema(ctx context.Context, req res
 							`attachment.` + "\n" +
 							`Requires replacement if changed.`,
 					},
+					"managed_by": schema.MapAttribute{
+						Optional:    true,
+						ElementType: types.StringType,
+						MarkdownDescription: `Stores information about what manages this entity, such as the tool or system responsible for its lifecycle (for example, ` + "`" + `terraform` + "`" + `).` + "\n" +
+							`` + "\n" +
+							`Keys must be 1–63 characters long, start and end with an alphanumeric character, and may contain dashes (` + "`" + `-` + "`" + `), underscores (` + "`" + `_` + "`" + `), and dots (` + "`" + `.` + "`" + `).` + "\n" +
+							`Values must be 1–127 characters long and must not be empty.` + "\n" +
+							`Keys and values must not contain spaces or control characters.`,
+					},
 					"name": schema.StringAttribute{
 						Required: true,
 						PlanModifiers: []planmodifier.String{
@@ -458,6 +486,15 @@ func (r *CloudGatewayTransitGatewayResource) Schema(ctx context.Context, req res
 						PlanModifiers: []planmodifier.String{
 							speakeasy_stringplanmodifier.SuppressDiff(speakeasy_stringplanmodifier.ExplicitSuppress),
 						},
+					},
+					"managed_by": schema.MapAttribute{
+						Computed:    true,
+						ElementType: types.StringType,
+						MarkdownDescription: `Stores information about what manages this entity, such as the tool or system responsible for its lifecycle (for example, ` + "`" + `terraform` + "`" + `).` + "\n" +
+							`` + "\n" +
+							`Keys must be 1–63 characters long, start and end with an alphanumeric character, and may contain dashes (` + "`" + `-` + "`" + `), underscores (` + "`" + `_` + "`" + `), and dots (` + "`" + `.` + "`" + `).` + "\n" +
+							`Values must be 1–127 characters long and must not be empty.` + "\n" +
+							`Keys and values must not contain spaces or control characters.`,
 					},
 					"name": schema.StringAttribute{
 						Computed:    true,
@@ -580,6 +617,19 @@ func (r *CloudGatewayTransitGatewayResource) Schema(ctx context.Context, req res
 							`attachment.` + "\n" +
 							`Requires replacement if changed.`,
 					},
+					"managed_by": schema.MapAttribute{
+						Optional: true,
+						PlanModifiers: []planmodifier.Map{
+							mapplanmodifier.RequiresReplaceIfConfigured(),
+						},
+						ElementType: types.StringType,
+						MarkdownDescription: `Stores information about what manages this entity, such as the tool or system responsible for its lifecycle (for example, ` + "`" + `terraform` + "`" + `).` + "\n" +
+							`` + "\n" +
+							`Keys must be 1–63 characters long, start and end with an alphanumeric character, and may contain dashes (` + "`" + `-` + "`" + `), underscores (` + "`" + `_` + "`" + `), and dots (` + "`" + `.` + "`" + `).` + "\n" +
+							`Values must be 1–127 characters long and must not be empty.` + "\n" +
+							`Keys and values must not contain spaces or control characters.` + "\n" +
+							`Requires replacement if changed.`,
+					},
 					"name": schema.StringAttribute{
 						Required: true,
 						PlanModifiers: []planmodifier.String{
@@ -697,6 +747,15 @@ func (r *CloudGatewayTransitGatewayResource) Schema(ctx context.Context, req res
 							speakeasy_stringplanmodifier.SuppressDiff(speakeasy_stringplanmodifier.ExplicitSuppress),
 						},
 					},
+					"managed_by": schema.MapAttribute{
+						Computed:    true,
+						ElementType: types.StringType,
+						MarkdownDescription: `Stores information about what manages this entity, such as the tool or system responsible for its lifecycle (for example, ` + "`" + `terraform` + "`" + `).` + "\n" +
+							`` + "\n" +
+							`Keys must be 1–63 characters long, start and end with an alphanumeric character, and may contain dashes (` + "`" + `-` + "`" + `), underscores (` + "`" + `_` + "`" + `), and dots (` + "`" + `.` + "`" + `).` + "\n" +
+							`Values must be 1–127 characters long and must not be empty.` + "\n" +
+							`Keys and values must not contain spaces or control characters.`,
+					},
 					"name": schema.StringAttribute{
 						Computed:    true,
 						Description: `Human-readable name of the transit gateway.`,
@@ -810,6 +869,19 @@ func (r *CloudGatewayTransitGatewayResource) Schema(ctx context.Context, req res
 						},
 						MarkdownDescription: `List of mappings from remote DNS server IP address sets to proxied internal domains, for a transit gateway` + "\n" +
 							`attachment.` + "\n" +
+							`Requires replacement if changed.`,
+					},
+					"managed_by": schema.MapAttribute{
+						Optional: true,
+						PlanModifiers: []planmodifier.Map{
+							mapplanmodifier.RequiresReplaceIfConfigured(),
+						},
+						ElementType: types.StringType,
+						MarkdownDescription: `Stores information about what manages this entity, such as the tool or system responsible for its lifecycle (for example, ` + "`" + `terraform` + "`" + `).` + "\n" +
+							`` + "\n" +
+							`Keys must be 1–63 characters long, start and end with an alphanumeric character, and may contain dashes (` + "`" + `-` + "`" + `), underscores (` + "`" + `_` + "`" + `), and dots (` + "`" + `.` + "`" + `).` + "\n" +
+							`Values must be 1–127 characters long and must not be empty.` + "\n" +
+							`Keys and values must not contain spaces or control characters.` + "\n" +
 							`Requires replacement if changed.`,
 					},
 					"name": schema.StringAttribute{
@@ -930,6 +1002,15 @@ func (r *CloudGatewayTransitGatewayResource) Schema(ctx context.Context, req res
 							speakeasy_stringplanmodifier.SuppressDiff(speakeasy_stringplanmodifier.ExplicitSuppress),
 						},
 					},
+					"managed_by": schema.MapAttribute{
+						Computed:    true,
+						ElementType: types.StringType,
+						MarkdownDescription: `Stores information about what manages this entity, such as the tool or system responsible for its lifecycle (for example, ` + "`" + `terraform` + "`" + `).` + "\n" +
+							`` + "\n" +
+							`Keys must be 1–63 characters long, start and end with an alphanumeric character, and may contain dashes (` + "`" + `-` + "`" + `), underscores (` + "`" + `_` + "`" + `), and dots (` + "`" + `.` + "`" + `).` + "\n" +
+							`Values must be 1–127 characters long and must not be empty.` + "\n" +
+							`Keys and values must not contain spaces or control characters.`,
+					},
 					"name": schema.StringAttribute{
 						Computed:    true,
 						Description: `Human-readable name of the transit gateway.`,
@@ -1043,6 +1124,19 @@ func (r *CloudGatewayTransitGatewayResource) Schema(ctx context.Context, req res
 						},
 						MarkdownDescription: `List of mappings from remote DNS server IP address sets to proxied internal domains, for a transit gateway` + "\n" +
 							`attachment.` + "\n" +
+							`Requires replacement if changed.`,
+					},
+					"managed_by": schema.MapAttribute{
+						Optional: true,
+						PlanModifiers: []planmodifier.Map{
+							mapplanmodifier.RequiresReplaceIfConfigured(),
+						},
+						ElementType: types.StringType,
+						MarkdownDescription: `Stores information about what manages this entity, such as the tool or system responsible for its lifecycle (for example, ` + "`" + `terraform` + "`" + `).` + "\n" +
+							`` + "\n" +
+							`Keys must be 1–63 characters long, start and end with an alphanumeric character, and may contain dashes (` + "`" + `-` + "`" + `), underscores (` + "`" + `_` + "`" + `), and dots (` + "`" + `.` + "`" + `).` + "\n" +
+							`Values must be 1–127 characters long and must not be empty.` + "\n" +
+							`Keys and values must not contain spaces or control characters.` + "\n" +
 							`Requires replacement if changed.`,
 					},
 					"name": schema.StringAttribute{
@@ -1162,6 +1256,15 @@ func (r *CloudGatewayTransitGatewayResource) Schema(ctx context.Context, req res
 						PlanModifiers: []planmodifier.String{
 							speakeasy_stringplanmodifier.SuppressDiff(speakeasy_stringplanmodifier.ExplicitSuppress),
 						},
+					},
+					"managed_by": schema.MapAttribute{
+						Computed:    true,
+						ElementType: types.StringType,
+						MarkdownDescription: `Stores information about what manages this entity, such as the tool or system responsible for its lifecycle (for example, ` + "`" + `terraform` + "`" + `).` + "\n" +
+							`` + "\n" +
+							`Keys must be 1–63 characters long, start and end with an alphanumeric character, and may contain dashes (` + "`" + `-` + "`" + `), underscores (` + "`" + `_` + "`" + `), and dots (` + "`" + `.` + "`" + `).` + "\n" +
+							`Values must be 1–127 characters long and must not be empty.` + "\n" +
+							`Keys and values must not contain spaces or control characters.`,
 					},
 					"name": schema.StringAttribute{
 						Computed:    true,
@@ -1293,6 +1396,19 @@ func (r *CloudGatewayTransitGatewayResource) Schema(ctx context.Context, req res
 							`attachment.` + "\n" +
 							`Requires replacement if changed.`,
 					},
+					"managed_by": schema.MapAttribute{
+						Optional: true,
+						PlanModifiers: []planmodifier.Map{
+							mapplanmodifier.RequiresReplaceIfConfigured(),
+						},
+						ElementType: types.StringType,
+						MarkdownDescription: `Stores information about what manages this entity, such as the tool or system responsible for its lifecycle (for example, ` + "`" + `terraform` + "`" + `).` + "\n" +
+							`` + "\n" +
+							`Keys must be 1–63 characters long, start and end with an alphanumeric character, and may contain dashes (` + "`" + `-` + "`" + `), underscores (` + "`" + `_` + "`" + `), and dots (` + "`" + `.` + "`" + `).` + "\n" +
+							`Values must be 1–127 characters long and must not be empty.` + "\n" +
+							`Keys and values must not contain spaces or control characters.` + "\n" +
+							`Requires replacement if changed.`,
+					},
 					"name": schema.StringAttribute{
 						Required: true,
 						PlanModifiers: []planmodifier.String{
@@ -1396,6 +1512,15 @@ func (r *CloudGatewayTransitGatewayResource) Schema(ctx context.Context, req res
 						PlanModifiers: []planmodifier.String{
 							speakeasy_stringplanmodifier.SuppressDiff(speakeasy_stringplanmodifier.ExplicitSuppress),
 						},
+					},
+					"managed_by": schema.MapAttribute{
+						Computed:    true,
+						ElementType: types.StringType,
+						MarkdownDescription: `Stores information about what manages this entity, such as the tool or system responsible for its lifecycle (for example, ` + "`" + `terraform` + "`" + `).` + "\n" +
+							`` + "\n" +
+							`Keys must be 1–63 characters long, start and end with an alphanumeric character, and may contain dashes (` + "`" + `-` + "`" + `), underscores (` + "`" + `_` + "`" + `), and dots (` + "`" + `.` + "`" + `).` + "\n" +
+							`Values must be 1–127 characters long and must not be empty.` + "\n" +
+							`Keys and values must not contain spaces or control characters.`,
 					},
 					"name": schema.StringAttribute{
 						Computed:    true,

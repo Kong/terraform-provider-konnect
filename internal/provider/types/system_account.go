@@ -7,10 +7,11 @@ import (
 )
 
 type SystemAccount struct {
-	CreatedAt      types.String `tfsdk:"created_at"`
-	Description    types.String `tfsdk:"description"`
-	ID             types.String `tfsdk:"id"`
-	KonnectManaged types.Bool   `tfsdk:"konnect_managed"`
-	Name           types.String `tfsdk:"name"`
-	UpdatedAt      types.String `tfsdk:"updated_at"`
+	CreatedAt      types.String            `tfsdk:"created_at"`
+	Description    types.String            `tfsdk:"description"`
+	ID             types.String            `tfsdk:"id"`
+	KonnectManaged types.Bool              `tfsdk:"konnect_managed"`
+	ManagedBy      map[string]types.String `tfsdk:"managed_by"`
+	Name           types.String            `tfsdk:"name"`
+	UpdatedAt      types.String            `tfsdk:"updated_at"`
 }

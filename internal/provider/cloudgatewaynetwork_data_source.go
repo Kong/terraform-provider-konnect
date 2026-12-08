@@ -38,6 +38,7 @@ type CloudGatewayNetworkDataSourceModel struct {
 	EntityVersion                 types.Int64                       `tfsdk:"entity_version"`
 	Filter                        *tfTypes.NetworksFilterParameters `queryParam:"style=deepObject,explode=true,name=filter" tfsdk:"filter"`
 	ID                            types.String                      `tfsdk:"id"`
+	ManagedBy                     map[string]types.String           `tfsdk:"managed_by"`
 	Name                          types.String                      `tfsdk:"name"`
 	ProviderMetadata              *tfTypes.NetworkProviderMetadata  `tfsdk:"provider_metadata"`
 	Region                        types.String                      `tfsdk:"region"`
@@ -88,6 +89,30 @@ func (r *CloudGatewayNetworkDataSource) Schema(ctx context.Context, req datasour
 			"filter": schema.SingleNestedAttribute{
 				Optional: true,
 				Attributes: map[string]schema.Attribute{
+					"managed_by": schema.MapNestedAttribute{
+						Optional: true,
+						NestedObject: schema.NestedAttributeObject{
+							Attributes: map[string]schema.Attribute{
+								"contains": schema.StringAttribute{
+									Optional:    true,
+									Description: `The field contains the provided value.`,
+								},
+								"eq": schema.StringAttribute{
+									Optional:    true,
+									Description: `The field exactly matches the provided value.`,
+								},
+								"exists": schema.BoolAttribute{
+									Optional:           true,
+									DeprecationMessage: `This will be removed in a future release, please migrate away from it as soon as possible`,
+									Description:        `Filters on whether the given field exists.`,
+								},
+							},
+						},
+						MarkdownDescription: `Filters on the resource's ` + "`" + `managed_by` + "`" + ` field using dot-notation, for example` + "\n" +
+							`` + "`" + `filter[managed_by.tool]=terraform` + "`" + `.` + "\n" +
+							`Supported operators are ` + "`" + `eq` + "`" + `, ` + "`" + `contains` + "`" + `, and ` + "`" + `exists` + "`" + `. Well-known keys are ` + "`" + `tool` + "`" + `,` + "\n" +
+							`` + "`" + `service` + "`" + `, ` + "`" + `version` + "`" + `, ` + "`" + `repository` + "`" + `, and ` + "`" + `namespace` + "`" + `.`,
+					},
 					"name": schema.SingleNestedAttribute{
 						Optional: true,
 						Attributes: map[string]schema.Attribute{
@@ -130,6 +155,15 @@ func (r *CloudGatewayNetworkDataSource) Schema(ctx context.Context, req datasour
 			"id": schema.StringAttribute{
 				Computed:    true,
 				Description: `The network ID to operate on. For serverless.v1 kind of cloud gateways, this field should be omitted.`,
+			},
+			"managed_by": schema.MapAttribute{
+				Computed:    true,
+				ElementType: types.StringType,
+				MarkdownDescription: `Stores information about what manages this entity, such as the tool or system responsible for its lifecycle (for example, ` + "`" + `terraform` + "`" + `).` + "\n" +
+					`` + "\n" +
+					`Keys must be 1–63 characters long, start and end with an alphanumeric character, and may contain dashes (` + "`" + `-` + "`" + `), underscores (` + "`" + `_` + "`" + `), and dots (` + "`" + `.` + "`" + `).` + "\n" +
+					`Values must be 1–127 characters long and must not be empty.` + "\n" +
+					`Keys and values must not contain spaces or control characters.`,
 			},
 			"name": schema.StringAttribute{
 				Computed:    true,

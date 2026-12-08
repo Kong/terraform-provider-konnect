@@ -409,6 +409,8 @@ func (p *KonnectProvider) Resources(ctx context.Context) []func() resource.Resou
 		NewIntegrationInstanceAuthConfigResource,
 		NewIntegrationInstanceAuthCredentialResource,
 		NewMeshControlPlaneResource,
+		NewOrgNotificationDestinationResource,
+		NewOrgNotificationSubscriptionResource,
 		NewOrganizationPersonalAccessTokenSettingsResource,
 		NewOrganizationVpceIDAllowListResource,
 		NewPortalResource,

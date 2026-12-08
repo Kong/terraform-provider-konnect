@@ -15,7 +15,7 @@ type Config struct {
 	Path               types.String                         `tfsdk:"path"`
 	Protocol           types.String                         `tfsdk:"protocol"`
 	Proxy              *AIGatewayProxyConfig                `tfsdk:"proxy"`
-	Route              *CreateAIGatewayAgentRequestRoute    `tfsdk:"route"`
+	Route              *AIGatewayRouteConfig                `tfsdk:"route"`
 	Targets            []AIGatewayUpstreamTarget            `tfsdk:"targets"`
 	Upstream           *AIGatewayMCPServerUpstreamConfig    `tfsdk:"upstream"`
 	URL                types.String                         `tfsdk:"url"`

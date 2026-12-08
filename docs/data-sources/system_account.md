@@ -20,6 +20,13 @@ data "konnect_system_account" "my_systemaccount" {
       eq       = "...my_eq..."
     }
     konnect_managed = true
+    managed_by = {
+      key = {
+        contains = "...my_contains..."
+        eq       = "...my_eq..."
+        exists   = false
+      }
+    }
     name = {
       contains = "...my_contains..."
       eq       = "...my_eq..."
@@ -41,6 +48,11 @@ data "konnect_system_account" "my_systemaccount" {
 - `description` (String) Description of the system account.
 - `id` (String) ID of the system account.
 - `konnect_managed` (Boolean) The system account is managed by Konnect (true/false).
+- `managed_by` (Map of String) Stores information about what manages this entity, such as the tool or system responsible for its lifecycle (for example, `terraform`).
+
+Keys must be 1–63 characters long, start and end with an alphanumeric character, and may contain dashes (`-`), underscores (`_`), and dots (`.`).
+Values must be 1–127 characters long and must not be empty.
+Keys and values must not contain spaces or control characters.
 - `name` (String) Name of the system account.
 - `updated_at` (String) Timestamp of when the system account was last updated.
 
@@ -51,6 +63,10 @@ Optional:
 
 - `description` (Attributes) Filter using **one** of the following operators: `eq`, `contains` (see [below for nested schema](#nestedatt--filter--description))
 - `konnect_managed` (Boolean) Filter by a boolean value (true/false).
+- `managed_by` (Attributes Map) Filters on the resource's `managed_by` field using dot-notation, for example
+`filter[managed_by.tool]=terraform`.
+Supported operators are `eq`, `contains`, and `exists`. Well-known keys are `tool`,
+`service`, `version`, `repository`, and `namespace`. (see [below for nested schema](#nestedatt--filter--managed_by))
 - `name` (Attributes) Filter using **one** of the following operators: `eq`, `contains` (see [below for nested schema](#nestedatt--filter--name))
 
 <a id="nestedatt--filter--description"></a>
@@ -60,6 +76,16 @@ Optional:
 
 - `contains` (String) The field contains the provided value.
 - `eq` (String) The field exactly matches the provided value.
+
+
+<a id="nestedatt--filter--managed_by"></a>
+### Nested Schema for `filter.managed_by`
+
+Optional:
+
+- `contains` (String) The field contains the provided value.
+- `eq` (String) The field exactly matches the provided value.
+- `exists` (Boolean, Deprecated) Filters on whether the given field exists.
 
 
 <a id="nestedatt--filter--name"></a>

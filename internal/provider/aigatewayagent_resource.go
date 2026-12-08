@@ -307,99 +307,93 @@ func (r *AIGatewayAgentResource) Schema(ctx context.Context, req resource.Schema
 						Computed: true,
 						Optional: true,
 						Attributes: map[string]schema.Attribute{
-							"ai_gateway_route_config": schema.SingleNestedAttribute{
-								Optional: true,
-								Attributes: map[string]schema.Attribute{
-									"headers": schema.MapAttribute{
-										Computed:    true,
-										Optional:    true,
-										ElementType: jsontypes.NormalizedType{},
-										Description: `One or more lists of values indexed by header name that will cause this route to match if present in the request. The ` + "`" + `Host` + "`" + ` header cannot be used with this attribute: hosts should be specified using the ` + "`" + `hosts` + "`" + ` attribute. When ` + "`" + `headers` + "`" + ` contains only one value and that value starts with the special prefix ` + "`" + `~*` + "`" + `, the value is interpreted as a regular expression.`,
-										Validators: []validator.Map{
-											mapvalidator.ValueStringsAre(validators.IsValidJSON()),
-										},
-									},
-									"hosts": schema.ListAttribute{
-										Computed:    true,
-										Optional:    true,
-										ElementType: types.StringType,
-										Description: `A list of domain names that match this route. Note that the hosts value is case sensitive.`,
-									},
-									"https_redirect_status_code": schema.Int64Attribute{
-										Computed:    true,
-										Optional:    true,
-										Default:     int64default.StaticInt64(426),
-										Description: `The status code Kong responds with when all properties of a route match except the protocol i.e. if the protocol of the request is ` + "`" + `HTTP` + "`" + ` instead of ` + "`" + `HTTPS` + "`" + `. ` + "`" + `Location` + "`" + ` header is injected by Kong if the field is set to 301, 302, 307 or 308. Note: This config applies only if the route is configured to only accept the ` + "`" + `https` + "`" + ` protocol. Default: 426`,
-										Validators: []validator.Int64{
-											int64validator.Between(100, 599),
-										},
-									},
-									"methods": schema.ListAttribute{
-										Computed:    true,
-										Optional:    true,
-										ElementType: types.StringType,
-										Description: `A list of HTTP methods that match this route.`,
-									},
-									"paths": schema.ListAttribute{
-										Computed:    true,
-										Optional:    true,
-										ElementType: types.StringType,
-										Description: `A list of paths that match this route.`,
-									},
-									"preserve_host": schema.BoolAttribute{
-										Computed:    true,
-										Optional:    true,
-										Default:     booldefault.StaticBool(false),
-										Description: `When matching a route via one of the ` + "`" + `hosts` + "`" + ` domain names, use the request ` + "`" + `Host` + "`" + ` header in the upstream request headers. If set to ` + "`" + `false` + "`" + `, the upstream ` + "`" + `Host` + "`" + ` header will be that of the service's ` + "`" + `host` + "`" + `. Default: false`,
-									},
-									"protocols": schema.ListAttribute{
-										Computed: true,
-										Optional: true,
-										Default: listdefault.StaticValue(types.ListValueMust(types.StringType, []attr.Value{
-											types.StringValue("http"),
-											types.StringValue("https"),
-										})),
-										ElementType: types.StringType,
-										Description: `An array of the protocols this route should allow. See the [route Object](#route-object) section for a list of accepted protocols. When set to only ` + "`" + `https` + "`" + `, HTTP requests are answered with an upgrade error. When set to only ` + "`" + `http` + "`" + `, HTTPS requests are answered with an error. Default: ["http","https"]`,
-									},
-									"regex_priority": schema.Int64Attribute{
-										Computed:    true,
-										Optional:    true,
-										Default:     int64default.StaticInt64(0),
-										Description: `A number used to choose which route resolves a given request when several routes match it using regexes simultaneously. When two routes match the path and have the same ` + "`" + `regex_priority` + "`" + `, the older one (lowest ` + "`" + `created_at` + "`" + `) is used. Note that the priority for non-regex routes is different (longer non-regex routes are matched before shorter ones). Default: 0`,
-										Validators: []validator.Int64{
-											int64validator.Between(-2147483648, 2147483647),
-										},
-									},
-									"request_buffering": schema.BoolAttribute{
-										Computed:    true,
-										Optional:    true,
-										Default:     booldefault.StaticBool(true),
-										Description: `Whether to enable request body buffering or not. With HTTP 1.1, it may make sense to turn this off on services that receive data with chunked transfer encoding. Default: true`,
-									},
-									"response_buffering": schema.BoolAttribute{
-										Computed:    true,
-										Optional:    true,
-										Default:     booldefault.StaticBool(true),
-										Description: `Whether to enable response body buffering or not. With HTTP 1.1, it may make sense to turn this off on services that send data with chunked transfer encoding. Default: true`,
-									},
-									"strip_path": schema.BoolAttribute{
-										Computed:    true,
-										Optional:    true,
-										Default:     booldefault.StaticBool(true),
-										Description: `When matching a route via one of the ` + "`" + `paths` + "`" + `, strip the matching prefix from the upstream request URL. Default: true`,
-									},
-									"tags": schema.ListAttribute{
-										Computed:    true,
-										Optional:    true,
-										ElementType: types.StringType,
-										Description: `An optional set of strings associated with the route for grouping and filtering.`,
-									},
+							"headers": schema.MapAttribute{
+								Computed:    true,
+								Optional:    true,
+								ElementType: jsontypes.NormalizedType{},
+								Description: `One or more lists of values indexed by header name that will cause this route to match if present in the request. The ` + "`" + `Host` + "`" + ` header cannot be used with this attribute: hosts should be specified using the ` + "`" + `hosts` + "`" + ` attribute. When ` + "`" + `headers` + "`" + ` contains only one value and that value starts with the special prefix ` + "`" + `~*` + "`" + `, the value is interpreted as a regular expression.`,
+								Validators: []validator.Map{
+									mapvalidator.ValueStringsAre(validators.IsValidJSON()),
 								},
-								Description: `Configuration for an AI Gateway route.`,
+							},
+							"hosts": schema.ListAttribute{
+								Computed:    true,
+								Optional:    true,
+								ElementType: types.StringType,
+								Description: `A list of domain names that match this route. Note that the hosts value is case sensitive.`,
+							},
+							"https_redirect_status_code": schema.Int64Attribute{
+								Computed:    true,
+								Optional:    true,
+								Default:     int64default.StaticInt64(426),
+								Description: `The status code Kong responds with when all properties of a route match except the protocol i.e. if the protocol of the request is ` + "`" + `HTTP` + "`" + ` instead of ` + "`" + `HTTPS` + "`" + `. ` + "`" + `Location` + "`" + ` header is injected by Kong if the field is set to 301, 302, 307 or 308. Note: This config applies only if the route is configured to only accept the ` + "`" + `https` + "`" + ` protocol. Default: 426`,
+								Validators: []validator.Int64{
+									int64validator.Between(100, 599),
+								},
+							},
+							"methods": schema.ListAttribute{
+								Computed:    true,
+								Optional:    true,
+								ElementType: types.StringType,
+								Description: `A list of HTTP methods that match this route.`,
+							},
+							"paths": schema.ListAttribute{
+								Computed:    true,
+								Optional:    true,
+								ElementType: types.StringType,
+								Description: `A list of paths that match this route.`,
+							},
+							"preserve_host": schema.BoolAttribute{
+								Computed:    true,
+								Optional:    true,
+								Default:     booldefault.StaticBool(false),
+								Description: `When matching a route via one of the ` + "`" + `hosts` + "`" + ` domain names, use the request ` + "`" + `Host` + "`" + ` header in the upstream request headers. If set to ` + "`" + `false` + "`" + `, the upstream ` + "`" + `Host` + "`" + ` header will be that of the service's ` + "`" + `host` + "`" + `. Default: false`,
+							},
+							"protocols": schema.ListAttribute{
+								Computed: true,
+								Optional: true,
+								Default: listdefault.StaticValue(types.ListValueMust(types.StringType, []attr.Value{
+									types.StringValue("http"),
+									types.StringValue("https"),
+								})),
+								ElementType: types.StringType,
+								Description: `An array of the protocols this route should allow. See the [route Object](#route-object) section for a list of accepted protocols. When set to only ` + "`" + `https` + "`" + `, HTTP requests are answered with an upgrade error. When set to only ` + "`" + `http` + "`" + `, HTTPS requests are answered with an error. Default: ["http","https"]`,
+							},
+							"regex_priority": schema.Int64Attribute{
+								Computed:    true,
+								Optional:    true,
+								Default:     int64default.StaticInt64(0),
+								Description: `A number used to choose which route resolves a given request when several routes match it using regexes simultaneously. When two routes match the path and have the same ` + "`" + `regex_priority` + "`" + `, the older one (lowest ` + "`" + `created_at` + "`" + `) is used. Note that the priority for non-regex routes is different (longer non-regex routes are matched before shorter ones). Default: 0`,
+								Validators: []validator.Int64{
+									int64validator.Between(-2147483648, 2147483647),
+								},
+							},
+							"request_buffering": schema.BoolAttribute{
+								Computed:    true,
+								Optional:    true,
+								Default:     booldefault.StaticBool(true),
+								Description: `Whether to enable request body buffering or not. With HTTP 1.1, it may make sense to turn this off on services that receive data with chunked transfer encoding. Default: true`,
+							},
+							"response_buffering": schema.BoolAttribute{
+								Computed:    true,
+								Optional:    true,
+								Default:     booldefault.StaticBool(true),
+								Description: `Whether to enable response body buffering or not. With HTTP 1.1, it may make sense to turn this off on services that send data with chunked transfer encoding. Default: true`,
+							},
+							"strip_path": schema.BoolAttribute{
+								Computed:    true,
+								Optional:    true,
+								Default:     booldefault.StaticBool(true),
+								Description: `When matching a route via one of the ` + "`" + `paths` + "`" + `, strip the matching prefix from the upstream request URL. Default: true`,
+							},
+							"tags": schema.ListAttribute{
+								Computed:    true,
+								Optional:    true,
+								ElementType: types.StringType,
+								Description: `An optional set of strings associated with the route for grouping and filtering.`,
 							},
 						},
-						Description: `The route of the agent.`,
+						Description: `Configuration for an AI Gateway route.`,
 					},
 					"targets": schema.ListNestedAttribute{
 						Optional: true,

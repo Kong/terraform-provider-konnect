@@ -49,6 +49,12 @@ func (r *IdentityProviderDataSourceModel) RefreshFromSharedIdentityProvider(ctx 
 		r.Enabled = types.BoolPointerValue(resp.Enabled)
 		r.ID = types.StringPointerValue(resp.ID)
 		r.LoginPath = types.StringPointerValue(resp.LoginPath)
+		if len(resp.ManagedBy) > 0 {
+			r.ManagedBy = make(map[string]types.String, len(resp.ManagedBy))
+			for key, value := range resp.ManagedBy {
+				r.ManagedBy[key] = types.StringValue(value)
+			}
+		}
 		if resp.Type != nil {
 			r.Type = types.StringValue(string(*resp.Type))
 		} else {

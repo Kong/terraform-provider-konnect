@@ -8,12 +8,14 @@ import (
 	"github.com/hashicorp/terraform-plugin-framework/path"
 	"github.com/hashicorp/terraform-plugin-framework/resource"
 	"github.com/hashicorp/terraform-plugin-framework/resource/schema"
+	"github.com/hashicorp/terraform-plugin-framework/resource/schema/mapplanmodifier"
 	"github.com/hashicorp/terraform-plugin-framework/resource/schema/planmodifier"
 	"github.com/hashicorp/terraform-plugin-framework/resource/schema/stringdefault"
 	"github.com/hashicorp/terraform-plugin-framework/resource/schema/stringplanmodifier"
 	"github.com/hashicorp/terraform-plugin-framework/types"
 	"github.com/hashicorp/terraform-plugin-framework/types/basetypes"
 	speakeasy_int64planmodifier "github.com/kong/terraform-provider-konnect/v3/internal/planmodifiers/int64planmodifier"
+	speakeasy_mapplanmodifier "github.com/kong/terraform-provider-konnect/v3/internal/planmodifiers/mapplanmodifier"
 	speakeasy_objectplanmodifier "github.com/kong/terraform-provider-konnect/v3/internal/planmodifiers/objectplanmodifier"
 	speakeasy_stringplanmodifier "github.com/kong/terraform-provider-konnect/v3/internal/planmodifiers/stringplanmodifier"
 	tfTypes "github.com/kong/terraform-provider-konnect/v3/internal/provider/types"
@@ -44,6 +46,7 @@ type CloudGatewayCustomDomainResourceModel struct {
 	EntityVersion   types.Int64                        `tfsdk:"entity_version"`
 	ID              types.String                       `tfsdk:"id"`
 	Kind            types.String                       `tfsdk:"kind"`
+	ManagedBy       map[string]types.String            `tfsdk:"managed_by"`
 	SniID           types.String                       `tfsdk:"sni_id"`
 	State           types.String                       `tfsdk:"state"`
 	StateMetadata   *tfTypes.CustomDomainStateMetadata `tfsdk:"state_metadata"`
@@ -133,6 +136,21 @@ func (r *CloudGatewayCustomDomainResource) Schema(ctx context.Context, req resou
 					`` + "\n" +
 					`Kind of the custom domain based on Cloud Gateway deployment.` + "\n" +
 					`possible known values include one of ["dedicated.v0", "serverless.v1"]; Default: "dedicated.v0"; Requires replacement if changed.`,
+			},
+			"managed_by": schema.MapAttribute{
+				Computed: true,
+				Optional: true,
+				PlanModifiers: []planmodifier.Map{
+					mapplanmodifier.RequiresReplaceIfConfigured(),
+					speakeasy_mapplanmodifier.SuppressDiff(speakeasy_mapplanmodifier.ExplicitSuppress),
+				},
+				ElementType: types.StringType,
+				MarkdownDescription: `Stores information about what manages this entity, such as the tool or system responsible for its lifecycle (for example, ` + "`" + `terraform` + "`" + `).` + "\n" +
+					`` + "\n" +
+					`Keys must be 1–63 characters long, start and end with an alphanumeric character, and may contain dashes (` + "`" + `-` + "`" + `), underscores (` + "`" + `_` + "`" + `), and dots (` + "`" + `.` + "`" + `).` + "\n" +
+					`Values must be 1–127 characters long and must not be empty.` + "\n" +
+					`Keys and values must not contain spaces or control characters.` + "\n" +
+					`Requires replacement if changed.`,
 			},
 			"sni_id": schema.StringAttribute{
 				Computed: true,

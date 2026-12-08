@@ -28,6 +28,12 @@ func (r *CloudGatewayCustomDomainResourceModel) RefreshFromSharedCustomDomain(ct
 		} else {
 			r.Kind = types.StringNull()
 		}
+		if len(resp.ManagedBy) > 0 {
+			r.ManagedBy = make(map[string]types.String, len(resp.ManagedBy))
+			for key, value := range resp.ManagedBy {
+				r.ManagedBy[key] = types.StringValue(value)
+			}
+		}
 		r.SniID = types.StringPointerValue(resp.SniID)
 		r.State = types.StringValue(string(resp.State))
 		r.StateMetadata = &tfTypes.CustomDomainStateMetadata{}
@@ -80,6 +86,13 @@ func (r *CloudGatewayCustomDomainResourceModel) ToSharedCreateCustomDomainReques
 	var domain string
 	domain = r.Domain.ValueString()
 
+	managedBy := make(map[string]string)
+	for managedByKey := range r.ManagedBy {
+		var managedByInst string
+		managedByInst = r.ManagedBy[managedByKey].ValueString()
+
+		managedBy[managedByKey] = managedByInst
+	}
 	kind := new(shared.CustomDomainKind)
 	if !r.Kind.IsUnknown() && !r.Kind.IsNull() {
 		*kind = shared.CustomDomainKind(r.Kind.ValueString())
@@ -96,6 +109,7 @@ func (r *CloudGatewayCustomDomainResourceModel) ToSharedCreateCustomDomainReques
 		ControlPlaneID:  controlPlaneID,
 		ControlPlaneGeo: controlPlaneGeo,
 		Domain:          domain,
+		ManagedBy:       managedBy,
 		Kind:            kind,
 		Type:            typeVar,
 	}

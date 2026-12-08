@@ -27,13 +27,13 @@ type EventGatewayParsedRecordTranscodeConsumeConfigAvro struct {
 	//
 	// **Requires a minimum runtime version of `1.3`**.
 	OnUnknownField *TranscodeOnUnknownField `default:"fail" json:"on_unknown_field"`
+	// The serialization format to convert the record value into.
+	//lint:ignore U1000 accessed via reflection for JSON marshaling
+	outputFormat string `const:"avro" json:"output_format"`
 	// Determines how to look up the schema to use for the transcoded output data.
 	// Leave this unset if the output data schema isn't needed.
 	//
 	SchemaSource EventGatewayParsedRecordTranscodeSchemaSource `json:"schema_source"`
-	// The serialization format to convert the record value into.
-	//lint:ignore U1000 accessed via reflection for JSON marshaling
-	outputFormat string `const:"avro" json:"output_format"`
 }
 
 func (e EventGatewayParsedRecordTranscodeConsumeConfigAvro) MarshalJSON() ([]byte, error) {
@@ -41,7 +41,7 @@ func (e EventGatewayParsedRecordTranscodeConsumeConfigAvro) MarshalJSON() ([]byt
 }
 
 func (e *EventGatewayParsedRecordTranscodeConsumeConfigAvro) UnmarshalJSON(data []byte) error {
-	if err := utils.UnmarshalJSON(data, &e, "", false, []string{"failure_mode", "schema_source", "output_format"}); err != nil {
+	if err := utils.UnmarshalJSON(data, &e, "", false, []string{"failure_mode", "output_format", "schema_source"}); err != nil {
 		return err
 	}
 	return nil
@@ -61,6 +61,10 @@ func (e *EventGatewayParsedRecordTranscodeConsumeConfigAvro) GetOnUnknownField()
 	return e.OnUnknownField
 }
 
+func (e *EventGatewayParsedRecordTranscodeConsumeConfigAvro) GetOutputFormat() string {
+	return "avro"
+}
+
 func (e *EventGatewayParsedRecordTranscodeConsumeConfigAvro) GetSchemaSource() EventGatewayParsedRecordTranscodeSchemaSource {
 	if e == nil {
 		return EventGatewayParsedRecordTranscodeSchemaSource{}
@@ -74,8 +78,4 @@ func (e *EventGatewayParsedRecordTranscodeConsumeConfigAvro) GetSchemaSourceRefe
 
 func (e *EventGatewayParsedRecordTranscodeConsumeConfigAvro) GetSchemaSourceInline() *EventGatewayParsedRecordTranscodeSchemaSourceInline {
 	return e.GetSchemaSource().EventGatewayParsedRecordTranscodeSchemaSourceInline
-}
-
-func (e *EventGatewayParsedRecordTranscodeConsumeConfigAvro) GetOutputFormat() string {
-	return "avro"
 }

@@ -11637,9 +11637,9 @@ func (r *AIGatewayModelResourceModel) ToSharedCreateAIGatewayModelRequest(ctx co
 				} else {
 					failTimeout = nil
 				}
-				failoverCriteria := make([]shared.AIGatewayFailoverCriteria, 0, len(r.API.Config.Balancer.ConsistentHashing.FailoverCriteria))
+				failoverCriteria := make([]shared.AIGatewayModelFailoverCriteria, 0, len(r.API.Config.Balancer.ConsistentHashing.FailoverCriteria))
 				for _, failoverCriteriaItem := range r.API.Config.Balancer.ConsistentHashing.FailoverCriteria {
-					failoverCriteria = append(failoverCriteria, shared.AIGatewayFailoverCriteria(failoverCriteriaItem.ValueString()))
+					failoverCriteria = append(failoverCriteria, shared.AIGatewayModelFailoverCriteria(failoverCriteriaItem.ValueString()))
 				}
 				maxFails := new(int64)
 				if !r.API.Config.Balancer.ConsistentHashing.MaxFails.IsUnknown() && !r.API.Config.Balancer.ConsistentHashing.MaxFails.IsNull() {
@@ -11708,9 +11708,9 @@ func (r *AIGatewayModelResourceModel) ToSharedCreateAIGatewayModelRequest(ctx co
 				} else {
 					failTimeout1 = nil
 				}
-				failoverCriteria1 := make([]shared.AIGatewayFailoverCriteria, 0, len(r.API.Config.Balancer.LeastConnections.FailoverCriteria))
+				failoverCriteria1 := make([]shared.AIGatewayModelFailoverCriteria, 0, len(r.API.Config.Balancer.LeastConnections.FailoverCriteria))
 				for _, failoverCriteriaItem1 := range r.API.Config.Balancer.LeastConnections.FailoverCriteria {
-					failoverCriteria1 = append(failoverCriteria1, shared.AIGatewayFailoverCriteria(failoverCriteriaItem1.ValueString()))
+					failoverCriteria1 = append(failoverCriteria1, shared.AIGatewayModelFailoverCriteria(failoverCriteriaItem1.ValueString()))
 				}
 				maxFails1 := new(int64)
 				if !r.API.Config.Balancer.LeastConnections.MaxFails.IsUnknown() && !r.API.Config.Balancer.LeastConnections.MaxFails.IsNull() {
@@ -12123,9 +12123,9 @@ func (r *AIGatewayModelResourceModel) ToSharedCreateAIGatewayModelRequest(ctx co
 				} else {
 					failTimeout2 = nil
 				}
-				failoverCriteria2 := make([]shared.AIGatewayFailoverCriteria, 0, len(r.API.Config.Balancer.LowestLatency.FailoverCriteria))
+				failoverCriteria2 := make([]shared.AIGatewayModelFailoverCriteria, 0, len(r.API.Config.Balancer.LowestLatency.FailoverCriteria))
 				for _, failoverCriteriaItem2 := range r.API.Config.Balancer.LowestLatency.FailoverCriteria {
-					failoverCriteria2 = append(failoverCriteria2, shared.AIGatewayFailoverCriteria(failoverCriteriaItem2.ValueString()))
+					failoverCriteria2 = append(failoverCriteria2, shared.AIGatewayModelFailoverCriteria(failoverCriteriaItem2.ValueString()))
 				}
 				maxFails2 := new(int64)
 				if !r.API.Config.Balancer.LowestLatency.MaxFails.IsUnknown() && !r.API.Config.Balancer.LowestLatency.MaxFails.IsNull() {
@@ -12545,9 +12545,9 @@ func (r *AIGatewayModelResourceModel) ToSharedCreateAIGatewayModelRequest(ctx co
 				} else {
 					failTimeout3 = nil
 				}
-				failoverCriteria3 := make([]shared.AIGatewayFailoverCriteria, 0, len(r.API.Config.Balancer.LowestUsage.FailoverCriteria))
+				failoverCriteria3 := make([]shared.AIGatewayModelFailoverCriteria, 0, len(r.API.Config.Balancer.LowestUsage.FailoverCriteria))
 				for _, failoverCriteriaItem3 := range r.API.Config.Balancer.LowestUsage.FailoverCriteria {
-					failoverCriteria3 = append(failoverCriteria3, shared.AIGatewayFailoverCriteria(failoverCriteriaItem3.ValueString()))
+					failoverCriteria3 = append(failoverCriteria3, shared.AIGatewayModelFailoverCriteria(failoverCriteriaItem3.ValueString()))
 				}
 				maxFails3 := new(int64)
 				if !r.API.Config.Balancer.LowestUsage.MaxFails.IsUnknown() && !r.API.Config.Balancer.LowestUsage.MaxFails.IsNull() {
@@ -12967,9 +12967,9 @@ func (r *AIGatewayModelResourceModel) ToSharedCreateAIGatewayModelRequest(ctx co
 				} else {
 					failTimeout4 = nil
 				}
-				failoverCriteria4 := make([]shared.AIGatewayFailoverCriteria, 0, len(r.API.Config.Balancer.Priority.FailoverCriteria))
+				failoverCriteria4 := make([]shared.AIGatewayModelFailoverCriteria, 0, len(r.API.Config.Balancer.Priority.FailoverCriteria))
 				for _, failoverCriteriaItem4 := range r.API.Config.Balancer.Priority.FailoverCriteria {
-					failoverCriteria4 = append(failoverCriteria4, shared.AIGatewayFailoverCriteria(failoverCriteriaItem4.ValueString()))
+					failoverCriteria4 = append(failoverCriteria4, shared.AIGatewayModelFailoverCriteria(failoverCriteriaItem4.ValueString()))
 				}
 				maxFails4 := new(int64)
 				if !r.API.Config.Balancer.Priority.MaxFails.IsUnknown() && !r.API.Config.Balancer.Priority.MaxFails.IsNull() {
@@ -13382,9 +13382,9 @@ func (r *AIGatewayModelResourceModel) ToSharedCreateAIGatewayModelRequest(ctx co
 				} else {
 					failTimeout5 = nil
 				}
-				failoverCriteria5 := make([]shared.AIGatewayFailoverCriteria, 0, len(r.API.Config.Balancer.RoundRobin.FailoverCriteria))
+				failoverCriteria5 := make([]shared.AIGatewayModelFailoverCriteria, 0, len(r.API.Config.Balancer.RoundRobin.FailoverCriteria))
 				for _, failoverCriteriaItem5 := range r.API.Config.Balancer.RoundRobin.FailoverCriteria {
-					failoverCriteria5 = append(failoverCriteria5, shared.AIGatewayFailoverCriteria(failoverCriteriaItem5.ValueString()))
+					failoverCriteria5 = append(failoverCriteria5, shared.AIGatewayModelFailoverCriteria(failoverCriteriaItem5.ValueString()))
 				}
 				maxFails5 := new(int64)
 				if !r.API.Config.Balancer.RoundRobin.MaxFails.IsUnknown() && !r.API.Config.Balancer.RoundRobin.MaxFails.IsNull() {
@@ -13797,9 +13797,9 @@ func (r *AIGatewayModelResourceModel) ToSharedCreateAIGatewayModelRequest(ctx co
 				} else {
 					failTimeout6 = nil
 				}
-				failoverCriteria6 := make([]shared.AIGatewayFailoverCriteria, 0, len(r.API.Config.Balancer.Semantic.FailoverCriteria))
+				failoverCriteria6 := make([]shared.AIGatewayModelFailoverCriteria, 0, len(r.API.Config.Balancer.Semantic.FailoverCriteria))
 				for _, failoverCriteriaItem6 := range r.API.Config.Balancer.Semantic.FailoverCriteria {
-					failoverCriteria6 = append(failoverCriteria6, shared.AIGatewayFailoverCriteria(failoverCriteriaItem6.ValueString()))
+					failoverCriteria6 = append(failoverCriteria6, shared.AIGatewayModelFailoverCriteria(failoverCriteriaItem6.ValueString()))
 				}
 				maxFails6 := new(int64)
 				if !r.API.Config.Balancer.Semantic.MaxFails.IsUnknown() && !r.API.Config.Balancer.Semantic.MaxFails.IsNull() {
@@ -19641,9 +19641,9 @@ func (r *AIGatewayModelResourceModel) ToSharedCreateAIGatewayModelRequest(ctx co
 				} else {
 					failTimeout7 = nil
 				}
-				failoverCriteria7 := make([]shared.AIGatewayFailoverCriteria, 0, len(r.Model.Config.Balancer.ConsistentHashing.FailoverCriteria))
+				failoverCriteria7 := make([]shared.AIGatewayModelFailoverCriteria, 0, len(r.Model.Config.Balancer.ConsistentHashing.FailoverCriteria))
 				for _, failoverCriteriaItem7 := range r.Model.Config.Balancer.ConsistentHashing.FailoverCriteria {
-					failoverCriteria7 = append(failoverCriteria7, shared.AIGatewayFailoverCriteria(failoverCriteriaItem7.ValueString()))
+					failoverCriteria7 = append(failoverCriteria7, shared.AIGatewayModelFailoverCriteria(failoverCriteriaItem7.ValueString()))
 				}
 				maxFails7 := new(int64)
 				if !r.Model.Config.Balancer.ConsistentHashing.MaxFails.IsUnknown() && !r.Model.Config.Balancer.ConsistentHashing.MaxFails.IsNull() {
@@ -19712,9 +19712,9 @@ func (r *AIGatewayModelResourceModel) ToSharedCreateAIGatewayModelRequest(ctx co
 				} else {
 					failTimeout8 = nil
 				}
-				failoverCriteria8 := make([]shared.AIGatewayFailoverCriteria, 0, len(r.Model.Config.Balancer.LeastConnections.FailoverCriteria))
+				failoverCriteria8 := make([]shared.AIGatewayModelFailoverCriteria, 0, len(r.Model.Config.Balancer.LeastConnections.FailoverCriteria))
 				for _, failoverCriteriaItem8 := range r.Model.Config.Balancer.LeastConnections.FailoverCriteria {
-					failoverCriteria8 = append(failoverCriteria8, shared.AIGatewayFailoverCriteria(failoverCriteriaItem8.ValueString()))
+					failoverCriteria8 = append(failoverCriteria8, shared.AIGatewayModelFailoverCriteria(failoverCriteriaItem8.ValueString()))
 				}
 				maxFails8 := new(int64)
 				if !r.Model.Config.Balancer.LeastConnections.MaxFails.IsUnknown() && !r.Model.Config.Balancer.LeastConnections.MaxFails.IsNull() {
@@ -20127,9 +20127,9 @@ func (r *AIGatewayModelResourceModel) ToSharedCreateAIGatewayModelRequest(ctx co
 				} else {
 					failTimeout9 = nil
 				}
-				failoverCriteria9 := make([]shared.AIGatewayFailoverCriteria, 0, len(r.Model.Config.Balancer.LowestLatency.FailoverCriteria))
+				failoverCriteria9 := make([]shared.AIGatewayModelFailoverCriteria, 0, len(r.Model.Config.Balancer.LowestLatency.FailoverCriteria))
 				for _, failoverCriteriaItem9 := range r.Model.Config.Balancer.LowestLatency.FailoverCriteria {
-					failoverCriteria9 = append(failoverCriteria9, shared.AIGatewayFailoverCriteria(failoverCriteriaItem9.ValueString()))
+					failoverCriteria9 = append(failoverCriteria9, shared.AIGatewayModelFailoverCriteria(failoverCriteriaItem9.ValueString()))
 				}
 				maxFails9 := new(int64)
 				if !r.Model.Config.Balancer.LowestLatency.MaxFails.IsUnknown() && !r.Model.Config.Balancer.LowestLatency.MaxFails.IsNull() {
@@ -20549,9 +20549,9 @@ func (r *AIGatewayModelResourceModel) ToSharedCreateAIGatewayModelRequest(ctx co
 				} else {
 					failTimeout10 = nil
 				}
-				failoverCriteria10 := make([]shared.AIGatewayFailoverCriteria, 0, len(r.Model.Config.Balancer.LowestUsage.FailoverCriteria))
+				failoverCriteria10 := make([]shared.AIGatewayModelFailoverCriteria, 0, len(r.Model.Config.Balancer.LowestUsage.FailoverCriteria))
 				for _, failoverCriteriaItem10 := range r.Model.Config.Balancer.LowestUsage.FailoverCriteria {
-					failoverCriteria10 = append(failoverCriteria10, shared.AIGatewayFailoverCriteria(failoverCriteriaItem10.ValueString()))
+					failoverCriteria10 = append(failoverCriteria10, shared.AIGatewayModelFailoverCriteria(failoverCriteriaItem10.ValueString()))
 				}
 				maxFails10 := new(int64)
 				if !r.Model.Config.Balancer.LowestUsage.MaxFails.IsUnknown() && !r.Model.Config.Balancer.LowestUsage.MaxFails.IsNull() {
@@ -20971,9 +20971,9 @@ func (r *AIGatewayModelResourceModel) ToSharedCreateAIGatewayModelRequest(ctx co
 				} else {
 					failTimeout11 = nil
 				}
-				failoverCriteria11 := make([]shared.AIGatewayFailoverCriteria, 0, len(r.Model.Config.Balancer.Priority.FailoverCriteria))
+				failoverCriteria11 := make([]shared.AIGatewayModelFailoverCriteria, 0, len(r.Model.Config.Balancer.Priority.FailoverCriteria))
 				for _, failoverCriteriaItem11 := range r.Model.Config.Balancer.Priority.FailoverCriteria {
-					failoverCriteria11 = append(failoverCriteria11, shared.AIGatewayFailoverCriteria(failoverCriteriaItem11.ValueString()))
+					failoverCriteria11 = append(failoverCriteria11, shared.AIGatewayModelFailoverCriteria(failoverCriteriaItem11.ValueString()))
 				}
 				maxFails11 := new(int64)
 				if !r.Model.Config.Balancer.Priority.MaxFails.IsUnknown() && !r.Model.Config.Balancer.Priority.MaxFails.IsNull() {
@@ -21386,9 +21386,9 @@ func (r *AIGatewayModelResourceModel) ToSharedCreateAIGatewayModelRequest(ctx co
 				} else {
 					failTimeout12 = nil
 				}
-				failoverCriteria12 := make([]shared.AIGatewayFailoverCriteria, 0, len(r.Model.Config.Balancer.RoundRobin.FailoverCriteria))
+				failoverCriteria12 := make([]shared.AIGatewayModelFailoverCriteria, 0, len(r.Model.Config.Balancer.RoundRobin.FailoverCriteria))
 				for _, failoverCriteriaItem12 := range r.Model.Config.Balancer.RoundRobin.FailoverCriteria {
-					failoverCriteria12 = append(failoverCriteria12, shared.AIGatewayFailoverCriteria(failoverCriteriaItem12.ValueString()))
+					failoverCriteria12 = append(failoverCriteria12, shared.AIGatewayModelFailoverCriteria(failoverCriteriaItem12.ValueString()))
 				}
 				maxFails12 := new(int64)
 				if !r.Model.Config.Balancer.RoundRobin.MaxFails.IsUnknown() && !r.Model.Config.Balancer.RoundRobin.MaxFails.IsNull() {
@@ -21801,9 +21801,9 @@ func (r *AIGatewayModelResourceModel) ToSharedCreateAIGatewayModelRequest(ctx co
 				} else {
 					failTimeout13 = nil
 				}
-				failoverCriteria13 := make([]shared.AIGatewayFailoverCriteria, 0, len(r.Model.Config.Balancer.Semantic.FailoverCriteria))
+				failoverCriteria13 := make([]shared.AIGatewayModelFailoverCriteria, 0, len(r.Model.Config.Balancer.Semantic.FailoverCriteria))
 				for _, failoverCriteriaItem13 := range r.Model.Config.Balancer.Semantic.FailoverCriteria {
-					failoverCriteria13 = append(failoverCriteria13, shared.AIGatewayFailoverCriteria(failoverCriteriaItem13.ValueString()))
+					failoverCriteria13 = append(failoverCriteria13, shared.AIGatewayModelFailoverCriteria(failoverCriteriaItem13.ValueString()))
 				}
 				maxFails13 := new(int64)
 				if !r.Model.Config.Balancer.Semantic.MaxFails.IsUnknown() && !r.Model.Config.Balancer.Semantic.MaxFails.IsNull() {
@@ -27642,9 +27642,9 @@ func (r *AIGatewayModelResourceModel) ToSharedUpdateAIGatewayModelRequest(ctx co
 				} else {
 					failTimeout = nil
 				}
-				failoverCriteria := make([]shared.AIGatewayFailoverCriteria, 0, len(r.API.Config.Balancer.ConsistentHashing.FailoverCriteria))
+				failoverCriteria := make([]shared.AIGatewayModelFailoverCriteria, 0, len(r.API.Config.Balancer.ConsistentHashing.FailoverCriteria))
 				for _, failoverCriteriaItem := range r.API.Config.Balancer.ConsistentHashing.FailoverCriteria {
-					failoverCriteria = append(failoverCriteria, shared.AIGatewayFailoverCriteria(failoverCriteriaItem.ValueString()))
+					failoverCriteria = append(failoverCriteria, shared.AIGatewayModelFailoverCriteria(failoverCriteriaItem.ValueString()))
 				}
 				maxFails := new(int64)
 				if !r.API.Config.Balancer.ConsistentHashing.MaxFails.IsUnknown() && !r.API.Config.Balancer.ConsistentHashing.MaxFails.IsNull() {
@@ -27713,9 +27713,9 @@ func (r *AIGatewayModelResourceModel) ToSharedUpdateAIGatewayModelRequest(ctx co
 				} else {
 					failTimeout1 = nil
 				}
-				failoverCriteria1 := make([]shared.AIGatewayFailoverCriteria, 0, len(r.API.Config.Balancer.LeastConnections.FailoverCriteria))
+				failoverCriteria1 := make([]shared.AIGatewayModelFailoverCriteria, 0, len(r.API.Config.Balancer.LeastConnections.FailoverCriteria))
 				for _, failoverCriteriaItem1 := range r.API.Config.Balancer.LeastConnections.FailoverCriteria {
-					failoverCriteria1 = append(failoverCriteria1, shared.AIGatewayFailoverCriteria(failoverCriteriaItem1.ValueString()))
+					failoverCriteria1 = append(failoverCriteria1, shared.AIGatewayModelFailoverCriteria(failoverCriteriaItem1.ValueString()))
 				}
 				maxFails1 := new(int64)
 				if !r.API.Config.Balancer.LeastConnections.MaxFails.IsUnknown() && !r.API.Config.Balancer.LeastConnections.MaxFails.IsNull() {
@@ -28128,9 +28128,9 @@ func (r *AIGatewayModelResourceModel) ToSharedUpdateAIGatewayModelRequest(ctx co
 				} else {
 					failTimeout2 = nil
 				}
-				failoverCriteria2 := make([]shared.AIGatewayFailoverCriteria, 0, len(r.API.Config.Balancer.LowestLatency.FailoverCriteria))
+				failoverCriteria2 := make([]shared.AIGatewayModelFailoverCriteria, 0, len(r.API.Config.Balancer.LowestLatency.FailoverCriteria))
 				for _, failoverCriteriaItem2 := range r.API.Config.Balancer.LowestLatency.FailoverCriteria {
-					failoverCriteria2 = append(failoverCriteria2, shared.AIGatewayFailoverCriteria(failoverCriteriaItem2.ValueString()))
+					failoverCriteria2 = append(failoverCriteria2, shared.AIGatewayModelFailoverCriteria(failoverCriteriaItem2.ValueString()))
 				}
 				maxFails2 := new(int64)
 				if !r.API.Config.Balancer.LowestLatency.MaxFails.IsUnknown() && !r.API.Config.Balancer.LowestLatency.MaxFails.IsNull() {
@@ -28550,9 +28550,9 @@ func (r *AIGatewayModelResourceModel) ToSharedUpdateAIGatewayModelRequest(ctx co
 				} else {
 					failTimeout3 = nil
 				}
-				failoverCriteria3 := make([]shared.AIGatewayFailoverCriteria, 0, len(r.API.Config.Balancer.LowestUsage.FailoverCriteria))
+				failoverCriteria3 := make([]shared.AIGatewayModelFailoverCriteria, 0, len(r.API.Config.Balancer.LowestUsage.FailoverCriteria))
 				for _, failoverCriteriaItem3 := range r.API.Config.Balancer.LowestUsage.FailoverCriteria {
-					failoverCriteria3 = append(failoverCriteria3, shared.AIGatewayFailoverCriteria(failoverCriteriaItem3.ValueString()))
+					failoverCriteria3 = append(failoverCriteria3, shared.AIGatewayModelFailoverCriteria(failoverCriteriaItem3.ValueString()))
 				}
 				maxFails3 := new(int64)
 				if !r.API.Config.Balancer.LowestUsage.MaxFails.IsUnknown() && !r.API.Config.Balancer.LowestUsage.MaxFails.IsNull() {
@@ -28972,9 +28972,9 @@ func (r *AIGatewayModelResourceModel) ToSharedUpdateAIGatewayModelRequest(ctx co
 				} else {
 					failTimeout4 = nil
 				}
-				failoverCriteria4 := make([]shared.AIGatewayFailoverCriteria, 0, len(r.API.Config.Balancer.Priority.FailoverCriteria))
+				failoverCriteria4 := make([]shared.AIGatewayModelFailoverCriteria, 0, len(r.API.Config.Balancer.Priority.FailoverCriteria))
 				for _, failoverCriteriaItem4 := range r.API.Config.Balancer.Priority.FailoverCriteria {
-					failoverCriteria4 = append(failoverCriteria4, shared.AIGatewayFailoverCriteria(failoverCriteriaItem4.ValueString()))
+					failoverCriteria4 = append(failoverCriteria4, shared.AIGatewayModelFailoverCriteria(failoverCriteriaItem4.ValueString()))
 				}
 				maxFails4 := new(int64)
 				if !r.API.Config.Balancer.Priority.MaxFails.IsUnknown() && !r.API.Config.Balancer.Priority.MaxFails.IsNull() {
@@ -29387,9 +29387,9 @@ func (r *AIGatewayModelResourceModel) ToSharedUpdateAIGatewayModelRequest(ctx co
 				} else {
 					failTimeout5 = nil
 				}
-				failoverCriteria5 := make([]shared.AIGatewayFailoverCriteria, 0, len(r.API.Config.Balancer.RoundRobin.FailoverCriteria))
+				failoverCriteria5 := make([]shared.AIGatewayModelFailoverCriteria, 0, len(r.API.Config.Balancer.RoundRobin.FailoverCriteria))
 				for _, failoverCriteriaItem5 := range r.API.Config.Balancer.RoundRobin.FailoverCriteria {
-					failoverCriteria5 = append(failoverCriteria5, shared.AIGatewayFailoverCriteria(failoverCriteriaItem5.ValueString()))
+					failoverCriteria5 = append(failoverCriteria5, shared.AIGatewayModelFailoverCriteria(failoverCriteriaItem5.ValueString()))
 				}
 				maxFails5 := new(int64)
 				if !r.API.Config.Balancer.RoundRobin.MaxFails.IsUnknown() && !r.API.Config.Balancer.RoundRobin.MaxFails.IsNull() {
@@ -29802,9 +29802,9 @@ func (r *AIGatewayModelResourceModel) ToSharedUpdateAIGatewayModelRequest(ctx co
 				} else {
 					failTimeout6 = nil
 				}
-				failoverCriteria6 := make([]shared.AIGatewayFailoverCriteria, 0, len(r.API.Config.Balancer.Semantic.FailoverCriteria))
+				failoverCriteria6 := make([]shared.AIGatewayModelFailoverCriteria, 0, len(r.API.Config.Balancer.Semantic.FailoverCriteria))
 				for _, failoverCriteriaItem6 := range r.API.Config.Balancer.Semantic.FailoverCriteria {
-					failoverCriteria6 = append(failoverCriteria6, shared.AIGatewayFailoverCriteria(failoverCriteriaItem6.ValueString()))
+					failoverCriteria6 = append(failoverCriteria6, shared.AIGatewayModelFailoverCriteria(failoverCriteriaItem6.ValueString()))
 				}
 				maxFails6 := new(int64)
 				if !r.API.Config.Balancer.Semantic.MaxFails.IsUnknown() && !r.API.Config.Balancer.Semantic.MaxFails.IsNull() {
@@ -35646,9 +35646,9 @@ func (r *AIGatewayModelResourceModel) ToSharedUpdateAIGatewayModelRequest(ctx co
 				} else {
 					failTimeout7 = nil
 				}
-				failoverCriteria7 := make([]shared.AIGatewayFailoverCriteria, 0, len(r.Model.Config.Balancer.ConsistentHashing.FailoverCriteria))
+				failoverCriteria7 := make([]shared.AIGatewayModelFailoverCriteria, 0, len(r.Model.Config.Balancer.ConsistentHashing.FailoverCriteria))
 				for _, failoverCriteriaItem7 := range r.Model.Config.Balancer.ConsistentHashing.FailoverCriteria {
-					failoverCriteria7 = append(failoverCriteria7, shared.AIGatewayFailoverCriteria(failoverCriteriaItem7.ValueString()))
+					failoverCriteria7 = append(failoverCriteria7, shared.AIGatewayModelFailoverCriteria(failoverCriteriaItem7.ValueString()))
 				}
 				maxFails7 := new(int64)
 				if !r.Model.Config.Balancer.ConsistentHashing.MaxFails.IsUnknown() && !r.Model.Config.Balancer.ConsistentHashing.MaxFails.IsNull() {
@@ -35717,9 +35717,9 @@ func (r *AIGatewayModelResourceModel) ToSharedUpdateAIGatewayModelRequest(ctx co
 				} else {
 					failTimeout8 = nil
 				}
-				failoverCriteria8 := make([]shared.AIGatewayFailoverCriteria, 0, len(r.Model.Config.Balancer.LeastConnections.FailoverCriteria))
+				failoverCriteria8 := make([]shared.AIGatewayModelFailoverCriteria, 0, len(r.Model.Config.Balancer.LeastConnections.FailoverCriteria))
 				for _, failoverCriteriaItem8 := range r.Model.Config.Balancer.LeastConnections.FailoverCriteria {
-					failoverCriteria8 = append(failoverCriteria8, shared.AIGatewayFailoverCriteria(failoverCriteriaItem8.ValueString()))
+					failoverCriteria8 = append(failoverCriteria8, shared.AIGatewayModelFailoverCriteria(failoverCriteriaItem8.ValueString()))
 				}
 				maxFails8 := new(int64)
 				if !r.Model.Config.Balancer.LeastConnections.MaxFails.IsUnknown() && !r.Model.Config.Balancer.LeastConnections.MaxFails.IsNull() {
@@ -36132,9 +36132,9 @@ func (r *AIGatewayModelResourceModel) ToSharedUpdateAIGatewayModelRequest(ctx co
 				} else {
 					failTimeout9 = nil
 				}
-				failoverCriteria9 := make([]shared.AIGatewayFailoverCriteria, 0, len(r.Model.Config.Balancer.LowestLatency.FailoverCriteria))
+				failoverCriteria9 := make([]shared.AIGatewayModelFailoverCriteria, 0, len(r.Model.Config.Balancer.LowestLatency.FailoverCriteria))
 				for _, failoverCriteriaItem9 := range r.Model.Config.Balancer.LowestLatency.FailoverCriteria {
-					failoverCriteria9 = append(failoverCriteria9, shared.AIGatewayFailoverCriteria(failoverCriteriaItem9.ValueString()))
+					failoverCriteria9 = append(failoverCriteria9, shared.AIGatewayModelFailoverCriteria(failoverCriteriaItem9.ValueString()))
 				}
 				maxFails9 := new(int64)
 				if !r.Model.Config.Balancer.LowestLatency.MaxFails.IsUnknown() && !r.Model.Config.Balancer.LowestLatency.MaxFails.IsNull() {
@@ -36554,9 +36554,9 @@ func (r *AIGatewayModelResourceModel) ToSharedUpdateAIGatewayModelRequest(ctx co
 				} else {
 					failTimeout10 = nil
 				}
-				failoverCriteria10 := make([]shared.AIGatewayFailoverCriteria, 0, len(r.Model.Config.Balancer.LowestUsage.FailoverCriteria))
+				failoverCriteria10 := make([]shared.AIGatewayModelFailoverCriteria, 0, len(r.Model.Config.Balancer.LowestUsage.FailoverCriteria))
 				for _, failoverCriteriaItem10 := range r.Model.Config.Balancer.LowestUsage.FailoverCriteria {
-					failoverCriteria10 = append(failoverCriteria10, shared.AIGatewayFailoverCriteria(failoverCriteriaItem10.ValueString()))
+					failoverCriteria10 = append(failoverCriteria10, shared.AIGatewayModelFailoverCriteria(failoverCriteriaItem10.ValueString()))
 				}
 				maxFails10 := new(int64)
 				if !r.Model.Config.Balancer.LowestUsage.MaxFails.IsUnknown() && !r.Model.Config.Balancer.LowestUsage.MaxFails.IsNull() {
@@ -36976,9 +36976,9 @@ func (r *AIGatewayModelResourceModel) ToSharedUpdateAIGatewayModelRequest(ctx co
 				} else {
 					failTimeout11 = nil
 				}
-				failoverCriteria11 := make([]shared.AIGatewayFailoverCriteria, 0, len(r.Model.Config.Balancer.Priority.FailoverCriteria))
+				failoverCriteria11 := make([]shared.AIGatewayModelFailoverCriteria, 0, len(r.Model.Config.Balancer.Priority.FailoverCriteria))
 				for _, failoverCriteriaItem11 := range r.Model.Config.Balancer.Priority.FailoverCriteria {
-					failoverCriteria11 = append(failoverCriteria11, shared.AIGatewayFailoverCriteria(failoverCriteriaItem11.ValueString()))
+					failoverCriteria11 = append(failoverCriteria11, shared.AIGatewayModelFailoverCriteria(failoverCriteriaItem11.ValueString()))
 				}
 				maxFails11 := new(int64)
 				if !r.Model.Config.Balancer.Priority.MaxFails.IsUnknown() && !r.Model.Config.Balancer.Priority.MaxFails.IsNull() {
@@ -37391,9 +37391,9 @@ func (r *AIGatewayModelResourceModel) ToSharedUpdateAIGatewayModelRequest(ctx co
 				} else {
 					failTimeout12 = nil
 				}
-				failoverCriteria12 := make([]shared.AIGatewayFailoverCriteria, 0, len(r.Model.Config.Balancer.RoundRobin.FailoverCriteria))
+				failoverCriteria12 := make([]shared.AIGatewayModelFailoverCriteria, 0, len(r.Model.Config.Balancer.RoundRobin.FailoverCriteria))
 				for _, failoverCriteriaItem12 := range r.Model.Config.Balancer.RoundRobin.FailoverCriteria {
-					failoverCriteria12 = append(failoverCriteria12, shared.AIGatewayFailoverCriteria(failoverCriteriaItem12.ValueString()))
+					failoverCriteria12 = append(failoverCriteria12, shared.AIGatewayModelFailoverCriteria(failoverCriteriaItem12.ValueString()))
 				}
 				maxFails12 := new(int64)
 				if !r.Model.Config.Balancer.RoundRobin.MaxFails.IsUnknown() && !r.Model.Config.Balancer.RoundRobin.MaxFails.IsNull() {
@@ -37806,9 +37806,9 @@ func (r *AIGatewayModelResourceModel) ToSharedUpdateAIGatewayModelRequest(ctx co
 				} else {
 					failTimeout13 = nil
 				}
-				failoverCriteria13 := make([]shared.AIGatewayFailoverCriteria, 0, len(r.Model.Config.Balancer.Semantic.FailoverCriteria))
+				failoverCriteria13 := make([]shared.AIGatewayModelFailoverCriteria, 0, len(r.Model.Config.Balancer.Semantic.FailoverCriteria))
 				for _, failoverCriteriaItem13 := range r.Model.Config.Balancer.Semantic.FailoverCriteria {
-					failoverCriteria13 = append(failoverCriteria13, shared.AIGatewayFailoverCriteria(failoverCriteriaItem13.ValueString()))
+					failoverCriteria13 = append(failoverCriteria13, shared.AIGatewayModelFailoverCriteria(failoverCriteriaItem13.ValueString()))
 				}
 				maxFails13 := new(int64)
 				if !r.Model.Config.Balancer.Semantic.MaxFails.IsUnknown() && !r.Model.Config.Balancer.Semantic.MaxFails.IsNull() {

@@ -25,6 +25,9 @@ resource "konnect_cloud_gateway_transit_gateway" "my_cloudgatewaytransitgateway"
         ]
       }
     ]
+    managed_by = {
+      key = "value"
+    }
     name = "us-east-2 transit gateway"
     transit_gateway_attachment_config = {
       kind          = "aws-resource-endpoint-attachment"
@@ -53,6 +56,9 @@ resource "konnect_cloud_gateway_transit_gateway" "my_cloudgatewaytransitgateway"
         ]
       }
     ]
+    managed_by = {
+      key = "value"
+    }
     name = "us-east-2 transit gateway"
     transit_gateway_attachment_config = {
       kind               = "aws-transit-gateway-attachment"
@@ -76,6 +82,9 @@ resource "konnect_cloud_gateway_transit_gateway" "my_cloudgatewaytransitgateway"
         ]
       }
     ]
+    managed_by = {
+      key = "value"
+    }
     name = "us-east-2 transit gateway"
     transit_gateway_attachment_config = {
       kind            = "aws-vpc-peering-attachment"
@@ -95,6 +104,9 @@ resource "konnect_cloud_gateway_transit_gateway" "my_cloudgatewaytransitgateway"
         ]
       }
     ]
+    managed_by = {
+      key = "value"
+    }
     name = "us-east-2 transit gateway"
     transit_gateway_attachment_config = {
       kind                = "azure-vnet-peering-attachment"
@@ -115,6 +127,9 @@ resource "konnect_cloud_gateway_transit_gateway" "my_cloudgatewaytransitgateway"
         ]
       }
     ]
+    managed_by = {
+      key = "value"
+    }
     name = "us-east-2 transit gateway"
     transit_gateway_attachment_config = {
       kind                = "azure-vhub-peering-attachment"
@@ -135,6 +150,9 @@ resource "konnect_cloud_gateway_transit_gateway" "my_cloudgatewaytransitgateway"
         ]
       }
     ]
+    managed_by = {
+      key = "value"
+    }
     name = "us-east-2 transit gateway"
     transit_gateway_attachment_config = {
       kind            = "gcp-vpc-peering-attachment"
@@ -199,6 +217,11 @@ Optional:
 - `dns_config` (Attributes List) List of mappings from remote DNS server IP address sets to proxied internal domains, for a transit gateway
 attachment.
 Requires replacement if changed. (see [below for nested schema](#nestedatt--aws_resource_endpoint_gateway--dns_config))
+- `managed_by` (Map of String) Stores information about what manages this entity, such as the tool or system responsible for its lifecycle (for example, `terraform`).
+
+Keys must be 1–63 characters long, start and end with an alphanumeric character, and may contain dashes (`-`), underscores (`_`), and dots (`.`).
+Values must be 1–127 characters long and must not be empty.
+Keys and values must not contain spaces or control characters.
 
 <a id="nestedatt--aws_resource_endpoint_gateway--transit_gateway_attachment_config"></a>
 ### Nested Schema for `aws_resource_endpoint_gateway.transit_gateway_attachment_config`
@@ -249,6 +272,11 @@ Optional:
 - `dns_config` (Attributes List) List of mappings from remote DNS server IP address sets to proxied internal domains, for a transit gateway
 attachment.
 Requires replacement if changed. (see [below for nested schema](#nestedatt--aws_transit_gateway--dns_config))
+- `managed_by` (Map of String) Stores information about what manages this entity, such as the tool or system responsible for its lifecycle (for example, `terraform`).
+
+Keys must be 1–63 characters long, start and end with an alphanumeric character, and may contain dashes (`-`), underscores (`_`), and dots (`.`).
+Values must be 1–127 characters long and must not be empty.
+Keys and values must not contain spaces or control characters.
 
 <a id="nestedatt--aws_transit_gateway--transit_gateway_attachment_config"></a>
 ### Nested Schema for `aws_transit_gateway.transit_gateway_attachment_config`
@@ -288,6 +316,12 @@ Optional:
 - `dns_config` (Attributes List) List of mappings from remote DNS server IP address sets to proxied internal domains, for a transit gateway
 attachment.
 Requires replacement if changed. (see [below for nested schema](#nestedatt--aws_vpc_peering_gateway--dns_config))
+- `managed_by` (Map of String) Stores information about what manages this entity, such as the tool or system responsible for its lifecycle (for example, `terraform`).
+
+Keys must be 1–63 characters long, start and end with an alphanumeric character, and may contain dashes (`-`), underscores (`_`), and dots (`.`).
+Values must be 1–127 characters long and must not be empty.
+Keys and values must not contain spaces or control characters.
+Requires replacement if changed.
 
 <a id="nestedatt--aws_vpc_peering_gateway--transit_gateway_attachment_config"></a>
 ### Nested Schema for `aws_vpc_peering_gateway.transit_gateway_attachment_config`
@@ -325,6 +359,12 @@ Optional:
 - `dns_config` (Attributes List) List of mappings from remote DNS server IP address sets to proxied internal domains, for a transit gateway
 attachment.
 Requires replacement if changed. (see [below for nested schema](#nestedatt--azure_transit_gateway--dns_config))
+- `managed_by` (Map of String) Stores information about what manages this entity, such as the tool or system responsible for its lifecycle (for example, `terraform`).
+
+Keys must be 1–63 characters long, start and end with an alphanumeric character, and may contain dashes (`-`), underscores (`_`), and dots (`.`).
+Values must be 1–127 characters long and must not be empty.
+Keys and values must not contain spaces or control characters.
+Requires replacement if changed.
 
 <a id="nestedatt--azure_transit_gateway--transit_gateway_attachment_config"></a>
 ### Nested Schema for `azure_transit_gateway.transit_gateway_attachment_config`
@@ -363,6 +403,12 @@ Optional:
 - `dns_config` (Attributes List) List of mappings from remote DNS server IP address sets to proxied internal domains, for a transit gateway
 attachment.
 Requires replacement if changed. (see [below for nested schema](#nestedatt--azure_vhub_peering_gateway--dns_config))
+- `managed_by` (Map of String) Stores information about what manages this entity, such as the tool or system responsible for its lifecycle (for example, `terraform`).
+
+Keys must be 1–63 characters long, start and end with an alphanumeric character, and may contain dashes (`-`), underscores (`_`), and dots (`.`).
+Values must be 1–127 characters long and must not be empty.
+Keys and values must not contain spaces or control characters.
+Requires replacement if changed.
 
 <a id="nestedatt--azure_vhub_peering_gateway--transit_gateway_attachment_config"></a>
 ### Nested Schema for `azure_vhub_peering_gateway.transit_gateway_attachment_config`
@@ -401,6 +447,12 @@ Optional:
 - `dns_config` (Attributes List) List of mappings from remote DNS server IP address sets to proxied internal domains, for a transit gateway
 attachment.
 Requires replacement if changed. (see [below for nested schema](#nestedatt--gcp_vpc_peering_transit_gateway--dns_config))
+- `managed_by` (Map of String) Stores information about what manages this entity, such as the tool or system responsible for its lifecycle (for example, `terraform`).
+
+Keys must be 1–63 characters long, start and end with an alphanumeric character, and may contain dashes (`-`), underscores (`_`), and dots (`.`).
+Values must be 1–127 characters long and must not be empty.
+Keys and values must not contain spaces or control characters.
+Requires replacement if changed.
 
 <a id="nestedatt--gcp_vpc_peering_transit_gateway--transit_gateway_attachment_config"></a>
 ### Nested Schema for `gcp_vpc_peering_transit_gateway.transit_gateway_attachment_config`
@@ -435,6 +487,11 @@ attachment. (see [below for nested schema](#nestedatt--aws_resource_endpoint_gat
 - `entity_version` (Number) Monotonically-increasing version count of the transit gateway, to indicate the order of updates to the
 transit gateway.
 - `id` (String)
+- `managed_by` (Map of String) Stores information about what manages this entity, such as the tool or system responsible for its lifecycle (for example, `terraform`).
+
+Keys must be 1–63 characters long, start and end with an alphanumeric character, and may contain dashes (`-`), underscores (`_`), and dots (`.`).
+Values must be 1–127 characters long and must not be empty.
+Keys and values must not contain spaces or control characters.
 - `name` (String) Human-readable name of the transit gateway.
 - `state` (String) The current state of the Transit Gateway. Possible values:
 - `created` - The attachment has been created but is not attached to transit gateway.
@@ -507,6 +564,11 @@ attachment. (see [below for nested schema](#nestedatt--aws_transit_gateway_respo
 - `entity_version` (Number) Monotonically-increasing version count of the transit gateway, to indicate the order of updates to the
 transit gateway.
 - `id` (String)
+- `managed_by` (Map of String) Stores information about what manages this entity, such as the tool or system responsible for its lifecycle (for example, `terraform`).
+
+Keys must be 1–63 characters long, start and end with an alphanumeric character, and may contain dashes (`-`), underscores (`_`), and dots (`.`).
+Values must be 1–127 characters long and must not be empty.
+Keys and values must not contain spaces or control characters.
 - `name` (String) Human-readable name of the transit gateway.
 - `state` (String) The current state of the Transit Gateway. Possible values:
 - `created` - The attachment has been created but is not attached to transit gateway.
@@ -565,6 +627,11 @@ attachment. (see [below for nested schema](#nestedatt--aws_vpc_peering_gateway_r
 - `entity_version` (Number) Monotonically-increasing version count of the transit gateway, to indicate the order of updates to the
 transit gateway.
 - `id` (String)
+- `managed_by` (Map of String) Stores information about what manages this entity, such as the tool or system responsible for its lifecycle (for example, `terraform`).
+
+Keys must be 1–63 characters long, start and end with an alphanumeric character, and may contain dashes (`-`), underscores (`_`), and dots (`.`).
+Values must be 1–127 characters long and must not be empty.
+Keys and values must not contain spaces or control characters.
 - `name` (String) Human-readable name of the transit gateway.
 - `state` (String) The current state of the Transit Gateway. Possible values:
 - `created` - The attachment has been created but is not attached to transit gateway.
@@ -622,6 +689,11 @@ attachment. (see [below for nested schema](#nestedatt--azure_transit_gateway_res
 - `entity_version` (Number) Monotonically-increasing version count of the transit gateway, to indicate the order of updates to the
 transit gateway.
 - `id` (String)
+- `managed_by` (Map of String) Stores information about what manages this entity, such as the tool or system responsible for its lifecycle (for example, `terraform`).
+
+Keys must be 1–63 characters long, start and end with an alphanumeric character, and may contain dashes (`-`), underscores (`_`), and dots (`.`).
+Values must be 1–127 characters long and must not be empty.
+Keys and values must not contain spaces or control characters.
 - `name` (String) Human-readable name of the transit gateway.
 - `state` (String) The current state of the Transit Gateway. Possible values:
 - `created` - The attachment has been created but is not attached to transit gateway.
@@ -679,6 +751,11 @@ attachment. (see [below for nested schema](#nestedatt--azure_vhub_peering_gatewa
 - `entity_version` (Number) Monotonically-increasing version count of the transit gateway, to indicate the order of updates to the
 transit gateway.
 - `id` (String)
+- `managed_by` (Map of String) Stores information about what manages this entity, such as the tool or system responsible for its lifecycle (for example, `terraform`).
+
+Keys must be 1–63 characters long, start and end with an alphanumeric character, and may contain dashes (`-`), underscores (`_`), and dots (`.`).
+Values must be 1–127 characters long and must not be empty.
+Keys and values must not contain spaces or control characters.
 - `name` (String) Human-readable name of the transit gateway.
 - `state` (String) The current state of the Transit Gateway. Possible values:
 - `created` - The attachment has been created but is not attached to transit gateway.
@@ -736,6 +813,11 @@ attachment. (see [below for nested schema](#nestedatt--gcpvpc_peering_gateway_re
 - `entity_version` (Number) Monotonically-increasing version count of the transit gateway, to indicate the order of updates to the
 transit gateway.
 - `id` (String)
+- `managed_by` (Map of String) Stores information about what manages this entity, such as the tool or system responsible for its lifecycle (for example, `terraform`).
+
+Keys must be 1–63 characters long, start and end with an alphanumeric character, and may contain dashes (`-`), underscores (`_`), and dots (`.`).
+Values must be 1–127 characters long and must not be empty.
+Keys and values must not contain spaces or control characters.
 - `name` (String) Human-readable name of the transit gateway.
 - `state` (String) The current state of the Transit Gateway. Possible values:
 - `created` - The attachment has been created but is not attached to transit gateway.

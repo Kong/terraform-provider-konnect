@@ -34,6 +34,7 @@ type SystemAccountDataSourceModel struct {
 	Filter         *tfTypes.QueryParamFilter `queryParam:"style=deepObject,explode=true,name=filter" tfsdk:"filter"`
 	ID             types.String              `tfsdk:"id"`
 	KonnectManaged types.Bool                `tfsdk:"konnect_managed"`
+	ManagedBy      map[string]types.String   `tfsdk:"managed_by"`
 	Name           types.String              `tfsdk:"name"`
 	UpdatedAt      types.String              `tfsdk:"updated_at"`
 }
@@ -78,6 +79,30 @@ func (r *SystemAccountDataSource) Schema(ctx context.Context, req datasource.Sch
 						Optional:    true,
 						Description: `Filter by a boolean value (true/false).`,
 					},
+					"managed_by": schema.MapNestedAttribute{
+						Optional: true,
+						NestedObject: schema.NestedAttributeObject{
+							Attributes: map[string]schema.Attribute{
+								"contains": schema.StringAttribute{
+									Optional:    true,
+									Description: `The field contains the provided value.`,
+								},
+								"eq": schema.StringAttribute{
+									Optional:    true,
+									Description: `The field exactly matches the provided value.`,
+								},
+								"exists": schema.BoolAttribute{
+									Optional:           true,
+									DeprecationMessage: `This will be removed in a future release, please migrate away from it as soon as possible`,
+									Description:        `Filters on whether the given field exists.`,
+								},
+							},
+						},
+						MarkdownDescription: `Filters on the resource's ` + "`" + `managed_by` + "`" + ` field using dot-notation, for example` + "\n" +
+							`` + "`" + `filter[managed_by.tool]=terraform` + "`" + `.` + "\n" +
+							`Supported operators are ` + "`" + `eq` + "`" + `, ` + "`" + `contains` + "`" + `, and ` + "`" + `exists` + "`" + `. Well-known keys are ` + "`" + `tool` + "`" + `,` + "\n" +
+							`` + "`" + `service` + "`" + `, ` + "`" + `version` + "`" + `, ` + "`" + `repository` + "`" + `, and ` + "`" + `namespace` + "`" + `.`,
+					},
 					"name": schema.SingleNestedAttribute{
 						Optional: true,
 						Attributes: map[string]schema.Attribute{
@@ -102,6 +127,15 @@ func (r *SystemAccountDataSource) Schema(ctx context.Context, req datasource.Sch
 			"konnect_managed": schema.BoolAttribute{
 				Computed:    true,
 				Description: `The system account is managed by Konnect (true/false).`,
+			},
+			"managed_by": schema.MapAttribute{
+				Computed:    true,
+				ElementType: types.StringType,
+				MarkdownDescription: `Stores information about what manages this entity, such as the tool or system responsible for its lifecycle (for example, ` + "`" + `terraform` + "`" + `).` + "\n" +
+					`` + "\n" +
+					`Keys must be 1–63 characters long, start and end with an alphanumeric character, and may contain dashes (` + "`" + `-` + "`" + `), underscores (` + "`" + `_` + "`" + `), and dots (` + "`" + `.` + "`" + `).` + "\n" +
+					`Values must be 1–127 characters long and must not be empty.` + "\n" +
+					`Keys and values must not contain spaces or control characters.`,
 			},
 			"name": schema.StringAttribute{
 				Computed:    true,

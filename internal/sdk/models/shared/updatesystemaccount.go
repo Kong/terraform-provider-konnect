@@ -12,6 +12,15 @@ type UpdateSystemAccount struct {
 	Name *string `default:"null" json:"name"`
 	// Description of the system account.
 	Description *string `default:"null" json:"description"`
+	// Stores information about what manages this entity, such as the tool or system responsible for its lifecycle (for example, `terraform`).
+	//
+	// Set a key's value to `null` to remove it.
+	//
+	// Keys must be 1–63 characters long, start and end with an alphanumeric character, and may contain dashes (`-`), underscores (`_`), and dots (`.`).
+	// Values must be 1–127 characters long. Value can be null.
+	// Keys and values must not contain spaces or control characters.
+	//
+	ManagedBy map[string]*string `json:"managed_by,omitempty"`
 }
 
 func (u UpdateSystemAccount) MarshalJSON() ([]byte, error) {
@@ -37,4 +46,11 @@ func (u *UpdateSystemAccount) GetDescription() *string {
 		return nil
 	}
 	return u.Description
+}
+
+func (u *UpdateSystemAccount) GetManagedBy() map[string]*string {
+	if u == nil {
+		return nil
+	}
+	return u.ManagedBy
 }

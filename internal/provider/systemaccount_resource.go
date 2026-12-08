@@ -32,12 +32,13 @@ type SystemAccountResource struct {
 
 // SystemAccountResourceModel describes the resource data model.
 type SystemAccountResourceModel struct {
-	CreatedAt      types.String `tfsdk:"created_at"`
-	Description    types.String `tfsdk:"description"`
-	ID             types.String `tfsdk:"id"`
-	KonnectManaged types.Bool   `tfsdk:"konnect_managed"`
-	Name           types.String `tfsdk:"name"`
-	UpdatedAt      types.String `tfsdk:"updated_at"`
+	CreatedAt      types.String            `tfsdk:"created_at"`
+	Description    types.String            `tfsdk:"description"`
+	ID             types.String            `tfsdk:"id"`
+	KonnectManaged types.Bool              `tfsdk:"konnect_managed"`
+	ManagedBy      map[string]types.String `tfsdk:"managed_by"`
+	Name           types.String            `tfsdk:"name"`
+	UpdatedAt      types.String            `tfsdk:"updated_at"`
 }
 
 func (r *SystemAccountResource) Metadata(ctx context.Context, req resource.MetadataRequest, resp *resource.MetadataResponse) {
@@ -72,6 +73,16 @@ func (r *SystemAccountResource) Schema(ctx context.Context, req resource.SchemaR
 					boolplanmodifier.RequiresReplaceIfConfigured(),
 				},
 				Description: `The system account is managed by Konnect (true/false). Requires replacement if changed.`,
+			},
+			"managed_by": schema.MapAttribute{
+				Computed:    true,
+				Optional:    true,
+				ElementType: types.StringType,
+				MarkdownDescription: `Stores information about what manages this entity, such as the tool or system responsible for its lifecycle (for example, ` + "`" + `terraform` + "`" + `).` + "\n" +
+					`` + "\n" +
+					`Keys must be 1–63 characters long, start and end with an alphanumeric character, and may contain dashes (` + "`" + `-` + "`" + `), underscores (` + "`" + `_` + "`" + `), and dots (` + "`" + `.` + "`" + `).` + "\n" +
+					`Values must be 1–127 characters long and must not be empty.` + "\n" +
+					`Keys and values must not contain spaces or control characters.`,
 			},
 			"name": schema.StringAttribute{
 				Required:    true,

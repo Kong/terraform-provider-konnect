@@ -11,6 +11,12 @@ type NetworksFilterParameters struct {
 	Name *CloudGatewaysStringFieldFilterOverride `queryParam:"name=name"`
 	// Filter using **one** of the following operators: `eq`, `oeq`, `neq`
 	State *NetworkStateFieldFilter `queryParam:"name=state"`
+	// Filters on the resource's `managed_by` field using dot-notation, for example
+	// `filter[managed_by.tool]=terraform`.
+	// Supported operators are `eq`, `contains`, and `exists`. Well-known keys are `tool`,
+	// `service`, `version`, `repository`, and `namespace`.
+	//
+	ManagedBy map[string]LegacyStringFieldFilterWithExists `queryParam:"name=managed_by"`
 }
 
 func (n NetworksFilterParameters) MarshalJSON() ([]byte, error) {
@@ -36,4 +42,11 @@ func (n *NetworksFilterParameters) GetState() *NetworkStateFieldFilter {
 		return nil
 	}
 	return n.State
+}
+
+func (n *NetworksFilterParameters) GetManagedBy() map[string]LegacyStringFieldFilterWithExists {
+	if n == nil {
+		return nil
+	}
+	return n.ManagedBy
 }
