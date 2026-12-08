@@ -22,6 +22,16 @@ func (e PositionalArgument2Format) ToPointer() *PositionalArgument2Format {
 	return &e
 }
 
+// PositionalArgument2FormatValues returns every known PositionalArgument2Format value in schema order.
+func PositionalArgument2FormatValues() []PositionalArgument2Format {
+	return []PositionalArgument2Format{
+		PositionalArgument2FormatString,
+		PositionalArgument2FormatNumber,
+		PositionalArgument2FormatBoolean,
+		PositionalArgument2FormatFilepath,
+	}
+}
+
 // IsExact returns true if the value matches a known enum value, false otherwise.
 func (e *PositionalArgument2Format) IsExact() bool {
 	if e != nil {
@@ -163,6 +173,16 @@ const (
 
 func (e PositionalArgumentFormat) ToPointer() *PositionalArgumentFormat {
 	return &e
+}
+
+// PositionalArgumentFormatValues returns every known PositionalArgumentFormat value in schema order.
+func PositionalArgumentFormatValues() []PositionalArgumentFormat {
+	return []PositionalArgumentFormat{
+		PositionalArgumentFormatString,
+		PositionalArgumentFormatNumber,
+		PositionalArgumentFormatBoolean,
+		PositionalArgumentFormatFilepath,
+	}
 }
 
 // IsExact returns true if the value matches a known enum value, false otherwise.

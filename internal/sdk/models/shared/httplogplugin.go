@@ -155,6 +155,14 @@ func (e ContentType) ToPointer() *ContentType {
 	return &e
 }
 
+// ContentTypeValues returns every known ContentType value in schema order.
+func ContentTypeValues() []ContentType {
+	return []ContentType{
+		ContentTypeApplicationJSON,
+		ContentTypeApplicationJSONCharsetEqualUTF8,
+	}
+}
+
 // IsExact returns true if the value matches a known enum value, false otherwise.
 func (e *ContentType) IsExact() bool {
 	if e != nil {
@@ -179,6 +187,15 @@ func (e HTTPLogPluginMethod) ToPointer() *HTTPLogPluginMethod {
 	return &e
 }
 
+// HTTPLogPluginMethodValues returns every known HTTPLogPluginMethod value in schema order.
+func HTTPLogPluginMethodValues() []HTTPLogPluginMethod {
+	return []HTTPLogPluginMethod{
+		HTTPLogPluginMethodPatch,
+		HTTPLogPluginMethodPost,
+		HTTPLogPluginMethodPut,
+	}
+}
+
 // IsExact returns true if the value matches a known enum value, false otherwise.
 func (e *HTTPLogPluginMethod) IsExact() bool {
 	if e != nil {
@@ -200,6 +217,14 @@ const (
 
 func (e HTTPLogPluginConcurrencyLimit) ToPointer() *HTTPLogPluginConcurrencyLimit {
 	return &e
+}
+
+// HTTPLogPluginConcurrencyLimitValues returns every known HTTPLogPluginConcurrencyLimit value in schema order.
+func HTTPLogPluginConcurrencyLimitValues() []HTTPLogPluginConcurrencyLimit {
+	return []HTTPLogPluginConcurrencyLimit{
+		HTTPLogPluginConcurrencyLimitMinus1,
+		HTTPLogPluginConcurrencyLimitOne,
+	}
 }
 
 // IsExact returns true if the value matches a known enum value, false otherwise.
@@ -488,6 +513,22 @@ const (
 
 func (e HTTPLogPluginProtocols) ToPointer() *HTTPLogPluginProtocols {
 	return &e
+}
+
+// HTTPLogPluginProtocolsValues returns every known HTTPLogPluginProtocols value in schema order.
+func HTTPLogPluginProtocolsValues() []HTTPLogPluginProtocols {
+	return []HTTPLogPluginProtocols{
+		HTTPLogPluginProtocolsGrpc,
+		HTTPLogPluginProtocolsGrpcs,
+		HTTPLogPluginProtocolsHTTP,
+		HTTPLogPluginProtocolsHTTPS,
+		HTTPLogPluginProtocolsTCP,
+		HTTPLogPluginProtocolsTLS,
+		HTTPLogPluginProtocolsTLSPassthrough,
+		HTTPLogPluginProtocolsUDP,
+		HTTPLogPluginProtocolsWs,
+		HTTPLogPluginProtocolsWss,
+	}
 }
 
 // IsExact returns true if the value matches a known enum value, false otherwise.

@@ -2,7 +2,9 @@
 
 package shared
 
-// KongGroupMembershipType - Classifies the kind of member referenced by a group membership entry.
+// KongGroupMembershipType - Deprecated: use `entity_type`. Classifies the member referenced by a group membership entry.
+//
+// Deprecated: This will be removed in a future release, please migrate away from it as soon as possible.
 type KongGroupMembershipType string
 
 const (
@@ -12,6 +14,14 @@ const (
 
 func (e KongGroupMembershipType) ToPointer() *KongGroupMembershipType {
 	return &e
+}
+
+// KongGroupMembershipTypeValues returns every known KongGroupMembershipType value in schema order.
+func KongGroupMembershipTypeValues() []KongGroupMembershipType {
+	return []KongGroupMembershipType{
+		KongGroupMembershipTypePrincipal,
+		KongGroupMembershipTypeGroup,
+	}
 }
 
 // IsExact returns true if the value matches a known enum value, false otherwise.

@@ -17,6 +17,13 @@ const (
 func (e AWSTransitGatewayAttachmentConfigForResponseAWSTransitGatewayAttachmentType) ToPointer() *AWSTransitGatewayAttachmentConfigForResponseAWSTransitGatewayAttachmentType {
 	return &e
 }
+
+// AWSTransitGatewayAttachmentConfigForResponseAWSTransitGatewayAttachmentTypeValues returns every known AWSTransitGatewayAttachmentConfigForResponseAWSTransitGatewayAttachmentType value in schema order.
+func AWSTransitGatewayAttachmentConfigForResponseAWSTransitGatewayAttachmentTypeValues() []AWSTransitGatewayAttachmentConfigForResponseAWSTransitGatewayAttachmentType {
+	return []AWSTransitGatewayAttachmentConfigForResponseAWSTransitGatewayAttachmentType{
+		AWSTransitGatewayAttachmentConfigForResponseAWSTransitGatewayAttachmentTypeAwsTransitGatewayAttachment,
+	}
+}
 func (e *AWSTransitGatewayAttachmentConfigForResponseAWSTransitGatewayAttachmentType) UnmarshalJSON(data []byte) error {
 	var v string
 	if err := json.Unmarshal(data, &v); err != nil {

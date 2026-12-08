@@ -14,6 +14,14 @@ func (e V2PortalProductVersionPublishStatus) ToPointer() *V2PortalProductVersion
 	return &e
 }
 
+// V2PortalProductVersionPublishStatusValues returns every known V2PortalProductVersionPublishStatus value in schema order.
+func V2PortalProductVersionPublishStatusValues() []V2PortalProductVersionPublishStatus {
+	return []V2PortalProductVersionPublishStatus{
+		V2PortalProductVersionPublishStatusPublished,
+		V2PortalProductVersionPublishStatusUnpublished,
+	}
+}
+
 // IsExact returns true if the value matches a known enum value, false otherwise.
 func (e *V2PortalProductVersionPublishStatus) IsExact() bool {
 	if e != nil {

@@ -21,6 +21,14 @@ const (
 func (e DeletePortalClassicQueryParamForce) ToPointer() *DeletePortalClassicQueryParamForce {
 	return &e
 }
+
+// DeletePortalClassicQueryParamForceValues returns every known DeletePortalClassicQueryParamForce value in schema order.
+func DeletePortalClassicQueryParamForceValues() []DeletePortalClassicQueryParamForce {
+	return []DeletePortalClassicQueryParamForce{
+		DeletePortalClassicQueryParamForceTrue,
+		DeletePortalClassicQueryParamForceFalse,
+	}
+}
 func (e *DeletePortalClassicQueryParamForce) UnmarshalJSON(data []byte) error {
 	var v string
 	if err := json.Unmarshal(data, &v); err != nil {

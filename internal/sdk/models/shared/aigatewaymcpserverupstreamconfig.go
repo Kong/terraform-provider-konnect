@@ -9,31 +9,31 @@ import (
 	"github.com/kong/terraform-provider-konnect/v3/internal/sdk/internal/utils"
 )
 
-type AIGatewayMCPServerUpstreamConfigAuthType string
+type AuthUnionType string
 
 const (
-	AIGatewayMCPServerUpstreamConfigAuthTypeAws AIGatewayMCPServerUpstreamConfigAuthType = "aws"
+	AuthUnionTypeAws AuthUnionType = "aws"
 )
 
-// AIGatewayMCPServerUpstreamConfigAuth - Authentication to use when proxying to the upstream service.
-type AIGatewayMCPServerUpstreamConfigAuth struct {
+// Auth - Authentication to use when proxying to the upstream service.
+type Auth struct {
 	AIGatewayUpstreamAuthAWS *AIGatewayUpstreamAuthAWS `queryParam:"inline" union:"member"`
 
-	Type AIGatewayMCPServerUpstreamConfigAuthType
+	Type AuthUnionType
 }
 
-func CreateAIGatewayMCPServerUpstreamConfigAuthAws(aws AIGatewayUpstreamAuthAWS) AIGatewayMCPServerUpstreamConfigAuth {
-	typ := AIGatewayMCPServerUpstreamConfigAuthTypeAws
+func CreateAuthAws(aws AIGatewayUpstreamAuthAWS) Auth {
+	typ := AuthUnionTypeAws
 
-	return AIGatewayMCPServerUpstreamConfigAuth{
+	return Auth{
 		AIGatewayUpstreamAuthAWS: &aws,
 		Type:                     typ,
 	}
 }
 
-func (u *AIGatewayMCPServerUpstreamConfigAuth) UnmarshalJSON(data []byte) (err error) {
+func (u *Auth) UnmarshalJSON(data []byte) (err error) {
 	previous := *u
-	*u = AIGatewayMCPServerUpstreamConfigAuth{}
+	*u = Auth{}
 	defer func() {
 		if err != nil {
 			*u = previous
@@ -53,29 +53,29 @@ func (u *AIGatewayMCPServerUpstreamConfigAuth) UnmarshalJSON(data []byte) (err e
 	case "aws":
 		aiGatewayUpstreamAuthAWS := new(AIGatewayUpstreamAuthAWS)
 		if err := utils.UnmarshalJSON(data, &aiGatewayUpstreamAuthAWS, "", true, nil); err != nil {
-			return fmt.Errorf("could not unmarshal `%s` into expected (Type == aws) type AIGatewayUpstreamAuthAWS within AIGatewayMCPServerUpstreamConfigAuth: %w", string(data), err)
+			return fmt.Errorf("could not unmarshal `%s` into expected (Type == aws) type AIGatewayUpstreamAuthAWS within Auth: %w", string(data), err)
 		}
 
 		u.AIGatewayUpstreamAuthAWS = aiGatewayUpstreamAuthAWS
-		u.Type = AIGatewayMCPServerUpstreamConfigAuthTypeAws
+		u.Type = AuthUnionTypeAws
 		return nil
 	}
 
-	return fmt.Errorf("could not unmarshal `%s` into any supported union types for AIGatewayMCPServerUpstreamConfigAuth", string(data))
+	return fmt.Errorf("could not unmarshal `%s` into any supported union types for Auth", string(data))
 }
 
-func (u AIGatewayMCPServerUpstreamConfigAuth) MarshalJSON() ([]byte, error) {
+func (u Auth) MarshalJSON() ([]byte, error) {
 	if u.AIGatewayUpstreamAuthAWS != nil {
 		return utils.MarshalJSON(u.AIGatewayUpstreamAuthAWS, "", true)
 	}
 
-	return nil, errors.New("could not marshal union type AIGatewayMCPServerUpstreamConfigAuth: all fields are null")
+	return nil, errors.New("could not marshal union type Auth: all fields are null")
 }
 
 // AIGatewayMCPServerUpstreamConfig - Configuration applied when proxying to the upstream service, including authentication.
 type AIGatewayMCPServerUpstreamConfig struct {
 	// Authentication to use when proxying to the upstream service.
-	Auth *AIGatewayMCPServerUpstreamConfigAuth `json:"auth,omitempty"`
+	Auth *Auth `json:"auth,omitempty"`
 }
 
 func (a AIGatewayMCPServerUpstreamConfig) MarshalJSON() ([]byte, error) {
@@ -89,7 +89,7 @@ func (a *AIGatewayMCPServerUpstreamConfig) UnmarshalJSON(data []byte) error {
 	return nil
 }
 
-func (a *AIGatewayMCPServerUpstreamConfig) GetAuth() *AIGatewayMCPServerUpstreamConfigAuth {
+func (a *AIGatewayMCPServerUpstreamConfig) GetAuth() *Auth {
 	if a == nil {
 		return nil
 	}

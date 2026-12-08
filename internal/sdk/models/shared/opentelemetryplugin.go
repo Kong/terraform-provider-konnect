@@ -173,6 +173,23 @@ func (e HeaderType) ToPointer() *HeaderType {
 	return &e
 }
 
+// HeaderTypeValues returns every known HeaderType value in schema order.
+func HeaderTypeValues() []HeaderType {
+	return []HeaderType{
+		HeaderTypeAws,
+		HeaderTypeB3,
+		HeaderTypeB3Single,
+		HeaderTypeDatadog,
+		HeaderTypeGcp,
+		HeaderTypeIgnore,
+		HeaderTypeInstana,
+		HeaderTypeJaeger,
+		HeaderTypeOt,
+		HeaderTypePreserve,
+		HeaderTypeW3c,
+	}
+}
+
 // IsExact returns true if the value matches a known enum value, false otherwise.
 func (e *HeaderType) IsExact() bool {
 	if e != nil {
@@ -299,6 +316,21 @@ func (e DefaultFormat) ToPointer() *DefaultFormat {
 	return &e
 }
 
+// DefaultFormatValues returns every known DefaultFormat value in schema order.
+func DefaultFormatValues() []DefaultFormat {
+	return []DefaultFormat{
+		DefaultFormatAws,
+		DefaultFormatB3,
+		DefaultFormatB3Single,
+		DefaultFormatDatadog,
+		DefaultFormatGcp,
+		DefaultFormatInstana,
+		DefaultFormatJaeger,
+		DefaultFormatOt,
+		DefaultFormatW3c,
+	}
+}
+
 // IsExact returns true if the value matches a known enum value, false otherwise.
 func (e *DefaultFormat) IsExact() bool {
 	if e != nil {
@@ -325,6 +357,20 @@ const (
 
 func (e Extract) ToPointer() *Extract {
 	return &e
+}
+
+// ExtractValues returns every known Extract value in schema order.
+func ExtractValues() []Extract {
+	return []Extract{
+		ExtractAws,
+		ExtractB3,
+		ExtractDatadog,
+		ExtractGcp,
+		ExtractInstana,
+		ExtractJaeger,
+		ExtractOt,
+		ExtractW3c,
+	}
 }
 
 // IsExact returns true if the value matches a known enum value, false otherwise.
@@ -355,6 +401,22 @@ const (
 
 func (e Inject) ToPointer() *Inject {
 	return &e
+}
+
+// InjectValues returns every known Inject value in schema order.
+func InjectValues() []Inject {
+	return []Inject{
+		InjectAws,
+		InjectB3,
+		InjectB3Single,
+		InjectDatadog,
+		InjectGcp,
+		InjectInstana,
+		InjectJaeger,
+		InjectOt,
+		InjectPreserve,
+		InjectW3c,
+	}
 }
 
 // IsExact returns true if the value matches a known enum value, false otherwise.
@@ -428,6 +490,14 @@ const (
 
 func (e OpentelemetryPluginConcurrencyLimit) ToPointer() *OpentelemetryPluginConcurrencyLimit {
 	return &e
+}
+
+// OpentelemetryPluginConcurrencyLimitValues returns every known OpentelemetryPluginConcurrencyLimit value in schema order.
+func OpentelemetryPluginConcurrencyLimitValues() []OpentelemetryPluginConcurrencyLimit {
+	return []OpentelemetryPluginConcurrencyLimit{
+		OpentelemetryPluginConcurrencyLimitMinus1,
+		OpentelemetryPluginConcurrencyLimitOne,
+	}
 }
 
 // IsExact returns true if the value matches a known enum value, false otherwise.
@@ -555,6 +625,14 @@ const (
 
 func (e SamplingStrategy) ToPointer() *SamplingStrategy {
 	return &e
+}
+
+// SamplingStrategyValues returns every known SamplingStrategy value in schema order.
+func SamplingStrategyValues() []SamplingStrategy {
+	return []SamplingStrategy{
+		SamplingStrategyParentDropProbabilityFallback,
+		SamplingStrategyParentProbabilityFallback,
+	}
 }
 
 // IsExact returns true if the value matches a known enum value, false otherwise.
@@ -783,6 +861,22 @@ const (
 
 func (e OpentelemetryPluginProtocols) ToPointer() *OpentelemetryPluginProtocols {
 	return &e
+}
+
+// OpentelemetryPluginProtocolsValues returns every known OpentelemetryPluginProtocols value in schema order.
+func OpentelemetryPluginProtocolsValues() []OpentelemetryPluginProtocols {
+	return []OpentelemetryPluginProtocols{
+		OpentelemetryPluginProtocolsGrpc,
+		OpentelemetryPluginProtocolsGrpcs,
+		OpentelemetryPluginProtocolsHTTP,
+		OpentelemetryPluginProtocolsHTTPS,
+		OpentelemetryPluginProtocolsTCP,
+		OpentelemetryPluginProtocolsTLS,
+		OpentelemetryPluginProtocolsTLSPassthrough,
+		OpentelemetryPluginProtocolsUDP,
+		OpentelemetryPluginProtocolsWs,
+		OpentelemetryPluginProtocolsWss,
+	}
 }
 
 // IsExact returns true if the value matches a known enum value, false otherwise.

@@ -13,6 +13,14 @@ func (e KeyTypeEnum) ToPointer() *KeyTypeEnum {
 	return &e
 }
 
+// KeyTypeEnumValues returns every known KeyTypeEnum value in schema order.
+func KeyTypeEnumValues() []KeyTypeEnum {
+	return []KeyTypeEnum{
+		KeyTypeEnumLegacy,
+		KeyTypeEnumNew,
+	}
+}
+
 // IsExact returns true if the value matches a known enum value, false otherwise.
 func (e *KeyTypeEnum) IsExact() bool {
 	if e != nil {

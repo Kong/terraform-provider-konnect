@@ -200,6 +200,15 @@ func (e TLSMetadataHeadersPluginProtocols) ToPointer() *TLSMetadataHeadersPlugin
 	return &e
 }
 
+// TLSMetadataHeadersPluginProtocolsValues returns every known TLSMetadataHeadersPluginProtocols value in schema order.
+func TLSMetadataHeadersPluginProtocolsValues() []TLSMetadataHeadersPluginProtocols {
+	return []TLSMetadataHeadersPluginProtocols{
+		TLSMetadataHeadersPluginProtocolsGrpcs,
+		TLSMetadataHeadersPluginProtocolsHTTPS,
+		TLSMetadataHeadersPluginProtocolsTLS,
+	}
+}
+
 // IsExact returns true if the value matches a known enum value, false otherwise.
 func (e *TLSMetadataHeadersPluginProtocols) IsExact() bool {
 	if e != nil {

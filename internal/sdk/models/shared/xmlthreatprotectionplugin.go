@@ -377,6 +377,16 @@ func (e XMLThreatProtectionPluginProtocols) ToPointer() *XMLThreatProtectionPlug
 	return &e
 }
 
+// XMLThreatProtectionPluginProtocolsValues returns every known XMLThreatProtectionPluginProtocols value in schema order.
+func XMLThreatProtectionPluginProtocolsValues() []XMLThreatProtectionPluginProtocols {
+	return []XMLThreatProtectionPluginProtocols{
+		XMLThreatProtectionPluginProtocolsGrpc,
+		XMLThreatProtectionPluginProtocolsGrpcs,
+		XMLThreatProtectionPluginProtocolsHTTP,
+		XMLThreatProtectionPluginProtocolsHTTPS,
+	}
+}
+
 // IsExact returns true if the value matches a known enum value, false otherwise.
 func (e *XMLThreatProtectionPluginProtocols) IsExact() bool {
 	if e != nil {

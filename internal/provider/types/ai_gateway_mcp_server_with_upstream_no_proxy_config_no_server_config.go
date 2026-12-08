@@ -7,11 +7,15 @@ import (
 )
 
 type AIGatewayMCPServerWithUpstreamNoProxyConfigNoServerConfig struct {
+	Balancer           *CreateAIGatewayAgentRequestBalancer         `tfsdk:"balancer"`
 	CaCertificates     []types.String                               `tfsdk:"ca_certificates"`
 	Certificates       []types.String                               `tfsdk:"certificates"`
 	Logging            *AIGatewayMCPServerConversionListenerLogging `tfsdk:"logging"`
 	MaxRequestBodySize types.Int64                                  `tfsdk:"max_request_body_size"`
+	Path               types.String                                 `tfsdk:"path"`
+	Protocol           types.String                                 `tfsdk:"protocol"`
 	Route              *AIGatewayRouteConfig                        `tfsdk:"route"`
-	Upstream           *AIGatewayUpstreamConfig                     `tfsdk:"upstream"`
+	Targets            []AIGatewayUpstreamTarget                    `tfsdk:"targets"`
+	Upstream           *AIGatewayMCPServerUpstreamConfig            `tfsdk:"upstream"`
 	URL                types.String                                 `tfsdk:"url"`
 }

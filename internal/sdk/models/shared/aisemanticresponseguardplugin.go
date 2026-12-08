@@ -132,6 +132,14 @@ func (e AiSemanticResponseGuardPluginParamLocation) ToPointer() *AiSemanticRespo
 	return &e
 }
 
+// AiSemanticResponseGuardPluginParamLocationValues returns every known AiSemanticResponseGuardPluginParamLocation value in schema order.
+func AiSemanticResponseGuardPluginParamLocationValues() []AiSemanticResponseGuardPluginParamLocation {
+	return []AiSemanticResponseGuardPluginParamLocation{
+		AiSemanticResponseGuardPluginParamLocationBody,
+		AiSemanticResponseGuardPluginParamLocationQuery,
+	}
+}
+
 // IsExact returns true if the value matches a known enum value, false otherwise.
 func (e *AiSemanticResponseGuardPluginParamLocation) IsExact() bool {
 	if e != nil {
@@ -583,6 +591,19 @@ func (e AiSemanticResponseGuardPluginProvider) ToPointer() *AiSemanticResponseGu
 	return &e
 }
 
+// AiSemanticResponseGuardPluginProviderValues returns every known AiSemanticResponseGuardPluginProvider value in schema order.
+func AiSemanticResponseGuardPluginProviderValues() []AiSemanticResponseGuardPluginProvider {
+	return []AiSemanticResponseGuardPluginProvider{
+		AiSemanticResponseGuardPluginProviderAzure,
+		AiSemanticResponseGuardPluginProviderBedrock,
+		AiSemanticResponseGuardPluginProviderGemini,
+		AiSemanticResponseGuardPluginProviderHuggingface,
+		AiSemanticResponseGuardPluginProviderMistral,
+		AiSemanticResponseGuardPluginProviderOllama,
+		AiSemanticResponseGuardPluginProviderOpenai,
+	}
+}
+
 // IsExact returns true if the value matches a known enum value, false otherwise.
 func (e *AiSemanticResponseGuardPluginProvider) IsExact() bool {
 	if e != nil {
@@ -682,6 +703,19 @@ func (e AiSemanticResponseGuardPluginGenaiCategory) ToPointer() *AiSemanticRespo
 	return &e
 }
 
+// AiSemanticResponseGuardPluginGenaiCategoryValues returns every known AiSemanticResponseGuardPluginGenaiCategory value in schema order.
+func AiSemanticResponseGuardPluginGenaiCategoryValues() []AiSemanticResponseGuardPluginGenaiCategory {
+	return []AiSemanticResponseGuardPluginGenaiCategory{
+		AiSemanticResponseGuardPluginGenaiCategoryAudioSpeech,
+		AiSemanticResponseGuardPluginGenaiCategoryAudioTranscription,
+		AiSemanticResponseGuardPluginGenaiCategoryImageGeneration,
+		AiSemanticResponseGuardPluginGenaiCategoryRealtimeGeneration,
+		AiSemanticResponseGuardPluginGenaiCategoryTextEmbeddings,
+		AiSemanticResponseGuardPluginGenaiCategoryTextGeneration,
+		AiSemanticResponseGuardPluginGenaiCategoryVideoGeneration,
+	}
+}
+
 // IsExact returns true if the value matches a known enum value, false otherwise.
 func (e *AiSemanticResponseGuardPluginGenaiCategory) IsExact() bool {
 	if e != nil {
@@ -707,6 +741,18 @@ const (
 
 func (e AiSemanticResponseGuardPluginLlmFormat) ToPointer() *AiSemanticResponseGuardPluginLlmFormat {
 	return &e
+}
+
+// AiSemanticResponseGuardPluginLlmFormatValues returns every known AiSemanticResponseGuardPluginLlmFormat value in schema order.
+func AiSemanticResponseGuardPluginLlmFormatValues() []AiSemanticResponseGuardPluginLlmFormat {
+	return []AiSemanticResponseGuardPluginLlmFormat{
+		AiSemanticResponseGuardPluginLlmFormatAnthropic,
+		AiSemanticResponseGuardPluginLlmFormatBedrock,
+		AiSemanticResponseGuardPluginLlmFormatCohere,
+		AiSemanticResponseGuardPluginLlmFormatGemini,
+		AiSemanticResponseGuardPluginLlmFormatHuggingface,
+		AiSemanticResponseGuardPluginLlmFormatOpenai,
+	}
 }
 
 // IsExact returns true if the value matches a known enum value, false otherwise.
@@ -796,6 +842,14 @@ func (e AiSemanticResponseGuardPluginDistanceMetric) ToPointer() *AiSemanticResp
 	return &e
 }
 
+// AiSemanticResponseGuardPluginDistanceMetricValues returns every known AiSemanticResponseGuardPluginDistanceMetric value in schema order.
+func AiSemanticResponseGuardPluginDistanceMetricValues() []AiSemanticResponseGuardPluginDistanceMetric {
+	return []AiSemanticResponseGuardPluginDistanceMetric{
+		AiSemanticResponseGuardPluginDistanceMetricCosine,
+		AiSemanticResponseGuardPluginDistanceMetricEuclidean,
+	}
+}
+
 // IsExact returns true if the value matches a known enum value, false otherwise.
 func (e *AiSemanticResponseGuardPluginDistanceMetric) IsExact() bool {
 	if e != nil {
@@ -818,6 +872,15 @@ const (
 
 func (e AiSemanticResponseGuardPluginSslVersion) ToPointer() *AiSemanticResponseGuardPluginSslVersion {
 	return &e
+}
+
+// AiSemanticResponseGuardPluginSslVersionValues returns every known AiSemanticResponseGuardPluginSslVersion value in schema order.
+func AiSemanticResponseGuardPluginSslVersionValues() []AiSemanticResponseGuardPluginSslVersion {
+	return []AiSemanticResponseGuardPluginSslVersion{
+		AiSemanticResponseGuardPluginSslVersionAny,
+		AiSemanticResponseGuardPluginSslVersionTlsv12,
+		AiSemanticResponseGuardPluginSslVersionTlsv13,
+	}
 }
 
 // IsExact returns true if the value matches a known enum value, false otherwise.
@@ -967,6 +1030,16 @@ func (e AiSemanticResponseGuardPluginAuthProvider) ToPointer() *AiSemanticRespon
 	return &e
 }
 
+// AiSemanticResponseGuardPluginAuthProviderValues returns every known AiSemanticResponseGuardPluginAuthProvider value in schema order.
+func AiSemanticResponseGuardPluginAuthProviderValues() []AiSemanticResponseGuardPluginAuthProvider {
+	return []AiSemanticResponseGuardPluginAuthProvider{
+		AiSemanticResponseGuardPluginAuthProviderAws,
+		AiSemanticResponseGuardPluginAuthProviderAzure,
+		AiSemanticResponseGuardPluginAuthProviderGcp,
+		AiSemanticResponseGuardPluginAuthProviderOauth,
+	}
+}
+
 // IsExact returns true if the value matches a known enum value, false otherwise.
 func (e *AiSemanticResponseGuardPluginAuthProvider) IsExact() bool {
 	if e != nil {
@@ -989,6 +1062,15 @@ const (
 
 func (e AiSemanticResponseGuardPluginAuthMethod) ToPointer() *AiSemanticResponseGuardPluginAuthMethod {
 	return &e
+}
+
+// AiSemanticResponseGuardPluginAuthMethodValues returns every known AiSemanticResponseGuardPluginAuthMethod value in schema order.
+func AiSemanticResponseGuardPluginAuthMethodValues() []AiSemanticResponseGuardPluginAuthMethod {
+	return []AiSemanticResponseGuardPluginAuthMethod{
+		AiSemanticResponseGuardPluginAuthMethodClientSecretBasic,
+		AiSemanticResponseGuardPluginAuthMethodClientSecretJwt,
+		AiSemanticResponseGuardPluginAuthMethodClientSecretPost,
+	}
 }
 
 // IsExact returns true if the value matches a known enum value, false otherwise.
@@ -1014,6 +1096,14 @@ func (e AiSemanticResponseGuardPluginClientSecretJwtAlg) ToPointer() *AiSemantic
 	return &e
 }
 
+// AiSemanticResponseGuardPluginClientSecretJwtAlgValues returns every known AiSemanticResponseGuardPluginClientSecretJwtAlg value in schema order.
+func AiSemanticResponseGuardPluginClientSecretJwtAlgValues() []AiSemanticResponseGuardPluginClientSecretJwtAlg {
+	return []AiSemanticResponseGuardPluginClientSecretJwtAlg{
+		AiSemanticResponseGuardPluginClientSecretJwtAlgHs256,
+		AiSemanticResponseGuardPluginClientSecretJwtAlgHs512,
+	}
+}
+
 // IsExact returns true if the value matches a known enum value, false otherwise.
 func (e *AiSemanticResponseGuardPluginClientSecretJwtAlg) IsExact() bool {
 	if e != nil {
@@ -1035,6 +1125,14 @@ const (
 
 func (e AiSemanticResponseGuardPluginGrantType) ToPointer() *AiSemanticResponseGuardPluginGrantType {
 	return &e
+}
+
+// AiSemanticResponseGuardPluginGrantTypeValues returns every known AiSemanticResponseGuardPluginGrantType value in schema order.
+func AiSemanticResponseGuardPluginGrantTypeValues() []AiSemanticResponseGuardPluginGrantType {
+	return []AiSemanticResponseGuardPluginGrantType{
+		AiSemanticResponseGuardPluginGrantTypeClientCredentials,
+		AiSemanticResponseGuardPluginGrantTypePassword,
+	}
 }
 
 // IsExact returns true if the value matches a known enum value, false otherwise.
@@ -1407,6 +1505,15 @@ func (e AiSemanticResponseGuardPluginSentinelRole) ToPointer() *AiSemanticRespon
 	return &e
 }
 
+// AiSemanticResponseGuardPluginSentinelRoleValues returns every known AiSemanticResponseGuardPluginSentinelRole value in schema order.
+func AiSemanticResponseGuardPluginSentinelRoleValues() []AiSemanticResponseGuardPluginSentinelRole {
+	return []AiSemanticResponseGuardPluginSentinelRole{
+		AiSemanticResponseGuardPluginSentinelRoleAny,
+		AiSemanticResponseGuardPluginSentinelRoleMaster,
+		AiSemanticResponseGuardPluginSentinelRoleSlave,
+	}
+}
+
 // IsExact returns true if the value matches a known enum value, false otherwise.
 func (e *AiSemanticResponseGuardPluginSentinelRole) IsExact() bool {
 	if e != nil {
@@ -1655,6 +1762,14 @@ func (e AiSemanticResponseGuardPluginStrategy) ToPointer() *AiSemanticResponseGu
 	return &e
 }
 
+// AiSemanticResponseGuardPluginStrategyValues returns every known AiSemanticResponseGuardPluginStrategy value in schema order.
+func AiSemanticResponseGuardPluginStrategyValues() []AiSemanticResponseGuardPluginStrategy {
+	return []AiSemanticResponseGuardPluginStrategy{
+		AiSemanticResponseGuardPluginStrategyPgvector,
+		AiSemanticResponseGuardPluginStrategyRedis,
+	}
+}
+
 // IsExact returns true if the value matches a known enum value, false otherwise.
 func (e *AiSemanticResponseGuardPluginStrategy) IsExact() bool {
 	if e != nil {
@@ -1853,6 +1968,16 @@ const (
 
 func (e AiSemanticResponseGuardPluginProtocols) ToPointer() *AiSemanticResponseGuardPluginProtocols {
 	return &e
+}
+
+// AiSemanticResponseGuardPluginProtocolsValues returns every known AiSemanticResponseGuardPluginProtocols value in schema order.
+func AiSemanticResponseGuardPluginProtocolsValues() []AiSemanticResponseGuardPluginProtocols {
+	return []AiSemanticResponseGuardPluginProtocols{
+		AiSemanticResponseGuardPluginProtocolsGrpc,
+		AiSemanticResponseGuardPluginProtocolsGrpcs,
+		AiSemanticResponseGuardPluginProtocolsHTTP,
+		AiSemanticResponseGuardPluginProtocolsHTTPS,
+	}
 }
 
 // IsExact returns true if the value matches a known enum value, false otherwise.

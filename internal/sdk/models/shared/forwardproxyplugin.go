@@ -132,6 +132,13 @@ const (
 func (e ForwardProxyPluginProxyScheme) ToPointer() *ForwardProxyPluginProxyScheme {
 	return &e
 }
+
+// ForwardProxyPluginProxySchemeValues returns every known ForwardProxyPluginProxyScheme value in schema order.
+func ForwardProxyPluginProxySchemeValues() []ForwardProxyPluginProxyScheme {
+	return []ForwardProxyPluginProxyScheme{
+		ForwardProxyPluginProxySchemeHTTP,
+	}
+}
 func (e *ForwardProxyPluginProxyScheme) UnmarshalJSON(data []byte) error {
 	var v string
 	if err := json.Unmarshal(data, &v); err != nil {
@@ -157,6 +164,15 @@ const (
 
 func (e XHeaders) ToPointer() *XHeaders {
 	return &e
+}
+
+// XHeadersValues returns every known XHeaders value in schema order.
+func XHeadersValues() []XHeaders {
+	return []XHeaders{
+		XHeadersAppend,
+		XHeadersDelete,
+		XHeadersTransparent,
+	}
 }
 
 // IsExact returns true if the value matches a known enum value, false otherwise.
@@ -310,6 +326,16 @@ const (
 
 func (e ForwardProxyPluginProtocols) ToPointer() *ForwardProxyPluginProtocols {
 	return &e
+}
+
+// ForwardProxyPluginProtocolsValues returns every known ForwardProxyPluginProtocols value in schema order.
+func ForwardProxyPluginProtocolsValues() []ForwardProxyPluginProtocols {
+	return []ForwardProxyPluginProtocols{
+		ForwardProxyPluginProtocolsGrpc,
+		ForwardProxyPluginProtocolsGrpcs,
+		ForwardProxyPluginProtocolsHTTP,
+		ForwardProxyPluginProtocolsHTTPS,
+	}
 }
 
 // IsExact returns true if the value matches a known enum value, false otherwise.

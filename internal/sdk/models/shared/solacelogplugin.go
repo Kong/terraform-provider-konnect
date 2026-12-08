@@ -132,6 +132,14 @@ func (e DeliveryMode) ToPointer() *DeliveryMode {
 	return &e
 }
 
+// DeliveryModeValues returns every known DeliveryMode value in schema order.
+func DeliveryModeValues() []DeliveryMode {
+	return []DeliveryMode{
+		DeliveryModeDirect,
+		DeliveryModePersistent,
+	}
+}
+
 // IsExact returns true if the value matches a known enum value, false otherwise.
 func (e *DeliveryMode) IsExact() bool {
 	if e != nil {
@@ -153,6 +161,14 @@ const (
 
 func (e SolaceLogPluginType) ToPointer() *SolaceLogPluginType {
 	return &e
+}
+
+// SolaceLogPluginTypeValues returns every known SolaceLogPluginType value in schema order.
+func SolaceLogPluginTypeValues() []SolaceLogPluginType {
+	return []SolaceLogPluginType{
+		SolaceLogPluginTypeQueue,
+		SolaceLogPluginTypeTopic,
+	}
 }
 
 // IsExact returns true if the value matches a known enum value, false otherwise.
@@ -384,6 +400,16 @@ const (
 
 func (e SolaceLogPluginScheme) ToPointer() *SolaceLogPluginScheme {
 	return &e
+}
+
+// SolaceLogPluginSchemeValues returns every known SolaceLogPluginScheme value in schema order.
+func SolaceLogPluginSchemeValues() []SolaceLogPluginScheme {
+	return []SolaceLogPluginScheme{
+		SolaceLogPluginSchemeBasic,
+		SolaceLogPluginSchemeClientCredentials,
+		SolaceLogPluginSchemeNone,
+		SolaceLogPluginSchemeOauth2,
+	}
 }
 
 // IsExact returns true if the value matches a known enum value, false otherwise.
@@ -652,6 +678,18 @@ const (
 
 func (e SolaceLogPluginProtocols) ToPointer() *SolaceLogPluginProtocols {
 	return &e
+}
+
+// SolaceLogPluginProtocolsValues returns every known SolaceLogPluginProtocols value in schema order.
+func SolaceLogPluginProtocolsValues() []SolaceLogPluginProtocols {
+	return []SolaceLogPluginProtocols{
+		SolaceLogPluginProtocolsGrpc,
+		SolaceLogPluginProtocolsGrpcs,
+		SolaceLogPluginProtocolsHTTP,
+		SolaceLogPluginProtocolsHTTPS,
+		SolaceLogPluginProtocolsWs,
+		SolaceLogPluginProtocolsWss,
+	}
 }
 
 // IsExact returns true if the value matches a known enum value, false otherwise.

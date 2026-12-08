@@ -17,6 +17,14 @@ func (e AIGatewayAuthStrategyKeyAuthScope) ToPointer() *AIGatewayAuthStrategyKey
 	return &e
 }
 
+// AIGatewayAuthStrategyKeyAuthScopeValues returns every known AIGatewayAuthStrategyKeyAuthScope value in schema order.
+func AIGatewayAuthStrategyKeyAuthScopeValues() []AIGatewayAuthStrategyKeyAuthScope {
+	return []AIGatewayAuthStrategyKeyAuthScope{
+		AIGatewayAuthStrategyKeyAuthScopeCp,
+		AIGatewayAuthStrategyKeyAuthScopeRealm,
+	}
+}
+
 // IsExact returns true if the value matches a known enum value, false otherwise.
 func (e *AIGatewayAuthStrategyKeyAuthScope) IsExact() bool {
 	if e != nil {
@@ -108,8 +116,527 @@ func (p *Principals) GetErrorOnMiss() *bool {
 	return p.ErrorOnMiss
 }
 
+// AIGatewayAuthStrategyKeyAuthAuthProvider - Auth providers to be used to authenticate to a Cloud Provider's Redis instance.
+type AIGatewayAuthStrategyKeyAuthAuthProvider string
+
+const (
+	AIGatewayAuthStrategyKeyAuthAuthProviderAws   AIGatewayAuthStrategyKeyAuthAuthProvider = "aws"
+	AIGatewayAuthStrategyKeyAuthAuthProviderAzure AIGatewayAuthStrategyKeyAuthAuthProvider = "azure"
+	AIGatewayAuthStrategyKeyAuthAuthProviderGcp   AIGatewayAuthStrategyKeyAuthAuthProvider = "gcp"
+)
+
+func (e AIGatewayAuthStrategyKeyAuthAuthProvider) ToPointer() *AIGatewayAuthStrategyKeyAuthAuthProvider {
+	return &e
+}
+
+// AIGatewayAuthStrategyKeyAuthAuthProviderValues returns every known AIGatewayAuthStrategyKeyAuthAuthProvider value in schema order.
+func AIGatewayAuthStrategyKeyAuthAuthProviderValues() []AIGatewayAuthStrategyKeyAuthAuthProvider {
+	return []AIGatewayAuthStrategyKeyAuthAuthProvider{
+		AIGatewayAuthStrategyKeyAuthAuthProviderAws,
+		AIGatewayAuthStrategyKeyAuthAuthProviderAzure,
+		AIGatewayAuthStrategyKeyAuthAuthProviderGcp,
+	}
+}
+
+// IsExact returns true if the value matches a known enum value, false otherwise.
+func (e *AIGatewayAuthStrategyKeyAuthAuthProvider) IsExact() bool {
+	if e != nil {
+		switch *e {
+		case "aws", "azure", "gcp":
+			return true
+		}
+	}
+	return false
+}
+
+// AIGatewayAuthStrategyKeyAuthCloudAuthentication - Cloud auth related configs for connecting to a Cloud Provider's Redis instance.
+type AIGatewayAuthStrategyKeyAuthCloudAuthentication struct {
+	// Auth providers to be used to authenticate to a Cloud Provider's Redis instance.
+	AuthProvider *AIGatewayAuthStrategyKeyAuthAuthProvider `json:"auth_provider,omitempty"`
+	// AWS Access Key ID to be used for authentication when `auth_provider` is set to `aws`.
+	AwsAccessKeyID *string `json:"aws_access_key_id,omitempty"`
+	// The ARN of the IAM role to assume for generating ElastiCache IAM authentication tokens.
+	AwsAssumeRoleArn *string `json:"aws_assume_role_arn,omitempty"`
+	// The name of the AWS Elasticache cluster when `auth_provider` is set to `aws`.
+	AwsCacheName *string `json:"aws_cache_name,omitempty"`
+	// This flag specifies whether the cluster is serverless when auth_provider is set to `aws`.
+	AwsIsServerless *bool `default:"true" json:"aws_is_serverless"`
+	// The region of the AWS ElastiCache cluster when `auth_provider` is set to `aws`.
+	AwsRegion *string `json:"aws_region,omitempty"`
+	// The session name for the temporary credentials when assuming the IAM role.
+	AwsRoleSessionName *string `json:"aws_role_session_name,omitempty"`
+	// AWS Secret Access Key to be used for authentication when `auth_provider` is set to `aws`.
+	AwsSecretAccessKey *string `json:"aws_secret_access_key,omitempty"`
+	// Azure Client ID to be used for authentication when `auth_provider` is set to `azure`.
+	AzureClientID *string `json:"azure_client_id,omitempty"`
+	// Azure Client Secret to be used for authentication when `auth_provider` is set to `azure`.
+	AzureClientSecret *string `json:"azure_client_secret,omitempty"`
+	// Azure Tenant ID to be used for authentication when `auth_provider` is set to `azure`.
+	AzureTenantID *string `json:"azure_tenant_id,omitempty"`
+	// GCP Service Account JSON to be used for authentication when `auth_provider` is set to `gcp`.
+	GcpServiceAccountJSON *string `json:"gcp_service_account_json,omitempty"`
+}
+
+func (a AIGatewayAuthStrategyKeyAuthCloudAuthentication) MarshalJSON() ([]byte, error) {
+	return utils.MarshalJSON(a, "", false)
+}
+
+func (a *AIGatewayAuthStrategyKeyAuthCloudAuthentication) UnmarshalJSON(data []byte) error {
+	if err := utils.UnmarshalJSON(data, &a, "", false, nil); err != nil {
+		return err
+	}
+	return nil
+}
+
+func (a *AIGatewayAuthStrategyKeyAuthCloudAuthentication) GetAuthProvider() *AIGatewayAuthStrategyKeyAuthAuthProvider {
+	if a == nil {
+		return nil
+	}
+	return a.AuthProvider
+}
+
+func (a *AIGatewayAuthStrategyKeyAuthCloudAuthentication) GetAwsAccessKeyID() *string {
+	if a == nil {
+		return nil
+	}
+	return a.AwsAccessKeyID
+}
+
+func (a *AIGatewayAuthStrategyKeyAuthCloudAuthentication) GetAwsAssumeRoleArn() *string {
+	if a == nil {
+		return nil
+	}
+	return a.AwsAssumeRoleArn
+}
+
+func (a *AIGatewayAuthStrategyKeyAuthCloudAuthentication) GetAwsCacheName() *string {
+	if a == nil {
+		return nil
+	}
+	return a.AwsCacheName
+}
+
+func (a *AIGatewayAuthStrategyKeyAuthCloudAuthentication) GetAwsIsServerless() *bool {
+	if a == nil {
+		return nil
+	}
+	return a.AwsIsServerless
+}
+
+func (a *AIGatewayAuthStrategyKeyAuthCloudAuthentication) GetAwsRegion() *string {
+	if a == nil {
+		return nil
+	}
+	return a.AwsRegion
+}
+
+func (a *AIGatewayAuthStrategyKeyAuthCloudAuthentication) GetAwsRoleSessionName() *string {
+	if a == nil {
+		return nil
+	}
+	return a.AwsRoleSessionName
+}
+
+func (a *AIGatewayAuthStrategyKeyAuthCloudAuthentication) GetAwsSecretAccessKey() *string {
+	if a == nil {
+		return nil
+	}
+	return a.AwsSecretAccessKey
+}
+
+func (a *AIGatewayAuthStrategyKeyAuthCloudAuthentication) GetAzureClientID() *string {
+	if a == nil {
+		return nil
+	}
+	return a.AzureClientID
+}
+
+func (a *AIGatewayAuthStrategyKeyAuthCloudAuthentication) GetAzureClientSecret() *string {
+	if a == nil {
+		return nil
+	}
+	return a.AzureClientSecret
+}
+
+func (a *AIGatewayAuthStrategyKeyAuthCloudAuthentication) GetAzureTenantID() *string {
+	if a == nil {
+		return nil
+	}
+	return a.AzureTenantID
+}
+
+func (a *AIGatewayAuthStrategyKeyAuthCloudAuthentication) GetGcpServiceAccountJSON() *string {
+	if a == nil {
+		return nil
+	}
+	return a.GcpServiceAccountJSON
+}
+
+type AIGatewayAuthStrategyKeyAuthClusterNodes struct {
+	// A string representing a host name, such as example.com.
+	IP *string `default:"127.0.0.1" json:"ip"`
+	// An integer representing a port number between 0 and 65535, inclusive.
+	Port *int64 `default:"6379" json:"port"`
+}
+
+func (a AIGatewayAuthStrategyKeyAuthClusterNodes) MarshalJSON() ([]byte, error) {
+	return utils.MarshalJSON(a, "", false)
+}
+
+func (a *AIGatewayAuthStrategyKeyAuthClusterNodes) UnmarshalJSON(data []byte) error {
+	if err := utils.UnmarshalJSON(data, &a, "", false, nil); err != nil {
+		return err
+	}
+	return nil
+}
+
+func (a *AIGatewayAuthStrategyKeyAuthClusterNodes) GetIP() *string {
+	if a == nil {
+		return nil
+	}
+	return a.IP
+}
+
+func (a *AIGatewayAuthStrategyKeyAuthClusterNodes) GetPort() *int64 {
+	if a == nil {
+		return nil
+	}
+	return a.Port
+}
+
+type AIGatewayAuthStrategyKeyAuthSentinelNodes struct {
+	// A string representing a host name, such as example.com.
+	Host *string `default:"127.0.0.1" json:"host"`
+	// An integer representing a port number between 0 and 65535, inclusive.
+	Port *int64 `default:"6379" json:"port"`
+}
+
+func (a AIGatewayAuthStrategyKeyAuthSentinelNodes) MarshalJSON() ([]byte, error) {
+	return utils.MarshalJSON(a, "", false)
+}
+
+func (a *AIGatewayAuthStrategyKeyAuthSentinelNodes) UnmarshalJSON(data []byte) error {
+	if err := utils.UnmarshalJSON(data, &a, "", false, nil); err != nil {
+		return err
+	}
+	return nil
+}
+
+func (a *AIGatewayAuthStrategyKeyAuthSentinelNodes) GetHost() *string {
+	if a == nil {
+		return nil
+	}
+	return a.Host
+}
+
+func (a *AIGatewayAuthStrategyKeyAuthSentinelNodes) GetPort() *int64 {
+	if a == nil {
+		return nil
+	}
+	return a.Port
+}
+
+// AIGatewayAuthStrategyKeyAuthSentinelRole - Sentinel role to use for Redis connections when the `redis` strategy is defined. Defining this value implies using Redis Sentinel.
+type AIGatewayAuthStrategyKeyAuthSentinelRole string
+
+const (
+	AIGatewayAuthStrategyKeyAuthSentinelRoleAny    AIGatewayAuthStrategyKeyAuthSentinelRole = "any"
+	AIGatewayAuthStrategyKeyAuthSentinelRoleMaster AIGatewayAuthStrategyKeyAuthSentinelRole = "master"
+	AIGatewayAuthStrategyKeyAuthSentinelRoleSlave  AIGatewayAuthStrategyKeyAuthSentinelRole = "slave"
+)
+
+func (e AIGatewayAuthStrategyKeyAuthSentinelRole) ToPointer() *AIGatewayAuthStrategyKeyAuthSentinelRole {
+	return &e
+}
+
+// AIGatewayAuthStrategyKeyAuthSentinelRoleValues returns every known AIGatewayAuthStrategyKeyAuthSentinelRole value in schema order.
+func AIGatewayAuthStrategyKeyAuthSentinelRoleValues() []AIGatewayAuthStrategyKeyAuthSentinelRole {
+	return []AIGatewayAuthStrategyKeyAuthSentinelRole{
+		AIGatewayAuthStrategyKeyAuthSentinelRoleAny,
+		AIGatewayAuthStrategyKeyAuthSentinelRoleMaster,
+		AIGatewayAuthStrategyKeyAuthSentinelRoleSlave,
+	}
+}
+
+// IsExact returns true if the value matches a known enum value, false otherwise.
+func (e *AIGatewayAuthStrategyKeyAuthSentinelRole) IsExact() bool {
+	if e != nil {
+		switch *e {
+		case "any", "master", "slave":
+			return true
+		}
+	}
+	return false
+}
+
+// AIGatewayAuthStrategyKeyAuthRedis - The Redis connection for the shared principal cache. If you do not set it, each node uses only its own cache.
+type AIGatewayAuthStrategyKeyAuthRedis struct {
+	// Cloud auth related configs for connecting to a Cloud Provider's Redis instance.
+	CloudAuthentication *AIGatewayAuthStrategyKeyAuthCloudAuthentication `json:"cloud_authentication,omitempty"`
+	// Maximum retry attempts for redirection.
+	ClusterMaxRedirections *int64 `default:"5" json:"cluster_max_redirections"`
+	// Cluster addresses to use for Redis connections when the `redis` strategy is defined. Defining this field implies using a Redis Cluster. The minimum length of the array is 1 element.
+	ClusterNodes []AIGatewayAuthStrategyKeyAuthClusterNodes `json:"cluster_nodes,omitempty"`
+	// An integer representing a timeout in milliseconds. Must be between 0 and 2^31-2.
+	ConnectTimeout *int64 `default:"2000" json:"connect_timeout"`
+	// If the connection to Redis is proxied (e.g. Envoy), set it `true`. Set the `host` and `port` to point to the proxy address.
+	ConnectionIsProxied *bool `default:"false" json:"connection_is_proxied"`
+	// Database to use for the Redis connection when using the `redis` strategy
+	Database *int64 `default:"0" json:"database"`
+	// A string representing a host name, such as example.com.
+	Host *string `default:"127.0.0.1" json:"host"`
+	// Limits the total number of opened connections for a pool. If the connection pool is full, connection queues above the limit go into the backlog queue. If the backlog queue is full, subsequent connect operations fail and return `nil`. Queued operations (subject to set timeouts) resume once the number of connections in the pool is less than `keepalive_pool_size`. If latency is high or throughput is low, try increasing this value. Empirically, this value is larger than `keepalive_pool_size`.
+	KeepaliveBacklog *int64 `json:"keepalive_backlog,omitempty"`
+	// The size limit for every cosocket connection pool associated with every remote server, per worker process. If neither `keepalive_pool_size` nor `keepalive_backlog` is specified, no pool is created. If `keepalive_pool_size` isn't specified but `keepalive_backlog` is specified, then the pool uses the default value. Try to increase (e.g. 512) this value if latency is high or throughput is low.
+	KeepalivePoolSize *int64 `default:"256" json:"keepalive_pool_size"`
+	// Password to use for Redis connections. If undefined, no AUTH commands are sent to Redis.
+	Password *string `json:"password,omitempty"`
+	// An integer representing a port number between 0 and 65535, inclusive.
+	Port *string `default:"6379" json:"port"`
+	// An integer representing a timeout in milliseconds. Must be between 0 and 2^31-2.
+	ReadTimeout *int64 `default:"2000" json:"read_timeout"`
+	// An integer representing a timeout in milliseconds. Must be between 0 and 2^31-2.
+	SendTimeout *int64 `default:"2000" json:"send_timeout"`
+	// Sentinel master to use for Redis connections. Defining this value implies using Redis Sentinel.
+	SentinelMaster *string `json:"sentinel_master,omitempty"`
+	// Sentinel node addresses to use for Redis connections when the `redis` strategy is defined. Defining this field implies using a Redis Sentinel. The minimum length of the array is 1 element.
+	SentinelNodes []AIGatewayAuthStrategyKeyAuthSentinelNodes `json:"sentinel_nodes,omitempty"`
+	// Sentinel password to authenticate with a Redis Sentinel instance. If undefined, no AUTH commands are sent to Redis Sentinels.
+	SentinelPassword *string `json:"sentinel_password,omitempty"`
+	// Sentinel role to use for Redis connections when the `redis` strategy is defined. Defining this value implies using Redis Sentinel.
+	SentinelRole *AIGatewayAuthStrategyKeyAuthSentinelRole `json:"sentinel_role,omitempty"`
+	// Sentinel username to authenticate with a Redis Sentinel instance. If undefined, ACL authentication won't be performed. This requires Redis v6.2.0+.
+	SentinelUsername *string `json:"sentinel_username,omitempty"`
+	// A string representing an SNI (server name indication) value for TLS.
+	ServerName *string `json:"server_name,omitempty"`
+	// If set to true, uses SSL to connect to Redis.
+	Ssl *bool `default:"false" json:"ssl"`
+	// If set to true, verifies the validity of the server SSL certificate. If setting this parameter, also configure `lua_ssl_trusted_certificate` in `kong.conf` to specify the CA (or server) certificate used by your Redis server. You may also need to configure `lua_ssl_verify_depth` accordingly.
+	SslVerify *bool `default:"true" json:"ssl_verify"`
+	// Username to use for Redis connections. If undefined, ACL authentication won't be performed. This requires Redis v6.0.0+. To be compatible with Redis v5.x.y, you can set it to `default`.
+	Username *string `json:"username,omitempty"`
+}
+
+func (a AIGatewayAuthStrategyKeyAuthRedis) MarshalJSON() ([]byte, error) {
+	jsonBytes, err := utils.MarshalJSON(a, "", false)
+	if err != nil {
+		return nil, err
+	}
+	out, err := utils.RunJQBytes(jsonBytes, "if has(\"port\") then if (.port | type) == \"string\" and (.port | test(\"^[0-9]+$\")) then .port |= tonumber else . end else . end")
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (a *AIGatewayAuthStrategyKeyAuthRedis) UnmarshalJSON(data []byte) error {
+	if out, err := utils.RunJQBytes(data, "if has(\"port\") then .port |= if type == \"number\" then tostring else . end else . end"); err != nil {
+		return err
+	} else {
+		data = out
+	}
+	if err := utils.UnmarshalJSON(data, &a, "", false, nil); err != nil {
+		return err
+	}
+	return nil
+}
+
+func (a *AIGatewayAuthStrategyKeyAuthRedis) GetCloudAuthentication() *AIGatewayAuthStrategyKeyAuthCloudAuthentication {
+	if a == nil {
+		return nil
+	}
+	return a.CloudAuthentication
+}
+
+func (a *AIGatewayAuthStrategyKeyAuthRedis) GetClusterMaxRedirections() *int64 {
+	if a == nil {
+		return nil
+	}
+	return a.ClusterMaxRedirections
+}
+
+func (a *AIGatewayAuthStrategyKeyAuthRedis) GetClusterNodes() []AIGatewayAuthStrategyKeyAuthClusterNodes {
+	if a == nil {
+		return nil
+	}
+	return a.ClusterNodes
+}
+
+func (a *AIGatewayAuthStrategyKeyAuthRedis) GetConnectTimeout() *int64 {
+	if a == nil {
+		return nil
+	}
+	return a.ConnectTimeout
+}
+
+func (a *AIGatewayAuthStrategyKeyAuthRedis) GetConnectionIsProxied() *bool {
+	if a == nil {
+		return nil
+	}
+	return a.ConnectionIsProxied
+}
+
+func (a *AIGatewayAuthStrategyKeyAuthRedis) GetDatabase() *int64 {
+	if a == nil {
+		return nil
+	}
+	return a.Database
+}
+
+func (a *AIGatewayAuthStrategyKeyAuthRedis) GetHost() *string {
+	if a == nil {
+		return nil
+	}
+	return a.Host
+}
+
+func (a *AIGatewayAuthStrategyKeyAuthRedis) GetKeepaliveBacklog() *int64 {
+	if a == nil {
+		return nil
+	}
+	return a.KeepaliveBacklog
+}
+
+func (a *AIGatewayAuthStrategyKeyAuthRedis) GetKeepalivePoolSize() *int64 {
+	if a == nil {
+		return nil
+	}
+	return a.KeepalivePoolSize
+}
+
+func (a *AIGatewayAuthStrategyKeyAuthRedis) GetPassword() *string {
+	if a == nil {
+		return nil
+	}
+	return a.Password
+}
+
+func (a *AIGatewayAuthStrategyKeyAuthRedis) GetPort() *string {
+	if a == nil {
+		return nil
+	}
+	return a.Port
+}
+
+func (a *AIGatewayAuthStrategyKeyAuthRedis) GetReadTimeout() *int64 {
+	if a == nil {
+		return nil
+	}
+	return a.ReadTimeout
+}
+
+func (a *AIGatewayAuthStrategyKeyAuthRedis) GetSendTimeout() *int64 {
+	if a == nil {
+		return nil
+	}
+	return a.SendTimeout
+}
+
+func (a *AIGatewayAuthStrategyKeyAuthRedis) GetSentinelMaster() *string {
+	if a == nil {
+		return nil
+	}
+	return a.SentinelMaster
+}
+
+func (a *AIGatewayAuthStrategyKeyAuthRedis) GetSentinelNodes() []AIGatewayAuthStrategyKeyAuthSentinelNodes {
+	if a == nil {
+		return nil
+	}
+	return a.SentinelNodes
+}
+
+func (a *AIGatewayAuthStrategyKeyAuthRedis) GetSentinelPassword() *string {
+	if a == nil {
+		return nil
+	}
+	return a.SentinelPassword
+}
+
+func (a *AIGatewayAuthStrategyKeyAuthRedis) GetSentinelRole() *AIGatewayAuthStrategyKeyAuthSentinelRole {
+	if a == nil {
+		return nil
+	}
+	return a.SentinelRole
+}
+
+func (a *AIGatewayAuthStrategyKeyAuthRedis) GetSentinelUsername() *string {
+	if a == nil {
+		return nil
+	}
+	return a.SentinelUsername
+}
+
+func (a *AIGatewayAuthStrategyKeyAuthRedis) GetServerName() *string {
+	if a == nil {
+		return nil
+	}
+	return a.ServerName
+}
+
+func (a *AIGatewayAuthStrategyKeyAuthRedis) GetSsl() *bool {
+	if a == nil {
+		return nil
+	}
+	return a.Ssl
+}
+
+func (a *AIGatewayAuthStrategyKeyAuthRedis) GetSslVerify() *bool {
+	if a == nil {
+		return nil
+	}
+	return a.SslVerify
+}
+
+func (a *AIGatewayAuthStrategyKeyAuthRedis) GetUsername() *string {
+	if a == nil {
+		return nil
+	}
+	return a.Username
+}
+
+// PrincipalsCache - Shared Redis cache for Kong Identity principal lookups.
+//
+// **Requires a minimum runtime version of `2.4`**.
+type PrincipalsCache struct {
+	// The secret key for the HMAC-SHA256 that names the entries in the shared principal cache.
+	//
+	Pepper *string `json:"pepper,omitempty"`
+	// The Redis connection for the shared principal cache. If you do not set it, each node uses only its own cache.
+	Redis *AIGatewayAuthStrategyKeyAuthRedis `json:"redis,omitempty"`
+}
+
+func (p PrincipalsCache) MarshalJSON() ([]byte, error) {
+	return utils.MarshalJSON(p, "", false)
+}
+
+func (p *PrincipalsCache) UnmarshalJSON(data []byte) error {
+	if err := utils.UnmarshalJSON(data, &p, "", false, nil); err != nil {
+		return err
+	}
+	return nil
+}
+
+func (p *PrincipalsCache) GetPepper() *string {
+	if p == nil {
+		return nil
+	}
+	return p.Pepper
+}
+
+func (p *PrincipalsCache) GetRedis() *AIGatewayAuthStrategyKeyAuthRedis {
+	if p == nil {
+		return nil
+	}
+	return p.Redis
+}
+
 // AIGatewayAuthStrategyKeyAuthConfig - Configuration for the key-auth auth strategy.
 type AIGatewayAuthStrategyKeyAuthConfig struct {
+	// An optional array of authentication schemes, such as `Bearer`. When set, the plugin only accepts a header value that starts with one of the schemes followed by a space, and uses the rest of the value as the key. Applies to headers only.
+	//
+	// **Requires a minimum runtime version of `2.4`**.
+	HeaderAuthSchemes []string `json:"header_auth_schemes,omitempty"`
 	// An optional boolean value telling the plugin to show or hide the credential from the upstream service. If `true`, the plugin strips the credential from the request.
 	HideCredentials *bool `default:"true" json:"hide_credentials"`
 	// A configuration of Konnect Identity Realms that indicate where to source a consumer from.
@@ -123,6 +650,10 @@ type AIGatewayAuthStrategyKeyAuthConfig struct {
 	// Describes an array of parameter names where the plugin will look for a key. The key names may only contain [a-z], [A-Z], [0-9], [_] underscore, and [-] hyphen.
 	KeyNames   []string    `json:"key_names,omitempty"`
 	Principals *Principals `json:"principals,omitempty"`
+	// Shared Redis cache for Kong Identity principal lookups.
+	//
+	// **Requires a minimum runtime version of `2.4`**.
+	PrincipalsCache *PrincipalsCache `json:"principals_cache,omitempty"`
 	// When authentication fails the plugin sends `WWW-Authenticate` header with `realm` attribute value.
 	Realm *string `json:"realm,omitempty"`
 	// A boolean value that indicates whether the plugin should run (and try to authenticate) on `OPTIONS` preflight requests. If set to `false`, then `OPTIONS` requests are always allowed.
@@ -138,6 +669,13 @@ func (a *AIGatewayAuthStrategyKeyAuthConfig) UnmarshalJSON(data []byte) error {
 		return err
 	}
 	return nil
+}
+
+func (a *AIGatewayAuthStrategyKeyAuthConfig) GetHeaderAuthSchemes() []string {
+	if a == nil {
+		return nil
+	}
+	return a.HeaderAuthSchemes
 }
 
 func (a *AIGatewayAuthStrategyKeyAuthConfig) GetHideCredentials() *bool {
@@ -189,6 +727,13 @@ func (a *AIGatewayAuthStrategyKeyAuthConfig) GetPrincipals() *Principals {
 	return a.Principals
 }
 
+func (a *AIGatewayAuthStrategyKeyAuthConfig) GetPrincipalsCache() *PrincipalsCache {
+	if a == nil {
+		return nil
+	}
+	return a.PrincipalsCache
+}
+
 func (a *AIGatewayAuthStrategyKeyAuthConfig) GetRealm() *string {
 	if a == nil {
 		return nil
@@ -223,10 +768,9 @@ type AIGatewayAuthStrategyKeyAuth struct {
 	// Keys and values must not contain spaces or control characters.
 	//
 	ManagedBy map[string]string `json:"managed_by,omitempty"`
-	// The Token Vault Datastore holding this entity's credential storage: the directory credentials
-	// are written to, and the encryption keys that seal them. Required when `token_vault` is set
-	// (on an auth strategy, when its credential manager is enabled), and the referenced Datastore
-	// must have type `token-vault`. Only one Datastore can be referenced.
+	// The Datastores this auth strategy references. At most one datastore of each supported type
+	// can be specified (`token-vault` or `redis-ee`). A `token-vault` Datastore holds the credential
+	// storage and is required when `token_vault` is set.
 	//
 	// **Requires a minimum runtime version of `2.3`**.
 	Datastores []AIGatewayDatastoreRef `json:"datastores,omitempty"`

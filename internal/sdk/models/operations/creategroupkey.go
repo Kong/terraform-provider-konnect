@@ -14,7 +14,7 @@ type CreateGroupKeyRequest struct {
 	// Unique identifier of the group (UUID format)
 	GroupID string `pathParam:"style=simple,explode=false,name=groupId"`
 	// Key to be created
-	CreatePrincipalKeyBody shared.CreatePrincipalKeyBody `request:"mediaType=application/json"`
+	CreateGroupKeyBody shared.CreateGroupKeyBody `request:"mediaType=application/json"`
 }
 
 func (c CreateGroupKeyRequest) MarshalJSON() ([]byte, error) {
@@ -22,7 +22,7 @@ func (c CreateGroupKeyRequest) MarshalJSON() ([]byte, error) {
 }
 
 func (c *CreateGroupKeyRequest) UnmarshalJSON(data []byte) error {
-	if err := utils.UnmarshalJSON(data, &c, "", false, []string{"directoryId", "groupId", "CreatePrincipalKeyBody"}); err != nil {
+	if err := utils.UnmarshalJSON(data, &c, "", false, []string{"directoryId", "groupId", "CreateGroupKeyBody"}); err != nil {
 		return err
 	}
 	return nil
@@ -42,11 +42,11 @@ func (c *CreateGroupKeyRequest) GetGroupID() string {
 	return c.GroupID
 }
 
-func (c *CreateGroupKeyRequest) GetCreatePrincipalKeyBody() shared.CreatePrincipalKeyBody {
+func (c *CreateGroupKeyRequest) GetCreateGroupKeyBody() shared.CreateGroupKeyBody {
 	if c == nil {
-		return shared.CreatePrincipalKeyBody{}
+		return shared.CreateGroupKeyBody{}
 	}
-	return c.CreatePrincipalKeyBody
+	return c.CreateGroupKeyBody
 }
 
 type CreateGroupKeyResponse struct {
@@ -56,8 +56,8 @@ type CreateGroupKeyResponse struct {
 	StatusCode int
 	// Raw HTTP response; suitable for custom response parsing
 	RawResponse *http.Response
-	// A Kong Principal Key
-	KongPrincipalKeyWithSecret *shared.KongPrincipalKeyWithSecret
+	// A Kong Group Key
+	KongGroupKeyWithSecret *shared.KongGroupKeyWithSecret
 	// Bad Request
 	BadRequestError *shared.BadRequestError
 	// Unauthorized
@@ -102,11 +102,11 @@ func (c *CreateGroupKeyResponse) GetRawResponse() *http.Response {
 	return c.RawResponse
 }
 
-func (c *CreateGroupKeyResponse) GetKongPrincipalKeyWithSecret() *shared.KongPrincipalKeyWithSecret {
+func (c *CreateGroupKeyResponse) GetKongGroupKeyWithSecret() *shared.KongGroupKeyWithSecret {
 	if c == nil {
 		return nil
 	}
-	return c.KongPrincipalKeyWithSecret
+	return c.KongGroupKeyWithSecret
 }
 
 func (c *CreateGroupKeyResponse) GetBadRequestError() *shared.BadRequestError {

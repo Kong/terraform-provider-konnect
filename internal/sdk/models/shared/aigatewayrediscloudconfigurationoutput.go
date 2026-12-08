@@ -3,122 +3,8 @@
 package shared
 
 import (
-	"encoding/json"
-	"errors"
-	"fmt"
 	"github.com/kong/terraform-provider-konnect/v3/internal/sdk/internal/utils"
 )
-
-type AIGatewayRedisCloudConfigurationCloudAuthenticationType string
-
-const (
-	AIGatewayRedisCloudConfigurationCloudAuthenticationTypeAws   AIGatewayRedisCloudConfigurationCloudAuthenticationType = "aws"
-	AIGatewayRedisCloudConfigurationCloudAuthenticationTypeAzure AIGatewayRedisCloudConfigurationCloudAuthenticationType = "azure"
-	AIGatewayRedisCloudConfigurationCloudAuthenticationTypeGcp   AIGatewayRedisCloudConfigurationCloudAuthenticationType = "gcp"
-)
-
-// AIGatewayRedisCloudConfigurationCloudAuthentication - Auth related config for connecting to a Cloud Provider's Redis instance.
-type AIGatewayRedisCloudConfigurationCloudAuthentication struct {
-	AIGatewayRedisAWSAuthenticationOutput   *AIGatewayRedisAWSAuthenticationOutput   `queryParam:"inline" union:"member"`
-	AIGatewayRedisAzureAuthenticationOutput *AIGatewayRedisAzureAuthenticationOutput `queryParam:"inline" union:"member"`
-	AIGatewayRedisGCPAuthenticationOutput   *AIGatewayRedisGCPAuthenticationOutput   `queryParam:"inline" union:"member"`
-
-	Type AIGatewayRedisCloudConfigurationCloudAuthenticationType
-}
-
-func CreateAIGatewayRedisCloudConfigurationCloudAuthenticationAws(aws AIGatewayRedisAWSAuthenticationOutput) AIGatewayRedisCloudConfigurationCloudAuthentication {
-	typ := AIGatewayRedisCloudConfigurationCloudAuthenticationTypeAws
-
-	return AIGatewayRedisCloudConfigurationCloudAuthentication{
-		AIGatewayRedisAWSAuthenticationOutput: &aws,
-		Type:                                  typ,
-	}
-}
-
-func CreateAIGatewayRedisCloudConfigurationCloudAuthenticationAzure(azure AIGatewayRedisAzureAuthenticationOutput) AIGatewayRedisCloudConfigurationCloudAuthentication {
-	typ := AIGatewayRedisCloudConfigurationCloudAuthenticationTypeAzure
-
-	return AIGatewayRedisCloudConfigurationCloudAuthentication{
-		AIGatewayRedisAzureAuthenticationOutput: &azure,
-		Type:                                    typ,
-	}
-}
-
-func CreateAIGatewayRedisCloudConfigurationCloudAuthenticationGcp(gcp AIGatewayRedisGCPAuthenticationOutput) AIGatewayRedisCloudConfigurationCloudAuthentication {
-	typ := AIGatewayRedisCloudConfigurationCloudAuthenticationTypeGcp
-
-	return AIGatewayRedisCloudConfigurationCloudAuthentication{
-		AIGatewayRedisGCPAuthenticationOutput: &gcp,
-		Type:                                  typ,
-	}
-}
-
-func (u *AIGatewayRedisCloudConfigurationCloudAuthentication) UnmarshalJSON(data []byte) (err error) {
-	previous := *u
-	*u = AIGatewayRedisCloudConfigurationCloudAuthentication{}
-	defer func() {
-		if err != nil {
-			*u = previous
-		}
-	}()
-
-	type discriminator struct {
-		Type string `json:"type"`
-	}
-
-	dis := new(discriminator)
-	if err := json.Unmarshal(data, &dis); err != nil {
-		return fmt.Errorf("could not unmarshal discriminator: %w", err)
-	}
-
-	switch dis.Type {
-	case "aws":
-		aiGatewayRedisAWSAuthenticationOutput := new(AIGatewayRedisAWSAuthenticationOutput)
-		if err := utils.UnmarshalJSON(data, &aiGatewayRedisAWSAuthenticationOutput, "", true, nil); err != nil {
-			return fmt.Errorf("could not unmarshal `%s` into expected (Type == aws) type AIGatewayRedisAWSAuthenticationOutput within AIGatewayRedisCloudConfigurationCloudAuthentication: %w", string(data), err)
-		}
-
-		u.AIGatewayRedisAWSAuthenticationOutput = aiGatewayRedisAWSAuthenticationOutput
-		u.Type = AIGatewayRedisCloudConfigurationCloudAuthenticationTypeAws
-		return nil
-	case "azure":
-		aiGatewayRedisAzureAuthenticationOutput := new(AIGatewayRedisAzureAuthenticationOutput)
-		if err := utils.UnmarshalJSON(data, &aiGatewayRedisAzureAuthenticationOutput, "", true, nil); err != nil {
-			return fmt.Errorf("could not unmarshal `%s` into expected (Type == azure) type AIGatewayRedisAzureAuthenticationOutput within AIGatewayRedisCloudConfigurationCloudAuthentication: %w", string(data), err)
-		}
-
-		u.AIGatewayRedisAzureAuthenticationOutput = aiGatewayRedisAzureAuthenticationOutput
-		u.Type = AIGatewayRedisCloudConfigurationCloudAuthenticationTypeAzure
-		return nil
-	case "gcp":
-		aiGatewayRedisGCPAuthenticationOutput := new(AIGatewayRedisGCPAuthenticationOutput)
-		if err := utils.UnmarshalJSON(data, &aiGatewayRedisGCPAuthenticationOutput, "", true, nil); err != nil {
-			return fmt.Errorf("could not unmarshal `%s` into expected (Type == gcp) type AIGatewayRedisGCPAuthenticationOutput within AIGatewayRedisCloudConfigurationCloudAuthentication: %w", string(data), err)
-		}
-
-		u.AIGatewayRedisGCPAuthenticationOutput = aiGatewayRedisGCPAuthenticationOutput
-		u.Type = AIGatewayRedisCloudConfigurationCloudAuthenticationTypeGcp
-		return nil
-	}
-
-	return fmt.Errorf("could not unmarshal `%s` into any supported union types for AIGatewayRedisCloudConfigurationCloudAuthentication", string(data))
-}
-
-func (u AIGatewayRedisCloudConfigurationCloudAuthentication) MarshalJSON() ([]byte, error) {
-	if u.AIGatewayRedisAWSAuthenticationOutput != nil {
-		return utils.MarshalJSON(u.AIGatewayRedisAWSAuthenticationOutput, "", true)
-	}
-
-	if u.AIGatewayRedisAzureAuthenticationOutput != nil {
-		return utils.MarshalJSON(u.AIGatewayRedisAzureAuthenticationOutput, "", true)
-	}
-
-	if u.AIGatewayRedisGCPAuthenticationOutput != nil {
-		return utils.MarshalJSON(u.AIGatewayRedisGCPAuthenticationOutput, "", true)
-	}
-
-	return nil, errors.New("could not marshal union type AIGatewayRedisCloudConfigurationCloudAuthentication: all fields are null")
-}
 
 type Nodes struct {
 	// A string representing a host name, such as example.com.
@@ -263,6 +149,15 @@ func (e Role) ToPointer() *Role {
 	return &e
 }
 
+// RoleValues returns every known Role value in schema order.
+func RoleValues() []Role {
+	return []Role{
+		RoleAny,
+		RoleMaster,
+		RoleSlave,
+	}
+}
+
 // IsExact returns true if the value matches a known enum value, false otherwise.
 func (e *Role) IsExact() bool {
 	if e != nil {
@@ -340,8 +235,6 @@ func (s *Sentinel) GetUsername() *string {
 
 // AIGatewayRedisCloudConfigurationOutput - Config for connecting to a Cloud Provider's Redis instance.
 type AIGatewayRedisCloudConfigurationOutput struct {
-	// Auth related config for connecting to a Cloud Provider's Redis instance.
-	CloudAuthentication *AIGatewayRedisCloudConfigurationCloudAuthentication `json:"cloud_authentication,omitempty"`
 	// Cluster configuration for the Redis connection.
 	Cluster *Cluster `json:"cluster,omitempty"`
 	// An integer representing a timeout in milliseconds. Must be between 0 and 2^31-2.
@@ -382,6 +275,8 @@ type AIGatewayRedisCloudConfigurationOutput struct {
 	// This field is [referenceable](https://developer.konghq.com/gateway/entities/vault/#how-do-i-reference-secrets-stored-in-a-vault).
 	//
 	Username *string `json:"username,omitempty"`
+	// Auth related config for connecting to a Cloud Provider's Redis instance.
+	CloudAuthentication *AIGatewayRedisCloudAuthenticationOutput `json:"cloud_authentication,omitempty"`
 }
 
 func (a AIGatewayRedisCloudConfigurationOutput) MarshalJSON() ([]byte, error) {
@@ -404,34 +299,6 @@ func (a *AIGatewayRedisCloudConfigurationOutput) UnmarshalJSON(data []byte) erro
 	}
 	if err := utils.UnmarshalJSON(data, &a, "", false, nil); err != nil {
 		return err
-	}
-	return nil
-}
-
-func (a *AIGatewayRedisCloudConfigurationOutput) GetCloudAuthentication() *AIGatewayRedisCloudConfigurationCloudAuthentication {
-	if a == nil {
-		return nil
-	}
-	return a.CloudAuthentication
-}
-
-func (a *AIGatewayRedisCloudConfigurationOutput) GetCloudAuthenticationAws() *AIGatewayRedisAWSAuthenticationOutput {
-	if v := a.GetCloudAuthentication(); v != nil {
-		return v.AIGatewayRedisAWSAuthenticationOutput
-	}
-	return nil
-}
-
-func (a *AIGatewayRedisCloudConfigurationOutput) GetCloudAuthenticationAzure() *AIGatewayRedisAzureAuthenticationOutput {
-	if v := a.GetCloudAuthentication(); v != nil {
-		return v.AIGatewayRedisAzureAuthenticationOutput
-	}
-	return nil
-}
-
-func (a *AIGatewayRedisCloudConfigurationOutput) GetCloudAuthenticationGcp() *AIGatewayRedisGCPAuthenticationOutput {
-	if v := a.GetCloudAuthentication(); v != nil {
-		return v.AIGatewayRedisGCPAuthenticationOutput
 	}
 	return nil
 }
@@ -541,121 +408,36 @@ func (a *AIGatewayRedisCloudConfigurationOutput) GetUsername() *string {
 	return a.Username
 }
 
-type CloudAuthenticationType string
-
-const (
-	CloudAuthenticationTypeAws   CloudAuthenticationType = "aws"
-	CloudAuthenticationTypeAzure CloudAuthenticationType = "azure"
-	CloudAuthenticationTypeGcp   CloudAuthenticationType = "gcp"
-)
-
-// CloudAuthentication - Auth related config for connecting to a Cloud Provider's Redis instance.
-type CloudAuthentication struct {
-	AIGatewayRedisAWSAuthentication   *AIGatewayRedisAWSAuthentication   `queryParam:"inline" union:"member"`
-	AIGatewayRedisAzureAuthentication *AIGatewayRedisAzureAuthentication `queryParam:"inline" union:"member"`
-	AIGatewayRedisGCPAuthentication   *AIGatewayRedisGCPAuthentication   `queryParam:"inline" union:"member"`
-
-	Type CloudAuthenticationType
-}
-
-func CreateCloudAuthenticationAws(aws AIGatewayRedisAWSAuthentication) CloudAuthentication {
-	typ := CloudAuthenticationTypeAws
-
-	return CloudAuthentication{
-		AIGatewayRedisAWSAuthentication: &aws,
-		Type:                            typ,
-	}
-}
-
-func CreateCloudAuthenticationAzure(azure AIGatewayRedisAzureAuthentication) CloudAuthentication {
-	typ := CloudAuthenticationTypeAzure
-
-	return CloudAuthentication{
-		AIGatewayRedisAzureAuthentication: &azure,
-		Type:                              typ,
-	}
-}
-
-func CreateCloudAuthenticationGcp(gcp AIGatewayRedisGCPAuthentication) CloudAuthentication {
-	typ := CloudAuthenticationTypeGcp
-
-	return CloudAuthentication{
-		AIGatewayRedisGCPAuthentication: &gcp,
-		Type:                            typ,
-	}
-}
-
-func (u *CloudAuthentication) UnmarshalJSON(data []byte) (err error) {
-	previous := *u
-	*u = CloudAuthentication{}
-	defer func() {
-		if err != nil {
-			*u = previous
-		}
-	}()
-
-	type discriminator struct {
-		Type string `json:"type"`
-	}
-
-	dis := new(discriminator)
-	if err := json.Unmarshal(data, &dis); err != nil {
-		return fmt.Errorf("could not unmarshal discriminator: %w", err)
-	}
-
-	switch dis.Type {
-	case "aws":
-		aiGatewayRedisAWSAuthentication := new(AIGatewayRedisAWSAuthentication)
-		if err := utils.UnmarshalJSON(data, &aiGatewayRedisAWSAuthentication, "", true, nil); err != nil {
-			return fmt.Errorf("could not unmarshal `%s` into expected (Type == aws) type AIGatewayRedisAWSAuthentication within CloudAuthentication: %w", string(data), err)
-		}
-
-		u.AIGatewayRedisAWSAuthentication = aiGatewayRedisAWSAuthentication
-		u.Type = CloudAuthenticationTypeAws
-		return nil
-	case "azure":
-		aiGatewayRedisAzureAuthentication := new(AIGatewayRedisAzureAuthentication)
-		if err := utils.UnmarshalJSON(data, &aiGatewayRedisAzureAuthentication, "", true, nil); err != nil {
-			return fmt.Errorf("could not unmarshal `%s` into expected (Type == azure) type AIGatewayRedisAzureAuthentication within CloudAuthentication: %w", string(data), err)
-		}
-
-		u.AIGatewayRedisAzureAuthentication = aiGatewayRedisAzureAuthentication
-		u.Type = CloudAuthenticationTypeAzure
-		return nil
-	case "gcp":
-		aiGatewayRedisGCPAuthentication := new(AIGatewayRedisGCPAuthentication)
-		if err := utils.UnmarshalJSON(data, &aiGatewayRedisGCPAuthentication, "", true, nil); err != nil {
-			return fmt.Errorf("could not unmarshal `%s` into expected (Type == gcp) type AIGatewayRedisGCPAuthentication within CloudAuthentication: %w", string(data), err)
-		}
-
-		u.AIGatewayRedisGCPAuthentication = aiGatewayRedisGCPAuthentication
-		u.Type = CloudAuthenticationTypeGcp
+func (a *AIGatewayRedisCloudConfigurationOutput) GetCloudAuthentication() *AIGatewayRedisCloudAuthenticationOutput {
+	if a == nil {
 		return nil
 	}
-
-	return fmt.Errorf("could not unmarshal `%s` into any supported union types for CloudAuthentication", string(data))
+	return a.CloudAuthentication
 }
 
-func (u CloudAuthentication) MarshalJSON() ([]byte, error) {
-	if u.AIGatewayRedisAWSAuthentication != nil {
-		return utils.MarshalJSON(u.AIGatewayRedisAWSAuthentication, "", true)
+func (a *AIGatewayRedisCloudConfigurationOutput) GetCloudAuthenticationAws() *AIGatewayRedisAWSAuthenticationOutput {
+	if v := a.GetCloudAuthentication(); v != nil {
+		return v.AIGatewayRedisAWSAuthenticationOutput
 	}
+	return nil
+}
 
-	if u.AIGatewayRedisAzureAuthentication != nil {
-		return utils.MarshalJSON(u.AIGatewayRedisAzureAuthentication, "", true)
+func (a *AIGatewayRedisCloudConfigurationOutput) GetCloudAuthenticationAzure() *AIGatewayRedisAzureAuthenticationOutput {
+	if v := a.GetCloudAuthentication(); v != nil {
+		return v.AIGatewayRedisAzureAuthenticationOutput
 	}
+	return nil
+}
 
-	if u.AIGatewayRedisGCPAuthentication != nil {
-		return utils.MarshalJSON(u.AIGatewayRedisGCPAuthentication, "", true)
+func (a *AIGatewayRedisCloudConfigurationOutput) GetCloudAuthenticationGcp() *AIGatewayRedisGCPAuthenticationOutput {
+	if v := a.GetCloudAuthentication(); v != nil {
+		return v.AIGatewayRedisGCPAuthenticationOutput
 	}
-
-	return nil, errors.New("could not marshal union type CloudAuthentication: all fields are null")
+	return nil
 }
 
 // AIGatewayRedisCloudConfiguration - Config for connecting to a Cloud Provider's Redis instance.
 type AIGatewayRedisCloudConfiguration struct {
-	// Auth related config for connecting to a Cloud Provider's Redis instance.
-	CloudAuthentication *CloudAuthentication `json:"cloud_authentication,omitempty"`
 	// Cluster configuration for the Redis connection.
 	Cluster *Cluster `json:"cluster,omitempty"`
 	// An integer representing a timeout in milliseconds. Must be between 0 and 2^31-2.
@@ -696,6 +478,8 @@ type AIGatewayRedisCloudConfiguration struct {
 	// This field is [referenceable](https://developer.konghq.com/gateway/entities/vault/#how-do-i-reference-secrets-stored-in-a-vault).
 	//
 	Username *string `json:"username,omitempty"`
+	// Auth related config for connecting to a Cloud Provider's Redis instance.
+	CloudAuthentication *AIGatewayRedisCloudAuthentication `json:"cloud_authentication,omitempty"`
 }
 
 func (a AIGatewayRedisCloudConfiguration) MarshalJSON() ([]byte, error) {
@@ -718,34 +502,6 @@ func (a *AIGatewayRedisCloudConfiguration) UnmarshalJSON(data []byte) error {
 	}
 	if err := utils.UnmarshalJSON(data, &a, "", false, nil); err != nil {
 		return err
-	}
-	return nil
-}
-
-func (a *AIGatewayRedisCloudConfiguration) GetCloudAuthentication() *CloudAuthentication {
-	if a == nil {
-		return nil
-	}
-	return a.CloudAuthentication
-}
-
-func (a *AIGatewayRedisCloudConfiguration) GetCloudAuthenticationAws() *AIGatewayRedisAWSAuthentication {
-	if v := a.GetCloudAuthentication(); v != nil {
-		return v.AIGatewayRedisAWSAuthentication
-	}
-	return nil
-}
-
-func (a *AIGatewayRedisCloudConfiguration) GetCloudAuthenticationAzure() *AIGatewayRedisAzureAuthentication {
-	if v := a.GetCloudAuthentication(); v != nil {
-		return v.AIGatewayRedisAzureAuthentication
-	}
-	return nil
-}
-
-func (a *AIGatewayRedisCloudConfiguration) GetCloudAuthenticationGcp() *AIGatewayRedisGCPAuthentication {
-	if v := a.GetCloudAuthentication(); v != nil {
-		return v.AIGatewayRedisGCPAuthentication
 	}
 	return nil
 }
@@ -853,4 +609,32 @@ func (a *AIGatewayRedisCloudConfiguration) GetUsername() *string {
 		return nil
 	}
 	return a.Username
+}
+
+func (a *AIGatewayRedisCloudConfiguration) GetCloudAuthentication() *AIGatewayRedisCloudAuthentication {
+	if a == nil {
+		return nil
+	}
+	return a.CloudAuthentication
+}
+
+func (a *AIGatewayRedisCloudConfiguration) GetCloudAuthenticationAws() *AIGatewayRedisAWSAuthentication {
+	if v := a.GetCloudAuthentication(); v != nil {
+		return v.AIGatewayRedisAWSAuthentication
+	}
+	return nil
+}
+
+func (a *AIGatewayRedisCloudConfiguration) GetCloudAuthenticationAzure() *AIGatewayRedisAzureAuthentication {
+	if v := a.GetCloudAuthentication(); v != nil {
+		return v.AIGatewayRedisAzureAuthentication
+	}
+	return nil
+}
+
+func (a *AIGatewayRedisCloudConfiguration) GetCloudAuthenticationGcp() *AIGatewayRedisGCPAuthentication {
+	if v := a.GetCloudAuthentication(); v != nil {
+		return v.AIGatewayRedisGCPAuthentication
+	}
+	return nil
 }

@@ -6,12 +6,14 @@ import (
 	"context"
 	"fmt"
 	"github.com/hashicorp/terraform-plugin-framework-validators/int64validator"
+	"github.com/hashicorp/terraform-plugin-framework-validators/listvalidator"
 	"github.com/hashicorp/terraform-plugin-framework-validators/setvalidator"
 	"github.com/hashicorp/terraform-plugin-framework-validators/stringvalidator"
 	"github.com/hashicorp/terraform-plugin-framework/attr"
 	"github.com/hashicorp/terraform-plugin-framework/path"
 	"github.com/hashicorp/terraform-plugin-framework/resource"
 	"github.com/hashicorp/terraform-plugin-framework/resource/schema"
+	"github.com/hashicorp/terraform-plugin-framework/resource/schema/booldefault"
 	"github.com/hashicorp/terraform-plugin-framework/resource/schema/objectdefault"
 	"github.com/hashicorp/terraform-plugin-framework/resource/schema/planmodifier"
 	"github.com/hashicorp/terraform-plugin-framework/resource/schema/stringplanmodifier"
@@ -22,6 +24,7 @@ import (
 	tfTypes "github.com/kong/terraform-provider-konnect/v3/internal/provider/types"
 	"github.com/kong/terraform-provider-konnect/v3/internal/sdk"
 	speakeasy_int64validators "github.com/kong/terraform-provider-konnect/v3/internal/validators/int64validators"
+	speakeasy_listvalidators "github.com/kong/terraform-provider-konnect/v3/internal/validators/listvalidators"
 	speakeasy_objectvalidators "github.com/kong/terraform-provider-konnect/v3/internal/validators/objectvalidators"
 	speakeasy_stringvalidators "github.com/kong/terraform-provider-konnect/v3/internal/validators/stringvalidators"
 	"regexp"
@@ -43,14 +46,16 @@ type AICostBudgetNotificationRuleResource struct {
 
 // AICostBudgetNotificationRuleResourceModel describes the resource data model.
 type AICostBudgetNotificationRuleResourceModel struct {
-	Budget     *tfTypes.AICostBudgetReference        `tfsdk:"budget"`
-	BudgetID   types.String                          `tfsdk:"budget_id"`
-	Channels   []tfTypes.AICostBudgetReference       `tfsdk:"channels"`
-	CreatedAt  types.String                          `tfsdk:"created_at"`
-	ManagedBy  map[string]types.String               `tfsdk:"managed_by"`
-	Message    *tfTypes.Message                      `tfsdk:"message"`
-	Thresholds []tfTypes.AICostNotificationThreshold `tfsdk:"thresholds"`
-	UpdatedAt  types.String                          `tfsdk:"updated_at"`
+	Actions    []tfTypes.AICostNotificationRuleAction `tfsdk:"actions"`
+	Budget     *tfTypes.AICostBudgetReference         `tfsdk:"budget"`
+	BudgetID   types.String                           `tfsdk:"budget_id"`
+	Channels   []tfTypes.AICostBudgetReference        `tfsdk:"channels"`
+	CreatedAt  types.String                           `tfsdk:"created_at"`
+	ManagedBy  map[string]types.String                `tfsdk:"managed_by"`
+	Message    *tfTypes.Message                       `tfsdk:"message"`
+	Recipients *tfTypes.Recipients                    `tfsdk:"recipients"`
+	Thresholds []tfTypes.AICostNotificationThreshold  `tfsdk:"thresholds"`
+	UpdatedAt  types.String                           `tfsdk:"updated_at"`
 }
 
 func (r *AICostBudgetNotificationRuleResource) Metadata(ctx context.Context, req resource.MetadataRequest, resp *resource.MetadataResponse) {
@@ -61,6 +66,127 @@ func (r *AICostBudgetNotificationRuleResource) Schema(ctx context.Context, req r
 	resp.Schema = schema.Schema{
 		MarkdownDescription: "AICostBudgetNotificationRule Resource",
 		Attributes: map[string]schema.Attribute{
+			"actions": schema.ListNestedAttribute{
+				Optional: true,
+				NestedObject: schema.NestedAttributeObject{
+					Validators: []validator.Object{
+						speakeasy_objectvalidators.NotNull(),
+					},
+					Attributes: map[string]schema.Attribute{
+						"channels": schema.ListNestedAttribute{
+							Computed: true,
+							Optional: true,
+							NestedObject: schema.NestedAttributeObject{
+								Validators: []validator.Object{
+									speakeasy_objectvalidators.NotNull(),
+								},
+								Attributes: map[string]schema.Attribute{
+									"id": schema.StringAttribute{
+										Computed:    true,
+										Optional:    true,
+										Description: `The identifier of one of the organization's notification channels. Not Null`,
+										Validators: []validator.String{
+											speakeasy_stringvalidators.NotNull(),
+											stringvalidator.RegexMatches(regexp.MustCompile(`^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$`), "must match pattern "+regexp.MustCompile(`^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$`).String()),
+										},
+									},
+								},
+							},
+							MarkdownDescription: `The channels that receive the action's alerts.` + "\n" +
+								`` + "\n" +
+								`At most 10 channels, each listed once. Reads return them ordered by channel name. Defaults to ` + "`" + `[]` + "`" + `.`,
+							Validators: []validator.List{
+								listvalidator.SizeAtMost(10),
+								listvalidator.UniqueValues(),
+							},
+						},
+						"recipients": schema.SingleNestedAttribute{
+							Computed: true,
+							Optional: true,
+							Attributes: map[string]schema.Attribute{
+								"subject": schema.BoolAttribute{
+									Computed: true,
+									Optional: true,
+									Default:  booldefault.StaticBool(false),
+									MarkdownDescription: `Whether the person an alert is about receives it by email, at the address the organization's Kong Identity directory holds for them.` + "\n" +
+										`` + "\n" +
+										`Only a budget for a person: one with ` + "`" + `each: subject` + "`" + `, or one without ` + "`" + `each` + "`" + ` whose scope selects one Kong Identity principal with ` + "`" + `subject eq` + "`" + ` in every branch, can turn it on. Defaults to ` + "`" + `false` + "`" + `.` + "\n" +
+										`Default: false`,
+								},
+								"team_manager": schema.SingleNestedAttribute{
+									Computed: true,
+									Optional: true,
+									Default: objectdefault.StaticValue(types.ObjectNull(map[string]attr.Type{
+										"levels": types.Int64Type,
+									})),
+									Attributes: map[string]schema.Attribute{
+										"levels": schema.Int64Attribute{
+											Computed: true,
+											Optional: true,
+											MarkdownDescription: `How many levels of managers above the team manager also receive the alert. ` + "`" + `0` + "`" + ` alerts the team manager alone, and ` + "`" + `1` + "`" + ` adds the managers of that manager's teams. An inactive manager takes no level.` + "\n" +
+												`` + "\n" +
+												`0 to 10.` + "\n" +
+												`Not Null`,
+											Validators: []validator.Int64{
+												speakeasy_int64validators.NotNull(),
+												int64validator.Between(0, 10),
+											},
+										},
+									},
+									MarkdownDescription: `Whether team managers receive the alert by email, or ` + "`" + `null` + "`" + ` for off. On a budget for a person, the alert goes to the manager of each team the person is a direct member of. On a budget for a team, it goes to the team's own manager. ` + "`" + `levels` + "`" + ` adds the managers above them. An inactive manager receives no alert, and the managers of their teams take their place.` + "\n" +
+										`` + "\n" +
+										`Only a budget for a person: one with ` + "`" + `each: subject` + "`" + `, or one without ` + "`" + `each` + "`" + ` whose scope selects one Kong Identity principal with ` + "`" + `subject eq` + "`" + ` in every branch, or a budget for a team: one with ` + "`" + `each: team` + "`" + `, or one without ` + "`" + `each` + "`" + ` whose scope selects one Kong Identity team with ` + "`" + `team eq` + "`" + ` in every branch, can turn it on. Defaults to ` + "`" + `null` + "`" + `.`,
+								},
+							},
+							MarkdownDescription: `Who receives the rule's alerts by email beside its channels. The service looks the addresses up in the organization's Kong Identity directory each time it sends an alert, and it never stores them.` + "\n" +
+								`` + "\n" +
+								`A recipient depends on the budget's scope. A request that turns one on for a budget that can't have it fails with ` + "`" + `400` + "`" + `, and so does a budget replacement that would leave the rule with one. Turning a recipient on is available once alert recipients are enabled for the organization, which ` + "`" + `alert_recipients` + "`" + ` on ` + "`" + `GET /v1/ai-cost-management/me` + "`" + ` reports; before that it fails with ` + "`" + `400` + "`" + `.`,
+						},
+						"thresholds": schema.ListNestedAttribute{
+							Computed: true,
+							Optional: true,
+							NestedObject: schema.NestedAttributeObject{
+								Validators: []validator.Object{
+									speakeasy_objectvalidators.NotNull(),
+								},
+								Attributes: map[string]schema.Attribute{
+									"percent": schema.Int64Attribute{
+										Computed: true,
+										Optional: true,
+										MarkdownDescription: `The share of the limit, as a whole percent. A value above 100 fires on spend beyond the limit.` + "\n" +
+											`` + "\n" +
+											`1 to 1000.` + "\n" +
+											`Not Null`,
+										Validators: []validator.Int64{
+											speakeasy_int64validators.NotNull(),
+											int64validator.Between(1, 1000),
+										},
+									},
+								},
+							},
+							MarkdownDescription: `The shares of the limit at which the action alerts.` + "\n" +
+								`` + "\n" +
+								`1 to 10 thresholds, each with a different ` + "`" + `percent` + "`" + `. Two actions of a rule can hold the same ` + "`" + `percent` + "`" + `.` + "\n" +
+								`Not Null`,
+							Validators: []validator.List{
+								speakeasy_listvalidators.NotNull(),
+								listvalidator.SizeAtLeast(1),
+								listvalidator.SizeAtMost(10),
+								listvalidator.UniqueValues(),
+							},
+						},
+					},
+				},
+				MarkdownDescription: `The rule's actions. Each action has its own thresholds, channels, and recipients, so different thresholds can alert different people.` + "\n" +
+					`` + "\n" +
+					`Send either ` + "`" + `actions` + "`" + `, or ` + "`" + `thresholds` + "`" + ` with the optional ` + "`" + `channels` + "`" + ` and ` + "`" + `recipients` + "`" + `, which describe one action. A request with ` + "`" + `actions` + "`" + ` and any of those three fails with ` + "`" + `400` + "`" + `. One action in ` + "`" + `actions` + "`" + ` means the same as the three members.` + "\n" +
+					`` + "\n" +
+					`1 to 10 actions. Together they hold at most 10 different percents and at most 10 different channels. A rule can have several actions once alert recipients are enabled for the organization, which ` + "`" + `alert_recipients` + "`" + ` on ` + "`" + `GET /v1/ai-cost-management/me` + "`" + ` reports; before that a request with several fails with ` + "`" + `400` + "`" + `.`,
+				Validators: []validator.List{
+					listvalidator.SizeAtLeast(1),
+					listvalidator.SizeAtMost(10),
+				},
+			},
 			"budget": schema.SingleNestedAttribute{
 				Computed: true,
 				Attributes: map[string]schema.Attribute{
@@ -166,8 +292,48 @@ func (r *AICostBudgetNotificationRuleResource) Schema(ctx context.Context, req r
 					`` + "\n" +
 					`` + "`" + `{{entity.field}}` + "`" + ` and ` + "`" + `{{entity.value}}` + "`" + ` work only on a budget with ` + "`" + `each` + "`" + `. Defaults to ` + "`" + `null` + "`" + `.`,
 			},
+			"recipients": schema.SingleNestedAttribute{
+				Computed: true,
+				Optional: true,
+				Attributes: map[string]schema.Attribute{
+					"subject": schema.BoolAttribute{
+						Computed: true,
+						Optional: true,
+						Default:  booldefault.StaticBool(false),
+						MarkdownDescription: `Whether the person an alert is about receives it by email, at the address the organization's Kong Identity directory holds for them.` + "\n" +
+							`` + "\n" +
+							`Only a budget for a person: one with ` + "`" + `each: subject` + "`" + `, or one without ` + "`" + `each` + "`" + ` whose scope selects one Kong Identity principal with ` + "`" + `subject eq` + "`" + ` in every branch, can turn it on. Defaults to ` + "`" + `false` + "`" + `.` + "\n" +
+							`Default: false`,
+					},
+					"team_manager": schema.SingleNestedAttribute{
+						Computed: true,
+						Optional: true,
+						Default: objectdefault.StaticValue(types.ObjectNull(map[string]attr.Type{
+							"levels": types.Int64Type,
+						})),
+						Attributes: map[string]schema.Attribute{
+							"levels": schema.Int64Attribute{
+								Computed: true,
+								Optional: true,
+								MarkdownDescription: `How many levels of managers above the team manager also receive the alert. ` + "`" + `0` + "`" + ` alerts the team manager alone, and ` + "`" + `1` + "`" + ` adds the managers of that manager's teams. An inactive manager takes no level.` + "\n" +
+									`` + "\n" +
+									`0 to 10.` + "\n" +
+									`Not Null`,
+								Validators: []validator.Int64{
+									speakeasy_int64validators.NotNull(),
+									int64validator.Between(0, 10),
+								},
+							},
+						},
+						MarkdownDescription: `Whether team managers receive the alert by email, or ` + "`" + `null` + "`" + ` for off. On a budget for a person, the alert goes to the manager of each team the person is a direct member of. On a budget for a team, it goes to the team's own manager. ` + "`" + `levels` + "`" + ` adds the managers above them. An inactive manager receives no alert, and the managers of their teams take their place.` + "\n" +
+							`` + "\n" +
+							`Only a budget for a person: one with ` + "`" + `each: subject` + "`" + `, or one without ` + "`" + `each` + "`" + ` whose scope selects one Kong Identity principal with ` + "`" + `subject eq` + "`" + ` in every branch, or a budget for a team: one with ` + "`" + `each: team` + "`" + `, or one without ` + "`" + `each` + "`" + ` whose scope selects one Kong Identity team with ` + "`" + `team eq` + "`" + ` in every branch, can turn it on. Defaults to ` + "`" + `null` + "`" + `.`,
+					},
+				},
+				Description: `The recipients of a rule with one action. For a rule with several actions, a recipient is on when any action has it on, and ` + "`" + `team_manager.levels` + "`" + ` is the largest of the actions'. ` + "`" + `actions` + "`" + ` says which thresholds each recipient receives.`,
+			},
 			"thresholds": schema.SetNestedAttribute{
-				Required: true,
+				Optional: true,
 				NestedObject: schema.NestedAttributeObject{
 					Validators: []validator.Object{
 						speakeasy_objectvalidators.NotNull(),
@@ -189,7 +355,7 @@ func (r *AICostBudgetNotificationRuleResource) Schema(ctx context.Context, req r
 				},
 				MarkdownDescription: `The shares of the limit at which the rule fires. Each threshold fires at most once per budget window, derived budget, and limit, and changing the limit lets the thresholds fire again.` + "\n" +
 					`` + "\n" +
-					`1 to 10 thresholds, each with a different ` + "`" + `percent` + "`" + `.`,
+					`1 to 10 thresholds, each with a different ` + "`" + `percent` + "`" + `. Required unless the request sends ` + "`" + `actions` + "`" + `.`,
 				Validators: []validator.Set{
 					setvalidator.SizeAtLeast(1),
 					setvalidator.SizeAtMost(10),

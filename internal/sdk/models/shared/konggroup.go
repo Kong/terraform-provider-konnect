@@ -8,10 +8,10 @@ import (
 )
 
 // KongGroup - A group organizes principals, or other groups, within a directory for authorization purposes.
-// Plain groups (`group`) accept members of any principal type.
+// Plain groups (`group`) accept members of any principal kind.
 // Teams (`team`) are nodes of the organization chart whose members are
-// principals of type `user` and other `team` groups; they may carry an
-// `team_manager` custom identity referencing a principal of type `user`.
+// principals of kind `user` and other `team` groups; they may carry a
+// `team_manager` custom identity referencing a principal of kind `user`.
 // Projects (`project`) group `user` and `agent` principals; projects
 // cannot contain groups or be members of groups.
 type KongGroup struct {
@@ -23,18 +23,24 @@ type KongGroup struct {
 	// Optional description providing additional context about the group's purpose.
 	//
 	Description string `json:"description"`
-	// Classifies the kind of group. There are three group types: `group`,
+	// Deprecated: use `kind`. The group's kind under its legacy name: `group`, `team` or `project`.
+	// When omitted or null, the group is a `group`. In a request, `type` and `kind` may both be
+	// supplied only if they are identical; otherwise the request is rejected with a 400.
+	//
+	// Deprecated: This will be removed in a future release, please migrate away from it as soon as possible.
+	Type *KongGroupType `json:"type,omitempty"`
+	// Classifies the kind of group. There are three group kinds: `group`,
 	// `team`, and `project`. `group` is the default policy-attachment point
 	// for access across principals. `team` is a node of the organization
-	// chart: its members are principals of type `user` and other `team`
-	// groups, and it may carry an `owner` custom identity referencing a
-	// principal of type `user`. `project` groups `user` and `agent`
-	// principals; projects cannot contain groups or be members of groups.
-	// When omitted or null, the group is a `group`.
+	// chart: its members are principals of kind `user` and other `team`
+	// groups, and it may carry a `team_manager` custom identity referencing
+	// a principal of kind `user`. `project` groups `user` and `agent`
+	// principals. Groups do not admit groups or projects as members, and
+	// projects cannot be members of groups.
 	//
-	// Teams come from the organization import; of the three group types,
+	// Teams come from the organization import; of the three group kinds,
 	// only `group` and `project` are mutable through this API.
-	Type *KongGroupType `json:"type,omitempty"`
+	Kind KongGroupKind `json:"kind"`
 	// A map of metadata key-value pairs associated with this entity. This metadata is passed to the data plane to enrich the execution context. During authentication, metadata is inherited and overridden in a hierarchical manner: Directory metadata is inherited by Principals, which is then inherited and overridden by Credentials.
 	Metadata any `json:"metadata"`
 	// Labels store metadata of an entity that can be used for filtering an entity list or for searching across entity types.
@@ -65,7 +71,7 @@ func (k KongGroup) MarshalJSON() ([]byte, error) {
 }
 
 func (k *KongGroup) UnmarshalJSON(data []byte) error {
-	if err := utils.UnmarshalJSON(data, &k, "", false, []string{"id", "name", "description", "metadata", "labels", "created_at", "updated_at", "managed_by", "provisioned_by"}); err != nil {
+	if err := utils.UnmarshalJSON(data, &k, "", false, []string{"id", "name", "description", "kind", "metadata", "labels", "created_at", "updated_at", "managed_by", "provisioned_by"}); err != nil {
 		return err
 	}
 	return nil
@@ -97,6 +103,13 @@ func (k *KongGroup) GetType() *KongGroupType {
 		return nil
 	}
 	return k.Type
+}
+
+func (k *KongGroup) GetKind() KongGroupKind {
+	if k == nil {
+		return KongGroupKind("")
+	}
+	return k.Kind
 }
 
 func (k *KongGroup) GetMetadata() any {

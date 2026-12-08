@@ -17,6 +17,14 @@ func (e AuthStrategyClientCredentialsCredentialType) ToPointer() *AuthStrategyCl
 	return &e
 }
 
+// AuthStrategyClientCredentialsCredentialTypeValues returns every known AuthStrategyClientCredentialsCredentialType value in schema order.
+func AuthStrategyClientCredentialsCredentialTypeValues() []AuthStrategyClientCredentialsCredentialType {
+	return []AuthStrategyClientCredentialsCredentialType{
+		AuthStrategyClientCredentialsCredentialTypeClientCredentials,
+		AuthStrategyClientCredentialsCredentialTypeSelfManagedClientCredentials,
+	}
+}
+
 // IsExact returns true if the value matches a known enum value, false otherwise.
 func (e *AuthStrategyClientCredentialsCredentialType) IsExact() bool {
 	if e != nil {

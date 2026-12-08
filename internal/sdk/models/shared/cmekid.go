@@ -16,6 +16,13 @@ const (
 func (e CmekID) ToPointer() *CmekID {
 	return &e
 }
+
+// CmekIDValues returns every known CmekID value in schema order.
+func CmekIDValues() []CmekID {
+	return []CmekID{
+		CmekIDDefault,
+	}
+}
 func (e *CmekID) UnmarshalJSON(data []byte) error {
 	var v string
 	if err := json.Unmarshal(data, &v); err != nil {

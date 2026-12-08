@@ -12,7 +12,7 @@ import (
 	"time"
 )
 
-func (r *IdentityGroupAPIKeyResourceModel) RefreshFromSharedKongPrincipalKey(ctx context.Context, resp *shared.KongPrincipalKey) diag.Diagnostics {
+func (r *IdentityGroupAPIKeyResourceModel) RefreshFromSharedKongGroupKey(ctx context.Context, resp *shared.KongGroupKey) diag.Diagnostics {
 	var diags diag.Diagnostics
 
 	if resp != nil {
@@ -32,7 +32,7 @@ func (r *IdentityGroupAPIKeyResourceModel) RefreshFromSharedKongPrincipalKey(ctx
 	return diags
 }
 
-func (r *IdentityGroupAPIKeyResourceModel) RefreshFromSharedKongPrincipalKeyWithSecret(ctx context.Context, resp *shared.KongPrincipalKeyWithSecret) diag.Diagnostics {
+func (r *IdentityGroupAPIKeyResourceModel) RefreshFromSharedKongGroupKeyWithSecret(ctx context.Context, resp *shared.KongGroupKeyWithSecret) diag.Diagnostics {
 	var diags diag.Diagnostics
 
 	if resp != nil {
@@ -62,17 +62,17 @@ func (r *IdentityGroupAPIKeyResourceModel) ToOperationsCreateGroupKeyRequest(ctx
 	var groupID string
 	groupID = r.GroupID.ValueString()
 
-	createPrincipalKeyBody, createPrincipalKeyBodyDiags := r.ToSharedCreatePrincipalKeyBody(ctx)
-	diags.Append(createPrincipalKeyBodyDiags...)
+	createGroupKeyBody, createGroupKeyBodyDiags := r.ToSharedCreateGroupKeyBody(ctx)
+	diags.Append(createGroupKeyBodyDiags...)
 
 	if diags.HasError() {
 		return nil, diags
 	}
 
 	out := operations.CreateGroupKeyRequest{
-		DirectoryID:            directoryID,
-		GroupID:                groupID,
-		CreatePrincipalKeyBody: *createPrincipalKeyBody,
+		DirectoryID:        directoryID,
+		GroupID:            groupID,
+		CreateGroupKeyBody: *createGroupKeyBody,
 	}
 
 	return &out, diags
@@ -132,27 +132,27 @@ func (r *IdentityGroupAPIKeyResourceModel) ToOperationsUpdateGroupKeyRequest(ctx
 	var apiKeyID string
 	apiKeyID = r.ID.ValueString()
 
-	updatePrincipalKeyBody, updatePrincipalKeyBodyDiags := r.ToSharedUpdatePrincipalKeyBody(ctx)
-	diags.Append(updatePrincipalKeyBodyDiags...)
+	updateGroupKeyBody, updateGroupKeyBodyDiags := r.ToSharedUpdateGroupKeyBody(ctx)
+	diags.Append(updateGroupKeyBodyDiags...)
 
 	if diags.HasError() {
 		return nil, diags
 	}
 
 	out := operations.UpdateGroupKeyRequest{
-		DirectoryID:            directoryID,
-		GroupID:                groupID,
-		APIKeyID:               apiKeyID,
-		UpdatePrincipalKeyBody: *updatePrincipalKeyBody,
+		DirectoryID:        directoryID,
+		GroupID:            groupID,
+		APIKeyID:           apiKeyID,
+		UpdateGroupKeyBody: *updateGroupKeyBody,
 	}
 
 	return &out, diags
 }
 
-func (r *IdentityGroupAPIKeyResourceModel) ToSharedCreatePrincipalKeyBody(ctx context.Context) (*shared.CreatePrincipalKeyBody, diag.Diagnostics) {
+func (r *IdentityGroupAPIKeyResourceModel) ToSharedCreateGroupKeyBody(ctx context.Context) (*shared.CreateGroupKeyBody, diag.Diagnostics) {
 	var diags diag.Diagnostics
 
-	typeVar := shared.CreatePrincipalKeyBodyType(r.Type.ValueString())
+	typeVar := shared.CreateGroupKeyBodyType(r.Type.ValueString())
 	name := new(string)
 	if !r.Name.IsUnknown() && !r.Name.IsNull() {
 		*name = r.Name.ValueString()
@@ -178,7 +178,7 @@ func (r *IdentityGroupAPIKeyResourceModel) ToSharedCreatePrincipalKeyBody(ctx co
 
 		managedBy[managedByKey] = managedByInst
 	}
-	out := shared.CreatePrincipalKeyBody{
+	out := shared.CreateGroupKeyBody{
 		Type:      typeVar,
 		Name:      name,
 		Secret:    secret,
@@ -189,7 +189,7 @@ func (r *IdentityGroupAPIKeyResourceModel) ToSharedCreatePrincipalKeyBody(ctx co
 	return &out, diags
 }
 
-func (r *IdentityGroupAPIKeyResourceModel) ToSharedUpdatePrincipalKeyBody(ctx context.Context) (*shared.UpdatePrincipalKeyBody, diag.Diagnostics) {
+func (r *IdentityGroupAPIKeyResourceModel) ToSharedUpdateGroupKeyBody(ctx context.Context) (*shared.UpdateGroupKeyBody, diag.Diagnostics) {
 	var diags diag.Diagnostics
 
 	name := new(string)
@@ -214,7 +214,7 @@ func (r *IdentityGroupAPIKeyResourceModel) ToSharedUpdatePrincipalKeyBody(ctx co
 		}
 		managedBy[managedByKey] = managedByInst
 	}
-	out := shared.UpdatePrincipalKeyBody{
+	out := shared.UpdateGroupKeyBody{
 		Name:      name,
 		ExpiresAt: expiresAt,
 		ManagedBy: managedBy,

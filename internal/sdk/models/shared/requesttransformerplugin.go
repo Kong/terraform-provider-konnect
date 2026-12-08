@@ -447,6 +447,22 @@ func (e RequestTransformerPluginProtocols) ToPointer() *RequestTransformerPlugin
 	return &e
 }
 
+// RequestTransformerPluginProtocolsValues returns every known RequestTransformerPluginProtocols value in schema order.
+func RequestTransformerPluginProtocolsValues() []RequestTransformerPluginProtocols {
+	return []RequestTransformerPluginProtocols{
+		RequestTransformerPluginProtocolsGrpc,
+		RequestTransformerPluginProtocolsGrpcs,
+		RequestTransformerPluginProtocolsHTTP,
+		RequestTransformerPluginProtocolsHTTPS,
+		RequestTransformerPluginProtocolsTCP,
+		RequestTransformerPluginProtocolsTLS,
+		RequestTransformerPluginProtocolsTLSPassthrough,
+		RequestTransformerPluginProtocolsUDP,
+		RequestTransformerPluginProtocolsWs,
+		RequestTransformerPluginProtocolsWss,
+	}
+}
+
 // IsExact returns true if the value matches a known enum value, false otherwise.
 func (e *RequestTransformerPluginProtocols) IsExact() bool {
 	if e != nil {

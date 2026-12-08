@@ -132,6 +132,14 @@ func (e AutoOffsetReset) ToPointer() *AutoOffsetReset {
 	return &e
 }
 
+// AutoOffsetResetValues returns every known AutoOffsetReset value in schema order.
+func AutoOffsetResetValues() []AutoOffsetReset {
+	return []AutoOffsetReset{
+		AutoOffsetResetEarliest,
+		AutoOffsetResetLatest,
+	}
+}
+
 // IsExact returns true if the value matches a known enum value, false otherwise.
 func (e *AutoOffsetReset) IsExact() bool {
 	if e != nil {
@@ -187,6 +195,14 @@ func (e CommitStrategy) ToPointer() *CommitStrategy {
 	return &e
 }
 
+// CommitStrategyValues returns every known CommitStrategy value in schema order.
+func CommitStrategyValues() []CommitStrategy {
+	return []CommitStrategy{
+		CommitStrategyAuto,
+		CommitStrategyOff,
+	}
+}
+
 // IsExact returns true if the value matches a known enum value, false otherwise.
 func (e *CommitStrategy) IsExact() bool {
 	if e != nil {
@@ -209,6 +225,15 @@ const (
 
 func (e ConfluentConsumePluginConfigMode) ToPointer() *ConfluentConsumePluginConfigMode {
 	return &e
+}
+
+// ConfluentConsumePluginConfigModeValues returns every known ConfluentConsumePluginConfigMode value in schema order.
+func ConfluentConsumePluginConfigModeValues() []ConfluentConsumePluginConfigMode {
+	return []ConfluentConsumePluginConfigMode{
+		ConfluentConsumePluginConfigModeKongConsumer,
+		ConfluentConsumePluginConfigModeManual,
+		ConfluentConsumePluginConfigModeRandom,
+	}
 }
 
 // IsExact returns true if the value matches a known enum value, false otherwise.
@@ -290,6 +315,14 @@ func (e MessageDeserializer) ToPointer() *MessageDeserializer {
 	return &e
 }
 
+// MessageDeserializerValues returns every known MessageDeserializer value in schema order.
+func MessageDeserializerValues() []MessageDeserializer {
+	return []MessageDeserializer{
+		MessageDeserializerJSON,
+		MessageDeserializerNoop,
+	}
+}
+
 // IsExact returns true if the value matches a known enum value, false otherwise.
 func (e *MessageDeserializer) IsExact() bool {
 	if e != nil {
@@ -312,6 +345,15 @@ const (
 
 func (e ConfluentConsumePluginMode) ToPointer() *ConfluentConsumePluginMode {
 	return &e
+}
+
+// ConfluentConsumePluginModeValues returns every known ConfluentConsumePluginMode value in schema order.
+func ConfluentConsumePluginModeValues() []ConfluentConsumePluginMode {
+	return []ConfluentConsumePluginMode{
+		ConfluentConsumePluginModeHTTPGet,
+		ConfluentConsumePluginModeServerSentEvents,
+		ConfluentConsumePluginModeWebsocket,
+	}
 }
 
 // IsExact returns true if the value matches a known enum value, false otherwise.
@@ -437,6 +479,15 @@ func (e ConfluentConsumePluginConfigSchemaRegistryMode) ToPointer() *ConfluentCo
 	return &e
 }
 
+// ConfluentConsumePluginConfigSchemaRegistryModeValues returns every known ConfluentConsumePluginConfigSchemaRegistryMode value in schema order.
+func ConfluentConsumePluginConfigSchemaRegistryModeValues() []ConfluentConsumePluginConfigSchemaRegistryMode {
+	return []ConfluentConsumePluginConfigSchemaRegistryMode{
+		ConfluentConsumePluginConfigSchemaRegistryModeBasic,
+		ConfluentConsumePluginConfigSchemaRegistryModeNone,
+		ConfluentConsumePluginConfigSchemaRegistryModeOauth2,
+	}
+}
+
 // IsExact returns true if the value matches a known enum value, false otherwise.
 func (e *ConfluentConsumePluginConfigSchemaRegistryMode) IsExact() bool {
 	if e != nil {
@@ -458,6 +509,14 @@ const (
 
 func (e ConfluentConsumePluginGrantType) ToPointer() *ConfluentConsumePluginGrantType {
 	return &e
+}
+
+// ConfluentConsumePluginGrantTypeValues returns every known ConfluentConsumePluginGrantType value in schema order.
+func ConfluentConsumePluginGrantTypeValues() []ConfluentConsumePluginGrantType {
+	return []ConfluentConsumePluginGrantType{
+		ConfluentConsumePluginGrantTypeClientCredentials,
+		ConfluentConsumePluginGrantTypePassword,
+	}
 }
 
 // IsExact returns true if the value matches a known enum value, false otherwise.
@@ -592,6 +651,16 @@ func (e ConfluentConsumePluginAuthMethod) ToPointer() *ConfluentConsumePluginAut
 	return &e
 }
 
+// ConfluentConsumePluginAuthMethodValues returns every known ConfluentConsumePluginAuthMethod value in schema order.
+func ConfluentConsumePluginAuthMethodValues() []ConfluentConsumePluginAuthMethod {
+	return []ConfluentConsumePluginAuthMethod{
+		ConfluentConsumePluginAuthMethodClientSecretBasic,
+		ConfluentConsumePluginAuthMethodClientSecretJwt,
+		ConfluentConsumePluginAuthMethodClientSecretPost,
+		ConfluentConsumePluginAuthMethodNone,
+	}
+}
+
 // IsExact returns true if the value matches a known enum value, false otherwise.
 func (e *ConfluentConsumePluginAuthMethod) IsExact() bool {
 	if e != nil {
@@ -613,6 +682,14 @@ const (
 
 func (e ConfluentConsumePluginClientSecretJwtAlg) ToPointer() *ConfluentConsumePluginClientSecretJwtAlg {
 	return &e
+}
+
+// ConfluentConsumePluginClientSecretJwtAlgValues returns every known ConfluentConsumePluginClientSecretJwtAlg value in schema order.
+func ConfluentConsumePluginClientSecretJwtAlgValues() []ConfluentConsumePluginClientSecretJwtAlg {
+	return []ConfluentConsumePluginClientSecretJwtAlg{
+		ConfluentConsumePluginClientSecretJwtAlgHs256,
+		ConfluentConsumePluginClientSecretJwtAlgHs512,
+	}
 }
 
 // IsExact returns true if the value matches a known enum value, false otherwise.
@@ -945,6 +1022,15 @@ func (e ConfluentConsumePluginConfigTopicsMode) ToPointer() *ConfluentConsumePlu
 	return &e
 }
 
+// ConfluentConsumePluginConfigTopicsModeValues returns every known ConfluentConsumePluginConfigTopicsMode value in schema order.
+func ConfluentConsumePluginConfigTopicsModeValues() []ConfluentConsumePluginConfigTopicsMode {
+	return []ConfluentConsumePluginConfigTopicsMode{
+		ConfluentConsumePluginConfigTopicsModeBasic,
+		ConfluentConsumePluginConfigTopicsModeNone,
+		ConfluentConsumePluginConfigTopicsModeOauth2,
+	}
+}
+
 // IsExact returns true if the value matches a known enum value, false otherwise.
 func (e *ConfluentConsumePluginConfigTopicsMode) IsExact() bool {
 	if e != nil {
@@ -966,6 +1052,14 @@ const (
 
 func (e ConfluentConsumePluginConfigGrantType) ToPointer() *ConfluentConsumePluginConfigGrantType {
 	return &e
+}
+
+// ConfluentConsumePluginConfigGrantTypeValues returns every known ConfluentConsumePluginConfigGrantType value in schema order.
+func ConfluentConsumePluginConfigGrantTypeValues() []ConfluentConsumePluginConfigGrantType {
+	return []ConfluentConsumePluginConfigGrantType{
+		ConfluentConsumePluginConfigGrantTypeClientCredentials,
+		ConfluentConsumePluginConfigGrantTypePassword,
+	}
 }
 
 // IsExact returns true if the value matches a known enum value, false otherwise.
@@ -1100,6 +1194,16 @@ func (e ConfluentConsumePluginConfigAuthMethod) ToPointer() *ConfluentConsumePlu
 	return &e
 }
 
+// ConfluentConsumePluginConfigAuthMethodValues returns every known ConfluentConsumePluginConfigAuthMethod value in schema order.
+func ConfluentConsumePluginConfigAuthMethodValues() []ConfluentConsumePluginConfigAuthMethod {
+	return []ConfluentConsumePluginConfigAuthMethod{
+		ConfluentConsumePluginConfigAuthMethodClientSecretBasic,
+		ConfluentConsumePluginConfigAuthMethodClientSecretJwt,
+		ConfluentConsumePluginConfigAuthMethodClientSecretPost,
+		ConfluentConsumePluginConfigAuthMethodNone,
+	}
+}
+
 // IsExact returns true if the value matches a known enum value, false otherwise.
 func (e *ConfluentConsumePluginConfigAuthMethod) IsExact() bool {
 	if e != nil {
@@ -1121,6 +1225,14 @@ const (
 
 func (e ConfluentConsumePluginConfigClientSecretJwtAlg) ToPointer() *ConfluentConsumePluginConfigClientSecretJwtAlg {
 	return &e
+}
+
+// ConfluentConsumePluginConfigClientSecretJwtAlgValues returns every known ConfluentConsumePluginConfigClientSecretJwtAlg value in schema order.
+func ConfluentConsumePluginConfigClientSecretJwtAlgValues() []ConfluentConsumePluginConfigClientSecretJwtAlg {
+	return []ConfluentConsumePluginConfigClientSecretJwtAlg{
+		ConfluentConsumePluginConfigClientSecretJwtAlgHs256,
+		ConfluentConsumePluginConfigClientSecretJwtAlgHs512,
+	}
 }
 
 // IsExact returns true if the value matches a known enum value, false otherwise.
@@ -1672,6 +1784,18 @@ const (
 
 func (e ConfluentConsumePluginProtocols) ToPointer() *ConfluentConsumePluginProtocols {
 	return &e
+}
+
+// ConfluentConsumePluginProtocolsValues returns every known ConfluentConsumePluginProtocols value in schema order.
+func ConfluentConsumePluginProtocolsValues() []ConfluentConsumePluginProtocols {
+	return []ConfluentConsumePluginProtocols{
+		ConfluentConsumePluginProtocolsGrpc,
+		ConfluentConsumePluginProtocolsGrpcs,
+		ConfluentConsumePluginProtocolsHTTP,
+		ConfluentConsumePluginProtocolsHTTPS,
+		ConfluentConsumePluginProtocolsWs,
+		ConfluentConsumePluginProtocolsWss,
+	}
 }
 
 // IsExact returns true if the value matches a known enum value, false otherwise.

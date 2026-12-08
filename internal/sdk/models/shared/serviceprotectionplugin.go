@@ -134,6 +134,16 @@ func (e ServiceProtectionPluginAuthProvider) ToPointer() *ServiceProtectionPlugi
 	return &e
 }
 
+// ServiceProtectionPluginAuthProviderValues returns every known ServiceProtectionPluginAuthProvider value in schema order.
+func ServiceProtectionPluginAuthProviderValues() []ServiceProtectionPluginAuthProvider {
+	return []ServiceProtectionPluginAuthProvider{
+		ServiceProtectionPluginAuthProviderAws,
+		ServiceProtectionPluginAuthProviderAzure,
+		ServiceProtectionPluginAuthProviderGcp,
+		ServiceProtectionPluginAuthProviderOauth,
+	}
+}
+
 // IsExact returns true if the value matches a known enum value, false otherwise.
 func (e *ServiceProtectionPluginAuthProvider) IsExact() bool {
 	if e != nil {
@@ -156,6 +166,15 @@ const (
 
 func (e ServiceProtectionPluginAuthMethod) ToPointer() *ServiceProtectionPluginAuthMethod {
 	return &e
+}
+
+// ServiceProtectionPluginAuthMethodValues returns every known ServiceProtectionPluginAuthMethod value in schema order.
+func ServiceProtectionPluginAuthMethodValues() []ServiceProtectionPluginAuthMethod {
+	return []ServiceProtectionPluginAuthMethod{
+		ServiceProtectionPluginAuthMethodClientSecretBasic,
+		ServiceProtectionPluginAuthMethodClientSecretJwt,
+		ServiceProtectionPluginAuthMethodClientSecretPost,
+	}
 }
 
 // IsExact returns true if the value matches a known enum value, false otherwise.
@@ -181,6 +200,14 @@ func (e ServiceProtectionPluginClientSecretJwtAlg) ToPointer() *ServiceProtectio
 	return &e
 }
 
+// ServiceProtectionPluginClientSecretJwtAlgValues returns every known ServiceProtectionPluginClientSecretJwtAlg value in schema order.
+func ServiceProtectionPluginClientSecretJwtAlgValues() []ServiceProtectionPluginClientSecretJwtAlg {
+	return []ServiceProtectionPluginClientSecretJwtAlg{
+		ServiceProtectionPluginClientSecretJwtAlgHs256,
+		ServiceProtectionPluginClientSecretJwtAlgHs512,
+	}
+}
+
 // IsExact returns true if the value matches a known enum value, false otherwise.
 func (e *ServiceProtectionPluginClientSecretJwtAlg) IsExact() bool {
 	if e != nil {
@@ -202,6 +229,14 @@ const (
 
 func (e ServiceProtectionPluginGrantType) ToPointer() *ServiceProtectionPluginGrantType {
 	return &e
+}
+
+// ServiceProtectionPluginGrantTypeValues returns every known ServiceProtectionPluginGrantType value in schema order.
+func ServiceProtectionPluginGrantTypeValues() []ServiceProtectionPluginGrantType {
+	return []ServiceProtectionPluginGrantType{
+		ServiceProtectionPluginGrantTypeClientCredentials,
+		ServiceProtectionPluginGrantTypePassword,
+	}
 }
 
 // IsExact returns true if the value matches a known enum value, false otherwise.
@@ -574,6 +609,15 @@ func (e ServiceProtectionPluginSentinelRole) ToPointer() *ServiceProtectionPlugi
 	return &e
 }
 
+// ServiceProtectionPluginSentinelRoleValues returns every known ServiceProtectionPluginSentinelRole value in schema order.
+func ServiceProtectionPluginSentinelRoleValues() []ServiceProtectionPluginSentinelRole {
+	return []ServiceProtectionPluginSentinelRole{
+		ServiceProtectionPluginSentinelRoleAny,
+		ServiceProtectionPluginSentinelRoleMaster,
+		ServiceProtectionPluginSentinelRoleSlave,
+	}
+}
+
 // IsExact returns true if the value matches a known enum value, false otherwise.
 func (e *ServiceProtectionPluginSentinelRole) IsExact() bool {
 	if e != nil {
@@ -823,6 +867,15 @@ func (e ServiceProtectionPluginStrategy) ToPointer() *ServiceProtectionPluginStr
 	return &e
 }
 
+// ServiceProtectionPluginStrategyValues returns every known ServiceProtectionPluginStrategy value in schema order.
+func ServiceProtectionPluginStrategyValues() []ServiceProtectionPluginStrategy {
+	return []ServiceProtectionPluginStrategy{
+		ServiceProtectionPluginStrategyCluster,
+		ServiceProtectionPluginStrategyLocal,
+		ServiceProtectionPluginStrategyRedis,
+	}
+}
+
 // IsExact returns true if the value matches a known enum value, false otherwise.
 func (e *ServiceProtectionPluginStrategy) IsExact() bool {
 	if e != nil {
@@ -844,6 +897,14 @@ const (
 
 func (e ServiceProtectionPluginWindowType) ToPointer() *ServiceProtectionPluginWindowType {
 	return &e
+}
+
+// ServiceProtectionPluginWindowTypeValues returns every known ServiceProtectionPluginWindowType value in schema order.
+func ServiceProtectionPluginWindowTypeValues() []ServiceProtectionPluginWindowType {
+	return []ServiceProtectionPluginWindowType{
+		ServiceProtectionPluginWindowTypeFixed,
+		ServiceProtectionPluginWindowTypeSliding,
+	}
 }
 
 // IsExact returns true if the value matches a known enum value, false otherwise.
@@ -1007,6 +1068,16 @@ const (
 
 func (e ServiceProtectionPluginProtocols) ToPointer() *ServiceProtectionPluginProtocols {
 	return &e
+}
+
+// ServiceProtectionPluginProtocolsValues returns every known ServiceProtectionPluginProtocols value in schema order.
+func ServiceProtectionPluginProtocolsValues() []ServiceProtectionPluginProtocols {
+	return []ServiceProtectionPluginProtocols{
+		ServiceProtectionPluginProtocolsGrpc,
+		ServiceProtectionPluginProtocolsGrpcs,
+		ServiceProtectionPluginProtocolsHTTP,
+		ServiceProtectionPluginProtocolsHTTPS,
+	}
 }
 
 // IsExact returns true if the value matches a known enum value, false otherwise.

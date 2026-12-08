@@ -289,6 +289,15 @@ func (e NodesContentType) ToPointer() *NodesContentType {
 	return &e
 }
 
+// NodesContentTypeValues returns every known NodesContentType value in schema order.
+func NodesContentTypeValues() []NodesContentType {
+	return []NodesContentType{
+		NodesContentTypeApplicationJSON,
+		NodesContentTypeApplicationOctetStream,
+		NodesContentTypeTextPlain,
+	}
+}
+
 // IsExact returns true if the value matches a known enum value, false otherwise.
 func (e *NodesContentType) IsExact() bool {
 	if e != nil {
@@ -395,6 +404,25 @@ const (
 
 func (e AllowedAlgorithms) ToPointer() *AllowedAlgorithms {
 	return &e
+}
+
+// AllowedAlgorithmsValues returns every known AllowedAlgorithms value in schema order.
+func AllowedAlgorithmsValues() []AllowedAlgorithms {
+	return []AllowedAlgorithms{
+		AllowedAlgorithmsEs256,
+		AllowedAlgorithmsEs384,
+		AllowedAlgorithmsEs512,
+		AllowedAlgorithmsEdDsa,
+		AllowedAlgorithmsHs256,
+		AllowedAlgorithmsHs384,
+		AllowedAlgorithmsHs512,
+		AllowedAlgorithmsPs256,
+		AllowedAlgorithmsPs384,
+		AllowedAlgorithmsPs512,
+		AllowedAlgorithmsRs256,
+		AllowedAlgorithmsRs384,
+		AllowedAlgorithmsRs512,
+	}
 }
 
 // IsExact returns true if the value matches a known enum value, false otherwise.
@@ -630,6 +658,25 @@ const (
 
 func (e NodesAlgorithm) ToPointer() *NodesAlgorithm {
 	return &e
+}
+
+// NodesAlgorithmValues returns every known NodesAlgorithm value in schema order.
+func NodesAlgorithmValues() []NodesAlgorithm {
+	return []NodesAlgorithm{
+		NodesAlgorithmEs256,
+		NodesAlgorithmEs384,
+		NodesAlgorithmEs512,
+		NodesAlgorithmEdDsa,
+		NodesAlgorithmHs256,
+		NodesAlgorithmHs384,
+		NodesAlgorithmHs512,
+		NodesAlgorithmPs256,
+		NodesAlgorithmPs384,
+		NodesAlgorithmPs512,
+		NodesAlgorithmRs256,
+		NodesAlgorithmRs384,
+		NodesAlgorithmRs512,
+	}
 }
 
 // IsExact returns true if the value matches a known enum value, false otherwise.
@@ -2119,6 +2166,16 @@ func (e DatakitPluginAuthProvider) ToPointer() *DatakitPluginAuthProvider {
 	return &e
 }
 
+// DatakitPluginAuthProviderValues returns every known DatakitPluginAuthProvider value in schema order.
+func DatakitPluginAuthProviderValues() []DatakitPluginAuthProvider {
+	return []DatakitPluginAuthProvider{
+		DatakitPluginAuthProviderAws,
+		DatakitPluginAuthProviderAzure,
+		DatakitPluginAuthProviderGcp,
+		DatakitPluginAuthProviderOauth,
+	}
+}
+
 // IsExact returns true if the value matches a known enum value, false otherwise.
 func (e *DatakitPluginAuthProvider) IsExact() bool {
 	if e != nil {
@@ -2141,6 +2198,15 @@ const (
 
 func (e DatakitPluginAuthMethod) ToPointer() *DatakitPluginAuthMethod {
 	return &e
+}
+
+// DatakitPluginAuthMethodValues returns every known DatakitPluginAuthMethod value in schema order.
+func DatakitPluginAuthMethodValues() []DatakitPluginAuthMethod {
+	return []DatakitPluginAuthMethod{
+		DatakitPluginAuthMethodClientSecretBasic,
+		DatakitPluginAuthMethodClientSecretJwt,
+		DatakitPluginAuthMethodClientSecretPost,
+	}
 }
 
 // IsExact returns true if the value matches a known enum value, false otherwise.
@@ -2166,6 +2232,14 @@ func (e DatakitPluginClientSecretJwtAlg) ToPointer() *DatakitPluginClientSecretJ
 	return &e
 }
 
+// DatakitPluginClientSecretJwtAlgValues returns every known DatakitPluginClientSecretJwtAlg value in schema order.
+func DatakitPluginClientSecretJwtAlgValues() []DatakitPluginClientSecretJwtAlg {
+	return []DatakitPluginClientSecretJwtAlg{
+		DatakitPluginClientSecretJwtAlgHs256,
+		DatakitPluginClientSecretJwtAlgHs512,
+	}
+}
+
 // IsExact returns true if the value matches a known enum value, false otherwise.
 func (e *DatakitPluginClientSecretJwtAlg) IsExact() bool {
 	if e != nil {
@@ -2187,6 +2261,14 @@ const (
 
 func (e DatakitPluginGrantType) ToPointer() *DatakitPluginGrantType {
 	return &e
+}
+
+// DatakitPluginGrantTypeValues returns every known DatakitPluginGrantType value in schema order.
+func DatakitPluginGrantTypeValues() []DatakitPluginGrantType {
+	return []DatakitPluginGrantType{
+		DatakitPluginGrantTypeClientCredentials,
+		DatakitPluginGrantTypePassword,
+	}
 }
 
 // IsExact returns true if the value matches a known enum value, false otherwise.
@@ -2559,6 +2641,15 @@ func (e DatakitPluginSentinelRole) ToPointer() *DatakitPluginSentinelRole {
 	return &e
 }
 
+// DatakitPluginSentinelRoleValues returns every known DatakitPluginSentinelRole value in schema order.
+func DatakitPluginSentinelRoleValues() []DatakitPluginSentinelRole {
+	return []DatakitPluginSentinelRole{
+		DatakitPluginSentinelRoleAny,
+		DatakitPluginSentinelRoleMaster,
+		DatakitPluginSentinelRoleSlave,
+	}
+}
+
 // IsExact returns true if the value matches a known enum value, false otherwise.
 func (e *DatakitPluginSentinelRole) IsExact() bool {
 	if e != nil {
@@ -2807,6 +2898,14 @@ func (e DatakitPluginStrategy) ToPointer() *DatakitPluginStrategy {
 	return &e
 }
 
+// DatakitPluginStrategyValues returns every known DatakitPluginStrategy value in schema order.
+func DatakitPluginStrategyValues() []DatakitPluginStrategy {
+	return []DatakitPluginStrategy{
+		DatakitPluginStrategyMemory,
+		DatakitPluginStrategyRedis,
+	}
+}
+
 // IsExact returns true if the value matches a known enum value, false otherwise.
 func (e *DatakitPluginStrategy) IsExact() bool {
 	if e != nil {
@@ -2991,6 +3090,16 @@ const (
 
 func (e DatakitPluginProtocols) ToPointer() *DatakitPluginProtocols {
 	return &e
+}
+
+// DatakitPluginProtocolsValues returns every known DatakitPluginProtocols value in schema order.
+func DatakitPluginProtocolsValues() []DatakitPluginProtocols {
+	return []DatakitPluginProtocols{
+		DatakitPluginProtocolsGrpc,
+		DatakitPluginProtocolsGrpcs,
+		DatakitPluginProtocolsHTTP,
+		DatakitPluginProtocolsHTTPS,
+	}
 }
 
 // IsExact returns true if the value matches a known enum value, false otherwise.

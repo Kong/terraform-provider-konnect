@@ -132,6 +132,14 @@ func (e AuthenticatedGroupBy) ToPointer() *AuthenticatedGroupBy {
 	return &e
 }
 
+// AuthenticatedGroupByValues returns every known AuthenticatedGroupBy value in schema order.
+func AuthenticatedGroupByValues() []AuthenticatedGroupBy {
+	return []AuthenticatedGroupBy{
+		AuthenticatedGroupByCn,
+		AuthenticatedGroupByDn,
+	}
+}
+
 // IsExact returns true if the value matches a known enum value, false otherwise.
 func (e *AuthenticatedGroupBy) IsExact() bool {
 	if e != nil {
@@ -153,6 +161,14 @@ const (
 
 func (e CertificateHeaderFormat) ToPointer() *CertificateHeaderFormat {
 	return &e
+}
+
+// CertificateHeaderFormatValues returns every known CertificateHeaderFormat value in schema order.
+func CertificateHeaderFormatValues() []CertificateHeaderFormat {
+	return []CertificateHeaderFormat{
+		CertificateHeaderFormatBase64Encoded,
+		CertificateHeaderFormatURLEncoded,
+	}
 }
 
 // IsExact returns true if the value matches a known enum value, false otherwise.
@@ -177,6 +193,14 @@ func (e HeaderCertAuthPluginConsumerBy) ToPointer() *HeaderCertAuthPluginConsume
 	return &e
 }
 
+// HeaderCertAuthPluginConsumerByValues returns every known HeaderCertAuthPluginConsumerBy value in schema order.
+func HeaderCertAuthPluginConsumerByValues() []HeaderCertAuthPluginConsumerBy {
+	return []HeaderCertAuthPluginConsumerBy{
+		HeaderCertAuthPluginConsumerByCustomID,
+		HeaderCertAuthPluginConsumerByUsername,
+	}
+}
+
 // IsExact returns true if the value matches a known enum value, false otherwise.
 func (e *HeaderCertAuthPluginConsumerBy) IsExact() bool {
 	if e != nil {
@@ -199,6 +223,15 @@ const (
 
 func (e RevocationCheckMode) ToPointer() *RevocationCheckMode {
 	return &e
+}
+
+// RevocationCheckModeValues returns every known RevocationCheckMode value in schema order.
+func RevocationCheckModeValues() []RevocationCheckMode {
+	return []RevocationCheckMode{
+		RevocationCheckModeIgnoreCaError,
+		RevocationCheckModeSkip,
+		RevocationCheckModeStrict,
+	}
 }
 
 // IsExact returns true if the value matches a known enum value, false otherwise.
@@ -408,6 +441,16 @@ const (
 
 func (e HeaderCertAuthPluginProtocols) ToPointer() *HeaderCertAuthPluginProtocols {
 	return &e
+}
+
+// HeaderCertAuthPluginProtocolsValues returns every known HeaderCertAuthPluginProtocols value in schema order.
+func HeaderCertAuthPluginProtocolsValues() []HeaderCertAuthPluginProtocols {
+	return []HeaderCertAuthPluginProtocols{
+		HeaderCertAuthPluginProtocolsGrpc,
+		HeaderCertAuthPluginProtocolsGrpcs,
+		HeaderCertAuthPluginProtocolsHTTP,
+		HeaderCertAuthPluginProtocolsHTTPS,
+	}
 }
 
 // IsExact returns true if the value matches a known enum value, false otherwise.

@@ -3,7 +3,7 @@
 package types
 
 type BackendClusterAuthenticationScheme struct {
-	Anonymous  *CreateAPIProductDocumentDTOMetadata    `queryParam:"inline" tfsdk:"anonymous"`
+	Anonymous  *AIGatewaySessionAffinityStorageLocal   `queryParam:"inline" tfsdk:"anonymous"`
 	SaslAwsIam *BackendClusterAuthenticationSaslAwsIam `queryParam:"inline" tfsdk:"sasl_aws_iam"`
 	SaslPlain  *BackendClusterAuthenticationSaslPlain  `queryParam:"inline" tfsdk:"sasl_plain"`
 	SaslScram  *BackendClusterAuthenticationSaslScram  `queryParam:"inline" tfsdk:"sasl_scram"`

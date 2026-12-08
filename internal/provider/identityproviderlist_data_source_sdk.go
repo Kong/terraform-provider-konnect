@@ -53,6 +53,12 @@ func (r *IdentityProviderListDataSourceModel) RefreshFromSharedIdentityProvider(
 		data.Enabled = types.BoolPointerValue(dataItem.Enabled)
 		data.ID = types.StringPointerValue(dataItem.ID)
 		data.LoginPath = types.StringPointerValue(dataItem.LoginPath)
+		if len(dataItem.ManagedBy) > 0 {
+			data.ManagedBy = make(map[string]types.String, len(dataItem.ManagedBy))
+			for key, value := range dataItem.ManagedBy {
+				data.ManagedBy[key] = types.StringValue(value)
+			}
+		}
 		if dataItem.Type != nil {
 			data.Type = types.StringValue(string(*dataItem.Type))
 		} else {
@@ -83,8 +89,36 @@ func (r *IdentityProviderListDataSourceModel) ToOperationsGetIdentityProvidersRe
 				Eq: eq,
 			}
 		}
+		managedBy := make(map[string]shared.LegacyStringFieldFilterWithExists)
+		for managedByKey := range r.Filter.ManagedBy {
+			eq1 := new(string)
+			if !r.Filter.ManagedBy[managedByKey].Eq.IsUnknown() && !r.Filter.ManagedBy[managedByKey].Eq.IsNull() {
+				*eq1 = r.Filter.ManagedBy[managedByKey].Eq.ValueString()
+			} else {
+				eq1 = nil
+			}
+			contains := new(string)
+			if !r.Filter.ManagedBy[managedByKey].Contains.IsUnknown() && !r.Filter.ManagedBy[managedByKey].Contains.IsNull() {
+				*contains = r.Filter.ManagedBy[managedByKey].Contains.ValueString()
+			} else {
+				contains = nil
+			}
+			exists := new(bool)
+			if !r.Filter.ManagedBy[managedByKey].Exists.IsUnknown() && !r.Filter.ManagedBy[managedByKey].Exists.IsNull() {
+				*exists = r.Filter.ManagedBy[managedByKey].Exists.ValueBool()
+			} else {
+				exists = nil
+			}
+			managedByInst := shared.LegacyStringFieldFilterWithExists{
+				Eq:       eq1,
+				Contains: contains,
+				Exists:   exists,
+			}
+			managedBy[managedByKey] = managedByInst
+		}
 		filter = &operations.Filter{
-			Type: typeVar,
+			Type:      typeVar,
+			ManagedBy: managedBy,
 		}
 	}
 	out := operations.GetIdentityProvidersRequest{

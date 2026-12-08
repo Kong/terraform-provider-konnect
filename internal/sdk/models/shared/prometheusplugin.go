@@ -239,6 +239,22 @@ func (e PrometheusPluginProtocols) ToPointer() *PrometheusPluginProtocols {
 	return &e
 }
 
+// PrometheusPluginProtocolsValues returns every known PrometheusPluginProtocols value in schema order.
+func PrometheusPluginProtocolsValues() []PrometheusPluginProtocols {
+	return []PrometheusPluginProtocols{
+		PrometheusPluginProtocolsGrpc,
+		PrometheusPluginProtocolsGrpcs,
+		PrometheusPluginProtocolsHTTP,
+		PrometheusPluginProtocolsHTTPS,
+		PrometheusPluginProtocolsTCP,
+		PrometheusPluginProtocolsTLS,
+		PrometheusPluginProtocolsTLSPassthrough,
+		PrometheusPluginProtocolsUDP,
+		PrometheusPluginProtocolsWs,
+		PrometheusPluginProtocolsWss,
+	}
+}
+
 // IsExact returns true if the value matches a known enum value, false otherwise.
 func (e *PrometheusPluginProtocols) IsExact() bool {
 	if e != nil {

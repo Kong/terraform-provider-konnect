@@ -45,6 +45,7 @@ type IdentityGroupResourceModel struct {
 	Description   types.String             `tfsdk:"description"`
 	DirectoryID   types.String             `tfsdk:"directory_id"`
 	ID            types.String             `tfsdk:"id"`
+	Kind          types.String             `tfsdk:"kind"`
 	Labels        map[string]types.String  `tfsdk:"labels"`
 	ManagedBy     map[string]types.String  `tfsdk:"managed_by"`
 	Metadata      jsontypes.Normalized     `tfsdk:"metadata"`
@@ -88,6 +89,14 @@ func (r *IdentityGroupResource) Schema(ctx context.Context, req resource.SchemaR
 					speakeasy_stringplanmodifier.SuppressDiff(speakeasy_stringplanmodifier.ExplicitSuppress),
 				},
 				Description: `Contains a unique identifier used for this resource.`,
+			},
+			"kind": schema.StringAttribute{
+				Computed: true,
+				Optional: true,
+				MarkdownDescription: `Kind of the group. When both ` + "`" + `kind` + "`" + ` and the deprecated ` + "`" + `type` + "`" + ` are omitted, the group is a ` + "`" + `group` + "`" + `.` + "\n" +
+					`Immutable after creation. ` + "`" + `team` + "`" + ` is not accepted: teams come from the organization import.` + "\n" +
+					`` + "`" + `kind` + "`" + ` and the deprecated ` + "`" + `type` + "`" + ` may both be supplied only if they are identical; otherwise the request is rejected with a 400.` + "\n" +
+					`possible known values include one of ["group", "team"]`,
 			},
 			"labels": schema.MapAttribute{
 				Computed:    true,
@@ -161,7 +170,8 @@ func (r *IdentityGroupResource) Schema(ctx context.Context, req resource.SchemaR
 					stringplanmodifier.RequiresReplaceIfConfigured(),
 					speakeasy_stringplanmodifier.SuppressDiff(speakeasy_stringplanmodifier.ExplicitSuppress),
 				},
-				Description: `Type of the group. Immutable after creation. must be "group"; Requires replacement if changed.`,
+				DeprecationMessage: `This will be removed in a future release, please migrate away from it as soon as possible`,
+				Description:        `Deprecated: use ` + "`" + `kind` + "`" + `. Type of the group. Immutable after creation. must be "group"; Requires replacement if changed.`,
 				Validators: []validator.String{
 					stringvalidator.OneOf("group"),
 				},

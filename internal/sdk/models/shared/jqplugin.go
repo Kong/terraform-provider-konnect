@@ -334,6 +334,16 @@ func (e JqPluginProtocols) ToPointer() *JqPluginProtocols {
 	return &e
 }
 
+// JqPluginProtocolsValues returns every known JqPluginProtocols value in schema order.
+func JqPluginProtocolsValues() []JqPluginProtocols {
+	return []JqPluginProtocols{
+		JqPluginProtocolsGrpc,
+		JqPluginProtocolsGrpcs,
+		JqPluginProtocolsHTTP,
+		JqPluginProtocolsHTTPS,
+	}
+}
+
 // IsExact returns true if the value matches a known enum value, false otherwise.
 func (e *JqPluginProtocols) IsExact() bool {
 	if e != nil {

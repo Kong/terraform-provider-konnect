@@ -40,6 +40,12 @@ func (r *CloudGatewayTransitGatewayResourceModel) RefreshFromSharedPatchTransitG
 			r.EntityVersion = r.AwsResourceEndpointGatewayResponse.EntityVersion
 			r.AwsResourceEndpointGatewayResponse.ID = types.StringValue(resp.AwsResourceEndpointGatewayResponse.ID)
 			r.ID = r.AwsResourceEndpointGatewayResponse.ID
+			if len(resp.AwsResourceEndpointGatewayResponse.ManagedBy) > 0 {
+				r.AwsResourceEndpointGatewayResponse.ManagedBy = make(map[string]types.String, len(resp.AwsResourceEndpointGatewayResponse.ManagedBy))
+				for key, value := range resp.AwsResourceEndpointGatewayResponse.ManagedBy {
+					r.AwsResourceEndpointGatewayResponse.ManagedBy[key] = types.StringValue(value)
+				}
+			}
 			r.AwsResourceEndpointGatewayResponse.Name = types.StringValue(resp.AwsResourceEndpointGatewayResponse.Name)
 			r.Name = r.AwsResourceEndpointGatewayResponse.Name
 			r.AwsResourceEndpointGatewayResponse.State = types.StringValue(string(resp.AwsResourceEndpointGatewayResponse.State))
@@ -96,6 +102,12 @@ func (r *CloudGatewayTransitGatewayResourceModel) RefreshFromSharedPatchTransitG
 			r.EntityVersion = r.AwsTransitGatewayResponse.EntityVersion
 			r.AwsTransitGatewayResponse.ID = types.StringValue(resp.AwsTransitGatewayResponse.ID)
 			r.ID = r.AwsTransitGatewayResponse.ID
+			if len(resp.AwsTransitGatewayResponse.ManagedBy) > 0 {
+				r.AwsTransitGatewayResponse.ManagedBy = make(map[string]types.String, len(resp.AwsTransitGatewayResponse.ManagedBy))
+				for key1, value1 := range resp.AwsTransitGatewayResponse.ManagedBy {
+					r.AwsTransitGatewayResponse.ManagedBy[key1] = types.StringValue(value1)
+				}
+			}
 			r.AwsTransitGatewayResponse.Name = types.StringValue(resp.AwsTransitGatewayResponse.Name)
 			r.Name = r.AwsTransitGatewayResponse.Name
 			r.AwsTransitGatewayResponse.State = types.StringValue(string(resp.AwsTransitGatewayResponse.State))
@@ -148,6 +160,12 @@ func (r *CloudGatewayTransitGatewayResourceModel) RefreshFromSharedTransitGatewa
 			r.EntityVersion = r.AwsResourceEndpointGatewayResponse.EntityVersion
 			r.AwsResourceEndpointGatewayResponse.ID = types.StringValue(resp.AwsResourceEndpointGatewayResponse.ID)
 			r.ID = r.AwsResourceEndpointGatewayResponse.ID
+			if len(resp.AwsResourceEndpointGatewayResponse.ManagedBy) > 0 {
+				r.AwsResourceEndpointGatewayResponse.ManagedBy = make(map[string]types.String, len(resp.AwsResourceEndpointGatewayResponse.ManagedBy))
+				for key, value := range resp.AwsResourceEndpointGatewayResponse.ManagedBy {
+					r.AwsResourceEndpointGatewayResponse.ManagedBy[key] = types.StringValue(value)
+				}
+			}
 			r.AwsResourceEndpointGatewayResponse.Name = types.StringValue(resp.AwsResourceEndpointGatewayResponse.Name)
 			r.Name = r.AwsResourceEndpointGatewayResponse.Name
 			r.AwsResourceEndpointGatewayResponse.State = types.StringValue(string(resp.AwsResourceEndpointGatewayResponse.State))
@@ -204,6 +222,12 @@ func (r *CloudGatewayTransitGatewayResourceModel) RefreshFromSharedTransitGatewa
 			r.EntityVersion = r.AwsTransitGatewayResponse.EntityVersion
 			r.AwsTransitGatewayResponse.ID = types.StringValue(resp.AwsTransitGatewayResponse.ID)
 			r.ID = r.AwsTransitGatewayResponse.ID
+			if len(resp.AwsTransitGatewayResponse.ManagedBy) > 0 {
+				r.AwsTransitGatewayResponse.ManagedBy = make(map[string]types.String, len(resp.AwsTransitGatewayResponse.ManagedBy))
+				for key1, value1 := range resp.AwsTransitGatewayResponse.ManagedBy {
+					r.AwsTransitGatewayResponse.ManagedBy[key1] = types.StringValue(value1)
+				}
+			}
 			r.AwsTransitGatewayResponse.Name = types.StringValue(resp.AwsTransitGatewayResponse.Name)
 			r.Name = r.AwsTransitGatewayResponse.Name
 			r.AwsTransitGatewayResponse.State = types.StringValue(string(resp.AwsTransitGatewayResponse.State))
@@ -251,6 +275,12 @@ func (r *CloudGatewayTransitGatewayResourceModel) RefreshFromSharedTransitGatewa
 			r.EntityVersion = r.AwsVpcPeeringGatewayResponse.EntityVersion
 			r.AwsVpcPeeringGatewayResponse.ID = types.StringValue(resp.AwsVpcPeeringGatewayResponse.ID)
 			r.ID = r.AwsVpcPeeringGatewayResponse.ID
+			if len(resp.AwsVpcPeeringGatewayResponse.ManagedBy) > 0 {
+				r.AwsVpcPeeringGatewayResponse.ManagedBy = make(map[string]types.String, len(resp.AwsVpcPeeringGatewayResponse.ManagedBy))
+				for key2, value2 := range resp.AwsVpcPeeringGatewayResponse.ManagedBy {
+					r.AwsVpcPeeringGatewayResponse.ManagedBy[key2] = types.StringValue(value2)
+				}
+			}
 			r.AwsVpcPeeringGatewayResponse.Name = types.StringValue(resp.AwsVpcPeeringGatewayResponse.Name)
 			r.Name = r.AwsVpcPeeringGatewayResponse.Name
 			r.AwsVpcPeeringGatewayResponse.State = types.StringValue(string(resp.AwsVpcPeeringGatewayResponse.State))
@@ -295,6 +325,12 @@ func (r *CloudGatewayTransitGatewayResourceModel) RefreshFromSharedTransitGatewa
 			r.EntityVersion = r.AzureTransitGatewayResponse.EntityVersion
 			r.AzureTransitGatewayResponse.ID = types.StringValue(resp.AzureTransitGatewayResponse.ID)
 			r.ID = r.AzureTransitGatewayResponse.ID
+			if len(resp.AzureTransitGatewayResponse.ManagedBy) > 0 {
+				r.AzureTransitGatewayResponse.ManagedBy = make(map[string]types.String, len(resp.AzureTransitGatewayResponse.ManagedBy))
+				for key3, value3 := range resp.AzureTransitGatewayResponse.ManagedBy {
+					r.AzureTransitGatewayResponse.ManagedBy[key3] = types.StringValue(value3)
+				}
+			}
 			r.AzureTransitGatewayResponse.Name = types.StringValue(resp.AzureTransitGatewayResponse.Name)
 			r.Name = r.AzureTransitGatewayResponse.Name
 			r.AzureTransitGatewayResponse.State = types.StringValue(string(resp.AzureTransitGatewayResponse.State))
@@ -339,6 +375,12 @@ func (r *CloudGatewayTransitGatewayResourceModel) RefreshFromSharedTransitGatewa
 			r.EntityVersion = r.AzureVhubPeeringGatewayResponse.EntityVersion
 			r.AzureVhubPeeringGatewayResponse.ID = types.StringValue(resp.AzureVhubPeeringGatewayResponse.ID)
 			r.ID = r.AzureVhubPeeringGatewayResponse.ID
+			if len(resp.AzureVhubPeeringGatewayResponse.ManagedBy) > 0 {
+				r.AzureVhubPeeringGatewayResponse.ManagedBy = make(map[string]types.String, len(resp.AzureVhubPeeringGatewayResponse.ManagedBy))
+				for key4, value4 := range resp.AzureVhubPeeringGatewayResponse.ManagedBy {
+					r.AzureVhubPeeringGatewayResponse.ManagedBy[key4] = types.StringValue(value4)
+				}
+			}
 			r.AzureVhubPeeringGatewayResponse.Name = types.StringValue(resp.AzureVhubPeeringGatewayResponse.Name)
 			r.Name = r.AzureVhubPeeringGatewayResponse.Name
 			r.AzureVhubPeeringGatewayResponse.State = types.StringValue(string(resp.AzureVhubPeeringGatewayResponse.State))
@@ -383,6 +425,12 @@ func (r *CloudGatewayTransitGatewayResourceModel) RefreshFromSharedTransitGatewa
 			r.EntityVersion = r.GCPVPCPeeringGatewayResponse.EntityVersion
 			r.GCPVPCPeeringGatewayResponse.ID = types.StringValue(resp.GCPVPCPeeringGatewayResponse.ID)
 			r.ID = r.GCPVPCPeeringGatewayResponse.ID
+			if len(resp.GCPVPCPeeringGatewayResponse.ManagedBy) > 0 {
+				r.GCPVPCPeeringGatewayResponse.ManagedBy = make(map[string]types.String, len(resp.GCPVPCPeeringGatewayResponse.ManagedBy))
+				for key5, value5 := range resp.GCPVPCPeeringGatewayResponse.ManagedBy {
+					r.GCPVPCPeeringGatewayResponse.ManagedBy[key5] = types.StringValue(value5)
+				}
+			}
 			r.GCPVPCPeeringGatewayResponse.Name = types.StringValue(resp.GCPVPCPeeringGatewayResponse.Name)
 			r.Name = r.GCPVPCPeeringGatewayResponse.Name
 			r.GCPVPCPeeringGatewayResponse.State = types.StringValue(string(resp.GCPVPCPeeringGatewayResponse.State))
@@ -510,6 +558,13 @@ func (r *CloudGatewayTransitGatewayResourceModel) ToSharedCreateTransitGatewayRe
 				DomainProxyList:            domainProxyList,
 			})
 		}
+		managedBy := make(map[string]string)
+		for managedByKey := range r.AWSTransitGateway.ManagedBy {
+			var managedByInst string
+			managedByInst = r.AWSTransitGateway.ManagedBy[managedByKey].ValueString()
+
+			managedBy[managedByKey] = managedByInst
+		}
 		cidrBlocks := make([]string, 0, len(r.AWSTransitGateway.CidrBlocks))
 		for cidrBlocksIndex := range r.AWSTransitGateway.CidrBlocks {
 			cidrBlocks = append(cidrBlocks, r.AWSTransitGateway.CidrBlocks[cidrBlocksIndex].ValueString())
@@ -529,6 +584,7 @@ func (r *CloudGatewayTransitGatewayResourceModel) ToSharedCreateTransitGatewayRe
 		awsTransitGateway = &shared.AWSTransitGateway{
 			Name:                           name,
 			DNSConfig:                      dnsConfig,
+			ManagedBy:                      managedBy,
 			CidrBlocks:                     cidrBlocks,
 			TransitGatewayAttachmentConfig: transitGatewayAttachmentConfig,
 		}
@@ -558,6 +614,13 @@ func (r *CloudGatewayTransitGatewayResourceModel) ToSharedCreateTransitGatewayRe
 				DomainProxyList:            domainProxyList1,
 			})
 		}
+		managedBy1 := make(map[string]string)
+		for managedByKey1 := range r.AWSVpcPeeringGateway.ManagedBy {
+			var managedByInst1 string
+			managedByInst1 = r.AWSVpcPeeringGateway.ManagedBy[managedByKey1].ValueString()
+
+			managedBy1[managedByKey1] = managedByInst1
+		}
 		cidrBlocks1 := make([]string, 0, len(r.AWSVpcPeeringGateway.CidrBlocks))
 		for cidrBlocksIndex1 := range r.AWSVpcPeeringGateway.CidrBlocks {
 			cidrBlocks1 = append(cidrBlocks1, r.AWSVpcPeeringGateway.CidrBlocks[cidrBlocksIndex1].ValueString())
@@ -581,6 +644,7 @@ func (r *CloudGatewayTransitGatewayResourceModel) ToSharedCreateTransitGatewayRe
 		awsVpcPeeringGateway = &shared.AWSVpcPeeringGateway{
 			Name:                           name1,
 			DNSConfig:                      dnsConfig1,
+			ManagedBy:                      managedBy1,
 			CidrBlocks:                     cidrBlocks1,
 			TransitGatewayAttachmentConfig: transitGatewayAttachmentConfig1,
 		}
@@ -610,6 +674,13 @@ func (r *CloudGatewayTransitGatewayResourceModel) ToSharedCreateTransitGatewayRe
 				DomainProxyList:            domainProxyList2,
 			})
 		}
+		managedBy2 := make(map[string]string)
+		for managedByKey2 := range r.AWSResourceEndpointGateway.ManagedBy {
+			var managedByInst2 string
+			managedByInst2 = r.AWSResourceEndpointGateway.ManagedBy[managedByKey2].ValueString()
+
+			managedBy2[managedByKey2] = managedByInst2
+		}
 		kind2 := shared.AWSResourceEndpointAttachmentType(r.AWSResourceEndpointGateway.TransitGatewayAttachmentConfig.Kind.ValueString())
 		var ramShareArn1 string
 		ramShareArn1 = r.AWSResourceEndpointGateway.TransitGatewayAttachmentConfig.RAMShareArn.ValueString()
@@ -635,6 +706,7 @@ func (r *CloudGatewayTransitGatewayResourceModel) ToSharedCreateTransitGatewayRe
 		awsResourceEndpointGateway = &shared.AWSResourceEndpointGateway{
 			Name:                           name2,
 			DNSConfig:                      dnsConfig2,
+			ManagedBy:                      managedBy2,
 			TransitGatewayAttachmentConfig: transitGatewayAttachmentConfig2,
 		}
 	}
@@ -663,6 +735,13 @@ func (r *CloudGatewayTransitGatewayResourceModel) ToSharedCreateTransitGatewayRe
 				DomainProxyList:            domainProxyList3,
 			})
 		}
+		managedBy3 := make(map[string]string)
+		for managedByKey3 := range r.AzureTransitGateway.ManagedBy {
+			var managedByInst3 string
+			managedByInst3 = r.AzureTransitGateway.ManagedBy[managedByKey3].ValueString()
+
+			managedBy3[managedByKey3] = managedByInst3
+		}
 		kind3 := shared.AzureVNETPeeringAttachmentType(r.AzureTransitGateway.TransitGatewayAttachmentConfig.Kind.ValueString())
 		var tenantID string
 		tenantID = r.AzureTransitGateway.TransitGatewayAttachmentConfig.TenantID.ValueString()
@@ -686,6 +765,7 @@ func (r *CloudGatewayTransitGatewayResourceModel) ToSharedCreateTransitGatewayRe
 		azureTransitGateway = &shared.AzureTransitGateway{
 			Name:                           name3,
 			DNSConfig:                      dnsConfig3,
+			ManagedBy:                      managedBy3,
 			TransitGatewayAttachmentConfig: transitGatewayAttachmentConfig3,
 		}
 	}
@@ -714,6 +794,13 @@ func (r *CloudGatewayTransitGatewayResourceModel) ToSharedCreateTransitGatewayRe
 				DomainProxyList:            domainProxyList4,
 			})
 		}
+		managedBy4 := make(map[string]string)
+		for managedByKey4 := range r.AzureVhubPeeringGateway.ManagedBy {
+			var managedByInst4 string
+			managedByInst4 = r.AzureVhubPeeringGateway.ManagedBy[managedByKey4].ValueString()
+
+			managedBy4[managedByKey4] = managedByInst4
+		}
 		kind4 := shared.AzureVirtualHubPeeringAttachmentType(r.AzureVhubPeeringGateway.TransitGatewayAttachmentConfig.Kind.ValueString())
 		var tenantId1 string
 		tenantId1 = r.AzureVhubPeeringGateway.TransitGatewayAttachmentConfig.TenantID.ValueString()
@@ -737,6 +824,7 @@ func (r *CloudGatewayTransitGatewayResourceModel) ToSharedCreateTransitGatewayRe
 		azureVhubPeeringGateway = &shared.AzureVhubPeeringGateway{
 			Name:                           name4,
 			DNSConfig:                      dnsConfig4,
+			ManagedBy:                      managedBy4,
 			TransitGatewayAttachmentConfig: transitGatewayAttachmentConfig4,
 		}
 	}
@@ -765,6 +853,13 @@ func (r *CloudGatewayTransitGatewayResourceModel) ToSharedCreateTransitGatewayRe
 				DomainProxyList:            domainProxyList5,
 			})
 		}
+		managedBy5 := make(map[string]string)
+		for managedByKey5 := range r.GcpVpcPeeringTransitGateway.ManagedBy {
+			var managedByInst5 string
+			managedByInst5 = r.GcpVpcPeeringTransitGateway.ManagedBy[managedByKey5].ValueString()
+
+			managedBy5[managedByKey5] = managedByInst5
+		}
 		kind5 := shared.GCPVPCPeeringAttachmentType(r.GcpVpcPeeringTransitGateway.TransitGatewayAttachmentConfig.Kind.ValueString())
 		var peerProjectID string
 		peerProjectID = r.GcpVpcPeeringTransitGateway.TransitGatewayAttachmentConfig.PeerProjectID.ValueString()
@@ -780,6 +875,7 @@ func (r *CloudGatewayTransitGatewayResourceModel) ToSharedCreateTransitGatewayRe
 		gcpVpcPeeringTransitGateway = &shared.GcpVpcPeeringTransitGateway{
 			Name:                           name5,
 			DNSConfig:                      dnsConfig5,
+			ManagedBy:                      managedBy5,
 			TransitGatewayAttachmentConfig: transitGatewayAttachmentConfig5,
 		}
 	}
@@ -798,6 +894,16 @@ func (r *CloudGatewayTransitGatewayResourceModel) ToSharedPatchTransitGatewayReq
 	var out shared.PatchTransitGatewayRequest
 	var patchAWSResourceEndpointGatewayAWSResourceEndpointGateway *shared.PatchAWSResourceEndpointGatewayAWSResourceEndpointGateway
 	if r.AWSResourceEndpointGateway != nil {
+		managedBy := make(map[string]*string)
+		for managedByKey := range r.AWSResourceEndpointGateway.ManagedBy {
+			managedByInst := new(string)
+			if !r.AWSResourceEndpointGateway.ManagedBy[managedByKey].IsUnknown() && !r.AWSResourceEndpointGateway.ManagedBy[managedByKey].IsNull() {
+				*managedByInst = r.AWSResourceEndpointGateway.ManagedBy[managedByKey].ValueString()
+			} else {
+				managedByInst = nil
+			}
+			managedBy[managedByKey] = managedByInst
+		}
 		kind := shared.PatchAWSResourceEndpointGatewayAWSResourceEndpointAttachmentType(r.AWSResourceEndpointGateway.TransitGatewayAttachmentConfig.Kind.ValueString())
 		resourceConfig := make([]shared.AwsResourceEndpointConfig, 0, len(r.AWSResourceEndpointGateway.TransitGatewayAttachmentConfig.ResourceConfig))
 		for resourceConfigIndex := range r.AWSResourceEndpointGateway.TransitGatewayAttachmentConfig.ResourceConfig {
@@ -817,6 +923,7 @@ func (r *CloudGatewayTransitGatewayResourceModel) ToSharedPatchTransitGatewayReq
 			ResourceConfig: resourceConfig,
 		}
 		patchAWSResourceEndpointGatewayAWSResourceEndpointGateway = &shared.PatchAWSResourceEndpointGatewayAWSResourceEndpointGateway{
+			ManagedBy:                      managedBy,
 			TransitGatewayAttachmentConfig: transitGatewayAttachmentConfig,
 		}
 	}
@@ -831,8 +938,19 @@ func (r *CloudGatewayTransitGatewayResourceModel) ToSharedPatchTransitGatewayReq
 		for cidrBlocksIndex := range r.AWSTransitGateway.CidrBlocks {
 			cidrBlocks = append(cidrBlocks, r.AWSTransitGateway.CidrBlocks[cidrBlocksIndex].ValueString())
 		}
+		managedBy1 := make(map[string]*string)
+		for managedByKey1 := range r.AWSTransitGateway.ManagedBy {
+			managedByInst1 := new(string)
+			if !r.AWSTransitGateway.ManagedBy[managedByKey1].IsUnknown() && !r.AWSTransitGateway.ManagedBy[managedByKey1].IsNull() {
+				*managedByInst1 = r.AWSTransitGateway.ManagedBy[managedByKey1].ValueString()
+			} else {
+				managedByInst1 = nil
+			}
+			managedBy1[managedByKey1] = managedByInst1
+		}
 		patchAWSTransitGatewayAWSTransitGateway = &shared.PatchAWSTransitGatewayAWSTransitGateway{
 			CidrBlocks: cidrBlocks,
+			ManagedBy:  managedBy1,
 		}
 	}
 	if patchAWSTransitGatewayAWSTransitGateway != nil {

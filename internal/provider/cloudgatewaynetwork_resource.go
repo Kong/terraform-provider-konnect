@@ -46,6 +46,7 @@ type CloudGatewayNetworkResourceModel struct {
 	Default                       types.Bool                       `tfsdk:"default"`
 	EntityVersion                 types.Int64                      `tfsdk:"entity_version"`
 	ID                            types.String                     `tfsdk:"id"`
+	ManagedBy                     map[string]types.String          `tfsdk:"managed_by"`
 	Name                          types.String                     `tfsdk:"name"`
 	ProviderMetadata              *tfTypes.NetworkProviderMetadata `tfsdk:"provider_metadata"`
 	Region                        types.String                     `tfsdk:"region"`
@@ -121,6 +122,16 @@ func (r *CloudGatewayNetworkResource) Schema(ctx context.Context, req resource.S
 					speakeasy_stringplanmodifier.SuppressDiff(speakeasy_stringplanmodifier.ExplicitSuppress),
 				},
 				Description: `The network ID to operate on. For serverless.v1 kind of cloud gateways, this field should be omitted.`,
+			},
+			"managed_by": schema.MapAttribute{
+				Computed:    true,
+				Optional:    true,
+				ElementType: types.StringType,
+				MarkdownDescription: `Stores information about what manages this entity, such as the tool or system responsible for its lifecycle (for example, ` + "`" + `terraform` + "`" + `).` + "\n" +
+					`` + "\n" +
+					`Keys must be 1–63 characters long, start and end with an alphanumeric character, and may contain dashes (` + "`" + `-` + "`" + `), underscores (` + "`" + `_` + "`" + `), and dots (` + "`" + `.` + "`" + `).` + "\n" +
+					`Values must be 1–127 characters long and must not be empty.` + "\n" +
+					`Keys and values must not contain spaces or control characters.`,
 			},
 			"name": schema.StringAttribute{
 				Required:    true,

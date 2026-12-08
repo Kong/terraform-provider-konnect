@@ -165,10 +165,10 @@ func (r *GatewayPluginAiMcpProxyResourceModel) RefreshFromSharedAiMcpProxyPlugin
 					}
 					r.Config.Server.Session.Redis.ClusterMaxRedirections = types.Int64PointerValue(resp.Config.Server.Session.Redis.ClusterMaxRedirections)
 					if resp.Config.Server.Session.Redis.ClusterNodes != nil {
-						r.Config.Server.Session.Redis.ClusterNodes = []tfTypes.AIGatewayAuthStrategyOpenIDConnectConfigClusterNodes{}
+						r.Config.Server.Session.Redis.ClusterNodes = []tfTypes.AIGatewayAuthStrategyKeyAuthClusterNodes{}
 
 						for _, clusterNodesItem := range resp.Config.Server.Session.Redis.ClusterNodes {
-							var clusterNodes tfTypes.AIGatewayAuthStrategyOpenIDConnectConfigClusterNodes
+							var clusterNodes tfTypes.AIGatewayAuthStrategyKeyAuthClusterNodes
 
 							clusterNodes.IP = types.StringPointerValue(clusterNodesItem.IP)
 							clusterNodes.Port = types.Int64PointerValue(clusterNodesItem.Port)
@@ -190,10 +190,10 @@ func (r *GatewayPluginAiMcpProxyResourceModel) RefreshFromSharedAiMcpProxyPlugin
 					r.Config.Server.Session.Redis.SendTimeout = types.Int64PointerValue(resp.Config.Server.Session.Redis.SendTimeout)
 					r.Config.Server.Session.Redis.SentinelMaster = types.StringPointerValue(resp.Config.Server.Session.Redis.SentinelMaster)
 					if resp.Config.Server.Session.Redis.SentinelNodes != nil {
-						r.Config.Server.Session.Redis.SentinelNodes = []tfTypes.AIGatewayAuthStrategyOpenIDConnectConfigSentinelNodes{}
+						r.Config.Server.Session.Redis.SentinelNodes = []tfTypes.AIGatewayAuthStrategyKeyAuthSentinelNodes{}
 
 						for _, sentinelNodesItem := range resp.Config.Server.Session.Redis.SentinelNodes {
-							var sentinelNodes tfTypes.AIGatewayAuthStrategyOpenIDConnectConfigSentinelNodes
+							var sentinelNodes tfTypes.AIGatewayAuthStrategyKeyAuthSentinelNodes
 
 							sentinelNodes.Host = types.StringPointerValue(sentinelNodesItem.Host)
 							sentinelNodes.Port = types.Int64PointerValue(sentinelNodesItem.Port)

@@ -7,6 +7,6 @@ import (
 )
 
 type Cluster struct {
-	MaxRedirections types.Int64                                            `tfsdk:"max_redirections"`
-	Nodes           []AIGatewayAuthStrategyOpenIDConnectConfigClusterNodes `tfsdk:"nodes"`
+	MaxRedirections types.Int64                                `tfsdk:"max_redirections"`
+	Nodes           []AIGatewayAuthStrategyKeyAuthClusterNodes `tfsdk:"nodes"`
 }

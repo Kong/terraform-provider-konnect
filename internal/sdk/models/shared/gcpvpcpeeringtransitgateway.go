@@ -12,7 +12,14 @@ type GcpVpcPeeringTransitGateway struct {
 	// List of mappings from remote DNS server IP address sets to proxied internal domains, for a transit gateway
 	// attachment.
 	//
-	DNSConfig                      []TransitGatewayDNSConfig     `json:"dns_config,omitempty"`
+	DNSConfig []TransitGatewayDNSConfig `json:"dns_config,omitempty"`
+	// Stores information about what manages this entity, such as the tool or system responsible for its lifecycle (for example, `terraform`).
+	//
+	// Keys must be 1–63 characters long, start and end with an alphanumeric character, and may contain dashes (`-`), underscores (`_`), and dots (`.`).
+	// Values must be 1–127 characters long and must not be empty.
+	// Keys and values must not contain spaces or control characters.
+	//
+	ManagedBy                      map[string]string             `json:"managed_by,omitempty"`
 	TransitGatewayAttachmentConfig GCPVPCPeeringAttachmentConfig `json:"transit_gateway_attachment_config"`
 }
 
@@ -39,6 +46,13 @@ func (g *GcpVpcPeeringTransitGateway) GetDNSConfig() []TransitGatewayDNSConfig {
 		return nil
 	}
 	return g.DNSConfig
+}
+
+func (g *GcpVpcPeeringTransitGateway) GetManagedBy() map[string]string {
+	if g == nil {
+		return nil
+	}
+	return g.ManagedBy
 }
 
 func (g *GcpVpcPeeringTransitGateway) GetTransitGatewayAttachmentConfig() GCPVPCPeeringAttachmentConfig {

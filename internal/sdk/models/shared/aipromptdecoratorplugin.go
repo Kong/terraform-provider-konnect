@@ -136,6 +136,18 @@ func (e LlmFormat) ToPointer() *LlmFormat {
 	return &e
 }
 
+// LlmFormatValues returns every known LlmFormat value in schema order.
+func LlmFormatValues() []LlmFormat {
+	return []LlmFormat{
+		LlmFormatAnthropic,
+		LlmFormatBedrock,
+		LlmFormatCohere,
+		LlmFormatGemini,
+		LlmFormatHuggingface,
+		LlmFormatOpenai,
+	}
+}
+
 // IsExact returns true if the value matches a known enum value, false otherwise.
 func (e *LlmFormat) IsExact() bool {
 	if e != nil {
@@ -157,6 +169,15 @@ const (
 
 func (e AiPromptDecoratorPluginRole) ToPointer() *AiPromptDecoratorPluginRole {
 	return &e
+}
+
+// AiPromptDecoratorPluginRoleValues returns every known AiPromptDecoratorPluginRole value in schema order.
+func AiPromptDecoratorPluginRoleValues() []AiPromptDecoratorPluginRole {
+	return []AiPromptDecoratorPluginRole{
+		AiPromptDecoratorPluginRoleAssistant,
+		AiPromptDecoratorPluginRoleSystem,
+		AiPromptDecoratorPluginRoleUser,
+	}
 }
 
 // IsExact returns true if the value matches a known enum value, false otherwise.
@@ -210,6 +231,15 @@ const (
 
 func (e AiPromptDecoratorPluginConfigRole) ToPointer() *AiPromptDecoratorPluginConfigRole {
 	return &e
+}
+
+// AiPromptDecoratorPluginConfigRoleValues returns every known AiPromptDecoratorPluginConfigRole value in schema order.
+func AiPromptDecoratorPluginConfigRoleValues() []AiPromptDecoratorPluginConfigRole {
+	return []AiPromptDecoratorPluginConfigRole{
+		AiPromptDecoratorPluginConfigRoleAssistant,
+		AiPromptDecoratorPluginConfigRoleSystem,
+		AiPromptDecoratorPluginConfigRoleUser,
+	}
 }
 
 // IsExact returns true if the value matches a known enum value, false otherwise.
@@ -382,6 +412,16 @@ const (
 
 func (e AiPromptDecoratorPluginProtocols) ToPointer() *AiPromptDecoratorPluginProtocols {
 	return &e
+}
+
+// AiPromptDecoratorPluginProtocolsValues returns every known AiPromptDecoratorPluginProtocols value in schema order.
+func AiPromptDecoratorPluginProtocolsValues() []AiPromptDecoratorPluginProtocols {
+	return []AiPromptDecoratorPluginProtocols{
+		AiPromptDecoratorPluginProtocolsGrpc,
+		AiPromptDecoratorPluginProtocolsGrpcs,
+		AiPromptDecoratorPluginProtocolsHTTP,
+		AiPromptDecoratorPluginProtocolsHTTPS,
+	}
 }
 
 // IsExact returns true if the value matches a known enum value, false otherwise.

@@ -132,6 +132,14 @@ func (e MtlsAuthPluginAuthenticatedGroupBy) ToPointer() *MtlsAuthPluginAuthentic
 	return &e
 }
 
+// MtlsAuthPluginAuthenticatedGroupByValues returns every known MtlsAuthPluginAuthenticatedGroupBy value in schema order.
+func MtlsAuthPluginAuthenticatedGroupByValues() []MtlsAuthPluginAuthenticatedGroupBy {
+	return []MtlsAuthPluginAuthenticatedGroupBy{
+		MtlsAuthPluginAuthenticatedGroupByCn,
+		MtlsAuthPluginAuthenticatedGroupByDn,
+	}
+}
+
 // IsExact returns true if the value matches a known enum value, false otherwise.
 func (e *MtlsAuthPluginAuthenticatedGroupBy) IsExact() bool {
 	if e != nil {
@@ -152,6 +160,14 @@ const (
 
 func (e MtlsAuthPluginConsumerBy) ToPointer() *MtlsAuthPluginConsumerBy {
 	return &e
+}
+
+// MtlsAuthPluginConsumerByValues returns every known MtlsAuthPluginConsumerBy value in schema order.
+func MtlsAuthPluginConsumerByValues() []MtlsAuthPluginConsumerBy {
+	return []MtlsAuthPluginConsumerBy{
+		MtlsAuthPluginConsumerByCustomID,
+		MtlsAuthPluginConsumerByUsername,
+	}
 }
 
 // IsExact returns true if the value matches a known enum value, false otherwise.
@@ -176,6 +192,15 @@ const (
 
 func (e MtlsAuthPluginRevocationCheckMode) ToPointer() *MtlsAuthPluginRevocationCheckMode {
 	return &e
+}
+
+// MtlsAuthPluginRevocationCheckModeValues returns every known MtlsAuthPluginRevocationCheckMode value in schema order.
+func MtlsAuthPluginRevocationCheckModeValues() []MtlsAuthPluginRevocationCheckMode {
+	return []MtlsAuthPluginRevocationCheckMode{
+		MtlsAuthPluginRevocationCheckModeIgnoreCaError,
+		MtlsAuthPluginRevocationCheckModeSkip,
+		MtlsAuthPluginRevocationCheckModeStrict,
+	}
 }
 
 // IsExact returns true if the value matches a known enum value, false otherwise.
@@ -378,6 +403,18 @@ const (
 
 func (e MtlsAuthPluginProtocols) ToPointer() *MtlsAuthPluginProtocols {
 	return &e
+}
+
+// MtlsAuthPluginProtocolsValues returns every known MtlsAuthPluginProtocols value in schema order.
+func MtlsAuthPluginProtocolsValues() []MtlsAuthPluginProtocols {
+	return []MtlsAuthPluginProtocols{
+		MtlsAuthPluginProtocolsGrpc,
+		MtlsAuthPluginProtocolsGrpcs,
+		MtlsAuthPluginProtocolsHTTP,
+		MtlsAuthPluginProtocolsHTTPS,
+		MtlsAuthPluginProtocolsWs,
+		MtlsAuthPluginProtocolsWss,
+	}
 }
 
 // IsExact returns true if the value matches a known enum value, false otherwise.

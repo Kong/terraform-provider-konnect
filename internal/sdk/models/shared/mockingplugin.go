@@ -260,6 +260,16 @@ func (e MockingPluginProtocols) ToPointer() *MockingPluginProtocols {
 	return &e
 }
 
+// MockingPluginProtocolsValues returns every known MockingPluginProtocols value in schema order.
+func MockingPluginProtocolsValues() []MockingPluginProtocols {
+	return []MockingPluginProtocols{
+		MockingPluginProtocolsGrpc,
+		MockingPluginProtocolsGrpcs,
+		MockingPluginProtocolsHTTP,
+		MockingPluginProtocolsHTTPS,
+	}
+}
+
 // IsExact returns true if the value matches a known enum value, false otherwise.
 func (e *MockingPluginProtocols) IsExact() bool {
 	if e != nil {

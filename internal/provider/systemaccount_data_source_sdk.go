@@ -18,6 +18,12 @@ func (r *SystemAccountDataSourceModel) RefreshFromSharedSystemAccount(ctx contex
 	r.Description = types.StringPointerValue(resp.Description)
 	r.ID = types.StringPointerValue(resp.ID)
 	r.KonnectManaged = types.BoolPointerValue(resp.KonnectManaged)
+	if len(resp.ManagedBy) > 0 {
+		r.ManagedBy = make(map[string]types.String, len(resp.ManagedBy))
+		for key, value := range resp.ManagedBy {
+			r.ManagedBy[key] = types.StringValue(value)
+		}
+	}
 	r.Name = types.StringPointerValue(resp.Name)
 	r.UpdatedAt = types.StringPointerValue(typeconvert.TimePointerToStringPointer(resp.UpdatedAt))
 
@@ -93,10 +99,38 @@ func (r *SystemAccountDataSourceModel) ToOperationsGetSystemAccountsRequest(ctx 
 		} else {
 			konnectManaged = nil
 		}
+		managedBy := make(map[string]shared.LegacyStringFieldFilterWithExists)
+		for managedByKey := range r.Filter.ManagedBy {
+			eq2 := new(string)
+			if !r.Filter.ManagedBy[managedByKey].Eq.IsUnknown() && !r.Filter.ManagedBy[managedByKey].Eq.IsNull() {
+				*eq2 = r.Filter.ManagedBy[managedByKey].Eq.ValueString()
+			} else {
+				eq2 = nil
+			}
+			contains2 := new(string)
+			if !r.Filter.ManagedBy[managedByKey].Contains.IsUnknown() && !r.Filter.ManagedBy[managedByKey].Contains.IsNull() {
+				*contains2 = r.Filter.ManagedBy[managedByKey].Contains.ValueString()
+			} else {
+				contains2 = nil
+			}
+			exists := new(bool)
+			if !r.Filter.ManagedBy[managedByKey].Exists.IsUnknown() && !r.Filter.ManagedBy[managedByKey].Exists.IsNull() {
+				*exists = r.Filter.ManagedBy[managedByKey].Exists.ValueBool()
+			} else {
+				exists = nil
+			}
+			managedByInst := shared.LegacyStringFieldFilterWithExists{
+				Eq:       eq2,
+				Contains: contains2,
+				Exists:   exists,
+			}
+			managedBy[managedByKey] = managedByInst
+		}
 		filter = &operations.QueryParamFilter{
 			Name:           name,
 			Description:    description,
 			KonnectManaged: konnectManaged,
+			ManagedBy:      managedBy,
 		}
 	}
 	out := operations.GetSystemAccountsRequest{

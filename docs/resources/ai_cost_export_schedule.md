@@ -94,10 +94,6 @@ Default: "UTC"; Requires replacement if changed.
 <a id="nestedatt--focus"></a>
 ### Nested Schema for `focus`
 
-Required:
-
-- `version` (String) The FOCUS version of the files, which decides what their cost columns hold. possible known values include one of ["1.3", "1.4"]
-
 Optional:
 
 - `charge_period` (String) The length of each row's charge period.
@@ -108,6 +104,7 @@ possible known values include one of ["day", "hour"]; Default: "day"
 
 At most 64 keys, each listed once and following the tag key rules: 1 to 128 characters, each a lowercase ASCII letter, a digit, `.`, `_`, or `-`. Defaults to `[]`.
 Default: []
+- `version` (String) The FOCUS version of the files, which decides what their cost columns hold. possible known values include one of ["1.3", "1.4"]; Not Null
 
 ## Import
 

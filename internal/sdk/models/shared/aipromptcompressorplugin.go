@@ -170,6 +170,14 @@ func (e CompressorType) ToPointer() *CompressorType {
 	return &e
 }
 
+// CompressorTypeValues returns every known CompressorType value in schema order.
+func CompressorTypeValues() []CompressorType {
+	return []CompressorType{
+		CompressorTypeRate,
+		CompressorTypeTargetToken,
+	}
+}
+
 // IsExact returns true if the value matches a known enum value, false otherwise.
 func (e *CompressorType) IsExact() bool {
 	if e != nil {
@@ -191,6 +199,15 @@ const (
 
 func (e MessageType) ToPointer() *MessageType {
 	return &e
+}
+
+// MessageTypeValues returns every known MessageType value in schema order.
+func MessageTypeValues() []MessageType {
+	return []MessageType{
+		MessageTypeAssistant,
+		MessageTypeSystem,
+		MessageTypeUser,
+	}
 }
 
 // IsExact returns true if the value matches a known enum value, false otherwise.
@@ -346,6 +363,16 @@ const (
 
 func (e AiPromptCompressorPluginProtocols) ToPointer() *AiPromptCompressorPluginProtocols {
 	return &e
+}
+
+// AiPromptCompressorPluginProtocolsValues returns every known AiPromptCompressorPluginProtocols value in schema order.
+func AiPromptCompressorPluginProtocolsValues() []AiPromptCompressorPluginProtocols {
+	return []AiPromptCompressorPluginProtocols{
+		AiPromptCompressorPluginProtocolsGrpc,
+		AiPromptCompressorPluginProtocolsGrpcs,
+		AiPromptCompressorPluginProtocolsHTTP,
+		AiPromptCompressorPluginProtocolsHTTPS,
+	}
 }
 
 // IsExact returns true if the value matches a known enum value, false otherwise.

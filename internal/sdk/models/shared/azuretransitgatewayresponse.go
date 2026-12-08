@@ -47,7 +47,14 @@ type AzureTransitGatewayResponse struct {
 	// List of mappings from remote DNS server IP address sets to proxied internal domains, for a transit gateway
 	// attachment.
 	//
-	DNSConfig                      []TransitGatewayDNSConfig        `json:"dns_config"`
+	DNSConfig []TransitGatewayDNSConfig `json:"dns_config"`
+	// Stores information about what manages this entity, such as the tool or system responsible for its lifecycle (for example, `terraform`).
+	//
+	// Keys must be 1–63 characters long, start and end with an alphanumeric character, and may contain dashes (`-`), underscores (`_`), and dots (`.`).
+	// Values must be 1–127 characters long and must not be empty.
+	// Keys and values must not contain spaces or control characters.
+	//
+	ManagedBy                      map[string]string                `json:"managed_by,omitempty"`
 	TransitGatewayAttachmentConfig AzureVNETPeeringAttachmentConfig `json:"transit_gateway_attachment_config"`
 	ID                             string                           `json:"id"`
 	// The current state of the Transit Gateway. Possible values:
@@ -97,6 +104,13 @@ func (a *AzureTransitGatewayResponse) GetDNSConfig() []TransitGatewayDNSConfig {
 		return []TransitGatewayDNSConfig{}
 	}
 	return a.DNSConfig
+}
+
+func (a *AzureTransitGatewayResponse) GetManagedBy() map[string]string {
+	if a == nil {
+		return nil
+	}
+	return a.ManagedBy
 }
 
 func (a *AzureTransitGatewayResponse) GetTransitGatewayAttachmentConfig() AzureVNETPeeringAttachmentConfig {

@@ -438,7 +438,7 @@ func (r *CatalogMCPVersionResourceModel) RefreshFromSharedCatalogMCPVersion(ctx 
 					packages.Transport.SseTransport.URL = types.StringValue(packagesItem.Transport.SseTransport.URL)
 				}
 				if packagesItem.Transport.StdioTransport != nil {
-					packages.Transport.StdioTransport = &tfTypes.CreateAPIProductDocumentDTOMetadata{}
+					packages.Transport.StdioTransport = &tfTypes.AIGatewaySessionAffinityStorageLocal{}
 				}
 				if packagesItem.Transport.StreamableHTTPTransport != nil {
 					packages.Transport.StreamableHTTPTransport = &tfTypes.SseTransport{}

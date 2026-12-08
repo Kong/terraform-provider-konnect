@@ -165,6 +165,16 @@ func (e BotDetectionPluginProtocols) ToPointer() *BotDetectionPluginProtocols {
 	return &e
 }
 
+// BotDetectionPluginProtocolsValues returns every known BotDetectionPluginProtocols value in schema order.
+func BotDetectionPluginProtocolsValues() []BotDetectionPluginProtocols {
+	return []BotDetectionPluginProtocols{
+		BotDetectionPluginProtocolsGrpc,
+		BotDetectionPluginProtocolsGrpcs,
+		BotDetectionPluginProtocolsHTTP,
+		BotDetectionPluginProtocolsHTTPS,
+	}
+}
+
 // IsExact returns true if the value matches a known enum value, false otherwise.
 func (e *BotDetectionPluginProtocols) IsExact() bool {
 	if e != nil {

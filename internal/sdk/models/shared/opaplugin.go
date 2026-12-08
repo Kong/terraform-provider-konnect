@@ -132,6 +132,14 @@ func (e OpaProtocol) ToPointer() *OpaProtocol {
 	return &e
 }
 
+// OpaProtocolValues returns every known OpaProtocol value in schema order.
+func OpaProtocolValues() []OpaProtocol {
+	return []OpaProtocol{
+		OpaProtocolHTTP,
+		OpaProtocolHTTPS,
+	}
+}
+
 // IsExact returns true if the value matches a known enum value, false otherwise.
 func (e *OpaProtocol) IsExact() bool {
 	if e != nil {
@@ -269,6 +277,18 @@ const (
 
 func (e OpaPluginProtocols) ToPointer() *OpaPluginProtocols {
 	return &e
+}
+
+// OpaPluginProtocolsValues returns every known OpaPluginProtocols value in schema order.
+func OpaPluginProtocolsValues() []OpaPluginProtocols {
+	return []OpaPluginProtocols{
+		OpaPluginProtocolsGrpc,
+		OpaPluginProtocolsGrpcs,
+		OpaPluginProtocolsHTTP,
+		OpaPluginProtocolsHTTPS,
+		OpaPluginProtocolsWs,
+		OpaPluginProtocolsWss,
+	}
 }
 
 // IsExact returns true if the value matches a known enum value, false otherwise.

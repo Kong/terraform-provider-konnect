@@ -20,6 +20,7 @@ import (
 	tfTypes "github.com/kong/terraform-provider-konnect/v3/internal/provider/types"
 	"github.com/kong/terraform-provider-konnect/v3/internal/sdk"
 	speakeasy_listvalidators "github.com/kong/terraform-provider-konnect/v3/internal/validators/listvalidators"
+	speakeasy_objectvalidators "github.com/kong/terraform-provider-konnect/v3/internal/validators/objectvalidators"
 	speakeasy_stringvalidators "github.com/kong/terraform-provider-konnect/v3/internal/validators/stringvalidators"
 	"regexp"
 )
@@ -40,12 +41,13 @@ type AICostNotificationChannelResource struct {
 
 // AICostNotificationChannelResourceModel describes the resource data model.
 type AICostNotificationChannelResourceModel struct {
-	CreatedAt types.String                            `tfsdk:"created_at"`
-	Email     *tfTypes.AICostEmailNotificationChannel `queryParam:"inline" tfsdk:"email"`
-	ID        types.String                            `tfsdk:"id"`
-	Name      types.String                            `tfsdk:"name"`
-	Slack     *tfTypes.AICostSlackNotificationChannel `queryParam:"inline" tfsdk:"slack"`
-	UpdatedAt types.String                            `tfsdk:"updated_at"`
+	CreatedAt      types.String                                     `tfsdk:"created_at"`
+	Email          *tfTypes.AICostEmailNotificationChannel          `queryParam:"inline" tfsdk:"email"`
+	ID             types.String                                     `tfsdk:"id"`
+	KonnectWebhook *tfTypes.AICostKonnectWebhookNotificationChannel `queryParam:"inline" tfsdk:"konnect_webhook"`
+	Name           types.String                                     `tfsdk:"name"`
+	Slack          *tfTypes.AICostSlackNotificationChannel          `queryParam:"inline" tfsdk:"slack"`
+	UpdatedAt      types.String                                     `tfsdk:"updated_at"`
 }
 
 func (r *AICostNotificationChannelResource) Metadata(ctx context.Context, req resource.MetadataRequest, resp *resource.MetadataResponse) {
@@ -59,7 +61,7 @@ func (r *AICostNotificationChannelResource) Schema(ctx context.Context, req reso
 			"created_at": schema.StringAttribute{
 				Computed: true,
 				PlanModifiers: []planmodifier.String{
-					speakeasy_stringplanmodifier.UseHoistedValue([]speakeasy_planmodifierutils.HoistedSource{speakeasy_planmodifierutils.HoistedSource{AssociatedTypePath: path.Root("email"), FieldPath: path.Root("email").AtName("created_at")}, speakeasy_planmodifierutils.HoistedSource{AssociatedTypePath: path.Root("slack"), FieldPath: path.Root("slack").AtName("created_at")}}),
+					speakeasy_stringplanmodifier.UseHoistedValue([]speakeasy_planmodifierutils.HoistedSource{speakeasy_planmodifierutils.HoistedSource{AssociatedTypePath: path.Root("email"), FieldPath: path.Root("email").AtName("created_at")}, speakeasy_planmodifierutils.HoistedSource{AssociatedTypePath: path.Root("slack"), FieldPath: path.Root("slack").AtName("created_at")}, speakeasy_planmodifierutils.HoistedSource{AssociatedTypePath: path.Root("konnect_webhook"), FieldPath: path.Root("konnect_webhook").AtName("created_at")}}),
 				},
 				Description: `An ISO-8601 timestamp representation of entity creation date.`,
 			},
@@ -130,6 +132,7 @@ func (r *AICostNotificationChannelResource) Schema(ctx context.Context, req reso
 				Description: `The body of a request that creates or replaces an email channel.`,
 				Validators: []validator.Object{
 					objectvalidator.ConflictsWith(path.Expressions{
+						path.MatchRelative().AtParent().AtName("konnect_webhook"),
 						path.MatchRelative().AtParent().AtName("slack"),
 					}...),
 				},
@@ -137,14 +140,90 @@ func (r *AICostNotificationChannelResource) Schema(ctx context.Context, req reso
 			"id": schema.StringAttribute{
 				Computed: true,
 				PlanModifiers: []planmodifier.String{
-					speakeasy_stringplanmodifier.UseHoistedValue([]speakeasy_planmodifierutils.HoistedSource{speakeasy_planmodifierutils.HoistedSource{AssociatedTypePath: path.Root("email"), FieldPath: path.Root("email").AtName("id")}, speakeasy_planmodifierutils.HoistedSource{AssociatedTypePath: path.Root("slack"), FieldPath: path.Root("slack").AtName("id")}}),
+					speakeasy_stringplanmodifier.UseHoistedValue([]speakeasy_planmodifierutils.HoistedSource{speakeasy_planmodifierutils.HoistedSource{AssociatedTypePath: path.Root("email"), FieldPath: path.Root("email").AtName("id")}, speakeasy_planmodifierutils.HoistedSource{AssociatedTypePath: path.Root("slack"), FieldPath: path.Root("slack").AtName("id")}, speakeasy_planmodifierutils.HoistedSource{AssociatedTypePath: path.Root("konnect_webhook"), FieldPath: path.Root("konnect_webhook").AtName("id")}}),
 				},
 				Description: `Contains a unique identifier used for this resource.`,
+			},
+			"konnect_webhook": schema.SingleNestedAttribute{
+				Optional: true,
+				Attributes: map[string]schema.Attribute{
+					"created_at": schema.StringAttribute{
+						Computed: true,
+						PlanModifiers: []planmodifier.String{
+							speakeasy_stringplanmodifier.SuppressDiff(speakeasy_stringplanmodifier.ExplicitSuppress),
+						},
+						Description: `An ISO-8601 timestamp representation of entity creation date.`,
+					},
+					"id": schema.StringAttribute{
+						Computed: true,
+						PlanModifiers: []planmodifier.String{
+							speakeasy_stringplanmodifier.SuppressDiff(speakeasy_stringplanmodifier.ExplicitSuppress),
+						},
+						Description: `Contains a unique identifier used for this resource.`,
+					},
+					"konnect_webhook": schema.SingleNestedAttribute{
+						Computed: true,
+						Optional: true,
+						Attributes: map[string]schema.Attribute{
+							"destination_id": schema.StringAttribute{
+								Computed:    true,
+								Optional:    true,
+								Description: `The id of the Konnect Notification Hub destination that delivers this channel's events. It can't change after the channel is created. Not Null`,
+								Validators: []validator.String{
+									speakeasy_stringvalidators.NotNull(),
+									stringvalidator.RegexMatches(regexp.MustCompile(`^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$`), "must match pattern "+regexp.MustCompile(`^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$`).String()),
+								},
+							},
+						},
+						Description: `The Konnect Notification Hub destination that delivers the channel's events. Not Null`,
+						Validators: []validator.Object{
+							speakeasy_objectvalidators.NotNull(),
+						},
+					},
+					"labels": schema.MapAttribute{
+						Computed:    true,
+						Optional:    true,
+						ElementType: types.StringType,
+						Description: `Key-value metadata on the channel. The channel list can filter by label.`,
+					},
+					"managed_by": schema.MapAttribute{
+						Computed:    true,
+						Optional:    true,
+						ElementType: types.StringType,
+						Description: `Identifies the tool that manages this resource, such as ` + "`" + `{"tool": "terraform-provider-konnect"}` + "`" + `. The service stores the value and never acts on it. An omitted value on replacement resets to ` + "`" + `{}` + "`" + `.`,
+					},
+					"name": schema.StringAttribute{
+						Computed: true,
+						Optional: true,
+						MarkdownDescription: `A human-readable name for the channel.` + "\n" +
+							`` + "\n" +
+							`1 to 100 characters after the server removes leading and trailing whitespace. Several channels can share a name.` + "\n" +
+							`Not Null`,
+						Validators: []validator.String{
+							speakeasy_stringvalidators.NotNull(),
+							stringvalidator.UTF8LengthBetween(1, 100),
+						},
+					},
+					"updated_at": schema.StringAttribute{
+						Computed: true,
+						PlanModifiers: []planmodifier.String{
+							speakeasy_stringplanmodifier.SuppressDiff(speakeasy_stringplanmodifier.ExplicitSuppress),
+						},
+						Description: `An ISO-8601 timestamp representation of entity update date.`,
+					},
+				},
+				Description: `The body of a request that replaces a Konnect webhook channel. Only ` + "`" + `name` + "`" + `, ` + "`" + `labels` + "`" + `, and ` + "`" + `managed_by` + "`" + ` change: ` + "`" + `konnect_webhook.destination_id` + "`" + ` must equal the stored id, and a different one fails with ` + "`" + `400` + "`" + `.`,
+				Validators: []validator.Object{
+					objectvalidator.ConflictsWith(path.Expressions{
+						path.MatchRelative().AtParent().AtName("email"),
+						path.MatchRelative().AtParent().AtName("slack"),
+					}...),
+				},
 			},
 			"name": schema.StringAttribute{
 				Computed: true,
 				PlanModifiers: []planmodifier.String{
-					speakeasy_stringplanmodifier.UseHoistedValue([]speakeasy_planmodifierutils.HoistedSource{speakeasy_planmodifierutils.HoistedSource{AssociatedTypePath: path.Root("email"), FieldPath: path.Root("email").AtName("name")}, speakeasy_planmodifierutils.HoistedSource{AssociatedTypePath: path.Root("slack"), FieldPath: path.Root("slack").AtName("name")}}),
+					speakeasy_stringplanmodifier.UseHoistedValue([]speakeasy_planmodifierutils.HoistedSource{speakeasy_planmodifierutils.HoistedSource{AssociatedTypePath: path.Root("email"), FieldPath: path.Root("email").AtName("name")}, speakeasy_planmodifierutils.HoistedSource{AssociatedTypePath: path.Root("slack"), FieldPath: path.Root("slack").AtName("name")}, speakeasy_planmodifierutils.HoistedSource{AssociatedTypePath: path.Root("konnect_webhook"), FieldPath: path.Root("konnect_webhook").AtName("name")}}),
 				},
 				Description: `A human-readable name for the channel. Several channels can share a name.`,
 			},
@@ -216,13 +295,14 @@ func (r *AICostNotificationChannelResource) Schema(ctx context.Context, req reso
 				Validators: []validator.Object{
 					objectvalidator.ConflictsWith(path.Expressions{
 						path.MatchRelative().AtParent().AtName("email"),
+						path.MatchRelative().AtParent().AtName("konnect_webhook"),
 					}...),
 				},
 			},
 			"updated_at": schema.StringAttribute{
 				Computed: true,
 				PlanModifiers: []planmodifier.String{
-					speakeasy_stringplanmodifier.UseHoistedValue([]speakeasy_planmodifierutils.HoistedSource{speakeasy_planmodifierutils.HoistedSource{AssociatedTypePath: path.Root("email"), FieldPath: path.Root("email").AtName("updated_at")}, speakeasy_planmodifierutils.HoistedSource{AssociatedTypePath: path.Root("slack"), FieldPath: path.Root("slack").AtName("updated_at")}}),
+					speakeasy_stringplanmodifier.UseHoistedValue([]speakeasy_planmodifierutils.HoistedSource{speakeasy_planmodifierutils.HoistedSource{AssociatedTypePath: path.Root("email"), FieldPath: path.Root("email").AtName("updated_at")}, speakeasy_planmodifierutils.HoistedSource{AssociatedTypePath: path.Root("slack"), FieldPath: path.Root("slack").AtName("updated_at")}, speakeasy_planmodifierutils.HoistedSource{AssociatedTypePath: path.Root("konnect_webhook"), FieldPath: path.Root("konnect_webhook").AtName("updated_at")}}),
 				},
 				Description: `An ISO-8601 timestamp representation of entity update date.`,
 			},

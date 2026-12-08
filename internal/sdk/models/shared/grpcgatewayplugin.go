@@ -186,6 +186,22 @@ func (e GrpcGatewayPluginProtocols) ToPointer() *GrpcGatewayPluginProtocols {
 	return &e
 }
 
+// GrpcGatewayPluginProtocolsValues returns every known GrpcGatewayPluginProtocols value in schema order.
+func GrpcGatewayPluginProtocolsValues() []GrpcGatewayPluginProtocols {
+	return []GrpcGatewayPluginProtocols{
+		GrpcGatewayPluginProtocolsGrpc,
+		GrpcGatewayPluginProtocolsGrpcs,
+		GrpcGatewayPluginProtocolsHTTP,
+		GrpcGatewayPluginProtocolsHTTPS,
+		GrpcGatewayPluginProtocolsTCP,
+		GrpcGatewayPluginProtocolsTLS,
+		GrpcGatewayPluginProtocolsTLSPassthrough,
+		GrpcGatewayPluginProtocolsUDP,
+		GrpcGatewayPluginProtocolsWs,
+		GrpcGatewayPluginProtocolsWss,
+	}
+}
+
 // IsExact returns true if the value matches a known enum value, false otherwise.
 func (e *GrpcGatewayPluginProtocols) IsExact() bool {
 	if e != nil {

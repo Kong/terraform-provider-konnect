@@ -183,6 +183,16 @@ func (e JweDecryptPluginProtocols) ToPointer() *JweDecryptPluginProtocols {
 	return &e
 }
 
+// JweDecryptPluginProtocolsValues returns every known JweDecryptPluginProtocols value in schema order.
+func JweDecryptPluginProtocolsValues() []JweDecryptPluginProtocols {
+	return []JweDecryptPluginProtocols{
+		JweDecryptPluginProtocolsGrpc,
+		JweDecryptPluginProtocolsGrpcs,
+		JweDecryptPluginProtocolsHTTP,
+		JweDecryptPluginProtocolsHTTPS,
+	}
+}
+
 // IsExact returns true if the value matches a known enum value, false otherwise.
 func (e *JweDecryptPluginProtocols) IsExact() bool {
 	if e != nil {

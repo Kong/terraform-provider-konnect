@@ -12,14 +12,16 @@ import (
 type EventGatewayParsedRecordTranscodeConsumeConfigType string
 
 const (
-	EventGatewayParsedRecordTranscodeConsumeConfigTypeJSON EventGatewayParsedRecordTranscodeConsumeConfigType = "json"
-	EventGatewayParsedRecordTranscodeConsumeConfigTypeAvro EventGatewayParsedRecordTranscodeConsumeConfigType = "avro"
+	EventGatewayParsedRecordTranscodeConsumeConfigTypeJSON     EventGatewayParsedRecordTranscodeConsumeConfigType = "json"
+	EventGatewayParsedRecordTranscodeConsumeConfigTypeAvro     EventGatewayParsedRecordTranscodeConsumeConfigType = "avro"
+	EventGatewayParsedRecordTranscodeConsumeConfigTypeProtobuf EventGatewayParsedRecordTranscodeConsumeConfigType = "protobuf"
 )
 
 // EventGatewayParsedRecordTranscodeConsumeConfig - The configuration of the transcode parsed record policy applied to consumed records.
 type EventGatewayParsedRecordTranscodeConsumeConfig struct {
-	EventGatewayParsedRecordTranscodeConsumeConfigJSON *EventGatewayParsedRecordTranscodeConsumeConfigJSON `queryParam:"inline" union:"member"`
-	EventGatewayParsedRecordTranscodeConsumeConfigAvro *EventGatewayParsedRecordTranscodeConsumeConfigAvro `queryParam:"inline" union:"member"`
+	EventGatewayParsedRecordTranscodeConsumeConfigJSON     *EventGatewayParsedRecordTranscodeConsumeConfigJSON     `queryParam:"inline" union:"member"`
+	EventGatewayParsedRecordTranscodeConsumeConfigAvro     *EventGatewayParsedRecordTranscodeConsumeConfigAvro     `queryParam:"inline" union:"member"`
+	EventGatewayParsedRecordTranscodeConsumeConfigProtobuf *EventGatewayParsedRecordTranscodeConsumeConfigProtobuf `queryParam:"inline" union:"member"`
 
 	Type EventGatewayParsedRecordTranscodeConsumeConfigType
 }
@@ -38,6 +40,15 @@ func CreateEventGatewayParsedRecordTranscodeConsumeConfigAvro(avro EventGatewayP
 
 	return EventGatewayParsedRecordTranscodeConsumeConfig{
 		EventGatewayParsedRecordTranscodeConsumeConfigAvro: &avro,
+		Type: typ,
+	}
+}
+
+func CreateEventGatewayParsedRecordTranscodeConsumeConfigProtobuf(protobuf EventGatewayParsedRecordTranscodeConsumeConfigProtobuf) EventGatewayParsedRecordTranscodeConsumeConfig {
+	typ := EventGatewayParsedRecordTranscodeConsumeConfigTypeProtobuf
+
+	return EventGatewayParsedRecordTranscodeConsumeConfig{
+		EventGatewayParsedRecordTranscodeConsumeConfigProtobuf: &protobuf,
 		Type: typ,
 	}
 }
@@ -79,6 +90,15 @@ func (u *EventGatewayParsedRecordTranscodeConsumeConfig) UnmarshalJSON(data []by
 		u.EventGatewayParsedRecordTranscodeConsumeConfigAvro = eventGatewayParsedRecordTranscodeConsumeConfigAvro
 		u.Type = EventGatewayParsedRecordTranscodeConsumeConfigTypeAvro
 		return nil
+	case "protobuf":
+		eventGatewayParsedRecordTranscodeConsumeConfigProtobuf := new(EventGatewayParsedRecordTranscodeConsumeConfigProtobuf)
+		if err := utils.UnmarshalJSON(data, &eventGatewayParsedRecordTranscodeConsumeConfigProtobuf, "", true, nil); err != nil {
+			return fmt.Errorf("could not unmarshal `%s` into expected (OutputFormat == protobuf) type EventGatewayParsedRecordTranscodeConsumeConfigProtobuf within EventGatewayParsedRecordTranscodeConsumeConfig: %w", string(data), err)
+		}
+
+		u.EventGatewayParsedRecordTranscodeConsumeConfigProtobuf = eventGatewayParsedRecordTranscodeConsumeConfigProtobuf
+		u.Type = EventGatewayParsedRecordTranscodeConsumeConfigTypeProtobuf
+		return nil
 	}
 
 	return fmt.Errorf("could not unmarshal `%s` into any supported union types for EventGatewayParsedRecordTranscodeConsumeConfig", string(data))
@@ -91,6 +111,10 @@ func (u EventGatewayParsedRecordTranscodeConsumeConfig) MarshalJSON() ([]byte, e
 
 	if u.EventGatewayParsedRecordTranscodeConsumeConfigAvro != nil {
 		return utils.MarshalJSON(u.EventGatewayParsedRecordTranscodeConsumeConfigAvro, "", true)
+	}
+
+	if u.EventGatewayParsedRecordTranscodeConsumeConfigProtobuf != nil {
+		return utils.MarshalJSON(u.EventGatewayParsedRecordTranscodeConsumeConfigProtobuf, "", true)
 	}
 
 	return nil, errors.New("could not marshal union type EventGatewayParsedRecordTranscodeConsumeConfig: all fields are null")

@@ -4,5 +4,5 @@ package types
 
 type SaslAwsIam struct {
 	AssumeRole           *BackendClusterAuthenticationSaslAwsIamAssumeRole `queryParam:"inline" tfsdk:"assume_role"`
-	DefaultProviderChain *CreateAPIProductDocumentDTOMetadata              `queryParam:"inline" tfsdk:"default_provider_chain"`
+	DefaultProviderChain *AIGatewaySessionAffinityStorageLocal             `queryParam:"inline" tfsdk:"default_provider_chain"`
 }

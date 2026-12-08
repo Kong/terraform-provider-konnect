@@ -133,6 +133,15 @@ func (e Generator) ToPointer() *Generator {
 	return &e
 }
 
+// GeneratorValues returns every known Generator value in schema order.
+func GeneratorValues() []Generator {
+	return []Generator{
+		GeneratorTracker,
+		GeneratorUUID,
+		GeneratorUUIDNumberCounter,
+	}
+}
+
 // IsExact returns true if the value matches a known enum value, false otherwise.
 func (e *Generator) IsExact() bool {
 	if e != nil {
@@ -219,6 +228,16 @@ const (
 
 func (e CorrelationIDPluginProtocols) ToPointer() *CorrelationIDPluginProtocols {
 	return &e
+}
+
+// CorrelationIDPluginProtocolsValues returns every known CorrelationIDPluginProtocols value in schema order.
+func CorrelationIDPluginProtocolsValues() []CorrelationIDPluginProtocols {
+	return []CorrelationIDPluginProtocols{
+		CorrelationIDPluginProtocolsGrpc,
+		CorrelationIDPluginProtocolsGrpcs,
+		CorrelationIDPluginProtocolsHTTP,
+		CorrelationIDPluginProtocolsHTTPS,
+	}
 }
 
 // IsExact returns true if the value matches a known enum value, false otherwise.

@@ -19,6 +19,15 @@ func (e Format) ToPointer() *Format {
 	return &e
 }
 
+// FormatValues returns every known Format value in schema order.
+func FormatValues() []Format {
+	return []Format{
+		FormatOllama,
+		FormatOpenai,
+		FormatRaw,
+	}
+}
+
 // IsExact returns true if the value matches a known enum value, false otherwise.
 func (e *Format) IsExact() bool {
 	if e != nil {
@@ -75,7 +84,11 @@ type AIGatewayTargetLlama2Config struct {
 	// Nucleus sampling probability mass. Tokens with cumulative probability up to top_p are considered.
 	TopP *float64 `json:"top_p,omitempty"`
 	// The upstream URL for the model endpoint.
-	UpstreamURL string `json:"upstream_url"`
+	UpstreamURL *string `json:"upstream_url,omitempty"`
+	// Base URL used instead of the provider's default upstream endpoint, for regional or private endpoints. It overrides only the scheme, host, and base path; the gateway appends the path of each capability the target serves, so a single target can serve several capabilities from the same base. Mutually exclusive with `upstream_url`, which replaces the full URL. Providers without a default upstream URL ignore it.
+	//
+	// **Requires a minimum runtime version of `2.4`**.
+	UpstreamBaseURL *string `json:"upstream_base_url,omitempty"`
 	//lint:ignore U1000 accessed via reflection for JSON marshaling
 	type_ string `const:"llama2" json:"type"`
 	// The request format to use when communicating with the Llama2 model.
@@ -87,7 +100,7 @@ func (a AIGatewayTargetLlama2Config) MarshalJSON() ([]byte, error) {
 }
 
 func (a *AIGatewayTargetLlama2Config) UnmarshalJSON(data []byte) error {
-	if err := utils.UnmarshalJSON(data, &a, "", false, []string{"upstream_url", "type", "format"}); err != nil {
+	if err := utils.UnmarshalJSON(data, &a, "", false, []string{"type", "format"}); err != nil {
 		return err
 	}
 	return nil
@@ -198,11 +211,18 @@ func (a *AIGatewayTargetLlama2Config) GetTopP() *float64 {
 	return a.TopP
 }
 
-func (a *AIGatewayTargetLlama2Config) GetUpstreamURL() string {
+func (a *AIGatewayTargetLlama2Config) GetUpstreamURL() *string {
 	if a == nil {
-		return ""
+		return nil
 	}
 	return a.UpstreamURL
+}
+
+func (a *AIGatewayTargetLlama2Config) GetUpstreamBaseURL() *string {
+	if a == nil {
+		return nil
+	}
+	return a.UpstreamBaseURL
 }
 
 func (a *AIGatewayTargetLlama2Config) GetType() string {

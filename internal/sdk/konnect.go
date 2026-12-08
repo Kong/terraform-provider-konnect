@@ -2,7 +2,7 @@
 
 package sdk
 
-// Generated from OpenAPI doc version 2.0.0 and generator version 2.968.1
+// Generated from OpenAPI doc version 2.0.0 and generator version 2.969.7
 
 import (
 	"bytes"
@@ -70,7 +70,7 @@ type Konnect struct {
 	Budgets *Budgets
 	// Exports copy the organization's cost and usage data into files to download. These operations manage one-time exports and export schedules, and download the files.
 	Exports *Exports
-	// Notification channels are the email recipient lists and Slack incoming webhooks that budget alerts go to. These operations manage the channels and send test messages.
+	// Notification channels are the email recipient lists, Slack incoming webhooks, and Konnect webhook channels that budget alerts go to. These operations manage the channels and send test messages.
 	NotificationChannels *NotificationChannels
 	// API related to the management of Konnect AI Gateway resources.
 	AIGateways *AIGateways
@@ -102,6 +102,8 @@ type Konnect struct {
 	AIGatewayModels *AIGatewayModels
 	// Policies that control security, rate-limiting, and guardrail behavior for the AI Gateway.
 	AIGatewayPolicies *AIGatewayPolicies
+	// Settings that apply to all traffic of an AI Gateway.
+	AIGatewaySettings *AIGatewaySettings
 	AIGatewaySNIs     *AIGatewaySNIs
 	// API related to the management of AI Gateway vaults for storing secrets.
 	AIGatewayVaults *AIGatewayVaults
@@ -521,9 +523,9 @@ func New(opts ...SDKOption) *Konnect {
 	sdk := &Konnect{
 		SDKVersion: "3.31.0",
 		sdkConfiguration: config.SDKConfiguration{
-			UserAgent:         "speakeasy-sdk/terraform 3.31.0 2.968.1 2.0.0 github.com/kong/terraform-provider-konnect/v3/internal/sdk",
+			UserAgent:         "speakeasy-sdk/terraform 3.31.0 2.969.7 2.0.0 github.com/kong/terraform-provider-konnect/v3/internal/sdk",
 			SDKVersion:        "3.31.0",
-			GenVersion:        "2.968.1",
+			GenVersion:        "2.969.7",
 			OpenAPIDocVersion: "2.0.0",
 			ServerList:        ServerList,
 		},
@@ -566,6 +568,7 @@ func New(opts ...SDKOption) *Konnect {
 	sdk.AIGatewayModelProviders = newAIGatewayModelProviders(sdk, sdk.sdkConfiguration, sdk.hooks)
 	sdk.AIGatewayModels = newAIGatewayModels(sdk, sdk.sdkConfiguration, sdk.hooks)
 	sdk.AIGatewayPolicies = newAIGatewayPolicies(sdk, sdk.sdkConfiguration, sdk.hooks)
+	sdk.AIGatewaySettings = newAIGatewaySettings(sdk, sdk.sdkConfiguration, sdk.hooks)
 	sdk.AIGatewaySNIs = newAIGatewaySNIs(sdk, sdk.sdkConfiguration, sdk.hooks)
 	sdk.AIGatewayVaults = newAIGatewayVaults(sdk, sdk.sdkConfiguration, sdk.hooks)
 	sdk.CatalogAIModels = newCatalogAIModels(sdk, sdk.sdkConfiguration, sdk.hooks)

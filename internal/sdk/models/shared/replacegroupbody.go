@@ -6,9 +6,10 @@ import (
 	"github.com/kong/terraform-provider-konnect/v3/internal/sdk/internal/utils"
 )
 
-// ReplaceGroupBodyType - Type of the group. Immutable after creation. Teams come from the
-// organization import; only `group` and `project` are mutable
-// through this API.
+// ReplaceGroupBodyType - Deprecated: use `kind`. Type of the group. Immutable after creation. Teams come from the
+// organization import; only `group` and `project` are mutable under its legacy name.
+//
+// Deprecated: This will be removed in a future release, please migrate away from it as soon as possible.
 type ReplaceGroupBodyType string
 
 const (
@@ -20,8 +21,49 @@ func (e ReplaceGroupBodyType) ToPointer() *ReplaceGroupBodyType {
 	return &e
 }
 
+// ReplaceGroupBodyTypeValues returns every known ReplaceGroupBodyType value in schema order.
+func ReplaceGroupBodyTypeValues() []ReplaceGroupBodyType {
+	return []ReplaceGroupBodyType{
+		ReplaceGroupBodyTypeGroup,
+		ReplaceGroupBodyTypeTeam,
+	}
+}
+
 // IsExact returns true if the value matches a known enum value, false otherwise.
 func (e *ReplaceGroupBodyType) IsExact() bool {
+	if e != nil {
+		switch *e {
+		case "group", "team":
+			return true
+		}
+	}
+	return false
+}
+
+// ReplaceGroupBodyKind - Kind of the group. Immutable after creation: omit it to keep the current kind, or send the current kind;
+// any other value is rejected with a 400. `team` is not accepted: teams come from the organization import.
+// `kind` and the deprecated `type` may both be supplied only if they are identical; otherwise the request is rejected with a 400.
+type ReplaceGroupBodyKind string
+
+const (
+	ReplaceGroupBodyKindGroup ReplaceGroupBodyKind = "group"
+	ReplaceGroupBodyKindTeam  ReplaceGroupBodyKind = "team"
+)
+
+func (e ReplaceGroupBodyKind) ToPointer() *ReplaceGroupBodyKind {
+	return &e
+}
+
+// ReplaceGroupBodyKindValues returns every known ReplaceGroupBodyKind value in schema order.
+func ReplaceGroupBodyKindValues() []ReplaceGroupBodyKind {
+	return []ReplaceGroupBodyKind{
+		ReplaceGroupBodyKindGroup,
+		ReplaceGroupBodyKindTeam,
+	}
+}
+
+// IsExact returns true if the value matches a known enum value, false otherwise.
+func (e *ReplaceGroupBodyKind) IsExact() bool {
 	if e != nil {
 		switch *e {
 		case "group", "team":
@@ -39,11 +81,15 @@ type ReplaceGroupBody struct {
 	// Optional description providing additional context about the group's purpose.
 	//
 	Description *string `json:"description,omitempty"`
-	// Type of the group. Immutable after creation. Teams come from the
-	// organization import; only `group` and `project` are mutable
-	// through this API.
+	// Deprecated: use `kind`. Type of the group. Immutable after creation. Teams come from the
+	// organization import; only `group` and `project` are mutable under its legacy name.
 	//
 	Type *ReplaceGroupBodyType `json:"type,omitempty"`
+	// Kind of the group. Immutable after creation: omit it to keep the current kind, or send the current kind;
+	// any other value is rejected with a 400. `team` is not accepted: teams come from the organization import.
+	// `kind` and the deprecated `type` may both be supplied only if they are identical; otherwise the request is rejected with a 400.
+	//
+	Kind *ReplaceGroupBodyKind `json:"kind,omitempty"`
 	// A map of metadata key-value pairs associated with this entity. This metadata is passed to the data plane to enrich the execution context. During authentication, metadata is inherited and overridden in a hierarchical manner: Directory metadata is inherited by Principals, which is then inherited and overridden by Credentials.
 	Metadata any `json:"metadata,omitempty"`
 	// Labels store metadata of an entity that can be used for filtering an entity list or for searching across entity types.
@@ -90,6 +136,13 @@ func (r *ReplaceGroupBody) GetType() *ReplaceGroupBodyType {
 		return nil
 	}
 	return r.Type
+}
+
+func (r *ReplaceGroupBody) GetKind() *ReplaceGroupBodyKind {
+	if r == nil {
+		return nil
+	}
+	return r.Kind
 }
 
 func (r *ReplaceGroupBody) GetMetadata() any {

@@ -137,6 +137,19 @@ func (e Identifier) ToPointer() *Identifier {
 	return &e
 }
 
+// IdentifierValues returns every known Identifier value in schema order.
+func IdentifierValues() []Identifier {
+	return []Identifier{
+		IdentifierConsumer,
+		IdentifierConsumerGroup,
+		IdentifierCredential,
+		IdentifierHeader,
+		IdentifierIP,
+		IdentifierPath,
+		IdentifierService,
+	}
+}
+
 // IsExact returns true if the value matches a known enum value, false otherwise.
 func (e *Identifier) IsExact() bool {
 	if e != nil {
@@ -162,6 +175,18 @@ const (
 
 func (e AiRateLimitingAdvancedPluginLlmFormat) ToPointer() *AiRateLimitingAdvancedPluginLlmFormat {
 	return &e
+}
+
+// AiRateLimitingAdvancedPluginLlmFormatValues returns every known AiRateLimitingAdvancedPluginLlmFormat value in schema order.
+func AiRateLimitingAdvancedPluginLlmFormatValues() []AiRateLimitingAdvancedPluginLlmFormat {
+	return []AiRateLimitingAdvancedPluginLlmFormat{
+		AiRateLimitingAdvancedPluginLlmFormatAnthropic,
+		AiRateLimitingAdvancedPluginLlmFormatBedrock,
+		AiRateLimitingAdvancedPluginLlmFormatCohere,
+		AiRateLimitingAdvancedPluginLlmFormatGemini,
+		AiRateLimitingAdvancedPluginLlmFormatHuggingface,
+		AiRateLimitingAdvancedPluginLlmFormatOpenai,
+	}
 }
 
 // IsExact returns true if the value matches a known enum value, false otherwise.
@@ -194,6 +219,23 @@ const (
 
 func (e AiRateLimitingAdvancedPluginName) ToPointer() *AiRateLimitingAdvancedPluginName {
 	return &e
+}
+
+// AiRateLimitingAdvancedPluginNameValues returns every known AiRateLimitingAdvancedPluginName value in schema order.
+func AiRateLimitingAdvancedPluginNameValues() []AiRateLimitingAdvancedPluginName {
+	return []AiRateLimitingAdvancedPluginName{
+		AiRateLimitingAdvancedPluginNameAnthropic,
+		AiRateLimitingAdvancedPluginNameAzure,
+		AiRateLimitingAdvancedPluginNameBedrock,
+		AiRateLimitingAdvancedPluginNameCohere,
+		AiRateLimitingAdvancedPluginNameCustomCost,
+		AiRateLimitingAdvancedPluginNameGemini,
+		AiRateLimitingAdvancedPluginNameHuggingface,
+		AiRateLimitingAdvancedPluginNameLlama2,
+		AiRateLimitingAdvancedPluginNameMistral,
+		AiRateLimitingAdvancedPluginNameOpenai,
+		AiRateLimitingAdvancedPluginNameRequestPrompt,
+	}
 }
 
 // IsExact returns true if the value matches a known enum value, false otherwise.
@@ -260,6 +302,16 @@ const (
 
 func (e AiRateLimitingAdvancedPluginConfigTokensCountStrategy) ToPointer() *AiRateLimitingAdvancedPluginConfigTokensCountStrategy {
 	return &e
+}
+
+// AiRateLimitingAdvancedPluginConfigTokensCountStrategyValues returns every known AiRateLimitingAdvancedPluginConfigTokensCountStrategy value in schema order.
+func AiRateLimitingAdvancedPluginConfigTokensCountStrategyValues() []AiRateLimitingAdvancedPluginConfigTokensCountStrategy {
+	return []AiRateLimitingAdvancedPluginConfigTokensCountStrategy{
+		AiRateLimitingAdvancedPluginConfigTokensCountStrategyCompletionTokens,
+		AiRateLimitingAdvancedPluginConfigTokensCountStrategyCost,
+		AiRateLimitingAdvancedPluginConfigTokensCountStrategyPromptTokens,
+		AiRateLimitingAdvancedPluginConfigTokensCountStrategyTotalTokens,
+	}
 }
 
 // IsExact returns true if the value matches a known enum value, false otherwise.
@@ -329,6 +381,19 @@ const (
 
 func (e AiRateLimitingAdvancedPluginType) ToPointer() *AiRateLimitingAdvancedPluginType {
 	return &e
+}
+
+// AiRateLimitingAdvancedPluginTypeValues returns every known AiRateLimitingAdvancedPluginType value in schema order.
+func AiRateLimitingAdvancedPluginTypeValues() []AiRateLimitingAdvancedPluginType {
+	return []AiRateLimitingAdvancedPluginType{
+		AiRateLimitingAdvancedPluginTypeConsumer,
+		AiRateLimitingAdvancedPluginTypeConsumerGroup,
+		AiRateLimitingAdvancedPluginTypeHeader,
+		AiRateLimitingAdvancedPluginTypeIP,
+		AiRateLimitingAdvancedPluginTypeModel,
+		AiRateLimitingAdvancedPluginTypePath,
+		AiRateLimitingAdvancedPluginTypeProvider,
+	}
 }
 
 // IsExact returns true if the value matches a known enum value, false otherwise.
@@ -402,6 +467,14 @@ const (
 
 func (e AiRateLimitingAdvancedPluginWindowType) ToPointer() *AiRateLimitingAdvancedPluginWindowType {
 	return &e
+}
+
+// AiRateLimitingAdvancedPluginWindowTypeValues returns every known AiRateLimitingAdvancedPluginWindowType value in schema order.
+func AiRateLimitingAdvancedPluginWindowTypeValues() []AiRateLimitingAdvancedPluginWindowType {
+	return []AiRateLimitingAdvancedPluginWindowType{
+		AiRateLimitingAdvancedPluginWindowTypeFixed,
+		AiRateLimitingAdvancedPluginWindowTypeSliding,
+	}
 }
 
 // IsExact returns true if the value matches a known enum value, false otherwise.
@@ -479,6 +552,16 @@ func (e AiRateLimitingAdvancedPluginAuthProvider) ToPointer() *AiRateLimitingAdv
 	return &e
 }
 
+// AiRateLimitingAdvancedPluginAuthProviderValues returns every known AiRateLimitingAdvancedPluginAuthProvider value in schema order.
+func AiRateLimitingAdvancedPluginAuthProviderValues() []AiRateLimitingAdvancedPluginAuthProvider {
+	return []AiRateLimitingAdvancedPluginAuthProvider{
+		AiRateLimitingAdvancedPluginAuthProviderAws,
+		AiRateLimitingAdvancedPluginAuthProviderAzure,
+		AiRateLimitingAdvancedPluginAuthProviderGcp,
+		AiRateLimitingAdvancedPluginAuthProviderOauth,
+	}
+}
+
 // IsExact returns true if the value matches a known enum value, false otherwise.
 func (e *AiRateLimitingAdvancedPluginAuthProvider) IsExact() bool {
 	if e != nil {
@@ -501,6 +584,15 @@ const (
 
 func (e AiRateLimitingAdvancedPluginAuthMethod) ToPointer() *AiRateLimitingAdvancedPluginAuthMethod {
 	return &e
+}
+
+// AiRateLimitingAdvancedPluginAuthMethodValues returns every known AiRateLimitingAdvancedPluginAuthMethod value in schema order.
+func AiRateLimitingAdvancedPluginAuthMethodValues() []AiRateLimitingAdvancedPluginAuthMethod {
+	return []AiRateLimitingAdvancedPluginAuthMethod{
+		AiRateLimitingAdvancedPluginAuthMethodClientSecretBasic,
+		AiRateLimitingAdvancedPluginAuthMethodClientSecretJwt,
+		AiRateLimitingAdvancedPluginAuthMethodClientSecretPost,
+	}
 }
 
 // IsExact returns true if the value matches a known enum value, false otherwise.
@@ -526,6 +618,14 @@ func (e AiRateLimitingAdvancedPluginClientSecretJwtAlg) ToPointer() *AiRateLimit
 	return &e
 }
 
+// AiRateLimitingAdvancedPluginClientSecretJwtAlgValues returns every known AiRateLimitingAdvancedPluginClientSecretJwtAlg value in schema order.
+func AiRateLimitingAdvancedPluginClientSecretJwtAlgValues() []AiRateLimitingAdvancedPluginClientSecretJwtAlg {
+	return []AiRateLimitingAdvancedPluginClientSecretJwtAlg{
+		AiRateLimitingAdvancedPluginClientSecretJwtAlgHs256,
+		AiRateLimitingAdvancedPluginClientSecretJwtAlgHs512,
+	}
+}
+
 // IsExact returns true if the value matches a known enum value, false otherwise.
 func (e *AiRateLimitingAdvancedPluginClientSecretJwtAlg) IsExact() bool {
 	if e != nil {
@@ -547,6 +647,14 @@ const (
 
 func (e AiRateLimitingAdvancedPluginGrantType) ToPointer() *AiRateLimitingAdvancedPluginGrantType {
 	return &e
+}
+
+// AiRateLimitingAdvancedPluginGrantTypeValues returns every known AiRateLimitingAdvancedPluginGrantType value in schema order.
+func AiRateLimitingAdvancedPluginGrantTypeValues() []AiRateLimitingAdvancedPluginGrantType {
+	return []AiRateLimitingAdvancedPluginGrantType{
+		AiRateLimitingAdvancedPluginGrantTypeClientCredentials,
+		AiRateLimitingAdvancedPluginGrantTypePassword,
+	}
 }
 
 // IsExact returns true if the value matches a known enum value, false otherwise.
@@ -919,6 +1027,15 @@ func (e AiRateLimitingAdvancedPluginSentinelRole) ToPointer() *AiRateLimitingAdv
 	return &e
 }
 
+// AiRateLimitingAdvancedPluginSentinelRoleValues returns every known AiRateLimitingAdvancedPluginSentinelRole value in schema order.
+func AiRateLimitingAdvancedPluginSentinelRoleValues() []AiRateLimitingAdvancedPluginSentinelRole {
+	return []AiRateLimitingAdvancedPluginSentinelRole{
+		AiRateLimitingAdvancedPluginSentinelRoleAny,
+		AiRateLimitingAdvancedPluginSentinelRoleMaster,
+		AiRateLimitingAdvancedPluginSentinelRoleSlave,
+	}
+}
+
 // IsExact returns true if the value matches a known enum value, false otherwise.
 func (e *AiRateLimitingAdvancedPluginSentinelRole) IsExact() bool {
 	if e != nil {
@@ -1168,6 +1285,15 @@ func (e AiRateLimitingAdvancedPluginStrategy) ToPointer() *AiRateLimitingAdvance
 	return &e
 }
 
+// AiRateLimitingAdvancedPluginStrategyValues returns every known AiRateLimitingAdvancedPluginStrategy value in schema order.
+func AiRateLimitingAdvancedPluginStrategyValues() []AiRateLimitingAdvancedPluginStrategy {
+	return []AiRateLimitingAdvancedPluginStrategy{
+		AiRateLimitingAdvancedPluginStrategyCluster,
+		AiRateLimitingAdvancedPluginStrategyLocal,
+		AiRateLimitingAdvancedPluginStrategyRedis,
+	}
+}
+
 // IsExact returns true if the value matches a known enum value, false otherwise.
 func (e *AiRateLimitingAdvancedPluginStrategy) IsExact() bool {
 	if e != nil {
@@ -1193,6 +1319,16 @@ func (e AiRateLimitingAdvancedPluginTokensCountStrategy) ToPointer() *AiRateLimi
 	return &e
 }
 
+// AiRateLimitingAdvancedPluginTokensCountStrategyValues returns every known AiRateLimitingAdvancedPluginTokensCountStrategy value in schema order.
+func AiRateLimitingAdvancedPluginTokensCountStrategyValues() []AiRateLimitingAdvancedPluginTokensCountStrategy {
+	return []AiRateLimitingAdvancedPluginTokensCountStrategy{
+		AiRateLimitingAdvancedPluginTokensCountStrategyCompletionTokens,
+		AiRateLimitingAdvancedPluginTokensCountStrategyCost,
+		AiRateLimitingAdvancedPluginTokensCountStrategyPromptTokens,
+		AiRateLimitingAdvancedPluginTokensCountStrategyTotalTokens,
+	}
+}
+
 // IsExact returns true if the value matches a known enum value, false otherwise.
 func (e *AiRateLimitingAdvancedPluginTokensCountStrategy) IsExact() bool {
 	if e != nil {
@@ -1214,6 +1350,14 @@ const (
 
 func (e WindowType) ToPointer() *WindowType {
 	return &e
+}
+
+// WindowTypeValues returns every known WindowType value in schema order.
+func WindowTypeValues() []WindowType {
+	return []WindowType{
+		WindowTypeFixed,
+		WindowTypeSliding,
+	}
 }
 
 // IsExact returns true if the value matches a known enum value, false otherwise.
@@ -1495,6 +1639,16 @@ const (
 
 func (e AiRateLimitingAdvancedPluginProtocols) ToPointer() *AiRateLimitingAdvancedPluginProtocols {
 	return &e
+}
+
+// AiRateLimitingAdvancedPluginProtocolsValues returns every known AiRateLimitingAdvancedPluginProtocols value in schema order.
+func AiRateLimitingAdvancedPluginProtocolsValues() []AiRateLimitingAdvancedPluginProtocols {
+	return []AiRateLimitingAdvancedPluginProtocols{
+		AiRateLimitingAdvancedPluginProtocolsGrpc,
+		AiRateLimitingAdvancedPluginProtocolsGrpcs,
+		AiRateLimitingAdvancedPluginProtocolsHTTP,
+		AiRateLimitingAdvancedPluginProtocolsHTTPS,
+	}
 }
 
 // IsExact returns true if the value matches a known enum value, false otherwise.

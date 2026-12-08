@@ -156,6 +156,16 @@ func (e DegraphqlPluginProtocols) ToPointer() *DegraphqlPluginProtocols {
 	return &e
 }
 
+// DegraphqlPluginProtocolsValues returns every known DegraphqlPluginProtocols value in schema order.
+func DegraphqlPluginProtocolsValues() []DegraphqlPluginProtocols {
+	return []DegraphqlPluginProtocols{
+		DegraphqlPluginProtocolsGrpc,
+		DegraphqlPluginProtocolsGrpcs,
+		DegraphqlPluginProtocolsHTTP,
+		DegraphqlPluginProtocolsHTTPS,
+	}
+}
+
 // IsExact returns true if the value matches a known enum value, false otherwise.
 func (e *DegraphqlPluginProtocols) IsExact() bool {
 	if e != nil {

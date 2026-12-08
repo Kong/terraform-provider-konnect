@@ -304,6 +304,366 @@ func (r *AIGatewayModelResource) Schema(ctx context.Context, req resource.Schema
 													int64validator.Between(0, 32767),
 												},
 											},
+											"session_affinity": schema.SingleNestedAttribute{
+												Optional: true,
+												Attributes: map[string]schema.Attribute{
+													"enabled": schema.BoolAttribute{
+														Computed:    true,
+														Optional:    true,
+														Default:     booldefault.StaticBool(true),
+														Description: `Whether session affinity is enabled. Default: true`,
+													},
+													"storage": schema.SingleNestedAttribute{
+														Computed: true,
+														Optional: true,
+														Attributes: map[string]schema.Attribute{
+															"local": schema.SingleNestedAttribute{
+																Optional: true,
+																MarkdownDescription: `Stores session affinity state in the memory of each data plane node. A request that` + "\n" +
+																	`reaches a different node does not find the earlier target, so the balancer algorithm` + "\n" +
+																	`picks the target.`,
+																Validators: []validator.Object{
+																	objectvalidator.ConflictsWith(path.Expressions{
+																		path.MatchRelative().AtParent().AtName("redis"),
+																	}...),
+																},
+															},
+															"redis": schema.SingleNestedAttribute{
+																Optional: true,
+																Attributes: map[string]schema.Attribute{
+																	"cloud_authentication": schema.SingleNestedAttribute{
+																		Computed: true,
+																		Optional: true,
+																		Attributes: map[string]schema.Attribute{
+																			"aws": schema.SingleNestedAttribute{
+																				Optional: true,
+																				Attributes: map[string]schema.Attribute{
+																					"access_key_id": schema.StringAttribute{
+																						Optional: true,
+																						MarkdownDescription: `AWS Access Key ID to be used for authentication.` + "\n" +
+																							`This field is [referenceable](https://developer.konghq.com/gateway/entities/vault/#how-do-i-reference-secrets-stored-in-a-vault).`,
+																					},
+																					"assume_role_arn": schema.StringAttribute{
+																						Optional: true,
+																						MarkdownDescription: `The ARN of the IAM role to assume for generating ElastiCache IAM authentication tokens.` + "\n" +
+																							`This field is [referenceable](https://developer.konghq.com/gateway/entities/vault/#how-do-i-reference-secrets-stored-in-a-vault).`,
+																					},
+																					"cache_name": schema.StringAttribute{
+																						Optional: true,
+																						MarkdownDescription: `The name of the AWS Elasticache cluster.` + "\n" +
+																							`This field is [referenceable](https://developer.konghq.com/gateway/entities/vault/#how-do-i-reference-secrets-stored-in-a-vault).`,
+																					},
+																					"is_serverless": schema.BoolAttribute{
+																						Computed:    true,
+																						Optional:    true,
+																						Default:     booldefault.StaticBool(true),
+																						Description: `This flag specifies whether the cluster is serverless. Default: true`,
+																					},
+																					"region": schema.StringAttribute{
+																						Optional: true,
+																						MarkdownDescription: `The region of the AWS ElastiCache cluster.` + "\n" +
+																							`This field is [referenceable](https://developer.konghq.com/gateway/entities/vault/#how-do-i-reference-secrets-stored-in-a-vault).`,
+																					},
+																					"role_session_name": schema.StringAttribute{
+																						Optional: true,
+																						MarkdownDescription: `The session name for the temporary credentials when assuming the IAM role.` + "\n" +
+																							`This field is [referenceable](https://developer.konghq.com/gateway/entities/vault/#how-do-i-reference-secrets-stored-in-a-vault).`,
+																					},
+																					"secret_access_key": schema.StringAttribute{
+																						Optional: true,
+																						MarkdownDescription: `AWS Secret Access Key.` + "\n" +
+																							`This field is [referenceable](https://developer.konghq.com/gateway/entities/vault/#how-do-i-reference-secrets-stored-in-a-vault).`,
+																					},
+																				},
+																				Description: `AWS specific configs for connecting to a Cloud Provider's redis instance.`,
+																				Validators: []validator.Object{
+																					objectvalidator.ConflictsWith(path.Expressions{
+																						path.MatchRelative().AtParent().AtName("azure"),
+																						path.MatchRelative().AtParent().AtName("gcp"),
+																					}...),
+																				},
+																			},
+																			"azure": schema.SingleNestedAttribute{
+																				Optional: true,
+																				Attributes: map[string]schema.Attribute{
+																					"client_id": schema.StringAttribute{
+																						Optional: true,
+																						MarkdownDescription: `Azure Client ID.` + "\n" +
+																							`This field is [referenceable](https://developer.konghq.com/gateway/entities/vault/#how-do-i-reference-secrets-stored-in-a-vault).`,
+																					},
+																					"client_secret": schema.StringAttribute{
+																						Optional: true,
+																						MarkdownDescription: `Azure Client Secret.` + "\n" +
+																							`This field is [referenceable](https://developer.konghq.com/gateway/entities/vault/#how-do-i-reference-secrets-stored-in-a-vault).`,
+																					},
+																					"tenant_id": schema.StringAttribute{
+																						Optional: true,
+																						MarkdownDescription: `Azure Tenant ID.` + "\n" +
+																							`This field is [referenceable](https://developer.konghq.com/gateway/entities/vault/#how-do-i-reference-secrets-stored-in-a-vault).`,
+																					},
+																				},
+																				Description: `Azure specific configs for connecting to a Cloud Provider's redis instance.`,
+																				Validators: []validator.Object{
+																					objectvalidator.ConflictsWith(path.Expressions{
+																						path.MatchRelative().AtParent().AtName("aws"),
+																						path.MatchRelative().AtParent().AtName("gcp"),
+																					}...),
+																				},
+																			},
+																			"gcp": schema.SingleNestedAttribute{
+																				Optional: true,
+																				Attributes: map[string]schema.Attribute{
+																					"service_account_json": schema.StringAttribute{
+																						Optional: true,
+																						MarkdownDescription: `GCP Service Account JSON.` + "\n" +
+																							`This field is [referenceable](https://developer.konghq.com/gateway/entities/vault/#how-do-i-reference-secrets-stored-in-a-vault).`,
+																					},
+																				},
+																				Description: `GCP specific configs for connecting to a Cloud Provider's redis instance.`,
+																				Validators: []validator.Object{
+																					objectvalidator.ConflictsWith(path.Expressions{
+																						path.MatchRelative().AtParent().AtName("aws"),
+																						path.MatchRelative().AtParent().AtName("azure"),
+																					}...),
+																				},
+																			},
+																		},
+																		Description: `Auth related config for connecting to a Cloud Provider's Redis instance.`,
+																	},
+																	"cluster": schema.SingleNestedAttribute{
+																		Optional: true,
+																		Attributes: map[string]schema.Attribute{
+																			"max_redirections": schema.Int64Attribute{
+																				Computed:    true,
+																				Optional:    true,
+																				Default:     int64default.StaticInt64(5),
+																				Description: `Maximum retry attempts for redirection. Default: 5`,
+																				Validators: []validator.Int64{
+																					int64validator.Between(0, 2147483646),
+																				},
+																			},
+																			"nodes": schema.ListNestedAttribute{
+																				Optional: true,
+																				NestedObject: schema.NestedAttributeObject{
+																					Validators: []validator.Object{
+																						speakeasy_objectvalidators.NotNull(),
+																					},
+																					Attributes: map[string]schema.Attribute{
+																						"ip": schema.StringAttribute{
+																							Computed:    true,
+																							Optional:    true,
+																							Default:     stringdefault.StaticString(`127.0.0.1`),
+																							Description: `A string representing a host name, such as example.com. Default: "127.0.0.1"`,
+																						},
+																						"port": schema.Int64Attribute{
+																							Computed:    true,
+																							Optional:    true,
+																							Default:     int64default.StaticInt64(6379),
+																							Description: `An integer representing a port number between 0 and 65535, inclusive. Default: 6379`,
+																							Validators: []validator.Int64{
+																								int64validator.Between(0, 65535),
+																							},
+																						},
+																					},
+																				},
+																				Description: `Cluster addresses to use for Redis connections when the ` + "`" + `redis` + "`" + ` strategy is defined. Defining this field implies using a Redis Cluster. The minimum length of the array is 1 element.`,
+																				Validators: []validator.List{
+																					listvalidator.SizeAtLeast(1),
+																				},
+																			},
+																		},
+																		Description: `Cluster configuration for the Redis connection.`,
+																	},
+																	"connect_timeout": schema.Int64Attribute{
+																		Computed:    true,
+																		Optional:    true,
+																		Default:     int64default.StaticInt64(2000),
+																		Description: `An integer representing a timeout in milliseconds. Must be between 0 and 2^31-2. Default: 2000`,
+																		Validators: []validator.Int64{
+																			int64validator.Between(0, 2147483646),
+																		},
+																	},
+																	"connection_is_proxied": schema.BoolAttribute{
+																		Computed:    true,
+																		Optional:    true,
+																		Default:     booldefault.StaticBool(false),
+																		Description: `If the connection to Redis is proxied (e.g. Envoy), set it ` + "`" + `true` + "`" + `. Set the ` + "`" + `host` + "`" + ` and ` + "`" + `port` + "`" + ` to point to the proxy address. Default: false`,
+																	},
+																	"database": schema.Int64Attribute{
+																		Computed:    true,
+																		Optional:    true,
+																		Default:     int64default.StaticInt64(0),
+																		Description: `Database to use for the Redis connection when using the ` + "`" + `redis` + "`" + ` strategy. Default: 0`,
+																		Validators: []validator.Int64{
+																			int64validator.Between(0, 2147483646),
+																		},
+																	},
+																	"host": schema.StringAttribute{
+																		Computed: true,
+																		Optional: true,
+																		Default:  stringdefault.StaticString(`127.0.0.1`),
+																		MarkdownDescription: `A string representing a host name, such as example.com.` + "\n" +
+																			`This field is [referenceable](https://developer.konghq.com/gateway/entities/vault/#how-do-i-reference-secrets-stored-in-a-vault).` + "\n" +
+																			`Default: "127.0.0.1"`,
+																	},
+																	"keepalive": schema.SingleNestedAttribute{
+																		Optional: true,
+																		Attributes: map[string]schema.Attribute{
+																			"backlog": schema.Int64Attribute{
+																				Optional:    true,
+																				Description: `Limits the total number of opened connections for a pool. If the connection pool is full, connection queues above the limit go into the backlog queue. If the backlog queue is full, subsequent connect operations fail and return ` + "`" + `nil` + "`" + `. Queued operations (subject to set timeouts) resume once the number of connections in the pool is less than ` + "`" + `pool_size` + "`" + `. If latency is high or throughput is low, try increasing this value. Empirically, this value is larger than ` + "`" + `pool_size` + "`" + `.`,
+																				Validators: []validator.Int64{
+																					int64validator.Between(0, 2147483646),
+																				},
+																			},
+																			"pool_size": schema.Int64Attribute{
+																				Computed:    true,
+																				Optional:    true,
+																				Default:     int64default.StaticInt64(256),
+																				Description: `The size limit for every cosocket connection pool associated with every remote server, per worker process. If neither ` + "`" + `pool_size` + "`" + ` nor ` + "`" + `backlog` + "`" + ` is specified, no pool is created. If ` + "`" + `pool_size` + "`" + ` isn't specified but ` + "`" + `backlog` + "`" + ` is specified, then the pool uses the default value. Try to increase (e.g. 512) this value if latency is high or throughput is low. Default: 256`,
+																				Validators: []validator.Int64{
+																					int64validator.Between(1, 2147483646),
+																				},
+																			},
+																		},
+																		Description: `Keepalive configuration for the Redis connection.`,
+																	},
+																	"password": schema.StringAttribute{
+																		Optional: true,
+																		MarkdownDescription: `Password to use for Redis connections. If undefined, no AUTH commands are sent to Redis.` + "\n" +
+																			`This field is [referenceable](https://developer.konghq.com/gateway/entities/vault/#how-do-i-reference-secrets-stored-in-a-vault).`,
+																	},
+																	"port": schema.StringAttribute{
+																		Computed: true,
+																		Optional: true,
+																		Default:  stringdefault.StaticString(`6379`),
+																		MarkdownDescription: `An integer representing a port number between 0 and 65535, inclusive.` + "\n" +
+																			`This field is [referenceable](https://developer.konghq.com/gateway/entities/vault/#how-do-i-reference-secrets-stored-in-a-vault).` + "\n" +
+																			`Default: "6379"`,
+																	},
+																	"read_timeout": schema.Int64Attribute{
+																		Computed:    true,
+																		Optional:    true,
+																		Default:     int64default.StaticInt64(2000),
+																		Description: `An integer representing a timeout in milliseconds. Must be between 0 and 2^31-2. Default: 2000`,
+																		Validators: []validator.Int64{
+																			int64validator.Between(0, 2147483646),
+																		},
+																	},
+																	"send_timeout": schema.Int64Attribute{
+																		Computed:    true,
+																		Optional:    true,
+																		Default:     int64default.StaticInt64(2000),
+																		Description: `An integer representing a timeout in milliseconds. Must be between 0 and 2^31-2. Default: 2000`,
+																		Validators: []validator.Int64{
+																			int64validator.Between(0, 2147483646),
+																		},
+																	},
+																	"sentinel": schema.SingleNestedAttribute{
+																		Optional: true,
+																		Attributes: map[string]schema.Attribute{
+																			"master": schema.StringAttribute{
+																				Optional:    true,
+																				Description: `Sentinel master to use for Redis connections. Defining this value implies using Redis Sentinel.`,
+																			},
+																			"nodes": schema.ListNestedAttribute{
+																				Optional: true,
+																				NestedObject: schema.NestedAttributeObject{
+																					Validators: []validator.Object{
+																						speakeasy_objectvalidators.NotNull(),
+																					},
+																					Attributes: map[string]schema.Attribute{
+																						"host": schema.StringAttribute{
+																							Computed:    true,
+																							Optional:    true,
+																							Default:     stringdefault.StaticString(`127.0.0.1`),
+																							Description: `A string representing a host name, such as example.com. Default: "127.0.0.1"`,
+																						},
+																						"port": schema.Int64Attribute{
+																							Computed:    true,
+																							Optional:    true,
+																							Default:     int64default.StaticInt64(6379),
+																							Description: `An integer representing a port number between 0 and 65535, inclusive. Default: 6379`,
+																							Validators: []validator.Int64{
+																								int64validator.Between(0, 65535),
+																							},
+																						},
+																					},
+																				},
+																				Description: `Sentinel node addresses to use for Redis connections when the ` + "`" + `redis` + "`" + ` strategy is defined. Defining this field implies using a Redis Sentinel. The minimum length of the array is 1 element.`,
+																				Validators: []validator.List{
+																					listvalidator.SizeAtLeast(1),
+																				},
+																			},
+																			"password": schema.StringAttribute{
+																				Optional: true,
+																				MarkdownDescription: `Sentinel password to authenticate with a Redis Sentinel instance. If undefined, no AUTH commands are sent to Redis Sentinels.` + "\n" +
+																					`This field is [referenceable](https://developer.konghq.com/gateway/entities/vault/#how-do-i-reference-secrets-stored-in-a-vault).`,
+																			},
+																			"role": schema.StringAttribute{
+																				Computed:    true,
+																				Optional:    true,
+																				Description: `Sentinel role to use for Redis connections when the ` + "`" + `redis` + "`" + ` strategy is defined. Defining this value implies using Redis Sentinel. possible known values include one of ["any", "master", "slave"]`,
+																			},
+																			"username": schema.StringAttribute{
+																				Optional: true,
+																				MarkdownDescription: `Sentinel username to authenticate with a Redis Sentinel instance. If undefined, ACL authentication won't be performed. This requires Redis v6.2.0+.` + "\n" +
+																					`This field is [referenceable](https://developer.konghq.com/gateway/entities/vault/#how-do-i-reference-secrets-stored-in-a-vault).`,
+																			},
+																		},
+																		Description: `Configuration for Redis Sentinel.`,
+																	},
+																	"server_name": schema.StringAttribute{
+																		Optional: true,
+																		MarkdownDescription: `A string representing an SNI (server name indication) value for TLS.` + "\n" +
+																			`This field is [referenceable](https://developer.konghq.com/gateway/entities/vault/#how-do-i-reference-secrets-stored-in-a-vault).`,
+																	},
+																	"ssl": schema.BoolAttribute{
+																		Computed:    true,
+																		Optional:    true,
+																		Default:     booldefault.StaticBool(true),
+																		Description: `If set to true, uses SSL to connect to Redis. Default: true`,
+																	},
+																	"ssl_verify": schema.BoolAttribute{
+																		Computed:    true,
+																		Optional:    true,
+																		Default:     booldefault.StaticBool(true),
+																		Description: `If set to true, verifies the validity of the server SSL certificate. If setting this parameter, also configure ` + "`" + `lua_ssl_trusted_certificate` + "`" + ` in ` + "`" + `kong.conf` + "`" + ` to specify the CA (or server) certificate used by your Redis server. You may also need to configure ` + "`" + `lua_ssl_verify_depth` + "`" + ` accordingly. Default: true`,
+																	},
+																	"username": schema.StringAttribute{
+																		Optional: true,
+																		MarkdownDescription: `Username to use for Redis connections. If undefined, ACL authentication won't be performed. This requires Redis v6.0.0+. To be compatible with Redis v5.x.y, you can set it to ` + "`" + `default` + "`" + `.` + "\n" +
+																			`This field is [referenceable](https://developer.konghq.com/gateway/entities/vault/#how-do-i-reference-secrets-stored-in-a-vault).`,
+																	},
+																},
+																MarkdownDescription: `Stores session affinity state in Redis, so that all data plane nodes share it.` + "\n" +
+																	`Set the inline connection details or reference a Datastore with purpose ` + "`" + `session-affinity` + "`" + `.` + "\n" +
+																	`The Datastore overrides the inline details and must have type ` + "`" + `redis-ee` + "`" + `.`,
+																Validators: []validator.Object{
+																	objectvalidator.ConflictsWith(path.Expressions{
+																		path.MatchRelative().AtParent().AtName("local"),
+																	}...),
+																},
+															},
+														},
+														Description: `Where session affinity state is stored.`,
+													},
+													"ttl": schema.Int64Attribute{
+														Computed:    true,
+														Optional:    true,
+														Default:     int64default.StaticInt64(21600),
+														Description: `The time in seconds that a conversation's preferred target is kept. Default: 21600`,
+														Validators: []validator.Int64{
+															int64validator.Between(1, 2147483646),
+														},
+													},
+												},
+												MarkdownDescription: `Sends later requests in a conversation to the target that served the earlier turn, if that` + "\n" +
+													`target can still take the request. This improves reuse of the provider's prompt cache.` + "\n" +
+													`Requests are matched by conversation content and provider response IDs, not by a session` + "\n" +
+													`header. Requests with the same conversation content can go to the same target. If the` + "\n" +
+													`preferred target is not available, the balancer algorithm picks the target.`,
+											},
 											"slots": schema.Int64Attribute{
 												Computed:    true,
 												Optional:    true,
@@ -398,6 +758,366 @@ func (r *AIGatewayModelResource) Schema(ctx context.Context, req resource.Schema
 													int64validator.Between(0, 32767),
 												},
 											},
+											"session_affinity": schema.SingleNestedAttribute{
+												Optional: true,
+												Attributes: map[string]schema.Attribute{
+													"enabled": schema.BoolAttribute{
+														Computed:    true,
+														Optional:    true,
+														Default:     booldefault.StaticBool(true),
+														Description: `Whether session affinity is enabled. Default: true`,
+													},
+													"storage": schema.SingleNestedAttribute{
+														Computed: true,
+														Optional: true,
+														Attributes: map[string]schema.Attribute{
+															"local": schema.SingleNestedAttribute{
+																Optional: true,
+																MarkdownDescription: `Stores session affinity state in the memory of each data plane node. A request that` + "\n" +
+																	`reaches a different node does not find the earlier target, so the balancer algorithm` + "\n" +
+																	`picks the target.`,
+																Validators: []validator.Object{
+																	objectvalidator.ConflictsWith(path.Expressions{
+																		path.MatchRelative().AtParent().AtName("redis"),
+																	}...),
+																},
+															},
+															"redis": schema.SingleNestedAttribute{
+																Optional: true,
+																Attributes: map[string]schema.Attribute{
+																	"cloud_authentication": schema.SingleNestedAttribute{
+																		Computed: true,
+																		Optional: true,
+																		Attributes: map[string]schema.Attribute{
+																			"aws": schema.SingleNestedAttribute{
+																				Optional: true,
+																				Attributes: map[string]schema.Attribute{
+																					"access_key_id": schema.StringAttribute{
+																						Optional: true,
+																						MarkdownDescription: `AWS Access Key ID to be used for authentication.` + "\n" +
+																							`This field is [referenceable](https://developer.konghq.com/gateway/entities/vault/#how-do-i-reference-secrets-stored-in-a-vault).`,
+																					},
+																					"assume_role_arn": schema.StringAttribute{
+																						Optional: true,
+																						MarkdownDescription: `The ARN of the IAM role to assume for generating ElastiCache IAM authentication tokens.` + "\n" +
+																							`This field is [referenceable](https://developer.konghq.com/gateway/entities/vault/#how-do-i-reference-secrets-stored-in-a-vault).`,
+																					},
+																					"cache_name": schema.StringAttribute{
+																						Optional: true,
+																						MarkdownDescription: `The name of the AWS Elasticache cluster.` + "\n" +
+																							`This field is [referenceable](https://developer.konghq.com/gateway/entities/vault/#how-do-i-reference-secrets-stored-in-a-vault).`,
+																					},
+																					"is_serverless": schema.BoolAttribute{
+																						Computed:    true,
+																						Optional:    true,
+																						Default:     booldefault.StaticBool(true),
+																						Description: `This flag specifies whether the cluster is serverless. Default: true`,
+																					},
+																					"region": schema.StringAttribute{
+																						Optional: true,
+																						MarkdownDescription: `The region of the AWS ElastiCache cluster.` + "\n" +
+																							`This field is [referenceable](https://developer.konghq.com/gateway/entities/vault/#how-do-i-reference-secrets-stored-in-a-vault).`,
+																					},
+																					"role_session_name": schema.StringAttribute{
+																						Optional: true,
+																						MarkdownDescription: `The session name for the temporary credentials when assuming the IAM role.` + "\n" +
+																							`This field is [referenceable](https://developer.konghq.com/gateway/entities/vault/#how-do-i-reference-secrets-stored-in-a-vault).`,
+																					},
+																					"secret_access_key": schema.StringAttribute{
+																						Optional: true,
+																						MarkdownDescription: `AWS Secret Access Key.` + "\n" +
+																							`This field is [referenceable](https://developer.konghq.com/gateway/entities/vault/#how-do-i-reference-secrets-stored-in-a-vault).`,
+																					},
+																				},
+																				Description: `AWS specific configs for connecting to a Cloud Provider's redis instance.`,
+																				Validators: []validator.Object{
+																					objectvalidator.ConflictsWith(path.Expressions{
+																						path.MatchRelative().AtParent().AtName("azure"),
+																						path.MatchRelative().AtParent().AtName("gcp"),
+																					}...),
+																				},
+																			},
+																			"azure": schema.SingleNestedAttribute{
+																				Optional: true,
+																				Attributes: map[string]schema.Attribute{
+																					"client_id": schema.StringAttribute{
+																						Optional: true,
+																						MarkdownDescription: `Azure Client ID.` + "\n" +
+																							`This field is [referenceable](https://developer.konghq.com/gateway/entities/vault/#how-do-i-reference-secrets-stored-in-a-vault).`,
+																					},
+																					"client_secret": schema.StringAttribute{
+																						Optional: true,
+																						MarkdownDescription: `Azure Client Secret.` + "\n" +
+																							`This field is [referenceable](https://developer.konghq.com/gateway/entities/vault/#how-do-i-reference-secrets-stored-in-a-vault).`,
+																					},
+																					"tenant_id": schema.StringAttribute{
+																						Optional: true,
+																						MarkdownDescription: `Azure Tenant ID.` + "\n" +
+																							`This field is [referenceable](https://developer.konghq.com/gateway/entities/vault/#how-do-i-reference-secrets-stored-in-a-vault).`,
+																					},
+																				},
+																				Description: `Azure specific configs for connecting to a Cloud Provider's redis instance.`,
+																				Validators: []validator.Object{
+																					objectvalidator.ConflictsWith(path.Expressions{
+																						path.MatchRelative().AtParent().AtName("aws"),
+																						path.MatchRelative().AtParent().AtName("gcp"),
+																					}...),
+																				},
+																			},
+																			"gcp": schema.SingleNestedAttribute{
+																				Optional: true,
+																				Attributes: map[string]schema.Attribute{
+																					"service_account_json": schema.StringAttribute{
+																						Optional: true,
+																						MarkdownDescription: `GCP Service Account JSON.` + "\n" +
+																							`This field is [referenceable](https://developer.konghq.com/gateway/entities/vault/#how-do-i-reference-secrets-stored-in-a-vault).`,
+																					},
+																				},
+																				Description: `GCP specific configs for connecting to a Cloud Provider's redis instance.`,
+																				Validators: []validator.Object{
+																					objectvalidator.ConflictsWith(path.Expressions{
+																						path.MatchRelative().AtParent().AtName("aws"),
+																						path.MatchRelative().AtParent().AtName("azure"),
+																					}...),
+																				},
+																			},
+																		},
+																		Description: `Auth related config for connecting to a Cloud Provider's Redis instance.`,
+																	},
+																	"cluster": schema.SingleNestedAttribute{
+																		Optional: true,
+																		Attributes: map[string]schema.Attribute{
+																			"max_redirections": schema.Int64Attribute{
+																				Computed:    true,
+																				Optional:    true,
+																				Default:     int64default.StaticInt64(5),
+																				Description: `Maximum retry attempts for redirection. Default: 5`,
+																				Validators: []validator.Int64{
+																					int64validator.Between(0, 2147483646),
+																				},
+																			},
+																			"nodes": schema.ListNestedAttribute{
+																				Optional: true,
+																				NestedObject: schema.NestedAttributeObject{
+																					Validators: []validator.Object{
+																						speakeasy_objectvalidators.NotNull(),
+																					},
+																					Attributes: map[string]schema.Attribute{
+																						"ip": schema.StringAttribute{
+																							Computed:    true,
+																							Optional:    true,
+																							Default:     stringdefault.StaticString(`127.0.0.1`),
+																							Description: `A string representing a host name, such as example.com. Default: "127.0.0.1"`,
+																						},
+																						"port": schema.Int64Attribute{
+																							Computed:    true,
+																							Optional:    true,
+																							Default:     int64default.StaticInt64(6379),
+																							Description: `An integer representing a port number between 0 and 65535, inclusive. Default: 6379`,
+																							Validators: []validator.Int64{
+																								int64validator.Between(0, 65535),
+																							},
+																						},
+																					},
+																				},
+																				Description: `Cluster addresses to use for Redis connections when the ` + "`" + `redis` + "`" + ` strategy is defined. Defining this field implies using a Redis Cluster. The minimum length of the array is 1 element.`,
+																				Validators: []validator.List{
+																					listvalidator.SizeAtLeast(1),
+																				},
+																			},
+																		},
+																		Description: `Cluster configuration for the Redis connection.`,
+																	},
+																	"connect_timeout": schema.Int64Attribute{
+																		Computed:    true,
+																		Optional:    true,
+																		Default:     int64default.StaticInt64(2000),
+																		Description: `An integer representing a timeout in milliseconds. Must be between 0 and 2^31-2. Default: 2000`,
+																		Validators: []validator.Int64{
+																			int64validator.Between(0, 2147483646),
+																		},
+																	},
+																	"connection_is_proxied": schema.BoolAttribute{
+																		Computed:    true,
+																		Optional:    true,
+																		Default:     booldefault.StaticBool(false),
+																		Description: `If the connection to Redis is proxied (e.g. Envoy), set it ` + "`" + `true` + "`" + `. Set the ` + "`" + `host` + "`" + ` and ` + "`" + `port` + "`" + ` to point to the proxy address. Default: false`,
+																	},
+																	"database": schema.Int64Attribute{
+																		Computed:    true,
+																		Optional:    true,
+																		Default:     int64default.StaticInt64(0),
+																		Description: `Database to use for the Redis connection when using the ` + "`" + `redis` + "`" + ` strategy. Default: 0`,
+																		Validators: []validator.Int64{
+																			int64validator.Between(0, 2147483646),
+																		},
+																	},
+																	"host": schema.StringAttribute{
+																		Computed: true,
+																		Optional: true,
+																		Default:  stringdefault.StaticString(`127.0.0.1`),
+																		MarkdownDescription: `A string representing a host name, such as example.com.` + "\n" +
+																			`This field is [referenceable](https://developer.konghq.com/gateway/entities/vault/#how-do-i-reference-secrets-stored-in-a-vault).` + "\n" +
+																			`Default: "127.0.0.1"`,
+																	},
+																	"keepalive": schema.SingleNestedAttribute{
+																		Optional: true,
+																		Attributes: map[string]schema.Attribute{
+																			"backlog": schema.Int64Attribute{
+																				Optional:    true,
+																				Description: `Limits the total number of opened connections for a pool. If the connection pool is full, connection queues above the limit go into the backlog queue. If the backlog queue is full, subsequent connect operations fail and return ` + "`" + `nil` + "`" + `. Queued operations (subject to set timeouts) resume once the number of connections in the pool is less than ` + "`" + `pool_size` + "`" + `. If latency is high or throughput is low, try increasing this value. Empirically, this value is larger than ` + "`" + `pool_size` + "`" + `.`,
+																				Validators: []validator.Int64{
+																					int64validator.Between(0, 2147483646),
+																				},
+																			},
+																			"pool_size": schema.Int64Attribute{
+																				Computed:    true,
+																				Optional:    true,
+																				Default:     int64default.StaticInt64(256),
+																				Description: `The size limit for every cosocket connection pool associated with every remote server, per worker process. If neither ` + "`" + `pool_size` + "`" + ` nor ` + "`" + `backlog` + "`" + ` is specified, no pool is created. If ` + "`" + `pool_size` + "`" + ` isn't specified but ` + "`" + `backlog` + "`" + ` is specified, then the pool uses the default value. Try to increase (e.g. 512) this value if latency is high or throughput is low. Default: 256`,
+																				Validators: []validator.Int64{
+																					int64validator.Between(1, 2147483646),
+																				},
+																			},
+																		},
+																		Description: `Keepalive configuration for the Redis connection.`,
+																	},
+																	"password": schema.StringAttribute{
+																		Optional: true,
+																		MarkdownDescription: `Password to use for Redis connections. If undefined, no AUTH commands are sent to Redis.` + "\n" +
+																			`This field is [referenceable](https://developer.konghq.com/gateway/entities/vault/#how-do-i-reference-secrets-stored-in-a-vault).`,
+																	},
+																	"port": schema.StringAttribute{
+																		Computed: true,
+																		Optional: true,
+																		Default:  stringdefault.StaticString(`6379`),
+																		MarkdownDescription: `An integer representing a port number between 0 and 65535, inclusive.` + "\n" +
+																			`This field is [referenceable](https://developer.konghq.com/gateway/entities/vault/#how-do-i-reference-secrets-stored-in-a-vault).` + "\n" +
+																			`Default: "6379"`,
+																	},
+																	"read_timeout": schema.Int64Attribute{
+																		Computed:    true,
+																		Optional:    true,
+																		Default:     int64default.StaticInt64(2000),
+																		Description: `An integer representing a timeout in milliseconds. Must be between 0 and 2^31-2. Default: 2000`,
+																		Validators: []validator.Int64{
+																			int64validator.Between(0, 2147483646),
+																		},
+																	},
+																	"send_timeout": schema.Int64Attribute{
+																		Computed:    true,
+																		Optional:    true,
+																		Default:     int64default.StaticInt64(2000),
+																		Description: `An integer representing a timeout in milliseconds. Must be between 0 and 2^31-2. Default: 2000`,
+																		Validators: []validator.Int64{
+																			int64validator.Between(0, 2147483646),
+																		},
+																	},
+																	"sentinel": schema.SingleNestedAttribute{
+																		Optional: true,
+																		Attributes: map[string]schema.Attribute{
+																			"master": schema.StringAttribute{
+																				Optional:    true,
+																				Description: `Sentinel master to use for Redis connections. Defining this value implies using Redis Sentinel.`,
+																			},
+																			"nodes": schema.ListNestedAttribute{
+																				Optional: true,
+																				NestedObject: schema.NestedAttributeObject{
+																					Validators: []validator.Object{
+																						speakeasy_objectvalidators.NotNull(),
+																					},
+																					Attributes: map[string]schema.Attribute{
+																						"host": schema.StringAttribute{
+																							Computed:    true,
+																							Optional:    true,
+																							Default:     stringdefault.StaticString(`127.0.0.1`),
+																							Description: `A string representing a host name, such as example.com. Default: "127.0.0.1"`,
+																						},
+																						"port": schema.Int64Attribute{
+																							Computed:    true,
+																							Optional:    true,
+																							Default:     int64default.StaticInt64(6379),
+																							Description: `An integer representing a port number between 0 and 65535, inclusive. Default: 6379`,
+																							Validators: []validator.Int64{
+																								int64validator.Between(0, 65535),
+																							},
+																						},
+																					},
+																				},
+																				Description: `Sentinel node addresses to use for Redis connections when the ` + "`" + `redis` + "`" + ` strategy is defined. Defining this field implies using a Redis Sentinel. The minimum length of the array is 1 element.`,
+																				Validators: []validator.List{
+																					listvalidator.SizeAtLeast(1),
+																				},
+																			},
+																			"password": schema.StringAttribute{
+																				Optional: true,
+																				MarkdownDescription: `Sentinel password to authenticate with a Redis Sentinel instance. If undefined, no AUTH commands are sent to Redis Sentinels.` + "\n" +
+																					`This field is [referenceable](https://developer.konghq.com/gateway/entities/vault/#how-do-i-reference-secrets-stored-in-a-vault).`,
+																			},
+																			"role": schema.StringAttribute{
+																				Computed:    true,
+																				Optional:    true,
+																				Description: `Sentinel role to use for Redis connections when the ` + "`" + `redis` + "`" + ` strategy is defined. Defining this value implies using Redis Sentinel. possible known values include one of ["any", "master", "slave"]`,
+																			},
+																			"username": schema.StringAttribute{
+																				Optional: true,
+																				MarkdownDescription: `Sentinel username to authenticate with a Redis Sentinel instance. If undefined, ACL authentication won't be performed. This requires Redis v6.2.0+.` + "\n" +
+																					`This field is [referenceable](https://developer.konghq.com/gateway/entities/vault/#how-do-i-reference-secrets-stored-in-a-vault).`,
+																			},
+																		},
+																		Description: `Configuration for Redis Sentinel.`,
+																	},
+																	"server_name": schema.StringAttribute{
+																		Optional: true,
+																		MarkdownDescription: `A string representing an SNI (server name indication) value for TLS.` + "\n" +
+																			`This field is [referenceable](https://developer.konghq.com/gateway/entities/vault/#how-do-i-reference-secrets-stored-in-a-vault).`,
+																	},
+																	"ssl": schema.BoolAttribute{
+																		Computed:    true,
+																		Optional:    true,
+																		Default:     booldefault.StaticBool(true),
+																		Description: `If set to true, uses SSL to connect to Redis. Default: true`,
+																	},
+																	"ssl_verify": schema.BoolAttribute{
+																		Computed:    true,
+																		Optional:    true,
+																		Default:     booldefault.StaticBool(true),
+																		Description: `If set to true, verifies the validity of the server SSL certificate. If setting this parameter, also configure ` + "`" + `lua_ssl_trusted_certificate` + "`" + ` in ` + "`" + `kong.conf` + "`" + ` to specify the CA (or server) certificate used by your Redis server. You may also need to configure ` + "`" + `lua_ssl_verify_depth` + "`" + ` accordingly. Default: true`,
+																	},
+																	"username": schema.StringAttribute{
+																		Optional: true,
+																		MarkdownDescription: `Username to use for Redis connections. If undefined, ACL authentication won't be performed. This requires Redis v6.0.0+. To be compatible with Redis v5.x.y, you can set it to ` + "`" + `default` + "`" + `.` + "\n" +
+																			`This field is [referenceable](https://developer.konghq.com/gateway/entities/vault/#how-do-i-reference-secrets-stored-in-a-vault).`,
+																	},
+																},
+																MarkdownDescription: `Stores session affinity state in Redis, so that all data plane nodes share it.` + "\n" +
+																	`Set the inline connection details or reference a Datastore with purpose ` + "`" + `session-affinity` + "`" + `.` + "\n" +
+																	`The Datastore overrides the inline details and must have type ` + "`" + `redis-ee` + "`" + `.`,
+																Validators: []validator.Object{
+																	objectvalidator.ConflictsWith(path.Expressions{
+																		path.MatchRelative().AtParent().AtName("local"),
+																	}...),
+																},
+															},
+														},
+														Description: `Where session affinity state is stored.`,
+													},
+													"ttl": schema.Int64Attribute{
+														Computed:    true,
+														Optional:    true,
+														Default:     int64default.StaticInt64(21600),
+														Description: `The time in seconds that a conversation's preferred target is kept. Default: 21600`,
+														Validators: []validator.Int64{
+															int64validator.Between(1, 2147483646),
+														},
+													},
+												},
+												MarkdownDescription: `Sends later requests in a conversation to the target that served the earlier turn, if that` + "\n" +
+													`target can still take the request. This improves reuse of the provider's prompt cache.` + "\n" +
+													`Requests are matched by conversation content and provider response IDs, not by a session` + "\n" +
+													`header. Requests with the same conversation content can go to the same target. If the` + "\n" +
+													`preferred target is not available, the balancer algorithm picks the target.`,
+											},
 											"slots": schema.Int64Attribute{
 												Computed:    true,
 												Optional:    true,
@@ -485,6 +1205,366 @@ func (r *AIGatewayModelResource) Schema(ctx context.Context, req resource.Schema
 												Validators: []validator.Int64{
 													int64validator.Between(0, 32767),
 												},
+											},
+											"session_affinity": schema.SingleNestedAttribute{
+												Optional: true,
+												Attributes: map[string]schema.Attribute{
+													"enabled": schema.BoolAttribute{
+														Computed:    true,
+														Optional:    true,
+														Default:     booldefault.StaticBool(true),
+														Description: `Whether session affinity is enabled. Default: true`,
+													},
+													"storage": schema.SingleNestedAttribute{
+														Computed: true,
+														Optional: true,
+														Attributes: map[string]schema.Attribute{
+															"local": schema.SingleNestedAttribute{
+																Optional: true,
+																MarkdownDescription: `Stores session affinity state in the memory of each data plane node. A request that` + "\n" +
+																	`reaches a different node does not find the earlier target, so the balancer algorithm` + "\n" +
+																	`picks the target.`,
+																Validators: []validator.Object{
+																	objectvalidator.ConflictsWith(path.Expressions{
+																		path.MatchRelative().AtParent().AtName("redis"),
+																	}...),
+																},
+															},
+															"redis": schema.SingleNestedAttribute{
+																Optional: true,
+																Attributes: map[string]schema.Attribute{
+																	"cloud_authentication": schema.SingleNestedAttribute{
+																		Computed: true,
+																		Optional: true,
+																		Attributes: map[string]schema.Attribute{
+																			"aws": schema.SingleNestedAttribute{
+																				Optional: true,
+																				Attributes: map[string]schema.Attribute{
+																					"access_key_id": schema.StringAttribute{
+																						Optional: true,
+																						MarkdownDescription: `AWS Access Key ID to be used for authentication.` + "\n" +
+																							`This field is [referenceable](https://developer.konghq.com/gateway/entities/vault/#how-do-i-reference-secrets-stored-in-a-vault).`,
+																					},
+																					"assume_role_arn": schema.StringAttribute{
+																						Optional: true,
+																						MarkdownDescription: `The ARN of the IAM role to assume for generating ElastiCache IAM authentication tokens.` + "\n" +
+																							`This field is [referenceable](https://developer.konghq.com/gateway/entities/vault/#how-do-i-reference-secrets-stored-in-a-vault).`,
+																					},
+																					"cache_name": schema.StringAttribute{
+																						Optional: true,
+																						MarkdownDescription: `The name of the AWS Elasticache cluster.` + "\n" +
+																							`This field is [referenceable](https://developer.konghq.com/gateway/entities/vault/#how-do-i-reference-secrets-stored-in-a-vault).`,
+																					},
+																					"is_serverless": schema.BoolAttribute{
+																						Computed:    true,
+																						Optional:    true,
+																						Default:     booldefault.StaticBool(true),
+																						Description: `This flag specifies whether the cluster is serverless. Default: true`,
+																					},
+																					"region": schema.StringAttribute{
+																						Optional: true,
+																						MarkdownDescription: `The region of the AWS ElastiCache cluster.` + "\n" +
+																							`This field is [referenceable](https://developer.konghq.com/gateway/entities/vault/#how-do-i-reference-secrets-stored-in-a-vault).`,
+																					},
+																					"role_session_name": schema.StringAttribute{
+																						Optional: true,
+																						MarkdownDescription: `The session name for the temporary credentials when assuming the IAM role.` + "\n" +
+																							`This field is [referenceable](https://developer.konghq.com/gateway/entities/vault/#how-do-i-reference-secrets-stored-in-a-vault).`,
+																					},
+																					"secret_access_key": schema.StringAttribute{
+																						Optional: true,
+																						MarkdownDescription: `AWS Secret Access Key.` + "\n" +
+																							`This field is [referenceable](https://developer.konghq.com/gateway/entities/vault/#how-do-i-reference-secrets-stored-in-a-vault).`,
+																					},
+																				},
+																				Description: `AWS specific configs for connecting to a Cloud Provider's redis instance.`,
+																				Validators: []validator.Object{
+																					objectvalidator.ConflictsWith(path.Expressions{
+																						path.MatchRelative().AtParent().AtName("azure"),
+																						path.MatchRelative().AtParent().AtName("gcp"),
+																					}...),
+																				},
+																			},
+																			"azure": schema.SingleNestedAttribute{
+																				Optional: true,
+																				Attributes: map[string]schema.Attribute{
+																					"client_id": schema.StringAttribute{
+																						Optional: true,
+																						MarkdownDescription: `Azure Client ID.` + "\n" +
+																							`This field is [referenceable](https://developer.konghq.com/gateway/entities/vault/#how-do-i-reference-secrets-stored-in-a-vault).`,
+																					},
+																					"client_secret": schema.StringAttribute{
+																						Optional: true,
+																						MarkdownDescription: `Azure Client Secret.` + "\n" +
+																							`This field is [referenceable](https://developer.konghq.com/gateway/entities/vault/#how-do-i-reference-secrets-stored-in-a-vault).`,
+																					},
+																					"tenant_id": schema.StringAttribute{
+																						Optional: true,
+																						MarkdownDescription: `Azure Tenant ID.` + "\n" +
+																							`This field is [referenceable](https://developer.konghq.com/gateway/entities/vault/#how-do-i-reference-secrets-stored-in-a-vault).`,
+																					},
+																				},
+																				Description: `Azure specific configs for connecting to a Cloud Provider's redis instance.`,
+																				Validators: []validator.Object{
+																					objectvalidator.ConflictsWith(path.Expressions{
+																						path.MatchRelative().AtParent().AtName("aws"),
+																						path.MatchRelative().AtParent().AtName("gcp"),
+																					}...),
+																				},
+																			},
+																			"gcp": schema.SingleNestedAttribute{
+																				Optional: true,
+																				Attributes: map[string]schema.Attribute{
+																					"service_account_json": schema.StringAttribute{
+																						Optional: true,
+																						MarkdownDescription: `GCP Service Account JSON.` + "\n" +
+																							`This field is [referenceable](https://developer.konghq.com/gateway/entities/vault/#how-do-i-reference-secrets-stored-in-a-vault).`,
+																					},
+																				},
+																				Description: `GCP specific configs for connecting to a Cloud Provider's redis instance.`,
+																				Validators: []validator.Object{
+																					objectvalidator.ConflictsWith(path.Expressions{
+																						path.MatchRelative().AtParent().AtName("aws"),
+																						path.MatchRelative().AtParent().AtName("azure"),
+																					}...),
+																				},
+																			},
+																		},
+																		Description: `Auth related config for connecting to a Cloud Provider's Redis instance.`,
+																	},
+																	"cluster": schema.SingleNestedAttribute{
+																		Optional: true,
+																		Attributes: map[string]schema.Attribute{
+																			"max_redirections": schema.Int64Attribute{
+																				Computed:    true,
+																				Optional:    true,
+																				Default:     int64default.StaticInt64(5),
+																				Description: `Maximum retry attempts for redirection. Default: 5`,
+																				Validators: []validator.Int64{
+																					int64validator.Between(0, 2147483646),
+																				},
+																			},
+																			"nodes": schema.ListNestedAttribute{
+																				Optional: true,
+																				NestedObject: schema.NestedAttributeObject{
+																					Validators: []validator.Object{
+																						speakeasy_objectvalidators.NotNull(),
+																					},
+																					Attributes: map[string]schema.Attribute{
+																						"ip": schema.StringAttribute{
+																							Computed:    true,
+																							Optional:    true,
+																							Default:     stringdefault.StaticString(`127.0.0.1`),
+																							Description: `A string representing a host name, such as example.com. Default: "127.0.0.1"`,
+																						},
+																						"port": schema.Int64Attribute{
+																							Computed:    true,
+																							Optional:    true,
+																							Default:     int64default.StaticInt64(6379),
+																							Description: `An integer representing a port number between 0 and 65535, inclusive. Default: 6379`,
+																							Validators: []validator.Int64{
+																								int64validator.Between(0, 65535),
+																							},
+																						},
+																					},
+																				},
+																				Description: `Cluster addresses to use for Redis connections when the ` + "`" + `redis` + "`" + ` strategy is defined. Defining this field implies using a Redis Cluster. The minimum length of the array is 1 element.`,
+																				Validators: []validator.List{
+																					listvalidator.SizeAtLeast(1),
+																				},
+																			},
+																		},
+																		Description: `Cluster configuration for the Redis connection.`,
+																	},
+																	"connect_timeout": schema.Int64Attribute{
+																		Computed:    true,
+																		Optional:    true,
+																		Default:     int64default.StaticInt64(2000),
+																		Description: `An integer representing a timeout in milliseconds. Must be between 0 and 2^31-2. Default: 2000`,
+																		Validators: []validator.Int64{
+																			int64validator.Between(0, 2147483646),
+																		},
+																	},
+																	"connection_is_proxied": schema.BoolAttribute{
+																		Computed:    true,
+																		Optional:    true,
+																		Default:     booldefault.StaticBool(false),
+																		Description: `If the connection to Redis is proxied (e.g. Envoy), set it ` + "`" + `true` + "`" + `. Set the ` + "`" + `host` + "`" + ` and ` + "`" + `port` + "`" + ` to point to the proxy address. Default: false`,
+																	},
+																	"database": schema.Int64Attribute{
+																		Computed:    true,
+																		Optional:    true,
+																		Default:     int64default.StaticInt64(0),
+																		Description: `Database to use for the Redis connection when using the ` + "`" + `redis` + "`" + ` strategy. Default: 0`,
+																		Validators: []validator.Int64{
+																			int64validator.Between(0, 2147483646),
+																		},
+																	},
+																	"host": schema.StringAttribute{
+																		Computed: true,
+																		Optional: true,
+																		Default:  stringdefault.StaticString(`127.0.0.1`),
+																		MarkdownDescription: `A string representing a host name, such as example.com.` + "\n" +
+																			`This field is [referenceable](https://developer.konghq.com/gateway/entities/vault/#how-do-i-reference-secrets-stored-in-a-vault).` + "\n" +
+																			`Default: "127.0.0.1"`,
+																	},
+																	"keepalive": schema.SingleNestedAttribute{
+																		Optional: true,
+																		Attributes: map[string]schema.Attribute{
+																			"backlog": schema.Int64Attribute{
+																				Optional:    true,
+																				Description: `Limits the total number of opened connections for a pool. If the connection pool is full, connection queues above the limit go into the backlog queue. If the backlog queue is full, subsequent connect operations fail and return ` + "`" + `nil` + "`" + `. Queued operations (subject to set timeouts) resume once the number of connections in the pool is less than ` + "`" + `pool_size` + "`" + `. If latency is high or throughput is low, try increasing this value. Empirically, this value is larger than ` + "`" + `pool_size` + "`" + `.`,
+																				Validators: []validator.Int64{
+																					int64validator.Between(0, 2147483646),
+																				},
+																			},
+																			"pool_size": schema.Int64Attribute{
+																				Computed:    true,
+																				Optional:    true,
+																				Default:     int64default.StaticInt64(256),
+																				Description: `The size limit for every cosocket connection pool associated with every remote server, per worker process. If neither ` + "`" + `pool_size` + "`" + ` nor ` + "`" + `backlog` + "`" + ` is specified, no pool is created. If ` + "`" + `pool_size` + "`" + ` isn't specified but ` + "`" + `backlog` + "`" + ` is specified, then the pool uses the default value. Try to increase (e.g. 512) this value if latency is high or throughput is low. Default: 256`,
+																				Validators: []validator.Int64{
+																					int64validator.Between(1, 2147483646),
+																				},
+																			},
+																		},
+																		Description: `Keepalive configuration for the Redis connection.`,
+																	},
+																	"password": schema.StringAttribute{
+																		Optional: true,
+																		MarkdownDescription: `Password to use for Redis connections. If undefined, no AUTH commands are sent to Redis.` + "\n" +
+																			`This field is [referenceable](https://developer.konghq.com/gateway/entities/vault/#how-do-i-reference-secrets-stored-in-a-vault).`,
+																	},
+																	"port": schema.StringAttribute{
+																		Computed: true,
+																		Optional: true,
+																		Default:  stringdefault.StaticString(`6379`),
+																		MarkdownDescription: `An integer representing a port number between 0 and 65535, inclusive.` + "\n" +
+																			`This field is [referenceable](https://developer.konghq.com/gateway/entities/vault/#how-do-i-reference-secrets-stored-in-a-vault).` + "\n" +
+																			`Default: "6379"`,
+																	},
+																	"read_timeout": schema.Int64Attribute{
+																		Computed:    true,
+																		Optional:    true,
+																		Default:     int64default.StaticInt64(2000),
+																		Description: `An integer representing a timeout in milliseconds. Must be between 0 and 2^31-2. Default: 2000`,
+																		Validators: []validator.Int64{
+																			int64validator.Between(0, 2147483646),
+																		},
+																	},
+																	"send_timeout": schema.Int64Attribute{
+																		Computed:    true,
+																		Optional:    true,
+																		Default:     int64default.StaticInt64(2000),
+																		Description: `An integer representing a timeout in milliseconds. Must be between 0 and 2^31-2. Default: 2000`,
+																		Validators: []validator.Int64{
+																			int64validator.Between(0, 2147483646),
+																		},
+																	},
+																	"sentinel": schema.SingleNestedAttribute{
+																		Optional: true,
+																		Attributes: map[string]schema.Attribute{
+																			"master": schema.StringAttribute{
+																				Optional:    true,
+																				Description: `Sentinel master to use for Redis connections. Defining this value implies using Redis Sentinel.`,
+																			},
+																			"nodes": schema.ListNestedAttribute{
+																				Optional: true,
+																				NestedObject: schema.NestedAttributeObject{
+																					Validators: []validator.Object{
+																						speakeasy_objectvalidators.NotNull(),
+																					},
+																					Attributes: map[string]schema.Attribute{
+																						"host": schema.StringAttribute{
+																							Computed:    true,
+																							Optional:    true,
+																							Default:     stringdefault.StaticString(`127.0.0.1`),
+																							Description: `A string representing a host name, such as example.com. Default: "127.0.0.1"`,
+																						},
+																						"port": schema.Int64Attribute{
+																							Computed:    true,
+																							Optional:    true,
+																							Default:     int64default.StaticInt64(6379),
+																							Description: `An integer representing a port number between 0 and 65535, inclusive. Default: 6379`,
+																							Validators: []validator.Int64{
+																								int64validator.Between(0, 65535),
+																							},
+																						},
+																					},
+																				},
+																				Description: `Sentinel node addresses to use for Redis connections when the ` + "`" + `redis` + "`" + ` strategy is defined. Defining this field implies using a Redis Sentinel. The minimum length of the array is 1 element.`,
+																				Validators: []validator.List{
+																					listvalidator.SizeAtLeast(1),
+																				},
+																			},
+																			"password": schema.StringAttribute{
+																				Optional: true,
+																				MarkdownDescription: `Sentinel password to authenticate with a Redis Sentinel instance. If undefined, no AUTH commands are sent to Redis Sentinels.` + "\n" +
+																					`This field is [referenceable](https://developer.konghq.com/gateway/entities/vault/#how-do-i-reference-secrets-stored-in-a-vault).`,
+																			},
+																			"role": schema.StringAttribute{
+																				Computed:    true,
+																				Optional:    true,
+																				Description: `Sentinel role to use for Redis connections when the ` + "`" + `redis` + "`" + ` strategy is defined. Defining this value implies using Redis Sentinel. possible known values include one of ["any", "master", "slave"]`,
+																			},
+																			"username": schema.StringAttribute{
+																				Optional: true,
+																				MarkdownDescription: `Sentinel username to authenticate with a Redis Sentinel instance. If undefined, ACL authentication won't be performed. This requires Redis v6.2.0+.` + "\n" +
+																					`This field is [referenceable](https://developer.konghq.com/gateway/entities/vault/#how-do-i-reference-secrets-stored-in-a-vault).`,
+																			},
+																		},
+																		Description: `Configuration for Redis Sentinel.`,
+																	},
+																	"server_name": schema.StringAttribute{
+																		Optional: true,
+																		MarkdownDescription: `A string representing an SNI (server name indication) value for TLS.` + "\n" +
+																			`This field is [referenceable](https://developer.konghq.com/gateway/entities/vault/#how-do-i-reference-secrets-stored-in-a-vault).`,
+																	},
+																	"ssl": schema.BoolAttribute{
+																		Computed:    true,
+																		Optional:    true,
+																		Default:     booldefault.StaticBool(true),
+																		Description: `If set to true, uses SSL to connect to Redis. Default: true`,
+																	},
+																	"ssl_verify": schema.BoolAttribute{
+																		Computed:    true,
+																		Optional:    true,
+																		Default:     booldefault.StaticBool(true),
+																		Description: `If set to true, verifies the validity of the server SSL certificate. If setting this parameter, also configure ` + "`" + `lua_ssl_trusted_certificate` + "`" + ` in ` + "`" + `kong.conf` + "`" + ` to specify the CA (or server) certificate used by your Redis server. You may also need to configure ` + "`" + `lua_ssl_verify_depth` + "`" + ` accordingly. Default: true`,
+																	},
+																	"username": schema.StringAttribute{
+																		Optional: true,
+																		MarkdownDescription: `Username to use for Redis connections. If undefined, ACL authentication won't be performed. This requires Redis v6.0.0+. To be compatible with Redis v5.x.y, you can set it to ` + "`" + `default` + "`" + `.` + "\n" +
+																			`This field is [referenceable](https://developer.konghq.com/gateway/entities/vault/#how-do-i-reference-secrets-stored-in-a-vault).`,
+																	},
+																},
+																MarkdownDescription: `Stores session affinity state in Redis, so that all data plane nodes share it.` + "\n" +
+																	`Set the inline connection details or reference a Datastore with purpose ` + "`" + `session-affinity` + "`" + `.` + "\n" +
+																	`The Datastore overrides the inline details and must have type ` + "`" + `redis-ee` + "`" + `.`,
+																Validators: []validator.Object{
+																	objectvalidator.ConflictsWith(path.Expressions{
+																		path.MatchRelative().AtParent().AtName("local"),
+																	}...),
+																},
+															},
+														},
+														Description: `Where session affinity state is stored.`,
+													},
+													"ttl": schema.Int64Attribute{
+														Computed:    true,
+														Optional:    true,
+														Default:     int64default.StaticInt64(21600),
+														Description: `The time in seconds that a conversation's preferred target is kept. Default: 21600`,
+														Validators: []validator.Int64{
+															int64validator.Between(1, 2147483646),
+														},
+													},
+												},
+												MarkdownDescription: `Sends later requests in a conversation to the target that served the earlier turn, if that` + "\n" +
+													`target can still take the request. This improves reuse of the provider's prompt cache.` + "\n" +
+													`Requests are matched by conversation content and provider response IDs, not by a session` + "\n" +
+													`header. Requests with the same conversation content can go to the same target. If the` + "\n" +
+													`preferred target is not available, the balancer algorithm picks the target.`,
 											},
 											"slots": schema.Int64Attribute{
 												Computed:    true,
@@ -580,6 +1660,366 @@ func (r *AIGatewayModelResource) Schema(ctx context.Context, req resource.Schema
 													int64validator.Between(0, 32767),
 												},
 											},
+											"session_affinity": schema.SingleNestedAttribute{
+												Optional: true,
+												Attributes: map[string]schema.Attribute{
+													"enabled": schema.BoolAttribute{
+														Computed:    true,
+														Optional:    true,
+														Default:     booldefault.StaticBool(true),
+														Description: `Whether session affinity is enabled. Default: true`,
+													},
+													"storage": schema.SingleNestedAttribute{
+														Computed: true,
+														Optional: true,
+														Attributes: map[string]schema.Attribute{
+															"local": schema.SingleNestedAttribute{
+																Optional: true,
+																MarkdownDescription: `Stores session affinity state in the memory of each data plane node. A request that` + "\n" +
+																	`reaches a different node does not find the earlier target, so the balancer algorithm` + "\n" +
+																	`picks the target.`,
+																Validators: []validator.Object{
+																	objectvalidator.ConflictsWith(path.Expressions{
+																		path.MatchRelative().AtParent().AtName("redis"),
+																	}...),
+																},
+															},
+															"redis": schema.SingleNestedAttribute{
+																Optional: true,
+																Attributes: map[string]schema.Attribute{
+																	"cloud_authentication": schema.SingleNestedAttribute{
+																		Computed: true,
+																		Optional: true,
+																		Attributes: map[string]schema.Attribute{
+																			"aws": schema.SingleNestedAttribute{
+																				Optional: true,
+																				Attributes: map[string]schema.Attribute{
+																					"access_key_id": schema.StringAttribute{
+																						Optional: true,
+																						MarkdownDescription: `AWS Access Key ID to be used for authentication.` + "\n" +
+																							`This field is [referenceable](https://developer.konghq.com/gateway/entities/vault/#how-do-i-reference-secrets-stored-in-a-vault).`,
+																					},
+																					"assume_role_arn": schema.StringAttribute{
+																						Optional: true,
+																						MarkdownDescription: `The ARN of the IAM role to assume for generating ElastiCache IAM authentication tokens.` + "\n" +
+																							`This field is [referenceable](https://developer.konghq.com/gateway/entities/vault/#how-do-i-reference-secrets-stored-in-a-vault).`,
+																					},
+																					"cache_name": schema.StringAttribute{
+																						Optional: true,
+																						MarkdownDescription: `The name of the AWS Elasticache cluster.` + "\n" +
+																							`This field is [referenceable](https://developer.konghq.com/gateway/entities/vault/#how-do-i-reference-secrets-stored-in-a-vault).`,
+																					},
+																					"is_serverless": schema.BoolAttribute{
+																						Computed:    true,
+																						Optional:    true,
+																						Default:     booldefault.StaticBool(true),
+																						Description: `This flag specifies whether the cluster is serverless. Default: true`,
+																					},
+																					"region": schema.StringAttribute{
+																						Optional: true,
+																						MarkdownDescription: `The region of the AWS ElastiCache cluster.` + "\n" +
+																							`This field is [referenceable](https://developer.konghq.com/gateway/entities/vault/#how-do-i-reference-secrets-stored-in-a-vault).`,
+																					},
+																					"role_session_name": schema.StringAttribute{
+																						Optional: true,
+																						MarkdownDescription: `The session name for the temporary credentials when assuming the IAM role.` + "\n" +
+																							`This field is [referenceable](https://developer.konghq.com/gateway/entities/vault/#how-do-i-reference-secrets-stored-in-a-vault).`,
+																					},
+																					"secret_access_key": schema.StringAttribute{
+																						Optional: true,
+																						MarkdownDescription: `AWS Secret Access Key.` + "\n" +
+																							`This field is [referenceable](https://developer.konghq.com/gateway/entities/vault/#how-do-i-reference-secrets-stored-in-a-vault).`,
+																					},
+																				},
+																				Description: `AWS specific configs for connecting to a Cloud Provider's redis instance.`,
+																				Validators: []validator.Object{
+																					objectvalidator.ConflictsWith(path.Expressions{
+																						path.MatchRelative().AtParent().AtName("azure"),
+																						path.MatchRelative().AtParent().AtName("gcp"),
+																					}...),
+																				},
+																			},
+																			"azure": schema.SingleNestedAttribute{
+																				Optional: true,
+																				Attributes: map[string]schema.Attribute{
+																					"client_id": schema.StringAttribute{
+																						Optional: true,
+																						MarkdownDescription: `Azure Client ID.` + "\n" +
+																							`This field is [referenceable](https://developer.konghq.com/gateway/entities/vault/#how-do-i-reference-secrets-stored-in-a-vault).`,
+																					},
+																					"client_secret": schema.StringAttribute{
+																						Optional: true,
+																						MarkdownDescription: `Azure Client Secret.` + "\n" +
+																							`This field is [referenceable](https://developer.konghq.com/gateway/entities/vault/#how-do-i-reference-secrets-stored-in-a-vault).`,
+																					},
+																					"tenant_id": schema.StringAttribute{
+																						Optional: true,
+																						MarkdownDescription: `Azure Tenant ID.` + "\n" +
+																							`This field is [referenceable](https://developer.konghq.com/gateway/entities/vault/#how-do-i-reference-secrets-stored-in-a-vault).`,
+																					},
+																				},
+																				Description: `Azure specific configs for connecting to a Cloud Provider's redis instance.`,
+																				Validators: []validator.Object{
+																					objectvalidator.ConflictsWith(path.Expressions{
+																						path.MatchRelative().AtParent().AtName("aws"),
+																						path.MatchRelative().AtParent().AtName("gcp"),
+																					}...),
+																				},
+																			},
+																			"gcp": schema.SingleNestedAttribute{
+																				Optional: true,
+																				Attributes: map[string]schema.Attribute{
+																					"service_account_json": schema.StringAttribute{
+																						Optional: true,
+																						MarkdownDescription: `GCP Service Account JSON.` + "\n" +
+																							`This field is [referenceable](https://developer.konghq.com/gateway/entities/vault/#how-do-i-reference-secrets-stored-in-a-vault).`,
+																					},
+																				},
+																				Description: `GCP specific configs for connecting to a Cloud Provider's redis instance.`,
+																				Validators: []validator.Object{
+																					objectvalidator.ConflictsWith(path.Expressions{
+																						path.MatchRelative().AtParent().AtName("aws"),
+																						path.MatchRelative().AtParent().AtName("azure"),
+																					}...),
+																				},
+																			},
+																		},
+																		Description: `Auth related config for connecting to a Cloud Provider's Redis instance.`,
+																	},
+																	"cluster": schema.SingleNestedAttribute{
+																		Optional: true,
+																		Attributes: map[string]schema.Attribute{
+																			"max_redirections": schema.Int64Attribute{
+																				Computed:    true,
+																				Optional:    true,
+																				Default:     int64default.StaticInt64(5),
+																				Description: `Maximum retry attempts for redirection. Default: 5`,
+																				Validators: []validator.Int64{
+																					int64validator.Between(0, 2147483646),
+																				},
+																			},
+																			"nodes": schema.ListNestedAttribute{
+																				Optional: true,
+																				NestedObject: schema.NestedAttributeObject{
+																					Validators: []validator.Object{
+																						speakeasy_objectvalidators.NotNull(),
+																					},
+																					Attributes: map[string]schema.Attribute{
+																						"ip": schema.StringAttribute{
+																							Computed:    true,
+																							Optional:    true,
+																							Default:     stringdefault.StaticString(`127.0.0.1`),
+																							Description: `A string representing a host name, such as example.com. Default: "127.0.0.1"`,
+																						},
+																						"port": schema.Int64Attribute{
+																							Computed:    true,
+																							Optional:    true,
+																							Default:     int64default.StaticInt64(6379),
+																							Description: `An integer representing a port number between 0 and 65535, inclusive. Default: 6379`,
+																							Validators: []validator.Int64{
+																								int64validator.Between(0, 65535),
+																							},
+																						},
+																					},
+																				},
+																				Description: `Cluster addresses to use for Redis connections when the ` + "`" + `redis` + "`" + ` strategy is defined. Defining this field implies using a Redis Cluster. The minimum length of the array is 1 element.`,
+																				Validators: []validator.List{
+																					listvalidator.SizeAtLeast(1),
+																				},
+																			},
+																		},
+																		Description: `Cluster configuration for the Redis connection.`,
+																	},
+																	"connect_timeout": schema.Int64Attribute{
+																		Computed:    true,
+																		Optional:    true,
+																		Default:     int64default.StaticInt64(2000),
+																		Description: `An integer representing a timeout in milliseconds. Must be between 0 and 2^31-2. Default: 2000`,
+																		Validators: []validator.Int64{
+																			int64validator.Between(0, 2147483646),
+																		},
+																	},
+																	"connection_is_proxied": schema.BoolAttribute{
+																		Computed:    true,
+																		Optional:    true,
+																		Default:     booldefault.StaticBool(false),
+																		Description: `If the connection to Redis is proxied (e.g. Envoy), set it ` + "`" + `true` + "`" + `. Set the ` + "`" + `host` + "`" + ` and ` + "`" + `port` + "`" + ` to point to the proxy address. Default: false`,
+																	},
+																	"database": schema.Int64Attribute{
+																		Computed:    true,
+																		Optional:    true,
+																		Default:     int64default.StaticInt64(0),
+																		Description: `Database to use for the Redis connection when using the ` + "`" + `redis` + "`" + ` strategy. Default: 0`,
+																		Validators: []validator.Int64{
+																			int64validator.Between(0, 2147483646),
+																		},
+																	},
+																	"host": schema.StringAttribute{
+																		Computed: true,
+																		Optional: true,
+																		Default:  stringdefault.StaticString(`127.0.0.1`),
+																		MarkdownDescription: `A string representing a host name, such as example.com.` + "\n" +
+																			`This field is [referenceable](https://developer.konghq.com/gateway/entities/vault/#how-do-i-reference-secrets-stored-in-a-vault).` + "\n" +
+																			`Default: "127.0.0.1"`,
+																	},
+																	"keepalive": schema.SingleNestedAttribute{
+																		Optional: true,
+																		Attributes: map[string]schema.Attribute{
+																			"backlog": schema.Int64Attribute{
+																				Optional:    true,
+																				Description: `Limits the total number of opened connections for a pool. If the connection pool is full, connection queues above the limit go into the backlog queue. If the backlog queue is full, subsequent connect operations fail and return ` + "`" + `nil` + "`" + `. Queued operations (subject to set timeouts) resume once the number of connections in the pool is less than ` + "`" + `pool_size` + "`" + `. If latency is high or throughput is low, try increasing this value. Empirically, this value is larger than ` + "`" + `pool_size` + "`" + `.`,
+																				Validators: []validator.Int64{
+																					int64validator.Between(0, 2147483646),
+																				},
+																			},
+																			"pool_size": schema.Int64Attribute{
+																				Computed:    true,
+																				Optional:    true,
+																				Default:     int64default.StaticInt64(256),
+																				Description: `The size limit for every cosocket connection pool associated with every remote server, per worker process. If neither ` + "`" + `pool_size` + "`" + ` nor ` + "`" + `backlog` + "`" + ` is specified, no pool is created. If ` + "`" + `pool_size` + "`" + ` isn't specified but ` + "`" + `backlog` + "`" + ` is specified, then the pool uses the default value. Try to increase (e.g. 512) this value if latency is high or throughput is low. Default: 256`,
+																				Validators: []validator.Int64{
+																					int64validator.Between(1, 2147483646),
+																				},
+																			},
+																		},
+																		Description: `Keepalive configuration for the Redis connection.`,
+																	},
+																	"password": schema.StringAttribute{
+																		Optional: true,
+																		MarkdownDescription: `Password to use for Redis connections. If undefined, no AUTH commands are sent to Redis.` + "\n" +
+																			`This field is [referenceable](https://developer.konghq.com/gateway/entities/vault/#how-do-i-reference-secrets-stored-in-a-vault).`,
+																	},
+																	"port": schema.StringAttribute{
+																		Computed: true,
+																		Optional: true,
+																		Default:  stringdefault.StaticString(`6379`),
+																		MarkdownDescription: `An integer representing a port number between 0 and 65535, inclusive.` + "\n" +
+																			`This field is [referenceable](https://developer.konghq.com/gateway/entities/vault/#how-do-i-reference-secrets-stored-in-a-vault).` + "\n" +
+																			`Default: "6379"`,
+																	},
+																	"read_timeout": schema.Int64Attribute{
+																		Computed:    true,
+																		Optional:    true,
+																		Default:     int64default.StaticInt64(2000),
+																		Description: `An integer representing a timeout in milliseconds. Must be between 0 and 2^31-2. Default: 2000`,
+																		Validators: []validator.Int64{
+																			int64validator.Between(0, 2147483646),
+																		},
+																	},
+																	"send_timeout": schema.Int64Attribute{
+																		Computed:    true,
+																		Optional:    true,
+																		Default:     int64default.StaticInt64(2000),
+																		Description: `An integer representing a timeout in milliseconds. Must be between 0 and 2^31-2. Default: 2000`,
+																		Validators: []validator.Int64{
+																			int64validator.Between(0, 2147483646),
+																		},
+																	},
+																	"sentinel": schema.SingleNestedAttribute{
+																		Optional: true,
+																		Attributes: map[string]schema.Attribute{
+																			"master": schema.StringAttribute{
+																				Optional:    true,
+																				Description: `Sentinel master to use for Redis connections. Defining this value implies using Redis Sentinel.`,
+																			},
+																			"nodes": schema.ListNestedAttribute{
+																				Optional: true,
+																				NestedObject: schema.NestedAttributeObject{
+																					Validators: []validator.Object{
+																						speakeasy_objectvalidators.NotNull(),
+																					},
+																					Attributes: map[string]schema.Attribute{
+																						"host": schema.StringAttribute{
+																							Computed:    true,
+																							Optional:    true,
+																							Default:     stringdefault.StaticString(`127.0.0.1`),
+																							Description: `A string representing a host name, such as example.com. Default: "127.0.0.1"`,
+																						},
+																						"port": schema.Int64Attribute{
+																							Computed:    true,
+																							Optional:    true,
+																							Default:     int64default.StaticInt64(6379),
+																							Description: `An integer representing a port number between 0 and 65535, inclusive. Default: 6379`,
+																							Validators: []validator.Int64{
+																								int64validator.Between(0, 65535),
+																							},
+																						},
+																					},
+																				},
+																				Description: `Sentinel node addresses to use for Redis connections when the ` + "`" + `redis` + "`" + ` strategy is defined. Defining this field implies using a Redis Sentinel. The minimum length of the array is 1 element.`,
+																				Validators: []validator.List{
+																					listvalidator.SizeAtLeast(1),
+																				},
+																			},
+																			"password": schema.StringAttribute{
+																				Optional: true,
+																				MarkdownDescription: `Sentinel password to authenticate with a Redis Sentinel instance. If undefined, no AUTH commands are sent to Redis Sentinels.` + "\n" +
+																					`This field is [referenceable](https://developer.konghq.com/gateway/entities/vault/#how-do-i-reference-secrets-stored-in-a-vault).`,
+																			},
+																			"role": schema.StringAttribute{
+																				Computed:    true,
+																				Optional:    true,
+																				Description: `Sentinel role to use for Redis connections when the ` + "`" + `redis` + "`" + ` strategy is defined. Defining this value implies using Redis Sentinel. possible known values include one of ["any", "master", "slave"]`,
+																			},
+																			"username": schema.StringAttribute{
+																				Optional: true,
+																				MarkdownDescription: `Sentinel username to authenticate with a Redis Sentinel instance. If undefined, ACL authentication won't be performed. This requires Redis v6.2.0+.` + "\n" +
+																					`This field is [referenceable](https://developer.konghq.com/gateway/entities/vault/#how-do-i-reference-secrets-stored-in-a-vault).`,
+																			},
+																		},
+																		Description: `Configuration for Redis Sentinel.`,
+																	},
+																	"server_name": schema.StringAttribute{
+																		Optional: true,
+																		MarkdownDescription: `A string representing an SNI (server name indication) value for TLS.` + "\n" +
+																			`This field is [referenceable](https://developer.konghq.com/gateway/entities/vault/#how-do-i-reference-secrets-stored-in-a-vault).`,
+																	},
+																	"ssl": schema.BoolAttribute{
+																		Computed:    true,
+																		Optional:    true,
+																		Default:     booldefault.StaticBool(true),
+																		Description: `If set to true, uses SSL to connect to Redis. Default: true`,
+																	},
+																	"ssl_verify": schema.BoolAttribute{
+																		Computed:    true,
+																		Optional:    true,
+																		Default:     booldefault.StaticBool(true),
+																		Description: `If set to true, verifies the validity of the server SSL certificate. If setting this parameter, also configure ` + "`" + `lua_ssl_trusted_certificate` + "`" + ` in ` + "`" + `kong.conf` + "`" + ` to specify the CA (or server) certificate used by your Redis server. You may also need to configure ` + "`" + `lua_ssl_verify_depth` + "`" + ` accordingly. Default: true`,
+																	},
+																	"username": schema.StringAttribute{
+																		Optional: true,
+																		MarkdownDescription: `Username to use for Redis connections. If undefined, ACL authentication won't be performed. This requires Redis v6.0.0+. To be compatible with Redis v5.x.y, you can set it to ` + "`" + `default` + "`" + `.` + "\n" +
+																			`This field is [referenceable](https://developer.konghq.com/gateway/entities/vault/#how-do-i-reference-secrets-stored-in-a-vault).`,
+																	},
+																},
+																MarkdownDescription: `Stores session affinity state in Redis, so that all data plane nodes share it.` + "\n" +
+																	`Set the inline connection details or reference a Datastore with purpose ` + "`" + `session-affinity` + "`" + `.` + "\n" +
+																	`The Datastore overrides the inline details and must have type ` + "`" + `redis-ee` + "`" + `.`,
+																Validators: []validator.Object{
+																	objectvalidator.ConflictsWith(path.Expressions{
+																		path.MatchRelative().AtParent().AtName("local"),
+																	}...),
+																},
+															},
+														},
+														Description: `Where session affinity state is stored.`,
+													},
+													"ttl": schema.Int64Attribute{
+														Computed:    true,
+														Optional:    true,
+														Default:     int64default.StaticInt64(21600),
+														Description: `The time in seconds that a conversation's preferred target is kept. Default: 21600`,
+														Validators: []validator.Int64{
+															int64validator.Between(1, 2147483646),
+														},
+													},
+												},
+												MarkdownDescription: `Sends later requests in a conversation to the target that served the earlier turn, if that` + "\n" +
+													`target can still take the request. This improves reuse of the provider's prompt cache.` + "\n" +
+													`Requests are matched by conversation content and provider response IDs, not by a session` + "\n" +
+													`header. Requests with the same conversation content can go to the same target. If the` + "\n" +
+													`preferred target is not available, the balancer algorithm picks the target.`,
+											},
 											"slots": schema.Int64Attribute{
 												Computed:    true,
 												Optional:    true,
@@ -667,6 +2107,366 @@ func (r *AIGatewayModelResource) Schema(ctx context.Context, req resource.Schema
 												Validators: []validator.Int64{
 													int64validator.Between(0, 32767),
 												},
+											},
+											"session_affinity": schema.SingleNestedAttribute{
+												Optional: true,
+												Attributes: map[string]schema.Attribute{
+													"enabled": schema.BoolAttribute{
+														Computed:    true,
+														Optional:    true,
+														Default:     booldefault.StaticBool(true),
+														Description: `Whether session affinity is enabled. Default: true`,
+													},
+													"storage": schema.SingleNestedAttribute{
+														Computed: true,
+														Optional: true,
+														Attributes: map[string]schema.Attribute{
+															"local": schema.SingleNestedAttribute{
+																Optional: true,
+																MarkdownDescription: `Stores session affinity state in the memory of each data plane node. A request that` + "\n" +
+																	`reaches a different node does not find the earlier target, so the balancer algorithm` + "\n" +
+																	`picks the target.`,
+																Validators: []validator.Object{
+																	objectvalidator.ConflictsWith(path.Expressions{
+																		path.MatchRelative().AtParent().AtName("redis"),
+																	}...),
+																},
+															},
+															"redis": schema.SingleNestedAttribute{
+																Optional: true,
+																Attributes: map[string]schema.Attribute{
+																	"cloud_authentication": schema.SingleNestedAttribute{
+																		Computed: true,
+																		Optional: true,
+																		Attributes: map[string]schema.Attribute{
+																			"aws": schema.SingleNestedAttribute{
+																				Optional: true,
+																				Attributes: map[string]schema.Attribute{
+																					"access_key_id": schema.StringAttribute{
+																						Optional: true,
+																						MarkdownDescription: `AWS Access Key ID to be used for authentication.` + "\n" +
+																							`This field is [referenceable](https://developer.konghq.com/gateway/entities/vault/#how-do-i-reference-secrets-stored-in-a-vault).`,
+																					},
+																					"assume_role_arn": schema.StringAttribute{
+																						Optional: true,
+																						MarkdownDescription: `The ARN of the IAM role to assume for generating ElastiCache IAM authentication tokens.` + "\n" +
+																							`This field is [referenceable](https://developer.konghq.com/gateway/entities/vault/#how-do-i-reference-secrets-stored-in-a-vault).`,
+																					},
+																					"cache_name": schema.StringAttribute{
+																						Optional: true,
+																						MarkdownDescription: `The name of the AWS Elasticache cluster.` + "\n" +
+																							`This field is [referenceable](https://developer.konghq.com/gateway/entities/vault/#how-do-i-reference-secrets-stored-in-a-vault).`,
+																					},
+																					"is_serverless": schema.BoolAttribute{
+																						Computed:    true,
+																						Optional:    true,
+																						Default:     booldefault.StaticBool(true),
+																						Description: `This flag specifies whether the cluster is serverless. Default: true`,
+																					},
+																					"region": schema.StringAttribute{
+																						Optional: true,
+																						MarkdownDescription: `The region of the AWS ElastiCache cluster.` + "\n" +
+																							`This field is [referenceable](https://developer.konghq.com/gateway/entities/vault/#how-do-i-reference-secrets-stored-in-a-vault).`,
+																					},
+																					"role_session_name": schema.StringAttribute{
+																						Optional: true,
+																						MarkdownDescription: `The session name for the temporary credentials when assuming the IAM role.` + "\n" +
+																							`This field is [referenceable](https://developer.konghq.com/gateway/entities/vault/#how-do-i-reference-secrets-stored-in-a-vault).`,
+																					},
+																					"secret_access_key": schema.StringAttribute{
+																						Optional: true,
+																						MarkdownDescription: `AWS Secret Access Key.` + "\n" +
+																							`This field is [referenceable](https://developer.konghq.com/gateway/entities/vault/#how-do-i-reference-secrets-stored-in-a-vault).`,
+																					},
+																				},
+																				Description: `AWS specific configs for connecting to a Cloud Provider's redis instance.`,
+																				Validators: []validator.Object{
+																					objectvalidator.ConflictsWith(path.Expressions{
+																						path.MatchRelative().AtParent().AtName("azure"),
+																						path.MatchRelative().AtParent().AtName("gcp"),
+																					}...),
+																				},
+																			},
+																			"azure": schema.SingleNestedAttribute{
+																				Optional: true,
+																				Attributes: map[string]schema.Attribute{
+																					"client_id": schema.StringAttribute{
+																						Optional: true,
+																						MarkdownDescription: `Azure Client ID.` + "\n" +
+																							`This field is [referenceable](https://developer.konghq.com/gateway/entities/vault/#how-do-i-reference-secrets-stored-in-a-vault).`,
+																					},
+																					"client_secret": schema.StringAttribute{
+																						Optional: true,
+																						MarkdownDescription: `Azure Client Secret.` + "\n" +
+																							`This field is [referenceable](https://developer.konghq.com/gateway/entities/vault/#how-do-i-reference-secrets-stored-in-a-vault).`,
+																					},
+																					"tenant_id": schema.StringAttribute{
+																						Optional: true,
+																						MarkdownDescription: `Azure Tenant ID.` + "\n" +
+																							`This field is [referenceable](https://developer.konghq.com/gateway/entities/vault/#how-do-i-reference-secrets-stored-in-a-vault).`,
+																					},
+																				},
+																				Description: `Azure specific configs for connecting to a Cloud Provider's redis instance.`,
+																				Validators: []validator.Object{
+																					objectvalidator.ConflictsWith(path.Expressions{
+																						path.MatchRelative().AtParent().AtName("aws"),
+																						path.MatchRelative().AtParent().AtName("gcp"),
+																					}...),
+																				},
+																			},
+																			"gcp": schema.SingleNestedAttribute{
+																				Optional: true,
+																				Attributes: map[string]schema.Attribute{
+																					"service_account_json": schema.StringAttribute{
+																						Optional: true,
+																						MarkdownDescription: `GCP Service Account JSON.` + "\n" +
+																							`This field is [referenceable](https://developer.konghq.com/gateway/entities/vault/#how-do-i-reference-secrets-stored-in-a-vault).`,
+																					},
+																				},
+																				Description: `GCP specific configs for connecting to a Cloud Provider's redis instance.`,
+																				Validators: []validator.Object{
+																					objectvalidator.ConflictsWith(path.Expressions{
+																						path.MatchRelative().AtParent().AtName("aws"),
+																						path.MatchRelative().AtParent().AtName("azure"),
+																					}...),
+																				},
+																			},
+																		},
+																		Description: `Auth related config for connecting to a Cloud Provider's Redis instance.`,
+																	},
+																	"cluster": schema.SingleNestedAttribute{
+																		Optional: true,
+																		Attributes: map[string]schema.Attribute{
+																			"max_redirections": schema.Int64Attribute{
+																				Computed:    true,
+																				Optional:    true,
+																				Default:     int64default.StaticInt64(5),
+																				Description: `Maximum retry attempts for redirection. Default: 5`,
+																				Validators: []validator.Int64{
+																					int64validator.Between(0, 2147483646),
+																				},
+																			},
+																			"nodes": schema.ListNestedAttribute{
+																				Optional: true,
+																				NestedObject: schema.NestedAttributeObject{
+																					Validators: []validator.Object{
+																						speakeasy_objectvalidators.NotNull(),
+																					},
+																					Attributes: map[string]schema.Attribute{
+																						"ip": schema.StringAttribute{
+																							Computed:    true,
+																							Optional:    true,
+																							Default:     stringdefault.StaticString(`127.0.0.1`),
+																							Description: `A string representing a host name, such as example.com. Default: "127.0.0.1"`,
+																						},
+																						"port": schema.Int64Attribute{
+																							Computed:    true,
+																							Optional:    true,
+																							Default:     int64default.StaticInt64(6379),
+																							Description: `An integer representing a port number between 0 and 65535, inclusive. Default: 6379`,
+																							Validators: []validator.Int64{
+																								int64validator.Between(0, 65535),
+																							},
+																						},
+																					},
+																				},
+																				Description: `Cluster addresses to use for Redis connections when the ` + "`" + `redis` + "`" + ` strategy is defined. Defining this field implies using a Redis Cluster. The minimum length of the array is 1 element.`,
+																				Validators: []validator.List{
+																					listvalidator.SizeAtLeast(1),
+																				},
+																			},
+																		},
+																		Description: `Cluster configuration for the Redis connection.`,
+																	},
+																	"connect_timeout": schema.Int64Attribute{
+																		Computed:    true,
+																		Optional:    true,
+																		Default:     int64default.StaticInt64(2000),
+																		Description: `An integer representing a timeout in milliseconds. Must be between 0 and 2^31-2. Default: 2000`,
+																		Validators: []validator.Int64{
+																			int64validator.Between(0, 2147483646),
+																		},
+																	},
+																	"connection_is_proxied": schema.BoolAttribute{
+																		Computed:    true,
+																		Optional:    true,
+																		Default:     booldefault.StaticBool(false),
+																		Description: `If the connection to Redis is proxied (e.g. Envoy), set it ` + "`" + `true` + "`" + `. Set the ` + "`" + `host` + "`" + ` and ` + "`" + `port` + "`" + ` to point to the proxy address. Default: false`,
+																	},
+																	"database": schema.Int64Attribute{
+																		Computed:    true,
+																		Optional:    true,
+																		Default:     int64default.StaticInt64(0),
+																		Description: `Database to use for the Redis connection when using the ` + "`" + `redis` + "`" + ` strategy. Default: 0`,
+																		Validators: []validator.Int64{
+																			int64validator.Between(0, 2147483646),
+																		},
+																	},
+																	"host": schema.StringAttribute{
+																		Computed: true,
+																		Optional: true,
+																		Default:  stringdefault.StaticString(`127.0.0.1`),
+																		MarkdownDescription: `A string representing a host name, such as example.com.` + "\n" +
+																			`This field is [referenceable](https://developer.konghq.com/gateway/entities/vault/#how-do-i-reference-secrets-stored-in-a-vault).` + "\n" +
+																			`Default: "127.0.0.1"`,
+																	},
+																	"keepalive": schema.SingleNestedAttribute{
+																		Optional: true,
+																		Attributes: map[string]schema.Attribute{
+																			"backlog": schema.Int64Attribute{
+																				Optional:    true,
+																				Description: `Limits the total number of opened connections for a pool. If the connection pool is full, connection queues above the limit go into the backlog queue. If the backlog queue is full, subsequent connect operations fail and return ` + "`" + `nil` + "`" + `. Queued operations (subject to set timeouts) resume once the number of connections in the pool is less than ` + "`" + `pool_size` + "`" + `. If latency is high or throughput is low, try increasing this value. Empirically, this value is larger than ` + "`" + `pool_size` + "`" + `.`,
+																				Validators: []validator.Int64{
+																					int64validator.Between(0, 2147483646),
+																				},
+																			},
+																			"pool_size": schema.Int64Attribute{
+																				Computed:    true,
+																				Optional:    true,
+																				Default:     int64default.StaticInt64(256),
+																				Description: `The size limit for every cosocket connection pool associated with every remote server, per worker process. If neither ` + "`" + `pool_size` + "`" + ` nor ` + "`" + `backlog` + "`" + ` is specified, no pool is created. If ` + "`" + `pool_size` + "`" + ` isn't specified but ` + "`" + `backlog` + "`" + ` is specified, then the pool uses the default value. Try to increase (e.g. 512) this value if latency is high or throughput is low. Default: 256`,
+																				Validators: []validator.Int64{
+																					int64validator.Between(1, 2147483646),
+																				},
+																			},
+																		},
+																		Description: `Keepalive configuration for the Redis connection.`,
+																	},
+																	"password": schema.StringAttribute{
+																		Optional: true,
+																		MarkdownDescription: `Password to use for Redis connections. If undefined, no AUTH commands are sent to Redis.` + "\n" +
+																			`This field is [referenceable](https://developer.konghq.com/gateway/entities/vault/#how-do-i-reference-secrets-stored-in-a-vault).`,
+																	},
+																	"port": schema.StringAttribute{
+																		Computed: true,
+																		Optional: true,
+																		Default:  stringdefault.StaticString(`6379`),
+																		MarkdownDescription: `An integer representing a port number between 0 and 65535, inclusive.` + "\n" +
+																			`This field is [referenceable](https://developer.konghq.com/gateway/entities/vault/#how-do-i-reference-secrets-stored-in-a-vault).` + "\n" +
+																			`Default: "6379"`,
+																	},
+																	"read_timeout": schema.Int64Attribute{
+																		Computed:    true,
+																		Optional:    true,
+																		Default:     int64default.StaticInt64(2000),
+																		Description: `An integer representing a timeout in milliseconds. Must be between 0 and 2^31-2. Default: 2000`,
+																		Validators: []validator.Int64{
+																			int64validator.Between(0, 2147483646),
+																		},
+																	},
+																	"send_timeout": schema.Int64Attribute{
+																		Computed:    true,
+																		Optional:    true,
+																		Default:     int64default.StaticInt64(2000),
+																		Description: `An integer representing a timeout in milliseconds. Must be between 0 and 2^31-2. Default: 2000`,
+																		Validators: []validator.Int64{
+																			int64validator.Between(0, 2147483646),
+																		},
+																	},
+																	"sentinel": schema.SingleNestedAttribute{
+																		Optional: true,
+																		Attributes: map[string]schema.Attribute{
+																			"master": schema.StringAttribute{
+																				Optional:    true,
+																				Description: `Sentinel master to use for Redis connections. Defining this value implies using Redis Sentinel.`,
+																			},
+																			"nodes": schema.ListNestedAttribute{
+																				Optional: true,
+																				NestedObject: schema.NestedAttributeObject{
+																					Validators: []validator.Object{
+																						speakeasy_objectvalidators.NotNull(),
+																					},
+																					Attributes: map[string]schema.Attribute{
+																						"host": schema.StringAttribute{
+																							Computed:    true,
+																							Optional:    true,
+																							Default:     stringdefault.StaticString(`127.0.0.1`),
+																							Description: `A string representing a host name, such as example.com. Default: "127.0.0.1"`,
+																						},
+																						"port": schema.Int64Attribute{
+																							Computed:    true,
+																							Optional:    true,
+																							Default:     int64default.StaticInt64(6379),
+																							Description: `An integer representing a port number between 0 and 65535, inclusive. Default: 6379`,
+																							Validators: []validator.Int64{
+																								int64validator.Between(0, 65535),
+																							},
+																						},
+																					},
+																				},
+																				Description: `Sentinel node addresses to use for Redis connections when the ` + "`" + `redis` + "`" + ` strategy is defined. Defining this field implies using a Redis Sentinel. The minimum length of the array is 1 element.`,
+																				Validators: []validator.List{
+																					listvalidator.SizeAtLeast(1),
+																				},
+																			},
+																			"password": schema.StringAttribute{
+																				Optional: true,
+																				MarkdownDescription: `Sentinel password to authenticate with a Redis Sentinel instance. If undefined, no AUTH commands are sent to Redis Sentinels.` + "\n" +
+																					`This field is [referenceable](https://developer.konghq.com/gateway/entities/vault/#how-do-i-reference-secrets-stored-in-a-vault).`,
+																			},
+																			"role": schema.StringAttribute{
+																				Computed:    true,
+																				Optional:    true,
+																				Description: `Sentinel role to use for Redis connections when the ` + "`" + `redis` + "`" + ` strategy is defined. Defining this value implies using Redis Sentinel. possible known values include one of ["any", "master", "slave"]`,
+																			},
+																			"username": schema.StringAttribute{
+																				Optional: true,
+																				MarkdownDescription: `Sentinel username to authenticate with a Redis Sentinel instance. If undefined, ACL authentication won't be performed. This requires Redis v6.2.0+.` + "\n" +
+																					`This field is [referenceable](https://developer.konghq.com/gateway/entities/vault/#how-do-i-reference-secrets-stored-in-a-vault).`,
+																			},
+																		},
+																		Description: `Configuration for Redis Sentinel.`,
+																	},
+																	"server_name": schema.StringAttribute{
+																		Optional: true,
+																		MarkdownDescription: `A string representing an SNI (server name indication) value for TLS.` + "\n" +
+																			`This field is [referenceable](https://developer.konghq.com/gateway/entities/vault/#how-do-i-reference-secrets-stored-in-a-vault).`,
+																	},
+																	"ssl": schema.BoolAttribute{
+																		Computed:    true,
+																		Optional:    true,
+																		Default:     booldefault.StaticBool(true),
+																		Description: `If set to true, uses SSL to connect to Redis. Default: true`,
+																	},
+																	"ssl_verify": schema.BoolAttribute{
+																		Computed:    true,
+																		Optional:    true,
+																		Default:     booldefault.StaticBool(true),
+																		Description: `If set to true, verifies the validity of the server SSL certificate. If setting this parameter, also configure ` + "`" + `lua_ssl_trusted_certificate` + "`" + ` in ` + "`" + `kong.conf` + "`" + ` to specify the CA (or server) certificate used by your Redis server. You may also need to configure ` + "`" + `lua_ssl_verify_depth` + "`" + ` accordingly. Default: true`,
+																	},
+																	"username": schema.StringAttribute{
+																		Optional: true,
+																		MarkdownDescription: `Username to use for Redis connections. If undefined, ACL authentication won't be performed. This requires Redis v6.0.0+. To be compatible with Redis v5.x.y, you can set it to ` + "`" + `default` + "`" + `.` + "\n" +
+																			`This field is [referenceable](https://developer.konghq.com/gateway/entities/vault/#how-do-i-reference-secrets-stored-in-a-vault).`,
+																	},
+																},
+																MarkdownDescription: `Stores session affinity state in Redis, so that all data plane nodes share it.` + "\n" +
+																	`Set the inline connection details or reference a Datastore with purpose ` + "`" + `session-affinity` + "`" + `.` + "\n" +
+																	`The Datastore overrides the inline details and must have type ` + "`" + `redis-ee` + "`" + `.`,
+																Validators: []validator.Object{
+																	objectvalidator.ConflictsWith(path.Expressions{
+																		path.MatchRelative().AtParent().AtName("local"),
+																	}...),
+																},
+															},
+														},
+														Description: `Where session affinity state is stored.`,
+													},
+													"ttl": schema.Int64Attribute{
+														Computed:    true,
+														Optional:    true,
+														Default:     int64default.StaticInt64(21600),
+														Description: `The time in seconds that a conversation's preferred target is kept. Default: 21600`,
+														Validators: []validator.Int64{
+															int64validator.Between(1, 2147483646),
+														},
+													},
+												},
+												MarkdownDescription: `Sends later requests in a conversation to the target that served the earlier turn, if that` + "\n" +
+													`target can still take the request. This improves reuse of the provider's prompt cache.` + "\n" +
+													`Requests are matched by conversation content and provider response IDs, not by a session` + "\n" +
+													`header. Requests with the same conversation content can go to the same target. If the` + "\n" +
+													`preferred target is not available, the balancer algorithm picks the target.`,
 											},
 											"slots": schema.Int64Attribute{
 												Computed:    true,
@@ -827,11 +2627,14 @@ func (r *AIGatewayModelResource) Schema(ctx context.Context, req resource.Schema
 																		Optional: true,
 																		Attributes: map[string]schema.Attribute{
 																			"api_endpoint": schema.StringAttribute{
-																				Computed:    true,
-																				Optional:    true,
-																				Description: `The custom API endpoint for the Gemini model. Not Null`,
+																				Optional: true,
+																				MarkdownDescription: `The Vertex AI API endpoint (hostname) for the Gemini model.` + "\n" +
+																					`When unset, it is derived from ` + "`" + `location_id` + "`" + ` as ` + "`" + `aiplatform.googleapis.com` + "`" + `` + "\n" +
+																					`when the location is ` + "`" + `global` + "`" + `, ` + "`" + `aiplatform.{us,eu}.rep.googleapis.com` + "`" + `` + "\n" +
+																					`when the location is ` + "`" + `us` + "`" + ` or ` + "`" + `eu` + "`" + `, and ` + "`" + `{location_id}-aiplatform.googleapis.com` + "`" + `` + "\n" +
+																					`otherwise.` + "\n" +
+																					`An explicitly set value always takes precedence over the derived endpoint.`,
 																				Validators: []validator.String{
-																					speakeasy_stringvalidators.NotNull(),
 																					stringvalidator.UTF8LengthAtLeast(1),
 																				},
 																			},
@@ -1048,6 +2851,366 @@ func (r *AIGatewayModelResource) Schema(ctx context.Context, req resource.Schema
 												Validators: []validator.Int64{
 													int64validator.Between(0, 32767),
 												},
+											},
+											"session_affinity": schema.SingleNestedAttribute{
+												Optional: true,
+												Attributes: map[string]schema.Attribute{
+													"enabled": schema.BoolAttribute{
+														Computed:    true,
+														Optional:    true,
+														Default:     booldefault.StaticBool(true),
+														Description: `Whether session affinity is enabled. Default: true`,
+													},
+													"storage": schema.SingleNestedAttribute{
+														Computed: true,
+														Optional: true,
+														Attributes: map[string]schema.Attribute{
+															"local": schema.SingleNestedAttribute{
+																Optional: true,
+																MarkdownDescription: `Stores session affinity state in the memory of each data plane node. A request that` + "\n" +
+																	`reaches a different node does not find the earlier target, so the balancer algorithm` + "\n" +
+																	`picks the target.`,
+																Validators: []validator.Object{
+																	objectvalidator.ConflictsWith(path.Expressions{
+																		path.MatchRelative().AtParent().AtName("redis"),
+																	}...),
+																},
+															},
+															"redis": schema.SingleNestedAttribute{
+																Optional: true,
+																Attributes: map[string]schema.Attribute{
+																	"cloud_authentication": schema.SingleNestedAttribute{
+																		Computed: true,
+																		Optional: true,
+																		Attributes: map[string]schema.Attribute{
+																			"aws": schema.SingleNestedAttribute{
+																				Optional: true,
+																				Attributes: map[string]schema.Attribute{
+																					"access_key_id": schema.StringAttribute{
+																						Optional: true,
+																						MarkdownDescription: `AWS Access Key ID to be used for authentication.` + "\n" +
+																							`This field is [referenceable](https://developer.konghq.com/gateway/entities/vault/#how-do-i-reference-secrets-stored-in-a-vault).`,
+																					},
+																					"assume_role_arn": schema.StringAttribute{
+																						Optional: true,
+																						MarkdownDescription: `The ARN of the IAM role to assume for generating ElastiCache IAM authentication tokens.` + "\n" +
+																							`This field is [referenceable](https://developer.konghq.com/gateway/entities/vault/#how-do-i-reference-secrets-stored-in-a-vault).`,
+																					},
+																					"cache_name": schema.StringAttribute{
+																						Optional: true,
+																						MarkdownDescription: `The name of the AWS Elasticache cluster.` + "\n" +
+																							`This field is [referenceable](https://developer.konghq.com/gateway/entities/vault/#how-do-i-reference-secrets-stored-in-a-vault).`,
+																					},
+																					"is_serverless": schema.BoolAttribute{
+																						Computed:    true,
+																						Optional:    true,
+																						Default:     booldefault.StaticBool(true),
+																						Description: `This flag specifies whether the cluster is serverless. Default: true`,
+																					},
+																					"region": schema.StringAttribute{
+																						Optional: true,
+																						MarkdownDescription: `The region of the AWS ElastiCache cluster.` + "\n" +
+																							`This field is [referenceable](https://developer.konghq.com/gateway/entities/vault/#how-do-i-reference-secrets-stored-in-a-vault).`,
+																					},
+																					"role_session_name": schema.StringAttribute{
+																						Optional: true,
+																						MarkdownDescription: `The session name for the temporary credentials when assuming the IAM role.` + "\n" +
+																							`This field is [referenceable](https://developer.konghq.com/gateway/entities/vault/#how-do-i-reference-secrets-stored-in-a-vault).`,
+																					},
+																					"secret_access_key": schema.StringAttribute{
+																						Optional: true,
+																						MarkdownDescription: `AWS Secret Access Key.` + "\n" +
+																							`This field is [referenceable](https://developer.konghq.com/gateway/entities/vault/#how-do-i-reference-secrets-stored-in-a-vault).`,
+																					},
+																				},
+																				Description: `AWS specific configs for connecting to a Cloud Provider's redis instance.`,
+																				Validators: []validator.Object{
+																					objectvalidator.ConflictsWith(path.Expressions{
+																						path.MatchRelative().AtParent().AtName("azure"),
+																						path.MatchRelative().AtParent().AtName("gcp"),
+																					}...),
+																				},
+																			},
+																			"azure": schema.SingleNestedAttribute{
+																				Optional: true,
+																				Attributes: map[string]schema.Attribute{
+																					"client_id": schema.StringAttribute{
+																						Optional: true,
+																						MarkdownDescription: `Azure Client ID.` + "\n" +
+																							`This field is [referenceable](https://developer.konghq.com/gateway/entities/vault/#how-do-i-reference-secrets-stored-in-a-vault).`,
+																					},
+																					"client_secret": schema.StringAttribute{
+																						Optional: true,
+																						MarkdownDescription: `Azure Client Secret.` + "\n" +
+																							`This field is [referenceable](https://developer.konghq.com/gateway/entities/vault/#how-do-i-reference-secrets-stored-in-a-vault).`,
+																					},
+																					"tenant_id": schema.StringAttribute{
+																						Optional: true,
+																						MarkdownDescription: `Azure Tenant ID.` + "\n" +
+																							`This field is [referenceable](https://developer.konghq.com/gateway/entities/vault/#how-do-i-reference-secrets-stored-in-a-vault).`,
+																					},
+																				},
+																				Description: `Azure specific configs for connecting to a Cloud Provider's redis instance.`,
+																				Validators: []validator.Object{
+																					objectvalidator.ConflictsWith(path.Expressions{
+																						path.MatchRelative().AtParent().AtName("aws"),
+																						path.MatchRelative().AtParent().AtName("gcp"),
+																					}...),
+																				},
+																			},
+																			"gcp": schema.SingleNestedAttribute{
+																				Optional: true,
+																				Attributes: map[string]schema.Attribute{
+																					"service_account_json": schema.StringAttribute{
+																						Optional: true,
+																						MarkdownDescription: `GCP Service Account JSON.` + "\n" +
+																							`This field is [referenceable](https://developer.konghq.com/gateway/entities/vault/#how-do-i-reference-secrets-stored-in-a-vault).`,
+																					},
+																				},
+																				Description: `GCP specific configs for connecting to a Cloud Provider's redis instance.`,
+																				Validators: []validator.Object{
+																					objectvalidator.ConflictsWith(path.Expressions{
+																						path.MatchRelative().AtParent().AtName("aws"),
+																						path.MatchRelative().AtParent().AtName("azure"),
+																					}...),
+																				},
+																			},
+																		},
+																		Description: `Auth related config for connecting to a Cloud Provider's Redis instance.`,
+																	},
+																	"cluster": schema.SingleNestedAttribute{
+																		Optional: true,
+																		Attributes: map[string]schema.Attribute{
+																			"max_redirections": schema.Int64Attribute{
+																				Computed:    true,
+																				Optional:    true,
+																				Default:     int64default.StaticInt64(5),
+																				Description: `Maximum retry attempts for redirection. Default: 5`,
+																				Validators: []validator.Int64{
+																					int64validator.Between(0, 2147483646),
+																				},
+																			},
+																			"nodes": schema.ListNestedAttribute{
+																				Optional: true,
+																				NestedObject: schema.NestedAttributeObject{
+																					Validators: []validator.Object{
+																						speakeasy_objectvalidators.NotNull(),
+																					},
+																					Attributes: map[string]schema.Attribute{
+																						"ip": schema.StringAttribute{
+																							Computed:    true,
+																							Optional:    true,
+																							Default:     stringdefault.StaticString(`127.0.0.1`),
+																							Description: `A string representing a host name, such as example.com. Default: "127.0.0.1"`,
+																						},
+																						"port": schema.Int64Attribute{
+																							Computed:    true,
+																							Optional:    true,
+																							Default:     int64default.StaticInt64(6379),
+																							Description: `An integer representing a port number between 0 and 65535, inclusive. Default: 6379`,
+																							Validators: []validator.Int64{
+																								int64validator.Between(0, 65535),
+																							},
+																						},
+																					},
+																				},
+																				Description: `Cluster addresses to use for Redis connections when the ` + "`" + `redis` + "`" + ` strategy is defined. Defining this field implies using a Redis Cluster. The minimum length of the array is 1 element.`,
+																				Validators: []validator.List{
+																					listvalidator.SizeAtLeast(1),
+																				},
+																			},
+																		},
+																		Description: `Cluster configuration for the Redis connection.`,
+																	},
+																	"connect_timeout": schema.Int64Attribute{
+																		Computed:    true,
+																		Optional:    true,
+																		Default:     int64default.StaticInt64(2000),
+																		Description: `An integer representing a timeout in milliseconds. Must be between 0 and 2^31-2. Default: 2000`,
+																		Validators: []validator.Int64{
+																			int64validator.Between(0, 2147483646),
+																		},
+																	},
+																	"connection_is_proxied": schema.BoolAttribute{
+																		Computed:    true,
+																		Optional:    true,
+																		Default:     booldefault.StaticBool(false),
+																		Description: `If the connection to Redis is proxied (e.g. Envoy), set it ` + "`" + `true` + "`" + `. Set the ` + "`" + `host` + "`" + ` and ` + "`" + `port` + "`" + ` to point to the proxy address. Default: false`,
+																	},
+																	"database": schema.Int64Attribute{
+																		Computed:    true,
+																		Optional:    true,
+																		Default:     int64default.StaticInt64(0),
+																		Description: `Database to use for the Redis connection when using the ` + "`" + `redis` + "`" + ` strategy. Default: 0`,
+																		Validators: []validator.Int64{
+																			int64validator.Between(0, 2147483646),
+																		},
+																	},
+																	"host": schema.StringAttribute{
+																		Computed: true,
+																		Optional: true,
+																		Default:  stringdefault.StaticString(`127.0.0.1`),
+																		MarkdownDescription: `A string representing a host name, such as example.com.` + "\n" +
+																			`This field is [referenceable](https://developer.konghq.com/gateway/entities/vault/#how-do-i-reference-secrets-stored-in-a-vault).` + "\n" +
+																			`Default: "127.0.0.1"`,
+																	},
+																	"keepalive": schema.SingleNestedAttribute{
+																		Optional: true,
+																		Attributes: map[string]schema.Attribute{
+																			"backlog": schema.Int64Attribute{
+																				Optional:    true,
+																				Description: `Limits the total number of opened connections for a pool. If the connection pool is full, connection queues above the limit go into the backlog queue. If the backlog queue is full, subsequent connect operations fail and return ` + "`" + `nil` + "`" + `. Queued operations (subject to set timeouts) resume once the number of connections in the pool is less than ` + "`" + `pool_size` + "`" + `. If latency is high or throughput is low, try increasing this value. Empirically, this value is larger than ` + "`" + `pool_size` + "`" + `.`,
+																				Validators: []validator.Int64{
+																					int64validator.Between(0, 2147483646),
+																				},
+																			},
+																			"pool_size": schema.Int64Attribute{
+																				Computed:    true,
+																				Optional:    true,
+																				Default:     int64default.StaticInt64(256),
+																				Description: `The size limit for every cosocket connection pool associated with every remote server, per worker process. If neither ` + "`" + `pool_size` + "`" + ` nor ` + "`" + `backlog` + "`" + ` is specified, no pool is created. If ` + "`" + `pool_size` + "`" + ` isn't specified but ` + "`" + `backlog` + "`" + ` is specified, then the pool uses the default value. Try to increase (e.g. 512) this value if latency is high or throughput is low. Default: 256`,
+																				Validators: []validator.Int64{
+																					int64validator.Between(1, 2147483646),
+																				},
+																			},
+																		},
+																		Description: `Keepalive configuration for the Redis connection.`,
+																	},
+																	"password": schema.StringAttribute{
+																		Optional: true,
+																		MarkdownDescription: `Password to use for Redis connections. If undefined, no AUTH commands are sent to Redis.` + "\n" +
+																			`This field is [referenceable](https://developer.konghq.com/gateway/entities/vault/#how-do-i-reference-secrets-stored-in-a-vault).`,
+																	},
+																	"port": schema.StringAttribute{
+																		Computed: true,
+																		Optional: true,
+																		Default:  stringdefault.StaticString(`6379`),
+																		MarkdownDescription: `An integer representing a port number between 0 and 65535, inclusive.` + "\n" +
+																			`This field is [referenceable](https://developer.konghq.com/gateway/entities/vault/#how-do-i-reference-secrets-stored-in-a-vault).` + "\n" +
+																			`Default: "6379"`,
+																	},
+																	"read_timeout": schema.Int64Attribute{
+																		Computed:    true,
+																		Optional:    true,
+																		Default:     int64default.StaticInt64(2000),
+																		Description: `An integer representing a timeout in milliseconds. Must be between 0 and 2^31-2. Default: 2000`,
+																		Validators: []validator.Int64{
+																			int64validator.Between(0, 2147483646),
+																		},
+																	},
+																	"send_timeout": schema.Int64Attribute{
+																		Computed:    true,
+																		Optional:    true,
+																		Default:     int64default.StaticInt64(2000),
+																		Description: `An integer representing a timeout in milliseconds. Must be between 0 and 2^31-2. Default: 2000`,
+																		Validators: []validator.Int64{
+																			int64validator.Between(0, 2147483646),
+																		},
+																	},
+																	"sentinel": schema.SingleNestedAttribute{
+																		Optional: true,
+																		Attributes: map[string]schema.Attribute{
+																			"master": schema.StringAttribute{
+																				Optional:    true,
+																				Description: `Sentinel master to use for Redis connections. Defining this value implies using Redis Sentinel.`,
+																			},
+																			"nodes": schema.ListNestedAttribute{
+																				Optional: true,
+																				NestedObject: schema.NestedAttributeObject{
+																					Validators: []validator.Object{
+																						speakeasy_objectvalidators.NotNull(),
+																					},
+																					Attributes: map[string]schema.Attribute{
+																						"host": schema.StringAttribute{
+																							Computed:    true,
+																							Optional:    true,
+																							Default:     stringdefault.StaticString(`127.0.0.1`),
+																							Description: `A string representing a host name, such as example.com. Default: "127.0.0.1"`,
+																						},
+																						"port": schema.Int64Attribute{
+																							Computed:    true,
+																							Optional:    true,
+																							Default:     int64default.StaticInt64(6379),
+																							Description: `An integer representing a port number between 0 and 65535, inclusive. Default: 6379`,
+																							Validators: []validator.Int64{
+																								int64validator.Between(0, 65535),
+																							},
+																						},
+																					},
+																				},
+																				Description: `Sentinel node addresses to use for Redis connections when the ` + "`" + `redis` + "`" + ` strategy is defined. Defining this field implies using a Redis Sentinel. The minimum length of the array is 1 element.`,
+																				Validators: []validator.List{
+																					listvalidator.SizeAtLeast(1),
+																				},
+																			},
+																			"password": schema.StringAttribute{
+																				Optional: true,
+																				MarkdownDescription: `Sentinel password to authenticate with a Redis Sentinel instance. If undefined, no AUTH commands are sent to Redis Sentinels.` + "\n" +
+																					`This field is [referenceable](https://developer.konghq.com/gateway/entities/vault/#how-do-i-reference-secrets-stored-in-a-vault).`,
+																			},
+																			"role": schema.StringAttribute{
+																				Computed:    true,
+																				Optional:    true,
+																				Description: `Sentinel role to use for Redis connections when the ` + "`" + `redis` + "`" + ` strategy is defined. Defining this value implies using Redis Sentinel. possible known values include one of ["any", "master", "slave"]`,
+																			},
+																			"username": schema.StringAttribute{
+																				Optional: true,
+																				MarkdownDescription: `Sentinel username to authenticate with a Redis Sentinel instance. If undefined, ACL authentication won't be performed. This requires Redis v6.2.0+.` + "\n" +
+																					`This field is [referenceable](https://developer.konghq.com/gateway/entities/vault/#how-do-i-reference-secrets-stored-in-a-vault).`,
+																			},
+																		},
+																		Description: `Configuration for Redis Sentinel.`,
+																	},
+																	"server_name": schema.StringAttribute{
+																		Optional: true,
+																		MarkdownDescription: `A string representing an SNI (server name indication) value for TLS.` + "\n" +
+																			`This field is [referenceable](https://developer.konghq.com/gateway/entities/vault/#how-do-i-reference-secrets-stored-in-a-vault).`,
+																	},
+																	"ssl": schema.BoolAttribute{
+																		Computed:    true,
+																		Optional:    true,
+																		Default:     booldefault.StaticBool(true),
+																		Description: `If set to true, uses SSL to connect to Redis. Default: true`,
+																	},
+																	"ssl_verify": schema.BoolAttribute{
+																		Computed:    true,
+																		Optional:    true,
+																		Default:     booldefault.StaticBool(true),
+																		Description: `If set to true, verifies the validity of the server SSL certificate. If setting this parameter, also configure ` + "`" + `lua_ssl_trusted_certificate` + "`" + ` in ` + "`" + `kong.conf` + "`" + ` to specify the CA (or server) certificate used by your Redis server. You may also need to configure ` + "`" + `lua_ssl_verify_depth` + "`" + ` accordingly. Default: true`,
+																	},
+																	"username": schema.StringAttribute{
+																		Optional: true,
+																		MarkdownDescription: `Username to use for Redis connections. If undefined, ACL authentication won't be performed. This requires Redis v6.0.0+. To be compatible with Redis v5.x.y, you can set it to ` + "`" + `default` + "`" + `.` + "\n" +
+																			`This field is [referenceable](https://developer.konghq.com/gateway/entities/vault/#how-do-i-reference-secrets-stored-in-a-vault).`,
+																	},
+																},
+																MarkdownDescription: `Stores session affinity state in Redis, so that all data plane nodes share it.` + "\n" +
+																	`Set the inline connection details or reference a Datastore with purpose ` + "`" + `session-affinity` + "`" + `.` + "\n" +
+																	`The Datastore overrides the inline details and must have type ` + "`" + `redis-ee` + "`" + `.`,
+																Validators: []validator.Object{
+																	objectvalidator.ConflictsWith(path.Expressions{
+																		path.MatchRelative().AtParent().AtName("local"),
+																	}...),
+																},
+															},
+														},
+														Description: `Where session affinity state is stored.`,
+													},
+													"ttl": schema.Int64Attribute{
+														Computed:    true,
+														Optional:    true,
+														Default:     int64default.StaticInt64(21600),
+														Description: `The time in seconds that a conversation's preferred target is kept. Default: 21600`,
+														Validators: []validator.Int64{
+															int64validator.Between(1, 2147483646),
+														},
+													},
+												},
+												MarkdownDescription: `Sends later requests in a conversation to the target that served the earlier turn, if that` + "\n" +
+													`target can still take the request. This improves reuse of the provider's prompt cache.` + "\n" +
+													`Requests are matched by conversation content and provider response IDs, not by a session` + "\n" +
+													`header. Requests with the same conversation content can go to the same target. If the` + "\n" +
+													`preferred target is not available, the balancer algorithm picks the target.`,
 											},
 											"slots": schema.Int64Attribute{
 												Computed:    true,
@@ -1551,8 +3714,8 @@ func (r *AIGatewayModelResource) Schema(ctx context.Context, req resource.Schema
 								Computed: true,
 								Optional: true,
 								MarkdownDescription: `The maximum size, in bytes, of a request body that the gateway reads and sends to the model.` + "\n" +
-									`A request with a larger body fails. Set to 0 for no limit.        ` + "\n" +
-									`If you do not set a value, the gateway uses the request size limit that the model's providers publish, ` + "\n" +
+									`A request with a larger body fails. Set to 0 for no limit.` + "\n" +
+									`If you do not set a value, the gateway uses the request size limit that the model's providers publish,` + "\n" +
 									`with defaults to 8 MB.` + "\n" +
 									`If the targets use more than one provider, the gateway uses the highest of these limits.`,
 								Validators: []validator.Int64{
@@ -1807,12 +3970,9 @@ func (r *AIGatewayModelResource) Schema(ctx context.Context, req resource.Schema
 									Default:  stringdefault.StaticString(`semantic-balancer`),
 									MarkdownDescription: `The model feature that uses the datastore. ` + "`" + `semantic-balancer` + "`" + ` supplies the connection of the` + "\n" +
 										`model vector store.` + "\n" +
-										`Default: "semantic-balancer"; must be "semantic-balancer"`,
-									Validators: []validator.String{
-										stringvalidator.OneOf(
-											"semantic-balancer",
-										),
-									},
+										`` + "\n" +
+										`**` + "`" + `session-affinity` + "`" + ` requires a minimum runtime version of ` + "`" + `2.4` + "`" + `**.` + "\n" +
+										`possible known values include one of ["semantic-balancer", "session-affinity"]; Default: "semantic-balancer"`,
 								},
 							},
 						},
@@ -2176,6 +4336,12 @@ func (r *AIGatewayModelResource) Schema(ctx context.Context, req resource.Schema
 														float64validator.Between(0, 1),
 													},
 												},
+												"upstream_base_url": schema.StringAttribute{
+													Optional: true,
+													MarkdownDescription: `Base URL used instead of the provider's default upstream endpoint, for regional or private endpoints. It overrides only the scheme, host, and base path; the gateway appends the path of each capability the target serves, so a single target can serve several capabilities from the same base. Mutually exclusive with ` + "`" + `upstream_url` + "`" + `, which replaces the full URL. Providers without a default upstream URL ignore it.` + "\n" +
+														`` + "\n" +
+														`**Requires a minimum runtime version of ` + "`" + `2.4` + "`" + `**.`,
+												},
 												"upstream_url": schema.StringAttribute{
 													Optional:    true,
 													Description: `The upstream URL for the model endpoint.`,
@@ -2198,14 +4364,17 @@ func (r *AIGatewayModelResource) Schema(ctx context.Context, req resource.Schema
 													path.MatchRelative().AtParent().AtName("dashscope"),
 													path.MatchRelative().AtParent().AtName("databricks"),
 													path.MatchRelative().AtParent().AtName("deepseek"),
+													path.MatchRelative().AtParent().AtName("fireworks"),
 													path.MatchRelative().AtParent().AtName("gemini"),
 													path.MatchRelative().AtParent().AtName("huggingface"),
 													path.MatchRelative().AtParent().AtName("kimi"),
 													path.MatchRelative().AtParent().AtName("llama2"),
+													path.MatchRelative().AtParent().AtName("meta"),
 													path.MatchRelative().AtParent().AtName("mistral"),
 													path.MatchRelative().AtParent().AtName("ollama"),
 													path.MatchRelative().AtParent().AtName("openai"),
 													path.MatchRelative().AtParent().AtName("sagemaker"),
+													path.MatchRelative().AtParent().AtName("togetherai"),
 													path.MatchRelative().AtParent().AtName("typesafe"),
 													path.MatchRelative().AtParent().AtName("vercel"),
 													path.MatchRelative().AtParent().AtName("vllm"),
@@ -2491,6 +4660,12 @@ func (r *AIGatewayModelResource) Schema(ctx context.Context, req resource.Schema
 														float64validator.Between(0, 1),
 													},
 												},
+												"upstream_base_url": schema.StringAttribute{
+													Optional: true,
+													MarkdownDescription: `Base URL used instead of the provider's default upstream endpoint, for regional or private endpoints. It overrides only the scheme, host, and base path; the gateway appends the path of each capability the target serves, so a single target can serve several capabilities from the same base. Mutually exclusive with ` + "`" + `upstream_url` + "`" + `, which replaces the full URL. Providers without a default upstream URL ignore it.` + "\n" +
+														`` + "\n" +
+														`**Requires a minimum runtime version of ` + "`" + `2.4` + "`" + `**.`,
+												},
 												"upstream_url": schema.StringAttribute{
 													Optional:    true,
 													Description: `The upstream URL for the model endpoint.`,
@@ -2507,14 +4682,17 @@ func (r *AIGatewayModelResource) Schema(ctx context.Context, req resource.Schema
 													path.MatchRelative().AtParent().AtName("dashscope"),
 													path.MatchRelative().AtParent().AtName("databricks"),
 													path.MatchRelative().AtParent().AtName("deepseek"),
+													path.MatchRelative().AtParent().AtName("fireworks"),
 													path.MatchRelative().AtParent().AtName("gemini"),
 													path.MatchRelative().AtParent().AtName("huggingface"),
 													path.MatchRelative().AtParent().AtName("kimi"),
 													path.MatchRelative().AtParent().AtName("llama2"),
+													path.MatchRelative().AtParent().AtName("meta"),
 													path.MatchRelative().AtParent().AtName("mistral"),
 													path.MatchRelative().AtParent().AtName("ollama"),
 													path.MatchRelative().AtParent().AtName("openai"),
 													path.MatchRelative().AtParent().AtName("sagemaker"),
+													path.MatchRelative().AtParent().AtName("togetherai"),
 													path.MatchRelative().AtParent().AtName("typesafe"),
 													path.MatchRelative().AtParent().AtName("vercel"),
 													path.MatchRelative().AtParent().AtName("vllm"),
@@ -2779,6 +4957,12 @@ func (r *AIGatewayModelResource) Schema(ctx context.Context, req resource.Schema
 														float64validator.Between(0, 1),
 													},
 												},
+												"upstream_base_url": schema.StringAttribute{
+													Optional: true,
+													MarkdownDescription: `Base URL used instead of the provider's default upstream endpoint, for regional or private endpoints. It overrides only the scheme, host, and base path; the gateway appends the path of each capability the target serves, so a single target can serve several capabilities from the same base. Mutually exclusive with ` + "`" + `upstream_url` + "`" + `, which replaces the full URL. Providers without a default upstream URL ignore it.` + "\n" +
+														`` + "\n" +
+														`**Requires a minimum runtime version of ` + "`" + `2.4` + "`" + `**.`,
+												},
 												"upstream_url": schema.StringAttribute{
 													Optional:    true,
 													Description: `The upstream URL for the model endpoint.`,
@@ -2801,14 +4985,17 @@ func (r *AIGatewayModelResource) Schema(ctx context.Context, req resource.Schema
 													path.MatchRelative().AtParent().AtName("dashscope"),
 													path.MatchRelative().AtParent().AtName("databricks"),
 													path.MatchRelative().AtParent().AtName("deepseek"),
+													path.MatchRelative().AtParent().AtName("fireworks"),
 													path.MatchRelative().AtParent().AtName("gemini"),
 													path.MatchRelative().AtParent().AtName("huggingface"),
 													path.MatchRelative().AtParent().AtName("kimi"),
 													path.MatchRelative().AtParent().AtName("llama2"),
+													path.MatchRelative().AtParent().AtName("meta"),
 													path.MatchRelative().AtParent().AtName("mistral"),
 													path.MatchRelative().AtParent().AtName("ollama"),
 													path.MatchRelative().AtParent().AtName("openai"),
 													path.MatchRelative().AtParent().AtName("sagemaker"),
+													path.MatchRelative().AtParent().AtName("togetherai"),
 													path.MatchRelative().AtParent().AtName("typesafe"),
 													path.MatchRelative().AtParent().AtName("vercel"),
 													path.MatchRelative().AtParent().AtName("vllm"),
@@ -3107,6 +5294,12 @@ func (r *AIGatewayModelResource) Schema(ctx context.Context, req resource.Schema
 														float64validator.Between(0, 1),
 													},
 												},
+												"upstream_base_url": schema.StringAttribute{
+													Optional: true,
+													MarkdownDescription: `Base URL used instead of the provider's default upstream endpoint, for regional or private endpoints. It overrides only the scheme, host, and base path; the gateway appends the path of each capability the target serves, so a single target can serve several capabilities from the same base. Mutually exclusive with ` + "`" + `upstream_url` + "`" + `, which replaces the full URL. Providers without a default upstream URL ignore it.` + "\n" +
+														`` + "\n" +
+														`**Requires a minimum runtime version of ` + "`" + `2.4` + "`" + `**.`,
+												},
 												"upstream_url": schema.StringAttribute{
 													Optional:    true,
 													Description: `The upstream URL for the model endpoint.`,
@@ -3134,14 +5327,17 @@ func (r *AIGatewayModelResource) Schema(ctx context.Context, req resource.Schema
 													path.MatchRelative().AtParent().AtName("dashscope"),
 													path.MatchRelative().AtParent().AtName("databricks"),
 													path.MatchRelative().AtParent().AtName("deepseek"),
+													path.MatchRelative().AtParent().AtName("fireworks"),
 													path.MatchRelative().AtParent().AtName("gemini"),
 													path.MatchRelative().AtParent().AtName("huggingface"),
 													path.MatchRelative().AtParent().AtName("kimi"),
 													path.MatchRelative().AtParent().AtName("llama2"),
+													path.MatchRelative().AtParent().AtName("meta"),
 													path.MatchRelative().AtParent().AtName("mistral"),
 													path.MatchRelative().AtParent().AtName("ollama"),
 													path.MatchRelative().AtParent().AtName("openai"),
 													path.MatchRelative().AtParent().AtName("sagemaker"),
+													path.MatchRelative().AtParent().AtName("togetherai"),
 													path.MatchRelative().AtParent().AtName("typesafe"),
 													path.MatchRelative().AtParent().AtName("vercel"),
 													path.MatchRelative().AtParent().AtName("vllm"),
@@ -3406,6 +5602,12 @@ func (r *AIGatewayModelResource) Schema(ctx context.Context, req resource.Schema
 														float64validator.Between(0, 1),
 													},
 												},
+												"upstream_base_url": schema.StringAttribute{
+													Optional: true,
+													MarkdownDescription: `Base URL used instead of the provider's default upstream endpoint, for regional or private endpoints. It overrides only the scheme, host, and base path; the gateway appends the path of each capability the target serves, so a single target can serve several capabilities from the same base. Mutually exclusive with ` + "`" + `upstream_url` + "`" + `, which replaces the full URL. Providers without a default upstream URL ignore it.` + "\n" +
+														`` + "\n" +
+														`**Requires a minimum runtime version of ` + "`" + `2.4` + "`" + `**.`,
+												},
 												"upstream_url": schema.StringAttribute{
 													Optional:    true,
 													Description: `The upstream URL for the model endpoint.`,
@@ -3422,14 +5624,17 @@ func (r *AIGatewayModelResource) Schema(ctx context.Context, req resource.Schema
 													path.MatchRelative().AtParent().AtName("dashscope"),
 													path.MatchRelative().AtParent().AtName("databricks"),
 													path.MatchRelative().AtParent().AtName("deepseek"),
+													path.MatchRelative().AtParent().AtName("fireworks"),
 													path.MatchRelative().AtParent().AtName("gemini"),
 													path.MatchRelative().AtParent().AtName("huggingface"),
 													path.MatchRelative().AtParent().AtName("kimi"),
 													path.MatchRelative().AtParent().AtName("llama2"),
+													path.MatchRelative().AtParent().AtName("meta"),
 													path.MatchRelative().AtParent().AtName("mistral"),
 													path.MatchRelative().AtParent().AtName("ollama"),
 													path.MatchRelative().AtParent().AtName("openai"),
 													path.MatchRelative().AtParent().AtName("sagemaker"),
+													path.MatchRelative().AtParent().AtName("togetherai"),
 													path.MatchRelative().AtParent().AtName("typesafe"),
 													path.MatchRelative().AtParent().AtName("vercel"),
 													path.MatchRelative().AtParent().AtName("vllm"),
@@ -3708,6 +5913,12 @@ func (r *AIGatewayModelResource) Schema(ctx context.Context, req resource.Schema
 														float64validator.Between(0, 1),
 													},
 												},
+												"upstream_base_url": schema.StringAttribute{
+													Optional: true,
+													MarkdownDescription: `Base URL used instead of the provider's default upstream endpoint, for regional or private endpoints. It overrides only the scheme, host, and base path; the gateway appends the path of each capability the target serves, so a single target can serve several capabilities from the same base. Mutually exclusive with ` + "`" + `upstream_url` + "`" + `, which replaces the full URL. Providers without a default upstream URL ignore it.` + "\n" +
+														`` + "\n" +
+														`**Requires a minimum runtime version of ` + "`" + `2.4` + "`" + `**.`,
+												},
 												"upstream_url": schema.StringAttribute{
 													Optional:    true,
 													Description: `The upstream URL for the model endpoint.`,
@@ -3730,14 +5941,17 @@ func (r *AIGatewayModelResource) Schema(ctx context.Context, req resource.Schema
 													path.MatchRelative().AtParent().AtName("dashscope"),
 													path.MatchRelative().AtParent().AtName("databricks"),
 													path.MatchRelative().AtParent().AtName("deepseek"),
+													path.MatchRelative().AtParent().AtName("fireworks"),
 													path.MatchRelative().AtParent().AtName("gemini"),
 													path.MatchRelative().AtParent().AtName("huggingface"),
 													path.MatchRelative().AtParent().AtName("kimi"),
 													path.MatchRelative().AtParent().AtName("llama2"),
+													path.MatchRelative().AtParent().AtName("meta"),
 													path.MatchRelative().AtParent().AtName("mistral"),
 													path.MatchRelative().AtParent().AtName("ollama"),
 													path.MatchRelative().AtParent().AtName("openai"),
 													path.MatchRelative().AtParent().AtName("sagemaker"),
+													path.MatchRelative().AtParent().AtName("togetherai"),
 													path.MatchRelative().AtParent().AtName("typesafe"),
 													path.MatchRelative().AtParent().AtName("vercel"),
 													path.MatchRelative().AtParent().AtName("vllm"),
@@ -4008,6 +6222,12 @@ func (r *AIGatewayModelResource) Schema(ctx context.Context, req resource.Schema
 														float64validator.Between(0, 1),
 													},
 												},
+												"upstream_base_url": schema.StringAttribute{
+													Optional: true,
+													MarkdownDescription: `Base URL used instead of the provider's default upstream endpoint, for regional or private endpoints. It overrides only the scheme, host, and base path; the gateway appends the path of each capability the target serves, so a single target can serve several capabilities from the same base. Mutually exclusive with ` + "`" + `upstream_url` + "`" + `, which replaces the full URL. Providers without a default upstream URL ignore it.` + "\n" +
+														`` + "\n" +
+														`**Requires a minimum runtime version of ` + "`" + `2.4` + "`" + `**.`,
+												},
 												"upstream_url": schema.StringAttribute{
 													Optional:    true,
 													Description: `The upstream URL for the model endpoint.`,
@@ -4024,14 +6244,17 @@ func (r *AIGatewayModelResource) Schema(ctx context.Context, req resource.Schema
 													path.MatchRelative().AtParent().AtName("cohere"),
 													path.MatchRelative().AtParent().AtName("databricks"),
 													path.MatchRelative().AtParent().AtName("deepseek"),
+													path.MatchRelative().AtParent().AtName("fireworks"),
 													path.MatchRelative().AtParent().AtName("gemini"),
 													path.MatchRelative().AtParent().AtName("huggingface"),
 													path.MatchRelative().AtParent().AtName("kimi"),
 													path.MatchRelative().AtParent().AtName("llama2"),
+													path.MatchRelative().AtParent().AtName("meta"),
 													path.MatchRelative().AtParent().AtName("mistral"),
 													path.MatchRelative().AtParent().AtName("ollama"),
 													path.MatchRelative().AtParent().AtName("openai"),
 													path.MatchRelative().AtParent().AtName("sagemaker"),
+													path.MatchRelative().AtParent().AtName("togetherai"),
 													path.MatchRelative().AtParent().AtName("typesafe"),
 													path.MatchRelative().AtParent().AtName("vercel"),
 													path.MatchRelative().AtParent().AtName("vllm"),
@@ -4296,16 +6519,20 @@ func (r *AIGatewayModelResource) Schema(ctx context.Context, req resource.Schema
 														float64validator.Between(0, 1),
 													},
 												},
+												"upstream_base_url": schema.StringAttribute{
+													Optional: true,
+													MarkdownDescription: `Base URL used instead of the provider's default upstream endpoint, for regional or private endpoints. It overrides only the scheme, host, and base path; the gateway appends the path of each capability the target serves, so a single target can serve several capabilities from the same base. Mutually exclusive with ` + "`" + `upstream_url` + "`" + `, which replaces the full URL. Providers without a default upstream URL ignore it.` + "\n" +
+														`` + "\n" +
+														`**Requires a minimum runtime version of ` + "`" + `2.4` + "`" + `**.`,
+												},
 												"upstream_url": schema.StringAttribute{
 													Optional:    true,
 													Description: `The upstream URL for the model endpoint.`,
 												},
 												"workspace_instance_id": schema.StringAttribute{
-													Computed:    true,
 													Optional:    true,
-													Description: `The Databricks workspace instance ID. Not Null`,
+													Description: `The Databricks workspace instance ID.`,
 													Validators: []validator.String{
-														speakeasy_stringvalidators.NotNull(),
 														stringvalidator.UTF8LengthAtLeast(1),
 													},
 												},
@@ -4321,14 +6548,17 @@ func (r *AIGatewayModelResource) Schema(ctx context.Context, req resource.Schema
 													path.MatchRelative().AtParent().AtName("cohere"),
 													path.MatchRelative().AtParent().AtName("dashscope"),
 													path.MatchRelative().AtParent().AtName("deepseek"),
+													path.MatchRelative().AtParent().AtName("fireworks"),
 													path.MatchRelative().AtParent().AtName("gemini"),
 													path.MatchRelative().AtParent().AtName("huggingface"),
 													path.MatchRelative().AtParent().AtName("kimi"),
 													path.MatchRelative().AtParent().AtName("llama2"),
+													path.MatchRelative().AtParent().AtName("meta"),
 													path.MatchRelative().AtParent().AtName("mistral"),
 													path.MatchRelative().AtParent().AtName("ollama"),
 													path.MatchRelative().AtParent().AtName("openai"),
 													path.MatchRelative().AtParent().AtName("sagemaker"),
+													path.MatchRelative().AtParent().AtName("togetherai"),
 													path.MatchRelative().AtParent().AtName("typesafe"),
 													path.MatchRelative().AtParent().AtName("vercel"),
 													path.MatchRelative().AtParent().AtName("vllm"),
@@ -4593,6 +6823,12 @@ func (r *AIGatewayModelResource) Schema(ctx context.Context, req resource.Schema
 														float64validator.Between(0, 1),
 													},
 												},
+												"upstream_base_url": schema.StringAttribute{
+													Optional: true,
+													MarkdownDescription: `Base URL used instead of the provider's default upstream endpoint, for regional or private endpoints. It overrides only the scheme, host, and base path; the gateway appends the path of each capability the target serves, so a single target can serve several capabilities from the same base. Mutually exclusive with ` + "`" + `upstream_url` + "`" + `, which replaces the full URL. Providers without a default upstream URL ignore it.` + "\n" +
+														`` + "\n" +
+														`**Requires a minimum runtime version of ` + "`" + `2.4` + "`" + `**.`,
+												},
 												"upstream_url": schema.StringAttribute{
 													Optional:    true,
 													Description: `The upstream URL for the model endpoint.`,
@@ -4609,14 +6845,323 @@ func (r *AIGatewayModelResource) Schema(ctx context.Context, req resource.Schema
 													path.MatchRelative().AtParent().AtName("cohere"),
 													path.MatchRelative().AtParent().AtName("dashscope"),
 													path.MatchRelative().AtParent().AtName("databricks"),
+													path.MatchRelative().AtParent().AtName("fireworks"),
 													path.MatchRelative().AtParent().AtName("gemini"),
 													path.MatchRelative().AtParent().AtName("huggingface"),
 													path.MatchRelative().AtParent().AtName("kimi"),
 													path.MatchRelative().AtParent().AtName("llama2"),
+													path.MatchRelative().AtParent().AtName("meta"),
 													path.MatchRelative().AtParent().AtName("mistral"),
 													path.MatchRelative().AtParent().AtName("ollama"),
 													path.MatchRelative().AtParent().AtName("openai"),
 													path.MatchRelative().AtParent().AtName("sagemaker"),
+													path.MatchRelative().AtParent().AtName("togetherai"),
+													path.MatchRelative().AtParent().AtName("typesafe"),
+													path.MatchRelative().AtParent().AtName("vercel"),
+													path.MatchRelative().AtParent().AtName("vllm"),
+													path.MatchRelative().AtParent().AtName("xai"),
+												}...),
+											},
+										},
+										"fireworks": schema.SingleNestedAttribute{
+											Optional: true,
+											Attributes: map[string]schema.Attribute{
+												"cache_read_cost": schema.Float64Attribute{
+													Optional:    true,
+													Description: `Cost per 1M cache-read (cached) prompt tokens for billing and cost tracking.`,
+													Validators: []validator.Float64{
+														float64validator.AtLeast(0),
+													},
+												},
+												"cache_read_cost_list": schema.ListNestedAttribute{
+													Optional: true,
+													NestedObject: schema.NestedAttributeObject{
+														Validators: []validator.Object{
+															speakeasy_objectvalidators.NotNull(),
+														},
+														Attributes: map[string]schema.Attribute{
+															"cost": schema.Float64Attribute{
+																Computed:    true,
+																Optional:    true,
+																Description: `Cost per 1M tokens for this modal type. Not Null`,
+																Validators: []validator.Float64{
+																	speakeasy_float64validators.NotNull(),
+																	float64validator.AtLeast(0),
+																},
+															},
+															"modal": schema.StringAttribute{
+																Computed:    true,
+																Optional:    true,
+																Description: `The modal type this price applies to. possible known values include one of ["text", "audio", "image", "video"]; Not Null`,
+																Validators: []validator.String{
+																	speakeasy_stringvalidators.NotNull(),
+																},
+															},
+														},
+													},
+													MarkdownDescription: `Per-modality override of ` + "`" + `cache_read_cost` + "`" + `, in cost per 1M cache-read prompt tokens. Set it for models that price each modality separately.` + "\n" +
+														`` + "\n" +
+														`**Requires a minimum runtime version of ` + "`" + `2.1` + "`" + `**.`,
+												},
+												"cache_write_cost": schema.Float64Attribute{
+													Optional:    true,
+													Description: `Cost per 1M cache-write prompt tokens for billing and cost tracking.`,
+													Validators: []validator.Float64{
+														float64validator.AtLeast(0),
+													},
+												},
+												"cache_write_cost_list": schema.ListNestedAttribute{
+													Computed: true,
+													Optional: true,
+													NestedObject: schema.NestedAttributeObject{
+														Validators: []validator.Object{
+															speakeasy_objectvalidators.NotNull(),
+														},
+														Attributes: map[string]schema.Attribute{
+															"cost": schema.Float64Attribute{
+																Computed:    true,
+																Optional:    true,
+																Description: `Cost per 1M cache-write prompt tokens for this TTL. Not Null`,
+																Validators: []validator.Float64{
+																	speakeasy_float64validators.NotNull(),
+																	float64validator.AtLeast(0),
+																},
+															},
+															"ttl": schema.StringAttribute{
+																Computed:    true,
+																Optional:    true,
+																Description: `Cache TTL this price applies to, e.g. "5m" or "1h". Not Null`,
+																Validators: []validator.String{
+																	speakeasy_stringvalidators.NotNull(),
+																	stringvalidator.UTF8LengthAtLeast(1),
+																	stringvalidator.RegexMatches(regexp.MustCompile(`^[0-9]+\.?[0-9]*[hm]$`), "must match pattern "+regexp.MustCompile(`^[0-9]+\.?[0-9]*[hm]$`).String()),
+																},
+															},
+														},
+													},
+													Description: `Per-cache-TTL cache-write pricing; overrides cache_write_cost per TTL. Configure this when the upstream provider charges differently for different cache TTLs.`,
+												},
+												"context_window_factor": schema.ListNestedAttribute{
+													Computed: true,
+													Optional: true,
+													NestedObject: schema.NestedAttributeObject{
+														Validators: []validator.Object{
+															speakeasy_objectvalidators.NotNull(),
+														},
+														Attributes: map[string]schema.Attribute{
+															"above": schema.StringAttribute{
+																Computed:    true,
+																Optional:    true,
+																Description: `Input-token threshold above which the factors apply, e.g. "128k" or "1m". Not Null`,
+																Validators: []validator.String{
+																	speakeasy_stringvalidators.NotNull(),
+																	stringvalidator.UTF8LengthAtLeast(1),
+																	stringvalidator.RegexMatches(regexp.MustCompile(`^[0-9]+\.?[0-9]*[km]$`), "must match pattern "+regexp.MustCompile(`^[0-9]+\.?[0-9]*[km]$`).String()),
+																},
+															},
+															"input_factor": schema.Float64Attribute{
+																Computed:    true,
+																Optional:    true,
+																Description: `Multiplier applied to input pricing above the threshold. Not Null`,
+																Validators: []validator.Float64{
+																	speakeasy_float64validators.NotNull(),
+																	float64validator.AtLeast(0),
+																},
+															},
+															"output_factor": schema.Float64Attribute{
+																Computed:    true,
+																Optional:    true,
+																Description: `Multiplier applied to output pricing above the threshold. Not Null`,
+																Validators: []validator.Float64{
+																	speakeasy_float64validators.NotNull(),
+																	float64validator.AtLeast(0),
+																},
+															},
+														},
+													},
+													Description: `Above an input-token threshold, scale input and output pricing by the corresponding factor.`,
+												},
+												"embeddings_dimensions": schema.Int64Attribute{
+													Optional:    true,
+													Description: `The number of dimensions for embedding outputs.`,
+													Validators: []validator.Int64{
+														int64validator.Between(0, 2147483646),
+													},
+												},
+												"input_cost": schema.Float64Attribute{
+													Optional:    true,
+													Description: `Cost per 1M input tokens for billing and cost tracking.`,
+													Validators: []validator.Float64{
+														float64validator.AtLeast(0),
+													},
+												},
+												"input_cost_list": schema.ListNestedAttribute{
+													Optional: true,
+													NestedObject: schema.NestedAttributeObject{
+														Validators: []validator.Object{
+															speakeasy_objectvalidators.NotNull(),
+														},
+														Attributes: map[string]schema.Attribute{
+															"cost": schema.Float64Attribute{
+																Computed:    true,
+																Optional:    true,
+																Description: `Cost per 1M tokens for this modal type. Not Null`,
+																Validators: []validator.Float64{
+																	speakeasy_float64validators.NotNull(),
+																	float64validator.AtLeast(0),
+																},
+															},
+															"modal": schema.StringAttribute{
+																Computed:    true,
+																Optional:    true,
+																Description: `The modal type this price applies to. possible known values include one of ["text", "audio", "image", "video"]; Not Null`,
+																Validators: []validator.String{
+																	speakeasy_stringvalidators.NotNull(),
+																},
+															},
+														},
+													},
+													MarkdownDescription: `Per-modality override of ` + "`" + `input_cost` + "`" + `, in cost per 1M prompt tokens. Set it for models that price each modality separately.` + "\n" +
+														`` + "\n" +
+														`**Requires a minimum runtime version of ` + "`" + `2.1` + "`" + `**.`,
+												},
+												"max_tokens": schema.Int64Attribute{
+													Optional:    true,
+													Description: `The maximum number of tokens to generate in the response.`,
+													Validators: []validator.Int64{
+														int64validator.Between(0, 2147483646),
+													},
+												},
+												"output_cost": schema.Float64Attribute{
+													Optional:    true,
+													Description: `Cost per 1M output tokens for billing and cost tracking.`,
+													Validators: []validator.Float64{
+														float64validator.AtLeast(0),
+													},
+												},
+												"output_cost_list": schema.ListNestedAttribute{
+													Optional: true,
+													NestedObject: schema.NestedAttributeObject{
+														Validators: []validator.Object{
+															speakeasy_objectvalidators.NotNull(),
+														},
+														Attributes: map[string]schema.Attribute{
+															"cost": schema.Float64Attribute{
+																Computed:    true,
+																Optional:    true,
+																Description: `Cost per 1M tokens for this modal type. Not Null`,
+																Validators: []validator.Float64{
+																	speakeasy_float64validators.NotNull(),
+																	float64validator.AtLeast(0),
+																},
+															},
+															"modal": schema.StringAttribute{
+																Computed:    true,
+																Optional:    true,
+																Description: `The modal type this price applies to. possible known values include one of ["text", "audio", "image", "video"]; Not Null`,
+																Validators: []validator.String{
+																	speakeasy_stringvalidators.NotNull(),
+																},
+															},
+														},
+													},
+													MarkdownDescription: `Per-modality override of ` + "`" + `output_cost` + "`" + `, in cost per 1M output tokens. Set it for models that price each modality separately.` + "\n" +
+														`` + "\n" +
+														`**Requires a minimum runtime version of ` + "`" + `2.1` + "`" + `**.`,
+												},
+												"service_tier_factor": schema.ListNestedAttribute{
+													Computed: true,
+													Optional: true,
+													NestedObject: schema.NestedAttributeObject{
+														Validators: []validator.Object{
+															speakeasy_objectvalidators.NotNull(),
+														},
+														Attributes: map[string]schema.Attribute{
+															"factor": schema.Float64Attribute{
+																Computed:    true,
+																Optional:    true,
+																Description: `Multiplier applied to the whole request for this service tier. Not Null`,
+																Validators: []validator.Float64{
+																	speakeasy_float64validators.NotNull(),
+																	float64validator.AtLeast(0),
+																},
+															},
+															"tier": schema.StringAttribute{
+																Computed:    true,
+																Optional:    true,
+																Description: `Matched case-insensitively as a substring of the vendor's reported service tier (e.g. "priority", "flex", "throughput"). When more than one entry matches, the longest (most specific) tier wins; array order does not matter. Not Null`,
+																Validators: []validator.String{
+																	speakeasy_stringvalidators.NotNull(),
+																	stringvalidator.UTF8LengthAtLeast(1),
+																},
+															},
+														},
+													},
+													Description: `Multiplier applied to the whole request for a service tier. The default factor is 1.0 when no tier matches.`,
+												},
+												"temperature": schema.Float64Attribute{
+													Optional:    true,
+													Description: `Controls randomness in the model output. Higher values produce more varied responses.`,
+													Validators: []validator.Float64{
+														float64validator.Between(0, 5),
+													},
+												},
+												"top_k": schema.Int64Attribute{
+													Optional:    true,
+													Description: `Limits the number of highest-probability tokens considered during generation.`,
+													Validators: []validator.Int64{
+														int64validator.Between(0, 500),
+													},
+												},
+												"top_p": schema.Float64Attribute{
+													Optional:    true,
+													Description: `Nucleus sampling probability mass. Tokens with cumulative probability up to top_p are considered.`,
+													Validators: []validator.Float64{
+														float64validator.Between(0, 1),
+													},
+												},
+												"upstream_base_url": schema.StringAttribute{
+													Optional: true,
+													MarkdownDescription: `Base URL used instead of the provider's default upstream endpoint, for regional or private endpoints. It overrides only the scheme, host, and base path; the gateway appends the path of each capability the target serves, so a single target can serve several capabilities from the same base. Mutually exclusive with ` + "`" + `upstream_url` + "`" + `, which replaces the full URL. Providers without a default upstream URL ignore it.` + "\n" +
+														`` + "\n" +
+														`**Requires a minimum runtime version of ` + "`" + `2.4` + "`" + `**.`,
+												},
+												"upstream_url": schema.StringAttribute{
+													Optional:    true,
+													Description: `The upstream URL for the model endpoint.`,
+												},
+											},
+											MarkdownDescription: `Fireworks AI-specific configuration for a model. Requests are sent to the Fireworks` + "\n" +
+												`inference API at ` + "`" + `https://api.fireworks.ai/inference/v1` + "`" + ` by default, and the target ` + "`" + `name` + "`" + `` + "\n" +
+												`is the Fireworks model ID, passed through as-is (for example,` + "\n" +
+												`` + "`" + `accounts/fireworks/models/llama-v3p1-70b-instruct` + "`" + `). Use the ` + "`" + `openai` + "`" + ` format for the` + "\n" +
+												`Chat Completions, Completions, Responses, Embeddings, Rerank, and Decisions APIs, and the` + "\n" +
+												`` + "`" + `anthropic` + "`" + ` format for the Messages API. To keep traffic in the US-only region, set` + "\n" +
+												`` + "`" + `upstream_url` + "`" + ` to ` + "`" + `https://us.api.fireworks.ai/inference/v1` + "`" + `. Upstream errors, including` + "\n" +
+												`` + "`" + `max_tokens` + "`" + ` truncation behavior, are returned as produced by Fireworks.` + "\n" +
+												`` + "\n" +
+												`**Requires a minimum runtime version of ` + "`" + `2.4` + "`" + `**.`,
+											Validators: []validator.Object{
+												objectvalidator.ConflictsWith(path.Expressions{
+													path.MatchRelative().AtParent().AtName("anthropic"),
+													path.MatchRelative().AtParent().AtName("azure"),
+													path.MatchRelative().AtParent().AtName("baseten"),
+													path.MatchRelative().AtParent().AtName("bedrock"),
+													path.MatchRelative().AtParent().AtName("cerebras"),
+													path.MatchRelative().AtParent().AtName("cohere"),
+													path.MatchRelative().AtParent().AtName("dashscope"),
+													path.MatchRelative().AtParent().AtName("databricks"),
+													path.MatchRelative().AtParent().AtName("deepseek"),
+													path.MatchRelative().AtParent().AtName("gemini"),
+													path.MatchRelative().AtParent().AtName("huggingface"),
+													path.MatchRelative().AtParent().AtName("kimi"),
+													path.MatchRelative().AtParent().AtName("llama2"),
+													path.MatchRelative().AtParent().AtName("meta"),
+													path.MatchRelative().AtParent().AtName("mistral"),
+													path.MatchRelative().AtParent().AtName("ollama"),
+													path.MatchRelative().AtParent().AtName("openai"),
+													path.MatchRelative().AtParent().AtName("sagemaker"),
+													path.MatchRelative().AtParent().AtName("togetherai"),
 													path.MatchRelative().AtParent().AtName("typesafe"),
 													path.MatchRelative().AtParent().AtName("vercel"),
 													path.MatchRelative().AtParent().AtName("vllm"),
@@ -4754,11 +7299,14 @@ func (r *AIGatewayModelResource) Schema(ctx context.Context, req resource.Schema
 													Optional: true,
 													Attributes: map[string]schema.Attribute{
 														"api_endpoint": schema.StringAttribute{
-															Computed:    true,
-															Optional:    true,
-															Description: `The custom API endpoint for the Gemini model. Not Null`,
+															Optional: true,
+															MarkdownDescription: `The Vertex AI API endpoint (hostname) for the Gemini model.` + "\n" +
+																`When unset, it is derived from ` + "`" + `location_id` + "`" + ` as ` + "`" + `aiplatform.googleapis.com` + "`" + `` + "\n" +
+																`when the location is ` + "`" + `global` + "`" + `, ` + "`" + `aiplatform.{us,eu}.rep.googleapis.com` + "`" + `` + "\n" +
+																`when the location is ` + "`" + `us` + "`" + ` or ` + "`" + `eu` + "`" + `, and ` + "`" + `{location_id}-aiplatform.googleapis.com` + "`" + `` + "\n" +
+																`otherwise.` + "\n" +
+																`An explicitly set value always takes precedence over the derived endpoint.`,
 															Validators: []validator.String{
-																speakeasy_stringvalidators.NotNull(),
 																stringvalidator.UTF8LengthAtLeast(1),
 															},
 														},
@@ -4915,6 +7463,12 @@ func (r *AIGatewayModelResource) Schema(ctx context.Context, req resource.Schema
 														float64validator.Between(0, 1),
 													},
 												},
+												"upstream_base_url": schema.StringAttribute{
+													Optional: true,
+													MarkdownDescription: `Base URL used instead of the provider's default upstream endpoint, for regional or private endpoints. It overrides only the scheme, host, and base path; the gateway appends the path of each capability the target serves, so a single target can serve several capabilities from the same base. Mutually exclusive with ` + "`" + `upstream_url` + "`" + `, which replaces the full URL. Providers without a default upstream URL ignore it.` + "\n" +
+														`` + "\n" +
+														`**Requires a minimum runtime version of ` + "`" + `2.4` + "`" + `**.`,
+												},
 												"upstream_url": schema.StringAttribute{
 													Optional:    true,
 													Description: `The upstream URL for the model endpoint.`,
@@ -4932,13 +7486,16 @@ func (r *AIGatewayModelResource) Schema(ctx context.Context, req resource.Schema
 													path.MatchRelative().AtParent().AtName("dashscope"),
 													path.MatchRelative().AtParent().AtName("databricks"),
 													path.MatchRelative().AtParent().AtName("deepseek"),
+													path.MatchRelative().AtParent().AtName("fireworks"),
 													path.MatchRelative().AtParent().AtName("huggingface"),
 													path.MatchRelative().AtParent().AtName("kimi"),
 													path.MatchRelative().AtParent().AtName("llama2"),
+													path.MatchRelative().AtParent().AtName("meta"),
 													path.MatchRelative().AtParent().AtName("mistral"),
 													path.MatchRelative().AtParent().AtName("ollama"),
 													path.MatchRelative().AtParent().AtName("openai"),
 													path.MatchRelative().AtParent().AtName("sagemaker"),
+													path.MatchRelative().AtParent().AtName("togetherai"),
 													path.MatchRelative().AtParent().AtName("typesafe"),
 													path.MatchRelative().AtParent().AtName("vercel"),
 													path.MatchRelative().AtParent().AtName("vllm"),
@@ -5203,6 +7760,12 @@ func (r *AIGatewayModelResource) Schema(ctx context.Context, req resource.Schema
 														float64validator.Between(0, 1),
 													},
 												},
+												"upstream_base_url": schema.StringAttribute{
+													Optional: true,
+													MarkdownDescription: `Base URL used instead of the provider's default upstream endpoint, for regional or private endpoints. It overrides only the scheme, host, and base path; the gateway appends the path of each capability the target serves, so a single target can serve several capabilities from the same base. Mutually exclusive with ` + "`" + `upstream_url` + "`" + `, which replaces the full URL. Providers without a default upstream URL ignore it.` + "\n" +
+														`` + "\n" +
+														`**Requires a minimum runtime version of ` + "`" + `2.4` + "`" + `**.`,
+												},
 												"upstream_url": schema.StringAttribute{
 													Optional:    true,
 													Description: `The upstream URL for the model endpoint.`,
@@ -5232,13 +7795,16 @@ func (r *AIGatewayModelResource) Schema(ctx context.Context, req resource.Schema
 													path.MatchRelative().AtParent().AtName("dashscope"),
 													path.MatchRelative().AtParent().AtName("databricks"),
 													path.MatchRelative().AtParent().AtName("deepseek"),
+													path.MatchRelative().AtParent().AtName("fireworks"),
 													path.MatchRelative().AtParent().AtName("gemini"),
 													path.MatchRelative().AtParent().AtName("kimi"),
 													path.MatchRelative().AtParent().AtName("llama2"),
+													path.MatchRelative().AtParent().AtName("meta"),
 													path.MatchRelative().AtParent().AtName("mistral"),
 													path.MatchRelative().AtParent().AtName("ollama"),
 													path.MatchRelative().AtParent().AtName("openai"),
 													path.MatchRelative().AtParent().AtName("sagemaker"),
+													path.MatchRelative().AtParent().AtName("togetherai"),
 													path.MatchRelative().AtParent().AtName("typesafe"),
 													path.MatchRelative().AtParent().AtName("vercel"),
 													path.MatchRelative().AtParent().AtName("vllm"),
@@ -5511,6 +8077,12 @@ func (r *AIGatewayModelResource) Schema(ctx context.Context, req resource.Schema
 														float64validator.Between(0, 1),
 													},
 												},
+												"upstream_base_url": schema.StringAttribute{
+													Optional: true,
+													MarkdownDescription: `Base URL used instead of the provider's default upstream endpoint, for regional or private endpoints. It overrides only the scheme, host, and base path; the gateway appends the path of each capability the target serves, so a single target can serve several capabilities from the same base. Mutually exclusive with ` + "`" + `upstream_url` + "`" + `, which replaces the full URL. Providers without a default upstream URL ignore it.` + "\n" +
+														`` + "\n" +
+														`**Requires a minimum runtime version of ` + "`" + `2.4` + "`" + `**.`,
+												},
 												"upstream_url": schema.StringAttribute{
 													Optional:    true,
 													Description: `The upstream URL for the model endpoint.`,
@@ -5528,13 +8100,16 @@ func (r *AIGatewayModelResource) Schema(ctx context.Context, req resource.Schema
 													path.MatchRelative().AtParent().AtName("dashscope"),
 													path.MatchRelative().AtParent().AtName("databricks"),
 													path.MatchRelative().AtParent().AtName("deepseek"),
+													path.MatchRelative().AtParent().AtName("fireworks"),
 													path.MatchRelative().AtParent().AtName("gemini"),
 													path.MatchRelative().AtParent().AtName("huggingface"),
 													path.MatchRelative().AtParent().AtName("llama2"),
+													path.MatchRelative().AtParent().AtName("meta"),
 													path.MatchRelative().AtParent().AtName("mistral"),
 													path.MatchRelative().AtParent().AtName("ollama"),
 													path.MatchRelative().AtParent().AtName("openai"),
 													path.MatchRelative().AtParent().AtName("sagemaker"),
+													path.MatchRelative().AtParent().AtName("togetherai"),
 													path.MatchRelative().AtParent().AtName("typesafe"),
 													path.MatchRelative().AtParent().AtName("vercel"),
 													path.MatchRelative().AtParent().AtName("vllm"),
@@ -5807,11 +8382,16 @@ func (r *AIGatewayModelResource) Schema(ctx context.Context, req resource.Schema
 														float64validator.Between(0, 1),
 													},
 												},
+												"upstream_base_url": schema.StringAttribute{
+													Optional: true,
+													MarkdownDescription: `Base URL used instead of the provider's default upstream endpoint, for regional or private endpoints. It overrides only the scheme, host, and base path; the gateway appends the path of each capability the target serves, so a single target can serve several capabilities from the same base. Mutually exclusive with ` + "`" + `upstream_url` + "`" + `, which replaces the full URL. Providers without a default upstream URL ignore it.` + "\n" +
+														`` + "\n" +
+														`**Requires a minimum runtime version of ` + "`" + `2.4` + "`" + `**.`,
+												},
 												"upstream_url": schema.StringAttribute{
 													Optional:    true,
-													Description: `The upstream URL for the model endpoint. Not Null`,
+													Description: `The upstream URL for the model endpoint.`,
 													Validators: []validator.String{
-														speakeasy_stringvalidators.NotNull(),
 														stringvalidator.UTF8LengthAtLeast(1),
 													},
 												},
@@ -5833,13 +8413,322 @@ func (r *AIGatewayModelResource) Schema(ctx context.Context, req resource.Schema
 													path.MatchRelative().AtParent().AtName("dashscope"),
 													path.MatchRelative().AtParent().AtName("databricks"),
 													path.MatchRelative().AtParent().AtName("deepseek"),
+													path.MatchRelative().AtParent().AtName("fireworks"),
 													path.MatchRelative().AtParent().AtName("gemini"),
 													path.MatchRelative().AtParent().AtName("huggingface"),
 													path.MatchRelative().AtParent().AtName("kimi"),
+													path.MatchRelative().AtParent().AtName("meta"),
 													path.MatchRelative().AtParent().AtName("mistral"),
 													path.MatchRelative().AtParent().AtName("ollama"),
 													path.MatchRelative().AtParent().AtName("openai"),
 													path.MatchRelative().AtParent().AtName("sagemaker"),
+													path.MatchRelative().AtParent().AtName("togetherai"),
+													path.MatchRelative().AtParent().AtName("typesafe"),
+													path.MatchRelative().AtParent().AtName("vercel"),
+													path.MatchRelative().AtParent().AtName("vllm"),
+													path.MatchRelative().AtParent().AtName("xai"),
+												}...),
+											},
+										},
+										"meta": schema.SingleNestedAttribute{
+											Optional: true,
+											Attributes: map[string]schema.Attribute{
+												"cache_read_cost": schema.Float64Attribute{
+													Optional:    true,
+													Description: `Cost per 1M cache-read (cached) prompt tokens for billing and cost tracking.`,
+													Validators: []validator.Float64{
+														float64validator.AtLeast(0),
+													},
+												},
+												"cache_read_cost_list": schema.ListNestedAttribute{
+													Optional: true,
+													NestedObject: schema.NestedAttributeObject{
+														Validators: []validator.Object{
+															speakeasy_objectvalidators.NotNull(),
+														},
+														Attributes: map[string]schema.Attribute{
+															"cost": schema.Float64Attribute{
+																Computed:    true,
+																Optional:    true,
+																Description: `Cost per 1M tokens for this modal type. Not Null`,
+																Validators: []validator.Float64{
+																	speakeasy_float64validators.NotNull(),
+																	float64validator.AtLeast(0),
+																},
+															},
+															"modal": schema.StringAttribute{
+																Computed:    true,
+																Optional:    true,
+																Description: `The modal type this price applies to. possible known values include one of ["text", "audio", "image", "video"]; Not Null`,
+																Validators: []validator.String{
+																	speakeasy_stringvalidators.NotNull(),
+																},
+															},
+														},
+													},
+													MarkdownDescription: `Per-modality override of ` + "`" + `cache_read_cost` + "`" + `, in cost per 1M cache-read prompt tokens. Set it for models that price each modality separately.` + "\n" +
+														`` + "\n" +
+														`**Requires a minimum runtime version of ` + "`" + `2.1` + "`" + `**.`,
+												},
+												"cache_write_cost": schema.Float64Attribute{
+													Optional:    true,
+													Description: `Cost per 1M cache-write prompt tokens for billing and cost tracking.`,
+													Validators: []validator.Float64{
+														float64validator.AtLeast(0),
+													},
+												},
+												"cache_write_cost_list": schema.ListNestedAttribute{
+													Computed: true,
+													Optional: true,
+													NestedObject: schema.NestedAttributeObject{
+														Validators: []validator.Object{
+															speakeasy_objectvalidators.NotNull(),
+														},
+														Attributes: map[string]schema.Attribute{
+															"cost": schema.Float64Attribute{
+																Computed:    true,
+																Optional:    true,
+																Description: `Cost per 1M cache-write prompt tokens for this TTL. Not Null`,
+																Validators: []validator.Float64{
+																	speakeasy_float64validators.NotNull(),
+																	float64validator.AtLeast(0),
+																},
+															},
+															"ttl": schema.StringAttribute{
+																Computed:    true,
+																Optional:    true,
+																Description: `Cache TTL this price applies to, e.g. "5m" or "1h". Not Null`,
+																Validators: []validator.String{
+																	speakeasy_stringvalidators.NotNull(),
+																	stringvalidator.UTF8LengthAtLeast(1),
+																	stringvalidator.RegexMatches(regexp.MustCompile(`^[0-9]+\.?[0-9]*[hm]$`), "must match pattern "+regexp.MustCompile(`^[0-9]+\.?[0-9]*[hm]$`).String()),
+																},
+															},
+														},
+													},
+													Description: `Per-cache-TTL cache-write pricing; overrides cache_write_cost per TTL. Configure this when the upstream provider charges differently for different cache TTLs.`,
+												},
+												"context_window_factor": schema.ListNestedAttribute{
+													Computed: true,
+													Optional: true,
+													NestedObject: schema.NestedAttributeObject{
+														Validators: []validator.Object{
+															speakeasy_objectvalidators.NotNull(),
+														},
+														Attributes: map[string]schema.Attribute{
+															"above": schema.StringAttribute{
+																Computed:    true,
+																Optional:    true,
+																Description: `Input-token threshold above which the factors apply, e.g. "128k" or "1m". Not Null`,
+																Validators: []validator.String{
+																	speakeasy_stringvalidators.NotNull(),
+																	stringvalidator.UTF8LengthAtLeast(1),
+																	stringvalidator.RegexMatches(regexp.MustCompile(`^[0-9]+\.?[0-9]*[km]$`), "must match pattern "+regexp.MustCompile(`^[0-9]+\.?[0-9]*[km]$`).String()),
+																},
+															},
+															"input_factor": schema.Float64Attribute{
+																Computed:    true,
+																Optional:    true,
+																Description: `Multiplier applied to input pricing above the threshold. Not Null`,
+																Validators: []validator.Float64{
+																	speakeasy_float64validators.NotNull(),
+																	float64validator.AtLeast(0),
+																},
+															},
+															"output_factor": schema.Float64Attribute{
+																Computed:    true,
+																Optional:    true,
+																Description: `Multiplier applied to output pricing above the threshold. Not Null`,
+																Validators: []validator.Float64{
+																	speakeasy_float64validators.NotNull(),
+																	float64validator.AtLeast(0),
+																},
+															},
+														},
+													},
+													Description: `Above an input-token threshold, scale input and output pricing by the corresponding factor.`,
+												},
+												"embeddings_dimensions": schema.Int64Attribute{
+													Optional:    true,
+													Description: `The number of dimensions for embedding outputs.`,
+													Validators: []validator.Int64{
+														int64validator.Between(0, 2147483646),
+													},
+												},
+												"input_cost": schema.Float64Attribute{
+													Optional:    true,
+													Description: `Cost per 1M input tokens for billing and cost tracking.`,
+													Validators: []validator.Float64{
+														float64validator.AtLeast(0),
+													},
+												},
+												"input_cost_list": schema.ListNestedAttribute{
+													Optional: true,
+													NestedObject: schema.NestedAttributeObject{
+														Validators: []validator.Object{
+															speakeasy_objectvalidators.NotNull(),
+														},
+														Attributes: map[string]schema.Attribute{
+															"cost": schema.Float64Attribute{
+																Computed:    true,
+																Optional:    true,
+																Description: `Cost per 1M tokens for this modal type. Not Null`,
+																Validators: []validator.Float64{
+																	speakeasy_float64validators.NotNull(),
+																	float64validator.AtLeast(0),
+																},
+															},
+															"modal": schema.StringAttribute{
+																Computed:    true,
+																Optional:    true,
+																Description: `The modal type this price applies to. possible known values include one of ["text", "audio", "image", "video"]; Not Null`,
+																Validators: []validator.String{
+																	speakeasy_stringvalidators.NotNull(),
+																},
+															},
+														},
+													},
+													MarkdownDescription: `Per-modality override of ` + "`" + `input_cost` + "`" + `, in cost per 1M prompt tokens. Set it for models that price each modality separately.` + "\n" +
+														`` + "\n" +
+														`**Requires a minimum runtime version of ` + "`" + `2.1` + "`" + `**.`,
+												},
+												"max_tokens": schema.Int64Attribute{
+													Optional:    true,
+													Description: `The maximum number of tokens to generate in the response.`,
+													Validators: []validator.Int64{
+														int64validator.Between(0, 2147483646),
+													},
+												},
+												"output_cost": schema.Float64Attribute{
+													Optional:    true,
+													Description: `Cost per 1M output tokens for billing and cost tracking.`,
+													Validators: []validator.Float64{
+														float64validator.AtLeast(0),
+													},
+												},
+												"output_cost_list": schema.ListNestedAttribute{
+													Optional: true,
+													NestedObject: schema.NestedAttributeObject{
+														Validators: []validator.Object{
+															speakeasy_objectvalidators.NotNull(),
+														},
+														Attributes: map[string]schema.Attribute{
+															"cost": schema.Float64Attribute{
+																Computed:    true,
+																Optional:    true,
+																Description: `Cost per 1M tokens for this modal type. Not Null`,
+																Validators: []validator.Float64{
+																	speakeasy_float64validators.NotNull(),
+																	float64validator.AtLeast(0),
+																},
+															},
+															"modal": schema.StringAttribute{
+																Computed:    true,
+																Optional:    true,
+																Description: `The modal type this price applies to. possible known values include one of ["text", "audio", "image", "video"]; Not Null`,
+																Validators: []validator.String{
+																	speakeasy_stringvalidators.NotNull(),
+																},
+															},
+														},
+													},
+													MarkdownDescription: `Per-modality override of ` + "`" + `output_cost` + "`" + `, in cost per 1M output tokens. Set it for models that price each modality separately.` + "\n" +
+														`` + "\n" +
+														`**Requires a minimum runtime version of ` + "`" + `2.1` + "`" + `**.`,
+												},
+												"service_tier_factor": schema.ListNestedAttribute{
+													Computed: true,
+													Optional: true,
+													NestedObject: schema.NestedAttributeObject{
+														Validators: []validator.Object{
+															speakeasy_objectvalidators.NotNull(),
+														},
+														Attributes: map[string]schema.Attribute{
+															"factor": schema.Float64Attribute{
+																Computed:    true,
+																Optional:    true,
+																Description: `Multiplier applied to the whole request for this service tier. Not Null`,
+																Validators: []validator.Float64{
+																	speakeasy_float64validators.NotNull(),
+																	float64validator.AtLeast(0),
+																},
+															},
+															"tier": schema.StringAttribute{
+																Computed:    true,
+																Optional:    true,
+																Description: `Matched case-insensitively as a substring of the vendor's reported service tier (e.g. "priority", "flex", "throughput"). When more than one entry matches, the longest (most specific) tier wins; array order does not matter. Not Null`,
+																Validators: []validator.String{
+																	speakeasy_stringvalidators.NotNull(),
+																	stringvalidator.UTF8LengthAtLeast(1),
+																},
+															},
+														},
+													},
+													Description: `Multiplier applied to the whole request for a service tier. The default factor is 1.0 when no tier matches.`,
+												},
+												"temperature": schema.Float64Attribute{
+													Optional:    true,
+													Description: `Controls randomness in the model output. Higher values produce more varied responses.`,
+													Validators: []validator.Float64{
+														float64validator.Between(0, 5),
+													},
+												},
+												"top_k": schema.Int64Attribute{
+													Optional:    true,
+													Description: `Limits the number of highest-probability tokens considered during generation.`,
+													Validators: []validator.Int64{
+														int64validator.Between(0, 500),
+													},
+												},
+												"top_p": schema.Float64Attribute{
+													Optional:    true,
+													Description: `Nucleus sampling probability mass. Tokens with cumulative probability up to top_p are considered.`,
+													Validators: []validator.Float64{
+														float64validator.Between(0, 1),
+													},
+												},
+												"upstream_base_url": schema.StringAttribute{
+													Optional: true,
+													MarkdownDescription: `Base URL used instead of the provider's default upstream endpoint, for regional or private endpoints. It overrides only the scheme, host, and base path; the gateway appends the path of each capability the target serves, so a single target can serve several capabilities from the same base. Mutually exclusive with ` + "`" + `upstream_url` + "`" + `, which replaces the full URL. Providers without a default upstream URL ignore it.` + "\n" +
+														`` + "\n" +
+														`**Requires a minimum runtime version of ` + "`" + `2.4` + "`" + `**.`,
+												},
+												"upstream_url": schema.StringAttribute{
+													Optional:    true,
+													Description: `The upstream URL for the model endpoint.`,
+												},
+											},
+											MarkdownDescription: `Meta-specific configuration for a model served by Meta's hosted Model API. Requests are` + "\n" +
+												`sent to ` + "`" + `https://api.meta.ai/v1` + "`" + ` by default, and the target ` + "`" + `name` + "`" + ` is the Meta model ID` + "\n" +
+												`(for example, ` + "`" + `muse-spark-1.3` + "`" + `). Model IDs are passed through as-is, including` + "\n" +
+												`` + "`" + `-contributor` + "`" + ` variants, which permit Meta to train on submitted prompts; choose them` + "\n" +
+												`deliberately. Use the ` + "`" + `openai` + "`" + ` format for the Chat Completions and Responses APIs and the` + "\n" +
+												`` + "`" + `anthropic` + "`" + ` format for the Messages API. Self-hosted open-weight models (such as Muse Glimmer)` + "\n" +
+												`should use the ` + "`" + `ollama` + "`" + ` provider, or the ` + "`" + `openai` + "`" + ` provider with ` + "`" + `upstream_url` + "`" + ` set on the` + "\n" +
+												`target (or the ` + "`" + `vllm` + "`" + ` provider); the ` + "`" + `llama2` + "`" + ` provider is deprecated.` + "\n" +
+												`` + "\n" +
+												`**Requires a minimum runtime version of ` + "`" + `2.4` + "`" + `**.`,
+											Validators: []validator.Object{
+												objectvalidator.ConflictsWith(path.Expressions{
+													path.MatchRelative().AtParent().AtName("anthropic"),
+													path.MatchRelative().AtParent().AtName("azure"),
+													path.MatchRelative().AtParent().AtName("baseten"),
+													path.MatchRelative().AtParent().AtName("bedrock"),
+													path.MatchRelative().AtParent().AtName("cerebras"),
+													path.MatchRelative().AtParent().AtName("cohere"),
+													path.MatchRelative().AtParent().AtName("dashscope"),
+													path.MatchRelative().AtParent().AtName("databricks"),
+													path.MatchRelative().AtParent().AtName("deepseek"),
+													path.MatchRelative().AtParent().AtName("fireworks"),
+													path.MatchRelative().AtParent().AtName("gemini"),
+													path.MatchRelative().AtParent().AtName("huggingface"),
+													path.MatchRelative().AtParent().AtName("kimi"),
+													path.MatchRelative().AtParent().AtName("llama2"),
+													path.MatchRelative().AtParent().AtName("mistral"),
+													path.MatchRelative().AtParent().AtName("ollama"),
+													path.MatchRelative().AtParent().AtName("openai"),
+													path.MatchRelative().AtParent().AtName("sagemaker"),
+													path.MatchRelative().AtParent().AtName("togetherai"),
 													path.MatchRelative().AtParent().AtName("typesafe"),
 													path.MatchRelative().AtParent().AtName("vercel"),
 													path.MatchRelative().AtParent().AtName("vllm"),
@@ -6112,6 +9001,12 @@ func (r *AIGatewayModelResource) Schema(ctx context.Context, req resource.Schema
 														float64validator.Between(0, 1),
 													},
 												},
+												"upstream_base_url": schema.StringAttribute{
+													Optional: true,
+													MarkdownDescription: `Base URL used instead of the provider's default upstream endpoint, for regional or private endpoints. It overrides only the scheme, host, and base path; the gateway appends the path of each capability the target serves, so a single target can serve several capabilities from the same base. Mutually exclusive with ` + "`" + `upstream_url` + "`" + `, which replaces the full URL. Providers without a default upstream URL ignore it.` + "\n" +
+														`` + "\n" +
+														`**Requires a minimum runtime version of ` + "`" + `2.4` + "`" + `**.`,
+												},
 												"upstream_url": schema.StringAttribute{
 													Optional:    true,
 													Description: `The upstream URL for the model endpoint.`,
@@ -6129,13 +9024,16 @@ func (r *AIGatewayModelResource) Schema(ctx context.Context, req resource.Schema
 													path.MatchRelative().AtParent().AtName("dashscope"),
 													path.MatchRelative().AtParent().AtName("databricks"),
 													path.MatchRelative().AtParent().AtName("deepseek"),
+													path.MatchRelative().AtParent().AtName("fireworks"),
 													path.MatchRelative().AtParent().AtName("gemini"),
 													path.MatchRelative().AtParent().AtName("huggingface"),
 													path.MatchRelative().AtParent().AtName("kimi"),
 													path.MatchRelative().AtParent().AtName("llama2"),
+													path.MatchRelative().AtParent().AtName("meta"),
 													path.MatchRelative().AtParent().AtName("ollama"),
 													path.MatchRelative().AtParent().AtName("openai"),
 													path.MatchRelative().AtParent().AtName("sagemaker"),
+													path.MatchRelative().AtParent().AtName("togetherai"),
 													path.MatchRelative().AtParent().AtName("typesafe"),
 													path.MatchRelative().AtParent().AtName("vercel"),
 													path.MatchRelative().AtParent().AtName("vllm"),
@@ -6400,6 +9298,12 @@ func (r *AIGatewayModelResource) Schema(ctx context.Context, req resource.Schema
 														float64validator.Between(0, 1),
 													},
 												},
+												"upstream_base_url": schema.StringAttribute{
+													Optional: true,
+													MarkdownDescription: `Base URL used instead of the provider's default upstream endpoint, for regional or private endpoints. It overrides only the scheme, host, and base path; the gateway appends the path of each capability the target serves, so a single target can serve several capabilities from the same base. Mutually exclusive with ` + "`" + `upstream_url` + "`" + `, which replaces the full URL. Providers without a default upstream URL ignore it.` + "\n" +
+														`` + "\n" +
+														`**Requires a minimum runtime version of ` + "`" + `2.4` + "`" + `**.`,
+												},
 												"upstream_url": schema.StringAttribute{
 													Optional:    true,
 													Description: `The upstream URL for the model endpoint.`,
@@ -6417,13 +9321,16 @@ func (r *AIGatewayModelResource) Schema(ctx context.Context, req resource.Schema
 													path.MatchRelative().AtParent().AtName("dashscope"),
 													path.MatchRelative().AtParent().AtName("databricks"),
 													path.MatchRelative().AtParent().AtName("deepseek"),
+													path.MatchRelative().AtParent().AtName("fireworks"),
 													path.MatchRelative().AtParent().AtName("gemini"),
 													path.MatchRelative().AtParent().AtName("huggingface"),
 													path.MatchRelative().AtParent().AtName("kimi"),
 													path.MatchRelative().AtParent().AtName("llama2"),
+													path.MatchRelative().AtParent().AtName("meta"),
 													path.MatchRelative().AtParent().AtName("mistral"),
 													path.MatchRelative().AtParent().AtName("openai"),
 													path.MatchRelative().AtParent().AtName("sagemaker"),
+													path.MatchRelative().AtParent().AtName("togetherai"),
 													path.MatchRelative().AtParent().AtName("typesafe"),
 													path.MatchRelative().AtParent().AtName("vercel"),
 													path.MatchRelative().AtParent().AtName("vllm"),
@@ -6688,6 +9595,12 @@ func (r *AIGatewayModelResource) Schema(ctx context.Context, req resource.Schema
 														float64validator.Between(0, 1),
 													},
 												},
+												"upstream_base_url": schema.StringAttribute{
+													Optional: true,
+													MarkdownDescription: `Base URL used instead of the provider's default upstream endpoint, for regional or private endpoints. It overrides only the scheme, host, and base path; the gateway appends the path of each capability the target serves, so a single target can serve several capabilities from the same base. Mutually exclusive with ` + "`" + `upstream_url` + "`" + `, which replaces the full URL. Providers without a default upstream URL ignore it.` + "\n" +
+														`` + "\n" +
+														`**Requires a minimum runtime version of ` + "`" + `2.4` + "`" + `**.`,
+												},
 												"upstream_url": schema.StringAttribute{
 													Optional:    true,
 													Description: `The upstream URL for the model endpoint.`,
@@ -6705,13 +9618,16 @@ func (r *AIGatewayModelResource) Schema(ctx context.Context, req resource.Schema
 													path.MatchRelative().AtParent().AtName("dashscope"),
 													path.MatchRelative().AtParent().AtName("databricks"),
 													path.MatchRelative().AtParent().AtName("deepseek"),
+													path.MatchRelative().AtParent().AtName("fireworks"),
 													path.MatchRelative().AtParent().AtName("gemini"),
 													path.MatchRelative().AtParent().AtName("huggingface"),
 													path.MatchRelative().AtParent().AtName("kimi"),
 													path.MatchRelative().AtParent().AtName("llama2"),
+													path.MatchRelative().AtParent().AtName("meta"),
 													path.MatchRelative().AtParent().AtName("mistral"),
 													path.MatchRelative().AtParent().AtName("ollama"),
 													path.MatchRelative().AtParent().AtName("sagemaker"),
+													path.MatchRelative().AtParent().AtName("togetherai"),
 													path.MatchRelative().AtParent().AtName("typesafe"),
 													path.MatchRelative().AtParent().AtName("vercel"),
 													path.MatchRelative().AtParent().AtName("vllm"),
@@ -7014,6 +9930,12 @@ func (r *AIGatewayModelResource) Schema(ctx context.Context, req resource.Schema
 														float64validator.Between(0, 1),
 													},
 												},
+												"upstream_base_url": schema.StringAttribute{
+													Optional: true,
+													MarkdownDescription: `Base URL used instead of the provider's default upstream endpoint, for regional or private endpoints. It overrides only the scheme, host, and base path; the gateway appends the path of each capability the target serves, so a single target can serve several capabilities from the same base. Mutually exclusive with ` + "`" + `upstream_url` + "`" + `, which replaces the full URL. Providers without a default upstream URL ignore it.` + "\n" +
+														`` + "\n" +
+														`**Requires a minimum runtime version of ` + "`" + `2.4` + "`" + `**.`,
+												},
 												"upstream_url": schema.StringAttribute{
 													Optional:    true,
 													Description: `The upstream URL for the model endpoint.`,
@@ -7031,13 +9953,318 @@ func (r *AIGatewayModelResource) Schema(ctx context.Context, req resource.Schema
 													path.MatchRelative().AtParent().AtName("dashscope"),
 													path.MatchRelative().AtParent().AtName("databricks"),
 													path.MatchRelative().AtParent().AtName("deepseek"),
+													path.MatchRelative().AtParent().AtName("fireworks"),
 													path.MatchRelative().AtParent().AtName("gemini"),
 													path.MatchRelative().AtParent().AtName("huggingface"),
 													path.MatchRelative().AtParent().AtName("kimi"),
 													path.MatchRelative().AtParent().AtName("llama2"),
+													path.MatchRelative().AtParent().AtName("meta"),
 													path.MatchRelative().AtParent().AtName("mistral"),
 													path.MatchRelative().AtParent().AtName("ollama"),
 													path.MatchRelative().AtParent().AtName("openai"),
+													path.MatchRelative().AtParent().AtName("togetherai"),
+													path.MatchRelative().AtParent().AtName("typesafe"),
+													path.MatchRelative().AtParent().AtName("vercel"),
+													path.MatchRelative().AtParent().AtName("vllm"),
+													path.MatchRelative().AtParent().AtName("xai"),
+												}...),
+											},
+										},
+										"togetherai": schema.SingleNestedAttribute{
+											Optional: true,
+											Attributes: map[string]schema.Attribute{
+												"cache_read_cost": schema.Float64Attribute{
+													Optional:    true,
+													Description: `Cost per 1M cache-read (cached) prompt tokens for billing and cost tracking.`,
+													Validators: []validator.Float64{
+														float64validator.AtLeast(0),
+													},
+												},
+												"cache_read_cost_list": schema.ListNestedAttribute{
+													Optional: true,
+													NestedObject: schema.NestedAttributeObject{
+														Validators: []validator.Object{
+															speakeasy_objectvalidators.NotNull(),
+														},
+														Attributes: map[string]schema.Attribute{
+															"cost": schema.Float64Attribute{
+																Computed:    true,
+																Optional:    true,
+																Description: `Cost per 1M tokens for this modal type. Not Null`,
+																Validators: []validator.Float64{
+																	speakeasy_float64validators.NotNull(),
+																	float64validator.AtLeast(0),
+																},
+															},
+															"modal": schema.StringAttribute{
+																Computed:    true,
+																Optional:    true,
+																Description: `The modal type this price applies to. possible known values include one of ["text", "audio", "image", "video"]; Not Null`,
+																Validators: []validator.String{
+																	speakeasy_stringvalidators.NotNull(),
+																},
+															},
+														},
+													},
+													MarkdownDescription: `Per-modality override of ` + "`" + `cache_read_cost` + "`" + `, in cost per 1M cache-read prompt tokens. Set it for models that price each modality separately.` + "\n" +
+														`` + "\n" +
+														`**Requires a minimum runtime version of ` + "`" + `2.1` + "`" + `**.`,
+												},
+												"cache_write_cost": schema.Float64Attribute{
+													Optional:    true,
+													Description: `Cost per 1M cache-write prompt tokens for billing and cost tracking.`,
+													Validators: []validator.Float64{
+														float64validator.AtLeast(0),
+													},
+												},
+												"cache_write_cost_list": schema.ListNestedAttribute{
+													Computed: true,
+													Optional: true,
+													NestedObject: schema.NestedAttributeObject{
+														Validators: []validator.Object{
+															speakeasy_objectvalidators.NotNull(),
+														},
+														Attributes: map[string]schema.Attribute{
+															"cost": schema.Float64Attribute{
+																Computed:    true,
+																Optional:    true,
+																Description: `Cost per 1M cache-write prompt tokens for this TTL. Not Null`,
+																Validators: []validator.Float64{
+																	speakeasy_float64validators.NotNull(),
+																	float64validator.AtLeast(0),
+																},
+															},
+															"ttl": schema.StringAttribute{
+																Computed:    true,
+																Optional:    true,
+																Description: `Cache TTL this price applies to, e.g. "5m" or "1h". Not Null`,
+																Validators: []validator.String{
+																	speakeasy_stringvalidators.NotNull(),
+																	stringvalidator.UTF8LengthAtLeast(1),
+																	stringvalidator.RegexMatches(regexp.MustCompile(`^[0-9]+\.?[0-9]*[hm]$`), "must match pattern "+regexp.MustCompile(`^[0-9]+\.?[0-9]*[hm]$`).String()),
+																},
+															},
+														},
+													},
+													Description: `Per-cache-TTL cache-write pricing; overrides cache_write_cost per TTL. Configure this when the upstream provider charges differently for different cache TTLs.`,
+												},
+												"context_window_factor": schema.ListNestedAttribute{
+													Computed: true,
+													Optional: true,
+													NestedObject: schema.NestedAttributeObject{
+														Validators: []validator.Object{
+															speakeasy_objectvalidators.NotNull(),
+														},
+														Attributes: map[string]schema.Attribute{
+															"above": schema.StringAttribute{
+																Computed:    true,
+																Optional:    true,
+																Description: `Input-token threshold above which the factors apply, e.g. "128k" or "1m". Not Null`,
+																Validators: []validator.String{
+																	speakeasy_stringvalidators.NotNull(),
+																	stringvalidator.UTF8LengthAtLeast(1),
+																	stringvalidator.RegexMatches(regexp.MustCompile(`^[0-9]+\.?[0-9]*[km]$`), "must match pattern "+regexp.MustCompile(`^[0-9]+\.?[0-9]*[km]$`).String()),
+																},
+															},
+															"input_factor": schema.Float64Attribute{
+																Computed:    true,
+																Optional:    true,
+																Description: `Multiplier applied to input pricing above the threshold. Not Null`,
+																Validators: []validator.Float64{
+																	speakeasy_float64validators.NotNull(),
+																	float64validator.AtLeast(0),
+																},
+															},
+															"output_factor": schema.Float64Attribute{
+																Computed:    true,
+																Optional:    true,
+																Description: `Multiplier applied to output pricing above the threshold. Not Null`,
+																Validators: []validator.Float64{
+																	speakeasy_float64validators.NotNull(),
+																	float64validator.AtLeast(0),
+																},
+															},
+														},
+													},
+													Description: `Above an input-token threshold, scale input and output pricing by the corresponding factor.`,
+												},
+												"embeddings_dimensions": schema.Int64Attribute{
+													Optional:    true,
+													Description: `The number of dimensions for embedding outputs.`,
+													Validators: []validator.Int64{
+														int64validator.Between(0, 2147483646),
+													},
+												},
+												"input_cost": schema.Float64Attribute{
+													Optional:    true,
+													Description: `Cost per 1M input tokens for billing and cost tracking.`,
+													Validators: []validator.Float64{
+														float64validator.AtLeast(0),
+													},
+												},
+												"input_cost_list": schema.ListNestedAttribute{
+													Optional: true,
+													NestedObject: schema.NestedAttributeObject{
+														Validators: []validator.Object{
+															speakeasy_objectvalidators.NotNull(),
+														},
+														Attributes: map[string]schema.Attribute{
+															"cost": schema.Float64Attribute{
+																Computed:    true,
+																Optional:    true,
+																Description: `Cost per 1M tokens for this modal type. Not Null`,
+																Validators: []validator.Float64{
+																	speakeasy_float64validators.NotNull(),
+																	float64validator.AtLeast(0),
+																},
+															},
+															"modal": schema.StringAttribute{
+																Computed:    true,
+																Optional:    true,
+																Description: `The modal type this price applies to. possible known values include one of ["text", "audio", "image", "video"]; Not Null`,
+																Validators: []validator.String{
+																	speakeasy_stringvalidators.NotNull(),
+																},
+															},
+														},
+													},
+													MarkdownDescription: `Per-modality override of ` + "`" + `input_cost` + "`" + `, in cost per 1M prompt tokens. Set it for models that price each modality separately.` + "\n" +
+														`` + "\n" +
+														`**Requires a minimum runtime version of ` + "`" + `2.1` + "`" + `**.`,
+												},
+												"max_tokens": schema.Int64Attribute{
+													Optional:    true,
+													Description: `The maximum number of tokens to generate in the response.`,
+													Validators: []validator.Int64{
+														int64validator.Between(0, 2147483646),
+													},
+												},
+												"output_cost": schema.Float64Attribute{
+													Optional:    true,
+													Description: `Cost per 1M output tokens for billing and cost tracking.`,
+													Validators: []validator.Float64{
+														float64validator.AtLeast(0),
+													},
+												},
+												"output_cost_list": schema.ListNestedAttribute{
+													Optional: true,
+													NestedObject: schema.NestedAttributeObject{
+														Validators: []validator.Object{
+															speakeasy_objectvalidators.NotNull(),
+														},
+														Attributes: map[string]schema.Attribute{
+															"cost": schema.Float64Attribute{
+																Computed:    true,
+																Optional:    true,
+																Description: `Cost per 1M tokens for this modal type. Not Null`,
+																Validators: []validator.Float64{
+																	speakeasy_float64validators.NotNull(),
+																	float64validator.AtLeast(0),
+																},
+															},
+															"modal": schema.StringAttribute{
+																Computed:    true,
+																Optional:    true,
+																Description: `The modal type this price applies to. possible known values include one of ["text", "audio", "image", "video"]; Not Null`,
+																Validators: []validator.String{
+																	speakeasy_stringvalidators.NotNull(),
+																},
+															},
+														},
+													},
+													MarkdownDescription: `Per-modality override of ` + "`" + `output_cost` + "`" + `, in cost per 1M output tokens. Set it for models that price each modality separately.` + "\n" +
+														`` + "\n" +
+														`**Requires a minimum runtime version of ` + "`" + `2.1` + "`" + `**.`,
+												},
+												"service_tier_factor": schema.ListNestedAttribute{
+													Computed: true,
+													Optional: true,
+													NestedObject: schema.NestedAttributeObject{
+														Validators: []validator.Object{
+															speakeasy_objectvalidators.NotNull(),
+														},
+														Attributes: map[string]schema.Attribute{
+															"factor": schema.Float64Attribute{
+																Computed:    true,
+																Optional:    true,
+																Description: `Multiplier applied to the whole request for this service tier. Not Null`,
+																Validators: []validator.Float64{
+																	speakeasy_float64validators.NotNull(),
+																	float64validator.AtLeast(0),
+																},
+															},
+															"tier": schema.StringAttribute{
+																Computed:    true,
+																Optional:    true,
+																Description: `Matched case-insensitively as a substring of the vendor's reported service tier (e.g. "priority", "flex", "throughput"). When more than one entry matches, the longest (most specific) tier wins; array order does not matter. Not Null`,
+																Validators: []validator.String{
+																	speakeasy_stringvalidators.NotNull(),
+																	stringvalidator.UTF8LengthAtLeast(1),
+																},
+															},
+														},
+													},
+													Description: `Multiplier applied to the whole request for a service tier. The default factor is 1.0 when no tier matches.`,
+												},
+												"temperature": schema.Float64Attribute{
+													Optional:    true,
+													Description: `Controls randomness in the model output. Higher values produce more varied responses.`,
+													Validators: []validator.Float64{
+														float64validator.Between(0, 5),
+													},
+												},
+												"top_k": schema.Int64Attribute{
+													Optional:    true,
+													Description: `Limits the number of highest-probability tokens considered during generation.`,
+													Validators: []validator.Int64{
+														int64validator.Between(0, 500),
+													},
+												},
+												"top_p": schema.Float64Attribute{
+													Optional:    true,
+													Description: `Nucleus sampling probability mass. Tokens with cumulative probability up to top_p are considered.`,
+													Validators: []validator.Float64{
+														float64validator.Between(0, 1),
+													},
+												},
+												"upstream_base_url": schema.StringAttribute{
+													Optional: true,
+													MarkdownDescription: `Base URL used instead of the provider's default upstream endpoint, for regional or private endpoints. It overrides only the scheme, host, and base path; the gateway appends the path of each capability the target serves, so a single target can serve several capabilities from the same base. Mutually exclusive with ` + "`" + `upstream_url` + "`" + `, which replaces the full URL. Providers without a default upstream URL ignore it.` + "\n" +
+														`` + "\n" +
+														`**Requires a minimum runtime version of ` + "`" + `2.4` + "`" + `**.`,
+												},
+												"upstream_url": schema.StringAttribute{
+													Optional:    true,
+													Description: `The upstream URL for the model endpoint.`,
+												},
+											},
+											MarkdownDescription: `Together AI-specific configuration for a model. Together AI is fully OpenAI-compatible:` + "\n" +
+												`requests are sent to ` + "`" + `https://api.together.xyz/v1` + "`" + ` by default using the ` + "`" + `openai` + "`" + ` format,` + "\n" +
+												`and the target ` + "`" + `name` + "`" + ` is the Together model ID, passed through as-is (for example,` + "\n" +
+												`` + "`" + `meta-llama/Llama-3.3-70B-Instruct-Turbo` + "`" + `). Override the base URL with ` + "`" + `upstream_url` + "`" + `.` + "\n" +
+												`` + "\n" +
+												`**Requires a minimum runtime version of ` + "`" + `2.4` + "`" + `**.`,
+											Validators: []validator.Object{
+												objectvalidator.ConflictsWith(path.Expressions{
+													path.MatchRelative().AtParent().AtName("anthropic"),
+													path.MatchRelative().AtParent().AtName("azure"),
+													path.MatchRelative().AtParent().AtName("baseten"),
+													path.MatchRelative().AtParent().AtName("bedrock"),
+													path.MatchRelative().AtParent().AtName("cerebras"),
+													path.MatchRelative().AtParent().AtName("cohere"),
+													path.MatchRelative().AtParent().AtName("dashscope"),
+													path.MatchRelative().AtParent().AtName("databricks"),
+													path.MatchRelative().AtParent().AtName("deepseek"),
+													path.MatchRelative().AtParent().AtName("fireworks"),
+													path.MatchRelative().AtParent().AtName("gemini"),
+													path.MatchRelative().AtParent().AtName("huggingface"),
+													path.MatchRelative().AtParent().AtName("kimi"),
+													path.MatchRelative().AtParent().AtName("llama2"),
+													path.MatchRelative().AtParent().AtName("meta"),
+													path.MatchRelative().AtParent().AtName("mistral"),
+													path.MatchRelative().AtParent().AtName("ollama"),
+													path.MatchRelative().AtParent().AtName("openai"),
+													path.MatchRelative().AtParent().AtName("sagemaker"),
 													path.MatchRelative().AtParent().AtName("typesafe"),
 													path.MatchRelative().AtParent().AtName("vercel"),
 													path.MatchRelative().AtParent().AtName("vllm"),
@@ -7062,6 +10289,12 @@ func (r *AIGatewayModelResource) Schema(ctx context.Context, req resource.Schema
 														float64validator.AtLeast(0),
 													},
 												},
+												"upstream_base_url": schema.StringAttribute{
+													Optional: true,
+													MarkdownDescription: `Base URL used instead of the default Typesafe endpoint. The gateway appends the forwarded request path to this base URL. Mutually exclusive with ` + "`" + `upstream_url` + "`" + `.` + "\n" +
+														`` + "\n" +
+														`**Requires a minimum runtime version of ` + "`" + `2.4` + "`" + `**.`,
+												},
 												"upstream_url": schema.StringAttribute{
 													Optional:    true,
 													Description: `The upstream URL for the model endpoint.`,
@@ -7081,14 +10314,17 @@ func (r *AIGatewayModelResource) Schema(ctx context.Context, req resource.Schema
 													path.MatchRelative().AtParent().AtName("dashscope"),
 													path.MatchRelative().AtParent().AtName("databricks"),
 													path.MatchRelative().AtParent().AtName("deepseek"),
+													path.MatchRelative().AtParent().AtName("fireworks"),
 													path.MatchRelative().AtParent().AtName("gemini"),
 													path.MatchRelative().AtParent().AtName("huggingface"),
 													path.MatchRelative().AtParent().AtName("kimi"),
 													path.MatchRelative().AtParent().AtName("llama2"),
+													path.MatchRelative().AtParent().AtName("meta"),
 													path.MatchRelative().AtParent().AtName("mistral"),
 													path.MatchRelative().AtParent().AtName("ollama"),
 													path.MatchRelative().AtParent().AtName("openai"),
 													path.MatchRelative().AtParent().AtName("sagemaker"),
+													path.MatchRelative().AtParent().AtName("togetherai"),
 													path.MatchRelative().AtParent().AtName("vercel"),
 													path.MatchRelative().AtParent().AtName("vllm"),
 													path.MatchRelative().AtParent().AtName("xai"),
@@ -7352,6 +10588,12 @@ func (r *AIGatewayModelResource) Schema(ctx context.Context, req resource.Schema
 														float64validator.Between(0, 1),
 													},
 												},
+												"upstream_base_url": schema.StringAttribute{
+													Optional: true,
+													MarkdownDescription: `Base URL used instead of the provider's default upstream endpoint, for regional or private endpoints. It overrides only the scheme, host, and base path; the gateway appends the path of each capability the target serves, so a single target can serve several capabilities from the same base. Mutually exclusive with ` + "`" + `upstream_url` + "`" + `, which replaces the full URL. Providers without a default upstream URL ignore it.` + "\n" +
+														`` + "\n" +
+														`**Requires a minimum runtime version of ` + "`" + `2.4` + "`" + `**.`,
+												},
 												"upstream_url": schema.StringAttribute{
 													Optional:    true,
 													Description: `The upstream URL for the model endpoint.`,
@@ -7369,14 +10611,17 @@ func (r *AIGatewayModelResource) Schema(ctx context.Context, req resource.Schema
 													path.MatchRelative().AtParent().AtName("dashscope"),
 													path.MatchRelative().AtParent().AtName("databricks"),
 													path.MatchRelative().AtParent().AtName("deepseek"),
+													path.MatchRelative().AtParent().AtName("fireworks"),
 													path.MatchRelative().AtParent().AtName("gemini"),
 													path.MatchRelative().AtParent().AtName("huggingface"),
 													path.MatchRelative().AtParent().AtName("kimi"),
 													path.MatchRelative().AtParent().AtName("llama2"),
+													path.MatchRelative().AtParent().AtName("meta"),
 													path.MatchRelative().AtParent().AtName("mistral"),
 													path.MatchRelative().AtParent().AtName("ollama"),
 													path.MatchRelative().AtParent().AtName("openai"),
 													path.MatchRelative().AtParent().AtName("sagemaker"),
+													path.MatchRelative().AtParent().AtName("togetherai"),
 													path.MatchRelative().AtParent().AtName("typesafe"),
 													path.MatchRelative().AtParent().AtName("vllm"),
 													path.MatchRelative().AtParent().AtName("xai"),
@@ -7640,11 +10885,16 @@ func (r *AIGatewayModelResource) Schema(ctx context.Context, req resource.Schema
 														float64validator.Between(0, 1),
 													},
 												},
+												"upstream_base_url": schema.StringAttribute{
+													Optional: true,
+													MarkdownDescription: `Base URL used instead of the provider's default upstream endpoint, for regional or private endpoints. It overrides only the scheme, host, and base path; the gateway appends the path of each capability the target serves, so a single target can serve several capabilities from the same base. Mutually exclusive with ` + "`" + `upstream_url` + "`" + `, which replaces the full URL. Providers without a default upstream URL ignore it.` + "\n" +
+														`` + "\n" +
+														`**Requires a minimum runtime version of ` + "`" + `2.4` + "`" + `**.`,
+												},
 												"upstream_url": schema.StringAttribute{
 													Optional:    true,
-													Description: `The upstream URL for the model endpoint. Not Null`,
+													Description: `The upstream URL for the model endpoint.`,
 													Validators: []validator.String{
-														speakeasy_stringvalidators.NotNull(),
 														stringvalidator.UTF8LengthAtLeast(1),
 													},
 												},
@@ -7661,14 +10911,17 @@ func (r *AIGatewayModelResource) Schema(ctx context.Context, req resource.Schema
 													path.MatchRelative().AtParent().AtName("dashscope"),
 													path.MatchRelative().AtParent().AtName("databricks"),
 													path.MatchRelative().AtParent().AtName("deepseek"),
+													path.MatchRelative().AtParent().AtName("fireworks"),
 													path.MatchRelative().AtParent().AtName("gemini"),
 													path.MatchRelative().AtParent().AtName("huggingface"),
 													path.MatchRelative().AtParent().AtName("kimi"),
 													path.MatchRelative().AtParent().AtName("llama2"),
+													path.MatchRelative().AtParent().AtName("meta"),
 													path.MatchRelative().AtParent().AtName("mistral"),
 													path.MatchRelative().AtParent().AtName("ollama"),
 													path.MatchRelative().AtParent().AtName("openai"),
 													path.MatchRelative().AtParent().AtName("sagemaker"),
+													path.MatchRelative().AtParent().AtName("togetherai"),
 													path.MatchRelative().AtParent().AtName("typesafe"),
 													path.MatchRelative().AtParent().AtName("vercel"),
 													path.MatchRelative().AtParent().AtName("xai"),
@@ -7932,6 +11185,12 @@ func (r *AIGatewayModelResource) Schema(ctx context.Context, req resource.Schema
 														float64validator.Between(0, 1),
 													},
 												},
+												"upstream_base_url": schema.StringAttribute{
+													Optional: true,
+													MarkdownDescription: `Base URL used instead of the provider's default upstream endpoint, for regional or private endpoints. It overrides only the scheme, host, and base path; the gateway appends the path of each capability the target serves, so a single target can serve several capabilities from the same base. Mutually exclusive with ` + "`" + `upstream_url` + "`" + `, which replaces the full URL. Providers without a default upstream URL ignore it.` + "\n" +
+														`` + "\n" +
+														`**Requires a minimum runtime version of ` + "`" + `2.4` + "`" + `**.`,
+												},
 												"upstream_url": schema.StringAttribute{
 													Optional:    true,
 													Description: `The upstream URL for the model endpoint.`,
@@ -7949,14 +11208,17 @@ func (r *AIGatewayModelResource) Schema(ctx context.Context, req resource.Schema
 													path.MatchRelative().AtParent().AtName("dashscope"),
 													path.MatchRelative().AtParent().AtName("databricks"),
 													path.MatchRelative().AtParent().AtName("deepseek"),
+													path.MatchRelative().AtParent().AtName("fireworks"),
 													path.MatchRelative().AtParent().AtName("gemini"),
 													path.MatchRelative().AtParent().AtName("huggingface"),
 													path.MatchRelative().AtParent().AtName("kimi"),
 													path.MatchRelative().AtParent().AtName("llama2"),
+													path.MatchRelative().AtParent().AtName("meta"),
 													path.MatchRelative().AtParent().AtName("mistral"),
 													path.MatchRelative().AtParent().AtName("ollama"),
 													path.MatchRelative().AtParent().AtName("openai"),
 													path.MatchRelative().AtParent().AtName("sagemaker"),
+													path.MatchRelative().AtParent().AtName("togetherai"),
 													path.MatchRelative().AtParent().AtName("typesafe"),
 													path.MatchRelative().AtParent().AtName("vercel"),
 													path.MatchRelative().AtParent().AtName("vllm"),
@@ -8284,6 +11546,366 @@ func (r *AIGatewayModelResource) Schema(ctx context.Context, req resource.Schema
 													int64validator.Between(0, 32767),
 												},
 											},
+											"session_affinity": schema.SingleNestedAttribute{
+												Optional: true,
+												Attributes: map[string]schema.Attribute{
+													"enabled": schema.BoolAttribute{
+														Computed:    true,
+														Optional:    true,
+														Default:     booldefault.StaticBool(true),
+														Description: `Whether session affinity is enabled. Default: true`,
+													},
+													"storage": schema.SingleNestedAttribute{
+														Computed: true,
+														Optional: true,
+														Attributes: map[string]schema.Attribute{
+															"local": schema.SingleNestedAttribute{
+																Optional: true,
+																MarkdownDescription: `Stores session affinity state in the memory of each data plane node. A request that` + "\n" +
+																	`reaches a different node does not find the earlier target, so the balancer algorithm` + "\n" +
+																	`picks the target.`,
+																Validators: []validator.Object{
+																	objectvalidator.ConflictsWith(path.Expressions{
+																		path.MatchRelative().AtParent().AtName("redis"),
+																	}...),
+																},
+															},
+															"redis": schema.SingleNestedAttribute{
+																Optional: true,
+																Attributes: map[string]schema.Attribute{
+																	"cloud_authentication": schema.SingleNestedAttribute{
+																		Computed: true,
+																		Optional: true,
+																		Attributes: map[string]schema.Attribute{
+																			"aws": schema.SingleNestedAttribute{
+																				Optional: true,
+																				Attributes: map[string]schema.Attribute{
+																					"access_key_id": schema.StringAttribute{
+																						Optional: true,
+																						MarkdownDescription: `AWS Access Key ID to be used for authentication.` + "\n" +
+																							`This field is [referenceable](https://developer.konghq.com/gateway/entities/vault/#how-do-i-reference-secrets-stored-in-a-vault).`,
+																					},
+																					"assume_role_arn": schema.StringAttribute{
+																						Optional: true,
+																						MarkdownDescription: `The ARN of the IAM role to assume for generating ElastiCache IAM authentication tokens.` + "\n" +
+																							`This field is [referenceable](https://developer.konghq.com/gateway/entities/vault/#how-do-i-reference-secrets-stored-in-a-vault).`,
+																					},
+																					"cache_name": schema.StringAttribute{
+																						Optional: true,
+																						MarkdownDescription: `The name of the AWS Elasticache cluster.` + "\n" +
+																							`This field is [referenceable](https://developer.konghq.com/gateway/entities/vault/#how-do-i-reference-secrets-stored-in-a-vault).`,
+																					},
+																					"is_serverless": schema.BoolAttribute{
+																						Computed:    true,
+																						Optional:    true,
+																						Default:     booldefault.StaticBool(true),
+																						Description: `This flag specifies whether the cluster is serverless. Default: true`,
+																					},
+																					"region": schema.StringAttribute{
+																						Optional: true,
+																						MarkdownDescription: `The region of the AWS ElastiCache cluster.` + "\n" +
+																							`This field is [referenceable](https://developer.konghq.com/gateway/entities/vault/#how-do-i-reference-secrets-stored-in-a-vault).`,
+																					},
+																					"role_session_name": schema.StringAttribute{
+																						Optional: true,
+																						MarkdownDescription: `The session name for the temporary credentials when assuming the IAM role.` + "\n" +
+																							`This field is [referenceable](https://developer.konghq.com/gateway/entities/vault/#how-do-i-reference-secrets-stored-in-a-vault).`,
+																					},
+																					"secret_access_key": schema.StringAttribute{
+																						Optional: true,
+																						MarkdownDescription: `AWS Secret Access Key.` + "\n" +
+																							`This field is [referenceable](https://developer.konghq.com/gateway/entities/vault/#how-do-i-reference-secrets-stored-in-a-vault).`,
+																					},
+																				},
+																				Description: `AWS specific configs for connecting to a Cloud Provider's redis instance.`,
+																				Validators: []validator.Object{
+																					objectvalidator.ConflictsWith(path.Expressions{
+																						path.MatchRelative().AtParent().AtName("azure"),
+																						path.MatchRelative().AtParent().AtName("gcp"),
+																					}...),
+																				},
+																			},
+																			"azure": schema.SingleNestedAttribute{
+																				Optional: true,
+																				Attributes: map[string]schema.Attribute{
+																					"client_id": schema.StringAttribute{
+																						Optional: true,
+																						MarkdownDescription: `Azure Client ID.` + "\n" +
+																							`This field is [referenceable](https://developer.konghq.com/gateway/entities/vault/#how-do-i-reference-secrets-stored-in-a-vault).`,
+																					},
+																					"client_secret": schema.StringAttribute{
+																						Optional: true,
+																						MarkdownDescription: `Azure Client Secret.` + "\n" +
+																							`This field is [referenceable](https://developer.konghq.com/gateway/entities/vault/#how-do-i-reference-secrets-stored-in-a-vault).`,
+																					},
+																					"tenant_id": schema.StringAttribute{
+																						Optional: true,
+																						MarkdownDescription: `Azure Tenant ID.` + "\n" +
+																							`This field is [referenceable](https://developer.konghq.com/gateway/entities/vault/#how-do-i-reference-secrets-stored-in-a-vault).`,
+																					},
+																				},
+																				Description: `Azure specific configs for connecting to a Cloud Provider's redis instance.`,
+																				Validators: []validator.Object{
+																					objectvalidator.ConflictsWith(path.Expressions{
+																						path.MatchRelative().AtParent().AtName("aws"),
+																						path.MatchRelative().AtParent().AtName("gcp"),
+																					}...),
+																				},
+																			},
+																			"gcp": schema.SingleNestedAttribute{
+																				Optional: true,
+																				Attributes: map[string]schema.Attribute{
+																					"service_account_json": schema.StringAttribute{
+																						Optional: true,
+																						MarkdownDescription: `GCP Service Account JSON.` + "\n" +
+																							`This field is [referenceable](https://developer.konghq.com/gateway/entities/vault/#how-do-i-reference-secrets-stored-in-a-vault).`,
+																					},
+																				},
+																				Description: `GCP specific configs for connecting to a Cloud Provider's redis instance.`,
+																				Validators: []validator.Object{
+																					objectvalidator.ConflictsWith(path.Expressions{
+																						path.MatchRelative().AtParent().AtName("aws"),
+																						path.MatchRelative().AtParent().AtName("azure"),
+																					}...),
+																				},
+																			},
+																		},
+																		Description: `Auth related config for connecting to a Cloud Provider's Redis instance.`,
+																	},
+																	"cluster": schema.SingleNestedAttribute{
+																		Optional: true,
+																		Attributes: map[string]schema.Attribute{
+																			"max_redirections": schema.Int64Attribute{
+																				Computed:    true,
+																				Optional:    true,
+																				Default:     int64default.StaticInt64(5),
+																				Description: `Maximum retry attempts for redirection. Default: 5`,
+																				Validators: []validator.Int64{
+																					int64validator.Between(0, 2147483646),
+																				},
+																			},
+																			"nodes": schema.ListNestedAttribute{
+																				Optional: true,
+																				NestedObject: schema.NestedAttributeObject{
+																					Validators: []validator.Object{
+																						speakeasy_objectvalidators.NotNull(),
+																					},
+																					Attributes: map[string]schema.Attribute{
+																						"ip": schema.StringAttribute{
+																							Computed:    true,
+																							Optional:    true,
+																							Default:     stringdefault.StaticString(`127.0.0.1`),
+																							Description: `A string representing a host name, such as example.com. Default: "127.0.0.1"`,
+																						},
+																						"port": schema.Int64Attribute{
+																							Computed:    true,
+																							Optional:    true,
+																							Default:     int64default.StaticInt64(6379),
+																							Description: `An integer representing a port number between 0 and 65535, inclusive. Default: 6379`,
+																							Validators: []validator.Int64{
+																								int64validator.Between(0, 65535),
+																							},
+																						},
+																					},
+																				},
+																				Description: `Cluster addresses to use for Redis connections when the ` + "`" + `redis` + "`" + ` strategy is defined. Defining this field implies using a Redis Cluster. The minimum length of the array is 1 element.`,
+																				Validators: []validator.List{
+																					listvalidator.SizeAtLeast(1),
+																				},
+																			},
+																		},
+																		Description: `Cluster configuration for the Redis connection.`,
+																	},
+																	"connect_timeout": schema.Int64Attribute{
+																		Computed:    true,
+																		Optional:    true,
+																		Default:     int64default.StaticInt64(2000),
+																		Description: `An integer representing a timeout in milliseconds. Must be between 0 and 2^31-2. Default: 2000`,
+																		Validators: []validator.Int64{
+																			int64validator.Between(0, 2147483646),
+																		},
+																	},
+																	"connection_is_proxied": schema.BoolAttribute{
+																		Computed:    true,
+																		Optional:    true,
+																		Default:     booldefault.StaticBool(false),
+																		Description: `If the connection to Redis is proxied (e.g. Envoy), set it ` + "`" + `true` + "`" + `. Set the ` + "`" + `host` + "`" + ` and ` + "`" + `port` + "`" + ` to point to the proxy address. Default: false`,
+																	},
+																	"database": schema.Int64Attribute{
+																		Computed:    true,
+																		Optional:    true,
+																		Default:     int64default.StaticInt64(0),
+																		Description: `Database to use for the Redis connection when using the ` + "`" + `redis` + "`" + ` strategy. Default: 0`,
+																		Validators: []validator.Int64{
+																			int64validator.Between(0, 2147483646),
+																		},
+																	},
+																	"host": schema.StringAttribute{
+																		Computed: true,
+																		Optional: true,
+																		Default:  stringdefault.StaticString(`127.0.0.1`),
+																		MarkdownDescription: `A string representing a host name, such as example.com.` + "\n" +
+																			`This field is [referenceable](https://developer.konghq.com/gateway/entities/vault/#how-do-i-reference-secrets-stored-in-a-vault).` + "\n" +
+																			`Default: "127.0.0.1"`,
+																	},
+																	"keepalive": schema.SingleNestedAttribute{
+																		Optional: true,
+																		Attributes: map[string]schema.Attribute{
+																			"backlog": schema.Int64Attribute{
+																				Optional:    true,
+																				Description: `Limits the total number of opened connections for a pool. If the connection pool is full, connection queues above the limit go into the backlog queue. If the backlog queue is full, subsequent connect operations fail and return ` + "`" + `nil` + "`" + `. Queued operations (subject to set timeouts) resume once the number of connections in the pool is less than ` + "`" + `pool_size` + "`" + `. If latency is high or throughput is low, try increasing this value. Empirically, this value is larger than ` + "`" + `pool_size` + "`" + `.`,
+																				Validators: []validator.Int64{
+																					int64validator.Between(0, 2147483646),
+																				},
+																			},
+																			"pool_size": schema.Int64Attribute{
+																				Computed:    true,
+																				Optional:    true,
+																				Default:     int64default.StaticInt64(256),
+																				Description: `The size limit for every cosocket connection pool associated with every remote server, per worker process. If neither ` + "`" + `pool_size` + "`" + ` nor ` + "`" + `backlog` + "`" + ` is specified, no pool is created. If ` + "`" + `pool_size` + "`" + ` isn't specified but ` + "`" + `backlog` + "`" + ` is specified, then the pool uses the default value. Try to increase (e.g. 512) this value if latency is high or throughput is low. Default: 256`,
+																				Validators: []validator.Int64{
+																					int64validator.Between(1, 2147483646),
+																				},
+																			},
+																		},
+																		Description: `Keepalive configuration for the Redis connection.`,
+																	},
+																	"password": schema.StringAttribute{
+																		Optional: true,
+																		MarkdownDescription: `Password to use for Redis connections. If undefined, no AUTH commands are sent to Redis.` + "\n" +
+																			`This field is [referenceable](https://developer.konghq.com/gateway/entities/vault/#how-do-i-reference-secrets-stored-in-a-vault).`,
+																	},
+																	"port": schema.StringAttribute{
+																		Computed: true,
+																		Optional: true,
+																		Default:  stringdefault.StaticString(`6379`),
+																		MarkdownDescription: `An integer representing a port number between 0 and 65535, inclusive.` + "\n" +
+																			`This field is [referenceable](https://developer.konghq.com/gateway/entities/vault/#how-do-i-reference-secrets-stored-in-a-vault).` + "\n" +
+																			`Default: "6379"`,
+																	},
+																	"read_timeout": schema.Int64Attribute{
+																		Computed:    true,
+																		Optional:    true,
+																		Default:     int64default.StaticInt64(2000),
+																		Description: `An integer representing a timeout in milliseconds. Must be between 0 and 2^31-2. Default: 2000`,
+																		Validators: []validator.Int64{
+																			int64validator.Between(0, 2147483646),
+																		},
+																	},
+																	"send_timeout": schema.Int64Attribute{
+																		Computed:    true,
+																		Optional:    true,
+																		Default:     int64default.StaticInt64(2000),
+																		Description: `An integer representing a timeout in milliseconds. Must be between 0 and 2^31-2. Default: 2000`,
+																		Validators: []validator.Int64{
+																			int64validator.Between(0, 2147483646),
+																		},
+																	},
+																	"sentinel": schema.SingleNestedAttribute{
+																		Optional: true,
+																		Attributes: map[string]schema.Attribute{
+																			"master": schema.StringAttribute{
+																				Optional:    true,
+																				Description: `Sentinel master to use for Redis connections. Defining this value implies using Redis Sentinel.`,
+																			},
+																			"nodes": schema.ListNestedAttribute{
+																				Optional: true,
+																				NestedObject: schema.NestedAttributeObject{
+																					Validators: []validator.Object{
+																						speakeasy_objectvalidators.NotNull(),
+																					},
+																					Attributes: map[string]schema.Attribute{
+																						"host": schema.StringAttribute{
+																							Computed:    true,
+																							Optional:    true,
+																							Default:     stringdefault.StaticString(`127.0.0.1`),
+																							Description: `A string representing a host name, such as example.com. Default: "127.0.0.1"`,
+																						},
+																						"port": schema.Int64Attribute{
+																							Computed:    true,
+																							Optional:    true,
+																							Default:     int64default.StaticInt64(6379),
+																							Description: `An integer representing a port number between 0 and 65535, inclusive. Default: 6379`,
+																							Validators: []validator.Int64{
+																								int64validator.Between(0, 65535),
+																							},
+																						},
+																					},
+																				},
+																				Description: `Sentinel node addresses to use for Redis connections when the ` + "`" + `redis` + "`" + ` strategy is defined. Defining this field implies using a Redis Sentinel. The minimum length of the array is 1 element.`,
+																				Validators: []validator.List{
+																					listvalidator.SizeAtLeast(1),
+																				},
+																			},
+																			"password": schema.StringAttribute{
+																				Optional: true,
+																				MarkdownDescription: `Sentinel password to authenticate with a Redis Sentinel instance. If undefined, no AUTH commands are sent to Redis Sentinels.` + "\n" +
+																					`This field is [referenceable](https://developer.konghq.com/gateway/entities/vault/#how-do-i-reference-secrets-stored-in-a-vault).`,
+																			},
+																			"role": schema.StringAttribute{
+																				Computed:    true,
+																				Optional:    true,
+																				Description: `Sentinel role to use for Redis connections when the ` + "`" + `redis` + "`" + ` strategy is defined. Defining this value implies using Redis Sentinel. possible known values include one of ["any", "master", "slave"]`,
+																			},
+																			"username": schema.StringAttribute{
+																				Optional: true,
+																				MarkdownDescription: `Sentinel username to authenticate with a Redis Sentinel instance. If undefined, ACL authentication won't be performed. This requires Redis v6.2.0+.` + "\n" +
+																					`This field is [referenceable](https://developer.konghq.com/gateway/entities/vault/#how-do-i-reference-secrets-stored-in-a-vault).`,
+																			},
+																		},
+																		Description: `Configuration for Redis Sentinel.`,
+																	},
+																	"server_name": schema.StringAttribute{
+																		Optional: true,
+																		MarkdownDescription: `A string representing an SNI (server name indication) value for TLS.` + "\n" +
+																			`This field is [referenceable](https://developer.konghq.com/gateway/entities/vault/#how-do-i-reference-secrets-stored-in-a-vault).`,
+																	},
+																	"ssl": schema.BoolAttribute{
+																		Computed:    true,
+																		Optional:    true,
+																		Default:     booldefault.StaticBool(true),
+																		Description: `If set to true, uses SSL to connect to Redis. Default: true`,
+																	},
+																	"ssl_verify": schema.BoolAttribute{
+																		Computed:    true,
+																		Optional:    true,
+																		Default:     booldefault.StaticBool(true),
+																		Description: `If set to true, verifies the validity of the server SSL certificate. If setting this parameter, also configure ` + "`" + `lua_ssl_trusted_certificate` + "`" + ` in ` + "`" + `kong.conf` + "`" + ` to specify the CA (or server) certificate used by your Redis server. You may also need to configure ` + "`" + `lua_ssl_verify_depth` + "`" + ` accordingly. Default: true`,
+																	},
+																	"username": schema.StringAttribute{
+																		Optional: true,
+																		MarkdownDescription: `Username to use for Redis connections. If undefined, ACL authentication won't be performed. This requires Redis v6.0.0+. To be compatible with Redis v5.x.y, you can set it to ` + "`" + `default` + "`" + `.` + "\n" +
+																			`This field is [referenceable](https://developer.konghq.com/gateway/entities/vault/#how-do-i-reference-secrets-stored-in-a-vault).`,
+																	},
+																},
+																MarkdownDescription: `Stores session affinity state in Redis, so that all data plane nodes share it.` + "\n" +
+																	`Set the inline connection details or reference a Datastore with purpose ` + "`" + `session-affinity` + "`" + `.` + "\n" +
+																	`The Datastore overrides the inline details and must have type ` + "`" + `redis-ee` + "`" + `.`,
+																Validators: []validator.Object{
+																	objectvalidator.ConflictsWith(path.Expressions{
+																		path.MatchRelative().AtParent().AtName("local"),
+																	}...),
+																},
+															},
+														},
+														Description: `Where session affinity state is stored.`,
+													},
+													"ttl": schema.Int64Attribute{
+														Computed:    true,
+														Optional:    true,
+														Default:     int64default.StaticInt64(21600),
+														Description: `The time in seconds that a conversation's preferred target is kept. Default: 21600`,
+														Validators: []validator.Int64{
+															int64validator.Between(1, 2147483646),
+														},
+													},
+												},
+												MarkdownDescription: `Sends later requests in a conversation to the target that served the earlier turn, if that` + "\n" +
+													`target can still take the request. This improves reuse of the provider's prompt cache.` + "\n" +
+													`Requests are matched by conversation content and provider response IDs, not by a session` + "\n" +
+													`header. Requests with the same conversation content can go to the same target. If the` + "\n" +
+													`preferred target is not available, the balancer algorithm picks the target.`,
+											},
 											"slots": schema.Int64Attribute{
 												Computed:    true,
 												Optional:    true,
@@ -8378,6 +12000,366 @@ func (r *AIGatewayModelResource) Schema(ctx context.Context, req resource.Schema
 													int64validator.Between(0, 32767),
 												},
 											},
+											"session_affinity": schema.SingleNestedAttribute{
+												Optional: true,
+												Attributes: map[string]schema.Attribute{
+													"enabled": schema.BoolAttribute{
+														Computed:    true,
+														Optional:    true,
+														Default:     booldefault.StaticBool(true),
+														Description: `Whether session affinity is enabled. Default: true`,
+													},
+													"storage": schema.SingleNestedAttribute{
+														Computed: true,
+														Optional: true,
+														Attributes: map[string]schema.Attribute{
+															"local": schema.SingleNestedAttribute{
+																Optional: true,
+																MarkdownDescription: `Stores session affinity state in the memory of each data plane node. A request that` + "\n" +
+																	`reaches a different node does not find the earlier target, so the balancer algorithm` + "\n" +
+																	`picks the target.`,
+																Validators: []validator.Object{
+																	objectvalidator.ConflictsWith(path.Expressions{
+																		path.MatchRelative().AtParent().AtName("redis"),
+																	}...),
+																},
+															},
+															"redis": schema.SingleNestedAttribute{
+																Optional: true,
+																Attributes: map[string]schema.Attribute{
+																	"cloud_authentication": schema.SingleNestedAttribute{
+																		Computed: true,
+																		Optional: true,
+																		Attributes: map[string]schema.Attribute{
+																			"aws": schema.SingleNestedAttribute{
+																				Optional: true,
+																				Attributes: map[string]schema.Attribute{
+																					"access_key_id": schema.StringAttribute{
+																						Optional: true,
+																						MarkdownDescription: `AWS Access Key ID to be used for authentication.` + "\n" +
+																							`This field is [referenceable](https://developer.konghq.com/gateway/entities/vault/#how-do-i-reference-secrets-stored-in-a-vault).`,
+																					},
+																					"assume_role_arn": schema.StringAttribute{
+																						Optional: true,
+																						MarkdownDescription: `The ARN of the IAM role to assume for generating ElastiCache IAM authentication tokens.` + "\n" +
+																							`This field is [referenceable](https://developer.konghq.com/gateway/entities/vault/#how-do-i-reference-secrets-stored-in-a-vault).`,
+																					},
+																					"cache_name": schema.StringAttribute{
+																						Optional: true,
+																						MarkdownDescription: `The name of the AWS Elasticache cluster.` + "\n" +
+																							`This field is [referenceable](https://developer.konghq.com/gateway/entities/vault/#how-do-i-reference-secrets-stored-in-a-vault).`,
+																					},
+																					"is_serverless": schema.BoolAttribute{
+																						Computed:    true,
+																						Optional:    true,
+																						Default:     booldefault.StaticBool(true),
+																						Description: `This flag specifies whether the cluster is serverless. Default: true`,
+																					},
+																					"region": schema.StringAttribute{
+																						Optional: true,
+																						MarkdownDescription: `The region of the AWS ElastiCache cluster.` + "\n" +
+																							`This field is [referenceable](https://developer.konghq.com/gateway/entities/vault/#how-do-i-reference-secrets-stored-in-a-vault).`,
+																					},
+																					"role_session_name": schema.StringAttribute{
+																						Optional: true,
+																						MarkdownDescription: `The session name for the temporary credentials when assuming the IAM role.` + "\n" +
+																							`This field is [referenceable](https://developer.konghq.com/gateway/entities/vault/#how-do-i-reference-secrets-stored-in-a-vault).`,
+																					},
+																					"secret_access_key": schema.StringAttribute{
+																						Optional: true,
+																						MarkdownDescription: `AWS Secret Access Key.` + "\n" +
+																							`This field is [referenceable](https://developer.konghq.com/gateway/entities/vault/#how-do-i-reference-secrets-stored-in-a-vault).`,
+																					},
+																				},
+																				Description: `AWS specific configs for connecting to a Cloud Provider's redis instance.`,
+																				Validators: []validator.Object{
+																					objectvalidator.ConflictsWith(path.Expressions{
+																						path.MatchRelative().AtParent().AtName("azure"),
+																						path.MatchRelative().AtParent().AtName("gcp"),
+																					}...),
+																				},
+																			},
+																			"azure": schema.SingleNestedAttribute{
+																				Optional: true,
+																				Attributes: map[string]schema.Attribute{
+																					"client_id": schema.StringAttribute{
+																						Optional: true,
+																						MarkdownDescription: `Azure Client ID.` + "\n" +
+																							`This field is [referenceable](https://developer.konghq.com/gateway/entities/vault/#how-do-i-reference-secrets-stored-in-a-vault).`,
+																					},
+																					"client_secret": schema.StringAttribute{
+																						Optional: true,
+																						MarkdownDescription: `Azure Client Secret.` + "\n" +
+																							`This field is [referenceable](https://developer.konghq.com/gateway/entities/vault/#how-do-i-reference-secrets-stored-in-a-vault).`,
+																					},
+																					"tenant_id": schema.StringAttribute{
+																						Optional: true,
+																						MarkdownDescription: `Azure Tenant ID.` + "\n" +
+																							`This field is [referenceable](https://developer.konghq.com/gateway/entities/vault/#how-do-i-reference-secrets-stored-in-a-vault).`,
+																					},
+																				},
+																				Description: `Azure specific configs for connecting to a Cloud Provider's redis instance.`,
+																				Validators: []validator.Object{
+																					objectvalidator.ConflictsWith(path.Expressions{
+																						path.MatchRelative().AtParent().AtName("aws"),
+																						path.MatchRelative().AtParent().AtName("gcp"),
+																					}...),
+																				},
+																			},
+																			"gcp": schema.SingleNestedAttribute{
+																				Optional: true,
+																				Attributes: map[string]schema.Attribute{
+																					"service_account_json": schema.StringAttribute{
+																						Optional: true,
+																						MarkdownDescription: `GCP Service Account JSON.` + "\n" +
+																							`This field is [referenceable](https://developer.konghq.com/gateway/entities/vault/#how-do-i-reference-secrets-stored-in-a-vault).`,
+																					},
+																				},
+																				Description: `GCP specific configs for connecting to a Cloud Provider's redis instance.`,
+																				Validators: []validator.Object{
+																					objectvalidator.ConflictsWith(path.Expressions{
+																						path.MatchRelative().AtParent().AtName("aws"),
+																						path.MatchRelative().AtParent().AtName("azure"),
+																					}...),
+																				},
+																			},
+																		},
+																		Description: `Auth related config for connecting to a Cloud Provider's Redis instance.`,
+																	},
+																	"cluster": schema.SingleNestedAttribute{
+																		Optional: true,
+																		Attributes: map[string]schema.Attribute{
+																			"max_redirections": schema.Int64Attribute{
+																				Computed:    true,
+																				Optional:    true,
+																				Default:     int64default.StaticInt64(5),
+																				Description: `Maximum retry attempts for redirection. Default: 5`,
+																				Validators: []validator.Int64{
+																					int64validator.Between(0, 2147483646),
+																				},
+																			},
+																			"nodes": schema.ListNestedAttribute{
+																				Optional: true,
+																				NestedObject: schema.NestedAttributeObject{
+																					Validators: []validator.Object{
+																						speakeasy_objectvalidators.NotNull(),
+																					},
+																					Attributes: map[string]schema.Attribute{
+																						"ip": schema.StringAttribute{
+																							Computed:    true,
+																							Optional:    true,
+																							Default:     stringdefault.StaticString(`127.0.0.1`),
+																							Description: `A string representing a host name, such as example.com. Default: "127.0.0.1"`,
+																						},
+																						"port": schema.Int64Attribute{
+																							Computed:    true,
+																							Optional:    true,
+																							Default:     int64default.StaticInt64(6379),
+																							Description: `An integer representing a port number between 0 and 65535, inclusive. Default: 6379`,
+																							Validators: []validator.Int64{
+																								int64validator.Between(0, 65535),
+																							},
+																						},
+																					},
+																				},
+																				Description: `Cluster addresses to use for Redis connections when the ` + "`" + `redis` + "`" + ` strategy is defined. Defining this field implies using a Redis Cluster. The minimum length of the array is 1 element.`,
+																				Validators: []validator.List{
+																					listvalidator.SizeAtLeast(1),
+																				},
+																			},
+																		},
+																		Description: `Cluster configuration for the Redis connection.`,
+																	},
+																	"connect_timeout": schema.Int64Attribute{
+																		Computed:    true,
+																		Optional:    true,
+																		Default:     int64default.StaticInt64(2000),
+																		Description: `An integer representing a timeout in milliseconds. Must be between 0 and 2^31-2. Default: 2000`,
+																		Validators: []validator.Int64{
+																			int64validator.Between(0, 2147483646),
+																		},
+																	},
+																	"connection_is_proxied": schema.BoolAttribute{
+																		Computed:    true,
+																		Optional:    true,
+																		Default:     booldefault.StaticBool(false),
+																		Description: `If the connection to Redis is proxied (e.g. Envoy), set it ` + "`" + `true` + "`" + `. Set the ` + "`" + `host` + "`" + ` and ` + "`" + `port` + "`" + ` to point to the proxy address. Default: false`,
+																	},
+																	"database": schema.Int64Attribute{
+																		Computed:    true,
+																		Optional:    true,
+																		Default:     int64default.StaticInt64(0),
+																		Description: `Database to use for the Redis connection when using the ` + "`" + `redis` + "`" + ` strategy. Default: 0`,
+																		Validators: []validator.Int64{
+																			int64validator.Between(0, 2147483646),
+																		},
+																	},
+																	"host": schema.StringAttribute{
+																		Computed: true,
+																		Optional: true,
+																		Default:  stringdefault.StaticString(`127.0.0.1`),
+																		MarkdownDescription: `A string representing a host name, such as example.com.` + "\n" +
+																			`This field is [referenceable](https://developer.konghq.com/gateway/entities/vault/#how-do-i-reference-secrets-stored-in-a-vault).` + "\n" +
+																			`Default: "127.0.0.1"`,
+																	},
+																	"keepalive": schema.SingleNestedAttribute{
+																		Optional: true,
+																		Attributes: map[string]schema.Attribute{
+																			"backlog": schema.Int64Attribute{
+																				Optional:    true,
+																				Description: `Limits the total number of opened connections for a pool. If the connection pool is full, connection queues above the limit go into the backlog queue. If the backlog queue is full, subsequent connect operations fail and return ` + "`" + `nil` + "`" + `. Queued operations (subject to set timeouts) resume once the number of connections in the pool is less than ` + "`" + `pool_size` + "`" + `. If latency is high or throughput is low, try increasing this value. Empirically, this value is larger than ` + "`" + `pool_size` + "`" + `.`,
+																				Validators: []validator.Int64{
+																					int64validator.Between(0, 2147483646),
+																				},
+																			},
+																			"pool_size": schema.Int64Attribute{
+																				Computed:    true,
+																				Optional:    true,
+																				Default:     int64default.StaticInt64(256),
+																				Description: `The size limit for every cosocket connection pool associated with every remote server, per worker process. If neither ` + "`" + `pool_size` + "`" + ` nor ` + "`" + `backlog` + "`" + ` is specified, no pool is created. If ` + "`" + `pool_size` + "`" + ` isn't specified but ` + "`" + `backlog` + "`" + ` is specified, then the pool uses the default value. Try to increase (e.g. 512) this value if latency is high or throughput is low. Default: 256`,
+																				Validators: []validator.Int64{
+																					int64validator.Between(1, 2147483646),
+																				},
+																			},
+																		},
+																		Description: `Keepalive configuration for the Redis connection.`,
+																	},
+																	"password": schema.StringAttribute{
+																		Optional: true,
+																		MarkdownDescription: `Password to use for Redis connections. If undefined, no AUTH commands are sent to Redis.` + "\n" +
+																			`This field is [referenceable](https://developer.konghq.com/gateway/entities/vault/#how-do-i-reference-secrets-stored-in-a-vault).`,
+																	},
+																	"port": schema.StringAttribute{
+																		Computed: true,
+																		Optional: true,
+																		Default:  stringdefault.StaticString(`6379`),
+																		MarkdownDescription: `An integer representing a port number between 0 and 65535, inclusive.` + "\n" +
+																			`This field is [referenceable](https://developer.konghq.com/gateway/entities/vault/#how-do-i-reference-secrets-stored-in-a-vault).` + "\n" +
+																			`Default: "6379"`,
+																	},
+																	"read_timeout": schema.Int64Attribute{
+																		Computed:    true,
+																		Optional:    true,
+																		Default:     int64default.StaticInt64(2000),
+																		Description: `An integer representing a timeout in milliseconds. Must be between 0 and 2^31-2. Default: 2000`,
+																		Validators: []validator.Int64{
+																			int64validator.Between(0, 2147483646),
+																		},
+																	},
+																	"send_timeout": schema.Int64Attribute{
+																		Computed:    true,
+																		Optional:    true,
+																		Default:     int64default.StaticInt64(2000),
+																		Description: `An integer representing a timeout in milliseconds. Must be between 0 and 2^31-2. Default: 2000`,
+																		Validators: []validator.Int64{
+																			int64validator.Between(0, 2147483646),
+																		},
+																	},
+																	"sentinel": schema.SingleNestedAttribute{
+																		Optional: true,
+																		Attributes: map[string]schema.Attribute{
+																			"master": schema.StringAttribute{
+																				Optional:    true,
+																				Description: `Sentinel master to use for Redis connections. Defining this value implies using Redis Sentinel.`,
+																			},
+																			"nodes": schema.ListNestedAttribute{
+																				Optional: true,
+																				NestedObject: schema.NestedAttributeObject{
+																					Validators: []validator.Object{
+																						speakeasy_objectvalidators.NotNull(),
+																					},
+																					Attributes: map[string]schema.Attribute{
+																						"host": schema.StringAttribute{
+																							Computed:    true,
+																							Optional:    true,
+																							Default:     stringdefault.StaticString(`127.0.0.1`),
+																							Description: `A string representing a host name, such as example.com. Default: "127.0.0.1"`,
+																						},
+																						"port": schema.Int64Attribute{
+																							Computed:    true,
+																							Optional:    true,
+																							Default:     int64default.StaticInt64(6379),
+																							Description: `An integer representing a port number between 0 and 65535, inclusive. Default: 6379`,
+																							Validators: []validator.Int64{
+																								int64validator.Between(0, 65535),
+																							},
+																						},
+																					},
+																				},
+																				Description: `Sentinel node addresses to use for Redis connections when the ` + "`" + `redis` + "`" + ` strategy is defined. Defining this field implies using a Redis Sentinel. The minimum length of the array is 1 element.`,
+																				Validators: []validator.List{
+																					listvalidator.SizeAtLeast(1),
+																				},
+																			},
+																			"password": schema.StringAttribute{
+																				Optional: true,
+																				MarkdownDescription: `Sentinel password to authenticate with a Redis Sentinel instance. If undefined, no AUTH commands are sent to Redis Sentinels.` + "\n" +
+																					`This field is [referenceable](https://developer.konghq.com/gateway/entities/vault/#how-do-i-reference-secrets-stored-in-a-vault).`,
+																			},
+																			"role": schema.StringAttribute{
+																				Computed:    true,
+																				Optional:    true,
+																				Description: `Sentinel role to use for Redis connections when the ` + "`" + `redis` + "`" + ` strategy is defined. Defining this value implies using Redis Sentinel. possible known values include one of ["any", "master", "slave"]`,
+																			},
+																			"username": schema.StringAttribute{
+																				Optional: true,
+																				MarkdownDescription: `Sentinel username to authenticate with a Redis Sentinel instance. If undefined, ACL authentication won't be performed. This requires Redis v6.2.0+.` + "\n" +
+																					`This field is [referenceable](https://developer.konghq.com/gateway/entities/vault/#how-do-i-reference-secrets-stored-in-a-vault).`,
+																			},
+																		},
+																		Description: `Configuration for Redis Sentinel.`,
+																	},
+																	"server_name": schema.StringAttribute{
+																		Optional: true,
+																		MarkdownDescription: `A string representing an SNI (server name indication) value for TLS.` + "\n" +
+																			`This field is [referenceable](https://developer.konghq.com/gateway/entities/vault/#how-do-i-reference-secrets-stored-in-a-vault).`,
+																	},
+																	"ssl": schema.BoolAttribute{
+																		Computed:    true,
+																		Optional:    true,
+																		Default:     booldefault.StaticBool(true),
+																		Description: `If set to true, uses SSL to connect to Redis. Default: true`,
+																	},
+																	"ssl_verify": schema.BoolAttribute{
+																		Computed:    true,
+																		Optional:    true,
+																		Default:     booldefault.StaticBool(true),
+																		Description: `If set to true, verifies the validity of the server SSL certificate. If setting this parameter, also configure ` + "`" + `lua_ssl_trusted_certificate` + "`" + ` in ` + "`" + `kong.conf` + "`" + ` to specify the CA (or server) certificate used by your Redis server. You may also need to configure ` + "`" + `lua_ssl_verify_depth` + "`" + ` accordingly. Default: true`,
+																	},
+																	"username": schema.StringAttribute{
+																		Optional: true,
+																		MarkdownDescription: `Username to use for Redis connections. If undefined, ACL authentication won't be performed. This requires Redis v6.0.0+. To be compatible with Redis v5.x.y, you can set it to ` + "`" + `default` + "`" + `.` + "\n" +
+																			`This field is [referenceable](https://developer.konghq.com/gateway/entities/vault/#how-do-i-reference-secrets-stored-in-a-vault).`,
+																	},
+																},
+																MarkdownDescription: `Stores session affinity state in Redis, so that all data plane nodes share it.` + "\n" +
+																	`Set the inline connection details or reference a Datastore with purpose ` + "`" + `session-affinity` + "`" + `.` + "\n" +
+																	`The Datastore overrides the inline details and must have type ` + "`" + `redis-ee` + "`" + `.`,
+																Validators: []validator.Object{
+																	objectvalidator.ConflictsWith(path.Expressions{
+																		path.MatchRelative().AtParent().AtName("local"),
+																	}...),
+																},
+															},
+														},
+														Description: `Where session affinity state is stored.`,
+													},
+													"ttl": schema.Int64Attribute{
+														Computed:    true,
+														Optional:    true,
+														Default:     int64default.StaticInt64(21600),
+														Description: `The time in seconds that a conversation's preferred target is kept. Default: 21600`,
+														Validators: []validator.Int64{
+															int64validator.Between(1, 2147483646),
+														},
+													},
+												},
+												MarkdownDescription: `Sends later requests in a conversation to the target that served the earlier turn, if that` + "\n" +
+													`target can still take the request. This improves reuse of the provider's prompt cache.` + "\n" +
+													`Requests are matched by conversation content and provider response IDs, not by a session` + "\n" +
+													`header. Requests with the same conversation content can go to the same target. If the` + "\n" +
+													`preferred target is not available, the balancer algorithm picks the target.`,
+											},
 											"slots": schema.Int64Attribute{
 												Computed:    true,
 												Optional:    true,
@@ -8465,6 +12447,366 @@ func (r *AIGatewayModelResource) Schema(ctx context.Context, req resource.Schema
 												Validators: []validator.Int64{
 													int64validator.Between(0, 32767),
 												},
+											},
+											"session_affinity": schema.SingleNestedAttribute{
+												Optional: true,
+												Attributes: map[string]schema.Attribute{
+													"enabled": schema.BoolAttribute{
+														Computed:    true,
+														Optional:    true,
+														Default:     booldefault.StaticBool(true),
+														Description: `Whether session affinity is enabled. Default: true`,
+													},
+													"storage": schema.SingleNestedAttribute{
+														Computed: true,
+														Optional: true,
+														Attributes: map[string]schema.Attribute{
+															"local": schema.SingleNestedAttribute{
+																Optional: true,
+																MarkdownDescription: `Stores session affinity state in the memory of each data plane node. A request that` + "\n" +
+																	`reaches a different node does not find the earlier target, so the balancer algorithm` + "\n" +
+																	`picks the target.`,
+																Validators: []validator.Object{
+																	objectvalidator.ConflictsWith(path.Expressions{
+																		path.MatchRelative().AtParent().AtName("redis"),
+																	}...),
+																},
+															},
+															"redis": schema.SingleNestedAttribute{
+																Optional: true,
+																Attributes: map[string]schema.Attribute{
+																	"cloud_authentication": schema.SingleNestedAttribute{
+																		Computed: true,
+																		Optional: true,
+																		Attributes: map[string]schema.Attribute{
+																			"aws": schema.SingleNestedAttribute{
+																				Optional: true,
+																				Attributes: map[string]schema.Attribute{
+																					"access_key_id": schema.StringAttribute{
+																						Optional: true,
+																						MarkdownDescription: `AWS Access Key ID to be used for authentication.` + "\n" +
+																							`This field is [referenceable](https://developer.konghq.com/gateway/entities/vault/#how-do-i-reference-secrets-stored-in-a-vault).`,
+																					},
+																					"assume_role_arn": schema.StringAttribute{
+																						Optional: true,
+																						MarkdownDescription: `The ARN of the IAM role to assume for generating ElastiCache IAM authentication tokens.` + "\n" +
+																							`This field is [referenceable](https://developer.konghq.com/gateway/entities/vault/#how-do-i-reference-secrets-stored-in-a-vault).`,
+																					},
+																					"cache_name": schema.StringAttribute{
+																						Optional: true,
+																						MarkdownDescription: `The name of the AWS Elasticache cluster.` + "\n" +
+																							`This field is [referenceable](https://developer.konghq.com/gateway/entities/vault/#how-do-i-reference-secrets-stored-in-a-vault).`,
+																					},
+																					"is_serverless": schema.BoolAttribute{
+																						Computed:    true,
+																						Optional:    true,
+																						Default:     booldefault.StaticBool(true),
+																						Description: `This flag specifies whether the cluster is serverless. Default: true`,
+																					},
+																					"region": schema.StringAttribute{
+																						Optional: true,
+																						MarkdownDescription: `The region of the AWS ElastiCache cluster.` + "\n" +
+																							`This field is [referenceable](https://developer.konghq.com/gateway/entities/vault/#how-do-i-reference-secrets-stored-in-a-vault).`,
+																					},
+																					"role_session_name": schema.StringAttribute{
+																						Optional: true,
+																						MarkdownDescription: `The session name for the temporary credentials when assuming the IAM role.` + "\n" +
+																							`This field is [referenceable](https://developer.konghq.com/gateway/entities/vault/#how-do-i-reference-secrets-stored-in-a-vault).`,
+																					},
+																					"secret_access_key": schema.StringAttribute{
+																						Optional: true,
+																						MarkdownDescription: `AWS Secret Access Key.` + "\n" +
+																							`This field is [referenceable](https://developer.konghq.com/gateway/entities/vault/#how-do-i-reference-secrets-stored-in-a-vault).`,
+																					},
+																				},
+																				Description: `AWS specific configs for connecting to a Cloud Provider's redis instance.`,
+																				Validators: []validator.Object{
+																					objectvalidator.ConflictsWith(path.Expressions{
+																						path.MatchRelative().AtParent().AtName("azure"),
+																						path.MatchRelative().AtParent().AtName("gcp"),
+																					}...),
+																				},
+																			},
+																			"azure": schema.SingleNestedAttribute{
+																				Optional: true,
+																				Attributes: map[string]schema.Attribute{
+																					"client_id": schema.StringAttribute{
+																						Optional: true,
+																						MarkdownDescription: `Azure Client ID.` + "\n" +
+																							`This field is [referenceable](https://developer.konghq.com/gateway/entities/vault/#how-do-i-reference-secrets-stored-in-a-vault).`,
+																					},
+																					"client_secret": schema.StringAttribute{
+																						Optional: true,
+																						MarkdownDescription: `Azure Client Secret.` + "\n" +
+																							`This field is [referenceable](https://developer.konghq.com/gateway/entities/vault/#how-do-i-reference-secrets-stored-in-a-vault).`,
+																					},
+																					"tenant_id": schema.StringAttribute{
+																						Optional: true,
+																						MarkdownDescription: `Azure Tenant ID.` + "\n" +
+																							`This field is [referenceable](https://developer.konghq.com/gateway/entities/vault/#how-do-i-reference-secrets-stored-in-a-vault).`,
+																					},
+																				},
+																				Description: `Azure specific configs for connecting to a Cloud Provider's redis instance.`,
+																				Validators: []validator.Object{
+																					objectvalidator.ConflictsWith(path.Expressions{
+																						path.MatchRelative().AtParent().AtName("aws"),
+																						path.MatchRelative().AtParent().AtName("gcp"),
+																					}...),
+																				},
+																			},
+																			"gcp": schema.SingleNestedAttribute{
+																				Optional: true,
+																				Attributes: map[string]schema.Attribute{
+																					"service_account_json": schema.StringAttribute{
+																						Optional: true,
+																						MarkdownDescription: `GCP Service Account JSON.` + "\n" +
+																							`This field is [referenceable](https://developer.konghq.com/gateway/entities/vault/#how-do-i-reference-secrets-stored-in-a-vault).`,
+																					},
+																				},
+																				Description: `GCP specific configs for connecting to a Cloud Provider's redis instance.`,
+																				Validators: []validator.Object{
+																					objectvalidator.ConflictsWith(path.Expressions{
+																						path.MatchRelative().AtParent().AtName("aws"),
+																						path.MatchRelative().AtParent().AtName("azure"),
+																					}...),
+																				},
+																			},
+																		},
+																		Description: `Auth related config for connecting to a Cloud Provider's Redis instance.`,
+																	},
+																	"cluster": schema.SingleNestedAttribute{
+																		Optional: true,
+																		Attributes: map[string]schema.Attribute{
+																			"max_redirections": schema.Int64Attribute{
+																				Computed:    true,
+																				Optional:    true,
+																				Default:     int64default.StaticInt64(5),
+																				Description: `Maximum retry attempts for redirection. Default: 5`,
+																				Validators: []validator.Int64{
+																					int64validator.Between(0, 2147483646),
+																				},
+																			},
+																			"nodes": schema.ListNestedAttribute{
+																				Optional: true,
+																				NestedObject: schema.NestedAttributeObject{
+																					Validators: []validator.Object{
+																						speakeasy_objectvalidators.NotNull(),
+																					},
+																					Attributes: map[string]schema.Attribute{
+																						"ip": schema.StringAttribute{
+																							Computed:    true,
+																							Optional:    true,
+																							Default:     stringdefault.StaticString(`127.0.0.1`),
+																							Description: `A string representing a host name, such as example.com. Default: "127.0.0.1"`,
+																						},
+																						"port": schema.Int64Attribute{
+																							Computed:    true,
+																							Optional:    true,
+																							Default:     int64default.StaticInt64(6379),
+																							Description: `An integer representing a port number between 0 and 65535, inclusive. Default: 6379`,
+																							Validators: []validator.Int64{
+																								int64validator.Between(0, 65535),
+																							},
+																						},
+																					},
+																				},
+																				Description: `Cluster addresses to use for Redis connections when the ` + "`" + `redis` + "`" + ` strategy is defined. Defining this field implies using a Redis Cluster. The minimum length of the array is 1 element.`,
+																				Validators: []validator.List{
+																					listvalidator.SizeAtLeast(1),
+																				},
+																			},
+																		},
+																		Description: `Cluster configuration for the Redis connection.`,
+																	},
+																	"connect_timeout": schema.Int64Attribute{
+																		Computed:    true,
+																		Optional:    true,
+																		Default:     int64default.StaticInt64(2000),
+																		Description: `An integer representing a timeout in milliseconds. Must be between 0 and 2^31-2. Default: 2000`,
+																		Validators: []validator.Int64{
+																			int64validator.Between(0, 2147483646),
+																		},
+																	},
+																	"connection_is_proxied": schema.BoolAttribute{
+																		Computed:    true,
+																		Optional:    true,
+																		Default:     booldefault.StaticBool(false),
+																		Description: `If the connection to Redis is proxied (e.g. Envoy), set it ` + "`" + `true` + "`" + `. Set the ` + "`" + `host` + "`" + ` and ` + "`" + `port` + "`" + ` to point to the proxy address. Default: false`,
+																	},
+																	"database": schema.Int64Attribute{
+																		Computed:    true,
+																		Optional:    true,
+																		Default:     int64default.StaticInt64(0),
+																		Description: `Database to use for the Redis connection when using the ` + "`" + `redis` + "`" + ` strategy. Default: 0`,
+																		Validators: []validator.Int64{
+																			int64validator.Between(0, 2147483646),
+																		},
+																	},
+																	"host": schema.StringAttribute{
+																		Computed: true,
+																		Optional: true,
+																		Default:  stringdefault.StaticString(`127.0.0.1`),
+																		MarkdownDescription: `A string representing a host name, such as example.com.` + "\n" +
+																			`This field is [referenceable](https://developer.konghq.com/gateway/entities/vault/#how-do-i-reference-secrets-stored-in-a-vault).` + "\n" +
+																			`Default: "127.0.0.1"`,
+																	},
+																	"keepalive": schema.SingleNestedAttribute{
+																		Optional: true,
+																		Attributes: map[string]schema.Attribute{
+																			"backlog": schema.Int64Attribute{
+																				Optional:    true,
+																				Description: `Limits the total number of opened connections for a pool. If the connection pool is full, connection queues above the limit go into the backlog queue. If the backlog queue is full, subsequent connect operations fail and return ` + "`" + `nil` + "`" + `. Queued operations (subject to set timeouts) resume once the number of connections in the pool is less than ` + "`" + `pool_size` + "`" + `. If latency is high or throughput is low, try increasing this value. Empirically, this value is larger than ` + "`" + `pool_size` + "`" + `.`,
+																				Validators: []validator.Int64{
+																					int64validator.Between(0, 2147483646),
+																				},
+																			},
+																			"pool_size": schema.Int64Attribute{
+																				Computed:    true,
+																				Optional:    true,
+																				Default:     int64default.StaticInt64(256),
+																				Description: `The size limit for every cosocket connection pool associated with every remote server, per worker process. If neither ` + "`" + `pool_size` + "`" + ` nor ` + "`" + `backlog` + "`" + ` is specified, no pool is created. If ` + "`" + `pool_size` + "`" + ` isn't specified but ` + "`" + `backlog` + "`" + ` is specified, then the pool uses the default value. Try to increase (e.g. 512) this value if latency is high or throughput is low. Default: 256`,
+																				Validators: []validator.Int64{
+																					int64validator.Between(1, 2147483646),
+																				},
+																			},
+																		},
+																		Description: `Keepalive configuration for the Redis connection.`,
+																	},
+																	"password": schema.StringAttribute{
+																		Optional: true,
+																		MarkdownDescription: `Password to use for Redis connections. If undefined, no AUTH commands are sent to Redis.` + "\n" +
+																			`This field is [referenceable](https://developer.konghq.com/gateway/entities/vault/#how-do-i-reference-secrets-stored-in-a-vault).`,
+																	},
+																	"port": schema.StringAttribute{
+																		Computed: true,
+																		Optional: true,
+																		Default:  stringdefault.StaticString(`6379`),
+																		MarkdownDescription: `An integer representing a port number between 0 and 65535, inclusive.` + "\n" +
+																			`This field is [referenceable](https://developer.konghq.com/gateway/entities/vault/#how-do-i-reference-secrets-stored-in-a-vault).` + "\n" +
+																			`Default: "6379"`,
+																	},
+																	"read_timeout": schema.Int64Attribute{
+																		Computed:    true,
+																		Optional:    true,
+																		Default:     int64default.StaticInt64(2000),
+																		Description: `An integer representing a timeout in milliseconds. Must be between 0 and 2^31-2. Default: 2000`,
+																		Validators: []validator.Int64{
+																			int64validator.Between(0, 2147483646),
+																		},
+																	},
+																	"send_timeout": schema.Int64Attribute{
+																		Computed:    true,
+																		Optional:    true,
+																		Default:     int64default.StaticInt64(2000),
+																		Description: `An integer representing a timeout in milliseconds. Must be between 0 and 2^31-2. Default: 2000`,
+																		Validators: []validator.Int64{
+																			int64validator.Between(0, 2147483646),
+																		},
+																	},
+																	"sentinel": schema.SingleNestedAttribute{
+																		Optional: true,
+																		Attributes: map[string]schema.Attribute{
+																			"master": schema.StringAttribute{
+																				Optional:    true,
+																				Description: `Sentinel master to use for Redis connections. Defining this value implies using Redis Sentinel.`,
+																			},
+																			"nodes": schema.ListNestedAttribute{
+																				Optional: true,
+																				NestedObject: schema.NestedAttributeObject{
+																					Validators: []validator.Object{
+																						speakeasy_objectvalidators.NotNull(),
+																					},
+																					Attributes: map[string]schema.Attribute{
+																						"host": schema.StringAttribute{
+																							Computed:    true,
+																							Optional:    true,
+																							Default:     stringdefault.StaticString(`127.0.0.1`),
+																							Description: `A string representing a host name, such as example.com. Default: "127.0.0.1"`,
+																						},
+																						"port": schema.Int64Attribute{
+																							Computed:    true,
+																							Optional:    true,
+																							Default:     int64default.StaticInt64(6379),
+																							Description: `An integer representing a port number between 0 and 65535, inclusive. Default: 6379`,
+																							Validators: []validator.Int64{
+																								int64validator.Between(0, 65535),
+																							},
+																						},
+																					},
+																				},
+																				Description: `Sentinel node addresses to use for Redis connections when the ` + "`" + `redis` + "`" + ` strategy is defined. Defining this field implies using a Redis Sentinel. The minimum length of the array is 1 element.`,
+																				Validators: []validator.List{
+																					listvalidator.SizeAtLeast(1),
+																				},
+																			},
+																			"password": schema.StringAttribute{
+																				Optional: true,
+																				MarkdownDescription: `Sentinel password to authenticate with a Redis Sentinel instance. If undefined, no AUTH commands are sent to Redis Sentinels.` + "\n" +
+																					`This field is [referenceable](https://developer.konghq.com/gateway/entities/vault/#how-do-i-reference-secrets-stored-in-a-vault).`,
+																			},
+																			"role": schema.StringAttribute{
+																				Computed:    true,
+																				Optional:    true,
+																				Description: `Sentinel role to use for Redis connections when the ` + "`" + `redis` + "`" + ` strategy is defined. Defining this value implies using Redis Sentinel. possible known values include one of ["any", "master", "slave"]`,
+																			},
+																			"username": schema.StringAttribute{
+																				Optional: true,
+																				MarkdownDescription: `Sentinel username to authenticate with a Redis Sentinel instance. If undefined, ACL authentication won't be performed. This requires Redis v6.2.0+.` + "\n" +
+																					`This field is [referenceable](https://developer.konghq.com/gateway/entities/vault/#how-do-i-reference-secrets-stored-in-a-vault).`,
+																			},
+																		},
+																		Description: `Configuration for Redis Sentinel.`,
+																	},
+																	"server_name": schema.StringAttribute{
+																		Optional: true,
+																		MarkdownDescription: `A string representing an SNI (server name indication) value for TLS.` + "\n" +
+																			`This field is [referenceable](https://developer.konghq.com/gateway/entities/vault/#how-do-i-reference-secrets-stored-in-a-vault).`,
+																	},
+																	"ssl": schema.BoolAttribute{
+																		Computed:    true,
+																		Optional:    true,
+																		Default:     booldefault.StaticBool(true),
+																		Description: `If set to true, uses SSL to connect to Redis. Default: true`,
+																	},
+																	"ssl_verify": schema.BoolAttribute{
+																		Computed:    true,
+																		Optional:    true,
+																		Default:     booldefault.StaticBool(true),
+																		Description: `If set to true, verifies the validity of the server SSL certificate. If setting this parameter, also configure ` + "`" + `lua_ssl_trusted_certificate` + "`" + ` in ` + "`" + `kong.conf` + "`" + ` to specify the CA (or server) certificate used by your Redis server. You may also need to configure ` + "`" + `lua_ssl_verify_depth` + "`" + ` accordingly. Default: true`,
+																	},
+																	"username": schema.StringAttribute{
+																		Optional: true,
+																		MarkdownDescription: `Username to use for Redis connections. If undefined, ACL authentication won't be performed. This requires Redis v6.0.0+. To be compatible with Redis v5.x.y, you can set it to ` + "`" + `default` + "`" + `.` + "\n" +
+																			`This field is [referenceable](https://developer.konghq.com/gateway/entities/vault/#how-do-i-reference-secrets-stored-in-a-vault).`,
+																	},
+																},
+																MarkdownDescription: `Stores session affinity state in Redis, so that all data plane nodes share it.` + "\n" +
+																	`Set the inline connection details or reference a Datastore with purpose ` + "`" + `session-affinity` + "`" + `.` + "\n" +
+																	`The Datastore overrides the inline details and must have type ` + "`" + `redis-ee` + "`" + `.`,
+																Validators: []validator.Object{
+																	objectvalidator.ConflictsWith(path.Expressions{
+																		path.MatchRelative().AtParent().AtName("local"),
+																	}...),
+																},
+															},
+														},
+														Description: `Where session affinity state is stored.`,
+													},
+													"ttl": schema.Int64Attribute{
+														Computed:    true,
+														Optional:    true,
+														Default:     int64default.StaticInt64(21600),
+														Description: `The time in seconds that a conversation's preferred target is kept. Default: 21600`,
+														Validators: []validator.Int64{
+															int64validator.Between(1, 2147483646),
+														},
+													},
+												},
+												MarkdownDescription: `Sends later requests in a conversation to the target that served the earlier turn, if that` + "\n" +
+													`target can still take the request. This improves reuse of the provider's prompt cache.` + "\n" +
+													`Requests are matched by conversation content and provider response IDs, not by a session` + "\n" +
+													`header. Requests with the same conversation content can go to the same target. If the` + "\n" +
+													`preferred target is not available, the balancer algorithm picks the target.`,
 											},
 											"slots": schema.Int64Attribute{
 												Computed:    true,
@@ -8560,6 +12902,366 @@ func (r *AIGatewayModelResource) Schema(ctx context.Context, req resource.Schema
 													int64validator.Between(0, 32767),
 												},
 											},
+											"session_affinity": schema.SingleNestedAttribute{
+												Optional: true,
+												Attributes: map[string]schema.Attribute{
+													"enabled": schema.BoolAttribute{
+														Computed:    true,
+														Optional:    true,
+														Default:     booldefault.StaticBool(true),
+														Description: `Whether session affinity is enabled. Default: true`,
+													},
+													"storage": schema.SingleNestedAttribute{
+														Computed: true,
+														Optional: true,
+														Attributes: map[string]schema.Attribute{
+															"local": schema.SingleNestedAttribute{
+																Optional: true,
+																MarkdownDescription: `Stores session affinity state in the memory of each data plane node. A request that` + "\n" +
+																	`reaches a different node does not find the earlier target, so the balancer algorithm` + "\n" +
+																	`picks the target.`,
+																Validators: []validator.Object{
+																	objectvalidator.ConflictsWith(path.Expressions{
+																		path.MatchRelative().AtParent().AtName("redis"),
+																	}...),
+																},
+															},
+															"redis": schema.SingleNestedAttribute{
+																Optional: true,
+																Attributes: map[string]schema.Attribute{
+																	"cloud_authentication": schema.SingleNestedAttribute{
+																		Computed: true,
+																		Optional: true,
+																		Attributes: map[string]schema.Attribute{
+																			"aws": schema.SingleNestedAttribute{
+																				Optional: true,
+																				Attributes: map[string]schema.Attribute{
+																					"access_key_id": schema.StringAttribute{
+																						Optional: true,
+																						MarkdownDescription: `AWS Access Key ID to be used for authentication.` + "\n" +
+																							`This field is [referenceable](https://developer.konghq.com/gateway/entities/vault/#how-do-i-reference-secrets-stored-in-a-vault).`,
+																					},
+																					"assume_role_arn": schema.StringAttribute{
+																						Optional: true,
+																						MarkdownDescription: `The ARN of the IAM role to assume for generating ElastiCache IAM authentication tokens.` + "\n" +
+																							`This field is [referenceable](https://developer.konghq.com/gateway/entities/vault/#how-do-i-reference-secrets-stored-in-a-vault).`,
+																					},
+																					"cache_name": schema.StringAttribute{
+																						Optional: true,
+																						MarkdownDescription: `The name of the AWS Elasticache cluster.` + "\n" +
+																							`This field is [referenceable](https://developer.konghq.com/gateway/entities/vault/#how-do-i-reference-secrets-stored-in-a-vault).`,
+																					},
+																					"is_serverless": schema.BoolAttribute{
+																						Computed:    true,
+																						Optional:    true,
+																						Default:     booldefault.StaticBool(true),
+																						Description: `This flag specifies whether the cluster is serverless. Default: true`,
+																					},
+																					"region": schema.StringAttribute{
+																						Optional: true,
+																						MarkdownDescription: `The region of the AWS ElastiCache cluster.` + "\n" +
+																							`This field is [referenceable](https://developer.konghq.com/gateway/entities/vault/#how-do-i-reference-secrets-stored-in-a-vault).`,
+																					},
+																					"role_session_name": schema.StringAttribute{
+																						Optional: true,
+																						MarkdownDescription: `The session name for the temporary credentials when assuming the IAM role.` + "\n" +
+																							`This field is [referenceable](https://developer.konghq.com/gateway/entities/vault/#how-do-i-reference-secrets-stored-in-a-vault).`,
+																					},
+																					"secret_access_key": schema.StringAttribute{
+																						Optional: true,
+																						MarkdownDescription: `AWS Secret Access Key.` + "\n" +
+																							`This field is [referenceable](https://developer.konghq.com/gateway/entities/vault/#how-do-i-reference-secrets-stored-in-a-vault).`,
+																					},
+																				},
+																				Description: `AWS specific configs for connecting to a Cloud Provider's redis instance.`,
+																				Validators: []validator.Object{
+																					objectvalidator.ConflictsWith(path.Expressions{
+																						path.MatchRelative().AtParent().AtName("azure"),
+																						path.MatchRelative().AtParent().AtName("gcp"),
+																					}...),
+																				},
+																			},
+																			"azure": schema.SingleNestedAttribute{
+																				Optional: true,
+																				Attributes: map[string]schema.Attribute{
+																					"client_id": schema.StringAttribute{
+																						Optional: true,
+																						MarkdownDescription: `Azure Client ID.` + "\n" +
+																							`This field is [referenceable](https://developer.konghq.com/gateway/entities/vault/#how-do-i-reference-secrets-stored-in-a-vault).`,
+																					},
+																					"client_secret": schema.StringAttribute{
+																						Optional: true,
+																						MarkdownDescription: `Azure Client Secret.` + "\n" +
+																							`This field is [referenceable](https://developer.konghq.com/gateway/entities/vault/#how-do-i-reference-secrets-stored-in-a-vault).`,
+																					},
+																					"tenant_id": schema.StringAttribute{
+																						Optional: true,
+																						MarkdownDescription: `Azure Tenant ID.` + "\n" +
+																							`This field is [referenceable](https://developer.konghq.com/gateway/entities/vault/#how-do-i-reference-secrets-stored-in-a-vault).`,
+																					},
+																				},
+																				Description: `Azure specific configs for connecting to a Cloud Provider's redis instance.`,
+																				Validators: []validator.Object{
+																					objectvalidator.ConflictsWith(path.Expressions{
+																						path.MatchRelative().AtParent().AtName("aws"),
+																						path.MatchRelative().AtParent().AtName("gcp"),
+																					}...),
+																				},
+																			},
+																			"gcp": schema.SingleNestedAttribute{
+																				Optional: true,
+																				Attributes: map[string]schema.Attribute{
+																					"service_account_json": schema.StringAttribute{
+																						Optional: true,
+																						MarkdownDescription: `GCP Service Account JSON.` + "\n" +
+																							`This field is [referenceable](https://developer.konghq.com/gateway/entities/vault/#how-do-i-reference-secrets-stored-in-a-vault).`,
+																					},
+																				},
+																				Description: `GCP specific configs for connecting to a Cloud Provider's redis instance.`,
+																				Validators: []validator.Object{
+																					objectvalidator.ConflictsWith(path.Expressions{
+																						path.MatchRelative().AtParent().AtName("aws"),
+																						path.MatchRelative().AtParent().AtName("azure"),
+																					}...),
+																				},
+																			},
+																		},
+																		Description: `Auth related config for connecting to a Cloud Provider's Redis instance.`,
+																	},
+																	"cluster": schema.SingleNestedAttribute{
+																		Optional: true,
+																		Attributes: map[string]schema.Attribute{
+																			"max_redirections": schema.Int64Attribute{
+																				Computed:    true,
+																				Optional:    true,
+																				Default:     int64default.StaticInt64(5),
+																				Description: `Maximum retry attempts for redirection. Default: 5`,
+																				Validators: []validator.Int64{
+																					int64validator.Between(0, 2147483646),
+																				},
+																			},
+																			"nodes": schema.ListNestedAttribute{
+																				Optional: true,
+																				NestedObject: schema.NestedAttributeObject{
+																					Validators: []validator.Object{
+																						speakeasy_objectvalidators.NotNull(),
+																					},
+																					Attributes: map[string]schema.Attribute{
+																						"ip": schema.StringAttribute{
+																							Computed:    true,
+																							Optional:    true,
+																							Default:     stringdefault.StaticString(`127.0.0.1`),
+																							Description: `A string representing a host name, such as example.com. Default: "127.0.0.1"`,
+																						},
+																						"port": schema.Int64Attribute{
+																							Computed:    true,
+																							Optional:    true,
+																							Default:     int64default.StaticInt64(6379),
+																							Description: `An integer representing a port number between 0 and 65535, inclusive. Default: 6379`,
+																							Validators: []validator.Int64{
+																								int64validator.Between(0, 65535),
+																							},
+																						},
+																					},
+																				},
+																				Description: `Cluster addresses to use for Redis connections when the ` + "`" + `redis` + "`" + ` strategy is defined. Defining this field implies using a Redis Cluster. The minimum length of the array is 1 element.`,
+																				Validators: []validator.List{
+																					listvalidator.SizeAtLeast(1),
+																				},
+																			},
+																		},
+																		Description: `Cluster configuration for the Redis connection.`,
+																	},
+																	"connect_timeout": schema.Int64Attribute{
+																		Computed:    true,
+																		Optional:    true,
+																		Default:     int64default.StaticInt64(2000),
+																		Description: `An integer representing a timeout in milliseconds. Must be between 0 and 2^31-2. Default: 2000`,
+																		Validators: []validator.Int64{
+																			int64validator.Between(0, 2147483646),
+																		},
+																	},
+																	"connection_is_proxied": schema.BoolAttribute{
+																		Computed:    true,
+																		Optional:    true,
+																		Default:     booldefault.StaticBool(false),
+																		Description: `If the connection to Redis is proxied (e.g. Envoy), set it ` + "`" + `true` + "`" + `. Set the ` + "`" + `host` + "`" + ` and ` + "`" + `port` + "`" + ` to point to the proxy address. Default: false`,
+																	},
+																	"database": schema.Int64Attribute{
+																		Computed:    true,
+																		Optional:    true,
+																		Default:     int64default.StaticInt64(0),
+																		Description: `Database to use for the Redis connection when using the ` + "`" + `redis` + "`" + ` strategy. Default: 0`,
+																		Validators: []validator.Int64{
+																			int64validator.Between(0, 2147483646),
+																		},
+																	},
+																	"host": schema.StringAttribute{
+																		Computed: true,
+																		Optional: true,
+																		Default:  stringdefault.StaticString(`127.0.0.1`),
+																		MarkdownDescription: `A string representing a host name, such as example.com.` + "\n" +
+																			`This field is [referenceable](https://developer.konghq.com/gateway/entities/vault/#how-do-i-reference-secrets-stored-in-a-vault).` + "\n" +
+																			`Default: "127.0.0.1"`,
+																	},
+																	"keepalive": schema.SingleNestedAttribute{
+																		Optional: true,
+																		Attributes: map[string]schema.Attribute{
+																			"backlog": schema.Int64Attribute{
+																				Optional:    true,
+																				Description: `Limits the total number of opened connections for a pool. If the connection pool is full, connection queues above the limit go into the backlog queue. If the backlog queue is full, subsequent connect operations fail and return ` + "`" + `nil` + "`" + `. Queued operations (subject to set timeouts) resume once the number of connections in the pool is less than ` + "`" + `pool_size` + "`" + `. If latency is high or throughput is low, try increasing this value. Empirically, this value is larger than ` + "`" + `pool_size` + "`" + `.`,
+																				Validators: []validator.Int64{
+																					int64validator.Between(0, 2147483646),
+																				},
+																			},
+																			"pool_size": schema.Int64Attribute{
+																				Computed:    true,
+																				Optional:    true,
+																				Default:     int64default.StaticInt64(256),
+																				Description: `The size limit for every cosocket connection pool associated with every remote server, per worker process. If neither ` + "`" + `pool_size` + "`" + ` nor ` + "`" + `backlog` + "`" + ` is specified, no pool is created. If ` + "`" + `pool_size` + "`" + ` isn't specified but ` + "`" + `backlog` + "`" + ` is specified, then the pool uses the default value. Try to increase (e.g. 512) this value if latency is high or throughput is low. Default: 256`,
+																				Validators: []validator.Int64{
+																					int64validator.Between(1, 2147483646),
+																				},
+																			},
+																		},
+																		Description: `Keepalive configuration for the Redis connection.`,
+																	},
+																	"password": schema.StringAttribute{
+																		Optional: true,
+																		MarkdownDescription: `Password to use for Redis connections. If undefined, no AUTH commands are sent to Redis.` + "\n" +
+																			`This field is [referenceable](https://developer.konghq.com/gateway/entities/vault/#how-do-i-reference-secrets-stored-in-a-vault).`,
+																	},
+																	"port": schema.StringAttribute{
+																		Computed: true,
+																		Optional: true,
+																		Default:  stringdefault.StaticString(`6379`),
+																		MarkdownDescription: `An integer representing a port number between 0 and 65535, inclusive.` + "\n" +
+																			`This field is [referenceable](https://developer.konghq.com/gateway/entities/vault/#how-do-i-reference-secrets-stored-in-a-vault).` + "\n" +
+																			`Default: "6379"`,
+																	},
+																	"read_timeout": schema.Int64Attribute{
+																		Computed:    true,
+																		Optional:    true,
+																		Default:     int64default.StaticInt64(2000),
+																		Description: `An integer representing a timeout in milliseconds. Must be between 0 and 2^31-2. Default: 2000`,
+																		Validators: []validator.Int64{
+																			int64validator.Between(0, 2147483646),
+																		},
+																	},
+																	"send_timeout": schema.Int64Attribute{
+																		Computed:    true,
+																		Optional:    true,
+																		Default:     int64default.StaticInt64(2000),
+																		Description: `An integer representing a timeout in milliseconds. Must be between 0 and 2^31-2. Default: 2000`,
+																		Validators: []validator.Int64{
+																			int64validator.Between(0, 2147483646),
+																		},
+																	},
+																	"sentinel": schema.SingleNestedAttribute{
+																		Optional: true,
+																		Attributes: map[string]schema.Attribute{
+																			"master": schema.StringAttribute{
+																				Optional:    true,
+																				Description: `Sentinel master to use for Redis connections. Defining this value implies using Redis Sentinel.`,
+																			},
+																			"nodes": schema.ListNestedAttribute{
+																				Optional: true,
+																				NestedObject: schema.NestedAttributeObject{
+																					Validators: []validator.Object{
+																						speakeasy_objectvalidators.NotNull(),
+																					},
+																					Attributes: map[string]schema.Attribute{
+																						"host": schema.StringAttribute{
+																							Computed:    true,
+																							Optional:    true,
+																							Default:     stringdefault.StaticString(`127.0.0.1`),
+																							Description: `A string representing a host name, such as example.com. Default: "127.0.0.1"`,
+																						},
+																						"port": schema.Int64Attribute{
+																							Computed:    true,
+																							Optional:    true,
+																							Default:     int64default.StaticInt64(6379),
+																							Description: `An integer representing a port number between 0 and 65535, inclusive. Default: 6379`,
+																							Validators: []validator.Int64{
+																								int64validator.Between(0, 65535),
+																							},
+																						},
+																					},
+																				},
+																				Description: `Sentinel node addresses to use for Redis connections when the ` + "`" + `redis` + "`" + ` strategy is defined. Defining this field implies using a Redis Sentinel. The minimum length of the array is 1 element.`,
+																				Validators: []validator.List{
+																					listvalidator.SizeAtLeast(1),
+																				},
+																			},
+																			"password": schema.StringAttribute{
+																				Optional: true,
+																				MarkdownDescription: `Sentinel password to authenticate with a Redis Sentinel instance. If undefined, no AUTH commands are sent to Redis Sentinels.` + "\n" +
+																					`This field is [referenceable](https://developer.konghq.com/gateway/entities/vault/#how-do-i-reference-secrets-stored-in-a-vault).`,
+																			},
+																			"role": schema.StringAttribute{
+																				Computed:    true,
+																				Optional:    true,
+																				Description: `Sentinel role to use for Redis connections when the ` + "`" + `redis` + "`" + ` strategy is defined. Defining this value implies using Redis Sentinel. possible known values include one of ["any", "master", "slave"]`,
+																			},
+																			"username": schema.StringAttribute{
+																				Optional: true,
+																				MarkdownDescription: `Sentinel username to authenticate with a Redis Sentinel instance. If undefined, ACL authentication won't be performed. This requires Redis v6.2.0+.` + "\n" +
+																					`This field is [referenceable](https://developer.konghq.com/gateway/entities/vault/#how-do-i-reference-secrets-stored-in-a-vault).`,
+																			},
+																		},
+																		Description: `Configuration for Redis Sentinel.`,
+																	},
+																	"server_name": schema.StringAttribute{
+																		Optional: true,
+																		MarkdownDescription: `A string representing an SNI (server name indication) value for TLS.` + "\n" +
+																			`This field is [referenceable](https://developer.konghq.com/gateway/entities/vault/#how-do-i-reference-secrets-stored-in-a-vault).`,
+																	},
+																	"ssl": schema.BoolAttribute{
+																		Computed:    true,
+																		Optional:    true,
+																		Default:     booldefault.StaticBool(true),
+																		Description: `If set to true, uses SSL to connect to Redis. Default: true`,
+																	},
+																	"ssl_verify": schema.BoolAttribute{
+																		Computed:    true,
+																		Optional:    true,
+																		Default:     booldefault.StaticBool(true),
+																		Description: `If set to true, verifies the validity of the server SSL certificate. If setting this parameter, also configure ` + "`" + `lua_ssl_trusted_certificate` + "`" + ` in ` + "`" + `kong.conf` + "`" + ` to specify the CA (or server) certificate used by your Redis server. You may also need to configure ` + "`" + `lua_ssl_verify_depth` + "`" + ` accordingly. Default: true`,
+																	},
+																	"username": schema.StringAttribute{
+																		Optional: true,
+																		MarkdownDescription: `Username to use for Redis connections. If undefined, ACL authentication won't be performed. This requires Redis v6.0.0+. To be compatible with Redis v5.x.y, you can set it to ` + "`" + `default` + "`" + `.` + "\n" +
+																			`This field is [referenceable](https://developer.konghq.com/gateway/entities/vault/#how-do-i-reference-secrets-stored-in-a-vault).`,
+																	},
+																},
+																MarkdownDescription: `Stores session affinity state in Redis, so that all data plane nodes share it.` + "\n" +
+																	`Set the inline connection details or reference a Datastore with purpose ` + "`" + `session-affinity` + "`" + `.` + "\n" +
+																	`The Datastore overrides the inline details and must have type ` + "`" + `redis-ee` + "`" + `.`,
+																Validators: []validator.Object{
+																	objectvalidator.ConflictsWith(path.Expressions{
+																		path.MatchRelative().AtParent().AtName("local"),
+																	}...),
+																},
+															},
+														},
+														Description: `Where session affinity state is stored.`,
+													},
+													"ttl": schema.Int64Attribute{
+														Computed:    true,
+														Optional:    true,
+														Default:     int64default.StaticInt64(21600),
+														Description: `The time in seconds that a conversation's preferred target is kept. Default: 21600`,
+														Validators: []validator.Int64{
+															int64validator.Between(1, 2147483646),
+														},
+													},
+												},
+												MarkdownDescription: `Sends later requests in a conversation to the target that served the earlier turn, if that` + "\n" +
+													`target can still take the request. This improves reuse of the provider's prompt cache.` + "\n" +
+													`Requests are matched by conversation content and provider response IDs, not by a session` + "\n" +
+													`header. Requests with the same conversation content can go to the same target. If the` + "\n" +
+													`preferred target is not available, the balancer algorithm picks the target.`,
+											},
 											"slots": schema.Int64Attribute{
 												Computed:    true,
 												Optional:    true,
@@ -8647,6 +13349,366 @@ func (r *AIGatewayModelResource) Schema(ctx context.Context, req resource.Schema
 												Validators: []validator.Int64{
 													int64validator.Between(0, 32767),
 												},
+											},
+											"session_affinity": schema.SingleNestedAttribute{
+												Optional: true,
+												Attributes: map[string]schema.Attribute{
+													"enabled": schema.BoolAttribute{
+														Computed:    true,
+														Optional:    true,
+														Default:     booldefault.StaticBool(true),
+														Description: `Whether session affinity is enabled. Default: true`,
+													},
+													"storage": schema.SingleNestedAttribute{
+														Computed: true,
+														Optional: true,
+														Attributes: map[string]schema.Attribute{
+															"local": schema.SingleNestedAttribute{
+																Optional: true,
+																MarkdownDescription: `Stores session affinity state in the memory of each data plane node. A request that` + "\n" +
+																	`reaches a different node does not find the earlier target, so the balancer algorithm` + "\n" +
+																	`picks the target.`,
+																Validators: []validator.Object{
+																	objectvalidator.ConflictsWith(path.Expressions{
+																		path.MatchRelative().AtParent().AtName("redis"),
+																	}...),
+																},
+															},
+															"redis": schema.SingleNestedAttribute{
+																Optional: true,
+																Attributes: map[string]schema.Attribute{
+																	"cloud_authentication": schema.SingleNestedAttribute{
+																		Computed: true,
+																		Optional: true,
+																		Attributes: map[string]schema.Attribute{
+																			"aws": schema.SingleNestedAttribute{
+																				Optional: true,
+																				Attributes: map[string]schema.Attribute{
+																					"access_key_id": schema.StringAttribute{
+																						Optional: true,
+																						MarkdownDescription: `AWS Access Key ID to be used for authentication.` + "\n" +
+																							`This field is [referenceable](https://developer.konghq.com/gateway/entities/vault/#how-do-i-reference-secrets-stored-in-a-vault).`,
+																					},
+																					"assume_role_arn": schema.StringAttribute{
+																						Optional: true,
+																						MarkdownDescription: `The ARN of the IAM role to assume for generating ElastiCache IAM authentication tokens.` + "\n" +
+																							`This field is [referenceable](https://developer.konghq.com/gateway/entities/vault/#how-do-i-reference-secrets-stored-in-a-vault).`,
+																					},
+																					"cache_name": schema.StringAttribute{
+																						Optional: true,
+																						MarkdownDescription: `The name of the AWS Elasticache cluster.` + "\n" +
+																							`This field is [referenceable](https://developer.konghq.com/gateway/entities/vault/#how-do-i-reference-secrets-stored-in-a-vault).`,
+																					},
+																					"is_serverless": schema.BoolAttribute{
+																						Computed:    true,
+																						Optional:    true,
+																						Default:     booldefault.StaticBool(true),
+																						Description: `This flag specifies whether the cluster is serverless. Default: true`,
+																					},
+																					"region": schema.StringAttribute{
+																						Optional: true,
+																						MarkdownDescription: `The region of the AWS ElastiCache cluster.` + "\n" +
+																							`This field is [referenceable](https://developer.konghq.com/gateway/entities/vault/#how-do-i-reference-secrets-stored-in-a-vault).`,
+																					},
+																					"role_session_name": schema.StringAttribute{
+																						Optional: true,
+																						MarkdownDescription: `The session name for the temporary credentials when assuming the IAM role.` + "\n" +
+																							`This field is [referenceable](https://developer.konghq.com/gateway/entities/vault/#how-do-i-reference-secrets-stored-in-a-vault).`,
+																					},
+																					"secret_access_key": schema.StringAttribute{
+																						Optional: true,
+																						MarkdownDescription: `AWS Secret Access Key.` + "\n" +
+																							`This field is [referenceable](https://developer.konghq.com/gateway/entities/vault/#how-do-i-reference-secrets-stored-in-a-vault).`,
+																					},
+																				},
+																				Description: `AWS specific configs for connecting to a Cloud Provider's redis instance.`,
+																				Validators: []validator.Object{
+																					objectvalidator.ConflictsWith(path.Expressions{
+																						path.MatchRelative().AtParent().AtName("azure"),
+																						path.MatchRelative().AtParent().AtName("gcp"),
+																					}...),
+																				},
+																			},
+																			"azure": schema.SingleNestedAttribute{
+																				Optional: true,
+																				Attributes: map[string]schema.Attribute{
+																					"client_id": schema.StringAttribute{
+																						Optional: true,
+																						MarkdownDescription: `Azure Client ID.` + "\n" +
+																							`This field is [referenceable](https://developer.konghq.com/gateway/entities/vault/#how-do-i-reference-secrets-stored-in-a-vault).`,
+																					},
+																					"client_secret": schema.StringAttribute{
+																						Optional: true,
+																						MarkdownDescription: `Azure Client Secret.` + "\n" +
+																							`This field is [referenceable](https://developer.konghq.com/gateway/entities/vault/#how-do-i-reference-secrets-stored-in-a-vault).`,
+																					},
+																					"tenant_id": schema.StringAttribute{
+																						Optional: true,
+																						MarkdownDescription: `Azure Tenant ID.` + "\n" +
+																							`This field is [referenceable](https://developer.konghq.com/gateway/entities/vault/#how-do-i-reference-secrets-stored-in-a-vault).`,
+																					},
+																				},
+																				Description: `Azure specific configs for connecting to a Cloud Provider's redis instance.`,
+																				Validators: []validator.Object{
+																					objectvalidator.ConflictsWith(path.Expressions{
+																						path.MatchRelative().AtParent().AtName("aws"),
+																						path.MatchRelative().AtParent().AtName("gcp"),
+																					}...),
+																				},
+																			},
+																			"gcp": schema.SingleNestedAttribute{
+																				Optional: true,
+																				Attributes: map[string]schema.Attribute{
+																					"service_account_json": schema.StringAttribute{
+																						Optional: true,
+																						MarkdownDescription: `GCP Service Account JSON.` + "\n" +
+																							`This field is [referenceable](https://developer.konghq.com/gateway/entities/vault/#how-do-i-reference-secrets-stored-in-a-vault).`,
+																					},
+																				},
+																				Description: `GCP specific configs for connecting to a Cloud Provider's redis instance.`,
+																				Validators: []validator.Object{
+																					objectvalidator.ConflictsWith(path.Expressions{
+																						path.MatchRelative().AtParent().AtName("aws"),
+																						path.MatchRelative().AtParent().AtName("azure"),
+																					}...),
+																				},
+																			},
+																		},
+																		Description: `Auth related config for connecting to a Cloud Provider's Redis instance.`,
+																	},
+																	"cluster": schema.SingleNestedAttribute{
+																		Optional: true,
+																		Attributes: map[string]schema.Attribute{
+																			"max_redirections": schema.Int64Attribute{
+																				Computed:    true,
+																				Optional:    true,
+																				Default:     int64default.StaticInt64(5),
+																				Description: `Maximum retry attempts for redirection. Default: 5`,
+																				Validators: []validator.Int64{
+																					int64validator.Between(0, 2147483646),
+																				},
+																			},
+																			"nodes": schema.ListNestedAttribute{
+																				Optional: true,
+																				NestedObject: schema.NestedAttributeObject{
+																					Validators: []validator.Object{
+																						speakeasy_objectvalidators.NotNull(),
+																					},
+																					Attributes: map[string]schema.Attribute{
+																						"ip": schema.StringAttribute{
+																							Computed:    true,
+																							Optional:    true,
+																							Default:     stringdefault.StaticString(`127.0.0.1`),
+																							Description: `A string representing a host name, such as example.com. Default: "127.0.0.1"`,
+																						},
+																						"port": schema.Int64Attribute{
+																							Computed:    true,
+																							Optional:    true,
+																							Default:     int64default.StaticInt64(6379),
+																							Description: `An integer representing a port number between 0 and 65535, inclusive. Default: 6379`,
+																							Validators: []validator.Int64{
+																								int64validator.Between(0, 65535),
+																							},
+																						},
+																					},
+																				},
+																				Description: `Cluster addresses to use for Redis connections when the ` + "`" + `redis` + "`" + ` strategy is defined. Defining this field implies using a Redis Cluster. The minimum length of the array is 1 element.`,
+																				Validators: []validator.List{
+																					listvalidator.SizeAtLeast(1),
+																				},
+																			},
+																		},
+																		Description: `Cluster configuration for the Redis connection.`,
+																	},
+																	"connect_timeout": schema.Int64Attribute{
+																		Computed:    true,
+																		Optional:    true,
+																		Default:     int64default.StaticInt64(2000),
+																		Description: `An integer representing a timeout in milliseconds. Must be between 0 and 2^31-2. Default: 2000`,
+																		Validators: []validator.Int64{
+																			int64validator.Between(0, 2147483646),
+																		},
+																	},
+																	"connection_is_proxied": schema.BoolAttribute{
+																		Computed:    true,
+																		Optional:    true,
+																		Default:     booldefault.StaticBool(false),
+																		Description: `If the connection to Redis is proxied (e.g. Envoy), set it ` + "`" + `true` + "`" + `. Set the ` + "`" + `host` + "`" + ` and ` + "`" + `port` + "`" + ` to point to the proxy address. Default: false`,
+																	},
+																	"database": schema.Int64Attribute{
+																		Computed:    true,
+																		Optional:    true,
+																		Default:     int64default.StaticInt64(0),
+																		Description: `Database to use for the Redis connection when using the ` + "`" + `redis` + "`" + ` strategy. Default: 0`,
+																		Validators: []validator.Int64{
+																			int64validator.Between(0, 2147483646),
+																		},
+																	},
+																	"host": schema.StringAttribute{
+																		Computed: true,
+																		Optional: true,
+																		Default:  stringdefault.StaticString(`127.0.0.1`),
+																		MarkdownDescription: `A string representing a host name, such as example.com.` + "\n" +
+																			`This field is [referenceable](https://developer.konghq.com/gateway/entities/vault/#how-do-i-reference-secrets-stored-in-a-vault).` + "\n" +
+																			`Default: "127.0.0.1"`,
+																	},
+																	"keepalive": schema.SingleNestedAttribute{
+																		Optional: true,
+																		Attributes: map[string]schema.Attribute{
+																			"backlog": schema.Int64Attribute{
+																				Optional:    true,
+																				Description: `Limits the total number of opened connections for a pool. If the connection pool is full, connection queues above the limit go into the backlog queue. If the backlog queue is full, subsequent connect operations fail and return ` + "`" + `nil` + "`" + `. Queued operations (subject to set timeouts) resume once the number of connections in the pool is less than ` + "`" + `pool_size` + "`" + `. If latency is high or throughput is low, try increasing this value. Empirically, this value is larger than ` + "`" + `pool_size` + "`" + `.`,
+																				Validators: []validator.Int64{
+																					int64validator.Between(0, 2147483646),
+																				},
+																			},
+																			"pool_size": schema.Int64Attribute{
+																				Computed:    true,
+																				Optional:    true,
+																				Default:     int64default.StaticInt64(256),
+																				Description: `The size limit for every cosocket connection pool associated with every remote server, per worker process. If neither ` + "`" + `pool_size` + "`" + ` nor ` + "`" + `backlog` + "`" + ` is specified, no pool is created. If ` + "`" + `pool_size` + "`" + ` isn't specified but ` + "`" + `backlog` + "`" + ` is specified, then the pool uses the default value. Try to increase (e.g. 512) this value if latency is high or throughput is low. Default: 256`,
+																				Validators: []validator.Int64{
+																					int64validator.Between(1, 2147483646),
+																				},
+																			},
+																		},
+																		Description: `Keepalive configuration for the Redis connection.`,
+																	},
+																	"password": schema.StringAttribute{
+																		Optional: true,
+																		MarkdownDescription: `Password to use for Redis connections. If undefined, no AUTH commands are sent to Redis.` + "\n" +
+																			`This field is [referenceable](https://developer.konghq.com/gateway/entities/vault/#how-do-i-reference-secrets-stored-in-a-vault).`,
+																	},
+																	"port": schema.StringAttribute{
+																		Computed: true,
+																		Optional: true,
+																		Default:  stringdefault.StaticString(`6379`),
+																		MarkdownDescription: `An integer representing a port number between 0 and 65535, inclusive.` + "\n" +
+																			`This field is [referenceable](https://developer.konghq.com/gateway/entities/vault/#how-do-i-reference-secrets-stored-in-a-vault).` + "\n" +
+																			`Default: "6379"`,
+																	},
+																	"read_timeout": schema.Int64Attribute{
+																		Computed:    true,
+																		Optional:    true,
+																		Default:     int64default.StaticInt64(2000),
+																		Description: `An integer representing a timeout in milliseconds. Must be between 0 and 2^31-2. Default: 2000`,
+																		Validators: []validator.Int64{
+																			int64validator.Between(0, 2147483646),
+																		},
+																	},
+																	"send_timeout": schema.Int64Attribute{
+																		Computed:    true,
+																		Optional:    true,
+																		Default:     int64default.StaticInt64(2000),
+																		Description: `An integer representing a timeout in milliseconds. Must be between 0 and 2^31-2. Default: 2000`,
+																		Validators: []validator.Int64{
+																			int64validator.Between(0, 2147483646),
+																		},
+																	},
+																	"sentinel": schema.SingleNestedAttribute{
+																		Optional: true,
+																		Attributes: map[string]schema.Attribute{
+																			"master": schema.StringAttribute{
+																				Optional:    true,
+																				Description: `Sentinel master to use for Redis connections. Defining this value implies using Redis Sentinel.`,
+																			},
+																			"nodes": schema.ListNestedAttribute{
+																				Optional: true,
+																				NestedObject: schema.NestedAttributeObject{
+																					Validators: []validator.Object{
+																						speakeasy_objectvalidators.NotNull(),
+																					},
+																					Attributes: map[string]schema.Attribute{
+																						"host": schema.StringAttribute{
+																							Computed:    true,
+																							Optional:    true,
+																							Default:     stringdefault.StaticString(`127.0.0.1`),
+																							Description: `A string representing a host name, such as example.com. Default: "127.0.0.1"`,
+																						},
+																						"port": schema.Int64Attribute{
+																							Computed:    true,
+																							Optional:    true,
+																							Default:     int64default.StaticInt64(6379),
+																							Description: `An integer representing a port number between 0 and 65535, inclusive. Default: 6379`,
+																							Validators: []validator.Int64{
+																								int64validator.Between(0, 65535),
+																							},
+																						},
+																					},
+																				},
+																				Description: `Sentinel node addresses to use for Redis connections when the ` + "`" + `redis` + "`" + ` strategy is defined. Defining this field implies using a Redis Sentinel. The minimum length of the array is 1 element.`,
+																				Validators: []validator.List{
+																					listvalidator.SizeAtLeast(1),
+																				},
+																			},
+																			"password": schema.StringAttribute{
+																				Optional: true,
+																				MarkdownDescription: `Sentinel password to authenticate with a Redis Sentinel instance. If undefined, no AUTH commands are sent to Redis Sentinels.` + "\n" +
+																					`This field is [referenceable](https://developer.konghq.com/gateway/entities/vault/#how-do-i-reference-secrets-stored-in-a-vault).`,
+																			},
+																			"role": schema.StringAttribute{
+																				Computed:    true,
+																				Optional:    true,
+																				Description: `Sentinel role to use for Redis connections when the ` + "`" + `redis` + "`" + ` strategy is defined. Defining this value implies using Redis Sentinel. possible known values include one of ["any", "master", "slave"]`,
+																			},
+																			"username": schema.StringAttribute{
+																				Optional: true,
+																				MarkdownDescription: `Sentinel username to authenticate with a Redis Sentinel instance. If undefined, ACL authentication won't be performed. This requires Redis v6.2.0+.` + "\n" +
+																					`This field is [referenceable](https://developer.konghq.com/gateway/entities/vault/#how-do-i-reference-secrets-stored-in-a-vault).`,
+																			},
+																		},
+																		Description: `Configuration for Redis Sentinel.`,
+																	},
+																	"server_name": schema.StringAttribute{
+																		Optional: true,
+																		MarkdownDescription: `A string representing an SNI (server name indication) value for TLS.` + "\n" +
+																			`This field is [referenceable](https://developer.konghq.com/gateway/entities/vault/#how-do-i-reference-secrets-stored-in-a-vault).`,
+																	},
+																	"ssl": schema.BoolAttribute{
+																		Computed:    true,
+																		Optional:    true,
+																		Default:     booldefault.StaticBool(true),
+																		Description: `If set to true, uses SSL to connect to Redis. Default: true`,
+																	},
+																	"ssl_verify": schema.BoolAttribute{
+																		Computed:    true,
+																		Optional:    true,
+																		Default:     booldefault.StaticBool(true),
+																		Description: `If set to true, verifies the validity of the server SSL certificate. If setting this parameter, also configure ` + "`" + `lua_ssl_trusted_certificate` + "`" + ` in ` + "`" + `kong.conf` + "`" + ` to specify the CA (or server) certificate used by your Redis server. You may also need to configure ` + "`" + `lua_ssl_verify_depth` + "`" + ` accordingly. Default: true`,
+																	},
+																	"username": schema.StringAttribute{
+																		Optional: true,
+																		MarkdownDescription: `Username to use for Redis connections. If undefined, ACL authentication won't be performed. This requires Redis v6.0.0+. To be compatible with Redis v5.x.y, you can set it to ` + "`" + `default` + "`" + `.` + "\n" +
+																			`This field is [referenceable](https://developer.konghq.com/gateway/entities/vault/#how-do-i-reference-secrets-stored-in-a-vault).`,
+																	},
+																},
+																MarkdownDescription: `Stores session affinity state in Redis, so that all data plane nodes share it.` + "\n" +
+																	`Set the inline connection details or reference a Datastore with purpose ` + "`" + `session-affinity` + "`" + `.` + "\n" +
+																	`The Datastore overrides the inline details and must have type ` + "`" + `redis-ee` + "`" + `.`,
+																Validators: []validator.Object{
+																	objectvalidator.ConflictsWith(path.Expressions{
+																		path.MatchRelative().AtParent().AtName("local"),
+																	}...),
+																},
+															},
+														},
+														Description: `Where session affinity state is stored.`,
+													},
+													"ttl": schema.Int64Attribute{
+														Computed:    true,
+														Optional:    true,
+														Default:     int64default.StaticInt64(21600),
+														Description: `The time in seconds that a conversation's preferred target is kept. Default: 21600`,
+														Validators: []validator.Int64{
+															int64validator.Between(1, 2147483646),
+														},
+													},
+												},
+												MarkdownDescription: `Sends later requests in a conversation to the target that served the earlier turn, if that` + "\n" +
+													`target can still take the request. This improves reuse of the provider's prompt cache.` + "\n" +
+													`Requests are matched by conversation content and provider response IDs, not by a session` + "\n" +
+													`header. Requests with the same conversation content can go to the same target. If the` + "\n" +
+													`preferred target is not available, the balancer algorithm picks the target.`,
 											},
 											"slots": schema.Int64Attribute{
 												Computed:    true,
@@ -8807,11 +13869,14 @@ func (r *AIGatewayModelResource) Schema(ctx context.Context, req resource.Schema
 																		Optional: true,
 																		Attributes: map[string]schema.Attribute{
 																			"api_endpoint": schema.StringAttribute{
-																				Computed:    true,
-																				Optional:    true,
-																				Description: `The custom API endpoint for the Gemini model. Not Null`,
+																				Optional: true,
+																				MarkdownDescription: `The Vertex AI API endpoint (hostname) for the Gemini model.` + "\n" +
+																					`When unset, it is derived from ` + "`" + `location_id` + "`" + ` as ` + "`" + `aiplatform.googleapis.com` + "`" + `` + "\n" +
+																					`when the location is ` + "`" + `global` + "`" + `, ` + "`" + `aiplatform.{us,eu}.rep.googleapis.com` + "`" + `` + "\n" +
+																					`when the location is ` + "`" + `us` + "`" + ` or ` + "`" + `eu` + "`" + `, and ` + "`" + `{location_id}-aiplatform.googleapis.com` + "`" + `` + "\n" +
+																					`otherwise.` + "\n" +
+																					`An explicitly set value always takes precedence over the derived endpoint.`,
 																				Validators: []validator.String{
-																					speakeasy_stringvalidators.NotNull(),
 																					stringvalidator.UTF8LengthAtLeast(1),
 																				},
 																			},
@@ -9028,6 +14093,366 @@ func (r *AIGatewayModelResource) Schema(ctx context.Context, req resource.Schema
 												Validators: []validator.Int64{
 													int64validator.Between(0, 32767),
 												},
+											},
+											"session_affinity": schema.SingleNestedAttribute{
+												Optional: true,
+												Attributes: map[string]schema.Attribute{
+													"enabled": schema.BoolAttribute{
+														Computed:    true,
+														Optional:    true,
+														Default:     booldefault.StaticBool(true),
+														Description: `Whether session affinity is enabled. Default: true`,
+													},
+													"storage": schema.SingleNestedAttribute{
+														Computed: true,
+														Optional: true,
+														Attributes: map[string]schema.Attribute{
+															"local": schema.SingleNestedAttribute{
+																Optional: true,
+																MarkdownDescription: `Stores session affinity state in the memory of each data plane node. A request that` + "\n" +
+																	`reaches a different node does not find the earlier target, so the balancer algorithm` + "\n" +
+																	`picks the target.`,
+																Validators: []validator.Object{
+																	objectvalidator.ConflictsWith(path.Expressions{
+																		path.MatchRelative().AtParent().AtName("redis"),
+																	}...),
+																},
+															},
+															"redis": schema.SingleNestedAttribute{
+																Optional: true,
+																Attributes: map[string]schema.Attribute{
+																	"cloud_authentication": schema.SingleNestedAttribute{
+																		Computed: true,
+																		Optional: true,
+																		Attributes: map[string]schema.Attribute{
+																			"aws": schema.SingleNestedAttribute{
+																				Optional: true,
+																				Attributes: map[string]schema.Attribute{
+																					"access_key_id": schema.StringAttribute{
+																						Optional: true,
+																						MarkdownDescription: `AWS Access Key ID to be used for authentication.` + "\n" +
+																							`This field is [referenceable](https://developer.konghq.com/gateway/entities/vault/#how-do-i-reference-secrets-stored-in-a-vault).`,
+																					},
+																					"assume_role_arn": schema.StringAttribute{
+																						Optional: true,
+																						MarkdownDescription: `The ARN of the IAM role to assume for generating ElastiCache IAM authentication tokens.` + "\n" +
+																							`This field is [referenceable](https://developer.konghq.com/gateway/entities/vault/#how-do-i-reference-secrets-stored-in-a-vault).`,
+																					},
+																					"cache_name": schema.StringAttribute{
+																						Optional: true,
+																						MarkdownDescription: `The name of the AWS Elasticache cluster.` + "\n" +
+																							`This field is [referenceable](https://developer.konghq.com/gateway/entities/vault/#how-do-i-reference-secrets-stored-in-a-vault).`,
+																					},
+																					"is_serverless": schema.BoolAttribute{
+																						Computed:    true,
+																						Optional:    true,
+																						Default:     booldefault.StaticBool(true),
+																						Description: `This flag specifies whether the cluster is serverless. Default: true`,
+																					},
+																					"region": schema.StringAttribute{
+																						Optional: true,
+																						MarkdownDescription: `The region of the AWS ElastiCache cluster.` + "\n" +
+																							`This field is [referenceable](https://developer.konghq.com/gateway/entities/vault/#how-do-i-reference-secrets-stored-in-a-vault).`,
+																					},
+																					"role_session_name": schema.StringAttribute{
+																						Optional: true,
+																						MarkdownDescription: `The session name for the temporary credentials when assuming the IAM role.` + "\n" +
+																							`This field is [referenceable](https://developer.konghq.com/gateway/entities/vault/#how-do-i-reference-secrets-stored-in-a-vault).`,
+																					},
+																					"secret_access_key": schema.StringAttribute{
+																						Optional: true,
+																						MarkdownDescription: `AWS Secret Access Key.` + "\n" +
+																							`This field is [referenceable](https://developer.konghq.com/gateway/entities/vault/#how-do-i-reference-secrets-stored-in-a-vault).`,
+																					},
+																				},
+																				Description: `AWS specific configs for connecting to a Cloud Provider's redis instance.`,
+																				Validators: []validator.Object{
+																					objectvalidator.ConflictsWith(path.Expressions{
+																						path.MatchRelative().AtParent().AtName("azure"),
+																						path.MatchRelative().AtParent().AtName("gcp"),
+																					}...),
+																				},
+																			},
+																			"azure": schema.SingleNestedAttribute{
+																				Optional: true,
+																				Attributes: map[string]schema.Attribute{
+																					"client_id": schema.StringAttribute{
+																						Optional: true,
+																						MarkdownDescription: `Azure Client ID.` + "\n" +
+																							`This field is [referenceable](https://developer.konghq.com/gateway/entities/vault/#how-do-i-reference-secrets-stored-in-a-vault).`,
+																					},
+																					"client_secret": schema.StringAttribute{
+																						Optional: true,
+																						MarkdownDescription: `Azure Client Secret.` + "\n" +
+																							`This field is [referenceable](https://developer.konghq.com/gateway/entities/vault/#how-do-i-reference-secrets-stored-in-a-vault).`,
+																					},
+																					"tenant_id": schema.StringAttribute{
+																						Optional: true,
+																						MarkdownDescription: `Azure Tenant ID.` + "\n" +
+																							`This field is [referenceable](https://developer.konghq.com/gateway/entities/vault/#how-do-i-reference-secrets-stored-in-a-vault).`,
+																					},
+																				},
+																				Description: `Azure specific configs for connecting to a Cloud Provider's redis instance.`,
+																				Validators: []validator.Object{
+																					objectvalidator.ConflictsWith(path.Expressions{
+																						path.MatchRelative().AtParent().AtName("aws"),
+																						path.MatchRelative().AtParent().AtName("gcp"),
+																					}...),
+																				},
+																			},
+																			"gcp": schema.SingleNestedAttribute{
+																				Optional: true,
+																				Attributes: map[string]schema.Attribute{
+																					"service_account_json": schema.StringAttribute{
+																						Optional: true,
+																						MarkdownDescription: `GCP Service Account JSON.` + "\n" +
+																							`This field is [referenceable](https://developer.konghq.com/gateway/entities/vault/#how-do-i-reference-secrets-stored-in-a-vault).`,
+																					},
+																				},
+																				Description: `GCP specific configs for connecting to a Cloud Provider's redis instance.`,
+																				Validators: []validator.Object{
+																					objectvalidator.ConflictsWith(path.Expressions{
+																						path.MatchRelative().AtParent().AtName("aws"),
+																						path.MatchRelative().AtParent().AtName("azure"),
+																					}...),
+																				},
+																			},
+																		},
+																		Description: `Auth related config for connecting to a Cloud Provider's Redis instance.`,
+																	},
+																	"cluster": schema.SingleNestedAttribute{
+																		Optional: true,
+																		Attributes: map[string]schema.Attribute{
+																			"max_redirections": schema.Int64Attribute{
+																				Computed:    true,
+																				Optional:    true,
+																				Default:     int64default.StaticInt64(5),
+																				Description: `Maximum retry attempts for redirection. Default: 5`,
+																				Validators: []validator.Int64{
+																					int64validator.Between(0, 2147483646),
+																				},
+																			},
+																			"nodes": schema.ListNestedAttribute{
+																				Optional: true,
+																				NestedObject: schema.NestedAttributeObject{
+																					Validators: []validator.Object{
+																						speakeasy_objectvalidators.NotNull(),
+																					},
+																					Attributes: map[string]schema.Attribute{
+																						"ip": schema.StringAttribute{
+																							Computed:    true,
+																							Optional:    true,
+																							Default:     stringdefault.StaticString(`127.0.0.1`),
+																							Description: `A string representing a host name, such as example.com. Default: "127.0.0.1"`,
+																						},
+																						"port": schema.Int64Attribute{
+																							Computed:    true,
+																							Optional:    true,
+																							Default:     int64default.StaticInt64(6379),
+																							Description: `An integer representing a port number between 0 and 65535, inclusive. Default: 6379`,
+																							Validators: []validator.Int64{
+																								int64validator.Between(0, 65535),
+																							},
+																						},
+																					},
+																				},
+																				Description: `Cluster addresses to use for Redis connections when the ` + "`" + `redis` + "`" + ` strategy is defined. Defining this field implies using a Redis Cluster. The minimum length of the array is 1 element.`,
+																				Validators: []validator.List{
+																					listvalidator.SizeAtLeast(1),
+																				},
+																			},
+																		},
+																		Description: `Cluster configuration for the Redis connection.`,
+																	},
+																	"connect_timeout": schema.Int64Attribute{
+																		Computed:    true,
+																		Optional:    true,
+																		Default:     int64default.StaticInt64(2000),
+																		Description: `An integer representing a timeout in milliseconds. Must be between 0 and 2^31-2. Default: 2000`,
+																		Validators: []validator.Int64{
+																			int64validator.Between(0, 2147483646),
+																		},
+																	},
+																	"connection_is_proxied": schema.BoolAttribute{
+																		Computed:    true,
+																		Optional:    true,
+																		Default:     booldefault.StaticBool(false),
+																		Description: `If the connection to Redis is proxied (e.g. Envoy), set it ` + "`" + `true` + "`" + `. Set the ` + "`" + `host` + "`" + ` and ` + "`" + `port` + "`" + ` to point to the proxy address. Default: false`,
+																	},
+																	"database": schema.Int64Attribute{
+																		Computed:    true,
+																		Optional:    true,
+																		Default:     int64default.StaticInt64(0),
+																		Description: `Database to use for the Redis connection when using the ` + "`" + `redis` + "`" + ` strategy. Default: 0`,
+																		Validators: []validator.Int64{
+																			int64validator.Between(0, 2147483646),
+																		},
+																	},
+																	"host": schema.StringAttribute{
+																		Computed: true,
+																		Optional: true,
+																		Default:  stringdefault.StaticString(`127.0.0.1`),
+																		MarkdownDescription: `A string representing a host name, such as example.com.` + "\n" +
+																			`This field is [referenceable](https://developer.konghq.com/gateway/entities/vault/#how-do-i-reference-secrets-stored-in-a-vault).` + "\n" +
+																			`Default: "127.0.0.1"`,
+																	},
+																	"keepalive": schema.SingleNestedAttribute{
+																		Optional: true,
+																		Attributes: map[string]schema.Attribute{
+																			"backlog": schema.Int64Attribute{
+																				Optional:    true,
+																				Description: `Limits the total number of opened connections for a pool. If the connection pool is full, connection queues above the limit go into the backlog queue. If the backlog queue is full, subsequent connect operations fail and return ` + "`" + `nil` + "`" + `. Queued operations (subject to set timeouts) resume once the number of connections in the pool is less than ` + "`" + `pool_size` + "`" + `. If latency is high or throughput is low, try increasing this value. Empirically, this value is larger than ` + "`" + `pool_size` + "`" + `.`,
+																				Validators: []validator.Int64{
+																					int64validator.Between(0, 2147483646),
+																				},
+																			},
+																			"pool_size": schema.Int64Attribute{
+																				Computed:    true,
+																				Optional:    true,
+																				Default:     int64default.StaticInt64(256),
+																				Description: `The size limit for every cosocket connection pool associated with every remote server, per worker process. If neither ` + "`" + `pool_size` + "`" + ` nor ` + "`" + `backlog` + "`" + ` is specified, no pool is created. If ` + "`" + `pool_size` + "`" + ` isn't specified but ` + "`" + `backlog` + "`" + ` is specified, then the pool uses the default value. Try to increase (e.g. 512) this value if latency is high or throughput is low. Default: 256`,
+																				Validators: []validator.Int64{
+																					int64validator.Between(1, 2147483646),
+																				},
+																			},
+																		},
+																		Description: `Keepalive configuration for the Redis connection.`,
+																	},
+																	"password": schema.StringAttribute{
+																		Optional: true,
+																		MarkdownDescription: `Password to use for Redis connections. If undefined, no AUTH commands are sent to Redis.` + "\n" +
+																			`This field is [referenceable](https://developer.konghq.com/gateway/entities/vault/#how-do-i-reference-secrets-stored-in-a-vault).`,
+																	},
+																	"port": schema.StringAttribute{
+																		Computed: true,
+																		Optional: true,
+																		Default:  stringdefault.StaticString(`6379`),
+																		MarkdownDescription: `An integer representing a port number between 0 and 65535, inclusive.` + "\n" +
+																			`This field is [referenceable](https://developer.konghq.com/gateway/entities/vault/#how-do-i-reference-secrets-stored-in-a-vault).` + "\n" +
+																			`Default: "6379"`,
+																	},
+																	"read_timeout": schema.Int64Attribute{
+																		Computed:    true,
+																		Optional:    true,
+																		Default:     int64default.StaticInt64(2000),
+																		Description: `An integer representing a timeout in milliseconds. Must be between 0 and 2^31-2. Default: 2000`,
+																		Validators: []validator.Int64{
+																			int64validator.Between(0, 2147483646),
+																		},
+																	},
+																	"send_timeout": schema.Int64Attribute{
+																		Computed:    true,
+																		Optional:    true,
+																		Default:     int64default.StaticInt64(2000),
+																		Description: `An integer representing a timeout in milliseconds. Must be between 0 and 2^31-2. Default: 2000`,
+																		Validators: []validator.Int64{
+																			int64validator.Between(0, 2147483646),
+																		},
+																	},
+																	"sentinel": schema.SingleNestedAttribute{
+																		Optional: true,
+																		Attributes: map[string]schema.Attribute{
+																			"master": schema.StringAttribute{
+																				Optional:    true,
+																				Description: `Sentinel master to use for Redis connections. Defining this value implies using Redis Sentinel.`,
+																			},
+																			"nodes": schema.ListNestedAttribute{
+																				Optional: true,
+																				NestedObject: schema.NestedAttributeObject{
+																					Validators: []validator.Object{
+																						speakeasy_objectvalidators.NotNull(),
+																					},
+																					Attributes: map[string]schema.Attribute{
+																						"host": schema.StringAttribute{
+																							Computed:    true,
+																							Optional:    true,
+																							Default:     stringdefault.StaticString(`127.0.0.1`),
+																							Description: `A string representing a host name, such as example.com. Default: "127.0.0.1"`,
+																						},
+																						"port": schema.Int64Attribute{
+																							Computed:    true,
+																							Optional:    true,
+																							Default:     int64default.StaticInt64(6379),
+																							Description: `An integer representing a port number between 0 and 65535, inclusive. Default: 6379`,
+																							Validators: []validator.Int64{
+																								int64validator.Between(0, 65535),
+																							},
+																						},
+																					},
+																				},
+																				Description: `Sentinel node addresses to use for Redis connections when the ` + "`" + `redis` + "`" + ` strategy is defined. Defining this field implies using a Redis Sentinel. The minimum length of the array is 1 element.`,
+																				Validators: []validator.List{
+																					listvalidator.SizeAtLeast(1),
+																				},
+																			},
+																			"password": schema.StringAttribute{
+																				Optional: true,
+																				MarkdownDescription: `Sentinel password to authenticate with a Redis Sentinel instance. If undefined, no AUTH commands are sent to Redis Sentinels.` + "\n" +
+																					`This field is [referenceable](https://developer.konghq.com/gateway/entities/vault/#how-do-i-reference-secrets-stored-in-a-vault).`,
+																			},
+																			"role": schema.StringAttribute{
+																				Computed:    true,
+																				Optional:    true,
+																				Description: `Sentinel role to use for Redis connections when the ` + "`" + `redis` + "`" + ` strategy is defined. Defining this value implies using Redis Sentinel. possible known values include one of ["any", "master", "slave"]`,
+																			},
+																			"username": schema.StringAttribute{
+																				Optional: true,
+																				MarkdownDescription: `Sentinel username to authenticate with a Redis Sentinel instance. If undefined, ACL authentication won't be performed. This requires Redis v6.2.0+.` + "\n" +
+																					`This field is [referenceable](https://developer.konghq.com/gateway/entities/vault/#how-do-i-reference-secrets-stored-in-a-vault).`,
+																			},
+																		},
+																		Description: `Configuration for Redis Sentinel.`,
+																	},
+																	"server_name": schema.StringAttribute{
+																		Optional: true,
+																		MarkdownDescription: `A string representing an SNI (server name indication) value for TLS.` + "\n" +
+																			`This field is [referenceable](https://developer.konghq.com/gateway/entities/vault/#how-do-i-reference-secrets-stored-in-a-vault).`,
+																	},
+																	"ssl": schema.BoolAttribute{
+																		Computed:    true,
+																		Optional:    true,
+																		Default:     booldefault.StaticBool(true),
+																		Description: `If set to true, uses SSL to connect to Redis. Default: true`,
+																	},
+																	"ssl_verify": schema.BoolAttribute{
+																		Computed:    true,
+																		Optional:    true,
+																		Default:     booldefault.StaticBool(true),
+																		Description: `If set to true, verifies the validity of the server SSL certificate. If setting this parameter, also configure ` + "`" + `lua_ssl_trusted_certificate` + "`" + ` in ` + "`" + `kong.conf` + "`" + ` to specify the CA (or server) certificate used by your Redis server. You may also need to configure ` + "`" + `lua_ssl_verify_depth` + "`" + ` accordingly. Default: true`,
+																	},
+																	"username": schema.StringAttribute{
+																		Optional: true,
+																		MarkdownDescription: `Username to use for Redis connections. If undefined, ACL authentication won't be performed. This requires Redis v6.0.0+. To be compatible with Redis v5.x.y, you can set it to ` + "`" + `default` + "`" + `.` + "\n" +
+																			`This field is [referenceable](https://developer.konghq.com/gateway/entities/vault/#how-do-i-reference-secrets-stored-in-a-vault).`,
+																	},
+																},
+																MarkdownDescription: `Stores session affinity state in Redis, so that all data plane nodes share it.` + "\n" +
+																	`Set the inline connection details or reference a Datastore with purpose ` + "`" + `session-affinity` + "`" + `.` + "\n" +
+																	`The Datastore overrides the inline details and must have type ` + "`" + `redis-ee` + "`" + `.`,
+																Validators: []validator.Object{
+																	objectvalidator.ConflictsWith(path.Expressions{
+																		path.MatchRelative().AtParent().AtName("local"),
+																	}...),
+																},
+															},
+														},
+														Description: `Where session affinity state is stored.`,
+													},
+													"ttl": schema.Int64Attribute{
+														Computed:    true,
+														Optional:    true,
+														Default:     int64default.StaticInt64(21600),
+														Description: `The time in seconds that a conversation's preferred target is kept. Default: 21600`,
+														Validators: []validator.Int64{
+															int64validator.Between(1, 2147483646),
+														},
+													},
+												},
+												MarkdownDescription: `Sends later requests in a conversation to the target that served the earlier turn, if that` + "\n" +
+													`target can still take the request. This improves reuse of the provider's prompt cache.` + "\n" +
+													`Requests are matched by conversation content and provider response IDs, not by a session` + "\n" +
+													`header. Requests with the same conversation content can go to the same target. If the` + "\n" +
+													`preferred target is not available, the balancer algorithm picks the target.`,
 											},
 											"slots": schema.Int64Attribute{
 												Computed:    true,
@@ -9531,8 +14956,8 @@ func (r *AIGatewayModelResource) Schema(ctx context.Context, req resource.Schema
 								Computed: true,
 								Optional: true,
 								MarkdownDescription: `The maximum size, in bytes, of a request body that the gateway reads and sends to the model.` + "\n" +
-									`A request with a larger body fails. Set to 0 for no limit.        ` + "\n" +
-									`If you do not set a value, the gateway uses the request size limit that the model's providers publish, ` + "\n" +
+									`A request with a larger body fails. Set to 0 for no limit.` + "\n" +
+									`If you do not set a value, the gateway uses the request size limit that the model's providers publish,` + "\n" +
 									`with defaults to 8 MB.` + "\n" +
 									`If the targets use more than one provider, the gateway uses the highest of these limits.`,
 								Validators: []validator.Int64{
@@ -9799,12 +15224,9 @@ func (r *AIGatewayModelResource) Schema(ctx context.Context, req resource.Schema
 									Default:  stringdefault.StaticString(`semantic-balancer`),
 									MarkdownDescription: `The model feature that uses the datastore. ` + "`" + `semantic-balancer` + "`" + ` supplies the connection of the` + "\n" +
 										`model vector store.` + "\n" +
-										`Default: "semantic-balancer"; must be "semantic-balancer"`,
-									Validators: []validator.String{
-										stringvalidator.OneOf(
-											"semantic-balancer",
-										),
-									},
+										`` + "\n" +
+										`**` + "`" + `session-affinity` + "`" + ` requires a minimum runtime version of ` + "`" + `2.4` + "`" + `**.` + "\n" +
+										`possible known values include one of ["semantic-balancer", "session-affinity"]; Default: "semantic-balancer"`,
 								},
 							},
 						},
@@ -10168,6 +15590,12 @@ func (r *AIGatewayModelResource) Schema(ctx context.Context, req resource.Schema
 														float64validator.Between(0, 1),
 													},
 												},
+												"upstream_base_url": schema.StringAttribute{
+													Optional: true,
+													MarkdownDescription: `Base URL used instead of the provider's default upstream endpoint, for regional or private endpoints. It overrides only the scheme, host, and base path; the gateway appends the path of each capability the target serves, so a single target can serve several capabilities from the same base. Mutually exclusive with ` + "`" + `upstream_url` + "`" + `, which replaces the full URL. Providers without a default upstream URL ignore it.` + "\n" +
+														`` + "\n" +
+														`**Requires a minimum runtime version of ` + "`" + `2.4` + "`" + `**.`,
+												},
 												"upstream_url": schema.StringAttribute{
 													Optional:    true,
 													Description: `The upstream URL for the model endpoint.`,
@@ -10190,14 +15618,17 @@ func (r *AIGatewayModelResource) Schema(ctx context.Context, req resource.Schema
 													path.MatchRelative().AtParent().AtName("dashscope"),
 													path.MatchRelative().AtParent().AtName("databricks"),
 													path.MatchRelative().AtParent().AtName("deepseek"),
+													path.MatchRelative().AtParent().AtName("fireworks"),
 													path.MatchRelative().AtParent().AtName("gemini"),
 													path.MatchRelative().AtParent().AtName("huggingface"),
 													path.MatchRelative().AtParent().AtName("kimi"),
 													path.MatchRelative().AtParent().AtName("llama2"),
+													path.MatchRelative().AtParent().AtName("meta"),
 													path.MatchRelative().AtParent().AtName("mistral"),
 													path.MatchRelative().AtParent().AtName("ollama"),
 													path.MatchRelative().AtParent().AtName("openai"),
 													path.MatchRelative().AtParent().AtName("sagemaker"),
+													path.MatchRelative().AtParent().AtName("togetherai"),
 													path.MatchRelative().AtParent().AtName("typesafe"),
 													path.MatchRelative().AtParent().AtName("vercel"),
 													path.MatchRelative().AtParent().AtName("vllm"),
@@ -10483,6 +15914,12 @@ func (r *AIGatewayModelResource) Schema(ctx context.Context, req resource.Schema
 														float64validator.Between(0, 1),
 													},
 												},
+												"upstream_base_url": schema.StringAttribute{
+													Optional: true,
+													MarkdownDescription: `Base URL used instead of the provider's default upstream endpoint, for regional or private endpoints. It overrides only the scheme, host, and base path; the gateway appends the path of each capability the target serves, so a single target can serve several capabilities from the same base. Mutually exclusive with ` + "`" + `upstream_url` + "`" + `, which replaces the full URL. Providers without a default upstream URL ignore it.` + "\n" +
+														`` + "\n" +
+														`**Requires a minimum runtime version of ` + "`" + `2.4` + "`" + `**.`,
+												},
 												"upstream_url": schema.StringAttribute{
 													Optional:    true,
 													Description: `The upstream URL for the model endpoint.`,
@@ -10499,14 +15936,17 @@ func (r *AIGatewayModelResource) Schema(ctx context.Context, req resource.Schema
 													path.MatchRelative().AtParent().AtName("dashscope"),
 													path.MatchRelative().AtParent().AtName("databricks"),
 													path.MatchRelative().AtParent().AtName("deepseek"),
+													path.MatchRelative().AtParent().AtName("fireworks"),
 													path.MatchRelative().AtParent().AtName("gemini"),
 													path.MatchRelative().AtParent().AtName("huggingface"),
 													path.MatchRelative().AtParent().AtName("kimi"),
 													path.MatchRelative().AtParent().AtName("llama2"),
+													path.MatchRelative().AtParent().AtName("meta"),
 													path.MatchRelative().AtParent().AtName("mistral"),
 													path.MatchRelative().AtParent().AtName("ollama"),
 													path.MatchRelative().AtParent().AtName("openai"),
 													path.MatchRelative().AtParent().AtName("sagemaker"),
+													path.MatchRelative().AtParent().AtName("togetherai"),
 													path.MatchRelative().AtParent().AtName("typesafe"),
 													path.MatchRelative().AtParent().AtName("vercel"),
 													path.MatchRelative().AtParent().AtName("vllm"),
@@ -10771,6 +16211,12 @@ func (r *AIGatewayModelResource) Schema(ctx context.Context, req resource.Schema
 														float64validator.Between(0, 1),
 													},
 												},
+												"upstream_base_url": schema.StringAttribute{
+													Optional: true,
+													MarkdownDescription: `Base URL used instead of the provider's default upstream endpoint, for regional or private endpoints. It overrides only the scheme, host, and base path; the gateway appends the path of each capability the target serves, so a single target can serve several capabilities from the same base. Mutually exclusive with ` + "`" + `upstream_url` + "`" + `, which replaces the full URL. Providers without a default upstream URL ignore it.` + "\n" +
+														`` + "\n" +
+														`**Requires a minimum runtime version of ` + "`" + `2.4` + "`" + `**.`,
+												},
 												"upstream_url": schema.StringAttribute{
 													Optional:    true,
 													Description: `The upstream URL for the model endpoint.`,
@@ -10793,14 +16239,17 @@ func (r *AIGatewayModelResource) Schema(ctx context.Context, req resource.Schema
 													path.MatchRelative().AtParent().AtName("dashscope"),
 													path.MatchRelative().AtParent().AtName("databricks"),
 													path.MatchRelative().AtParent().AtName("deepseek"),
+													path.MatchRelative().AtParent().AtName("fireworks"),
 													path.MatchRelative().AtParent().AtName("gemini"),
 													path.MatchRelative().AtParent().AtName("huggingface"),
 													path.MatchRelative().AtParent().AtName("kimi"),
 													path.MatchRelative().AtParent().AtName("llama2"),
+													path.MatchRelative().AtParent().AtName("meta"),
 													path.MatchRelative().AtParent().AtName("mistral"),
 													path.MatchRelative().AtParent().AtName("ollama"),
 													path.MatchRelative().AtParent().AtName("openai"),
 													path.MatchRelative().AtParent().AtName("sagemaker"),
+													path.MatchRelative().AtParent().AtName("togetherai"),
 													path.MatchRelative().AtParent().AtName("typesafe"),
 													path.MatchRelative().AtParent().AtName("vercel"),
 													path.MatchRelative().AtParent().AtName("vllm"),
@@ -11099,6 +16548,12 @@ func (r *AIGatewayModelResource) Schema(ctx context.Context, req resource.Schema
 														float64validator.Between(0, 1),
 													},
 												},
+												"upstream_base_url": schema.StringAttribute{
+													Optional: true,
+													MarkdownDescription: `Base URL used instead of the provider's default upstream endpoint, for regional or private endpoints. It overrides only the scheme, host, and base path; the gateway appends the path of each capability the target serves, so a single target can serve several capabilities from the same base. Mutually exclusive with ` + "`" + `upstream_url` + "`" + `, which replaces the full URL. Providers without a default upstream URL ignore it.` + "\n" +
+														`` + "\n" +
+														`**Requires a minimum runtime version of ` + "`" + `2.4` + "`" + `**.`,
+												},
 												"upstream_url": schema.StringAttribute{
 													Optional:    true,
 													Description: `The upstream URL for the model endpoint.`,
@@ -11126,14 +16581,17 @@ func (r *AIGatewayModelResource) Schema(ctx context.Context, req resource.Schema
 													path.MatchRelative().AtParent().AtName("dashscope"),
 													path.MatchRelative().AtParent().AtName("databricks"),
 													path.MatchRelative().AtParent().AtName("deepseek"),
+													path.MatchRelative().AtParent().AtName("fireworks"),
 													path.MatchRelative().AtParent().AtName("gemini"),
 													path.MatchRelative().AtParent().AtName("huggingface"),
 													path.MatchRelative().AtParent().AtName("kimi"),
 													path.MatchRelative().AtParent().AtName("llama2"),
+													path.MatchRelative().AtParent().AtName("meta"),
 													path.MatchRelative().AtParent().AtName("mistral"),
 													path.MatchRelative().AtParent().AtName("ollama"),
 													path.MatchRelative().AtParent().AtName("openai"),
 													path.MatchRelative().AtParent().AtName("sagemaker"),
+													path.MatchRelative().AtParent().AtName("togetherai"),
 													path.MatchRelative().AtParent().AtName("typesafe"),
 													path.MatchRelative().AtParent().AtName("vercel"),
 													path.MatchRelative().AtParent().AtName("vllm"),
@@ -11398,6 +16856,12 @@ func (r *AIGatewayModelResource) Schema(ctx context.Context, req resource.Schema
 														float64validator.Between(0, 1),
 													},
 												},
+												"upstream_base_url": schema.StringAttribute{
+													Optional: true,
+													MarkdownDescription: `Base URL used instead of the provider's default upstream endpoint, for regional or private endpoints. It overrides only the scheme, host, and base path; the gateway appends the path of each capability the target serves, so a single target can serve several capabilities from the same base. Mutually exclusive with ` + "`" + `upstream_url` + "`" + `, which replaces the full URL. Providers without a default upstream URL ignore it.` + "\n" +
+														`` + "\n" +
+														`**Requires a minimum runtime version of ` + "`" + `2.4` + "`" + `**.`,
+												},
 												"upstream_url": schema.StringAttribute{
 													Optional:    true,
 													Description: `The upstream URL for the model endpoint.`,
@@ -11414,14 +16878,17 @@ func (r *AIGatewayModelResource) Schema(ctx context.Context, req resource.Schema
 													path.MatchRelative().AtParent().AtName("dashscope"),
 													path.MatchRelative().AtParent().AtName("databricks"),
 													path.MatchRelative().AtParent().AtName("deepseek"),
+													path.MatchRelative().AtParent().AtName("fireworks"),
 													path.MatchRelative().AtParent().AtName("gemini"),
 													path.MatchRelative().AtParent().AtName("huggingface"),
 													path.MatchRelative().AtParent().AtName("kimi"),
 													path.MatchRelative().AtParent().AtName("llama2"),
+													path.MatchRelative().AtParent().AtName("meta"),
 													path.MatchRelative().AtParent().AtName("mistral"),
 													path.MatchRelative().AtParent().AtName("ollama"),
 													path.MatchRelative().AtParent().AtName("openai"),
 													path.MatchRelative().AtParent().AtName("sagemaker"),
+													path.MatchRelative().AtParent().AtName("togetherai"),
 													path.MatchRelative().AtParent().AtName("typesafe"),
 													path.MatchRelative().AtParent().AtName("vercel"),
 													path.MatchRelative().AtParent().AtName("vllm"),
@@ -11700,6 +17167,12 @@ func (r *AIGatewayModelResource) Schema(ctx context.Context, req resource.Schema
 														float64validator.Between(0, 1),
 													},
 												},
+												"upstream_base_url": schema.StringAttribute{
+													Optional: true,
+													MarkdownDescription: `Base URL used instead of the provider's default upstream endpoint, for regional or private endpoints. It overrides only the scheme, host, and base path; the gateway appends the path of each capability the target serves, so a single target can serve several capabilities from the same base. Mutually exclusive with ` + "`" + `upstream_url` + "`" + `, which replaces the full URL. Providers without a default upstream URL ignore it.` + "\n" +
+														`` + "\n" +
+														`**Requires a minimum runtime version of ` + "`" + `2.4` + "`" + `**.`,
+												},
 												"upstream_url": schema.StringAttribute{
 													Optional:    true,
 													Description: `The upstream URL for the model endpoint.`,
@@ -11722,14 +17195,17 @@ func (r *AIGatewayModelResource) Schema(ctx context.Context, req resource.Schema
 													path.MatchRelative().AtParent().AtName("dashscope"),
 													path.MatchRelative().AtParent().AtName("databricks"),
 													path.MatchRelative().AtParent().AtName("deepseek"),
+													path.MatchRelative().AtParent().AtName("fireworks"),
 													path.MatchRelative().AtParent().AtName("gemini"),
 													path.MatchRelative().AtParent().AtName("huggingface"),
 													path.MatchRelative().AtParent().AtName("kimi"),
 													path.MatchRelative().AtParent().AtName("llama2"),
+													path.MatchRelative().AtParent().AtName("meta"),
 													path.MatchRelative().AtParent().AtName("mistral"),
 													path.MatchRelative().AtParent().AtName("ollama"),
 													path.MatchRelative().AtParent().AtName("openai"),
 													path.MatchRelative().AtParent().AtName("sagemaker"),
+													path.MatchRelative().AtParent().AtName("togetherai"),
 													path.MatchRelative().AtParent().AtName("typesafe"),
 													path.MatchRelative().AtParent().AtName("vercel"),
 													path.MatchRelative().AtParent().AtName("vllm"),
@@ -12000,6 +17476,12 @@ func (r *AIGatewayModelResource) Schema(ctx context.Context, req resource.Schema
 														float64validator.Between(0, 1),
 													},
 												},
+												"upstream_base_url": schema.StringAttribute{
+													Optional: true,
+													MarkdownDescription: `Base URL used instead of the provider's default upstream endpoint, for regional or private endpoints. It overrides only the scheme, host, and base path; the gateway appends the path of each capability the target serves, so a single target can serve several capabilities from the same base. Mutually exclusive with ` + "`" + `upstream_url` + "`" + `, which replaces the full URL. Providers without a default upstream URL ignore it.` + "\n" +
+														`` + "\n" +
+														`**Requires a minimum runtime version of ` + "`" + `2.4` + "`" + `**.`,
+												},
 												"upstream_url": schema.StringAttribute{
 													Optional:    true,
 													Description: `The upstream URL for the model endpoint.`,
@@ -12016,14 +17498,17 @@ func (r *AIGatewayModelResource) Schema(ctx context.Context, req resource.Schema
 													path.MatchRelative().AtParent().AtName("cohere"),
 													path.MatchRelative().AtParent().AtName("databricks"),
 													path.MatchRelative().AtParent().AtName("deepseek"),
+													path.MatchRelative().AtParent().AtName("fireworks"),
 													path.MatchRelative().AtParent().AtName("gemini"),
 													path.MatchRelative().AtParent().AtName("huggingface"),
 													path.MatchRelative().AtParent().AtName("kimi"),
 													path.MatchRelative().AtParent().AtName("llama2"),
+													path.MatchRelative().AtParent().AtName("meta"),
 													path.MatchRelative().AtParent().AtName("mistral"),
 													path.MatchRelative().AtParent().AtName("ollama"),
 													path.MatchRelative().AtParent().AtName("openai"),
 													path.MatchRelative().AtParent().AtName("sagemaker"),
+													path.MatchRelative().AtParent().AtName("togetherai"),
 													path.MatchRelative().AtParent().AtName("typesafe"),
 													path.MatchRelative().AtParent().AtName("vercel"),
 													path.MatchRelative().AtParent().AtName("vllm"),
@@ -12288,16 +17773,20 @@ func (r *AIGatewayModelResource) Schema(ctx context.Context, req resource.Schema
 														float64validator.Between(0, 1),
 													},
 												},
+												"upstream_base_url": schema.StringAttribute{
+													Optional: true,
+													MarkdownDescription: `Base URL used instead of the provider's default upstream endpoint, for regional or private endpoints. It overrides only the scheme, host, and base path; the gateway appends the path of each capability the target serves, so a single target can serve several capabilities from the same base. Mutually exclusive with ` + "`" + `upstream_url` + "`" + `, which replaces the full URL. Providers without a default upstream URL ignore it.` + "\n" +
+														`` + "\n" +
+														`**Requires a minimum runtime version of ` + "`" + `2.4` + "`" + `**.`,
+												},
 												"upstream_url": schema.StringAttribute{
 													Optional:    true,
 													Description: `The upstream URL for the model endpoint.`,
 												},
 												"workspace_instance_id": schema.StringAttribute{
-													Computed:    true,
 													Optional:    true,
-													Description: `The Databricks workspace instance ID. Not Null`,
+													Description: `The Databricks workspace instance ID.`,
 													Validators: []validator.String{
-														speakeasy_stringvalidators.NotNull(),
 														stringvalidator.UTF8LengthAtLeast(1),
 													},
 												},
@@ -12313,14 +17802,17 @@ func (r *AIGatewayModelResource) Schema(ctx context.Context, req resource.Schema
 													path.MatchRelative().AtParent().AtName("cohere"),
 													path.MatchRelative().AtParent().AtName("dashscope"),
 													path.MatchRelative().AtParent().AtName("deepseek"),
+													path.MatchRelative().AtParent().AtName("fireworks"),
 													path.MatchRelative().AtParent().AtName("gemini"),
 													path.MatchRelative().AtParent().AtName("huggingface"),
 													path.MatchRelative().AtParent().AtName("kimi"),
 													path.MatchRelative().AtParent().AtName("llama2"),
+													path.MatchRelative().AtParent().AtName("meta"),
 													path.MatchRelative().AtParent().AtName("mistral"),
 													path.MatchRelative().AtParent().AtName("ollama"),
 													path.MatchRelative().AtParent().AtName("openai"),
 													path.MatchRelative().AtParent().AtName("sagemaker"),
+													path.MatchRelative().AtParent().AtName("togetherai"),
 													path.MatchRelative().AtParent().AtName("typesafe"),
 													path.MatchRelative().AtParent().AtName("vercel"),
 													path.MatchRelative().AtParent().AtName("vllm"),
@@ -12585,6 +18077,12 @@ func (r *AIGatewayModelResource) Schema(ctx context.Context, req resource.Schema
 														float64validator.Between(0, 1),
 													},
 												},
+												"upstream_base_url": schema.StringAttribute{
+													Optional: true,
+													MarkdownDescription: `Base URL used instead of the provider's default upstream endpoint, for regional or private endpoints. It overrides only the scheme, host, and base path; the gateway appends the path of each capability the target serves, so a single target can serve several capabilities from the same base. Mutually exclusive with ` + "`" + `upstream_url` + "`" + `, which replaces the full URL. Providers without a default upstream URL ignore it.` + "\n" +
+														`` + "\n" +
+														`**Requires a minimum runtime version of ` + "`" + `2.4` + "`" + `**.`,
+												},
 												"upstream_url": schema.StringAttribute{
 													Optional:    true,
 													Description: `The upstream URL for the model endpoint.`,
@@ -12601,14 +18099,323 @@ func (r *AIGatewayModelResource) Schema(ctx context.Context, req resource.Schema
 													path.MatchRelative().AtParent().AtName("cohere"),
 													path.MatchRelative().AtParent().AtName("dashscope"),
 													path.MatchRelative().AtParent().AtName("databricks"),
+													path.MatchRelative().AtParent().AtName("fireworks"),
 													path.MatchRelative().AtParent().AtName("gemini"),
 													path.MatchRelative().AtParent().AtName("huggingface"),
 													path.MatchRelative().AtParent().AtName("kimi"),
 													path.MatchRelative().AtParent().AtName("llama2"),
+													path.MatchRelative().AtParent().AtName("meta"),
 													path.MatchRelative().AtParent().AtName("mistral"),
 													path.MatchRelative().AtParent().AtName("ollama"),
 													path.MatchRelative().AtParent().AtName("openai"),
 													path.MatchRelative().AtParent().AtName("sagemaker"),
+													path.MatchRelative().AtParent().AtName("togetherai"),
+													path.MatchRelative().AtParent().AtName("typesafe"),
+													path.MatchRelative().AtParent().AtName("vercel"),
+													path.MatchRelative().AtParent().AtName("vllm"),
+													path.MatchRelative().AtParent().AtName("xai"),
+												}...),
+											},
+										},
+										"fireworks": schema.SingleNestedAttribute{
+											Optional: true,
+											Attributes: map[string]schema.Attribute{
+												"cache_read_cost": schema.Float64Attribute{
+													Optional:    true,
+													Description: `Cost per 1M cache-read (cached) prompt tokens for billing and cost tracking.`,
+													Validators: []validator.Float64{
+														float64validator.AtLeast(0),
+													},
+												},
+												"cache_read_cost_list": schema.ListNestedAttribute{
+													Optional: true,
+													NestedObject: schema.NestedAttributeObject{
+														Validators: []validator.Object{
+															speakeasy_objectvalidators.NotNull(),
+														},
+														Attributes: map[string]schema.Attribute{
+															"cost": schema.Float64Attribute{
+																Computed:    true,
+																Optional:    true,
+																Description: `Cost per 1M tokens for this modal type. Not Null`,
+																Validators: []validator.Float64{
+																	speakeasy_float64validators.NotNull(),
+																	float64validator.AtLeast(0),
+																},
+															},
+															"modal": schema.StringAttribute{
+																Computed:    true,
+																Optional:    true,
+																Description: `The modal type this price applies to. possible known values include one of ["text", "audio", "image", "video"]; Not Null`,
+																Validators: []validator.String{
+																	speakeasy_stringvalidators.NotNull(),
+																},
+															},
+														},
+													},
+													MarkdownDescription: `Per-modality override of ` + "`" + `cache_read_cost` + "`" + `, in cost per 1M cache-read prompt tokens. Set it for models that price each modality separately.` + "\n" +
+														`` + "\n" +
+														`**Requires a minimum runtime version of ` + "`" + `2.1` + "`" + `**.`,
+												},
+												"cache_write_cost": schema.Float64Attribute{
+													Optional:    true,
+													Description: `Cost per 1M cache-write prompt tokens for billing and cost tracking.`,
+													Validators: []validator.Float64{
+														float64validator.AtLeast(0),
+													},
+												},
+												"cache_write_cost_list": schema.ListNestedAttribute{
+													Computed: true,
+													Optional: true,
+													NestedObject: schema.NestedAttributeObject{
+														Validators: []validator.Object{
+															speakeasy_objectvalidators.NotNull(),
+														},
+														Attributes: map[string]schema.Attribute{
+															"cost": schema.Float64Attribute{
+																Computed:    true,
+																Optional:    true,
+																Description: `Cost per 1M cache-write prompt tokens for this TTL. Not Null`,
+																Validators: []validator.Float64{
+																	speakeasy_float64validators.NotNull(),
+																	float64validator.AtLeast(0),
+																},
+															},
+															"ttl": schema.StringAttribute{
+																Computed:    true,
+																Optional:    true,
+																Description: `Cache TTL this price applies to, e.g. "5m" or "1h". Not Null`,
+																Validators: []validator.String{
+																	speakeasy_stringvalidators.NotNull(),
+																	stringvalidator.UTF8LengthAtLeast(1),
+																	stringvalidator.RegexMatches(regexp.MustCompile(`^[0-9]+\.?[0-9]*[hm]$`), "must match pattern "+regexp.MustCompile(`^[0-9]+\.?[0-9]*[hm]$`).String()),
+																},
+															},
+														},
+													},
+													Description: `Per-cache-TTL cache-write pricing; overrides cache_write_cost per TTL. Configure this when the upstream provider charges differently for different cache TTLs.`,
+												},
+												"context_window_factor": schema.ListNestedAttribute{
+													Computed: true,
+													Optional: true,
+													NestedObject: schema.NestedAttributeObject{
+														Validators: []validator.Object{
+															speakeasy_objectvalidators.NotNull(),
+														},
+														Attributes: map[string]schema.Attribute{
+															"above": schema.StringAttribute{
+																Computed:    true,
+																Optional:    true,
+																Description: `Input-token threshold above which the factors apply, e.g. "128k" or "1m". Not Null`,
+																Validators: []validator.String{
+																	speakeasy_stringvalidators.NotNull(),
+																	stringvalidator.UTF8LengthAtLeast(1),
+																	stringvalidator.RegexMatches(regexp.MustCompile(`^[0-9]+\.?[0-9]*[km]$`), "must match pattern "+regexp.MustCompile(`^[0-9]+\.?[0-9]*[km]$`).String()),
+																},
+															},
+															"input_factor": schema.Float64Attribute{
+																Computed:    true,
+																Optional:    true,
+																Description: `Multiplier applied to input pricing above the threshold. Not Null`,
+																Validators: []validator.Float64{
+																	speakeasy_float64validators.NotNull(),
+																	float64validator.AtLeast(0),
+																},
+															},
+															"output_factor": schema.Float64Attribute{
+																Computed:    true,
+																Optional:    true,
+																Description: `Multiplier applied to output pricing above the threshold. Not Null`,
+																Validators: []validator.Float64{
+																	speakeasy_float64validators.NotNull(),
+																	float64validator.AtLeast(0),
+																},
+															},
+														},
+													},
+													Description: `Above an input-token threshold, scale input and output pricing by the corresponding factor.`,
+												},
+												"embeddings_dimensions": schema.Int64Attribute{
+													Optional:    true,
+													Description: `The number of dimensions for embedding outputs.`,
+													Validators: []validator.Int64{
+														int64validator.Between(0, 2147483646),
+													},
+												},
+												"input_cost": schema.Float64Attribute{
+													Optional:    true,
+													Description: `Cost per 1M input tokens for billing and cost tracking.`,
+													Validators: []validator.Float64{
+														float64validator.AtLeast(0),
+													},
+												},
+												"input_cost_list": schema.ListNestedAttribute{
+													Optional: true,
+													NestedObject: schema.NestedAttributeObject{
+														Validators: []validator.Object{
+															speakeasy_objectvalidators.NotNull(),
+														},
+														Attributes: map[string]schema.Attribute{
+															"cost": schema.Float64Attribute{
+																Computed:    true,
+																Optional:    true,
+																Description: `Cost per 1M tokens for this modal type. Not Null`,
+																Validators: []validator.Float64{
+																	speakeasy_float64validators.NotNull(),
+																	float64validator.AtLeast(0),
+																},
+															},
+															"modal": schema.StringAttribute{
+																Computed:    true,
+																Optional:    true,
+																Description: `The modal type this price applies to. possible known values include one of ["text", "audio", "image", "video"]; Not Null`,
+																Validators: []validator.String{
+																	speakeasy_stringvalidators.NotNull(),
+																},
+															},
+														},
+													},
+													MarkdownDescription: `Per-modality override of ` + "`" + `input_cost` + "`" + `, in cost per 1M prompt tokens. Set it for models that price each modality separately.` + "\n" +
+														`` + "\n" +
+														`**Requires a minimum runtime version of ` + "`" + `2.1` + "`" + `**.`,
+												},
+												"max_tokens": schema.Int64Attribute{
+													Optional:    true,
+													Description: `The maximum number of tokens to generate in the response.`,
+													Validators: []validator.Int64{
+														int64validator.Between(0, 2147483646),
+													},
+												},
+												"output_cost": schema.Float64Attribute{
+													Optional:    true,
+													Description: `Cost per 1M output tokens for billing and cost tracking.`,
+													Validators: []validator.Float64{
+														float64validator.AtLeast(0),
+													},
+												},
+												"output_cost_list": schema.ListNestedAttribute{
+													Optional: true,
+													NestedObject: schema.NestedAttributeObject{
+														Validators: []validator.Object{
+															speakeasy_objectvalidators.NotNull(),
+														},
+														Attributes: map[string]schema.Attribute{
+															"cost": schema.Float64Attribute{
+																Computed:    true,
+																Optional:    true,
+																Description: `Cost per 1M tokens for this modal type. Not Null`,
+																Validators: []validator.Float64{
+																	speakeasy_float64validators.NotNull(),
+																	float64validator.AtLeast(0),
+																},
+															},
+															"modal": schema.StringAttribute{
+																Computed:    true,
+																Optional:    true,
+																Description: `The modal type this price applies to. possible known values include one of ["text", "audio", "image", "video"]; Not Null`,
+																Validators: []validator.String{
+																	speakeasy_stringvalidators.NotNull(),
+																},
+															},
+														},
+													},
+													MarkdownDescription: `Per-modality override of ` + "`" + `output_cost` + "`" + `, in cost per 1M output tokens. Set it for models that price each modality separately.` + "\n" +
+														`` + "\n" +
+														`**Requires a minimum runtime version of ` + "`" + `2.1` + "`" + `**.`,
+												},
+												"service_tier_factor": schema.ListNestedAttribute{
+													Computed: true,
+													Optional: true,
+													NestedObject: schema.NestedAttributeObject{
+														Validators: []validator.Object{
+															speakeasy_objectvalidators.NotNull(),
+														},
+														Attributes: map[string]schema.Attribute{
+															"factor": schema.Float64Attribute{
+																Computed:    true,
+																Optional:    true,
+																Description: `Multiplier applied to the whole request for this service tier. Not Null`,
+																Validators: []validator.Float64{
+																	speakeasy_float64validators.NotNull(),
+																	float64validator.AtLeast(0),
+																},
+															},
+															"tier": schema.StringAttribute{
+																Computed:    true,
+																Optional:    true,
+																Description: `Matched case-insensitively as a substring of the vendor's reported service tier (e.g. "priority", "flex", "throughput"). When more than one entry matches, the longest (most specific) tier wins; array order does not matter. Not Null`,
+																Validators: []validator.String{
+																	speakeasy_stringvalidators.NotNull(),
+																	stringvalidator.UTF8LengthAtLeast(1),
+																},
+															},
+														},
+													},
+													Description: `Multiplier applied to the whole request for a service tier. The default factor is 1.0 when no tier matches.`,
+												},
+												"temperature": schema.Float64Attribute{
+													Optional:    true,
+													Description: `Controls randomness in the model output. Higher values produce more varied responses.`,
+													Validators: []validator.Float64{
+														float64validator.Between(0, 5),
+													},
+												},
+												"top_k": schema.Int64Attribute{
+													Optional:    true,
+													Description: `Limits the number of highest-probability tokens considered during generation.`,
+													Validators: []validator.Int64{
+														int64validator.Between(0, 500),
+													},
+												},
+												"top_p": schema.Float64Attribute{
+													Optional:    true,
+													Description: `Nucleus sampling probability mass. Tokens with cumulative probability up to top_p are considered.`,
+													Validators: []validator.Float64{
+														float64validator.Between(0, 1),
+													},
+												},
+												"upstream_base_url": schema.StringAttribute{
+													Optional: true,
+													MarkdownDescription: `Base URL used instead of the provider's default upstream endpoint, for regional or private endpoints. It overrides only the scheme, host, and base path; the gateway appends the path of each capability the target serves, so a single target can serve several capabilities from the same base. Mutually exclusive with ` + "`" + `upstream_url` + "`" + `, which replaces the full URL. Providers without a default upstream URL ignore it.` + "\n" +
+														`` + "\n" +
+														`**Requires a minimum runtime version of ` + "`" + `2.4` + "`" + `**.`,
+												},
+												"upstream_url": schema.StringAttribute{
+													Optional:    true,
+													Description: `The upstream URL for the model endpoint.`,
+												},
+											},
+											MarkdownDescription: `Fireworks AI-specific configuration for a model. Requests are sent to the Fireworks` + "\n" +
+												`inference API at ` + "`" + `https://api.fireworks.ai/inference/v1` + "`" + ` by default, and the target ` + "`" + `name` + "`" + `` + "\n" +
+												`is the Fireworks model ID, passed through as-is (for example,` + "\n" +
+												`` + "`" + `accounts/fireworks/models/llama-v3p1-70b-instruct` + "`" + `). Use the ` + "`" + `openai` + "`" + ` format for the` + "\n" +
+												`Chat Completions, Completions, Responses, Embeddings, Rerank, and Decisions APIs, and the` + "\n" +
+												`` + "`" + `anthropic` + "`" + ` format for the Messages API. To keep traffic in the US-only region, set` + "\n" +
+												`` + "`" + `upstream_url` + "`" + ` to ` + "`" + `https://us.api.fireworks.ai/inference/v1` + "`" + `. Upstream errors, including` + "\n" +
+												`` + "`" + `max_tokens` + "`" + ` truncation behavior, are returned as produced by Fireworks.` + "\n" +
+												`` + "\n" +
+												`**Requires a minimum runtime version of ` + "`" + `2.4` + "`" + `**.`,
+											Validators: []validator.Object{
+												objectvalidator.ConflictsWith(path.Expressions{
+													path.MatchRelative().AtParent().AtName("anthropic"),
+													path.MatchRelative().AtParent().AtName("azure"),
+													path.MatchRelative().AtParent().AtName("baseten"),
+													path.MatchRelative().AtParent().AtName("bedrock"),
+													path.MatchRelative().AtParent().AtName("cerebras"),
+													path.MatchRelative().AtParent().AtName("cohere"),
+													path.MatchRelative().AtParent().AtName("dashscope"),
+													path.MatchRelative().AtParent().AtName("databricks"),
+													path.MatchRelative().AtParent().AtName("deepseek"),
+													path.MatchRelative().AtParent().AtName("gemini"),
+													path.MatchRelative().AtParent().AtName("huggingface"),
+													path.MatchRelative().AtParent().AtName("kimi"),
+													path.MatchRelative().AtParent().AtName("llama2"),
+													path.MatchRelative().AtParent().AtName("meta"),
+													path.MatchRelative().AtParent().AtName("mistral"),
+													path.MatchRelative().AtParent().AtName("ollama"),
+													path.MatchRelative().AtParent().AtName("openai"),
+													path.MatchRelative().AtParent().AtName("sagemaker"),
+													path.MatchRelative().AtParent().AtName("togetherai"),
 													path.MatchRelative().AtParent().AtName("typesafe"),
 													path.MatchRelative().AtParent().AtName("vercel"),
 													path.MatchRelative().AtParent().AtName("vllm"),
@@ -12746,11 +18553,14 @@ func (r *AIGatewayModelResource) Schema(ctx context.Context, req resource.Schema
 													Optional: true,
 													Attributes: map[string]schema.Attribute{
 														"api_endpoint": schema.StringAttribute{
-															Computed:    true,
-															Optional:    true,
-															Description: `The custom API endpoint for the Gemini model. Not Null`,
+															Optional: true,
+															MarkdownDescription: `The Vertex AI API endpoint (hostname) for the Gemini model.` + "\n" +
+																`When unset, it is derived from ` + "`" + `location_id` + "`" + ` as ` + "`" + `aiplatform.googleapis.com` + "`" + `` + "\n" +
+																`when the location is ` + "`" + `global` + "`" + `, ` + "`" + `aiplatform.{us,eu}.rep.googleapis.com` + "`" + `` + "\n" +
+																`when the location is ` + "`" + `us` + "`" + ` or ` + "`" + `eu` + "`" + `, and ` + "`" + `{location_id}-aiplatform.googleapis.com` + "`" + `` + "\n" +
+																`otherwise.` + "\n" +
+																`An explicitly set value always takes precedence over the derived endpoint.`,
 															Validators: []validator.String{
-																speakeasy_stringvalidators.NotNull(),
 																stringvalidator.UTF8LengthAtLeast(1),
 															},
 														},
@@ -12907,6 +18717,12 @@ func (r *AIGatewayModelResource) Schema(ctx context.Context, req resource.Schema
 														float64validator.Between(0, 1),
 													},
 												},
+												"upstream_base_url": schema.StringAttribute{
+													Optional: true,
+													MarkdownDescription: `Base URL used instead of the provider's default upstream endpoint, for regional or private endpoints. It overrides only the scheme, host, and base path; the gateway appends the path of each capability the target serves, so a single target can serve several capabilities from the same base. Mutually exclusive with ` + "`" + `upstream_url` + "`" + `, which replaces the full URL. Providers without a default upstream URL ignore it.` + "\n" +
+														`` + "\n" +
+														`**Requires a minimum runtime version of ` + "`" + `2.4` + "`" + `**.`,
+												},
 												"upstream_url": schema.StringAttribute{
 													Optional:    true,
 													Description: `The upstream URL for the model endpoint.`,
@@ -12924,13 +18740,16 @@ func (r *AIGatewayModelResource) Schema(ctx context.Context, req resource.Schema
 													path.MatchRelative().AtParent().AtName("dashscope"),
 													path.MatchRelative().AtParent().AtName("databricks"),
 													path.MatchRelative().AtParent().AtName("deepseek"),
+													path.MatchRelative().AtParent().AtName("fireworks"),
 													path.MatchRelative().AtParent().AtName("huggingface"),
 													path.MatchRelative().AtParent().AtName("kimi"),
 													path.MatchRelative().AtParent().AtName("llama2"),
+													path.MatchRelative().AtParent().AtName("meta"),
 													path.MatchRelative().AtParent().AtName("mistral"),
 													path.MatchRelative().AtParent().AtName("ollama"),
 													path.MatchRelative().AtParent().AtName("openai"),
 													path.MatchRelative().AtParent().AtName("sagemaker"),
+													path.MatchRelative().AtParent().AtName("togetherai"),
 													path.MatchRelative().AtParent().AtName("typesafe"),
 													path.MatchRelative().AtParent().AtName("vercel"),
 													path.MatchRelative().AtParent().AtName("vllm"),
@@ -13195,6 +19014,12 @@ func (r *AIGatewayModelResource) Schema(ctx context.Context, req resource.Schema
 														float64validator.Between(0, 1),
 													},
 												},
+												"upstream_base_url": schema.StringAttribute{
+													Optional: true,
+													MarkdownDescription: `Base URL used instead of the provider's default upstream endpoint, for regional or private endpoints. It overrides only the scheme, host, and base path; the gateway appends the path of each capability the target serves, so a single target can serve several capabilities from the same base. Mutually exclusive with ` + "`" + `upstream_url` + "`" + `, which replaces the full URL. Providers without a default upstream URL ignore it.` + "\n" +
+														`` + "\n" +
+														`**Requires a minimum runtime version of ` + "`" + `2.4` + "`" + `**.`,
+												},
 												"upstream_url": schema.StringAttribute{
 													Optional:    true,
 													Description: `The upstream URL for the model endpoint.`,
@@ -13224,13 +19049,16 @@ func (r *AIGatewayModelResource) Schema(ctx context.Context, req resource.Schema
 													path.MatchRelative().AtParent().AtName("dashscope"),
 													path.MatchRelative().AtParent().AtName("databricks"),
 													path.MatchRelative().AtParent().AtName("deepseek"),
+													path.MatchRelative().AtParent().AtName("fireworks"),
 													path.MatchRelative().AtParent().AtName("gemini"),
 													path.MatchRelative().AtParent().AtName("kimi"),
 													path.MatchRelative().AtParent().AtName("llama2"),
+													path.MatchRelative().AtParent().AtName("meta"),
 													path.MatchRelative().AtParent().AtName("mistral"),
 													path.MatchRelative().AtParent().AtName("ollama"),
 													path.MatchRelative().AtParent().AtName("openai"),
 													path.MatchRelative().AtParent().AtName("sagemaker"),
+													path.MatchRelative().AtParent().AtName("togetherai"),
 													path.MatchRelative().AtParent().AtName("typesafe"),
 													path.MatchRelative().AtParent().AtName("vercel"),
 													path.MatchRelative().AtParent().AtName("vllm"),
@@ -13503,6 +19331,12 @@ func (r *AIGatewayModelResource) Schema(ctx context.Context, req resource.Schema
 														float64validator.Between(0, 1),
 													},
 												},
+												"upstream_base_url": schema.StringAttribute{
+													Optional: true,
+													MarkdownDescription: `Base URL used instead of the provider's default upstream endpoint, for regional or private endpoints. It overrides only the scheme, host, and base path; the gateway appends the path of each capability the target serves, so a single target can serve several capabilities from the same base. Mutually exclusive with ` + "`" + `upstream_url` + "`" + `, which replaces the full URL. Providers without a default upstream URL ignore it.` + "\n" +
+														`` + "\n" +
+														`**Requires a minimum runtime version of ` + "`" + `2.4` + "`" + `**.`,
+												},
 												"upstream_url": schema.StringAttribute{
 													Optional:    true,
 													Description: `The upstream URL for the model endpoint.`,
@@ -13520,13 +19354,16 @@ func (r *AIGatewayModelResource) Schema(ctx context.Context, req resource.Schema
 													path.MatchRelative().AtParent().AtName("dashscope"),
 													path.MatchRelative().AtParent().AtName("databricks"),
 													path.MatchRelative().AtParent().AtName("deepseek"),
+													path.MatchRelative().AtParent().AtName("fireworks"),
 													path.MatchRelative().AtParent().AtName("gemini"),
 													path.MatchRelative().AtParent().AtName("huggingface"),
 													path.MatchRelative().AtParent().AtName("llama2"),
+													path.MatchRelative().AtParent().AtName("meta"),
 													path.MatchRelative().AtParent().AtName("mistral"),
 													path.MatchRelative().AtParent().AtName("ollama"),
 													path.MatchRelative().AtParent().AtName("openai"),
 													path.MatchRelative().AtParent().AtName("sagemaker"),
+													path.MatchRelative().AtParent().AtName("togetherai"),
 													path.MatchRelative().AtParent().AtName("typesafe"),
 													path.MatchRelative().AtParent().AtName("vercel"),
 													path.MatchRelative().AtParent().AtName("vllm"),
@@ -13799,11 +19636,16 @@ func (r *AIGatewayModelResource) Schema(ctx context.Context, req resource.Schema
 														float64validator.Between(0, 1),
 													},
 												},
+												"upstream_base_url": schema.StringAttribute{
+													Optional: true,
+													MarkdownDescription: `Base URL used instead of the provider's default upstream endpoint, for regional or private endpoints. It overrides only the scheme, host, and base path; the gateway appends the path of each capability the target serves, so a single target can serve several capabilities from the same base. Mutually exclusive with ` + "`" + `upstream_url` + "`" + `, which replaces the full URL. Providers without a default upstream URL ignore it.` + "\n" +
+														`` + "\n" +
+														`**Requires a minimum runtime version of ` + "`" + `2.4` + "`" + `**.`,
+												},
 												"upstream_url": schema.StringAttribute{
 													Optional:    true,
-													Description: `The upstream URL for the model endpoint. Not Null`,
+													Description: `The upstream URL for the model endpoint.`,
 													Validators: []validator.String{
-														speakeasy_stringvalidators.NotNull(),
 														stringvalidator.UTF8LengthAtLeast(1),
 													},
 												},
@@ -13825,13 +19667,322 @@ func (r *AIGatewayModelResource) Schema(ctx context.Context, req resource.Schema
 													path.MatchRelative().AtParent().AtName("dashscope"),
 													path.MatchRelative().AtParent().AtName("databricks"),
 													path.MatchRelative().AtParent().AtName("deepseek"),
+													path.MatchRelative().AtParent().AtName("fireworks"),
 													path.MatchRelative().AtParent().AtName("gemini"),
 													path.MatchRelative().AtParent().AtName("huggingface"),
 													path.MatchRelative().AtParent().AtName("kimi"),
+													path.MatchRelative().AtParent().AtName("meta"),
 													path.MatchRelative().AtParent().AtName("mistral"),
 													path.MatchRelative().AtParent().AtName("ollama"),
 													path.MatchRelative().AtParent().AtName("openai"),
 													path.MatchRelative().AtParent().AtName("sagemaker"),
+													path.MatchRelative().AtParent().AtName("togetherai"),
+													path.MatchRelative().AtParent().AtName("typesafe"),
+													path.MatchRelative().AtParent().AtName("vercel"),
+													path.MatchRelative().AtParent().AtName("vllm"),
+													path.MatchRelative().AtParent().AtName("xai"),
+												}...),
+											},
+										},
+										"meta": schema.SingleNestedAttribute{
+											Optional: true,
+											Attributes: map[string]schema.Attribute{
+												"cache_read_cost": schema.Float64Attribute{
+													Optional:    true,
+													Description: `Cost per 1M cache-read (cached) prompt tokens for billing and cost tracking.`,
+													Validators: []validator.Float64{
+														float64validator.AtLeast(0),
+													},
+												},
+												"cache_read_cost_list": schema.ListNestedAttribute{
+													Optional: true,
+													NestedObject: schema.NestedAttributeObject{
+														Validators: []validator.Object{
+															speakeasy_objectvalidators.NotNull(),
+														},
+														Attributes: map[string]schema.Attribute{
+															"cost": schema.Float64Attribute{
+																Computed:    true,
+																Optional:    true,
+																Description: `Cost per 1M tokens for this modal type. Not Null`,
+																Validators: []validator.Float64{
+																	speakeasy_float64validators.NotNull(),
+																	float64validator.AtLeast(0),
+																},
+															},
+															"modal": schema.StringAttribute{
+																Computed:    true,
+																Optional:    true,
+																Description: `The modal type this price applies to. possible known values include one of ["text", "audio", "image", "video"]; Not Null`,
+																Validators: []validator.String{
+																	speakeasy_stringvalidators.NotNull(),
+																},
+															},
+														},
+													},
+													MarkdownDescription: `Per-modality override of ` + "`" + `cache_read_cost` + "`" + `, in cost per 1M cache-read prompt tokens. Set it for models that price each modality separately.` + "\n" +
+														`` + "\n" +
+														`**Requires a minimum runtime version of ` + "`" + `2.1` + "`" + `**.`,
+												},
+												"cache_write_cost": schema.Float64Attribute{
+													Optional:    true,
+													Description: `Cost per 1M cache-write prompt tokens for billing and cost tracking.`,
+													Validators: []validator.Float64{
+														float64validator.AtLeast(0),
+													},
+												},
+												"cache_write_cost_list": schema.ListNestedAttribute{
+													Computed: true,
+													Optional: true,
+													NestedObject: schema.NestedAttributeObject{
+														Validators: []validator.Object{
+															speakeasy_objectvalidators.NotNull(),
+														},
+														Attributes: map[string]schema.Attribute{
+															"cost": schema.Float64Attribute{
+																Computed:    true,
+																Optional:    true,
+																Description: `Cost per 1M cache-write prompt tokens for this TTL. Not Null`,
+																Validators: []validator.Float64{
+																	speakeasy_float64validators.NotNull(),
+																	float64validator.AtLeast(0),
+																},
+															},
+															"ttl": schema.StringAttribute{
+																Computed:    true,
+																Optional:    true,
+																Description: `Cache TTL this price applies to, e.g. "5m" or "1h". Not Null`,
+																Validators: []validator.String{
+																	speakeasy_stringvalidators.NotNull(),
+																	stringvalidator.UTF8LengthAtLeast(1),
+																	stringvalidator.RegexMatches(regexp.MustCompile(`^[0-9]+\.?[0-9]*[hm]$`), "must match pattern "+regexp.MustCompile(`^[0-9]+\.?[0-9]*[hm]$`).String()),
+																},
+															},
+														},
+													},
+													Description: `Per-cache-TTL cache-write pricing; overrides cache_write_cost per TTL. Configure this when the upstream provider charges differently for different cache TTLs.`,
+												},
+												"context_window_factor": schema.ListNestedAttribute{
+													Computed: true,
+													Optional: true,
+													NestedObject: schema.NestedAttributeObject{
+														Validators: []validator.Object{
+															speakeasy_objectvalidators.NotNull(),
+														},
+														Attributes: map[string]schema.Attribute{
+															"above": schema.StringAttribute{
+																Computed:    true,
+																Optional:    true,
+																Description: `Input-token threshold above which the factors apply, e.g. "128k" or "1m". Not Null`,
+																Validators: []validator.String{
+																	speakeasy_stringvalidators.NotNull(),
+																	stringvalidator.UTF8LengthAtLeast(1),
+																	stringvalidator.RegexMatches(regexp.MustCompile(`^[0-9]+\.?[0-9]*[km]$`), "must match pattern "+regexp.MustCompile(`^[0-9]+\.?[0-9]*[km]$`).String()),
+																},
+															},
+															"input_factor": schema.Float64Attribute{
+																Computed:    true,
+																Optional:    true,
+																Description: `Multiplier applied to input pricing above the threshold. Not Null`,
+																Validators: []validator.Float64{
+																	speakeasy_float64validators.NotNull(),
+																	float64validator.AtLeast(0),
+																},
+															},
+															"output_factor": schema.Float64Attribute{
+																Computed:    true,
+																Optional:    true,
+																Description: `Multiplier applied to output pricing above the threshold. Not Null`,
+																Validators: []validator.Float64{
+																	speakeasy_float64validators.NotNull(),
+																	float64validator.AtLeast(0),
+																},
+															},
+														},
+													},
+													Description: `Above an input-token threshold, scale input and output pricing by the corresponding factor.`,
+												},
+												"embeddings_dimensions": schema.Int64Attribute{
+													Optional:    true,
+													Description: `The number of dimensions for embedding outputs.`,
+													Validators: []validator.Int64{
+														int64validator.Between(0, 2147483646),
+													},
+												},
+												"input_cost": schema.Float64Attribute{
+													Optional:    true,
+													Description: `Cost per 1M input tokens for billing and cost tracking.`,
+													Validators: []validator.Float64{
+														float64validator.AtLeast(0),
+													},
+												},
+												"input_cost_list": schema.ListNestedAttribute{
+													Optional: true,
+													NestedObject: schema.NestedAttributeObject{
+														Validators: []validator.Object{
+															speakeasy_objectvalidators.NotNull(),
+														},
+														Attributes: map[string]schema.Attribute{
+															"cost": schema.Float64Attribute{
+																Computed:    true,
+																Optional:    true,
+																Description: `Cost per 1M tokens for this modal type. Not Null`,
+																Validators: []validator.Float64{
+																	speakeasy_float64validators.NotNull(),
+																	float64validator.AtLeast(0),
+																},
+															},
+															"modal": schema.StringAttribute{
+																Computed:    true,
+																Optional:    true,
+																Description: `The modal type this price applies to. possible known values include one of ["text", "audio", "image", "video"]; Not Null`,
+																Validators: []validator.String{
+																	speakeasy_stringvalidators.NotNull(),
+																},
+															},
+														},
+													},
+													MarkdownDescription: `Per-modality override of ` + "`" + `input_cost` + "`" + `, in cost per 1M prompt tokens. Set it for models that price each modality separately.` + "\n" +
+														`` + "\n" +
+														`**Requires a minimum runtime version of ` + "`" + `2.1` + "`" + `**.`,
+												},
+												"max_tokens": schema.Int64Attribute{
+													Optional:    true,
+													Description: `The maximum number of tokens to generate in the response.`,
+													Validators: []validator.Int64{
+														int64validator.Between(0, 2147483646),
+													},
+												},
+												"output_cost": schema.Float64Attribute{
+													Optional:    true,
+													Description: `Cost per 1M output tokens for billing and cost tracking.`,
+													Validators: []validator.Float64{
+														float64validator.AtLeast(0),
+													},
+												},
+												"output_cost_list": schema.ListNestedAttribute{
+													Optional: true,
+													NestedObject: schema.NestedAttributeObject{
+														Validators: []validator.Object{
+															speakeasy_objectvalidators.NotNull(),
+														},
+														Attributes: map[string]schema.Attribute{
+															"cost": schema.Float64Attribute{
+																Computed:    true,
+																Optional:    true,
+																Description: `Cost per 1M tokens for this modal type. Not Null`,
+																Validators: []validator.Float64{
+																	speakeasy_float64validators.NotNull(),
+																	float64validator.AtLeast(0),
+																},
+															},
+															"modal": schema.StringAttribute{
+																Computed:    true,
+																Optional:    true,
+																Description: `The modal type this price applies to. possible known values include one of ["text", "audio", "image", "video"]; Not Null`,
+																Validators: []validator.String{
+																	speakeasy_stringvalidators.NotNull(),
+																},
+															},
+														},
+													},
+													MarkdownDescription: `Per-modality override of ` + "`" + `output_cost` + "`" + `, in cost per 1M output tokens. Set it for models that price each modality separately.` + "\n" +
+														`` + "\n" +
+														`**Requires a minimum runtime version of ` + "`" + `2.1` + "`" + `**.`,
+												},
+												"service_tier_factor": schema.ListNestedAttribute{
+													Computed: true,
+													Optional: true,
+													NestedObject: schema.NestedAttributeObject{
+														Validators: []validator.Object{
+															speakeasy_objectvalidators.NotNull(),
+														},
+														Attributes: map[string]schema.Attribute{
+															"factor": schema.Float64Attribute{
+																Computed:    true,
+																Optional:    true,
+																Description: `Multiplier applied to the whole request for this service tier. Not Null`,
+																Validators: []validator.Float64{
+																	speakeasy_float64validators.NotNull(),
+																	float64validator.AtLeast(0),
+																},
+															},
+															"tier": schema.StringAttribute{
+																Computed:    true,
+																Optional:    true,
+																Description: `Matched case-insensitively as a substring of the vendor's reported service tier (e.g. "priority", "flex", "throughput"). When more than one entry matches, the longest (most specific) tier wins; array order does not matter. Not Null`,
+																Validators: []validator.String{
+																	speakeasy_stringvalidators.NotNull(),
+																	stringvalidator.UTF8LengthAtLeast(1),
+																},
+															},
+														},
+													},
+													Description: `Multiplier applied to the whole request for a service tier. The default factor is 1.0 when no tier matches.`,
+												},
+												"temperature": schema.Float64Attribute{
+													Optional:    true,
+													Description: `Controls randomness in the model output. Higher values produce more varied responses.`,
+													Validators: []validator.Float64{
+														float64validator.Between(0, 5),
+													},
+												},
+												"top_k": schema.Int64Attribute{
+													Optional:    true,
+													Description: `Limits the number of highest-probability tokens considered during generation.`,
+													Validators: []validator.Int64{
+														int64validator.Between(0, 500),
+													},
+												},
+												"top_p": schema.Float64Attribute{
+													Optional:    true,
+													Description: `Nucleus sampling probability mass. Tokens with cumulative probability up to top_p are considered.`,
+													Validators: []validator.Float64{
+														float64validator.Between(0, 1),
+													},
+												},
+												"upstream_base_url": schema.StringAttribute{
+													Optional: true,
+													MarkdownDescription: `Base URL used instead of the provider's default upstream endpoint, for regional or private endpoints. It overrides only the scheme, host, and base path; the gateway appends the path of each capability the target serves, so a single target can serve several capabilities from the same base. Mutually exclusive with ` + "`" + `upstream_url` + "`" + `, which replaces the full URL. Providers without a default upstream URL ignore it.` + "\n" +
+														`` + "\n" +
+														`**Requires a minimum runtime version of ` + "`" + `2.4` + "`" + `**.`,
+												},
+												"upstream_url": schema.StringAttribute{
+													Optional:    true,
+													Description: `The upstream URL for the model endpoint.`,
+												},
+											},
+											MarkdownDescription: `Meta-specific configuration for a model served by Meta's hosted Model API. Requests are` + "\n" +
+												`sent to ` + "`" + `https://api.meta.ai/v1` + "`" + ` by default, and the target ` + "`" + `name` + "`" + ` is the Meta model ID` + "\n" +
+												`(for example, ` + "`" + `muse-spark-1.3` + "`" + `). Model IDs are passed through as-is, including` + "\n" +
+												`` + "`" + `-contributor` + "`" + ` variants, which permit Meta to train on submitted prompts; choose them` + "\n" +
+												`deliberately. Use the ` + "`" + `openai` + "`" + ` format for the Chat Completions and Responses APIs and the` + "\n" +
+												`` + "`" + `anthropic` + "`" + ` format for the Messages API. Self-hosted open-weight models (such as Muse Glimmer)` + "\n" +
+												`should use the ` + "`" + `ollama` + "`" + ` provider, or the ` + "`" + `openai` + "`" + ` provider with ` + "`" + `upstream_url` + "`" + ` set on the` + "\n" +
+												`target (or the ` + "`" + `vllm` + "`" + ` provider); the ` + "`" + `llama2` + "`" + ` provider is deprecated.` + "\n" +
+												`` + "\n" +
+												`**Requires a minimum runtime version of ` + "`" + `2.4` + "`" + `**.`,
+											Validators: []validator.Object{
+												objectvalidator.ConflictsWith(path.Expressions{
+													path.MatchRelative().AtParent().AtName("anthropic"),
+													path.MatchRelative().AtParent().AtName("azure"),
+													path.MatchRelative().AtParent().AtName("baseten"),
+													path.MatchRelative().AtParent().AtName("bedrock"),
+													path.MatchRelative().AtParent().AtName("cerebras"),
+													path.MatchRelative().AtParent().AtName("cohere"),
+													path.MatchRelative().AtParent().AtName("dashscope"),
+													path.MatchRelative().AtParent().AtName("databricks"),
+													path.MatchRelative().AtParent().AtName("deepseek"),
+													path.MatchRelative().AtParent().AtName("fireworks"),
+													path.MatchRelative().AtParent().AtName("gemini"),
+													path.MatchRelative().AtParent().AtName("huggingface"),
+													path.MatchRelative().AtParent().AtName("kimi"),
+													path.MatchRelative().AtParent().AtName("llama2"),
+													path.MatchRelative().AtParent().AtName("mistral"),
+													path.MatchRelative().AtParent().AtName("ollama"),
+													path.MatchRelative().AtParent().AtName("openai"),
+													path.MatchRelative().AtParent().AtName("sagemaker"),
+													path.MatchRelative().AtParent().AtName("togetherai"),
 													path.MatchRelative().AtParent().AtName("typesafe"),
 													path.MatchRelative().AtParent().AtName("vercel"),
 													path.MatchRelative().AtParent().AtName("vllm"),
@@ -14104,6 +20255,12 @@ func (r *AIGatewayModelResource) Schema(ctx context.Context, req resource.Schema
 														float64validator.Between(0, 1),
 													},
 												},
+												"upstream_base_url": schema.StringAttribute{
+													Optional: true,
+													MarkdownDescription: `Base URL used instead of the provider's default upstream endpoint, for regional or private endpoints. It overrides only the scheme, host, and base path; the gateway appends the path of each capability the target serves, so a single target can serve several capabilities from the same base. Mutually exclusive with ` + "`" + `upstream_url` + "`" + `, which replaces the full URL. Providers without a default upstream URL ignore it.` + "\n" +
+														`` + "\n" +
+														`**Requires a minimum runtime version of ` + "`" + `2.4` + "`" + `**.`,
+												},
 												"upstream_url": schema.StringAttribute{
 													Optional:    true,
 													Description: `The upstream URL for the model endpoint.`,
@@ -14121,13 +20278,16 @@ func (r *AIGatewayModelResource) Schema(ctx context.Context, req resource.Schema
 													path.MatchRelative().AtParent().AtName("dashscope"),
 													path.MatchRelative().AtParent().AtName("databricks"),
 													path.MatchRelative().AtParent().AtName("deepseek"),
+													path.MatchRelative().AtParent().AtName("fireworks"),
 													path.MatchRelative().AtParent().AtName("gemini"),
 													path.MatchRelative().AtParent().AtName("huggingface"),
 													path.MatchRelative().AtParent().AtName("kimi"),
 													path.MatchRelative().AtParent().AtName("llama2"),
+													path.MatchRelative().AtParent().AtName("meta"),
 													path.MatchRelative().AtParent().AtName("ollama"),
 													path.MatchRelative().AtParent().AtName("openai"),
 													path.MatchRelative().AtParent().AtName("sagemaker"),
+													path.MatchRelative().AtParent().AtName("togetherai"),
 													path.MatchRelative().AtParent().AtName("typesafe"),
 													path.MatchRelative().AtParent().AtName("vercel"),
 													path.MatchRelative().AtParent().AtName("vllm"),
@@ -14392,6 +20552,12 @@ func (r *AIGatewayModelResource) Schema(ctx context.Context, req resource.Schema
 														float64validator.Between(0, 1),
 													},
 												},
+												"upstream_base_url": schema.StringAttribute{
+													Optional: true,
+													MarkdownDescription: `Base URL used instead of the provider's default upstream endpoint, for regional or private endpoints. It overrides only the scheme, host, and base path; the gateway appends the path of each capability the target serves, so a single target can serve several capabilities from the same base. Mutually exclusive with ` + "`" + `upstream_url` + "`" + `, which replaces the full URL. Providers without a default upstream URL ignore it.` + "\n" +
+														`` + "\n" +
+														`**Requires a minimum runtime version of ` + "`" + `2.4` + "`" + `**.`,
+												},
 												"upstream_url": schema.StringAttribute{
 													Optional:    true,
 													Description: `The upstream URL for the model endpoint.`,
@@ -14409,13 +20575,16 @@ func (r *AIGatewayModelResource) Schema(ctx context.Context, req resource.Schema
 													path.MatchRelative().AtParent().AtName("dashscope"),
 													path.MatchRelative().AtParent().AtName("databricks"),
 													path.MatchRelative().AtParent().AtName("deepseek"),
+													path.MatchRelative().AtParent().AtName("fireworks"),
 													path.MatchRelative().AtParent().AtName("gemini"),
 													path.MatchRelative().AtParent().AtName("huggingface"),
 													path.MatchRelative().AtParent().AtName("kimi"),
 													path.MatchRelative().AtParent().AtName("llama2"),
+													path.MatchRelative().AtParent().AtName("meta"),
 													path.MatchRelative().AtParent().AtName("mistral"),
 													path.MatchRelative().AtParent().AtName("openai"),
 													path.MatchRelative().AtParent().AtName("sagemaker"),
+													path.MatchRelative().AtParent().AtName("togetherai"),
 													path.MatchRelative().AtParent().AtName("typesafe"),
 													path.MatchRelative().AtParent().AtName("vercel"),
 													path.MatchRelative().AtParent().AtName("vllm"),
@@ -14680,6 +20849,12 @@ func (r *AIGatewayModelResource) Schema(ctx context.Context, req resource.Schema
 														float64validator.Between(0, 1),
 													},
 												},
+												"upstream_base_url": schema.StringAttribute{
+													Optional: true,
+													MarkdownDescription: `Base URL used instead of the provider's default upstream endpoint, for regional or private endpoints. It overrides only the scheme, host, and base path; the gateway appends the path of each capability the target serves, so a single target can serve several capabilities from the same base. Mutually exclusive with ` + "`" + `upstream_url` + "`" + `, which replaces the full URL. Providers without a default upstream URL ignore it.` + "\n" +
+														`` + "\n" +
+														`**Requires a minimum runtime version of ` + "`" + `2.4` + "`" + `**.`,
+												},
 												"upstream_url": schema.StringAttribute{
 													Optional:    true,
 													Description: `The upstream URL for the model endpoint.`,
@@ -14697,13 +20872,16 @@ func (r *AIGatewayModelResource) Schema(ctx context.Context, req resource.Schema
 													path.MatchRelative().AtParent().AtName("dashscope"),
 													path.MatchRelative().AtParent().AtName("databricks"),
 													path.MatchRelative().AtParent().AtName("deepseek"),
+													path.MatchRelative().AtParent().AtName("fireworks"),
 													path.MatchRelative().AtParent().AtName("gemini"),
 													path.MatchRelative().AtParent().AtName("huggingface"),
 													path.MatchRelative().AtParent().AtName("kimi"),
 													path.MatchRelative().AtParent().AtName("llama2"),
+													path.MatchRelative().AtParent().AtName("meta"),
 													path.MatchRelative().AtParent().AtName("mistral"),
 													path.MatchRelative().AtParent().AtName("ollama"),
 													path.MatchRelative().AtParent().AtName("sagemaker"),
+													path.MatchRelative().AtParent().AtName("togetherai"),
 													path.MatchRelative().AtParent().AtName("typesafe"),
 													path.MatchRelative().AtParent().AtName("vercel"),
 													path.MatchRelative().AtParent().AtName("vllm"),
@@ -15006,6 +21184,12 @@ func (r *AIGatewayModelResource) Schema(ctx context.Context, req resource.Schema
 														float64validator.Between(0, 1),
 													},
 												},
+												"upstream_base_url": schema.StringAttribute{
+													Optional: true,
+													MarkdownDescription: `Base URL used instead of the provider's default upstream endpoint, for regional or private endpoints. It overrides only the scheme, host, and base path; the gateway appends the path of each capability the target serves, so a single target can serve several capabilities from the same base. Mutually exclusive with ` + "`" + `upstream_url` + "`" + `, which replaces the full URL. Providers without a default upstream URL ignore it.` + "\n" +
+														`` + "\n" +
+														`**Requires a minimum runtime version of ` + "`" + `2.4` + "`" + `**.`,
+												},
 												"upstream_url": schema.StringAttribute{
 													Optional:    true,
 													Description: `The upstream URL for the model endpoint.`,
@@ -15023,13 +21207,318 @@ func (r *AIGatewayModelResource) Schema(ctx context.Context, req resource.Schema
 													path.MatchRelative().AtParent().AtName("dashscope"),
 													path.MatchRelative().AtParent().AtName("databricks"),
 													path.MatchRelative().AtParent().AtName("deepseek"),
+													path.MatchRelative().AtParent().AtName("fireworks"),
 													path.MatchRelative().AtParent().AtName("gemini"),
 													path.MatchRelative().AtParent().AtName("huggingface"),
 													path.MatchRelative().AtParent().AtName("kimi"),
 													path.MatchRelative().AtParent().AtName("llama2"),
+													path.MatchRelative().AtParent().AtName("meta"),
 													path.MatchRelative().AtParent().AtName("mistral"),
 													path.MatchRelative().AtParent().AtName("ollama"),
 													path.MatchRelative().AtParent().AtName("openai"),
+													path.MatchRelative().AtParent().AtName("togetherai"),
+													path.MatchRelative().AtParent().AtName("typesafe"),
+													path.MatchRelative().AtParent().AtName("vercel"),
+													path.MatchRelative().AtParent().AtName("vllm"),
+													path.MatchRelative().AtParent().AtName("xai"),
+												}...),
+											},
+										},
+										"togetherai": schema.SingleNestedAttribute{
+											Optional: true,
+											Attributes: map[string]schema.Attribute{
+												"cache_read_cost": schema.Float64Attribute{
+													Optional:    true,
+													Description: `Cost per 1M cache-read (cached) prompt tokens for billing and cost tracking.`,
+													Validators: []validator.Float64{
+														float64validator.AtLeast(0),
+													},
+												},
+												"cache_read_cost_list": schema.ListNestedAttribute{
+													Optional: true,
+													NestedObject: schema.NestedAttributeObject{
+														Validators: []validator.Object{
+															speakeasy_objectvalidators.NotNull(),
+														},
+														Attributes: map[string]schema.Attribute{
+															"cost": schema.Float64Attribute{
+																Computed:    true,
+																Optional:    true,
+																Description: `Cost per 1M tokens for this modal type. Not Null`,
+																Validators: []validator.Float64{
+																	speakeasy_float64validators.NotNull(),
+																	float64validator.AtLeast(0),
+																},
+															},
+															"modal": schema.StringAttribute{
+																Computed:    true,
+																Optional:    true,
+																Description: `The modal type this price applies to. possible known values include one of ["text", "audio", "image", "video"]; Not Null`,
+																Validators: []validator.String{
+																	speakeasy_stringvalidators.NotNull(),
+																},
+															},
+														},
+													},
+													MarkdownDescription: `Per-modality override of ` + "`" + `cache_read_cost` + "`" + `, in cost per 1M cache-read prompt tokens. Set it for models that price each modality separately.` + "\n" +
+														`` + "\n" +
+														`**Requires a minimum runtime version of ` + "`" + `2.1` + "`" + `**.`,
+												},
+												"cache_write_cost": schema.Float64Attribute{
+													Optional:    true,
+													Description: `Cost per 1M cache-write prompt tokens for billing and cost tracking.`,
+													Validators: []validator.Float64{
+														float64validator.AtLeast(0),
+													},
+												},
+												"cache_write_cost_list": schema.ListNestedAttribute{
+													Computed: true,
+													Optional: true,
+													NestedObject: schema.NestedAttributeObject{
+														Validators: []validator.Object{
+															speakeasy_objectvalidators.NotNull(),
+														},
+														Attributes: map[string]schema.Attribute{
+															"cost": schema.Float64Attribute{
+																Computed:    true,
+																Optional:    true,
+																Description: `Cost per 1M cache-write prompt tokens for this TTL. Not Null`,
+																Validators: []validator.Float64{
+																	speakeasy_float64validators.NotNull(),
+																	float64validator.AtLeast(0),
+																},
+															},
+															"ttl": schema.StringAttribute{
+																Computed:    true,
+																Optional:    true,
+																Description: `Cache TTL this price applies to, e.g. "5m" or "1h". Not Null`,
+																Validators: []validator.String{
+																	speakeasy_stringvalidators.NotNull(),
+																	stringvalidator.UTF8LengthAtLeast(1),
+																	stringvalidator.RegexMatches(regexp.MustCompile(`^[0-9]+\.?[0-9]*[hm]$`), "must match pattern "+regexp.MustCompile(`^[0-9]+\.?[0-9]*[hm]$`).String()),
+																},
+															},
+														},
+													},
+													Description: `Per-cache-TTL cache-write pricing; overrides cache_write_cost per TTL. Configure this when the upstream provider charges differently for different cache TTLs.`,
+												},
+												"context_window_factor": schema.ListNestedAttribute{
+													Computed: true,
+													Optional: true,
+													NestedObject: schema.NestedAttributeObject{
+														Validators: []validator.Object{
+															speakeasy_objectvalidators.NotNull(),
+														},
+														Attributes: map[string]schema.Attribute{
+															"above": schema.StringAttribute{
+																Computed:    true,
+																Optional:    true,
+																Description: `Input-token threshold above which the factors apply, e.g. "128k" or "1m". Not Null`,
+																Validators: []validator.String{
+																	speakeasy_stringvalidators.NotNull(),
+																	stringvalidator.UTF8LengthAtLeast(1),
+																	stringvalidator.RegexMatches(regexp.MustCompile(`^[0-9]+\.?[0-9]*[km]$`), "must match pattern "+regexp.MustCompile(`^[0-9]+\.?[0-9]*[km]$`).String()),
+																},
+															},
+															"input_factor": schema.Float64Attribute{
+																Computed:    true,
+																Optional:    true,
+																Description: `Multiplier applied to input pricing above the threshold. Not Null`,
+																Validators: []validator.Float64{
+																	speakeasy_float64validators.NotNull(),
+																	float64validator.AtLeast(0),
+																},
+															},
+															"output_factor": schema.Float64Attribute{
+																Computed:    true,
+																Optional:    true,
+																Description: `Multiplier applied to output pricing above the threshold. Not Null`,
+																Validators: []validator.Float64{
+																	speakeasy_float64validators.NotNull(),
+																	float64validator.AtLeast(0),
+																},
+															},
+														},
+													},
+													Description: `Above an input-token threshold, scale input and output pricing by the corresponding factor.`,
+												},
+												"embeddings_dimensions": schema.Int64Attribute{
+													Optional:    true,
+													Description: `The number of dimensions for embedding outputs.`,
+													Validators: []validator.Int64{
+														int64validator.Between(0, 2147483646),
+													},
+												},
+												"input_cost": schema.Float64Attribute{
+													Optional:    true,
+													Description: `Cost per 1M input tokens for billing and cost tracking.`,
+													Validators: []validator.Float64{
+														float64validator.AtLeast(0),
+													},
+												},
+												"input_cost_list": schema.ListNestedAttribute{
+													Optional: true,
+													NestedObject: schema.NestedAttributeObject{
+														Validators: []validator.Object{
+															speakeasy_objectvalidators.NotNull(),
+														},
+														Attributes: map[string]schema.Attribute{
+															"cost": schema.Float64Attribute{
+																Computed:    true,
+																Optional:    true,
+																Description: `Cost per 1M tokens for this modal type. Not Null`,
+																Validators: []validator.Float64{
+																	speakeasy_float64validators.NotNull(),
+																	float64validator.AtLeast(0),
+																},
+															},
+															"modal": schema.StringAttribute{
+																Computed:    true,
+																Optional:    true,
+																Description: `The modal type this price applies to. possible known values include one of ["text", "audio", "image", "video"]; Not Null`,
+																Validators: []validator.String{
+																	speakeasy_stringvalidators.NotNull(),
+																},
+															},
+														},
+													},
+													MarkdownDescription: `Per-modality override of ` + "`" + `input_cost` + "`" + `, in cost per 1M prompt tokens. Set it for models that price each modality separately.` + "\n" +
+														`` + "\n" +
+														`**Requires a minimum runtime version of ` + "`" + `2.1` + "`" + `**.`,
+												},
+												"max_tokens": schema.Int64Attribute{
+													Optional:    true,
+													Description: `The maximum number of tokens to generate in the response.`,
+													Validators: []validator.Int64{
+														int64validator.Between(0, 2147483646),
+													},
+												},
+												"output_cost": schema.Float64Attribute{
+													Optional:    true,
+													Description: `Cost per 1M output tokens for billing and cost tracking.`,
+													Validators: []validator.Float64{
+														float64validator.AtLeast(0),
+													},
+												},
+												"output_cost_list": schema.ListNestedAttribute{
+													Optional: true,
+													NestedObject: schema.NestedAttributeObject{
+														Validators: []validator.Object{
+															speakeasy_objectvalidators.NotNull(),
+														},
+														Attributes: map[string]schema.Attribute{
+															"cost": schema.Float64Attribute{
+																Computed:    true,
+																Optional:    true,
+																Description: `Cost per 1M tokens for this modal type. Not Null`,
+																Validators: []validator.Float64{
+																	speakeasy_float64validators.NotNull(),
+																	float64validator.AtLeast(0),
+																},
+															},
+															"modal": schema.StringAttribute{
+																Computed:    true,
+																Optional:    true,
+																Description: `The modal type this price applies to. possible known values include one of ["text", "audio", "image", "video"]; Not Null`,
+																Validators: []validator.String{
+																	speakeasy_stringvalidators.NotNull(),
+																},
+															},
+														},
+													},
+													MarkdownDescription: `Per-modality override of ` + "`" + `output_cost` + "`" + `, in cost per 1M output tokens. Set it for models that price each modality separately.` + "\n" +
+														`` + "\n" +
+														`**Requires a minimum runtime version of ` + "`" + `2.1` + "`" + `**.`,
+												},
+												"service_tier_factor": schema.ListNestedAttribute{
+													Computed: true,
+													Optional: true,
+													NestedObject: schema.NestedAttributeObject{
+														Validators: []validator.Object{
+															speakeasy_objectvalidators.NotNull(),
+														},
+														Attributes: map[string]schema.Attribute{
+															"factor": schema.Float64Attribute{
+																Computed:    true,
+																Optional:    true,
+																Description: `Multiplier applied to the whole request for this service tier. Not Null`,
+																Validators: []validator.Float64{
+																	speakeasy_float64validators.NotNull(),
+																	float64validator.AtLeast(0),
+																},
+															},
+															"tier": schema.StringAttribute{
+																Computed:    true,
+																Optional:    true,
+																Description: `Matched case-insensitively as a substring of the vendor's reported service tier (e.g. "priority", "flex", "throughput"). When more than one entry matches, the longest (most specific) tier wins; array order does not matter. Not Null`,
+																Validators: []validator.String{
+																	speakeasy_stringvalidators.NotNull(),
+																	stringvalidator.UTF8LengthAtLeast(1),
+																},
+															},
+														},
+													},
+													Description: `Multiplier applied to the whole request for a service tier. The default factor is 1.0 when no tier matches.`,
+												},
+												"temperature": schema.Float64Attribute{
+													Optional:    true,
+													Description: `Controls randomness in the model output. Higher values produce more varied responses.`,
+													Validators: []validator.Float64{
+														float64validator.Between(0, 5),
+													},
+												},
+												"top_k": schema.Int64Attribute{
+													Optional:    true,
+													Description: `Limits the number of highest-probability tokens considered during generation.`,
+													Validators: []validator.Int64{
+														int64validator.Between(0, 500),
+													},
+												},
+												"top_p": schema.Float64Attribute{
+													Optional:    true,
+													Description: `Nucleus sampling probability mass. Tokens with cumulative probability up to top_p are considered.`,
+													Validators: []validator.Float64{
+														float64validator.Between(0, 1),
+													},
+												},
+												"upstream_base_url": schema.StringAttribute{
+													Optional: true,
+													MarkdownDescription: `Base URL used instead of the provider's default upstream endpoint, for regional or private endpoints. It overrides only the scheme, host, and base path; the gateway appends the path of each capability the target serves, so a single target can serve several capabilities from the same base. Mutually exclusive with ` + "`" + `upstream_url` + "`" + `, which replaces the full URL. Providers without a default upstream URL ignore it.` + "\n" +
+														`` + "\n" +
+														`**Requires a minimum runtime version of ` + "`" + `2.4` + "`" + `**.`,
+												},
+												"upstream_url": schema.StringAttribute{
+													Optional:    true,
+													Description: `The upstream URL for the model endpoint.`,
+												},
+											},
+											MarkdownDescription: `Together AI-specific configuration for a model. Together AI is fully OpenAI-compatible:` + "\n" +
+												`requests are sent to ` + "`" + `https://api.together.xyz/v1` + "`" + ` by default using the ` + "`" + `openai` + "`" + ` format,` + "\n" +
+												`and the target ` + "`" + `name` + "`" + ` is the Together model ID, passed through as-is (for example,` + "\n" +
+												`` + "`" + `meta-llama/Llama-3.3-70B-Instruct-Turbo` + "`" + `). Override the base URL with ` + "`" + `upstream_url` + "`" + `.` + "\n" +
+												`` + "\n" +
+												`**Requires a minimum runtime version of ` + "`" + `2.4` + "`" + `**.`,
+											Validators: []validator.Object{
+												objectvalidator.ConflictsWith(path.Expressions{
+													path.MatchRelative().AtParent().AtName("anthropic"),
+													path.MatchRelative().AtParent().AtName("azure"),
+													path.MatchRelative().AtParent().AtName("baseten"),
+													path.MatchRelative().AtParent().AtName("bedrock"),
+													path.MatchRelative().AtParent().AtName("cerebras"),
+													path.MatchRelative().AtParent().AtName("cohere"),
+													path.MatchRelative().AtParent().AtName("dashscope"),
+													path.MatchRelative().AtParent().AtName("databricks"),
+													path.MatchRelative().AtParent().AtName("deepseek"),
+													path.MatchRelative().AtParent().AtName("fireworks"),
+													path.MatchRelative().AtParent().AtName("gemini"),
+													path.MatchRelative().AtParent().AtName("huggingface"),
+													path.MatchRelative().AtParent().AtName("kimi"),
+													path.MatchRelative().AtParent().AtName("llama2"),
+													path.MatchRelative().AtParent().AtName("meta"),
+													path.MatchRelative().AtParent().AtName("mistral"),
+													path.MatchRelative().AtParent().AtName("ollama"),
+													path.MatchRelative().AtParent().AtName("openai"),
+													path.MatchRelative().AtParent().AtName("sagemaker"),
 													path.MatchRelative().AtParent().AtName("typesafe"),
 													path.MatchRelative().AtParent().AtName("vercel"),
 													path.MatchRelative().AtParent().AtName("vllm"),
@@ -15054,6 +21543,12 @@ func (r *AIGatewayModelResource) Schema(ctx context.Context, req resource.Schema
 														float64validator.AtLeast(0),
 													},
 												},
+												"upstream_base_url": schema.StringAttribute{
+													Optional: true,
+													MarkdownDescription: `Base URL used instead of the default Typesafe endpoint. The gateway appends the forwarded request path to this base URL. Mutually exclusive with ` + "`" + `upstream_url` + "`" + `.` + "\n" +
+														`` + "\n" +
+														`**Requires a minimum runtime version of ` + "`" + `2.4` + "`" + `**.`,
+												},
 												"upstream_url": schema.StringAttribute{
 													Optional:    true,
 													Description: `The upstream URL for the model endpoint.`,
@@ -15073,14 +21568,17 @@ func (r *AIGatewayModelResource) Schema(ctx context.Context, req resource.Schema
 													path.MatchRelative().AtParent().AtName("dashscope"),
 													path.MatchRelative().AtParent().AtName("databricks"),
 													path.MatchRelative().AtParent().AtName("deepseek"),
+													path.MatchRelative().AtParent().AtName("fireworks"),
 													path.MatchRelative().AtParent().AtName("gemini"),
 													path.MatchRelative().AtParent().AtName("huggingface"),
 													path.MatchRelative().AtParent().AtName("kimi"),
 													path.MatchRelative().AtParent().AtName("llama2"),
+													path.MatchRelative().AtParent().AtName("meta"),
 													path.MatchRelative().AtParent().AtName("mistral"),
 													path.MatchRelative().AtParent().AtName("ollama"),
 													path.MatchRelative().AtParent().AtName("openai"),
 													path.MatchRelative().AtParent().AtName("sagemaker"),
+													path.MatchRelative().AtParent().AtName("togetherai"),
 													path.MatchRelative().AtParent().AtName("vercel"),
 													path.MatchRelative().AtParent().AtName("vllm"),
 													path.MatchRelative().AtParent().AtName("xai"),
@@ -15344,6 +21842,12 @@ func (r *AIGatewayModelResource) Schema(ctx context.Context, req resource.Schema
 														float64validator.Between(0, 1),
 													},
 												},
+												"upstream_base_url": schema.StringAttribute{
+													Optional: true,
+													MarkdownDescription: `Base URL used instead of the provider's default upstream endpoint, for regional or private endpoints. It overrides only the scheme, host, and base path; the gateway appends the path of each capability the target serves, so a single target can serve several capabilities from the same base. Mutually exclusive with ` + "`" + `upstream_url` + "`" + `, which replaces the full URL. Providers without a default upstream URL ignore it.` + "\n" +
+														`` + "\n" +
+														`**Requires a minimum runtime version of ` + "`" + `2.4` + "`" + `**.`,
+												},
 												"upstream_url": schema.StringAttribute{
 													Optional:    true,
 													Description: `The upstream URL for the model endpoint.`,
@@ -15361,14 +21865,17 @@ func (r *AIGatewayModelResource) Schema(ctx context.Context, req resource.Schema
 													path.MatchRelative().AtParent().AtName("dashscope"),
 													path.MatchRelative().AtParent().AtName("databricks"),
 													path.MatchRelative().AtParent().AtName("deepseek"),
+													path.MatchRelative().AtParent().AtName("fireworks"),
 													path.MatchRelative().AtParent().AtName("gemini"),
 													path.MatchRelative().AtParent().AtName("huggingface"),
 													path.MatchRelative().AtParent().AtName("kimi"),
 													path.MatchRelative().AtParent().AtName("llama2"),
+													path.MatchRelative().AtParent().AtName("meta"),
 													path.MatchRelative().AtParent().AtName("mistral"),
 													path.MatchRelative().AtParent().AtName("ollama"),
 													path.MatchRelative().AtParent().AtName("openai"),
 													path.MatchRelative().AtParent().AtName("sagemaker"),
+													path.MatchRelative().AtParent().AtName("togetherai"),
 													path.MatchRelative().AtParent().AtName("typesafe"),
 													path.MatchRelative().AtParent().AtName("vllm"),
 													path.MatchRelative().AtParent().AtName("xai"),
@@ -15632,11 +22139,16 @@ func (r *AIGatewayModelResource) Schema(ctx context.Context, req resource.Schema
 														float64validator.Between(0, 1),
 													},
 												},
+												"upstream_base_url": schema.StringAttribute{
+													Optional: true,
+													MarkdownDescription: `Base URL used instead of the provider's default upstream endpoint, for regional or private endpoints. It overrides only the scheme, host, and base path; the gateway appends the path of each capability the target serves, so a single target can serve several capabilities from the same base. Mutually exclusive with ` + "`" + `upstream_url` + "`" + `, which replaces the full URL. Providers without a default upstream URL ignore it.` + "\n" +
+														`` + "\n" +
+														`**Requires a minimum runtime version of ` + "`" + `2.4` + "`" + `**.`,
+												},
 												"upstream_url": schema.StringAttribute{
 													Optional:    true,
-													Description: `The upstream URL for the model endpoint. Not Null`,
+													Description: `The upstream URL for the model endpoint.`,
 													Validators: []validator.String{
-														speakeasy_stringvalidators.NotNull(),
 														stringvalidator.UTF8LengthAtLeast(1),
 													},
 												},
@@ -15653,14 +22165,17 @@ func (r *AIGatewayModelResource) Schema(ctx context.Context, req resource.Schema
 													path.MatchRelative().AtParent().AtName("dashscope"),
 													path.MatchRelative().AtParent().AtName("databricks"),
 													path.MatchRelative().AtParent().AtName("deepseek"),
+													path.MatchRelative().AtParent().AtName("fireworks"),
 													path.MatchRelative().AtParent().AtName("gemini"),
 													path.MatchRelative().AtParent().AtName("huggingface"),
 													path.MatchRelative().AtParent().AtName("kimi"),
 													path.MatchRelative().AtParent().AtName("llama2"),
+													path.MatchRelative().AtParent().AtName("meta"),
 													path.MatchRelative().AtParent().AtName("mistral"),
 													path.MatchRelative().AtParent().AtName("ollama"),
 													path.MatchRelative().AtParent().AtName("openai"),
 													path.MatchRelative().AtParent().AtName("sagemaker"),
+													path.MatchRelative().AtParent().AtName("togetherai"),
 													path.MatchRelative().AtParent().AtName("typesafe"),
 													path.MatchRelative().AtParent().AtName("vercel"),
 													path.MatchRelative().AtParent().AtName("xai"),
@@ -15924,6 +22439,12 @@ func (r *AIGatewayModelResource) Schema(ctx context.Context, req resource.Schema
 														float64validator.Between(0, 1),
 													},
 												},
+												"upstream_base_url": schema.StringAttribute{
+													Optional: true,
+													MarkdownDescription: `Base URL used instead of the provider's default upstream endpoint, for regional or private endpoints. It overrides only the scheme, host, and base path; the gateway appends the path of each capability the target serves, so a single target can serve several capabilities from the same base. Mutually exclusive with ` + "`" + `upstream_url` + "`" + `, which replaces the full URL. Providers without a default upstream URL ignore it.` + "\n" +
+														`` + "\n" +
+														`**Requires a minimum runtime version of ` + "`" + `2.4` + "`" + `**.`,
+												},
 												"upstream_url": schema.StringAttribute{
 													Optional:    true,
 													Description: `The upstream URL for the model endpoint.`,
@@ -15941,14 +22462,17 @@ func (r *AIGatewayModelResource) Schema(ctx context.Context, req resource.Schema
 													path.MatchRelative().AtParent().AtName("dashscope"),
 													path.MatchRelative().AtParent().AtName("databricks"),
 													path.MatchRelative().AtParent().AtName("deepseek"),
+													path.MatchRelative().AtParent().AtName("fireworks"),
 													path.MatchRelative().AtParent().AtName("gemini"),
 													path.MatchRelative().AtParent().AtName("huggingface"),
 													path.MatchRelative().AtParent().AtName("kimi"),
 													path.MatchRelative().AtParent().AtName("llama2"),
+													path.MatchRelative().AtParent().AtName("meta"),
 													path.MatchRelative().AtParent().AtName("mistral"),
 													path.MatchRelative().AtParent().AtName("ollama"),
 													path.MatchRelative().AtParent().AtName("openai"),
 													path.MatchRelative().AtParent().AtName("sagemaker"),
+													path.MatchRelative().AtParent().AtName("togetherai"),
 													path.MatchRelative().AtParent().AtName("typesafe"),
 													path.MatchRelative().AtParent().AtName("vercel"),
 													path.MatchRelative().AtParent().AtName("vllm"),

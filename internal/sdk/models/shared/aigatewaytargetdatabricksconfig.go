@@ -46,10 +46,14 @@ type AIGatewayTargetDatabricksConfig struct {
 	TopP *float64 `json:"top_p,omitempty"`
 	// The upstream URL for the model endpoint.
 	UpstreamURL *string `json:"upstream_url,omitempty"`
+	// Base URL used instead of the provider's default upstream endpoint, for regional or private endpoints. It overrides only the scheme, host, and base path; the gateway appends the path of each capability the target serves, so a single target can serve several capabilities from the same base. Mutually exclusive with `upstream_url`, which replaces the full URL. Providers without a default upstream URL ignore it.
+	//
+	// **Requires a minimum runtime version of `2.4`**.
+	UpstreamBaseURL *string `json:"upstream_base_url,omitempty"`
 	//lint:ignore U1000 accessed via reflection for JSON marshaling
 	type_ string `const:"databricks" json:"type"`
 	// The Databricks workspace instance ID.
-	WorkspaceInstanceID string `json:"workspace_instance_id"`
+	WorkspaceInstanceID *string `default:"null" json:"workspace_instance_id"`
 }
 
 func (a AIGatewayTargetDatabricksConfig) MarshalJSON() ([]byte, error) {
@@ -57,7 +61,7 @@ func (a AIGatewayTargetDatabricksConfig) MarshalJSON() ([]byte, error) {
 }
 
 func (a *AIGatewayTargetDatabricksConfig) UnmarshalJSON(data []byte) error {
-	if err := utils.UnmarshalJSON(data, &a, "", false, []string{"type", "workspace_instance_id"}); err != nil {
+	if err := utils.UnmarshalJSON(data, &a, "", false, []string{"type"}); err != nil {
 		return err
 	}
 	return nil
@@ -175,13 +179,20 @@ func (a *AIGatewayTargetDatabricksConfig) GetUpstreamURL() *string {
 	return a.UpstreamURL
 }
 
+func (a *AIGatewayTargetDatabricksConfig) GetUpstreamBaseURL() *string {
+	if a == nil {
+		return nil
+	}
+	return a.UpstreamBaseURL
+}
+
 func (a *AIGatewayTargetDatabricksConfig) GetType() string {
 	return "databricks"
 }
 
-func (a *AIGatewayTargetDatabricksConfig) GetWorkspaceInstanceID() string {
+func (a *AIGatewayTargetDatabricksConfig) GetWorkspaceInstanceID() *string {
 	if a == nil {
-		return ""
+		return nil
 	}
 	return a.WorkspaceInstanceID
 }

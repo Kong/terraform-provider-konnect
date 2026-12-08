@@ -17,6 +17,13 @@ type CreateNetworkRequest struct {
 	AvailabilityZones []string `json:"availability_zones"`
 	// CIDR block for the network. Must not overlap with reserved blocks for the target region. Query the Resource Availability endpoint for valid CIDR ranges per region and provider.
 	CidrBlock string `json:"cidr_block"`
+	// Stores information about what manages this entity, such as the tool or system responsible for its lifecycle (for example, `terraform`).
+	//
+	// Keys must be 1–63 characters long, start and end with an alphanumeric character, and may contain dashes (`-`), underscores (`_`), and dots (`.`).
+	// Values must be 1–127 characters long and must not be empty.
+	// Keys and values must not contain spaces or control characters.
+	//
+	ManagedBy map[string]string `json:"managed_by,omitempty"`
 	// Initial state for creating a network.
 	State *NetworkCreateState `default:"initializing" json:"state"`
 }
@@ -65,6 +72,13 @@ func (c *CreateNetworkRequest) GetCidrBlock() string {
 		return ""
 	}
 	return c.CidrBlock
+}
+
+func (c *CreateNetworkRequest) GetManagedBy() map[string]string {
+	if c == nil {
+		return nil
+	}
+	return c.ManagedBy
 }
 
 func (c *CreateNetworkRequest) GetState() *NetworkCreateState {

@@ -19,6 +19,13 @@ const (
 func (e Status) ToPointer() *Status {
 	return &e
 }
+
+// StatusValues returns every known Status value in schema order.
+func StatusValues() []Status {
+	return []Status{
+		StatusFourHundred,
+	}
+}
 func (e *Status) UnmarshalJSON(data []byte) error {
 	var v int64
 	if err := json.Unmarshal(data, &v); err != nil {

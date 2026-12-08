@@ -157,6 +157,16 @@ func (e GraphqlProxyCacheAdvancedPluginAuthProvider) ToPointer() *GraphqlProxyCa
 	return &e
 }
 
+// GraphqlProxyCacheAdvancedPluginAuthProviderValues returns every known GraphqlProxyCacheAdvancedPluginAuthProvider value in schema order.
+func GraphqlProxyCacheAdvancedPluginAuthProviderValues() []GraphqlProxyCacheAdvancedPluginAuthProvider {
+	return []GraphqlProxyCacheAdvancedPluginAuthProvider{
+		GraphqlProxyCacheAdvancedPluginAuthProviderAws,
+		GraphqlProxyCacheAdvancedPluginAuthProviderAzure,
+		GraphqlProxyCacheAdvancedPluginAuthProviderGcp,
+		GraphqlProxyCacheAdvancedPluginAuthProviderOauth,
+	}
+}
+
 // IsExact returns true if the value matches a known enum value, false otherwise.
 func (e *GraphqlProxyCacheAdvancedPluginAuthProvider) IsExact() bool {
 	if e != nil {
@@ -179,6 +189,15 @@ const (
 
 func (e GraphqlProxyCacheAdvancedPluginAuthMethod) ToPointer() *GraphqlProxyCacheAdvancedPluginAuthMethod {
 	return &e
+}
+
+// GraphqlProxyCacheAdvancedPluginAuthMethodValues returns every known GraphqlProxyCacheAdvancedPluginAuthMethod value in schema order.
+func GraphqlProxyCacheAdvancedPluginAuthMethodValues() []GraphqlProxyCacheAdvancedPluginAuthMethod {
+	return []GraphqlProxyCacheAdvancedPluginAuthMethod{
+		GraphqlProxyCacheAdvancedPluginAuthMethodClientSecretBasic,
+		GraphqlProxyCacheAdvancedPluginAuthMethodClientSecretJwt,
+		GraphqlProxyCacheAdvancedPluginAuthMethodClientSecretPost,
+	}
 }
 
 // IsExact returns true if the value matches a known enum value, false otherwise.
@@ -204,6 +223,14 @@ func (e GraphqlProxyCacheAdvancedPluginClientSecretJwtAlg) ToPointer() *GraphqlP
 	return &e
 }
 
+// GraphqlProxyCacheAdvancedPluginClientSecretJwtAlgValues returns every known GraphqlProxyCacheAdvancedPluginClientSecretJwtAlg value in schema order.
+func GraphqlProxyCacheAdvancedPluginClientSecretJwtAlgValues() []GraphqlProxyCacheAdvancedPluginClientSecretJwtAlg {
+	return []GraphqlProxyCacheAdvancedPluginClientSecretJwtAlg{
+		GraphqlProxyCacheAdvancedPluginClientSecretJwtAlgHs256,
+		GraphqlProxyCacheAdvancedPluginClientSecretJwtAlgHs512,
+	}
+}
+
 // IsExact returns true if the value matches a known enum value, false otherwise.
 func (e *GraphqlProxyCacheAdvancedPluginClientSecretJwtAlg) IsExact() bool {
 	if e != nil {
@@ -225,6 +252,14 @@ const (
 
 func (e GraphqlProxyCacheAdvancedPluginGrantType) ToPointer() *GraphqlProxyCacheAdvancedPluginGrantType {
 	return &e
+}
+
+// GraphqlProxyCacheAdvancedPluginGrantTypeValues returns every known GraphqlProxyCacheAdvancedPluginGrantType value in schema order.
+func GraphqlProxyCacheAdvancedPluginGrantTypeValues() []GraphqlProxyCacheAdvancedPluginGrantType {
+	return []GraphqlProxyCacheAdvancedPluginGrantType{
+		GraphqlProxyCacheAdvancedPluginGrantTypeClientCredentials,
+		GraphqlProxyCacheAdvancedPluginGrantTypePassword,
+	}
 }
 
 // IsExact returns true if the value matches a known enum value, false otherwise.
@@ -597,6 +632,15 @@ func (e GraphqlProxyCacheAdvancedPluginSentinelRole) ToPointer() *GraphqlProxyCa
 	return &e
 }
 
+// GraphqlProxyCacheAdvancedPluginSentinelRoleValues returns every known GraphqlProxyCacheAdvancedPluginSentinelRole value in schema order.
+func GraphqlProxyCacheAdvancedPluginSentinelRoleValues() []GraphqlProxyCacheAdvancedPluginSentinelRole {
+	return []GraphqlProxyCacheAdvancedPluginSentinelRole{
+		GraphqlProxyCacheAdvancedPluginSentinelRoleAny,
+		GraphqlProxyCacheAdvancedPluginSentinelRoleMaster,
+		GraphqlProxyCacheAdvancedPluginSentinelRoleSlave,
+	}
+}
+
 // IsExact returns true if the value matches a known enum value, false otherwise.
 func (e *GraphqlProxyCacheAdvancedPluginSentinelRole) IsExact() bool {
 	if e != nil {
@@ -845,6 +889,14 @@ func (e GraphqlProxyCacheAdvancedPluginStrategy) ToPointer() *GraphqlProxyCacheA
 	return &e
 }
 
+// GraphqlProxyCacheAdvancedPluginStrategyValues returns every known GraphqlProxyCacheAdvancedPluginStrategy value in schema order.
+func GraphqlProxyCacheAdvancedPluginStrategyValues() []GraphqlProxyCacheAdvancedPluginStrategy {
+	return []GraphqlProxyCacheAdvancedPluginStrategy{
+		GraphqlProxyCacheAdvancedPluginStrategyMemory,
+		GraphqlProxyCacheAdvancedPluginStrategyRedis,
+	}
+}
+
 // IsExact returns true if the value matches a known enum value, false otherwise.
 func (e *GraphqlProxyCacheAdvancedPluginStrategy) IsExact() bool {
 	if e != nil {
@@ -956,6 +1008,16 @@ const (
 
 func (e GraphqlProxyCacheAdvancedPluginProtocols) ToPointer() *GraphqlProxyCacheAdvancedPluginProtocols {
 	return &e
+}
+
+// GraphqlProxyCacheAdvancedPluginProtocolsValues returns every known GraphqlProxyCacheAdvancedPluginProtocols value in schema order.
+func GraphqlProxyCacheAdvancedPluginProtocolsValues() []GraphqlProxyCacheAdvancedPluginProtocols {
+	return []GraphqlProxyCacheAdvancedPluginProtocols{
+		GraphqlProxyCacheAdvancedPluginProtocolsGrpc,
+		GraphqlProxyCacheAdvancedPluginProtocolsGrpcs,
+		GraphqlProxyCacheAdvancedPluginProtocolsHTTP,
+		GraphqlProxyCacheAdvancedPluginProtocolsHTTPS,
+	}
 }
 
 // IsExact returns true if the value matches a known enum value, false otherwise.

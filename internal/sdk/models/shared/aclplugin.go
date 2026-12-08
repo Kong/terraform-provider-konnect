@@ -212,6 +212,18 @@ func (e ACLPluginProtocols) ToPointer() *ACLPluginProtocols {
 	return &e
 }
 
+// ACLPluginProtocolsValues returns every known ACLPluginProtocols value in schema order.
+func ACLPluginProtocolsValues() []ACLPluginProtocols {
+	return []ACLPluginProtocols{
+		ACLPluginProtocolsGrpc,
+		ACLPluginProtocolsGrpcs,
+		ACLPluginProtocolsHTTP,
+		ACLPluginProtocolsHTTPS,
+		ACLPluginProtocolsWs,
+		ACLPluginProtocolsWss,
+	}
+}
+
 // IsExact returns true if the value matches a known enum value, false otherwise.
 func (e *ACLPluginProtocols) IsExact() bool {
 	if e != nil {

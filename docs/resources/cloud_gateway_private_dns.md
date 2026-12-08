@@ -14,6 +14,9 @@ CloudGatewayPrivateDNS Resource
 
 ```terraform
 resource "konnect_cloud_gateway_private_dns" "my_cloudgatewayprivatedns" {
+  managed_by = {
+    key = "value"
+  }
   name       = "us-east-2-private-dns"
   network_id = "36ae63d3-efd1-4bec-b246-62aa5d3f5695"
   private_dns_attachment_config = {
@@ -40,6 +43,12 @@ resource "konnect_cloud_gateway_private_dns" "my_cloudgatewayprivatedns" {
 
 ### Optional
 
+- `managed_by` (Map of String) Stores information about what manages this entity, such as the tool or system responsible for its lifecycle (for example, `terraform`).
+
+Keys must be 1–63 characters long, start and end with an alphanumeric character, and may contain dashes (`-`), underscores (`_`), and dots (`.`).
+Values must be 1–127 characters long and must not be empty.
+Keys and values must not contain spaces or control characters.
+Requires replacement if changed.
 - `name` (String) Human-readable name of the Private DNS. Requires replacement if changed.
 - `private_dns_attachment_config` (Attributes) Requires replacement if changed. (see [below for nested schema](#nestedatt--private_dns_attachment_config))
 
@@ -152,6 +161,11 @@ Read-Only:
 - `entity_version` (Number) Monotonically-increasing version count of the Private DNS, to indicate the order of updates to the
 Private DNS.
 - `id` (String)
+- `managed_by` (Map of String) Stores information about what manages this entity, such as the tool or system responsible for its lifecycle (for example, `terraform`).
+
+Keys must be 1–63 characters long, start and end with an alphanumeric character, and may contain dashes (`-`), underscores (`_`), and dots (`.`).
+Values must be 1–127 characters long and must not be empty.
+Keys and values must not contain spaces or control characters.
 - `name` (String) Human-readable name of the Private DNS.
 - `private_dns_attachment_config` (Attributes) (see [below for nested schema](#nestedatt--aws_private_dns_resolver_response--private_dns_attachment_config))
 - `state` (String) The current state of the Private DNS attachment. Possible values:
@@ -201,6 +215,11 @@ Read-Only:
 - `entity_version` (Number) Monotonically-increasing version count of the Private DNS, to indicate the order of updates to the
 Private DNS.
 - `id` (String)
+- `managed_by` (Map of String) Stores information about what manages this entity, such as the tool or system responsible for its lifecycle (for example, `terraform`).
+
+Keys must be 1–63 characters long, start and end with an alphanumeric character, and may contain dashes (`-`), underscores (`_`), and dots (`.`).
+Values must be 1–127 characters long and must not be empty.
+Keys and values must not contain spaces or control characters.
 - `name` (String) Human-readable name of the Private DNS.
 - `private_dns_attachment_config` (Attributes) (see [below for nested schema](#nestedatt--aws_private_hosted_zone_response--private_dns_attachment_config))
 - `state` (String) The current state of the Private DNS attachment. Possible values:
@@ -242,6 +261,11 @@ Read-Only:
 - `entity_version` (Number) Monotonically-increasing version count of the Private DNS, to indicate the order of updates to the
 Private DNS.
 - `id` (String)
+- `managed_by` (Map of String) Stores information about what manages this entity, such as the tool or system responsible for its lifecycle (for example, `terraform`).
+
+Keys must be 1–63 characters long, start and end with an alphanumeric character, and may contain dashes (`-`), underscores (`_`), and dots (`.`).
+Values must be 1–127 characters long and must not be empty.
+Keys and values must not contain spaces or control characters.
 - `name` (String) Human-readable name of the Private DNS.
 - `private_dns_attachment_config` (Attributes) (see [below for nested schema](#nestedatt--azure_private_dns_resolver_response--private_dns_attachment_config))
 - `state` (String) The current state of the Private DNS attachment. Possible values:
@@ -291,6 +315,11 @@ Read-Only:
 - `entity_version` (Number) Monotonically-increasing version count of the Private DNS, to indicate the order of updates to the
 Private DNS.
 - `id` (String)
+- `managed_by` (Map of String) Stores information about what manages this entity, such as the tool or system responsible for its lifecycle (for example, `terraform`).
+
+Keys must be 1–63 characters long, start and end with an alphanumeric character, and may contain dashes (`-`), underscores (`_`), and dots (`.`).
+Values must be 1–127 characters long and must not be empty.
+Keys and values must not contain spaces or control characters.
 - `name` (String) Human-readable name of the Private DNS.
 - `private_dns_attachment_config` (Attributes) (see [below for nested schema](#nestedatt--azure_private_hosted_zone_response--private_dns_attachment_config))
 - `state` (String) The current state of the Private DNS attachment. Possible values:
@@ -336,6 +365,11 @@ Read-Only:
 - `entity_version` (Number) Monotonically-increasing version count of the Private DNS, to indicate the order of updates to the
 Private DNS.
 - `id` (String)
+- `managed_by` (Map of String) Stores information about what manages this entity, such as the tool or system responsible for its lifecycle (for example, `terraform`).
+
+Keys must be 1–63 characters long, start and end with an alphanumeric character, and may contain dashes (`-`), underscores (`_`), and dots (`.`).
+Values must be 1–127 characters long and must not be empty.
+Keys and values must not contain spaces or control characters.
 - `name` (String) Human-readable name of the Private DNS.
 - `private_dns_attachment_config` (Attributes) (see [below for nested schema](#nestedatt--gcp_private_hosted_zone_response--private_dns_attachment_config))
 - `state` (String) The current state of the Private DNS attachment. Possible values:

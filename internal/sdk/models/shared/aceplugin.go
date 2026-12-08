@@ -132,6 +132,14 @@ func (e MatchPolicy) ToPointer() *MatchPolicy {
 	return &e
 }
 
+// MatchPolicyValues returns every known MatchPolicy value in schema order.
+func MatchPolicyValues() []MatchPolicy {
+	return []MatchPolicy{
+		MatchPolicyIfPresent,
+		MatchPolicyRequired,
+	}
+}
+
 // IsExact returns true if the value matches a known enum value, false otherwise.
 func (e *MatchPolicy) IsExact() bool {
 	if e != nil {
@@ -155,6 +163,16 @@ const (
 
 func (e AcePluginAuthProvider) ToPointer() *AcePluginAuthProvider {
 	return &e
+}
+
+// AcePluginAuthProviderValues returns every known AcePluginAuthProvider value in schema order.
+func AcePluginAuthProviderValues() []AcePluginAuthProvider {
+	return []AcePluginAuthProvider{
+		AcePluginAuthProviderAws,
+		AcePluginAuthProviderAzure,
+		AcePluginAuthProviderGcp,
+		AcePluginAuthProviderOauth,
+	}
 }
 
 // IsExact returns true if the value matches a known enum value, false otherwise.
@@ -181,6 +199,15 @@ func (e AcePluginAuthMethod) ToPointer() *AcePluginAuthMethod {
 	return &e
 }
 
+// AcePluginAuthMethodValues returns every known AcePluginAuthMethod value in schema order.
+func AcePluginAuthMethodValues() []AcePluginAuthMethod {
+	return []AcePluginAuthMethod{
+		AcePluginAuthMethodClientSecretBasic,
+		AcePluginAuthMethodClientSecretJwt,
+		AcePluginAuthMethodClientSecretPost,
+	}
+}
+
 // IsExact returns true if the value matches a known enum value, false otherwise.
 func (e *AcePluginAuthMethod) IsExact() bool {
 	if e != nil {
@@ -204,6 +231,14 @@ func (e AcePluginClientSecretJwtAlg) ToPointer() *AcePluginClientSecretJwtAlg {
 	return &e
 }
 
+// AcePluginClientSecretJwtAlgValues returns every known AcePluginClientSecretJwtAlg value in schema order.
+func AcePluginClientSecretJwtAlgValues() []AcePluginClientSecretJwtAlg {
+	return []AcePluginClientSecretJwtAlg{
+		AcePluginClientSecretJwtAlgHs256,
+		AcePluginClientSecretJwtAlgHs512,
+	}
+}
+
 // IsExact returns true if the value matches a known enum value, false otherwise.
 func (e *AcePluginClientSecretJwtAlg) IsExact() bool {
 	if e != nil {
@@ -225,6 +260,14 @@ const (
 
 func (e AcePluginGrantType) ToPointer() *AcePluginGrantType {
 	return &e
+}
+
+// AcePluginGrantTypeValues returns every known AcePluginGrantType value in schema order.
+func AcePluginGrantTypeValues() []AcePluginGrantType {
+	return []AcePluginGrantType{
+		AcePluginGrantTypeClientCredentials,
+		AcePluginGrantTypePassword,
+	}
 }
 
 // IsExact returns true if the value matches a known enum value, false otherwise.
@@ -597,6 +640,15 @@ func (e AcePluginSentinelRole) ToPointer() *AcePluginSentinelRole {
 	return &e
 }
 
+// AcePluginSentinelRoleValues returns every known AcePluginSentinelRole value in schema order.
+func AcePluginSentinelRoleValues() []AcePluginSentinelRole {
+	return []AcePluginSentinelRole{
+		AcePluginSentinelRoleAny,
+		AcePluginSentinelRoleMaster,
+		AcePluginSentinelRoleSlave,
+	}
+}
+
 // IsExact returns true if the value matches a known enum value, false otherwise.
 func (e *AcePluginSentinelRole) IsExact() bool {
 	if e != nil {
@@ -915,6 +967,16 @@ const (
 
 func (e AcePluginProtocols) ToPointer() *AcePluginProtocols {
 	return &e
+}
+
+// AcePluginProtocolsValues returns every known AcePluginProtocols value in schema order.
+func AcePluginProtocolsValues() []AcePluginProtocols {
+	return []AcePluginProtocols{
+		AcePluginProtocolsGrpc,
+		AcePluginProtocolsGrpcs,
+		AcePluginProtocolsHTTP,
+		AcePluginProtocolsHTTPS,
+	}
 }
 
 // IsExact returns true if the value matches a known enum value, false otherwise.

@@ -157,6 +157,16 @@ func (e RequestCalloutPluginAuthProvider) ToPointer() *RequestCalloutPluginAuthP
 	return &e
 }
 
+// RequestCalloutPluginAuthProviderValues returns every known RequestCalloutPluginAuthProvider value in schema order.
+func RequestCalloutPluginAuthProviderValues() []RequestCalloutPluginAuthProvider {
+	return []RequestCalloutPluginAuthProvider{
+		RequestCalloutPluginAuthProviderAws,
+		RequestCalloutPluginAuthProviderAzure,
+		RequestCalloutPluginAuthProviderGcp,
+		RequestCalloutPluginAuthProviderOauth,
+	}
+}
+
 // IsExact returns true if the value matches a known enum value, false otherwise.
 func (e *RequestCalloutPluginAuthProvider) IsExact() bool {
 	if e != nil {
@@ -179,6 +189,15 @@ const (
 
 func (e RequestCalloutPluginAuthMethod) ToPointer() *RequestCalloutPluginAuthMethod {
 	return &e
+}
+
+// RequestCalloutPluginAuthMethodValues returns every known RequestCalloutPluginAuthMethod value in schema order.
+func RequestCalloutPluginAuthMethodValues() []RequestCalloutPluginAuthMethod {
+	return []RequestCalloutPluginAuthMethod{
+		RequestCalloutPluginAuthMethodClientSecretBasic,
+		RequestCalloutPluginAuthMethodClientSecretJwt,
+		RequestCalloutPluginAuthMethodClientSecretPost,
+	}
 }
 
 // IsExact returns true if the value matches a known enum value, false otherwise.
@@ -204,6 +223,14 @@ func (e RequestCalloutPluginClientSecretJwtAlg) ToPointer() *RequestCalloutPlugi
 	return &e
 }
 
+// RequestCalloutPluginClientSecretJwtAlgValues returns every known RequestCalloutPluginClientSecretJwtAlg value in schema order.
+func RequestCalloutPluginClientSecretJwtAlgValues() []RequestCalloutPluginClientSecretJwtAlg {
+	return []RequestCalloutPluginClientSecretJwtAlg{
+		RequestCalloutPluginClientSecretJwtAlgHs256,
+		RequestCalloutPluginClientSecretJwtAlgHs512,
+	}
+}
+
 // IsExact returns true if the value matches a known enum value, false otherwise.
 func (e *RequestCalloutPluginClientSecretJwtAlg) IsExact() bool {
 	if e != nil {
@@ -225,6 +252,14 @@ const (
 
 func (e RequestCalloutPluginGrantType) ToPointer() *RequestCalloutPluginGrantType {
 	return &e
+}
+
+// RequestCalloutPluginGrantTypeValues returns every known RequestCalloutPluginGrantType value in schema order.
+func RequestCalloutPluginGrantTypeValues() []RequestCalloutPluginGrantType {
+	return []RequestCalloutPluginGrantType{
+		RequestCalloutPluginGrantTypeClientCredentials,
+		RequestCalloutPluginGrantTypePassword,
+	}
 }
 
 // IsExact returns true if the value matches a known enum value, false otherwise.
@@ -597,6 +632,15 @@ func (e RequestCalloutPluginSentinelRole) ToPointer() *RequestCalloutPluginSenti
 	return &e
 }
 
+// RequestCalloutPluginSentinelRoleValues returns every known RequestCalloutPluginSentinelRole value in schema order.
+func RequestCalloutPluginSentinelRoleValues() []RequestCalloutPluginSentinelRole {
+	return []RequestCalloutPluginSentinelRole{
+		RequestCalloutPluginSentinelRoleAny,
+		RequestCalloutPluginSentinelRoleMaster,
+		RequestCalloutPluginSentinelRoleSlave,
+	}
+}
+
 // IsExact returns true if the value matches a known enum value, false otherwise.
 func (e *RequestCalloutPluginSentinelRole) IsExact() bool {
 	if e != nil {
@@ -846,6 +890,15 @@ func (e RequestCalloutPluginStrategy) ToPointer() *RequestCalloutPluginStrategy 
 	return &e
 }
 
+// RequestCalloutPluginStrategyValues returns every known RequestCalloutPluginStrategy value in schema order.
+func RequestCalloutPluginStrategyValues() []RequestCalloutPluginStrategy {
+	return []RequestCalloutPluginStrategy{
+		RequestCalloutPluginStrategyMemory,
+		RequestCalloutPluginStrategyOff,
+		RequestCalloutPluginStrategyRedis,
+	}
+}
+
 // IsExact returns true if the value matches a known enum value, false otherwise.
 func (e *RequestCalloutPluginStrategy) IsExact() bool {
 	if e != nil {
@@ -982,6 +1035,15 @@ const (
 
 func (e OnError) ToPointer() *OnError {
 	return &e
+}
+
+// OnErrorValues returns every known OnError value in schema order.
+func OnErrorValues() []OnError {
+	return []OnError{
+		OnErrorContinue,
+		OnErrorFail,
+		OnErrorRetry,
+	}
 }
 
 // IsExact returns true if the value matches a known enum value, false otherwise.
@@ -1764,6 +1826,16 @@ const (
 
 func (e RequestCalloutPluginProtocols) ToPointer() *RequestCalloutPluginProtocols {
 	return &e
+}
+
+// RequestCalloutPluginProtocolsValues returns every known RequestCalloutPluginProtocols value in schema order.
+func RequestCalloutPluginProtocolsValues() []RequestCalloutPluginProtocols {
+	return []RequestCalloutPluginProtocols{
+		RequestCalloutPluginProtocolsGrpc,
+		RequestCalloutPluginProtocolsGrpcs,
+		RequestCalloutPluginProtocolsHTTP,
+		RequestCalloutPluginProtocolsHTTPS,
+	}
 }
 
 // IsExact returns true if the value matches a known enum value, false otherwise.

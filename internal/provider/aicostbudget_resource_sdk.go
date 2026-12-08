@@ -24,6 +24,46 @@ func (r *AICostBudgetResourceModel) RefreshFromSharedAICostBudget(ctx context.Co
 			r.CreatedAt = r.Exempt.CreatedAt
 			r.Exempt.CreatedBy = types.StringPointerValue(resp.AICostExemptBudget.CreatedBy)
 			r.CreatedBy = r.Exempt.CreatedBy
+			r.Exempt.Enforcement = &tfTypes.AICostBudgetEnforcement{}
+			if resp.AICostExemptBudget.Enforcement.OutrankedBy != nil {
+				r.Exempt.Enforcement.OutrankedBy = &tfTypes.OutrankedBy{}
+				if resp.AICostExemptBudget.Enforcement.OutrankedBy.Str != nil {
+					r.Exempt.Enforcement.OutrankedBy.Str = types.StringPointerValue(resp.AICostExemptBudget.Enforcement.OutrankedBy.Str)
+				}
+				if resp.AICostExemptBudget.Enforcement.OutrankedBy.AICostBudgetReference != nil {
+					r.Exempt.Enforcement.OutrankedBy.AICostBudgetReference = &tfTypes.AICostBudgetReference{}
+					r.Exempt.Enforcement.OutrankedBy.AICostBudgetReference.ID = types.StringValue(resp.AICostExemptBudget.Enforcement.OutrankedBy.AICostBudgetReference.ID)
+				}
+			}
+			if resp.AICostExemptBudget.Enforcement.Reason != nil {
+				r.Exempt.Enforcement.Reason = types.StringValue(string(*resp.AICostExemptBudget.Enforcement.Reason))
+			} else {
+				r.Exempt.Enforcement.Reason = types.StringNull()
+			}
+			r.Exempt.Enforcement.State = types.StringValue(string(resp.AICostExemptBudget.Enforcement.State))
+			if resp.AICostExemptBudget.Enforcement.UnreadFields != nil {
+				r.Exempt.Enforcement.UnreadFields = []tfTypes.UnreadFields{}
+
+				for _, unreadFieldsItem := range resp.AICostExemptBudget.Enforcement.UnreadFields {
+					var unreadFields tfTypes.UnreadFields
+
+					if unreadFieldsItem.Str != nil {
+						unreadFields.Str = types.StringPointerValue(unreadFieldsItem.Str)
+					}
+					if unreadFieldsItem.AICostBudgetScopeField != nil {
+						if unreadFieldsItem.AICostBudgetScopeField != nil {
+							unreadFields.AICostBudgetScopeField = types.StringValue(string(*unreadFieldsItem.AICostBudgetScopeField))
+						} else {
+							unreadFields.AICostBudgetScopeField = types.StringNull()
+						}
+					}
+
+					r.Exempt.Enforcement.UnreadFields = append(r.Exempt.Enforcement.UnreadFields, unreadFields)
+				}
+			} else {
+				r.Exempt.Enforcement.UnreadFields = nil
+			}
+			r.Exempt.Enforcement.WithheldCount = types.Int64PointerValue(resp.AICostExemptBudget.Enforcement.WithheldCount)
 			r.Exempt.ID = types.StringValue(resp.AICostExemptBudget.ID)
 			r.ID = r.Exempt.ID
 			if len(resp.AICostExemptBudget.Labels) > 0 {
@@ -61,6 +101,50 @@ func (r *AICostBudgetResourceModel) RefreshFromSharedAICostBudget(ctx context.Co
 			r.Limit.CreatedBy = types.StringPointerValue(resp.AICostLimitBudget.CreatedBy)
 			r.CreatedBy = r.Limit.CreatedBy
 			r.Limit.Currency = types.StringValue(string(resp.AICostLimitBudget.Currency))
+			if resp.AICostLimitBudget.Enforcement == nil {
+				r.Limit.Enforcement = nil
+			} else {
+				r.Limit.Enforcement = &tfTypes.AICostBudgetEnforcement{}
+				if resp.AICostLimitBudget.Enforcement.OutrankedBy != nil {
+					r.Limit.Enforcement.OutrankedBy = &tfTypes.OutrankedBy{}
+					if resp.AICostLimitBudget.Enforcement.OutrankedBy.Str != nil {
+						r.Limit.Enforcement.OutrankedBy.Str = types.StringPointerValue(resp.AICostLimitBudget.Enforcement.OutrankedBy.Str)
+					}
+					if resp.AICostLimitBudget.Enforcement.OutrankedBy.AICostBudgetReference != nil {
+						r.Limit.Enforcement.OutrankedBy.AICostBudgetReference = &tfTypes.AICostBudgetReference{}
+						r.Limit.Enforcement.OutrankedBy.AICostBudgetReference.ID = types.StringValue(resp.AICostLimitBudget.Enforcement.OutrankedBy.AICostBudgetReference.ID)
+					}
+				}
+				if resp.AICostLimitBudget.Enforcement.Reason != nil {
+					r.Limit.Enforcement.Reason = types.StringValue(string(*resp.AICostLimitBudget.Enforcement.Reason))
+				} else {
+					r.Limit.Enforcement.Reason = types.StringNull()
+				}
+				r.Limit.Enforcement.State = types.StringValue(string(resp.AICostLimitBudget.Enforcement.State))
+				if resp.AICostLimitBudget.Enforcement.UnreadFields != nil {
+					r.Limit.Enforcement.UnreadFields = []tfTypes.UnreadFields{}
+
+					for _, unreadFieldsItem1 := range resp.AICostLimitBudget.Enforcement.UnreadFields {
+						var unreadFields1 tfTypes.UnreadFields
+
+						if unreadFieldsItem1.Str != nil {
+							unreadFields1.Str = types.StringPointerValue(unreadFieldsItem1.Str)
+						}
+						if unreadFieldsItem1.AICostBudgetScopeField != nil {
+							if unreadFieldsItem1.AICostBudgetScopeField != nil {
+								unreadFields1.AICostBudgetScopeField = types.StringValue(string(*unreadFieldsItem1.AICostBudgetScopeField))
+							} else {
+								unreadFields1.AICostBudgetScopeField = types.StringNull()
+							}
+						}
+
+						r.Limit.Enforcement.UnreadFields = append(r.Limit.Enforcement.UnreadFields, unreadFields1)
+					}
+				} else {
+					r.Limit.Enforcement.UnreadFields = nil
+				}
+				r.Limit.Enforcement.WithheldCount = types.Int64PointerValue(resp.AICostLimitBudget.Enforcement.WithheldCount)
+			}
 			r.Limit.ID = types.StringValue(resp.AICostLimitBudget.ID)
 			r.ID = r.Limit.ID
 			if len(resp.AICostLimitBudget.Labels) > 0 {

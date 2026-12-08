@@ -163,6 +163,15 @@ func (e AiAzureContentSafetyPluginGuardingMode) ToPointer() *AiAzureContentSafet
 	return &e
 }
 
+// AiAzureContentSafetyPluginGuardingModeValues returns every known AiAzureContentSafetyPluginGuardingMode value in schema order.
+func AiAzureContentSafetyPluginGuardingModeValues() []AiAzureContentSafetyPluginGuardingMode {
+	return []AiAzureContentSafetyPluginGuardingMode{
+		AiAzureContentSafetyPluginGuardingModeBoth,
+		AiAzureContentSafetyPluginGuardingModeInput,
+		AiAzureContentSafetyPluginGuardingModeOutput,
+	}
+}
+
 // IsExact returns true if the value matches a known enum value, false otherwise.
 func (e *AiAzureContentSafetyPluginGuardingMode) IsExact() bool {
 	if e != nil {
@@ -184,6 +193,14 @@ const (
 
 func (e OutputType) ToPointer() *OutputType {
 	return &e
+}
+
+// OutputTypeValues returns every known OutputType value in schema order.
+func OutputTypeValues() []OutputType {
+	return []OutputType{
+		OutputTypeEightSeverityLevels,
+		OutputTypeFourSeverityLevels,
+	}
 }
 
 // IsExact returns true if the value matches a known enum value, false otherwise.
@@ -208,6 +225,15 @@ const (
 
 func (e AiAzureContentSafetyPluginTextSource) ToPointer() *AiAzureContentSafetyPluginTextSource {
 	return &e
+}
+
+// AiAzureContentSafetyPluginTextSourceValues returns every known AiAzureContentSafetyPluginTextSource value in schema order.
+func AiAzureContentSafetyPluginTextSourceValues() []AiAzureContentSafetyPluginTextSource {
+	return []AiAzureContentSafetyPluginTextSource{
+		AiAzureContentSafetyPluginTextSourceConcatenateAllContent,
+		AiAzureContentSafetyPluginTextSourceConcatenateUserContent,
+		AiAzureContentSafetyPluginTextSourceLastMessage,
+	}
 }
 
 // IsExact returns true if the value matches a known enum value, false otherwise.
@@ -408,6 +434,16 @@ const (
 
 func (e AiAzureContentSafetyPluginProtocols) ToPointer() *AiAzureContentSafetyPluginProtocols {
 	return &e
+}
+
+// AiAzureContentSafetyPluginProtocolsValues returns every known AiAzureContentSafetyPluginProtocols value in schema order.
+func AiAzureContentSafetyPluginProtocolsValues() []AiAzureContentSafetyPluginProtocols {
+	return []AiAzureContentSafetyPluginProtocols{
+		AiAzureContentSafetyPluginProtocolsGrpc,
+		AiAzureContentSafetyPluginProtocolsGrpcs,
+		AiAzureContentSafetyPluginProtocolsHTTP,
+		AiAzureContentSafetyPluginProtocolsHTTPS,
+	}
 }
 
 // IsExact returns true if the value matches a known enum value, false otherwise.

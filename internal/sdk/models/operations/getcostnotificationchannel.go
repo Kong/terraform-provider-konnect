@@ -101,6 +101,13 @@ func (g *GetCostNotificationChannelResponse) GetAICostNotificationChannelSlack()
 	return nil
 }
 
+func (g *GetCostNotificationChannelResponse) GetAICostNotificationChannelKonnectWebhook() *shared.AICostKonnectWebhookNotificationChannel {
+	if v := g.GetAICostNotificationChannel(); v != nil {
+		return v.AICostKonnectWebhookNotificationChannel
+	}
+	return nil
+}
+
 func (g *GetCostNotificationChannelResponse) GetUnauthorizedError() *shared.UnauthorizedError {
 	if g == nil {
 		return nil

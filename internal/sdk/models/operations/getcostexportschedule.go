@@ -47,6 +47,15 @@ func (e GetCostExportScheduleCadence) ToPointer() *GetCostExportScheduleCadence 
 	return &e
 }
 
+// GetCostExportScheduleCadenceValues returns every known GetCostExportScheduleCadence value in schema order.
+func GetCostExportScheduleCadenceValues() []GetCostExportScheduleCadence {
+	return []GetCostExportScheduleCadence{
+		GetCostExportScheduleCadenceDaily,
+		GetCostExportScheduleCadenceWeekly,
+		GetCostExportScheduleCadenceMonthly,
+	}
+}
+
 // IsExact returns true if the value matches a known enum value, false otherwise.
 func (e *GetCostExportScheduleCadence) IsExact() bool {
 	if e != nil {
@@ -68,6 +77,14 @@ const (
 
 func (e GetCostExportScheduleStatus) ToPointer() *GetCostExportScheduleStatus {
 	return &e
+}
+
+// GetCostExportScheduleStatusValues returns every known GetCostExportScheduleStatus value in schema order.
+func GetCostExportScheduleStatusValues() []GetCostExportScheduleStatus {
+	return []GetCostExportScheduleStatus{
+		GetCostExportScheduleStatusActive,
+		GetCostExportScheduleStatusPaused,
+	}
 }
 
 // IsExact returns true if the value matches a known enum value, false otherwise.
@@ -93,6 +110,14 @@ func (e GetCostExportScheduleDataset) ToPointer() *GetCostExportScheduleDataset 
 	return &e
 }
 
+// GetCostExportScheduleDatasetValues returns every known GetCostExportScheduleDataset value in schema order.
+func GetCostExportScheduleDatasetValues() []GetCostExportScheduleDataset {
+	return []GetCostExportScheduleDataset{
+		GetCostExportScheduleDatasetUsageEvents,
+		GetCostExportScheduleDatasetFocus,
+	}
+}
+
 // IsExact returns true if the value matches a known enum value, false otherwise.
 func (e *GetCostExportScheduleDataset) IsExact() bool {
 	if e != nil {
@@ -114,6 +139,14 @@ const (
 
 func (e GetCostExportScheduleSchemaVersion) ToPointer() *GetCostExportScheduleSchemaVersion {
 	return &e
+}
+
+// GetCostExportScheduleSchemaVersionValues returns every known GetCostExportScheduleSchemaVersion value in schema order.
+func GetCostExportScheduleSchemaVersionValues() []GetCostExportScheduleSchemaVersion {
+	return []GetCostExportScheduleSchemaVersion{
+		GetCostExportScheduleSchemaVersionOne,
+		GetCostExportScheduleSchemaVersionTwo,
+	}
 }
 
 // IsExact returns true if the value matches a known enum value, false otherwise.
@@ -139,6 +172,14 @@ func (e GetCostExportScheduleVersion) ToPointer() *GetCostExportScheduleVersion 
 	return &e
 }
 
+// GetCostExportScheduleVersionValues returns every known GetCostExportScheduleVersion value in schema order.
+func GetCostExportScheduleVersionValues() []GetCostExportScheduleVersion {
+	return []GetCostExportScheduleVersion{
+		GetCostExportScheduleVersionOneDot3,
+		GetCostExportScheduleVersionOneDot4,
+	}
+}
+
 // IsExact returns true if the value matches a known enum value, false otherwise.
 func (e *GetCostExportScheduleVersion) IsExact() bool {
 	if e != nil {
@@ -160,6 +201,14 @@ const (
 
 func (e GetCostExportScheduleChargePeriod) ToPointer() *GetCostExportScheduleChargePeriod {
 	return &e
+}
+
+// GetCostExportScheduleChargePeriodValues returns every known GetCostExportScheduleChargePeriod value in schema order.
+func GetCostExportScheduleChargePeriodValues() []GetCostExportScheduleChargePeriod {
+	return []GetCostExportScheduleChargePeriod{
+		GetCostExportScheduleChargePeriodDay,
+		GetCostExportScheduleChargePeriodHour,
+	}
 }
 
 // IsExact returns true if the value matches a known enum value, false otherwise.
@@ -231,6 +280,14 @@ func (e GetCostExportScheduleFormat) ToPointer() *GetCostExportScheduleFormat {
 	return &e
 }
 
+// GetCostExportScheduleFormatValues returns every known GetCostExportScheduleFormat value in schema order.
+func GetCostExportScheduleFormatValues() []GetCostExportScheduleFormat {
+	return []GetCostExportScheduleFormat{
+		GetCostExportScheduleFormatParquet,
+		GetCostExportScheduleFormatCsv,
+	}
+}
+
 // IsExact returns true if the value matches a known enum value, false otherwise.
 func (e *GetCostExportScheduleFormat) IsExact() bool {
 	if e != nil {
@@ -253,6 +310,15 @@ const (
 
 func (e GetCostExportScheduleCompression) ToPointer() *GetCostExportScheduleCompression {
 	return &e
+}
+
+// GetCostExportScheduleCompressionValues returns every known GetCostExportScheduleCompression value in schema order.
+func GetCostExportScheduleCompressionValues() []GetCostExportScheduleCompression {
+	return []GetCostExportScheduleCompression{
+		GetCostExportScheduleCompressionNone,
+		GetCostExportScheduleCompressionGzip,
+		GetCostExportScheduleCompressionZstd,
+	}
 }
 
 // IsExact returns true if the value matches a known enum value, false otherwise.

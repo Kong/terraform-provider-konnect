@@ -17,6 +17,7 @@ resource "konnect_application_auth_strategy" "my_applicationauthstrategy" {
   key_auth = {
     configs = {
       key_auth = {
+        allow_key_import = false
         key_names = [
           "..."
         ]
@@ -98,6 +99,7 @@ Not Null (see [below for nested schema](#nestedatt--key_auth--configs--key_auth)
 
 Optional:
 
+- `allow_key_import` (Boolean) Whether admin-imported API keys are accepted for applications using this strategy (the admin key-import endpoint returns 403 while this is false). Defaults to false. Default: false
 - `key_names` (List of String) The names of the headers containing the API key. You can specify multiple header names.
 - `ttl` (Attributes) Default maximum Time-To-Live for keys created under this strategy. (see [below for nested schema](#nestedatt--key_auth--configs--key_auth--ttl))
 

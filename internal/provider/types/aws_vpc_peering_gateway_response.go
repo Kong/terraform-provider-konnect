@@ -12,6 +12,7 @@ type AwsVpcPeeringGatewayResponse struct {
 	DNSConfig                      []TransitGatewayDNSConfig                        `tfsdk:"dns_config"`
 	EntityVersion                  types.Int64                                      `tfsdk:"entity_version"`
 	ID                             types.String                                     `tfsdk:"id"`
+	ManagedBy                      map[string]types.String                          `tfsdk:"managed_by"`
 	Name                           types.String                                     `tfsdk:"name"`
 	State                          types.String                                     `tfsdk:"state"`
 	StateMetadata                  *CustomDomainStateMetadata                       `tfsdk:"state_metadata"`

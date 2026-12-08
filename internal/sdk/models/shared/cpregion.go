@@ -15,6 +15,15 @@ func (e CpRegion) ToPointer() *CpRegion {
 	return &e
 }
 
+// CpRegionValues returns every known CpRegion value in schema order.
+func CpRegionValues() []CpRegion {
+	return []CpRegion{
+		CpRegionUs,
+		CpRegionEu,
+		CpRegionAu,
+	}
+}
+
 // IsExact returns true if the value matches a known enum value, false otherwise.
 func (e *CpRegion) IsExact() bool {
 	if e != nil {
