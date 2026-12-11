@@ -3,8 +3,6 @@
 package shared
 
 import (
-	"encoding/json"
-	"fmt"
 	"github.com/kong/terraform-provider-konnect/v3/internal/sdk/internal/utils"
 )
 
@@ -14,7 +12,8 @@ import (
 type CreateGroupBodyType string
 
 const (
-	CreateGroupBodyTypeGroup CreateGroupBodyType = "group"
+	CreateGroupBodyTypeGroup   CreateGroupBodyType = "group"
+	CreateGroupBodyTypeProject CreateGroupBodyType = "project"
 )
 
 func (e CreateGroupBodyType) ToPointer() *CreateGroupBodyType {
@@ -25,20 +24,19 @@ func (e CreateGroupBodyType) ToPointer() *CreateGroupBodyType {
 func CreateGroupBodyTypeValues() []CreateGroupBodyType {
 	return []CreateGroupBodyType{
 		CreateGroupBodyTypeGroup,
+		CreateGroupBodyTypeProject,
 	}
 }
-func (e *CreateGroupBodyType) UnmarshalJSON(data []byte) error {
-	var v string
-	if err := json.Unmarshal(data, &v); err != nil {
-		return err
+
+// IsExact returns true if the value matches a known enum value, false otherwise.
+func (e *CreateGroupBodyType) IsExact() bool {
+	if e != nil {
+		switch *e {
+		case "group", "project":
+			return true
+		}
 	}
-	switch v {
-	case "group":
-		*e = CreateGroupBodyType(v)
-		return nil
-	default:
-		return fmt.Errorf("invalid value for CreateGroupBodyType: %v", v)
-	}
+	return false
 }
 
 // CreateGroupBodyKind - Kind of the group. When both `kind` and the deprecated `type` are omitted, the group is a `group`.
@@ -47,8 +45,9 @@ func (e *CreateGroupBodyType) UnmarshalJSON(data []byte) error {
 type CreateGroupBodyKind string
 
 const (
-	CreateGroupBodyKindGroup CreateGroupBodyKind = "group"
-	CreateGroupBodyKindTeam  CreateGroupBodyKind = "team"
+	CreateGroupBodyKindGroup   CreateGroupBodyKind = "group"
+	CreateGroupBodyKindTeam    CreateGroupBodyKind = "team"
+	CreateGroupBodyKindProject CreateGroupBodyKind = "project"
 )
 
 func (e CreateGroupBodyKind) ToPointer() *CreateGroupBodyKind {
@@ -60,6 +59,7 @@ func CreateGroupBodyKindValues() []CreateGroupBodyKind {
 	return []CreateGroupBodyKind{
 		CreateGroupBodyKindGroup,
 		CreateGroupBodyKindTeam,
+		CreateGroupBodyKindProject,
 	}
 }
 
@@ -67,7 +67,7 @@ func CreateGroupBodyKindValues() []CreateGroupBodyKind {
 func (e *CreateGroupBodyKind) IsExact() bool {
 	if e != nil {
 		switch *e {
-		case "group", "team":
+		case "group", "team", "project":
 			return true
 		}
 	}

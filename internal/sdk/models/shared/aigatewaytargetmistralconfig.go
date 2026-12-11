@@ -84,7 +84,7 @@ type AIGatewayTargetMistralConfig struct {
 	//lint:ignore U1000 accessed via reflection for JSON marshaling
 	type_ string `const:"mistral" json:"type"`
 	// The request format to use when communicating with the Mistral model.
-	Format AIGatewayTargetMistralConfigFormat `json:"format"`
+	Format *AIGatewayTargetMistralConfigFormat `default:"openai" json:"format"`
 }
 
 func (a AIGatewayTargetMistralConfig) MarshalJSON() ([]byte, error) {
@@ -92,7 +92,7 @@ func (a AIGatewayTargetMistralConfig) MarshalJSON() ([]byte, error) {
 }
 
 func (a *AIGatewayTargetMistralConfig) UnmarshalJSON(data []byte) error {
-	if err := utils.UnmarshalJSON(data, &a, "", false, []string{"type", "format"}); err != nil {
+	if err := utils.UnmarshalJSON(data, &a, "", false, []string{"type"}); err != nil {
 		return err
 	}
 	return nil
@@ -221,9 +221,9 @@ func (a *AIGatewayTargetMistralConfig) GetType() string {
 	return "mistral"
 }
 
-func (a *AIGatewayTargetMistralConfig) GetFormat() AIGatewayTargetMistralConfigFormat {
+func (a *AIGatewayTargetMistralConfig) GetFormat() *AIGatewayTargetMistralConfigFormat {
 	if a == nil {
-		return AIGatewayTargetMistralConfigFormat("")
+		return nil
 	}
 	return a.Format
 }

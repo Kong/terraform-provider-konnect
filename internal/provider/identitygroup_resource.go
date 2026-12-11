@@ -96,7 +96,7 @@ func (r *IdentityGroupResource) Schema(ctx context.Context, req resource.SchemaR
 				MarkdownDescription: `Kind of the group. When both ` + "`" + `kind` + "`" + ` and the deprecated ` + "`" + `type` + "`" + ` are omitted, the group is a ` + "`" + `group` + "`" + `.` + "\n" +
 					`Immutable after creation. ` + "`" + `team` + "`" + ` is not accepted: teams come from the organization import.` + "\n" +
 					`` + "`" + `kind` + "`" + ` and the deprecated ` + "`" + `type` + "`" + ` may both be supplied only if they are identical; otherwise the request is rejected with a 400.` + "\n" +
-					`possible known values include one of ["group", "team"]`,
+					`possible known values include one of ["group", "team", "project"]`,
 			},
 			"labels": schema.MapAttribute{
 				Computed:    true,
@@ -171,10 +171,7 @@ func (r *IdentityGroupResource) Schema(ctx context.Context, req resource.SchemaR
 					speakeasy_stringplanmodifier.SuppressDiff(speakeasy_stringplanmodifier.ExplicitSuppress),
 				},
 				DeprecationMessage: `This will be removed in a future release, please migrate away from it as soon as possible`,
-				Description:        `Deprecated: use ` + "`" + `kind` + "`" + `. Type of the group. Immutable after creation. must be "group"; Requires replacement if changed.`,
-				Validators: []validator.String{
-					stringvalidator.OneOf("group"),
-				},
+				Description:        `Deprecated: use ` + "`" + `kind` + "`" + `. Type of the group. Immutable after creation. possible known values include one of ["group", "project"]; Requires replacement if changed.`,
 			},
 			"updated_at": schema.StringAttribute{
 				Computed: true,

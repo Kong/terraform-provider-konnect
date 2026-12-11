@@ -41,6 +41,10 @@ func (e *AIGatewayModelModelConfigResponseStreaming) IsExact() bool {
 type Model struct {
 	// Display the model name selected in the X-Kong-LLM-Model response header
 	NameHeader *bool `default:"true" json:"name_header"`
+	// Whether the model is included when listing the models available through the gateway. Set to `false` to hide the model from the list while still serving requests for it.
+	//
+	// **Requires a minimum runtime version of `2.4`**.
+	Listed *bool `json:"listed,omitempty"`
 }
 
 func (m Model) MarshalJSON() ([]byte, error) {
@@ -59,6 +63,13 @@ func (m *Model) GetNameHeader() *bool {
 		return nil
 	}
 	return m.NameHeader
+}
+
+func (m *Model) GetListed() *bool {
+	if m == nil {
+		return nil
+	}
+	return m.Listed
 }
 
 // AIGatewayModelModelConfigOutput - Routing, logging, and load balancing configuration for the model.
@@ -138,6 +149,13 @@ func (a *AIGatewayModelModelConfigOutput) GetBalancer() *AIGatewayModelBalancerC
 func (a *AIGatewayModelModelConfigOutput) GetBalancerConsistentHashing() *AIGatewayModelBalancerConsistentHashingConfig {
 	if v := a.GetBalancer(); v != nil {
 		return v.AIGatewayModelBalancerConsistentHashingConfig
+	}
+	return nil
+}
+
+func (a *AIGatewayModelModelConfigOutput) GetBalancerIntelligent() *AIGatewayModelBalancerIntelligentConfigOutput {
+	if v := a.GetBalancer(); v != nil {
+		return v.AIGatewayModelBalancerIntelligentConfigOutput
 	}
 	return nil
 }
@@ -268,6 +286,13 @@ func (a *AIGatewayModelModelConfig) GetBalancer() *AIGatewayModelBalancerConfig 
 func (a *AIGatewayModelModelConfig) GetBalancerConsistentHashing() *AIGatewayModelBalancerConsistentHashingConfig {
 	if v := a.GetBalancer(); v != nil {
 		return v.AIGatewayModelBalancerConsistentHashingConfig
+	}
+	return nil
+}
+
+func (a *AIGatewayModelModelConfig) GetBalancerIntelligent() *AIGatewayModelBalancerIntelligentConfig {
+	if v := a.GetBalancer(); v != nil {
+		return v.AIGatewayModelBalancerIntelligentConfig
 	}
 	return nil
 }

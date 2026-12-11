@@ -7,5 +7,6 @@ import (
 )
 
 type Model struct {
+	Listed     types.Bool `tfsdk:"listed"`
 	NameHeader types.Bool `tfsdk:"name_header"`
 }

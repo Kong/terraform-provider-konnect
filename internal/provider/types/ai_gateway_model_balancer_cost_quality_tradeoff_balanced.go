@@ -2,5 +2,5 @@
 
 package types
 
-type AIGatewaySessionAffinityStorageLocal struct {
+type AIGatewayModelBalancerCostQualityTradeoffBalanced struct {
 }

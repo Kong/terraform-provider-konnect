@@ -13,8 +13,9 @@ import (
 type ReplaceGroupBodyType string
 
 const (
-	ReplaceGroupBodyTypeGroup ReplaceGroupBodyType = "group"
-	ReplaceGroupBodyTypeTeam  ReplaceGroupBodyType = "team"
+	ReplaceGroupBodyTypeGroup   ReplaceGroupBodyType = "group"
+	ReplaceGroupBodyTypeTeam    ReplaceGroupBodyType = "team"
+	ReplaceGroupBodyTypeProject ReplaceGroupBodyType = "project"
 )
 
 func (e ReplaceGroupBodyType) ToPointer() *ReplaceGroupBodyType {
@@ -26,6 +27,7 @@ func ReplaceGroupBodyTypeValues() []ReplaceGroupBodyType {
 	return []ReplaceGroupBodyType{
 		ReplaceGroupBodyTypeGroup,
 		ReplaceGroupBodyTypeTeam,
+		ReplaceGroupBodyTypeProject,
 	}
 }
 
@@ -33,7 +35,7 @@ func ReplaceGroupBodyTypeValues() []ReplaceGroupBodyType {
 func (e *ReplaceGroupBodyType) IsExact() bool {
 	if e != nil {
 		switch *e {
-		case "group", "team":
+		case "group", "team", "project":
 			return true
 		}
 	}
@@ -46,8 +48,9 @@ func (e *ReplaceGroupBodyType) IsExact() bool {
 type ReplaceGroupBodyKind string
 
 const (
-	ReplaceGroupBodyKindGroup ReplaceGroupBodyKind = "group"
-	ReplaceGroupBodyKindTeam  ReplaceGroupBodyKind = "team"
+	ReplaceGroupBodyKindGroup   ReplaceGroupBodyKind = "group"
+	ReplaceGroupBodyKindTeam    ReplaceGroupBodyKind = "team"
+	ReplaceGroupBodyKindProject ReplaceGroupBodyKind = "project"
 )
 
 func (e ReplaceGroupBodyKind) ToPointer() *ReplaceGroupBodyKind {
@@ -59,6 +62,7 @@ func ReplaceGroupBodyKindValues() []ReplaceGroupBodyKind {
 	return []ReplaceGroupBodyKind{
 		ReplaceGroupBodyKindGroup,
 		ReplaceGroupBodyKindTeam,
+		ReplaceGroupBodyKindProject,
 	}
 }
 
@@ -66,7 +70,7 @@ func ReplaceGroupBodyKindValues() []ReplaceGroupBodyKind {
 func (e *ReplaceGroupBodyKind) IsExact() bool {
 	if e != nil {
 		switch *e {
-		case "group", "team":
+		case "group", "team", "project":
 			return true
 		}
 	}

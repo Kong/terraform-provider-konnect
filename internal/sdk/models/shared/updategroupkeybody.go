@@ -7,6 +7,70 @@ import (
 	"time"
 )
 
+// UpdateGroupKeyBodyEntityType - Optional. If present, `id` must refer to an entity of this type. Owners are always principals, so `group` is rejected with a 400.
+type UpdateGroupKeyBodyEntityType string
+
+const (
+	UpdateGroupKeyBodyEntityTypePrincipal UpdateGroupKeyBodyEntityType = "principal"
+	UpdateGroupKeyBodyEntityTypeGroup     UpdateGroupKeyBodyEntityType = "group"
+)
+
+func (e UpdateGroupKeyBodyEntityType) ToPointer() *UpdateGroupKeyBodyEntityType {
+	return &e
+}
+
+// UpdateGroupKeyBodyEntityTypeValues returns every known UpdateGroupKeyBodyEntityType value in schema order.
+func UpdateGroupKeyBodyEntityTypeValues() []UpdateGroupKeyBodyEntityType {
+	return []UpdateGroupKeyBodyEntityType{
+		UpdateGroupKeyBodyEntityTypePrincipal,
+		UpdateGroupKeyBodyEntityTypeGroup,
+	}
+}
+
+// IsExact returns true if the value matches a known enum value, false otherwise.
+func (e *UpdateGroupKeyBodyEntityType) IsExact() bool {
+	if e != nil {
+		switch *e {
+		case "principal", "group":
+			return true
+		}
+	}
+	return false
+}
+
+// Owner - Immutable. Omit it or send the current owner, which is `null` for a key without one; any other value is rejected with `invalid_parameters` (400).
+type Owner struct {
+	// Contains a unique identifier used for this resource.
+	ID string `json:"id"`
+	// Optional. If present, `id` must refer to an entity of this type. Owners are always principals, so `group` is rejected with a 400.
+	EntityType *UpdateGroupKeyBodyEntityType `json:"entity_type,omitempty"`
+}
+
+func (o Owner) MarshalJSON() ([]byte, error) {
+	return utils.MarshalJSON(o, "", false)
+}
+
+func (o *Owner) UnmarshalJSON(data []byte) error {
+	if err := utils.UnmarshalJSON(data, &o, "", false, []string{"id"}); err != nil {
+		return err
+	}
+	return nil
+}
+
+func (o *Owner) GetID() string {
+	if o == nil {
+		return ""
+	}
+	return o.ID
+}
+
+func (o *Owner) GetEntityType() *UpdateGroupKeyBodyEntityType {
+	if o == nil {
+		return nil
+	}
+	return o.EntityType
+}
+
 // UpdateGroupKeyBody - Request body for updating a group API key. When updating `metadata`, a present map replaces the stored map, and an absent or explicit `null` field keeps the stored map.
 type UpdateGroupKeyBody struct {
 	// Human-readable name of the API key. `null` if the key has no name.
@@ -14,6 +78,8 @@ type UpdateGroupKeyBody struct {
 	Name *string `default:"null" json:"name"`
 	// An ISO-8601 timestamp representation of entity expiration date.
 	ExpiresAt *time.Time `default:"null" json:"expires_at"`
+	// A map of metadata key-value pairs associated with this entity. This metadata is passed to the data plane to enrich the execution context. During authentication, metadata is inherited and overridden in a hierarchical manner: Directory metadata is inherited by Principals, which is then inherited and overridden by Credentials.
+	Metadata any `json:"metadata,omitempty"`
 	// Stores information about what manages this entity, such as the tool or system responsible for its lifecycle (for example, `terraform`).
 	//
 	// Set a key's value to `null` to remove it.
@@ -23,6 +89,8 @@ type UpdateGroupKeyBody struct {
 	// Keys and values must not contain spaces or control characters.
 	//
 	ManagedBy map[string]*string `json:"managed_by,omitempty"`
+	// Immutable. Omit it or send the current owner, which is `null` for a key without one; any other value is rejected with `invalid_parameters` (400).
+	Owner *Owner `json:"owner"`
 }
 
 func (u UpdateGroupKeyBody) MarshalJSON() ([]byte, error) {
@@ -50,9 +118,23 @@ func (u *UpdateGroupKeyBody) GetExpiresAt() *time.Time {
 	return u.ExpiresAt
 }
 
+func (u *UpdateGroupKeyBody) GetMetadata() any {
+	if u == nil {
+		return nil
+	}
+	return u.Metadata
+}
+
 func (u *UpdateGroupKeyBody) GetManagedBy() map[string]*string {
 	if u == nil {
 		return nil
 	}
 	return u.ManagedBy
+}
+
+func (u *UpdateGroupKeyBody) GetOwner() *Owner {
+	if u == nil {
+		return nil
+	}
+	return u.Owner
 }

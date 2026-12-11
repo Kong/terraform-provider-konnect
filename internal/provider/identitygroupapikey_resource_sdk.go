@@ -4,9 +4,12 @@ package provider
 
 import (
 	"context"
+	"encoding/json"
+	"github.com/hashicorp/terraform-plugin-framework-jsontypes/jsontypes"
 	"github.com/hashicorp/terraform-plugin-framework/diag"
 	"github.com/hashicorp/terraform-plugin-framework/types"
 	"github.com/kong/terraform-provider-konnect/v3/internal/provider/typeconvert"
+	tfTypes "github.com/kong/terraform-provider-konnect/v3/internal/provider/types"
 	"github.com/kong/terraform-provider-konnect/v3/internal/sdk/models/operations"
 	"github.com/kong/terraform-provider-konnect/v3/internal/sdk/models/shared"
 	"time"
@@ -25,7 +28,22 @@ func (r *IdentityGroupAPIKeyResourceModel) RefreshFromSharedKongGroupKey(ctx con
 				r.ManagedBy[key] = types.StringValue(value)
 			}
 		}
+		if resp.Metadata == nil {
+			r.Metadata = jsontypes.NewNormalizedNull()
+		} else {
+			metadataResult, _ := json.Marshal(resp.Metadata)
+			r.Metadata = jsontypes.NewNormalizedValue(string(metadataResult))
+		}
 		r.Name = types.StringPointerValue(resp.Name)
+		if resp.Owner == nil {
+			r.Owner = nil
+		} else {
+			r.Owner = &tfTypes.KongGroupKeyOwnerRequest{}
+			r.Owner.DisplayName = types.StringPointerValue(resp.Owner.DisplayName)
+			r.Owner.EntityType = types.StringValue(string(resp.Owner.EntityType))
+			r.Owner.ID = types.StringValue(resp.Owner.ID)
+			r.Owner.Kind = types.StringValue(string(resp.Owner.Kind))
+		}
 		r.UpdatedAt = types.StringValue(typeconvert.TimeToString(resp.UpdatedAt))
 	}
 
@@ -45,7 +63,22 @@ func (r *IdentityGroupAPIKeyResourceModel) RefreshFromSharedKongGroupKeyWithSecr
 				r.ManagedBy[key] = types.StringValue(value)
 			}
 		}
+		if resp.Metadata == nil {
+			r.Metadata = jsontypes.NewNormalizedNull()
+		} else {
+			metadataResult, _ := json.Marshal(resp.Metadata)
+			r.Metadata = jsontypes.NewNormalizedValue(string(metadataResult))
+		}
 		r.Name = types.StringPointerValue(resp.Name)
+		if resp.Owner == nil {
+			r.Owner = nil
+		} else {
+			r.Owner = &tfTypes.KongGroupKeyOwnerRequest{}
+			r.Owner.DisplayName = types.StringPointerValue(resp.Owner.DisplayName)
+			r.Owner.EntityType = types.StringValue(string(resp.Owner.EntityType))
+			r.Owner.ID = types.StringValue(resp.Owner.ID)
+			r.Owner.Kind = types.StringValue(string(resp.Owner.Kind))
+		}
 		r.Secret = types.StringValue(resp.Secret)
 		r.UpdatedAt = types.StringValue(typeconvert.TimeToString(resp.UpdatedAt))
 	}
@@ -178,12 +211,34 @@ func (r *IdentityGroupAPIKeyResourceModel) ToSharedCreateGroupKeyBody(ctx contex
 
 		managedBy[managedByKey] = managedByInst
 	}
+	var metadata interface{}
+	if !r.Metadata.IsUnknown() && !r.Metadata.IsNull() {
+		_ = json.Unmarshal([]byte(r.Metadata.ValueString()), &metadata)
+	}
+	var owner *shared.KongGroupKeyOwnerRequest
+	if r.Owner != nil {
+		var id string
+		id = r.Owner.ID.ValueString()
+
+		entityType := new(shared.KongGroupKeyOwnerRequestEntityType)
+		if !r.Owner.EntityType.IsUnknown() && !r.Owner.EntityType.IsNull() {
+			*entityType = shared.KongGroupKeyOwnerRequestEntityType(r.Owner.EntityType.ValueString())
+		} else {
+			entityType = nil
+		}
+		owner = &shared.KongGroupKeyOwnerRequest{
+			ID:         id,
+			EntityType: entityType,
+		}
+	}
 	out := shared.CreateGroupKeyBody{
 		Type:      typeVar,
 		Name:      name,
 		Secret:    secret,
 		ExpiresAt: expiresAt,
 		ManagedBy: managedBy,
+		Metadata:  metadata,
+		Owner:     owner,
 	}
 
 	return &out, diags
@@ -204,6 +259,10 @@ func (r *IdentityGroupAPIKeyResourceModel) ToSharedUpdateGroupKeyBody(ctx contex
 	} else {
 		expiresAt = nil
 	}
+	var metadata interface{}
+	if !r.Metadata.IsUnknown() && !r.Metadata.IsNull() {
+		_ = json.Unmarshal([]byte(r.Metadata.ValueString()), &metadata)
+	}
 	managedBy := make(map[string]*string)
 	for managedByKey := range r.ManagedBy {
 		managedByInst := new(string)
@@ -214,10 +273,28 @@ func (r *IdentityGroupAPIKeyResourceModel) ToSharedUpdateGroupKeyBody(ctx contex
 		}
 		managedBy[managedByKey] = managedByInst
 	}
+	var owner *shared.Owner
+	if r.Owner != nil {
+		var id string
+		id = r.Owner.ID.ValueString()
+
+		entityType := new(shared.UpdateGroupKeyBodyEntityType)
+		if !r.Owner.EntityType.IsUnknown() && !r.Owner.EntityType.IsNull() {
+			*entityType = shared.UpdateGroupKeyBodyEntityType(r.Owner.EntityType.ValueString())
+		} else {
+			entityType = nil
+		}
+		owner = &shared.Owner{
+			ID:         id,
+			EntityType: entityType,
+		}
+	}
 	out := shared.UpdateGroupKeyBody{
 		Name:      name,
 		ExpiresAt: expiresAt,
+		Metadata:  metadata,
 		ManagedBy: managedBy,
+		Owner:     owner,
 	}
 
 	return &out, diags

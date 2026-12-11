@@ -18,7 +18,7 @@ type AIGatewayTargetConfig struct {
 	Kimi        *AIGatewayTargetDashscopeConfig   `queryParam:"inline" tfsdk:"kimi"`
 	Llama2      *AIGatewayTargetLlama2Config      `queryParam:"inline" tfsdk:"llama2"`
 	Meta        *AIGatewayTargetBasetenConfig     `queryParam:"inline" tfsdk:"meta"`
-	Mistral     *AIGatewayTargetLlama2Config      `queryParam:"inline" tfsdk:"mistral"`
+	Mistral     *AIGatewayTargetMistralConfig     `queryParam:"inline" tfsdk:"mistral"`
 	Ollama      *AIGatewayTargetBasetenConfig     `queryParam:"inline" tfsdk:"ollama"`
 	Openai      *AIGatewayTargetBasetenConfig     `queryParam:"inline" tfsdk:"openai"`
 	Sagemaker   *AIGatewayTargetSagemakerConfig   `queryParam:"inline" tfsdk:"sagemaker"`

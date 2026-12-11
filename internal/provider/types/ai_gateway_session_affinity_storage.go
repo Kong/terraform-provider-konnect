@@ -3,6 +3,6 @@
 package types
 
 type AIGatewaySessionAffinityStorage struct {
-	Local *AIGatewaySessionAffinityStorageLocal `queryParam:"inline" tfsdk:"local"`
-	Redis *AIGatewayRedisCloudConfiguration     `queryParam:"inline" tfsdk:"redis"`
+	Local *AIGatewayModelBalancerCostQualityTradeoffBalanced `queryParam:"inline" tfsdk:"local"`
+	Redis *AIGatewayRedisCloudConfiguration                  `queryParam:"inline" tfsdk:"redis"`
 }

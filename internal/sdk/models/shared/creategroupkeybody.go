@@ -54,6 +54,10 @@ type CreateGroupKeyBody struct {
 	// Keys and values must not contain spaces or control characters.
 	//
 	ManagedBy map[string]string `json:"managed_by,omitempty"`
+	// A map of metadata key-value pairs associated with this entity. This metadata is passed to the data plane to enrich the execution context. During authentication, metadata is inherited and overridden in a hierarchical manner: Directory metadata is inherited by Principals, which is then inherited and overridden by Credentials.
+	Metadata any `json:"metadata,omitempty"`
+	// The principal that owns a project key. Optional: omit it to create a key with no owner. Rejected with `invalid_parameters` (400) when the holder group is not a project group, or when the owner is not a member of the project. Immutable.
+	Owner *KongGroupKeyOwnerRequest `json:"owner"`
 }
 
 func (c CreateGroupKeyBody) MarshalJSON() ([]byte, error) {
@@ -100,4 +104,18 @@ func (c *CreateGroupKeyBody) GetManagedBy() map[string]string {
 		return nil
 	}
 	return c.ManagedBy
+}
+
+func (c *CreateGroupKeyBody) GetMetadata() any {
+	if c == nil {
+		return nil
+	}
+	return c.Metadata
+}
+
+func (c *CreateGroupKeyBody) GetOwner() *KongGroupKeyOwnerRequest {
+	if c == nil {
+		return nil
+	}
+	return c.Owner
 }

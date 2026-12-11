@@ -19,6 +19,7 @@ resource "konnect_identity_principal_api_key" "my_identityprincipalapikey" {
   managed_by = {
     key = "value"
   }
+  metadata     = "{ \"see\": \"documentation\" }"
   name         = "...my_name..."
   principal_id = "a7bed842-b5bd-419a-87a7-bd011f1c692e"
   secret       = "...my_secret..."
@@ -43,6 +44,7 @@ resource "konnect_identity_principal_api_key" "my_identityprincipalapikey" {
 Keys must be 1–63 characters long, start and end with an alphanumeric character, and may contain dashes (`-`), underscores (`_`), and dots (`.`).
 Values must be 1–127 characters long and must not be empty.
 Keys and values must not contain spaces or control characters.
+- `metadata` (String) A map of metadata key-value pairs associated with this entity. This metadata is passed to the data plane to enrich the execution context. During authentication, metadata is inherited and overridden in a hierarchical manner: Directory metadata is inherited by Principals, which is then inherited and overridden by Credentials. Parsed as JSON.
 - `name` (String) Human-readable name of the API key. `null` if the key has no name.
 - `secret` (String, Sensitive) Required if `type` is `imported`. Requires replacement if changed.
 

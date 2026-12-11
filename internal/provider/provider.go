@@ -385,6 +385,7 @@ func (p *KonnectProvider) Resources(ctx context.Context) []func() resource.Resou
 		NewGatewayUpstreamResource,
 		NewGatewayVaultResource,
 		NewGatewayWorkspaceResource,
+		NewIdentityACLResource,
 		NewIdentityAuthServerResource,
 		NewIdentityAuthServerClaimResource,
 		NewIdentityAuthServerClientResource,

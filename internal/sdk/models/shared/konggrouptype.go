@@ -10,8 +10,9 @@ package shared
 type KongGroupType string
 
 const (
-	KongGroupTypeGroup KongGroupType = "group"
-	KongGroupTypeTeam  KongGroupType = "team"
+	KongGroupTypeGroup   KongGroupType = "group"
+	KongGroupTypeTeam    KongGroupType = "team"
+	KongGroupTypeProject KongGroupType = "project"
 )
 
 func (e KongGroupType) ToPointer() *KongGroupType {
@@ -23,6 +24,7 @@ func KongGroupTypeValues() []KongGroupType {
 	return []KongGroupType{
 		KongGroupTypeGroup,
 		KongGroupTypeTeam,
+		KongGroupTypeProject,
 	}
 }
 
@@ -30,7 +32,7 @@ func KongGroupTypeValues() []KongGroupType {
 func (e *KongGroupType) IsExact() bool {
 	if e != nil {
 		switch *e {
-		case "group", "team":
+		case "group", "team", "project":
 			return true
 		}
 	}

@@ -3,7 +3,7 @@
 package types
 
 type EventGatewayParsedRecordTranscodeSchemaRefDestination struct {
-	ConfluentFormat *AIGatewaySessionAffinityStorageLocal                              `queryParam:"inline" tfsdk:"confluent_format"`
-	None            *AIGatewaySessionAffinityStorageLocal                              `queryParam:"inline" tfsdk:"none"`
+	ConfluentFormat *AIGatewayModelBalancerCostQualityTradeoffBalanced                 `queryParam:"inline" tfsdk:"confluent_format"`
+	None            *AIGatewayModelBalancerCostQualityTradeoffBalanced                 `queryParam:"inline" tfsdk:"none"`
 	RecordHeader    *EventGatewayParsedRecordTranscodeSchemaRefDestinationRecordHeader `queryParam:"inline" tfsdk:"record_header"`
 }

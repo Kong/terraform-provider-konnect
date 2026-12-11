@@ -7,16 +7,20 @@ import (
 	"context"
 	"encoding/json"
 	"fmt"
+	"github.com/hashicorp/terraform-plugin-framework-jsontypes/jsontypes"
 	"github.com/hashicorp/terraform-plugin-framework-validators/stringvalidator"
+	"github.com/hashicorp/terraform-plugin-framework/attr"
 	"github.com/hashicorp/terraform-plugin-framework/path"
 	"github.com/hashicorp/terraform-plugin-framework/resource"
 	"github.com/hashicorp/terraform-plugin-framework/resource/schema"
+	"github.com/hashicorp/terraform-plugin-framework/resource/schema/objectdefault"
 	"github.com/hashicorp/terraform-plugin-framework/resource/schema/planmodifier"
 	"github.com/hashicorp/terraform-plugin-framework/resource/schema/stringplanmodifier"
 	"github.com/hashicorp/terraform-plugin-framework/schema/validator"
 	"github.com/hashicorp/terraform-plugin-framework/types"
 	"github.com/hashicorp/terraform-plugin-framework/types/basetypes"
 	speakeasy_stringplanmodifier "github.com/kong/terraform-provider-konnect/v3/internal/planmodifiers/stringplanmodifier"
+	tfTypes "github.com/kong/terraform-provider-konnect/v3/internal/provider/types"
 	"github.com/kong/terraform-provider-konnect/v3/internal/sdk"
 	"github.com/kong/terraform-provider-konnect/v3/internal/validators"
 )
@@ -37,16 +41,18 @@ type IdentityGroupAPIKeyResource struct {
 
 // IdentityGroupAPIKeyResourceModel describes the resource data model.
 type IdentityGroupAPIKeyResourceModel struct {
-	CreatedAt   types.String            `tfsdk:"created_at"`
-	DirectoryID types.String            `tfsdk:"directory_id"`
-	ExpiresAt   types.String            `tfsdk:"expires_at"`
-	GroupID     types.String            `tfsdk:"group_id"`
-	ID          types.String            `tfsdk:"id"`
-	ManagedBy   map[string]types.String `tfsdk:"managed_by"`
-	Name        types.String            `tfsdk:"name"`
-	Secret      types.String            `tfsdk:"secret"`
-	Type        types.String            `tfsdk:"type"`
-	UpdatedAt   types.String            `tfsdk:"updated_at"`
+	CreatedAt   types.String                      `tfsdk:"created_at"`
+	DirectoryID types.String                      `tfsdk:"directory_id"`
+	ExpiresAt   types.String                      `tfsdk:"expires_at"`
+	GroupID     types.String                      `tfsdk:"group_id"`
+	ID          types.String                      `tfsdk:"id"`
+	ManagedBy   map[string]types.String           `tfsdk:"managed_by"`
+	Metadata    jsontypes.Normalized              `tfsdk:"metadata"`
+	Name        types.String                      `tfsdk:"name"`
+	Owner       *tfTypes.KongGroupKeyOwnerRequest `tfsdk:"owner"`
+	Secret      types.String                      `tfsdk:"secret"`
+	Type        types.String                      `tfsdk:"type"`
+	UpdatedAt   types.String                      `tfsdk:"updated_at"`
 }
 
 func (r *IdentityGroupAPIKeyResource) Metadata(ctx context.Context, req resource.MetadataRequest, resp *resource.MetadataResponse) {
@@ -96,12 +102,62 @@ func (r *IdentityGroupAPIKeyResource) Schema(ctx context.Context, req resource.S
 					`Values must be 1–127 characters long and must not be empty.` + "\n" +
 					`Keys and values must not contain spaces or control characters.`,
 			},
+			"metadata": schema.StringAttribute{
+				CustomType:  jsontypes.NormalizedType{},
+				Computed:    true,
+				Optional:    true,
+				Description: `A map of metadata key-value pairs associated with this entity. This metadata is passed to the data plane to enrich the execution context. During authentication, metadata is inherited and overridden in a hierarchical manner: Directory metadata is inherited by Principals, which is then inherited and overridden by Credentials. Parsed as JSON.`,
+			},
 			"name": schema.StringAttribute{
 				Optional:    true,
 				Description: `Human-readable name of the API key. ` + "`" + `null` + "`" + ` if the key has no name.`,
 				Validators: []validator.String{
 					stringvalidator.UTF8LengthAtMost(255),
 				},
+			},
+			"owner": schema.SingleNestedAttribute{
+				Computed: true,
+				Optional: true,
+				Default: objectdefault.StaticValue(types.ObjectNull(map[string]attr.Type{
+					"display_name": types.StringType,
+					"entity_type":  types.StringType,
+					"id":           types.StringType,
+					"kind":         types.StringType,
+				})),
+				Attributes: map[string]schema.Attribute{
+					"display_name": schema.StringAttribute{
+						Computed: true,
+						PlanModifiers: []planmodifier.String{
+							speakeasy_stringplanmodifier.SuppressDiff(speakeasy_stringplanmodifier.ExplicitSuppress),
+						},
+						Description: `Human-readable name of the principal.`,
+					},
+					"entity_type": schema.StringAttribute{
+						Computed: true,
+						Optional: true,
+						PlanModifiers: []planmodifier.String{
+							speakeasy_stringplanmodifier.SuppressDiff(speakeasy_stringplanmodifier.ExplicitSuppress),
+						},
+						Description: `Optional. If present, ` + "`" + `id` + "`" + ` must refer to an entity of this type. Owners are always principals, so ` + "`" + `group` + "`" + ` is rejected with a 400. possible known values include one of ["principal", "group"]`,
+					},
+					"id": schema.StringAttribute{
+						Required: true,
+						PlanModifiers: []planmodifier.String{
+							speakeasy_stringplanmodifier.SuppressDiff(speakeasy_stringplanmodifier.ExplicitSuppress),
+						},
+						Description: `Contains a unique identifier used for this resource.`,
+					},
+					"kind": schema.StringAttribute{
+						Computed: true,
+						PlanModifiers: []planmodifier.String{
+							speakeasy_stringplanmodifier.SuppressDiff(speakeasy_stringplanmodifier.ExplicitSuppress),
+						},
+						MarkdownDescription: `Classifies the kind of principal. ` + "`" + `principal` + "`" + ` is an unclassified principal, ` + "`" + `user` + "`" + ` is a human` + "\n" +
+							`in the organization, and ` + "`" + `agent` + "`" + ` is a deployed AI agent.` + "\n" +
+							`A stored type this API does not recognize is reported as ` + "`" + `principal` + "`" + `.`,
+					},
+				},
+				Description: `The principal that owns a project key. Optional: omit it to create a key with no owner. Rejected with ` + "`" + `invalid_parameters` + "`" + ` (400) when the holder group is not a project group, or when the owner is not a member of the project. Immutable.`,
 			},
 			"secret": schema.StringAttribute{
 				Optional:  true,
