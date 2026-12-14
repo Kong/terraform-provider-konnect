@@ -19,11 +19,13 @@ func TestDcrProvider(t *testing.T) {
 			ProtoV6ProviderFactories: providerFactory,
 			Steps: []resource.TestStep{
 				{
-					Config:          providerConfigUs,
-					ConfigDirectory: config.TestStepDirectory(),
+					Config: configUsWithStepDir(t, "TestDcrProvider/kong_identity/1"),
 					Check: resource.ComposeAggregateTestCheckFunc(
 						resource.TestCheckResourceAttr("konnect_dcr_provider.my_dcrprovider", "kong_identity.name", "my-dcr-provider"),
-						resource.TestCheckResourceAttr("konnect_dcr_provider.my_dcrprovider", "kong_identity.issuer", "https://issuer.example.com"),
+						resource.TestCheckResourceAttrPair(
+							"konnect_dcr_provider.my_dcrprovider", "kong_identity.issuer",
+							"konnect_identity_auth_server.my_authserver", "issuer",
+						),
 						resource.TestCheckResourceAttr("konnect_dcr_provider.my_dcrprovider", "kong_identity.labels.team", "platform"),
 						resource.TestCheckResourceAttr("konnect_dcr_provider.my_dcrprovider", "kong_identity.active", "false"),
 					),
@@ -31,8 +33,7 @@ func TestDcrProvider(t *testing.T) {
 				{
 					// Link an auth strategy: non-empty plan by design. active is still
 					// false in state here, as this step's refresh predates the strategy.
-					Config:          providerConfigUs,
-					ConfigDirectory: config.TestStepDirectory(),
+					Config: configUsWithStepDir(t, "TestDcrProvider/kong_identity/2"),
 					Check: resource.ComposeAggregateTestCheckFunc(
 						resource.TestCheckResourceAttrPair(
 							"konnect_application_auth_strategy.my_authstrategy", "openid_connect.dcr_provider_id",
@@ -43,8 +44,7 @@ func TestDcrProvider(t *testing.T) {
 				{
 					// Identical config to step 2: the first refresh to see active flip,
 					// so it checks the new value lands in state without causing a diff.
-					Config:          providerConfigUs,
-					ConfigDirectory: config.TestStepDirectory(),
+					Config: configUsWithStepDir(t, "TestDcrProvider/kong_identity/3"),
 					ConfigPlanChecks: resource.ConfigPlanChecks{
 						PreApply: []plancheck.PlanCheck{
 							plancheck.ExpectEmptyPlan(),
@@ -125,24 +125,24 @@ func TestDcrProvider(t *testing.T) {
 			ProtoV6ProviderFactories: providerFactory,
 			Steps: []resource.TestStep{
 				{
-					Config:            providerConfigUs,
-					ConfigDirectory:   config.TestStepDirectory(),
+					Config:            configUsWithStepDir(t, "TestDcrProvider/kong_identity_update_to_any_field_requires_replacement/1"),
 					ConfigStateChecks: idState(),
 				},
 				{
 					// issuer
-					Config:            providerConfigUs,
-					ConfigDirectory:   config.TestStepDirectory(),
+					Config:            configUsWithStepDir(t, "TestDcrProvider/kong_identity_update_to_any_field_requires_replacement/2"),
 					ConfigPlanChecks:  replacePlan,
 					ConfigStateChecks: idState(),
 					Check: resource.ComposeAggregateTestCheckFunc(
-						resource.TestCheckResourceAttr("konnect_dcr_provider.my_dcrprovider", "kong_identity.issuer", "https://issuer-changed.example.com"),
+						resource.TestCheckResourceAttrPair(
+							"konnect_dcr_provider.my_dcrprovider", "kong_identity.issuer",
+							"konnect_identity_auth_server.my_authserver_changed", "issuer",
+						),
 					),
 				},
 				{
 					// name
-					Config:            providerConfigUs,
-					ConfigDirectory:   config.TestStepDirectory(),
+					Config:            configUsWithStepDir(t, "TestDcrProvider/kong_identity_update_to_any_field_requires_replacement/3"),
 					ConfigPlanChecks:  replacePlan,
 					ConfigStateChecks: idState(),
 					Check: resource.ComposeAggregateTestCheckFunc(
