@@ -12,12 +12,11 @@ on:
         required: true
         default: 'feat/platform-api-automated-update'
 
-permissions:
-  contents: write
-  pull-requests: write
+permissions: {}
 
 jobs:
   speakeasy-on-pr-open:
+    permissions: {}
     env:
       REF: ${{ github.event.pull_request.head.ref || github.event.inputs.branch }}
     name: Run Speakeasy on PR Open
