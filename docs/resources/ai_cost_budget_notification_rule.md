@@ -14,26 +14,6 @@ AICostBudgetNotificationRule Resource
 
 ```terraform
 resource "konnect_ai_cost_budget_notification_rule" "my_aicostbudgetnotificationrule" {
-  actions = [
-    {
-      channels = [
-        {
-          id = "cb75dbe8-8253-497e-a8e2-d46b66c3734d"
-        }
-      ]
-      recipients = {
-        subject = false
-        team_manager = {
-          levels = 6
-        }
-      }
-      thresholds = [
-        {
-          percent = 999
-        }
-      ]
-    }
-  ]
   budget_id = "5f9fd312-a987-4628-b4c5-bb4f4fddd5f7"
   channels = [
     {
@@ -70,11 +50,6 @@ resource "konnect_ai_cost_budget_notification_rule" "my_aicostbudgetnotification
 
 ### Optional
 
-- `actions` (Attributes List) The rule's actions. Each action has its own thresholds, channels, and recipients, so different thresholds can alert different people.
-
-Send either `actions`, or `thresholds` with the optional `channels` and `recipients`, which describe one action. A request with `actions` and any of those three fails with `400`. One action in `actions` means the same as the three members.
-
-1 to 10 actions. Together they hold at most 10 different percents and at most 10 different channels. A rule can have several actions once alert recipients are enabled for the organization, which `alert_recipients` on `GET /v1/ai-cost-management/me` reports; before that a request with several fails with `400`. (see [below for nested schema](#nestedatt--actions))
 - `channels` (Attributes Set) The channels that receive the rule's alerts.
 
 At most 10 channels, each listed once. Reads return them ordered by channel name. Defaults to `[]`. (see [below for nested schema](#nestedatt--channels))
@@ -109,67 +84,6 @@ At most 10 channels, each listed once. Reads return them ordered by channel name
 - `budget` (Attributes) The budget the rule belongs to. (see [below for nested schema](#nestedatt--budget))
 - `created_at` (String) An ISO-8601 timestamp representation of entity creation date.
 - `updated_at` (String) An ISO-8601 timestamp representation of entity update date.
-
-<a id="nestedatt--actions"></a>
-### Nested Schema for `actions`
-
-Optional:
-
-- `channels` (Attributes List) The channels that receive the action's alerts.
-
-At most 10 channels, each listed once. Reads return them ordered by channel name. Defaults to `[]`. (see [below for nested schema](#nestedatt--actions--channels))
-- `recipients` (Attributes) Who receives the rule's alerts by email beside its channels. The service looks the addresses up in the organization's Kong Identity directory each time it sends an alert, and it never stores them.
-
-A recipient depends on the budget's scope. A request that turns one on for a budget that can't have it fails with `400`, and so does a budget replacement that would leave the rule with one. Turning a recipient on is available once alert recipients are enabled for the organization, which `alert_recipients` on `GET /v1/ai-cost-management/me` reports; before that it fails with `400`. (see [below for nested schema](#nestedatt--actions--recipients))
-- `thresholds` (Attributes List) The shares of the limit at which the action alerts.
-
-1 to 10 thresholds, each with a different `percent`. Two actions of a rule can hold the same `percent`.
-Not Null (see [below for nested schema](#nestedatt--actions--thresholds))
-
-<a id="nestedatt--actions--channels"></a>
-### Nested Schema for `actions.channels`
-
-Optional:
-
-- `id` (String) The identifier of one of the organization's notification channels. Not Null
-
-
-<a id="nestedatt--actions--recipients"></a>
-### Nested Schema for `actions.recipients`
-
-Optional:
-
-- `subject` (Boolean) Whether the person an alert is about receives it by email, at the address the organization's Kong Identity directory holds for them.
-
-Only a budget for a person: one with `each: subject`, or one without `each` whose scope selects one Kong Identity principal with `subject eq` in every branch, can turn it on. Defaults to `false`.
-Default: false
-- `team_manager` (Attributes) Whether team managers receive the alert by email, or `null` for off. On a budget for a person, the alert goes to the manager of each team the person is a direct member of. On a budget for a team, it goes to the team's own manager. `levels` adds the managers above them. An inactive manager receives no alert, and the managers of their teams take their place.
-
-Only a budget for a person: one with `each: subject`, or one without `each` whose scope selects one Kong Identity principal with `subject eq` in every branch, or a budget for a team: one with `each: team`, or one without `each` whose scope selects one Kong Identity team with `team eq` in every branch, can turn it on. Defaults to `null`. (see [below for nested schema](#nestedatt--actions--recipients--team_manager))
-
-<a id="nestedatt--actions--recipients--team_manager"></a>
-### Nested Schema for `actions.recipients.team_manager`
-
-Optional:
-
-- `levels` (Number) How many levels of managers above the team manager also receive the alert. `0` alerts the team manager alone, and `1` adds the managers of that manager's teams. An inactive manager takes no level.
-
-0 to 10.
-Not Null
-
-
-
-<a id="nestedatt--actions--thresholds"></a>
-### Nested Schema for `actions.thresholds`
-
-Optional:
-
-- `percent` (Number) The share of the limit, as a whole percent. A value above 100 fires on spend beyond the limit.
-
-1 to 1000.
-Not Null
-
-
 
 <a id="nestedatt--channels"></a>
 ### Nested Schema for `channels`

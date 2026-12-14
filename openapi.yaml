@@ -519,11 +519,9 @@ paths:
                   type: array
                   items:
                     $ref: '#/components/schemas/AICostNotificationRuleActionInput'
-                  default: null
                   maxItems: 10
                   minItems: 1
-                  nullable: true
-                  x-speakeasy-param-computed: false
+                  x-speakeasy-terraform-ignore: true
                 message:
                   description: |-
                     The wording of the rule's alerts on every channel, or `null` for the built-in wording.
@@ -44170,9 +44168,11 @@ components:
           $ref: '#/components/schemas/TLSVersionRange'
         allow_plaintext:
           description: |
-            If false, only TLS connections are allowed. If true, both TLS and plaintext connections are allowed.
+            Deprecated. This property has no effect and will be removed in a future version.
+            Setting it does not change which connections the listener accepts.
           type: boolean
           default: false
+          deprecated: true
         client_authentication:
           description: |-
             Configures mutual TLS (mTLS) client certificate verification. When set, the gateway
@@ -44265,9 +44265,11 @@ components:
           $ref: '#/components/schemas/TLSVersionRange'
         allow_plaintext:
           description: |
-            If false, only TLS connections are allowed. If true, both TLS and plaintext connections are allowed.
+            Deprecated. This property has no effect and will be removed in a future version.
+            Setting it does not change which connections the listener accepts.
           type: boolean
           default: false
+          deprecated: true
         client_authentication:
           description: |-
             Configures mutual TLS (mTLS) client certificate verification. When set, the gateway
@@ -53073,14 +53075,16 @@ components:
               description: Display the model name selected in the X-Kong-LLM-Model response header
               type: boolean
               default: true
-            listed:
-              description: |-
-                Whether the model is included when listing the models available through the gateway. Set to `false` to hide the model from the list while still serving requests for it.
+        listed:
+          description: |-
+            Whether the model is included when listing the models available through the gateway. Set to `false` to hide the model from the list while still serving requests for it.
 
-                **Requires a minimum runtime version of `2.4`**.
-              type: boolean
-              x-min-runtime-version: '2.4'
-              x-speakeasy-param-computed: false
+            **Requires a minimum runtime version of `2.4`**.
+          type: boolean
+          example: true
+          default: true
+          x-min-runtime-version: '2.4'
+          x-speakeasy-param-computed: false
         balancer:
           $ref: '#/components/schemas/AIGatewayModelBalancerConfig'
         proxy:
@@ -53243,7 +53247,6 @@ components:
         propertyName: algorithm
         mapping:
           consistent-hashing: '#/components/schemas/AIGatewayModelBalancerConsistentHashingConfig'
-          intelligent: '#/components/schemas/AIGatewayModelBalancerIntelligentConfig'
           least-connections: '#/components/schemas/AIGatewayModelBalancerLeastConnectionsConfig'
           lowest-latency: '#/components/schemas/AIGatewayModelBalancerLowestLatencyConfig'
           lowest-usage: '#/components/schemas/AIGatewayModelBalancerLowestUsageConfig'
@@ -53252,7 +53255,6 @@ components:
           semantic: '#/components/schemas/AIGatewayModelBalancerSemanticConfig'
       oneOf:
         - $ref: '#/components/schemas/AIGatewayModelBalancerConsistentHashingConfig'
-        - $ref: '#/components/schemas/AIGatewayModelBalancerIntelligentConfig'
         - $ref: '#/components/schemas/AIGatewayModelBalancerLeastConnectionsConfig'
         - $ref: '#/components/schemas/AIGatewayModelBalancerLowestLatencyConfig'
         - $ref: '#/components/schemas/AIGatewayModelBalancerLowestUsageConfig'
@@ -53652,275 +53654,6 @@ components:
       additionalProperties: false
       required:
         - algorithm
-    AIGatewayModelBalancerIntelligentConfig:
-      description: |-
-        On the first request of a conversation, asks a classifier model what kind of work it is, then
-        selects a target by the cost and quality tradeoff. Later requests in the conversation go to the
-        same target through session affinity, which is always on for this algorithm: `ttl` and `storage`
-        can be set, and `session_affinity.enabled: false` is rejected.
-
-        **Requires a minimum runtime version of `2.4`**.
-      type: object
-      properties:
-        connect_timeout:
-          type: integer
-          default: 60000
-          maximum: 2147483646
-          minimum: 1
-        fail_timeout:
-          description: The period of time (in milliseconds) the target will be considered unavailable after the number of unsuccessful attempts reaches `max_fails`.
-          type: integer
-          default: 10000
-          maximum: 2147483646
-          minimum: 1
-        failover_criteria:
-          $ref: '#/components/schemas/AIGatewayModelFailoverCriteria'
-        max_fails:
-          description: 'Number of unsuccessful attempts to communicate with a target that should occur in the duration defined by `fail_timeout` before the target is considered unavailable. The zero value disables the circuit breaker. What is considered an unsuccessful attempt is defined by `failover_criteria`. Note the cases of `error`, `timeout` and `invalid_header` are always considered unsuccessful attempts, while the cases of `http_403` and `http_404` are never considered unsuccessful attempts.'
-          type: integer
-          default: 0
-          maximum: 32767
-          minimum: 0
-        read_timeout:
-          type: integer
-          default: 60000
-          maximum: 2147483646
-          minimum: 1
-        retries:
-          description: The number of retries to execute upon failure to proxy.
-          type: integer
-          default: 5
-          maximum: 32767
-          minimum: 0
-        slots:
-          description: The number of slots in the load balancer algorithm.
-          type: integer
-          default: 10000
-          maximum: 65536
-          minimum: 10
-        write_timeout:
-          type: integer
-          default: 60000
-          maximum: 2147483646
-          minimum: 1
-        algorithm:
-          type: string
-          const: intelligent
-        version:
-          description: The version of the intelligent balancing algorithm.
-          type: string
-          default: v1
-          enum:
-            - v1
-        classifier:
-          $ref: '#/components/schemas/AIGatewayModelBalancerIntelligentClassifier'
-        cost_quality_tradeoff:
-          $ref: '#/components/schemas/AIGatewayModelBalancerCostQualityTradeoff'
-        session_affinity:
-          $ref: '#/components/schemas/AIGatewayModelBalancerSessionAffinity'
-      additionalProperties: false
-      required:
-        - algorithm
-        - classifier
-      x-min-runtime-version: '2.4'
-      x-speakeasy-param-computed: false
-    AIGatewayModelBalancerCostQualityTradeoff:
-      description: How the balancer weighs cost versus quality when selecting a target.
-      default:
-        type: balanced
-      discriminator:
-        propertyName: type
-        mapping:
-          balanced: '#/components/schemas/AIGatewayModelBalancerCostQualityTradeoffBalanced'
-          cost: '#/components/schemas/AIGatewayModelBalancerCostQualityTradeoffCost'
-          quality: '#/components/schemas/AIGatewayModelBalancerCostQualityTradeoffQuality'
-      oneOf:
-        - $ref: '#/components/schemas/AIGatewayModelBalancerCostQualityTradeoffBalanced'
-        - $ref: '#/components/schemas/AIGatewayModelBalancerCostQualityTradeoffCost'
-        - $ref: '#/components/schemas/AIGatewayModelBalancerCostQualityTradeoffQuality'
-    AIGatewayModelBalancerCostQualityTradeoffBalanced:
-      description: Weighs both cost and quality.
-      type: object
-      properties:
-        type:
-          type: string
-          const: balanced
-      example:
-        type: balanced
-      additionalProperties: false
-      required:
-        - type
-      title: AIGatewayModelBalancerCostQualityTradeoffBalanced
-    AIGatewayModelBalancerCostQualityTradeoffCost:
-      description: Favors the cheapest available target.
-      type: object
-      properties:
-        type:
-          type: string
-          const: cost
-      example:
-        type: cost
-      additionalProperties: false
-      required:
-        - type
-      title: AIGatewayModelBalancerCostQualityTradeoffCost
-    AIGatewayModelBalancerCostQualityTradeoffQuality:
-      description: Favors the highest-quality target.
-      type: object
-      properties:
-        type:
-          type: string
-          const: quality
-      example:
-        type: quality
-      additionalProperties: false
-      required:
-        - type
-      title: AIGatewayModelBalancerCostQualityTradeoffQuality
-    AIGatewayModelBalancerIntelligentClassifier:
-      description: |-
-        The classifier model the intelligent balancer asks what kind of work a conversation is, before it
-        selects a target. If the classifier does not answer in time or its answer cannot be used, the
-        balancer selects a target for general work.
-
-        **Requires a minimum runtime version of `2.4`**.
-      discriminator:
-        propertyName: type
-        mapping:
-          custom: '#/components/schemas/AIGatewayModelBalancerIntelligentClassifierCustom'
-      oneOf:
-        - $ref: '#/components/schemas/AIGatewayModelBalancerIntelligentClassifierCustom'
-      x-min-runtime-version: '2.4'
-      x-speakeasy-param-computed: false
-    AIGatewayModelBalancerIntelligentClassifierCustom:
-      description: |-
-        A classifier service configured by hand, by its address, model name and credentials.
-
-        **Requires a minimum runtime version of `2.4`**.
-      type: object
-      properties:
-        type:
-          type: string
-          const: custom
-        url:
-          description: |
-            The classifier service's base URL. The `format` path is appended to it. It has no query string,
-            fragment or user info.
-          type: string
-          format: uri
-          pattern: '^https?://[^?#@]*$'
-        format:
-          description: |
-            The endpoint path appended to `url`: the path of the System One decisions API. Some hosts serve
-            it at another path.
-          type: string
-          default: /v1/systemone
-          minLength: 1
-        name:
-          description: 'The name of the classifier model, sent in each request.'
-          type: string
-          minLength: 1
-        timeout:
-          description: The time in milliseconds to wait for the classifier's answer.
-          type: integer
-          default: 5000
-          maximum: 60000
-          minimum: 100
-        context_window:
-          description: |
-            The number of tokens the classifier model can read, from the model provider's documentation.
-            The request text sent to the classifier is cut to fit.
-          type: integer
-          maximum: 1048576
-          minimum: 4096
-        auth:
-          $ref: '#/components/schemas/AIGatewayModelBalancerIntelligentClassifierAuth'
-      example:
-        type: custom
-        url: 'https://api.typesafe.ai'
-        format: /v1/systemone
-        name: jev-latest
-        timeout: 5000
-        context_window: 32768
-        auth:
-          type: basic
-          headers:
-            - name: Authorization
-              value: 'Bearer {vault://env/classifier-api-key}'
-      additionalProperties: false
-      required:
-        - type
-        - url
-        - name
-        - context_window
-      title: AIGatewayModelBalancerIntelligentClassifierCustom
-      x-min-runtime-version: '2.4'
-      x-speakeasy-param-computed: false
-    AIGatewayModelBalancerIntelligentClassifierAuth:
-      description: |-
-        The credentials sent to the classifier service with each request.
-
-        **Requires a minimum runtime version of `2.4`**.
-      discriminator:
-        propertyName: type
-        mapping:
-          basic: '#/components/schemas/AIGatewayModelBalancerIntelligentClassifierAuthBasic'
-      oneOf:
-        - $ref: '#/components/schemas/AIGatewayModelBalancerIntelligentClassifierAuthBasic'
-      x-min-runtime-version: '2.4'
-      x-speakeasy-param-computed: false
-    AIGatewayModelBalancerIntelligentClassifierAuthBasic:
-      description: |-
-        Sends one header, such as an API key, with each request to the classifier service.
-
-        **Requires a minimum runtime version of `2.4`**.
-      type: object
-      properties:
-        type:
-          type: string
-          const: basic
-        headers:
-          description: The header sent with each request to the classifier service.
-          type: array
-          items:
-            type: object
-            additionalProperties: false
-            required:
-              - name
-            properties:
-              name:
-                description: |
-                  The name of the header used for authentication.
-                  This field is [referenceable](https://developer.konghq.com/gateway/entities/vault/#how-do-i-reference-secrets-stored-in-a-vault).
-                type: string
-                minLength: 1
-                x-referenceable: true
-              value:
-                description: |
-                  The value of the header, for example `Bearer key...`.
-                  This field is [referenceable](https://developer.konghq.com/gateway/entities/vault/#how-do-i-reference-secrets-stored-in-a-vault).
-                type: string
-                default: null
-                nullable: true
-                writeOnly: true
-                x-referenceable: true
-                x-speakeasy-param-computed: false
-                x-speakeasy-terraform-plan-only: true
-          default: null
-          maxItems: 1
-          nullable: true
-          x-speakeasy-param-computed: false
-      example:
-        type: basic
-        headers:
-          - name: Authorization
-            value: 'Bearer {vault://env/classifier-api-key}'
-      additionalProperties: false
-      required:
-        - type
-      title: AIGatewayModelBalancerIntelligentClassifierAuthBasic
-      x-min-runtime-version: '2.4'
-      x-speakeasy-param-computed: false
     AIGatewayModelBalancerLeastConnectionsConfig:
       type: object
       properties:
@@ -73540,6 +73273,7 @@ components:
           type: array
           items:
             $ref: '#/components/schemas/AICostNotificationRuleAction'
+          x-speakeasy-terraform-ignore: true
         message:
           description: 'The wording of the rule''s alerts, or `null` when the rule uses the built-in wording.'
           type: object

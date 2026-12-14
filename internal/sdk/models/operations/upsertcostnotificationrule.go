@@ -169,7 +169,7 @@ type UpsertCostNotificationRuleRequestBody struct {
 	// Send either `actions`, or `thresholds` with the optional `channels` and `recipients`, which describe one action. A request with `actions` and any of those three fails with `400`. One action in `actions` means the same as the three members.
 	//
 	// 1 to 10 actions. Together they hold at most 10 different percents and at most 10 different channels. A rule can have several actions once alert recipients are enabled for the organization, which `alert_recipients` on `GET /v1/ai-cost-management/me` reports; before that a request with several fails with `400`.
-	Actions []shared.AICostNotificationRuleActionInput `json:"actions"`
+	Actions []shared.AICostNotificationRuleActionInput `json:"actions,omitempty"`
 	// The wording of the rule's alerts on every channel, or `null` for the built-in wording.
 	//
 	// `subject` and `body` can contain placeholders, such as `{{budget.name}}`. A placeholder is `{{`, optional whitespace, a name from the list below, optional whitespace, and `}}`. There's no escaping, and a lone `}}` is text. Each alert fills the placeholders with its own values. Amounts appear in US dollars, such as `$4,125.50`.

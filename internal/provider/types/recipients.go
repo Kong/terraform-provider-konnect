@@ -7,6 +7,6 @@ import (
 )
 
 type Recipients struct {
-	Subject     types.Bool                                    `tfsdk:"subject"`
-	TeamManager *AICostNotificationRuleActionInputTeamManager `tfsdk:"team_manager"`
+	Subject     types.Bool   `tfsdk:"subject"`
+	TeamManager *TeamManager `tfsdk:"team_manager"`
 }

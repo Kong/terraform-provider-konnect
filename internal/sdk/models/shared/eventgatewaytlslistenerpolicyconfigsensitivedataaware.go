@@ -95,8 +95,11 @@ type EventGatewayTLSListenerPolicyConfigSensitiveDataAware struct {
 	Certificates []TLSCertificateSensitiveDataAware `json:"certificates"`
 	// A range of TLS versions.
 	Versions *TLSVersionRange `json:"versions,omitempty"`
-	// If false, only TLS connections are allowed. If true, both TLS and plaintext connections are allowed.
+	// Deprecated. This property has no effect and will be removed in a future version.
+	// Setting it does not change which connections the listener accepts.
 	//
+	//
+	// Deprecated: This will be removed in a future release, please migrate away from it as soon as possible.
 	AllowPlaintext *bool `default:"false" json:"allow_plaintext"`
 	// Configures mutual TLS (mTLS) client certificate verification. When set, the gateway
 	// requests or requires clients to present a certificate during the TLS handshake.

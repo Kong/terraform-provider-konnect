@@ -6,6 +6,6 @@ import (
 	"github.com/hashicorp/terraform-plugin-framework/types"
 )
 
-type AICostNotificationRuleActionInputTeamManager struct {
+type TeamManager struct {
 	Levels types.Int64 `tfsdk:"levels"`
 }
