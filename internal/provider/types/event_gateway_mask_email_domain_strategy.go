@@ -3,7 +3,7 @@
 package types
 
 type EventGatewayMaskEmailDomainStrategy struct {
-	KeepAll   *AIGatewaySessionAffinityStorageLocal `queryParam:"inline" tfsdk:"keep_all"`
-	KeepChars *EventGatewayMaskStrategyKeepChars    `queryParam:"inline" tfsdk:"keep_chars"`
-	Replace   *EventGatewayMaskStrategyReplace      `queryParam:"inline" tfsdk:"replace"`
+	KeepAll   *AIGatewayModelBalancerCostQualityTradeoffBalanced `queryParam:"inline" tfsdk:"keep_all"`
+	KeepChars *EventGatewayMaskStrategyKeepChars                 `queryParam:"inline" tfsdk:"keep_chars"`
+	Replace   *EventGatewayMaskStrategyReplace                   `queryParam:"inline" tfsdk:"replace"`
 }

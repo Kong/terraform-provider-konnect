@@ -6,6 +6,7 @@ import (
 	"github.com/hashicorp/terraform-plugin-framework/types"
 )
 
-type AIGatewayDatastoreRef struct {
-	Name types.String `tfsdk:"name"`
+type Condition struct {
+	Match types.String `tfsdk:"match"`
+	Value types.String `tfsdk:"value"`
 }

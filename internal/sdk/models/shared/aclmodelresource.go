@@ -3,41 +3,8 @@
 package shared
 
 import (
-	"encoding/json"
-	"fmt"
 	"github.com/kong/terraform-provider-konnect/v3/internal/sdk/internal/utils"
 )
-
-// ACLModelResourceType - The resource's type: an upstream AI model.
-type ACLModelResourceType string
-
-const (
-	ACLModelResourceTypeModel ACLModelResourceType = "Model"
-)
-
-func (e ACLModelResourceType) ToPointer() *ACLModelResourceType {
-	return &e
-}
-
-// ACLModelResourceTypeValues returns every known ACLModelResourceType value in schema order.
-func ACLModelResourceTypeValues() []ACLModelResourceType {
-	return []ACLModelResourceType{
-		ACLModelResourceTypeModel,
-	}
-}
-func (e *ACLModelResourceType) UnmarshalJSON(data []byte) error {
-	var v string
-	if err := json.Unmarshal(data, &v); err != nil {
-		return err
-	}
-	switch v {
-	case "Model":
-		*e = ACLModelResourceType(v)
-		return nil
-	default:
-		return fmt.Errorf("invalid value for ACLModelResourceType: %v", v)
-	}
-}
 
 // ACLModelResource - An upstream AI model targeted by the ACL, matched by the model reference clients present on each request: the model's alias when one is configured, else its name. In the generated CEDAR policy this value appears in the `resource.model_id` condition. An upstream target model is not matchable, because the gateway authorizes the reference the client sent, not the configured target behind it.
 //
@@ -45,10 +12,11 @@ func (e *ACLModelResourceType) UnmarshalJSON(data []byte) error {
 type ACLModelResource struct {
 	// The resource's type: an upstream AI model.
 	//
-	Type ACLModelResourceType `json:"type"`
+	//lint:ignore U1000 accessed via reflection for JSON marshaling
+	type_ string `const:"Model" json:"type"`
 	// The model reference targeted by the ACL: the model's alias when one is configured, else its name, following the rules of `AclResourceName`. The value `*` alone selects every model; with a `provider`, every model of that provider. In the generated CEDAR policy this value appears in the `resource.model_id` condition.
 	//
-	ModelID string `json:"model_id"`
+	ID string `json:"model_id"`
 	// Exact id of the `provider` constraining the resource selection. Wildcards are not supported. Matching is case-insensitive: ids are normalized to lower case in the generated CEDAR policy.
 	//
 	Provider *string `json:"provider,omitempty"`
@@ -65,18 +33,15 @@ func (a *ACLModelResource) UnmarshalJSON(data []byte) error {
 	return nil
 }
 
-func (a *ACLModelResource) GetType() ACLModelResourceType {
-	if a == nil {
-		return ACLModelResourceType("")
-	}
-	return a.Type
+func (a *ACLModelResource) GetType() string {
+	return "Model"
 }
 
-func (a *ACLModelResource) GetModelID() string {
+func (a *ACLModelResource) GetID() string {
 	if a == nil {
 		return ""
 	}
-	return a.ModelID
+	return a.ID
 }
 
 func (a *ACLModelResource) GetProvider() *string {

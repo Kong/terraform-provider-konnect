@@ -19,7 +19,7 @@ func (r *EventGatewaySchemaRegistryResourceModel) RefreshFromSharedSchemaRegistr
 		if resp.Config == nil {
 			r.Config = nil
 		} else {
-			r.Config = &tfTypes.AIGatewaySessionAffinityStorageLocal{}
+			r.Config = &tfTypes.AIGatewayModelBalancerCostQualityTradeoffBalanced{}
 		}
 		r.CreatedAt = types.StringValue(typeconvert.TimeToString(resp.CreatedAt))
 		r.Description = types.StringPointerValue(resp.Description)

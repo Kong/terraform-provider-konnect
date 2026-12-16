@@ -15,9 +15,7 @@ AICostNotificationChannel Resource
 ```terraform
 resource "konnect_ai_cost_notification_channel" "my_aicostnotificationchannel" {
   konnect_webhook = {
-    konnect_webhook = {
-      destination_id = "78287571-b797-4a08-95cc-9cbdd87e765b"
-    }
+    destination_id = "b441a92d-c56e-4193-bc56-8b0ee8c9a313"
     labels = {
       key = "value"
     }
@@ -73,7 +71,7 @@ Read-Only:
 
 Optional:
 
-- `konnect_webhook` (Attributes) The Konnect Notification Hub destination that delivers the channel's events. Not Null (see [below for nested schema](#nestedatt--konnect_webhook--konnect_webhook))
+- `destination_id` (String) The id of the Konnect Notification Hub destination that delivers this channel's events. It can't change after the channel is created. Not Null
 - `labels` (Map of String) Key-value metadata on the channel. The channel list can filter by label.
 - `managed_by` (Map of String) Identifies the tool that manages this resource, such as `{"tool": "terraform-provider-konnect"}`. The service stores the value and never acts on it. An omitted value on replacement resets to `{}`.
 - `name` (String) A human-readable name for the channel.
@@ -86,14 +84,6 @@ Read-Only:
 - `created_at` (String) An ISO-8601 timestamp representation of entity creation date.
 - `id` (String) Contains a unique identifier used for this resource.
 - `updated_at` (String) An ISO-8601 timestamp representation of entity update date.
-
-<a id="nestedatt--konnect_webhook--konnect_webhook"></a>
-### Nested Schema for `konnect_webhook.konnect_webhook`
-
-Optional:
-
-- `destination_id` (String) The id of the Konnect Notification Hub destination that delivers this channel's events. It can't change after the channel is created. Not Null
-
 
 
 <a id="nestedatt--slack"></a>

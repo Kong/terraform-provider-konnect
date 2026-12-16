@@ -3,44 +3,13 @@
 package shared
 
 import (
-	"encoding/json"
-	"fmt"
 	"github.com/kong/terraform-provider-konnect/v3/internal/sdk/internal/utils"
 )
 
-type ACLPrincipalAnchorType string
-
-const (
-	ACLPrincipalAnchorTypePrincipal ACLPrincipalAnchorType = "principal"
-)
-
-func (e ACLPrincipalAnchorType) ToPointer() *ACLPrincipalAnchorType {
-	return &e
-}
-
-// ACLPrincipalAnchorTypeValues returns every known ACLPrincipalAnchorType value in schema order.
-func ACLPrincipalAnchorTypeValues() []ACLPrincipalAnchorType {
-	return []ACLPrincipalAnchorType{
-		ACLPrincipalAnchorTypePrincipal,
-	}
-}
-func (e *ACLPrincipalAnchorType) UnmarshalJSON(data []byte) error {
-	var v string
-	if err := json.Unmarshal(data, &v); err != nil {
-		return err
-	}
-	switch v {
-	case "principal":
-		*e = ACLPrincipalAnchorType(v)
-		return nil
-	default:
-		return fmt.Errorf("invalid value for ACLPrincipalAnchorType: %v", v)
-	}
-}
-
 // ACLPrincipalAnchor - A base principal anchor. A base principal is a principal with no type, which the identity auth API reports as `principal`. With an id it applies to that principal; without an id it applies to every base principal in the organization, and not to users, agents, groups or projects. To cover every principal, omit the anchor.
 type ACLPrincipalAnchor struct {
-	Type ACLPrincipalAnchorType `json:"type"`
+	//lint:ignore U1000 accessed via reflection for JSON marshaling
+	type_ string `const:"principal" json:"type"`
 	// The id of the anchored base principal; omitted, the ACL applies to every base principal in the organization.
 	//
 	ID *string `json:"id,omitempty"`
@@ -63,11 +32,8 @@ func (a *ACLPrincipalAnchor) UnmarshalJSON(data []byte) error {
 	return nil
 }
 
-func (a *ACLPrincipalAnchor) GetType() ACLPrincipalAnchorType {
-	if a == nil {
-		return ACLPrincipalAnchorType("")
-	}
-	return a.Type
+func (a *ACLPrincipalAnchor) GetType() string {
+	return "principal"
 }
 
 func (a *ACLPrincipalAnchor) GetID() *string {
@@ -89,47 +55,4 @@ func (a *ACLPrincipalAnchor) GetDisplayName() *string {
 		return nil
 	}
 	return a.DisplayName
-}
-
-// ACLPrincipalAnchorInput - A base principal anchor. A base principal is a principal with no type, which the identity auth API reports as `principal`. With an id it applies to that principal; without an id it applies to every base principal in the organization, and not to users, agents, groups or projects. To cover every principal, omit the anchor.
-type ACLPrincipalAnchorInput struct {
-	Type ACLPrincipalAnchorType `json:"type"`
-	// The id of the anchored base principal; omitted, the ACL applies to every base principal in the organization.
-	//
-	ID *string `json:"id,omitempty"`
-	// The directory the principal lives in; required with the id and omitted without it. It is validated against the principal at write time.
-	//
-	DirectoryID *string `default:"null" json:"directory_id"`
-}
-
-func (a ACLPrincipalAnchorInput) MarshalJSON() ([]byte, error) {
-	return utils.MarshalJSON(a, "", false)
-}
-
-func (a *ACLPrincipalAnchorInput) UnmarshalJSON(data []byte) error {
-	if err := utils.UnmarshalJSON(data, &a, "", false, []string{"type"}); err != nil {
-		return err
-	}
-	return nil
-}
-
-func (a *ACLPrincipalAnchorInput) GetType() ACLPrincipalAnchorType {
-	if a == nil {
-		return ACLPrincipalAnchorType("")
-	}
-	return a.Type
-}
-
-func (a *ACLPrincipalAnchorInput) GetID() *string {
-	if a == nil {
-		return nil
-	}
-	return a.ID
-}
-
-func (a *ACLPrincipalAnchorInput) GetDirectoryID() *string {
-	if a == nil {
-		return nil
-	}
-	return a.DirectoryID
 }

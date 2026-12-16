@@ -3,44 +3,13 @@
 package shared
 
 import (
-	"encoding/json"
-	"fmt"
 	"github.com/kong/terraform-provider-konnect/v3/internal/sdk/internal/utils"
 )
 
-type ACLUserAnchorType string
-
-const (
-	ACLUserAnchorTypeUser ACLUserAnchorType = "user"
-)
-
-func (e ACLUserAnchorType) ToPointer() *ACLUserAnchorType {
-	return &e
-}
-
-// ACLUserAnchorTypeValues returns every known ACLUserAnchorType value in schema order.
-func ACLUserAnchorTypeValues() []ACLUserAnchorType {
-	return []ACLUserAnchorType{
-		ACLUserAnchorTypeUser,
-	}
-}
-func (e *ACLUserAnchorType) UnmarshalJSON(data []byte) error {
-	var v string
-	if err := json.Unmarshal(data, &v); err != nil {
-		return err
-	}
-	switch v {
-	case "user":
-		*e = ACLUserAnchorType(v)
-		return nil
-	default:
-		return fmt.Errorf("invalid value for ACLUserAnchorType: %v", v)
-	}
-}
-
 // ACLUserAnchor - A user anchor: with an id it applies to that user; without an id it applies to every user in the organization.
 type ACLUserAnchor struct {
-	Type ACLUserAnchorType `json:"type"`
+	//lint:ignore U1000 accessed via reflection for JSON marshaling
+	type_ string `const:"user" json:"type"`
 	// The id of the anchored user; omitted, the ACL applies to every user in the organization.
 	//
 	ID *string `json:"id,omitempty"`
@@ -63,11 +32,8 @@ func (a *ACLUserAnchor) UnmarshalJSON(data []byte) error {
 	return nil
 }
 
-func (a *ACLUserAnchor) GetType() ACLUserAnchorType {
-	if a == nil {
-		return ACLUserAnchorType("")
-	}
-	return a.Type
+func (a *ACLUserAnchor) GetType() string {
+	return "user"
 }
 
 func (a *ACLUserAnchor) GetID() *string {
@@ -89,47 +55,4 @@ func (a *ACLUserAnchor) GetDisplayName() *string {
 		return nil
 	}
 	return a.DisplayName
-}
-
-// ACLUserAnchorInput - A user anchor: with an id it applies to that user; without an id it applies to every user in the organization.
-type ACLUserAnchorInput struct {
-	Type ACLUserAnchorType `json:"type"`
-	// The id of the anchored user; omitted, the ACL applies to every user in the organization.
-	//
-	ID *string `json:"id,omitempty"`
-	// The directory the user lives in; required with the id and omitted without it. It is validated against the principal at write time.
-	//
-	DirectoryID *string `default:"null" json:"directory_id"`
-}
-
-func (a ACLUserAnchorInput) MarshalJSON() ([]byte, error) {
-	return utils.MarshalJSON(a, "", false)
-}
-
-func (a *ACLUserAnchorInput) UnmarshalJSON(data []byte) error {
-	if err := utils.UnmarshalJSON(data, &a, "", false, []string{"type"}); err != nil {
-		return err
-	}
-	return nil
-}
-
-func (a *ACLUserAnchorInput) GetType() ACLUserAnchorType {
-	if a == nil {
-		return ACLUserAnchorType("")
-	}
-	return a.Type
-}
-
-func (a *ACLUserAnchorInput) GetID() *string {
-	if a == nil {
-		return nil
-	}
-	return a.ID
-}
-
-func (a *ACLUserAnchorInput) GetDirectoryID() *string {
-	if a == nil {
-		return nil
-	}
-	return a.DirectoryID
 }

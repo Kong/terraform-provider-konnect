@@ -7,7 +7,6 @@ import (
 )
 
 type ACLModelResource struct {
-	ModelID  types.String `tfsdk:"model_id"`
+	ID       types.String `tfsdk:"id"`
 	Provider types.String `tfsdk:"provider"`
-	Type     types.String `tfsdk:"type"`
 }

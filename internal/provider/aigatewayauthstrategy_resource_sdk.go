@@ -166,10 +166,10 @@ func (r *AIGatewayAuthStrategyResourceModel) RefreshFromSharedAIGatewayAuthStrat
 			r.KeyAuth.CreatedAt = types.StringValue(typeconvert.TimeToString(resp.AIGatewayAuthStrategyKeyAuthResponse.CreatedAt))
 			r.CreatedAt = r.KeyAuth.CreatedAt
 			if resp.AIGatewayAuthStrategyKeyAuthResponse.Datastores != nil {
-				r.KeyAuth.Datastores = []tfTypes.AIGatewayDatastoreRef{}
+				r.KeyAuth.Datastores = []tfTypes.AICostAttributionPluginPrefixMapping{}
 
 				for _, datastoresItem := range resp.AIGatewayAuthStrategyKeyAuthResponse.Datastores {
-					var datastores tfTypes.AIGatewayDatastoreRef
+					var datastores tfTypes.AICostAttributionPluginPrefixMapping
 
 					datastores.Name = types.StringValue(datastoresItem.Name)
 
@@ -1434,10 +1434,10 @@ func (r *AIGatewayAuthStrategyResourceModel) RefreshFromSharedAIGatewayAuthStrat
 			r.OpenidConnect.CreatedAt = types.StringValue(typeconvert.TimeToString(resp.AIGatewayAuthStrategyOpenIDConnectResponse.CreatedAt))
 			r.CreatedAt = r.OpenidConnect.CreatedAt
 			if resp.AIGatewayAuthStrategyOpenIDConnectResponse.Datastores != nil {
-				r.OpenidConnect.Datastores = []tfTypes.AIGatewayDatastoreRef{}
+				r.OpenidConnect.Datastores = []tfTypes.AICostAttributionPluginPrefixMapping{}
 
 				for _, datastoresItem1 := range resp.AIGatewayAuthStrategyOpenIDConnectResponse.Datastores {
-					var datastores1 tfTypes.AIGatewayDatastoreRef
+					var datastores1 tfTypes.AICostAttributionPluginPrefixMapping
 
 					datastores1.Name = types.StringValue(datastoresItem1.Name)
 

@@ -56,35 +56,30 @@ func (r *IdentityACLResourceModel) RefreshFromSharedKongACL(ctx context.Context,
 					r.Definition.Anchor.Agent.DirectoryID = types.StringPointerValue(resp.KongACLDefinitionEntry.Anchor.ACLAgentAnchor.DirectoryID)
 					r.Definition.Anchor.Agent.DisplayName = types.StringPointerValue(resp.KongACLDefinitionEntry.Anchor.ACLAgentAnchor.DisplayName)
 					r.Definition.Anchor.Agent.ID = types.StringPointerValue(resp.KongACLDefinitionEntry.Anchor.ACLAgentAnchor.ID)
-					r.Definition.Anchor.Agent.Type = types.StringValue(string(resp.KongACLDefinitionEntry.Anchor.ACLAgentAnchor.Type))
 				}
 				if resp.KongACLDefinitionEntry.Anchor.ACLGroupAnchor != nil {
 					r.Definition.Anchor.Group = &tfTypes.ACLAgentAnchor{}
 					r.Definition.Anchor.Group.DirectoryID = types.StringPointerValue(resp.KongACLDefinitionEntry.Anchor.ACLGroupAnchor.DirectoryID)
 					r.Definition.Anchor.Group.DisplayName = types.StringPointerValue(resp.KongACLDefinitionEntry.Anchor.ACLGroupAnchor.DisplayName)
 					r.Definition.Anchor.Group.ID = types.StringPointerValue(resp.KongACLDefinitionEntry.Anchor.ACLGroupAnchor.ID)
-					r.Definition.Anchor.Group.Type = types.StringValue(string(resp.KongACLDefinitionEntry.Anchor.ACLGroupAnchor.Type))
 				}
 				if resp.KongACLDefinitionEntry.Anchor.ACLPrincipalAnchor != nil {
 					r.Definition.Anchor.Principal = &tfTypes.ACLAgentAnchor{}
 					r.Definition.Anchor.Principal.DirectoryID = types.StringPointerValue(resp.KongACLDefinitionEntry.Anchor.ACLPrincipalAnchor.DirectoryID)
 					r.Definition.Anchor.Principal.DisplayName = types.StringPointerValue(resp.KongACLDefinitionEntry.Anchor.ACLPrincipalAnchor.DisplayName)
 					r.Definition.Anchor.Principal.ID = types.StringPointerValue(resp.KongACLDefinitionEntry.Anchor.ACLPrincipalAnchor.ID)
-					r.Definition.Anchor.Principal.Type = types.StringValue(string(resp.KongACLDefinitionEntry.Anchor.ACLPrincipalAnchor.Type))
 				}
 				if resp.KongACLDefinitionEntry.Anchor.ACLProjectAnchor != nil {
 					r.Definition.Anchor.Project = &tfTypes.ACLAgentAnchor{}
 					r.Definition.Anchor.Project.DirectoryID = types.StringPointerValue(resp.KongACLDefinitionEntry.Anchor.ACLProjectAnchor.DirectoryID)
 					r.Definition.Anchor.Project.DisplayName = types.StringPointerValue(resp.KongACLDefinitionEntry.Anchor.ACLProjectAnchor.DisplayName)
 					r.Definition.Anchor.Project.ID = types.StringPointerValue(resp.KongACLDefinitionEntry.Anchor.ACLProjectAnchor.ID)
-					r.Definition.Anchor.Project.Type = types.StringValue(string(resp.KongACLDefinitionEntry.Anchor.ACLProjectAnchor.Type))
 				}
 				if resp.KongACLDefinitionEntry.Anchor.ACLUserAnchor != nil {
 					r.Definition.Anchor.User = &tfTypes.ACLAgentAnchor{}
 					r.Definition.Anchor.User.DirectoryID = types.StringPointerValue(resp.KongACLDefinitionEntry.Anchor.ACLUserAnchor.DirectoryID)
 					r.Definition.Anchor.User.DisplayName = types.StringPointerValue(resp.KongACLDefinitionEntry.Anchor.ACLUserAnchor.DisplayName)
 					r.Definition.Anchor.User.ID = types.StringPointerValue(resp.KongACLDefinitionEntry.Anchor.ACLUserAnchor.ID)
-					r.Definition.Anchor.User.Type = types.StringValue(string(resp.KongACLDefinitionEntry.Anchor.ACLUserAnchor.Type))
 				}
 			}
 			r.Definition.CedarPolicy = types.StringValue(resp.KongACLDefinitionEntry.CedarPolicy)
@@ -124,13 +119,11 @@ func (r *IdentityACLResourceModel) RefreshFromSharedKongACL(ctx context.Context,
 					} else {
 						resources.McpServer.Tools = nil
 					}
-					resources.McpServer.Type = types.StringValue(string(resourcesItem.ACLMcpServerResource.Type))
 				}
 				if resourcesItem.ACLModelResource != nil {
 					resources.Model = &tfTypes.ACLModelResource{}
-					resources.Model.ModelID = types.StringValue(resourcesItem.ACLModelResource.ModelID)
+					resources.Model.ID = types.StringValue(resourcesItem.ACLModelResource.ID)
 					resources.Model.Provider = types.StringPointerValue(resourcesItem.ACLModelResource.Provider)
-					resources.Model.Type = types.StringValue(string(resourcesItem.ACLModelResource.Type))
 				}
 
 				r.Definition.Resources = append(r.Definition.Resources, resources)
@@ -206,7 +199,6 @@ func (r *IdentityACLResourceModel) ToSharedCreateACLBody(ctx context.Context) (*
 		if r.Definition.Anchor != nil {
 			var aclGroupAnchorInput *shared.ACLGroupAnchorInput
 			if r.Definition.Anchor.Group != nil {
-				typeVar1 := shared.ACLGroupAnchorType(r.Definition.Anchor.Group.Type.ValueString())
 				id := new(string)
 				if !r.Definition.Anchor.Group.ID.IsUnknown() && !r.Definition.Anchor.Group.ID.IsNull() {
 					*id = r.Definition.Anchor.Group.ID.ValueString()
@@ -220,7 +212,6 @@ func (r *IdentityACLResourceModel) ToSharedCreateACLBody(ctx context.Context) (*
 					directoryID = nil
 				}
 				aclGroupAnchorInput = &shared.ACLGroupAnchorInput{
-					Type:        typeVar1,
 					ID:          id,
 					DirectoryID: directoryID,
 				}
@@ -232,7 +223,6 @@ func (r *IdentityACLResourceModel) ToSharedCreateACLBody(ctx context.Context) (*
 			}
 			var aclUserAnchorInput *shared.ACLUserAnchorInput
 			if r.Definition.Anchor.User != nil {
-				typeVar2 := shared.ACLUserAnchorType(r.Definition.Anchor.User.Type.ValueString())
 				id1 := new(string)
 				if !r.Definition.Anchor.User.ID.IsUnknown() && !r.Definition.Anchor.User.ID.IsNull() {
 					*id1 = r.Definition.Anchor.User.ID.ValueString()
@@ -246,7 +236,6 @@ func (r *IdentityACLResourceModel) ToSharedCreateACLBody(ctx context.Context) (*
 					directoryId1 = nil
 				}
 				aclUserAnchorInput = &shared.ACLUserAnchorInput{
-					Type:        typeVar2,
 					ID:          id1,
 					DirectoryID: directoryId1,
 				}
@@ -258,7 +247,6 @@ func (r *IdentityACLResourceModel) ToSharedCreateACLBody(ctx context.Context) (*
 			}
 			var aclAgentAnchorInput *shared.ACLAgentAnchorInput
 			if r.Definition.Anchor.Agent != nil {
-				typeVar3 := shared.ACLAgentAnchorType(r.Definition.Anchor.Agent.Type.ValueString())
 				id2 := new(string)
 				if !r.Definition.Anchor.Agent.ID.IsUnknown() && !r.Definition.Anchor.Agent.ID.IsNull() {
 					*id2 = r.Definition.Anchor.Agent.ID.ValueString()
@@ -272,7 +260,6 @@ func (r *IdentityACLResourceModel) ToSharedCreateACLBody(ctx context.Context) (*
 					directoryId2 = nil
 				}
 				aclAgentAnchorInput = &shared.ACLAgentAnchorInput{
-					Type:        typeVar3,
 					ID:          id2,
 					DirectoryID: directoryId2,
 				}
@@ -284,7 +271,6 @@ func (r *IdentityACLResourceModel) ToSharedCreateACLBody(ctx context.Context) (*
 			}
 			var aclProjectAnchorInput *shared.ACLProjectAnchorInput
 			if r.Definition.Anchor.Project != nil {
-				typeVar4 := shared.ACLProjectAnchorType(r.Definition.Anchor.Project.Type.ValueString())
 				id3 := new(string)
 				if !r.Definition.Anchor.Project.ID.IsUnknown() && !r.Definition.Anchor.Project.ID.IsNull() {
 					*id3 = r.Definition.Anchor.Project.ID.ValueString()
@@ -298,7 +284,6 @@ func (r *IdentityACLResourceModel) ToSharedCreateACLBody(ctx context.Context) (*
 					directoryId3 = nil
 				}
 				aclProjectAnchorInput = &shared.ACLProjectAnchorInput{
-					Type:        typeVar4,
 					ID:          id3,
 					DirectoryID: directoryId3,
 				}
@@ -310,7 +295,6 @@ func (r *IdentityACLResourceModel) ToSharedCreateACLBody(ctx context.Context) (*
 			}
 			var aclPrincipalAnchorInput *shared.ACLPrincipalAnchorInput
 			if r.Definition.Anchor.Principal != nil {
-				typeVar5 := shared.ACLPrincipalAnchorType(r.Definition.Anchor.Principal.Type.ValueString())
 				id4 := new(string)
 				if !r.Definition.Anchor.Principal.ID.IsUnknown() && !r.Definition.Anchor.Principal.ID.IsNull() {
 					*id4 = r.Definition.Anchor.Principal.ID.ValueString()
@@ -324,7 +308,6 @@ func (r *IdentityACLResourceModel) ToSharedCreateACLBody(ctx context.Context) (*
 					directoryId4 = nil
 				}
 				aclPrincipalAnchorInput = &shared.ACLPrincipalAnchorInput{
-					Type:        typeVar5,
 					ID:          id4,
 					DirectoryID: directoryId4,
 				}
@@ -339,9 +322,8 @@ func (r *IdentityACLResourceModel) ToSharedCreateACLBody(ctx context.Context) (*
 		resources := make([]shared.ACLResource, 0, len(r.Definition.Resources))
 		for resourcesItem := range r.Definition.Resources {
 			if r.Definition.Resources[resourcesItem].Model != nil {
-				typeVar6 := shared.ACLModelResourceType(r.Definition.Resources[resourcesItem].Model.Type.ValueString())
-				var modelID string
-				modelID = r.Definition.Resources[resourcesItem].Model.ModelID.ValueString()
+				var id5 string
+				id5 = r.Definition.Resources[resourcesItem].Model.ID.ValueString()
 
 				provider := new(string)
 				if !r.Definition.Resources[resourcesItem].Model.Provider.IsUnknown() && !r.Definition.Resources[resourcesItem].Model.Provider.IsNull() {
@@ -350,8 +332,7 @@ func (r *IdentityACLResourceModel) ToSharedCreateACLBody(ctx context.Context) (*
 					provider = nil
 				}
 				aclModelResource := shared.ACLModelResource{
-					Type:     typeVar6,
-					ModelID:  modelID,
+					ID:       id5,
 					Provider: provider,
 				}
 				resources = append(resources, shared.ACLResource{
@@ -359,7 +340,6 @@ func (r *IdentityACLResourceModel) ToSharedCreateACLBody(ctx context.Context) (*
 				})
 			}
 			if r.Definition.Resources[resourcesItem].McpServer != nil {
-				typeVar7 := shared.ACLMcpServerResourceType(r.Definition.Resources[resourcesItem].McpServer.Type.ValueString())
 				var name string
 				name = r.Definition.Resources[resourcesItem].McpServer.Name.ValueString()
 
@@ -371,7 +351,6 @@ func (r *IdentityACLResourceModel) ToSharedCreateACLBody(ctx context.Context) (*
 					}
 				}
 				aclMcpServerResource := shared.ACLMcpServerResource{
-					Type:  typeVar7,
 					Name:  name,
 					Tools: tools,
 				}
@@ -414,7 +393,7 @@ func (r *IdentityACLResourceModel) ToSharedCreateACLBody(ctx context.Context) (*
 	}
 	var aclCedarBody *shared.ACLCedarBody
 	if r.Raw != nil {
-		typeVar8 := shared.ACLCedarBodyType(r.Raw.Type.ValueString())
+		typeVar1 := shared.ACLCedarBodyType(r.Raw.Type.ValueString())
 		var displayName1 string
 		displayName1 = r.Raw.DisplayName.ValueString()
 
@@ -426,9 +405,8 @@ func (r *IdentityACLResourceModel) ToSharedCreateACLBody(ctx context.Context) (*
 			resources1 = make([]shared.ACLResource, 0, len(r.Raw.Resources))
 			for resourcesItem1 := range r.Raw.Resources {
 				if r.Raw.Resources[resourcesItem1].Model != nil {
-					typeVar9 := shared.ACLModelResourceType(r.Raw.Resources[resourcesItem1].Model.Type.ValueString())
-					var modelId1 string
-					modelId1 = r.Raw.Resources[resourcesItem1].Model.ModelID.ValueString()
+					var id6 string
+					id6 = r.Raw.Resources[resourcesItem1].Model.ID.ValueString()
 
 					provider1 := new(string)
 					if !r.Raw.Resources[resourcesItem1].Model.Provider.IsUnknown() && !r.Raw.Resources[resourcesItem1].Model.Provider.IsNull() {
@@ -437,8 +415,7 @@ func (r *IdentityACLResourceModel) ToSharedCreateACLBody(ctx context.Context) (*
 						provider1 = nil
 					}
 					aclModelResource1 := shared.ACLModelResource{
-						Type:     typeVar9,
-						ModelID:  modelId1,
+						ID:       id6,
 						Provider: provider1,
 					}
 					resources1 = append(resources1, shared.ACLResource{
@@ -446,7 +423,6 @@ func (r *IdentityACLResourceModel) ToSharedCreateACLBody(ctx context.Context) (*
 					})
 				}
 				if r.Raw.Resources[resourcesItem1].McpServer != nil {
-					typeVar10 := shared.ACLMcpServerResourceType(r.Raw.Resources[resourcesItem1].McpServer.Type.ValueString())
 					var name1 string
 					name1 = r.Raw.Resources[resourcesItem1].McpServer.Name.ValueString()
 
@@ -458,7 +434,6 @@ func (r *IdentityACLResourceModel) ToSharedCreateACLBody(ctx context.Context) (*
 						}
 					}
 					aclMcpServerResource1 := shared.ACLMcpServerResource{
-						Type:  typeVar10,
 						Name:  name1,
 						Tools: tools1,
 					}
@@ -486,7 +461,7 @@ func (r *IdentityACLResourceModel) ToSharedCreateACLBody(ctx context.Context) (*
 			managedBy1[managedByKey1] = managedByInst1
 		}
 		aclCedarBody = &shared.ACLCedarBody{
-			Type:        typeVar8,
+			Type:        typeVar1,
 			DisplayName: displayName1,
 			CedarPolicy: cedarPolicy,
 			Resources:   resources1,
@@ -517,7 +492,6 @@ func (r *IdentityACLResourceModel) ToSharedReplaceACLBody(ctx context.Context) (
 		if r.Definition.Anchor != nil {
 			var aclGroupAnchorInput *shared.ACLGroupAnchorInput
 			if r.Definition.Anchor.Group != nil {
-				typeVar1 := shared.ACLGroupAnchorType(r.Definition.Anchor.Group.Type.ValueString())
 				id := new(string)
 				if !r.Definition.Anchor.Group.ID.IsUnknown() && !r.Definition.Anchor.Group.ID.IsNull() {
 					*id = r.Definition.Anchor.Group.ID.ValueString()
@@ -531,7 +505,6 @@ func (r *IdentityACLResourceModel) ToSharedReplaceACLBody(ctx context.Context) (
 					directoryID = nil
 				}
 				aclGroupAnchorInput = &shared.ACLGroupAnchorInput{
-					Type:        typeVar1,
 					ID:          id,
 					DirectoryID: directoryID,
 				}
@@ -543,7 +516,6 @@ func (r *IdentityACLResourceModel) ToSharedReplaceACLBody(ctx context.Context) (
 			}
 			var aclUserAnchorInput *shared.ACLUserAnchorInput
 			if r.Definition.Anchor.User != nil {
-				typeVar2 := shared.ACLUserAnchorType(r.Definition.Anchor.User.Type.ValueString())
 				id1 := new(string)
 				if !r.Definition.Anchor.User.ID.IsUnknown() && !r.Definition.Anchor.User.ID.IsNull() {
 					*id1 = r.Definition.Anchor.User.ID.ValueString()
@@ -557,7 +529,6 @@ func (r *IdentityACLResourceModel) ToSharedReplaceACLBody(ctx context.Context) (
 					directoryId1 = nil
 				}
 				aclUserAnchorInput = &shared.ACLUserAnchorInput{
-					Type:        typeVar2,
 					ID:          id1,
 					DirectoryID: directoryId1,
 				}
@@ -569,7 +540,6 @@ func (r *IdentityACLResourceModel) ToSharedReplaceACLBody(ctx context.Context) (
 			}
 			var aclAgentAnchorInput *shared.ACLAgentAnchorInput
 			if r.Definition.Anchor.Agent != nil {
-				typeVar3 := shared.ACLAgentAnchorType(r.Definition.Anchor.Agent.Type.ValueString())
 				id2 := new(string)
 				if !r.Definition.Anchor.Agent.ID.IsUnknown() && !r.Definition.Anchor.Agent.ID.IsNull() {
 					*id2 = r.Definition.Anchor.Agent.ID.ValueString()
@@ -583,7 +553,6 @@ func (r *IdentityACLResourceModel) ToSharedReplaceACLBody(ctx context.Context) (
 					directoryId2 = nil
 				}
 				aclAgentAnchorInput = &shared.ACLAgentAnchorInput{
-					Type:        typeVar3,
 					ID:          id2,
 					DirectoryID: directoryId2,
 				}
@@ -595,7 +564,6 @@ func (r *IdentityACLResourceModel) ToSharedReplaceACLBody(ctx context.Context) (
 			}
 			var aclProjectAnchorInput *shared.ACLProjectAnchorInput
 			if r.Definition.Anchor.Project != nil {
-				typeVar4 := shared.ACLProjectAnchorType(r.Definition.Anchor.Project.Type.ValueString())
 				id3 := new(string)
 				if !r.Definition.Anchor.Project.ID.IsUnknown() && !r.Definition.Anchor.Project.ID.IsNull() {
 					*id3 = r.Definition.Anchor.Project.ID.ValueString()
@@ -609,7 +577,6 @@ func (r *IdentityACLResourceModel) ToSharedReplaceACLBody(ctx context.Context) (
 					directoryId3 = nil
 				}
 				aclProjectAnchorInput = &shared.ACLProjectAnchorInput{
-					Type:        typeVar4,
 					ID:          id3,
 					DirectoryID: directoryId3,
 				}
@@ -621,7 +588,6 @@ func (r *IdentityACLResourceModel) ToSharedReplaceACLBody(ctx context.Context) (
 			}
 			var aclPrincipalAnchorInput *shared.ACLPrincipalAnchorInput
 			if r.Definition.Anchor.Principal != nil {
-				typeVar5 := shared.ACLPrincipalAnchorType(r.Definition.Anchor.Principal.Type.ValueString())
 				id4 := new(string)
 				if !r.Definition.Anchor.Principal.ID.IsUnknown() && !r.Definition.Anchor.Principal.ID.IsNull() {
 					*id4 = r.Definition.Anchor.Principal.ID.ValueString()
@@ -635,7 +601,6 @@ func (r *IdentityACLResourceModel) ToSharedReplaceACLBody(ctx context.Context) (
 					directoryId4 = nil
 				}
 				aclPrincipalAnchorInput = &shared.ACLPrincipalAnchorInput{
-					Type:        typeVar5,
 					ID:          id4,
 					DirectoryID: directoryId4,
 				}
@@ -650,9 +615,8 @@ func (r *IdentityACLResourceModel) ToSharedReplaceACLBody(ctx context.Context) (
 		resources := make([]shared.ACLResource, 0, len(r.Definition.Resources))
 		for resourcesItem := range r.Definition.Resources {
 			if r.Definition.Resources[resourcesItem].Model != nil {
-				typeVar6 := shared.ACLModelResourceType(r.Definition.Resources[resourcesItem].Model.Type.ValueString())
-				var modelID string
-				modelID = r.Definition.Resources[resourcesItem].Model.ModelID.ValueString()
+				var id5 string
+				id5 = r.Definition.Resources[resourcesItem].Model.ID.ValueString()
 
 				provider := new(string)
 				if !r.Definition.Resources[resourcesItem].Model.Provider.IsUnknown() && !r.Definition.Resources[resourcesItem].Model.Provider.IsNull() {
@@ -661,8 +625,7 @@ func (r *IdentityACLResourceModel) ToSharedReplaceACLBody(ctx context.Context) (
 					provider = nil
 				}
 				aclModelResource := shared.ACLModelResource{
-					Type:     typeVar6,
-					ModelID:  modelID,
+					ID:       id5,
 					Provider: provider,
 				}
 				resources = append(resources, shared.ACLResource{
@@ -670,7 +633,6 @@ func (r *IdentityACLResourceModel) ToSharedReplaceACLBody(ctx context.Context) (
 				})
 			}
 			if r.Definition.Resources[resourcesItem].McpServer != nil {
-				typeVar7 := shared.ACLMcpServerResourceType(r.Definition.Resources[resourcesItem].McpServer.Type.ValueString())
 				var name string
 				name = r.Definition.Resources[resourcesItem].McpServer.Name.ValueString()
 
@@ -682,7 +644,6 @@ func (r *IdentityACLResourceModel) ToSharedReplaceACLBody(ctx context.Context) (
 					}
 				}
 				aclMcpServerResource := shared.ACLMcpServerResource{
-					Type:  typeVar7,
 					Name:  name,
 					Tools: tools,
 				}
@@ -725,7 +686,7 @@ func (r *IdentityACLResourceModel) ToSharedReplaceACLBody(ctx context.Context) (
 	}
 	var aclCedarBody *shared.ACLCedarBody
 	if r.Raw != nil {
-		typeVar8 := shared.ACLCedarBodyType(r.Raw.Type.ValueString())
+		typeVar1 := shared.ACLCedarBodyType(r.Raw.Type.ValueString())
 		var displayName1 string
 		displayName1 = r.Raw.DisplayName.ValueString()
 
@@ -737,9 +698,8 @@ func (r *IdentityACLResourceModel) ToSharedReplaceACLBody(ctx context.Context) (
 			resources1 = make([]shared.ACLResource, 0, len(r.Raw.Resources))
 			for resourcesItem1 := range r.Raw.Resources {
 				if r.Raw.Resources[resourcesItem1].Model != nil {
-					typeVar9 := shared.ACLModelResourceType(r.Raw.Resources[resourcesItem1].Model.Type.ValueString())
-					var modelId1 string
-					modelId1 = r.Raw.Resources[resourcesItem1].Model.ModelID.ValueString()
+					var id6 string
+					id6 = r.Raw.Resources[resourcesItem1].Model.ID.ValueString()
 
 					provider1 := new(string)
 					if !r.Raw.Resources[resourcesItem1].Model.Provider.IsUnknown() && !r.Raw.Resources[resourcesItem1].Model.Provider.IsNull() {
@@ -748,8 +708,7 @@ func (r *IdentityACLResourceModel) ToSharedReplaceACLBody(ctx context.Context) (
 						provider1 = nil
 					}
 					aclModelResource1 := shared.ACLModelResource{
-						Type:     typeVar9,
-						ModelID:  modelId1,
+						ID:       id6,
 						Provider: provider1,
 					}
 					resources1 = append(resources1, shared.ACLResource{
@@ -757,7 +716,6 @@ func (r *IdentityACLResourceModel) ToSharedReplaceACLBody(ctx context.Context) (
 					})
 				}
 				if r.Raw.Resources[resourcesItem1].McpServer != nil {
-					typeVar10 := shared.ACLMcpServerResourceType(r.Raw.Resources[resourcesItem1].McpServer.Type.ValueString())
 					var name1 string
 					name1 = r.Raw.Resources[resourcesItem1].McpServer.Name.ValueString()
 
@@ -769,7 +727,6 @@ func (r *IdentityACLResourceModel) ToSharedReplaceACLBody(ctx context.Context) (
 						}
 					}
 					aclMcpServerResource1 := shared.ACLMcpServerResource{
-						Type:  typeVar10,
 						Name:  name1,
 						Tools: tools1,
 					}
@@ -797,7 +754,7 @@ func (r *IdentityACLResourceModel) ToSharedReplaceACLBody(ctx context.Context) (
 			managedBy1[managedByKey1] = managedByInst1
 		}
 		aclCedarBody = &shared.ACLCedarBody{
-			Type:        typeVar8,
+			Type:        typeVar1,
 			DisplayName: displayName1,
 			CedarPolicy: cedarPolicy,
 			Resources:   resources1,

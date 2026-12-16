@@ -15,6 +15,12 @@ type AIGatewaySettings struct {
 	//
 	// **Requires a minimum runtime version of `2.4`**.
 	Observability *AIGatewaySettingsObservability `json:"observability,omitempty"`
+	// Budget status information for the callers of the AI Gateway. When exposed, a caller can
+	// use their own credential to read the spend recorded for them and the budgets that apply to
+	// them. A caller can only read their own information.
+	//
+	// **Requires a minimum runtime version of `2.4`**.
+	BudgetStatus *AIGatewaySettingsBudgetStatus `json:"budget_status,omitempty"`
 	// The access policy engine for all traffic of the AI Gateway. When enabled, the access
 	// policies of the organization are evaluated on every request of the AI Gateway.
 	//
@@ -56,6 +62,13 @@ func (a *AIGatewaySettings) GetObservability() *AIGatewaySettingsObservability {
 		return nil
 	}
 	return a.Observability
+}
+
+func (a *AIGatewaySettings) GetBudgetStatus() *AIGatewaySettingsBudgetStatus {
+	if a == nil {
+		return nil
+	}
+	return a.BudgetStatus
 }
 
 func (a *AIGatewaySettings) GetAccessPolicyEngine() *AIGatewaySettingsAccessPolicyEngine {

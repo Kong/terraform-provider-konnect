@@ -27,9 +27,6 @@ type ACLResource struct {
 func CreateACLResourceModel(model ACLModelResource) ACLResource {
 	typ := ACLResourceTypeModel
 
-	typStr := ACLModelResourceType(typ)
-	model.Type = typStr
-
 	return ACLResource{
 		ACLModelResource: &model,
 		Type:             typ,
@@ -38,9 +35,6 @@ func CreateACLResourceModel(model ACLModelResource) ACLResource {
 
 func CreateACLResourceMcpServer(mcpServer ACLMcpServerResource) ACLResource {
 	typ := ACLResourceTypeMcpServer
-
-	typStr := ACLMcpServerResourceType(typ)
-	mcpServer.Type = typStr
 
 	return ACLResource{
 		ACLMcpServerResource: &mcpServer,

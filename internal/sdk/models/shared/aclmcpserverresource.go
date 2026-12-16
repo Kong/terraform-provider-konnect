@@ -3,47 +3,15 @@
 package shared
 
 import (
-	"encoding/json"
-	"fmt"
 	"github.com/kong/terraform-provider-konnect/v3/internal/sdk/internal/utils"
 )
-
-// ACLMcpServerResourceType - The resource's type: an MCP server.
-type ACLMcpServerResourceType string
-
-const (
-	ACLMcpServerResourceTypeMcpServer ACLMcpServerResourceType = "McpServer"
-)
-
-func (e ACLMcpServerResourceType) ToPointer() *ACLMcpServerResourceType {
-	return &e
-}
-
-// ACLMcpServerResourceTypeValues returns every known ACLMcpServerResourceType value in schema order.
-func ACLMcpServerResourceTypeValues() []ACLMcpServerResourceType {
-	return []ACLMcpServerResourceType{
-		ACLMcpServerResourceTypeMcpServer,
-	}
-}
-func (e *ACLMcpServerResourceType) UnmarshalJSON(data []byte) error {
-	var v string
-	if err := json.Unmarshal(data, &v); err != nil {
-		return err
-	}
-	switch v {
-	case "McpServer":
-		*e = ACLMcpServerResourceType(v)
-		return nil
-	default:
-		return fmt.Errorf("invalid value for ACLMcpServerResourceType: %v", v)
-	}
-}
 
 // ACLMcpServerResource - A Model Context Protocol server targeted by the ACL, selected by its id, or every server with the id `*`. Without `tools`, the ACL covers every MCP action on the server — the session and every tool call: whole-server coverage. With `tools`, it selects individual tools by name: tool selection is by tool name alone, so it spans every server exposing a tool with that name. An allow also opens the server's session (`initialize`, `tools/list`, notifications, the event stream); a whole-server deny closes it, while a deny on selected tools leaves it open for the other tools. Gateways enforce MCP ACLs only when MCP enforcement is enabled in their access policy configuration; without it, MCP requests are not checked against ACLs and are let through.
 type ACLMcpServerResource struct {
 	// The resource's type: an MCP server.
 	//
-	Type ACLMcpServerResourceType `json:"type"`
+	//lint:ignore U1000 accessed via reflection for JSON marshaling
+	type_ string `const:"McpServer" json:"type"`
 	// The id of an MCP server, exactly as the gateway resolves it — not a display name: the gateway's configured server tag, or the route name when no tag is set. The whole-server coverage of an `McpServer` resource is exact, so the id carries no wildcards and no literal-star escapes. The id `*` alone selects every MCP server. Matching is case-insensitive: the id is normalized to lower case in the generated CEDAR policy.
 	//
 	Name string `json:"name"`
@@ -63,11 +31,8 @@ func (a *ACLMcpServerResource) UnmarshalJSON(data []byte) error {
 	return nil
 }
 
-func (a *ACLMcpServerResource) GetType() ACLMcpServerResourceType {
-	if a == nil {
-		return ACLMcpServerResourceType("")
-	}
-	return a.Type
+func (a *ACLMcpServerResource) GetType() string {
+	return "McpServer"
 }
 
 func (a *ACLMcpServerResource) GetName() string {

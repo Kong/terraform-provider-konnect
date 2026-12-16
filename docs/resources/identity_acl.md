@@ -19,7 +19,6 @@ resource "konnect_identity_acl" "my_identityacl" {
       group = {
         directory_id = "aad07007-27e5-44a8-b029-17b6bbf94b86"
         id           = "7b43d7c5-e30c-441b-9664-b8cb3da38ff4"
-        type         = "group"
       }
     }
     display_name = "...my_display_name..."
@@ -33,9 +32,8 @@ resource "konnect_identity_acl" "my_identityacl" {
     resources = [
       {
         model = {
-          model_id = "...my_model_id..."
+          id       = "...my_id..."
           provider = "...my_provider..."
-          type     = "Model"
         }
       }
     ]
@@ -105,7 +103,6 @@ Optional:
 
 - `directory_id` (String) The directory the agent lives in; required with the id and omitted without it. It is validated against the principal at write time.
 - `id` (String) The id of the anchored agent; omitted, the ACL applies to every agent in the organization.
-- `type` (String) Not Null; must be "agent"
 
 Read-Only:
 
@@ -119,7 +116,6 @@ Optional:
 
 - `directory_id` (String) The directory the group lives in; required with the id and omitted without it. It is validated against the principal at write time.
 - `id` (String) The id of the anchored group principal; omitted, the ACL applies to every group in the organization calling as itself.
-- `type` (String) Not Null; must be "group"
 
 Read-Only:
 
@@ -133,7 +129,6 @@ Optional:
 
 - `directory_id` (String) The directory the principal lives in; required with the id and omitted without it. It is validated against the principal at write time.
 - `id` (String) The id of the anchored base principal; omitted, the ACL applies to every base principal in the organization.
-- `type` (String) Not Null; must be "principal"
 
 Read-Only:
 
@@ -147,7 +142,6 @@ Optional:
 
 - `directory_id` (String) The directory the project lives in; required with the id and omitted without it. It is validated against the principal at write time.
 - `id` (String) The id of the anchored project principal; omitted, the ACL applies to every project in the organization.
-- `type` (String) Not Null; must be "project"
 
 Read-Only:
 
@@ -161,7 +155,6 @@ Optional:
 
 - `directory_id` (String) The directory the user lives in; required with the id and omitted without it. It is validated against the principal at write time.
 - `id` (String) The id of the anchored user; omitted, the ACL applies to every user in the organization.
-- `type` (String) Not Null; must be "user"
 
 Read-Only:
 
@@ -186,7 +179,6 @@ Optional:
 
 - `name` (String) The id of an MCP server, exactly as the gateway resolves it — not a display name: the gateway's configured server tag, or the route name when no tag is set. The whole-server coverage of an `McpServer` resource is exact, so the id carries no wildcards and no literal-star escapes. The id `*` alone selects every MCP server. Matching is case-insensitive: the id is normalized to lower case in the generated CEDAR policy. Not Null
 - `tools` (List of String) The tools the ACL selects — at most 64, each by name. Absent covers the whole server. Names follow the same wildcard rules as `AclResourceName`: `*` matches any sequence, and a literal star is written `\*`.
-- `type` (String) The resource's type: an MCP server. Not Null; must be "McpServer"
 
 
 <a id="nestedatt--definition--resources--model"></a>
@@ -194,9 +186,8 @@ Optional:
 
 Optional:
 
-- `model_id` (String) The model reference targeted by the ACL: the model's alias when one is configured, else its name, following the rules of `AclResourceName`. The value `*` alone selects every model; with a `provider`, every model of that provider. In the generated CEDAR policy this value appears in the `resource.model_id` condition. Not Null
+- `id` (String) The model reference targeted by the ACL: the model's alias when one is configured, else its name, following the rules of `AclResourceName`. The value `*` alone selects every model; with a `provider`, every model of that provider. In the generated CEDAR policy this value appears in the `resource.model_id` condition. Not Null
 - `provider` (String) Exact id of the `provider` constraining the resource selection. Wildcards are not supported. Matching is case-insensitive: ids are normalized to lower case in the generated CEDAR policy.
-- `type` (String) The resource's type: an upstream AI model. Not Null; must be "Model"
 
 
 
@@ -245,7 +236,6 @@ Optional:
 
 - `name` (String) The id of an MCP server, exactly as the gateway resolves it — not a display name: the gateway's configured server tag, or the route name when no tag is set. The whole-server coverage of an `McpServer` resource is exact, so the id carries no wildcards and no literal-star escapes. The id `*` alone selects every MCP server. Matching is case-insensitive: the id is normalized to lower case in the generated CEDAR policy. Not Null
 - `tools` (List of String) The tools the ACL selects — at most 64, each by name. Absent covers the whole server. Names follow the same wildcard rules as `AclResourceName`: `*` matches any sequence, and a literal star is written `\*`.
-- `type` (String) The resource's type: an MCP server. Not Null; must be "McpServer"
 
 
 <a id="nestedatt--raw--resources--model"></a>
@@ -253,9 +243,8 @@ Optional:
 
 Optional:
 
-- `model_id` (String) The model reference targeted by the ACL: the model's alias when one is configured, else its name, following the rules of `AclResourceName`. The value `*` alone selects every model; with a `provider`, every model of that provider. In the generated CEDAR policy this value appears in the `resource.model_id` condition. Not Null
+- `id` (String) The model reference targeted by the ACL: the model's alias when one is configured, else its name, following the rules of `AclResourceName`. The value `*` alone selects every model; with a `provider`, every model of that provider. In the generated CEDAR policy this value appears in the `resource.model_id` condition. Not Null
 - `provider` (String) Exact id of the `provider` constraining the resource selection. Wildcards are not supported. Matching is case-insensitive: ids are normalized to lower case in the generated CEDAR policy.
-- `type` (String) The resource's type: an upstream AI model. Not Null; must be "Model"
 
 ## Import
 

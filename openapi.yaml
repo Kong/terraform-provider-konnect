@@ -166,6 +166,174 @@ paths:
         - url: 'https://global.api.konghq.com/'
       tags:
         - Serverless Cloud Gateways
+  '/v1/ai-cost-management/ai-gateways/{gatewayId}/attribution-plugin':
+    get:
+      x-speakeasy-entity-operation:
+        terraform-resource: AICostAttributionPlugin#read
+        terraform-datasource: null
+      operationId: get-cost-attribution-plugin
+      summary: Get an AI Gateway's attribution plugin
+      description: 'Returns the attribution plugin installed on an AI Gateway, with its version, the newest version, and its configuration. The installation is what this product last installed: a change made to the gateway''s policies elsewhere doesn''t show here. If the gateway has no installation, or the identifier isn''t a valid ID, the request fails with `404`.'
+      parameters:
+        - name: gatewayId
+          in: path
+          description: The ID of the AI Gateway.
+          required: true
+          schema:
+            type: string
+            format: uuid
+      responses:
+        '200':
+          description: The attribution plugin installation.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/AICostAttributionPlugin'
+        '401':
+          description: 'The request has no valid access token. The token is missing, malformed, or expired, or it fails another check, and the response doesn''t say which.'
+          content:
+            application/problem+json:
+              schema:
+                $ref: '#/components/schemas/UnauthorizedError'
+        '403':
+          description: 'The access token is valid, but its principal lacks the permission this operation requires. For an operation on one resource, the response doesn''t reveal whether that resource exists.'
+          content:
+            application/problem+json:
+              schema:
+                $ref: '#/components/schemas/ForbiddenError'
+        '404':
+          description: The AI Gateway has no attribution plugin installation.
+          content:
+            application/problem+json:
+              schema:
+                $ref: '#/components/schemas/NotFoundError'
+      tags:
+        - attribution-plugins
+    put:
+      x-speakeasy-entity-operation:
+        terraform-resource: 'AICostAttributionPlugin#create,update'
+        terraform-datasource: null
+      operationId: upsert-cost-attribution-plugin
+      summary: Install or replace an attribution plugin
+      description: |-
+        Installs the latest attribution plugin version on an AI Gateway with this configuration, or replaces the installed plugin and its configuration, and returns the installation.
+
+        - The plugin becomes a streaming custom policy named `ai-cost-attribution` and a global policy that turns it on. The request writes both through the AI Gateway API as the caller, so the caller also needs the AI Gateways Admin role on the gateway.
+        - Every request installs the latest version, so a `PUT` of the stored configuration updates an outdated installation.
+        - The plugin tags requests only on data planes that run AI Gateway 2.3 or later. Each data plane must run with `KONG_CUSTOM_PLUGIN_STREAMING_ENABLED=on`. A data plane with streaming off refuses the gateway's whole configuration while the plugin is installed.
+        - If the gateway doesn't have the plugin yet and a data plane the AI Gateway API lists reports streaming off, or doesn't report the setting because it runs an older release, the request fails with `409`, names those data planes, and changes nothing. The API lists a data plane for five minutes after its last ping, so a data plane replaced in that time can still be named. A data plane that connects later isn't checked, and neither is a gateway that already has the plugin.
+        - If the request fails partway, repeating it finishes the installation.
+        - If the body is invalid, the request fails with `400`. A header mapping that names a credential header, or repeats a header or tag key, counts as invalid.
+        - If the gateway already has a custom policy or policy of this name that this product didn't install, the request fails with `409` and changes nothing.
+        - If another change to the gateway's plugin is running, the request fails with `409` and changes nothing. Repeat it once that change has finished.
+      parameters:
+        - name: gatewayId
+          in: path
+          description: The ID of the AI Gateway.
+          required: true
+          schema:
+            type: string
+            format: uuid
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/AICostAttributionPluginConfiguration'
+      responses:
+        '200':
+          description: The installation after the replacement.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/AICostAttributionPlugin'
+        '201':
+          description: The new installation.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/AICostAttributionPlugin'
+        '400':
+          description: 'The request body is invalid, or the AI Gateway API refused it. `invalid_parameters` names each invalid field, such as `headers[2].name`.'
+          content:
+            application/problem+json:
+              schema:
+                $ref: '#/components/schemas/BadRequestError'
+        '401':
+          description: 'The request has no valid access token. The token is missing, malformed, or expired, or it fails another check, and the response doesn''t say which.'
+          content:
+            application/problem+json:
+              schema:
+                $ref: '#/components/schemas/UnauthorizedError'
+        '403':
+          description: 'The access token is valid, but its principal lacks the permission this operation requires. For an operation on one resource, the response doesn''t reveal whether that resource exists.'
+          content:
+            application/problem+json:
+              schema:
+                $ref: '#/components/schemas/ForbiddenError'
+        '404':
+          description: The organization has no AI Gateway with this ID.
+          content:
+            application/problem+json:
+              schema:
+                $ref: '#/components/schemas/NotFoundError'
+        '409':
+          description: 'The gateway already has a custom policy or policy of this name that this product didn''t install, a data plane of a gateway without the plugin runs with streaming off, or another change to its plugin is running.'
+          content:
+            application/problem+json:
+              schema:
+                $ref: '#/components/schemas/ConflictError'
+      tags:
+        - attribution-plugins
+    delete:
+      x-speakeasy-entity-operation:
+        terraform-resource: AICostAttributionPlugin#delete
+        terraform-datasource: null
+      operationId: delete-cost-attribution-plugin
+      summary: Remove an AI Gateway's attribution plugin
+      description: |-
+        Removes the attribution plugin from an AI Gateway: the global policy that turns it on, the custom policy that holds it, and the installation. The gateway's requests stop getting the plugin's tags. The request writes through the AI Gateway API as the caller, so the caller also needs the AI Gateways Admin role on the gateway, and a policy that is already gone counts as removed.
+
+        If the gateway has no installation, or the identifier isn't a valid ID, the request fails with `404`. This includes removing the plugin again. If another change to the gateway's plugin is running, the request fails with `409` and changes nothing. Repeat it once that change has finished.
+
+        While the gateway has budget blocking turned on, the request fails with `409` and changes nothing, because blocking reads the plugin's tags. Turn blocking off for the gateway first.
+      parameters:
+        - name: gatewayId
+          in: path
+          description: The ID of the AI Gateway.
+          required: true
+          schema:
+            type: string
+            format: uuid
+      responses:
+        '204':
+          description: The plugin was removed.
+        '401':
+          description: 'The request has no valid access token. The token is missing, malformed, or expired, or it fails another check, and the response doesn''t say which.'
+          content:
+            application/problem+json:
+              schema:
+                $ref: '#/components/schemas/UnauthorizedError'
+        '403':
+          description: 'The access token is valid, but its principal lacks the permission this operation requires. For an operation on one resource, the response doesn''t reveal whether that resource exists.'
+          content:
+            application/problem+json:
+              schema:
+                $ref: '#/components/schemas/ForbiddenError'
+        '404':
+          description: The AI Gateway has no attribution plugin installation.
+          content:
+            application/problem+json:
+              schema:
+                $ref: '#/components/schemas/NotFoundError'
+        '409':
+          description: 'Another change to the gateway''s plugin is running, or the gateway has budget blocking turned on.'
+          content:
+            application/problem+json:
+              schema:
+                $ref: '#/components/schemas/ConflictError'
+      tags:
+        - attribution-plugins
   /v1/ai-cost-management/budgets:
     post:
       x-speakeasy-entity-operation:
@@ -3974,6 +4142,136 @@ paths:
           $ref: '#/components/responses/NotFound'
       tags:
         - Auth Server Scopes
+  '/v1/bot-plugin-manager-api/waap/{cpId}/enabled':
+    parameters:
+      - $ref: '#/components/parameters/cpId'
+    get:
+      x-speakeasy-entity-operation:
+        terraform-resource: BotDetectorSettings#read
+        terraform-datasource: null
+      operationId: get-bot-detector-enabled
+      summary: Get WAAP Bot Detection Settings
+      description: 'Returns the Web Application and API Protection (WAAP) bot detection settings for the control plane, including whether detection and blocking are enabled.'
+      responses:
+        '200':
+          $ref: '#/components/responses/EnabledState'
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+      tags:
+        - Bot Detector
+    post:
+      x-speakeasy-entity-operation:
+        terraform-resource: 'BotDetectorSettings#create,update'
+        terraform-datasource: null
+      operationId: set-bot-detector-enabled
+      summary: Set WAAP Bot Detection Settings
+      description: 'Sets the Web Application and API Protection (WAAP) bot detection settings for the control plane, including whether detection and blocking are enabled.'
+      requestBody:
+        $ref: '#/components/requestBodies/SetEnabledState'
+      responses:
+        '200':
+          $ref: '#/components/responses/EnabledState'
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+      tags:
+        - Bot Detector
+  '/v1/bot-plugin-manager-api/waap/{cpId}/rule':
+    parameters:
+      - $ref: '#/components/parameters/cpId'
+    post:
+      x-speakeasy-entity-operation:
+        terraform-resource: BotDetectorRule#create
+        terraform-datasource: null
+      operationId: create-bot-detector-rule
+      summary: Create Bot Detector Rule
+      description: Creates a bot detection rule for the control plane.
+      requestBody:
+        $ref: '#/components/requestBodies/RuleRequest'
+      responses:
+        '201':
+          $ref: '#/components/responses/RuleSingle'
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '409':
+          $ref: '#/components/responses/Conflict'
+      tags:
+        - Bot Detector
+  '/v1/bot-plugin-manager-api/waap/{cpId}/rule/{ruleId}':
+    parameters:
+      - $ref: '#/components/parameters/cpId'
+      - name: ruleId
+        in: path
+        description: The UUID of the bot detection rule.
+        required: true
+        schema:
+          type: string
+          format: uuid
+          example: 9c6f6c6a-0d5c-4e77-9c0e-5e3a6fbb6f0e
+        x-speakeasy-match: id
+    get:
+      x-speakeasy-entity-operation:
+        terraform-resource: BotDetectorRule#read
+        terraform-datasource: null
+      operationId: get-bot-detector-rule
+      summary: Get Bot Detector Rule
+      description: Returns a bot detection rule configured for the control plane.
+      responses:
+        '200':
+          $ref: '#/components/responses/RuleSingle'
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '404':
+          $ref: '#/components/responses/NotFound'
+      tags:
+        - Bot Detector
+    put:
+      x-speakeasy-entity-operation:
+        terraform-resource: BotDetectorRule#update
+        terraform-datasource: null
+      operationId: update-bot-detector-rule
+      summary: Update Bot Detector Rule
+      description: Replaces a bot detection rule configured for the control plane. The full rule body is required.
+      requestBody:
+        $ref: '#/components/requestBodies/RuleRequest'
+      responses:
+        '200':
+          $ref: '#/components/responses/RuleSingle'
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '404':
+          $ref: '#/components/responses/NotFound'
+        '409':
+          $ref: '#/components/responses/Conflict'
+      tags:
+        - Bot Detector
+    delete:
+      x-speakeasy-entity-operation:
+        terraform-resource: BotDetectorRule#delete
+        terraform-datasource: null
+      operationId: delete-bot-detector-rule
+      summary: Delete Bot Detector Rule
+      description: Deletes a bot detection rule configured for the control plane.
+      responses:
+        '204':
+          description: No Content
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '404':
+          $ref: '#/components/responses/NotFound'
+      tags:
+        - Bot Detector
   /v1/catalog-services:
     post:
       x-speakeasy-entity-operation: CatalogService#create
@@ -26184,6 +26482,7 @@ paths:
       x-terraform-id-to-object:
         auth_strategy_id: auth_strategy.id
         environment_id: environment.id
+        group_id: group.id
   '/v3/portals/{portalId}/applications/{applicationId}':
     parameters:
       - $ref: '#/components/parameters/PortalId'
@@ -26244,64 +26543,6 @@ paths:
           $ref: '#/components/responses/Forbidden'
         '404':
           $ref: '#/components/responses/NotFound'
-      tags:
-        - Applications
-  '/v3/portals/{portalId}/applications/{applicationId}/credentials':
-    parameters:
-      - $ref: '#/components/parameters/PortalId'
-      - $ref: '#/components/parameters/ApplicationId'
-    post:
-      x-speakeasy-entity-operation: PortalApplicationCredential#create
-      operationId: import-application-credential
-      summary: Import an Application Credential
-      description: |-
-        Imports an existing API key credential for an application. This operation is import-only;
-        Konnect does not generate a new key, so the exact key value must be supplied in the request.
-
-        **Important notes:**
-        - The application's auth strategy TTL starts at import. Keys that never expired at the
-          source will hard-stop working if the strategy has a TTL, and expiration reminder emails
-          go only to the application's developers.
-        - Keys with leading or trailing whitespace or control characters are rejected.
-        - Key import is opt-in per auth strategy: the application's key-auth strategy must have
-          `allow_key_import` enabled, otherwise the request is rejected with `403`.
-        - Clients that send the key in the request body (`key_in_body`) must switch to sending it
-          in a header or query parameter; application auth does not read the request body.
-        - Do not run `key-auth` or `key-auth-enc` and ACE on the same route. Key-auth runs first,
-          and ACE re-authenticates unless anonymous authentication is set.
-        - Auth strategy key names (header and query names) must match what clients already send.
-        - Imported keys must be unique across the Konnect organization to ensure a key can only
-          represent a single application.
-        - Developers can rename or delete imported keys.
-        - Returns `403` when the application already has the maximum number of credentials, and
-          `409` when the key is already in use in the organization or the display name clashes.
-      requestBody:
-        $ref: '#/components/requestBodies/ImportApplicationCredentialRequest'
-      responses:
-        '201':
-          description: The imported credential. The response does not include the key value.
-          content:
-            application/json:
-              schema:
-                $ref: '#/components/schemas/ApiKeyCredentialListItem'
-        '400':
-          description: Bad Request
-          content:
-            application/problem+json:
-              schema:
-                $ref: '#/components/schemas/BadRequestError'
-        '401':
-          $ref: '#/components/responses/Unauthorized'
-        '403':
-          $ref: '#/components/responses/Forbidden'
-        '404':
-          $ref: '#/components/responses/NotFound'
-        '409':
-          description: Conflict
-          content:
-            application/problem+json:
-              schema:
-                $ref: '#/components/schemas/ConflictError'
       tags:
         - Applications
   '/v3/portals/{portalId}/applications/{applicationId}/registrations':
@@ -28677,6 +28918,40 @@ paths:
           $ref: '#/components/responses/IdentityUnauthenticated'
         '403':
           $ref: '#/components/responses/Unauthorized'
+  '/v1/ai-gateways/{gatewayId}/settings#delete':
+    put:
+      x-speakeasy-entity-operation:
+        terraform-resource: AIGatewaySettings#delete
+        terraform-datasource: null
+      operationId: reset-ai-gateway-settings
+      summary: Reset AI Gateway Settings
+      description: Resets the settings of an AI Gateway. Each setting is unset and takes its default value.
+      parameters:
+        - $ref: '#/components/parameters/AIGatewayId'
+      requestBody:
+        description: 'An empty document, which unsets every setting.'
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              additionalProperties: false
+              x-speakeasy-terraform-ignore: true
+      responses:
+        '200':
+          $ref: '#/components/responses/AIGatewaySettingsResponse'
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '404':
+          $ref: '#/components/responses/NotFound'
+        '429':
+          $ref: '#/components/responses/TooManyRequests'
+      tags:
+        - AI Gateway Settings
 components:
   parameters:
     aclId:
@@ -29270,6 +29545,17 @@ components:
       in: query
       schema:
         $ref: '#/components/schemas/ControlPlaneSortQuery'
+    cpId:
+      name: cpId
+      in: path
+      required: true
+      schema:
+        type: string
+        format: uuid
+        example: 9524ec7d-36d9-465d-a8c5-83a3c9390458
+      description: The UUID of the control plane.
+      x-speakeasy-param-force-new: true
+      x-speakeasy-name-override: controlPlaneId
     CustomDomainId:
       name: customDomainId
       description: ID of the custom domain to operate on.
@@ -39396,32 +39682,6 @@ components:
       required:
         - type
         - fields
-    ImportApplicationCredentialRequest:
-      description: Request body for importing an existing API key credential into an application.
-      type: object
-      properties:
-        key:
-          description: 'The existing API key to import. Konnect does not generate a new key; a hash of the provided value is stored and used for authentication. Keys may not start or end with spaces and may not contain control characters, but interior spaces are allowed.'
-          type: string
-          maxLength: 1024
-          minLength: 32
-          pattern: '^[^\s\x00-\x1F\x7F-\x9F](?:[^\x00-\x1F\x7F-\x9F]*[^\s\x00-\x1F\x7F-\x9F])?$'
-          writeOnly: true
-          x-validation-message: must not have leading or trailing whitespace or control characters
-        display_name:
-          description: An optional display name for the credential. Developers can rename or delete imported keys later.
-          type: string
-          default: null
-          maxLength: 255
-          nullable: true
-          x-speakeasy-param-computed: false
-      example:
-        key: example-key-4f8a2c9e1b7d3056af92ce48bd710e5c
-        display_name: My API Key
-      additionalProperties: false
-      required:
-        - key
-      title: ImportApplicationCredentialRequest
     CreateApplicationRequest:
       type: object
       properties:
@@ -40726,43 +40986,6 @@ components:
       type: string
       maxLength: 255
       nullable: false
-    ApiKeyCredentialListItem:
-      description: API key credential returned when listing or importing credentials.
-      type: object
-      properties:
-        type:
-          type: string
-          enum:
-            - api_key
-          readOnly: true
-          x-speakeasy-param-suppress-computed-diff: true
-        id:
-          $ref: '#/components/schemas/UUID'
-        display_name:
-          type: string
-        status:
-          type: string
-          enum:
-            - active
-            - expired
-            - revoked
-          readOnly: true
-          x-speakeasy-param-suppress-computed-diff: true
-          x-speakeasy-unknown-values: allow
-        expires_at:
-          type: string
-          format: date-time
-          nullable: true
-          readOnly: true
-          x-speakeasy-param-suppress-computed-diff: true
-        created_at:
-          $ref: '#/components/schemas/CreatedAt'
-      additionalProperties: false
-      required:
-        - type
-        - id
-        - display_name
-        - created_at
     CustomFormFieldName:
       description: |
         A stable, URL-safe slug identifying the field (letters, digits,
@@ -53064,7 +53287,6 @@ components:
           type: integer
           minimum: 0
           x-speakeasy-param-computed: true
-          x-terraform-no-default-null: true
         model:
           type: object
           default:
@@ -53082,9 +53304,8 @@ components:
             **Requires a minimum runtime version of `2.4`**.
           type: boolean
           example: true
-          default: true
           x-min-runtime-version: '2.4'
-          x-speakeasy-param-computed: false
+          x-speakeasy-param-computed: true
         balancer:
           $ref: '#/components/schemas/AIGatewayModelBalancerConfig'
         proxy:
@@ -53118,7 +53339,6 @@ components:
           type: integer
           minimum: 0
           x-speakeasy-param-computed: true
-          x-terraform-no-default-null: true
         balancer:
           $ref: '#/components/schemas/AIGatewayModelBalancerConfig'
         proxy:
@@ -53247,6 +53467,7 @@ components:
         propertyName: algorithm
         mapping:
           consistent-hashing: '#/components/schemas/AIGatewayModelBalancerConsistentHashingConfig'
+          intelligent: '#/components/schemas/AIGatewayModelBalancerIntelligentConfig'
           least-connections: '#/components/schemas/AIGatewayModelBalancerLeastConnectionsConfig'
           lowest-latency: '#/components/schemas/AIGatewayModelBalancerLowestLatencyConfig'
           lowest-usage: '#/components/schemas/AIGatewayModelBalancerLowestUsageConfig'
@@ -53255,6 +53476,7 @@ components:
           semantic: '#/components/schemas/AIGatewayModelBalancerSemanticConfig'
       oneOf:
         - $ref: '#/components/schemas/AIGatewayModelBalancerConsistentHashingConfig'
+        - $ref: '#/components/schemas/AIGatewayModelBalancerIntelligentConfig'
         - $ref: '#/components/schemas/AIGatewayModelBalancerLeastConnectionsConfig'
         - $ref: '#/components/schemas/AIGatewayModelBalancerLowestLatencyConfig'
         - $ref: '#/components/schemas/AIGatewayModelBalancerLowestUsageConfig'
@@ -53654,6 +53876,275 @@ components:
       additionalProperties: false
       required:
         - algorithm
+    AIGatewayModelBalancerIntelligentConfig:
+      description: |-
+        On the first request of a conversation, asks a classifier model what kind of work it is, then
+        selects a target by the cost and quality tradeoff. Later requests in the conversation go to the
+        same target through session affinity, which is always on for this algorithm: `ttl` and `storage`
+        can be set, and `session_affinity.enabled: false` is rejected.
+
+        **Requires a minimum runtime version of `2.4`**.
+      type: object
+      properties:
+        connect_timeout:
+          type: integer
+          default: 60000
+          maximum: 2147483646
+          minimum: 1
+        fail_timeout:
+          description: The period of time (in milliseconds) the target will be considered unavailable after the number of unsuccessful attempts reaches `max_fails`.
+          type: integer
+          default: 10000
+          maximum: 2147483646
+          minimum: 1
+        failover_criteria:
+          $ref: '#/components/schemas/AIGatewayModelFailoverCriteria'
+        max_fails:
+          description: 'Number of unsuccessful attempts to communicate with a target that should occur in the duration defined by `fail_timeout` before the target is considered unavailable. The zero value disables the circuit breaker. What is considered an unsuccessful attempt is defined by `failover_criteria`. Note the cases of `error`, `timeout` and `invalid_header` are always considered unsuccessful attempts, while the cases of `http_403` and `http_404` are never considered unsuccessful attempts.'
+          type: integer
+          default: 0
+          maximum: 32767
+          minimum: 0
+        read_timeout:
+          type: integer
+          default: 60000
+          maximum: 2147483646
+          minimum: 1
+        retries:
+          description: The number of retries to execute upon failure to proxy.
+          type: integer
+          default: 5
+          maximum: 32767
+          minimum: 0
+        slots:
+          description: The number of slots in the load balancer algorithm.
+          type: integer
+          default: 10000
+          maximum: 65536
+          minimum: 10
+        write_timeout:
+          type: integer
+          default: 60000
+          maximum: 2147483646
+          minimum: 1
+        algorithm:
+          type: string
+          const: intelligent
+        version:
+          description: The version of the intelligent balancing algorithm.
+          type: string
+          default: v1
+          enum:
+            - v1
+        classifier:
+          $ref: '#/components/schemas/AIGatewayModelBalancerIntelligentClassifier'
+        cost_quality_tradeoff:
+          $ref: '#/components/schemas/AIGatewayModelBalancerCostQualityTradeoff'
+        session_affinity:
+          $ref: '#/components/schemas/AIGatewayModelBalancerSessionAffinity'
+      additionalProperties: false
+      required:
+        - algorithm
+        - classifier
+      x-min-runtime-version: '2.4'
+      x-speakeasy-param-computed: false
+    AIGatewayModelBalancerCostQualityTradeoff:
+      description: How the balancer weighs cost versus quality when selecting a target.
+      default:
+        type: balanced
+      discriminator:
+        propertyName: type
+        mapping:
+          balanced: '#/components/schemas/AIGatewayModelBalancerCostQualityTradeoffBalanced'
+          cost: '#/components/schemas/AIGatewayModelBalancerCostQualityTradeoffCost'
+          quality: '#/components/schemas/AIGatewayModelBalancerCostQualityTradeoffQuality'
+      oneOf:
+        - $ref: '#/components/schemas/AIGatewayModelBalancerCostQualityTradeoffBalanced'
+        - $ref: '#/components/schemas/AIGatewayModelBalancerCostQualityTradeoffCost'
+        - $ref: '#/components/schemas/AIGatewayModelBalancerCostQualityTradeoffQuality'
+    AIGatewayModelBalancerCostQualityTradeoffBalanced:
+      description: Weighs both cost and quality.
+      type: object
+      properties:
+        type:
+          type: string
+          const: balanced
+      example:
+        type: balanced
+      additionalProperties: false
+      required:
+        - type
+      title: AIGatewayModelBalancerCostQualityTradeoffBalanced
+    AIGatewayModelBalancerCostQualityTradeoffCost:
+      description: Favors the cheapest available target.
+      type: object
+      properties:
+        type:
+          type: string
+          const: cost
+      example:
+        type: cost
+      additionalProperties: false
+      required:
+        - type
+      title: AIGatewayModelBalancerCostQualityTradeoffCost
+    AIGatewayModelBalancerCostQualityTradeoffQuality:
+      description: Favors the highest-quality target.
+      type: object
+      properties:
+        type:
+          type: string
+          const: quality
+      example:
+        type: quality
+      additionalProperties: false
+      required:
+        - type
+      title: AIGatewayModelBalancerCostQualityTradeoffQuality
+    AIGatewayModelBalancerIntelligentClassifier:
+      description: |-
+        The classifier model the intelligent balancer asks what kind of work a conversation is, before it
+        selects a target. If the classifier does not answer in time or its answer cannot be used, the
+        balancer selects a target for general work.
+
+        **Requires a minimum runtime version of `2.4`**.
+      discriminator:
+        propertyName: type
+        mapping:
+          custom: '#/components/schemas/AIGatewayModelBalancerIntelligentClassifierCustom'
+      oneOf:
+        - $ref: '#/components/schemas/AIGatewayModelBalancerIntelligentClassifierCustom'
+      x-min-runtime-version: '2.4'
+      x-speakeasy-param-computed: false
+    AIGatewayModelBalancerIntelligentClassifierCustom:
+      description: |-
+        A classifier service configured by hand, by its address, model name and credentials.
+
+        **Requires a minimum runtime version of `2.4`**.
+      type: object
+      properties:
+        type:
+          type: string
+          const: custom
+        url:
+          description: |
+            The classifier service's base URL. The `format` path is appended to it. It has no query string,
+            fragment or user info.
+          type: string
+          format: uri
+          pattern: '^https?://[^?#@]*$'
+        format:
+          description: |
+            The endpoint path appended to `url`: the path of the System One decisions API. Some hosts serve
+            it at another path.
+          type: string
+          default: /v1/systemone
+          minLength: 1
+        name:
+          description: 'The name of the classifier model, sent in each request.'
+          type: string
+          minLength: 1
+        timeout:
+          description: The time in milliseconds to wait for the classifier's answer.
+          type: integer
+          default: 5000
+          maximum: 60000
+          minimum: 100
+        context_window:
+          description: |
+            The number of tokens the classifier model can read, from the model provider's documentation.
+            The request text sent to the classifier is cut to fit.
+          type: integer
+          maximum: 1048576
+          minimum: 4096
+        auth:
+          $ref: '#/components/schemas/AIGatewayModelBalancerIntelligentClassifierAuth'
+      example:
+        type: custom
+        url: 'https://api.typesafe.ai'
+        format: /v1/systemone
+        name: jev-latest
+        timeout: 5000
+        context_window: 32768
+        auth:
+          type: basic
+          headers:
+            - name: Authorization
+              value: 'Bearer {vault://env/classifier-api-key}'
+      additionalProperties: false
+      required:
+        - type
+        - url
+        - name
+        - context_window
+      title: AIGatewayModelBalancerIntelligentClassifierCustom
+      x-min-runtime-version: '2.4'
+      x-speakeasy-param-computed: false
+    AIGatewayModelBalancerIntelligentClassifierAuth:
+      description: |-
+        The credentials sent to the classifier service with each request.
+
+        **Requires a minimum runtime version of `2.4`**.
+      discriminator:
+        propertyName: type
+        mapping:
+          basic: '#/components/schemas/AIGatewayModelBalancerIntelligentClassifierAuthBasic'
+      oneOf:
+        - $ref: '#/components/schemas/AIGatewayModelBalancerIntelligentClassifierAuthBasic'
+      x-min-runtime-version: '2.4'
+      x-speakeasy-param-computed: false
+    AIGatewayModelBalancerIntelligentClassifierAuthBasic:
+      description: |-
+        Sends one header, such as an API key, with each request to the classifier service.
+
+        **Requires a minimum runtime version of `2.4`**.
+      type: object
+      properties:
+        type:
+          type: string
+          const: basic
+        headers:
+          description: The header sent with each request to the classifier service.
+          type: array
+          items:
+            type: object
+            additionalProperties: false
+            required:
+              - name
+            properties:
+              name:
+                description: |
+                  The name of the header used for authentication.
+                  This field is [referenceable](https://developer.konghq.com/gateway/entities/vault/#how-do-i-reference-secrets-stored-in-a-vault).
+                type: string
+                minLength: 1
+                x-referenceable: true
+              value:
+                description: |
+                  The value of the header, for example `Bearer key...`.
+                  This field is [referenceable](https://developer.konghq.com/gateway/entities/vault/#how-do-i-reference-secrets-stored-in-a-vault).
+                type: string
+                default: null
+                nullable: true
+                writeOnly: true
+                x-referenceable: true
+                x-speakeasy-param-computed: false
+                x-speakeasy-terraform-plan-only: true
+          default: null
+          maxItems: 1
+          nullable: true
+          x-speakeasy-param-computed: false
+      example:
+        type: basic
+        headers:
+          - name: Authorization
+            value: 'Bearer {vault://env/classifier-api-key}'
+      additionalProperties: false
+      required:
+        - type
+      title: AIGatewayModelBalancerIntelligentClassifierAuthBasic
+      x-min-runtime-version: '2.4'
+      x-speakeasy-param-computed: false
     AIGatewayModelBalancerLeastConnectionsConfig:
       type: object
       properties:
@@ -60877,9 +61368,7 @@ components:
               format: uri
               example: 'https://booking-agent.internal.kongair.com'
               minLength: 1
-              nullable: true
               x-speakeasy-param-computed: false
-              x-terraform-no-default-null: true
             targets:
               description: |-
                 List of targets the upstream load balances requests across.
@@ -61035,9 +61524,7 @@ components:
               format: uri
               example: 'https://booking-agent.internal.kongair.com'
               minLength: 1
-              nullable: true
               x-speakeasy-param-computed: false
-              x-terraform-no-default-null: true
             targets:
               description: |-
                 List of targets the upstream load balances requests across.
@@ -61193,9 +61680,7 @@ components:
               format: uri
               example: 'https://booking-agent.internal.kongair.com'
               minLength: 1
-              nullable: true
               x-speakeasy-param-computed: false
-              x-terraform-no-default-null: true
             targets:
               description: |-
                 List of targets the upstream load balances requests across.
@@ -61743,9 +62228,7 @@ components:
               format: uri
               example: 'https://mcp.internal.kongair.com'
               minLength: 1
-              nullable: true
               x-speakeasy-param-computed: false
-              x-terraform-no-default-null: true
             targets:
               description: |-
                 List of targets the upstream load balances requests across.
@@ -63157,9 +63640,7 @@ components:
           format: uri
           example: 'https://mcp.internal.kongair.com'
           minLength: 1
-          nullable: true
           x-speakeasy-param-computed: false
-          x-terraform-no-default-null: true
         targets:
           description: |-
             List of targets the upstream load balances requests across.
@@ -63333,9 +63814,7 @@ components:
           format: uri
           example: 'https://mcp.internal.kongair.com'
           minLength: 1
-          nullable: true
           x-speakeasy-param-computed: false
-          x-terraform-no-default-null: true
         targets:
           description: |-
             List of targets the upstream load balances requests across.
@@ -63456,9 +63935,7 @@ components:
           format: uri
           example: 'https://mcp.internal.kongair.com'
           minLength: 1
-          nullable: true
           x-speakeasy-param-computed: false
-          x-terraform-no-default-null: true
         targets:
           description: |-
             List of targets the upstream load balances requests across.
@@ -63976,9 +64453,7 @@ components:
               format: uri
               example: 'https://mcp.internal.kongair.com'
               minLength: 1
-              nullable: true
               x-speakeasy-param-computed: false
-              x-terraform-no-default-null: true
             targets:
               description: |-
                 List of targets the upstream load balances requests across.
@@ -72550,6 +73025,25 @@ components:
       additionalProperties: false
       title: AIGatewaySettingsObservabilityPayloadCapture
       x-speakeasy-param-computed: false
+    AIGatewaySettingsBudgetStatus:
+      description: |-
+        Budget status information for the callers of the AI Gateway. When exposed, a caller can
+        use their own credential to read the spend recorded for them and the budgets that apply to
+        them. A caller can only read their own information.
+
+        **Requires a minimum runtime version of `2.4`**.
+      type: object
+      properties:
+        exposed:
+          description: Whether callers can read their spend and budgets from the AI Gateway.
+          type: boolean
+          example: false
+          default: true
+      additionalProperties: false
+      nullable: true
+      title: AIGatewaySettingsBudgetStatus
+      x-min-runtime-version: '2.4'
+      x-speakeasy-param-computed: false
     AIGatewaySettingsAccessPolicyEngine:
       description: |-
         The access policy engine for all traffic of the AI Gateway. When enabled, the access
@@ -72576,6 +73070,8 @@ components:
       properties:
         observability:
           $ref: '#/components/schemas/AIGatewaySettingsObservability'
+        budget_status:
+          $ref: '#/components/schemas/AIGatewaySettingsBudgetStatus'
         access_policy_engine:
           $ref: '#/components/schemas/AIGatewaySettingsAccessPolicyEngine'
         labels:
@@ -72591,6 +73087,8 @@ components:
       properties:
         observability:
           $ref: '#/components/schemas/AIGatewaySettingsObservability'
+        budget_status:
+          $ref: '#/components/schemas/AIGatewaySettingsBudgetStatus'
         access_policy_engine:
           $ref: '#/components/schemas/AIGatewaySettingsAccessPolicyEngine'
         labels:
@@ -73528,17 +74026,10 @@ components:
           description: 'Always `konnect_webhook` for a Konnect webhook channel, which stores a Konnect Notification Hub destination id in `konnect_webhook`.'
           type: string
           const: konnect_webhook
-        konnect_webhook:
-          description: The Konnect Notification Hub destination that delivers the channel's events.
-          type: object
-          additionalProperties: false
-          properties:
-            destination_id:
-              description: The id of the Konnect Notification Hub destination that delivers this channel's events. It can't change after the channel is created.
-              type: string
-              format: uuid
-          required:
-            - destination_id
+        destination_id:
+          description: The id of the Konnect Notification Hub destination that delivers this channel's events. It can't change after the channel is created.
+          type: string
+          format: uuid
       additionalProperties: false
       required:
         - id
@@ -73548,7 +74039,9 @@ components:
         - created_at
         - updated_at
         - type
-        - konnect_webhook
+        - destination_id
+      x-speakeasy-transform-from-api:
+        jq: '. + {destination_id: .konnect_webhook.destination_id} | del(.konnect_webhook)'
     AICostExportDataset:
       description: |-
         The data an export holds, which also decides how its files divide the range.
@@ -73772,6 +74265,146 @@ components:
         - active
         - paused
       x-speakeasy-unknown-values: allow
+    AICostAttributionPlugin:
+      description: 'The attribution plugin installed on one AI Gateway, with its configuration.'
+      type: object
+      properties:
+        gateway_id:
+          description: The ID of the AI Gateway the plugin is installed on.
+          type: string
+          format: uuid
+        version:
+          description: The plugin version installed on the gateway.
+          type: string
+        latest_version:
+          description: 'The newest plugin version. When it differs from `version`, a `PUT` of the stored configuration installs it.'
+          type: string
+        integrations:
+          description: The integrations whose headers the plugin reads.
+          type: array
+          items:
+            description: A tool whose own request headers the plugin reads and maps onto the standard cost tags.
+            allOf:
+              - $ref: '#/components/schemas/AICostAttributionPluginIntegration'
+        headers:
+          description: Request headers mapped to tag keys.
+          type: array
+          items:
+            $ref: '#/components/schemas/AICostAttributionPluginHeaderMapping'
+        prefixes:
+          description: Header prefixes whose headers become tags.
+          type: array
+          items:
+            $ref: '#/components/schemas/AICostAttributionPluginPrefixMapping'
+        operator_tags:
+          description: Tags the plugin adds to every request.
+          type: object
+          additionalProperties:
+            type: string
+        group_patterns:
+          description: PCRE regular expressions that choose which groups the plugin keeps from the caller's token.
+          type: array
+          items:
+            type: string
+        created_at:
+          $ref: '#/components/schemas/CreatedAt'
+        updated_at:
+          $ref: '#/components/schemas/UpdatedAt'
+      required:
+        - gateway_id
+        - version
+        - latest_version
+        - integrations
+        - headers
+        - prefixes
+        - operator_tags
+        - group_patterns
+        - created_at
+        - updated_at
+    AICostAttributionPluginIntegration:
+      type: string
+      enum:
+        - claude-code
+        - codex
+        - opencode
+        - copilot
+        - helicone
+        - portkey
+        - cloudflare-ai-gateway
+      x-speakeasy-unknown-values: allow
+    AICostAttributionPluginHeaderMapping:
+      type: object
+      properties:
+        name:
+          description: 'The request header, compared case-insensitively. A credential header, or the start of one such as `x-goog` for `x-goog-api-key`, is refused.'
+          type: string
+          pattern: '^[A-Za-z0-9]+(-[A-Za-z0-9]+)*$'
+        tag_key:
+          description: The tag key the header's value becomes.
+          type: string
+          maxLength: 128
+          pattern: '^[a-z0-9]+(-[a-z0-9]+)*$'
+      additionalProperties: false
+      required:
+        - name
+        - tag_key
+    AICostAttributionPluginPrefixMapping:
+      type: object
+      properties:
+        name:
+          description: 'The prefix, compared case-insensitively. Every header named `<name>-<remainder>` becomes the tag `<remainder>`. A credential header, or the start of one, is refused.'
+          type: string
+          pattern: '^[A-Za-z0-9]+(-[A-Za-z0-9]+)+$'
+      additionalProperties: false
+      required:
+        - name
+    AICostAttributionPluginConfiguration:
+      description: 'The configuration of an attribution plugin installation. Header mappings follow tag capture''s rules, so a credential header is refused, and `headers` and `prefixes` hold at most 32 entries together.'
+      type: object
+      properties:
+        integrations:
+          description: The integrations whose headers the plugin reads. Any other tool's headers are ignored.
+          type: array
+          items:
+            allOf:
+              - $ref: '#/components/schemas/AICostAttributionPluginIntegration'
+            description: A tool whose own request headers the plugin reads and maps onto the standard cost tags.
+          uniqueItems: true
+        headers:
+          description: 'Request headers mapped to tag keys. Each header name and each tag key appears once, and `headers` and `prefixes` hold at most 32 entries together.'
+          type: array
+          items:
+            $ref: '#/components/schemas/AICostAttributionPluginHeaderMapping'
+          default: []
+          maxItems: 32
+        prefixes:
+          description: 'Header prefixes whose headers become tags. Each prefix appears once, and `headers` and `prefixes` hold at most 32 entries together.'
+          type: array
+          items:
+            $ref: '#/components/schemas/AICostAttributionPluginPrefixMapping'
+          default: []
+          maxItems: 32
+        operator_tags:
+          description: 'Tags the plugin adds to every request, as a map of tag key to value. A key has at most 128 characters: lowercase letters and digits in words joined by single hyphens.'
+          type: object
+          default: {}
+          additionalProperties:
+            type: string
+            minLength: 1
+        group_patterns:
+          description: 'PCRE regular expressions that choose which groups the plugin keeps from the caller''s token. A group is kept when any pattern matches its name, case-insensitively and anywhere in the name unless the pattern anchors itself. An empty list keeps every group, and each pattern appears once.'
+          type: array
+          items:
+            type: string
+            minLength: 1
+            maxLength: 256
+            format: regex
+          default: []
+          maxItems: 32
+          uniqueItems: true
+      additionalProperties: false
+      required:
+        - integrations
     AICostBudgetScopeExistsPredicateInput:
       description: A predicate that matches usage with any value for a field.
       type: object
@@ -74248,23 +74881,18 @@ components:
           description: 'Always `konnect_webhook` for a Konnect webhook channel, which stores a Konnect Notification Hub destination id in `konnect_webhook`.'
           type: string
           const: konnect_webhook
-        konnect_webhook:
-          description: The Konnect Notification Hub destination that delivers the channel's events.
-          type: object
-          additionalProperties: false
-          properties:
-            destination_id:
-              description: The id of the Konnect Notification Hub destination that delivers this channel's events. It can't change after the channel is created.
-              type: string
-              format: uuid
-              pattern: '^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$'
-          required:
-            - destination_id
+        destination_id:
+          description: The id of the Konnect Notification Hub destination that delivers this channel's events. It can't change after the channel is created.
+          type: string
+          format: uuid
+          pattern: '^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$'
       additionalProperties: false
       required:
         - name
         - type
-        - konnect_webhook
+        - destination_id
+      x-speakeasy-transform-to-api:
+        jq: '.konnect_webhook = {destination_id: .destination_id} | del(.destination_id)'
     AICostKonnectWebhookNotificationChannelReplaceInput:
       description: 'The body of a request that replaces a Konnect webhook channel. Only `name`, `labels`, and `managed_by` change: `konnect_webhook.destination_id` must equal the stored id, and a different one fails with `400`.'
       type: object
@@ -74290,23 +74918,18 @@ components:
           description: 'Always `konnect_webhook` for a Konnect webhook channel, which stores a Konnect Notification Hub destination id in `konnect_webhook`.'
           type: string
           const: konnect_webhook
-        konnect_webhook:
-          description: The Konnect Notification Hub destination that delivers the channel's events.
-          type: object
-          additionalProperties: false
-          properties:
-            destination_id:
-              description: The id of the Konnect Notification Hub destination that delivers this channel's events. It can't change after the channel is created.
-              type: string
-              format: uuid
-              pattern: '^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$'
-          required:
-            - destination_id
+        destination_id:
+          description: The id of the Konnect Notification Hub destination that delivers this channel's events. It can't change after the channel is created.
+          type: string
+          format: uuid
+          pattern: '^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$'
       additionalProperties: false
       required:
         - name
         - type
-        - konnect_webhook
+        - destination_id
+      x-speakeasy-transform-to-api:
+        jq: '.konnect_webhook = {destination_id: .destination_id} | del(.destination_id)'
     AICostLimitBudgetInput:
       description: The body of a request that creates or replaces a limit budget.
       type: object
@@ -76838,8 +77461,7 @@ components:
       properties:
         type:
           type: string
-          enum:
-            - group
+          const: group
         id:
           description: |
             The id of the anchored group principal; omitted, the ACL applies to every group in the organization calling as itself.
@@ -76870,8 +77492,7 @@ components:
       properties:
         type:
           type: string
-          enum:
-            - project
+          const: project
         id:
           description: |
             The id of the anchored project principal; omitted, the ACL applies to every project in the organization.
@@ -76902,8 +77523,7 @@ components:
       properties:
         type:
           type: string
-          enum:
-            - principal
+          const: principal
         id:
           description: |
             The id of the anchored base principal; omitted, the ACL applies to every base principal in the organization.
@@ -76934,8 +77554,7 @@ components:
       properties:
         type:
           type: string
-          enum:
-            - user
+          const: user
         id:
           description: |
             The id of the anchored user; omitted, the ACL applies to every user in the organization.
@@ -76966,8 +77585,7 @@ components:
       properties:
         type:
           type: string
-          enum:
-            - agent
+          const: agent
         id:
           description: |
             The id of the anchored agent; omitted, the ACL applies to every agent in the organization.
@@ -77038,10 +77656,10 @@ components:
           description: |
             The resource's type: an upstream AI model.
           type: string
-          enum:
-            - Model
+          const: Model
         model_id:
           $ref: '#/components/schemas/AclModelId'
+          x-speakeasy-name-override: id
         provider:
           $ref: '#/components/schemas/AclResourceDimension'
       additionalProperties: false
@@ -77057,8 +77675,7 @@ components:
           description: |
             The resource's type: an MCP server.
           type: string
-          enum:
-            - McpServer
+          const: McpServer
         name:
           $ref: '#/components/schemas/AclMcpServerId'
         tools:
@@ -77277,6 +77894,219 @@ components:
         - created_at
         - updated_at
         - managed_by
+    EnabledState:
+      description: Bot detection enabled and block-mode state.
+      type: object
+      properties:
+        enabled:
+          description: Whether bot detection is enabled for the control plane.
+          type: boolean
+          example: true
+          x-speakeasy-param-computed: true
+        block_mode:
+          description: |-
+            Whether requests matching a bot detection rule are blocked. When `false`,
+            matching requests are only monitored.
+          type: boolean
+          example: false
+          x-speakeasy-param-computed: true
+      title: EnabledState
+    MatchType:
+      description: The comparison used to evaluate a condition's value.
+      type: string
+      enum:
+        - equals
+        - regex
+      x-speakeasy-unknown-values: allow
+    Condition:
+      description: A single match condition evaluated against a request attribute.
+      type: object
+      properties:
+        match:
+          $ref: '#/components/schemas/MatchType'
+        value:
+          description: 'The value to match, interpreted according to `match`.'
+          type: string
+          default: null
+          nullable: true
+          x-speakeasy-param-computed: false
+      title: Condition
+    ApplicationRules:
+      description: 'Basic-mode request conditions evaluated against application-layer attributes. No individual field is required, but a basic rule must contain at least one condition across its application and network rules.'
+      type: object
+      properties:
+        user_agents:
+          description: Conditions evaluated against the request's `User-Agent` header.
+          type: array
+          items:
+            $ref: '#/components/schemas/Condition'
+          default: null
+          nullable: true
+          x-speakeasy-param-computed: false
+        paths:
+          description: Conditions evaluated against the request path.
+          type: array
+          items:
+            $ref: '#/components/schemas/Condition'
+          default: null
+          nullable: true
+          x-speakeasy-param-computed: false
+        ja4:
+          description: Conditions evaluated against the request's JA4 TLS fingerprint.
+          type: array
+          items:
+            $ref: '#/components/schemas/Condition'
+          default: null
+          nullable: true
+          x-speakeasy-param-computed: false
+      title: ApplicationRules
+    NetworkRules:
+      description: Basic-mode network conditions evaluated against the client's IP address. Neither field is required; an omitted field adds no network conditions. A basic rule must still contain at least one condition across its network and application rules.
+      type: object
+      properties:
+        ips:
+          description: 'Valid IPv4 or IPv6 client addresses to match. If omitted, no individual IP addresses are matched.'
+          type: array
+          items:
+            type: string
+          default: null
+          nullable: true
+          x-speakeasy-param-computed: false
+        cidrs:
+          description: 'Valid client IP CIDR ranges to match. If omitted, no CIDR ranges are matched.'
+          type: array
+          items:
+            type: string
+          default: null
+          nullable: true
+          x-speakeasy-param-computed: false
+      title: NetworkRules
+    RuleValue:
+      description: 'The conditions a rule evaluates, in either basic or advanced mode.'
+      type: object
+      properties:
+        application_rules:
+          description: Basic-mode request conditions. Populated when `mode` is `basic`.
+          allOf:
+            - $ref: '#/components/schemas/ApplicationRules'
+          x-speakeasy-param-computed: false
+        network_rules:
+          description: Basic-mode network conditions. Populated when `mode` is `basic`.
+          allOf:
+            - $ref: '#/components/schemas/NetworkRules'
+          x-speakeasy-param-computed: false
+        expression:
+          description: The raw ATC expression for advanced-mode rules. Populated when `mode` is `advanced`.
+          type: string
+          default: null
+          nullable: true
+          x-speakeasy-param-computed: false
+      title: RuleValue
+    RuleRequest:
+      type: object
+      properties:
+        name:
+          description: 'A unique, descriptive name for the rule.'
+          type: string
+          example: block-known-bot-user-agents
+        action:
+          description: The action to take when the rule matches a request.
+          type: string
+          enum:
+            - block
+            - passthrough
+            - monitor
+          x-speakeasy-unknown-values: allow
+        mode:
+          description: Whether the rule's conditions are defined with simple fields (`basic`) or a raw ATC expression (`advanced`).
+          type: string
+          default: basic
+          enum:
+            - basic
+            - advanced
+          x-speakeasy-unknown-values: allow
+        priority:
+          description: The order in which the rule is evaluated relative to other rules. Higher values are evaluated first. Defaults to 0 when omitted.
+          type: integer
+          default: 0
+        value:
+          $ref: '#/components/schemas/RuleValue'
+      required:
+        - name
+        - action
+        - value
+      title: RuleRequest
+    Rule:
+      description: A bot detection rule.
+      type: object
+      properties:
+        id:
+          description: The unique ID of the rule.
+          type: string
+          format: uuid
+          readOnly: true
+          x-speakeasy-param-suppress-computed-diff: true
+        control_plane_id:
+          description: The unique ID of the control plane the rule belongs to.
+          type: string
+          format: uuid
+          readOnly: true
+          x-speakeasy-param-suppress-computed-diff: true
+        org_id:
+          description: The unique ID of the organization the rule belongs to.
+          type: string
+          format: uuid
+          readOnly: true
+          x-speakeasy-param-suppress-computed-diff: true
+        name:
+          description: 'A unique, descriptive name for the rule.'
+          type: string
+          example: block-known-bot-user-agents
+        action:
+          description: The action to take when the rule matches a request.
+          type: string
+          enum:
+            - block
+            - passthrough
+            - monitor
+          x-speakeasy-unknown-values: allow
+        mode:
+          description: Whether the rule's conditions are defined with simple fields (`basic`) or a raw ATC expression (`advanced`).
+          type: string
+          default: basic
+          enum:
+            - basic
+            - advanced
+          x-speakeasy-unknown-values: allow
+        priority:
+          description: The order in which the rule is evaluated relative to other rules. Higher values are evaluated first.
+          type: integer
+        value:
+          $ref: '#/components/schemas/RuleValue'
+        created_at:
+          description: Timestamp when the rule was created.
+          type: string
+          format: date-time
+          readOnly: true
+          x-speakeasy-param-suppress-computed-diff: true
+        updated_at:
+          description: Timestamp when the rule was last updated.
+          type: string
+          format: date-time
+          readOnly: true
+          x-speakeasy-param-suppress-computed-diff: true
+      required:
+        - id
+        - control_plane_id
+        - org_id
+        - name
+        - action
+        - mode
+        - priority
+        - value
+        - created_at
+        - updated_at
+      title: Rule
     DataPlaneClientCertificate:
       x-speakeasy-entity: GatewayDataPlaneClientCertificate
       type: object
@@ -122152,13 +122982,6 @@ components:
         application/json:
           schema:
             $ref: '#/components/schemas/CreatePortalIdpTeamGroupMappingRequest'
-    ImportApplicationCredentialRequest:
-      description: Import an existing API key credential for an application.
-      required: true
-      content:
-        application/json:
-          schema:
-            $ref: '#/components/schemas/ImportApplicationCredentialRequest'
     CreatePortalCustomDomain:
       description: Create a portal custom domain.
       required: true
@@ -123713,6 +124536,18 @@ components:
         application/json:
           schema:
             $ref: '#/components/schemas/ReplaceAclBody'
+    SetEnabledState:
+      description: The enabled and block-mode state to set for the control plane.
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/EnabledState'
+    RuleRequest:
+      description: The bot detection rule to create or replace.
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/RuleRequest'
     DataPlaneClientCertificateRequest:
       content:
         application/json:
@@ -126023,6 +126858,18 @@ components:
         application/json:
           schema:
             $ref: '#/components/schemas/KongAcl'
+    EnabledState:
+      description: The enabled and block-mode state for the control plane.
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/EnabledState'
+    RuleSingle:
+      description: Bot detection rule response.
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/Rule'
     DataPlaneClientCertificateResponse:
       description: Response body for retrieving a dp-client-certificate.
       content:
@@ -126423,6 +127270,8 @@ tags:
     description: 'Notification channels are the email recipient lists, Slack incoming webhooks, and Konnect webhook channels that budget alerts go to. These operations manage the channels and send test messages.'
   - name: exports
     description: 'Exports copy the organization''s cost and usage data into files to download. These operations manage one-time exports and export schedules, and download the files.'
+  - name: attribution-plugins
+    description: 'The attribution plugin turns request headers and identity claims into cost tags on an AI Gateway. These operations install, update, and remove it per AI Gateway, and list the installations.'
   - name: Kong Identity Directories
     description: |
       Use a directory to group consumers around an identity, defined by organizational boundaries,
@@ -126462,6 +127311,7 @@ tags:
   - name: Identity ACLs
     description: |
       ACLs define access control entries that allow or deny access to a resource type. An ACL is anchored to a principal (a group, user, agent, project, or base principal) through its `anchor` and applies to that principal (for a group with an id, every principal that is a member of it) or, for an anchor without an id, to every principal of that type in the organization; an ACL without an anchor applies to the whole organization — a definition-form ACL's generated policy is unscoped, while a raw ACL's own `cedar_policy` text decides its coverage. Supports `Model` ACLs on upstream AI models and `McpServer` ACLs on Model Context Protocol servers and their tools.
+  - name: Bot Detector
   - description: DP Certificates
     name: DP Certificates
   - description: Custom Plugin Schemas

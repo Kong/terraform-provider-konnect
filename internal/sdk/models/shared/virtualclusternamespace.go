@@ -6,32 +6,32 @@ import (
 	"github.com/kong/terraform-provider-konnect/v3/internal/sdk/internal/utils"
 )
 
-// Mode - * hide_prefix - the configured prefix is hidden from clients for topics and IDs when reading.
+// VirtualClusterNamespaceMode - * hide_prefix - the configured prefix is hidden from clients for topics and IDs when reading.
 //
 //	Created resources are written with the prefix on the backend cluster.
 //   - enforce_prefix - the configured prefix remains visible to clients.
 //     Created resources must include the prefix or the request will fail.
-type Mode string
+type VirtualClusterNamespaceMode string
 
 const (
-	ModeHidePrefix    Mode = "hide_prefix"
-	ModeEnforcePrefix Mode = "enforce_prefix"
+	VirtualClusterNamespaceModeHidePrefix    VirtualClusterNamespaceMode = "hide_prefix"
+	VirtualClusterNamespaceModeEnforcePrefix VirtualClusterNamespaceMode = "enforce_prefix"
 )
 
-func (e Mode) ToPointer() *Mode {
+func (e VirtualClusterNamespaceMode) ToPointer() *VirtualClusterNamespaceMode {
 	return &e
 }
 
-// ModeValues returns every known Mode value in schema order.
-func ModeValues() []Mode {
-	return []Mode{
-		ModeHidePrefix,
-		ModeEnforcePrefix,
+// VirtualClusterNamespaceModeValues returns every known VirtualClusterNamespaceMode value in schema order.
+func VirtualClusterNamespaceModeValues() []VirtualClusterNamespaceMode {
+	return []VirtualClusterNamespaceMode{
+		VirtualClusterNamespaceModeHidePrefix,
+		VirtualClusterNamespaceModeEnforcePrefix,
 	}
 }
 
 // IsExact returns true if the value matches a known enum value, false otherwise.
-func (e *Mode) IsExact() bool {
+func (e *VirtualClusterNamespaceMode) IsExact() bool {
 	if e != nil {
 		switch *e {
 		case "hide_prefix", "enforce_prefix":
@@ -49,7 +49,7 @@ type VirtualClusterNamespace struct {
 	// * enforce_prefix - the configured prefix remains visible to clients.
 	//   Created resources must include the prefix or the request will fail.
 	//
-	Mode Mode `json:"mode"`
+	Mode VirtualClusterNamespaceMode `json:"mode"`
 	// The namespace is differentiated by this chosen prefix.
 	// The prefix is prepended to Kafka topic names, so it can only contain the characters Kafka allows in them: ASCII letters, digits, `.`, `_` and `-`.
 	// It must contain at least one character other than `.` and be at most 100 characters long to leave room for the rest of the topic name (Kafka limits topic names to 249 characters).
@@ -71,9 +71,9 @@ func (v *VirtualClusterNamespace) UnmarshalJSON(data []byte) error {
 	return nil
 }
 
-func (v *VirtualClusterNamespace) GetMode() Mode {
+func (v *VirtualClusterNamespace) GetMode() VirtualClusterNamespaceMode {
 	if v == nil {
-		return Mode("")
+		return VirtualClusterNamespaceMode("")
 	}
 	return v.Mode
 }

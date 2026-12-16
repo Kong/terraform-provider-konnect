@@ -22,6 +22,12 @@ func (r *AIGatewaySettingsResourceModel) RefreshFromSharedAIGatewaySettings(ctx 
 			r.AccessPolicyEngine = &tfTypes.AIGatewaySettingsAccessPolicyEngine{}
 			r.AccessPolicyEngine.Enabled = types.BoolPointerValue(resp.AccessPolicyEngine.Enabled)
 		}
+		if resp.BudgetStatus == nil {
+			r.BudgetStatus = nil
+		} else {
+			r.BudgetStatus = &tfTypes.AIGatewaySettingsBudgetStatus{}
+			r.BudgetStatus.Exposed = types.BoolPointerValue(resp.BudgetStatus.Exposed)
+		}
 		r.CreatedAt = types.StringPointerValue(typeconvert.TimePointerToStringPointer(resp.CreatedAt))
 		if len(resp.Labels) > 0 {
 			r.Labels = make(map[string]types.String, len(resp.Labels))
@@ -68,6 +74,35 @@ func (r *AIGatewaySettingsResourceModel) ToOperationsGetAiGatewaySettingsRequest
 	out := operations.GetAiGatewaySettingsRequest{
 		GatewayID: gatewayID,
 	}
+
+	return &out, diags
+}
+
+func (r *AIGatewaySettingsResourceModel) ToOperationsResetAiGatewaySettingsRequest(ctx context.Context) (*operations.ResetAiGatewaySettingsRequest, diag.Diagnostics) {
+	var diags diag.Diagnostics
+
+	var gatewayID string
+	gatewayID = r.GatewayID.ValueString()
+
+	requestBody, requestBodyDiags := r.ToOperationsResetAiGatewaySettingsRequestBody(ctx)
+	diags.Append(requestBodyDiags...)
+
+	if diags.HasError() {
+		return nil, diags
+	}
+
+	out := operations.ResetAiGatewaySettingsRequest{
+		GatewayID:   gatewayID,
+		RequestBody: *requestBody,
+	}
+
+	return &out, diags
+}
+
+func (r *AIGatewaySettingsResourceModel) ToOperationsResetAiGatewaySettingsRequestBody(ctx context.Context) (*operations.ResetAiGatewaySettingsRequestBody, diag.Diagnostics) {
+	var diags diag.Diagnostics
+
+	out := operations.ResetAiGatewaySettingsRequestBody{}
 
 	return &out, diags
 }
@@ -134,6 +169,18 @@ func (r *AIGatewaySettingsResourceModel) ToSharedUpdateAIGatewaySettingsRequest(
 			PayloadCapture: payloadCapture,
 		}
 	}
+	var budgetStatus *shared.AIGatewaySettingsBudgetStatus
+	if r.BudgetStatus != nil {
+		exposed := new(bool)
+		if !r.BudgetStatus.Exposed.IsUnknown() && !r.BudgetStatus.Exposed.IsNull() {
+			*exposed = r.BudgetStatus.Exposed.ValueBool()
+		} else {
+			exposed = nil
+		}
+		budgetStatus = &shared.AIGatewaySettingsBudgetStatus{
+			Exposed: exposed,
+		}
+	}
 	var accessPolicyEngine *shared.AIGatewaySettingsAccessPolicyEngine
 	if r.AccessPolicyEngine != nil {
 		enabled2 := new(bool)
@@ -162,6 +209,7 @@ func (r *AIGatewaySettingsResourceModel) ToSharedUpdateAIGatewaySettingsRequest(
 	}
 	out := shared.UpdateAIGatewaySettingsRequest{
 		Observability:      observability,
+		BudgetStatus:       budgetStatus,
 		AccessPolicyEngine: accessPolicyEngine,
 		Labels:             labels,
 		ManagedBy:          managedBy,

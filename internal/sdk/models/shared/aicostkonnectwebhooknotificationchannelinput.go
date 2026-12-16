@@ -6,30 +6,6 @@ import (
 	"github.com/kong/terraform-provider-konnect/v3/internal/sdk/internal/utils"
 )
 
-// KonnectWebhook - The Konnect Notification Hub destination that delivers the channel's events.
-type KonnectWebhook struct {
-	// The id of the Konnect Notification Hub destination that delivers this channel's events. It can't change after the channel is created.
-	DestinationID string `json:"destination_id"`
-}
-
-func (k KonnectWebhook) MarshalJSON() ([]byte, error) {
-	return utils.MarshalJSON(k, "", false)
-}
-
-func (k *KonnectWebhook) UnmarshalJSON(data []byte) error {
-	if err := utils.UnmarshalJSON(data, &k, "", false, []string{"destination_id"}); err != nil {
-		return err
-	}
-	return nil
-}
-
-func (k *KonnectWebhook) GetDestinationID() string {
-	if k == nil {
-		return ""
-	}
-	return k.DestinationID
-}
-
 // AICostKonnectWebhookNotificationChannelInput - The body of a request that creates a Konnect webhook channel.
 //
 // A Konnect webhook channel stores the id of a Konnect Notification Hub destination and publishes each delivery to it as a Hub event. An organization admin creates that destination in Konnect Notifications and picks it in the console, which creates its subscription; this service never calls Konnect Notification Hub.
@@ -56,16 +32,24 @@ type AICostKonnectWebhookNotificationChannelInput struct {
 	// Always `konnect_webhook` for a Konnect webhook channel, which stores a Konnect Notification Hub destination id in `konnect_webhook`.
 	//lint:ignore U1000 accessed via reflection for JSON marshaling
 	type_ string `const:"konnect_webhook" json:"type"`
-	// The Konnect Notification Hub destination that delivers the channel's events.
-	KonnectWebhook KonnectWebhook `json:"konnect_webhook"`
+	// The id of the Konnect Notification Hub destination that delivers this channel's events. It can't change after the channel is created.
+	DestinationID string `json:"destination_id"`
 }
 
 func (a AICostKonnectWebhookNotificationChannelInput) MarshalJSON() ([]byte, error) {
-	return utils.MarshalJSON(a, "", false)
+	jsonBytes, err := utils.MarshalJSON(a, "", false)
+	if err != nil {
+		return nil, err
+	}
+	out, err := utils.RunJQBytes(jsonBytes, ".konnect_webhook = { destination_id: .destination_id } | del(.destination_id)")
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
 }
 
 func (a *AICostKonnectWebhookNotificationChannelInput) UnmarshalJSON(data []byte) error {
-	if err := utils.UnmarshalJSON(data, &a, "", false, []string{"name", "type", "konnect_webhook"}); err != nil {
+	if err := utils.UnmarshalJSON(data, &a, "", false, []string{"name", "type", "destination_id"}); err != nil {
 		return err
 	}
 	return nil
@@ -96,9 +80,9 @@ func (a *AICostKonnectWebhookNotificationChannelInput) GetType() string {
 	return "konnect_webhook"
 }
 
-func (a *AICostKonnectWebhookNotificationChannelInput) GetKonnectWebhook() KonnectWebhook {
+func (a *AICostKonnectWebhookNotificationChannelInput) GetDestinationID() string {
 	if a == nil {
-		return KonnectWebhook{}
+		return ""
 	}
-	return a.KonnectWebhook
+	return a.DestinationID
 }

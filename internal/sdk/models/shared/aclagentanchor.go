@@ -3,44 +3,13 @@
 package shared
 
 import (
-	"encoding/json"
-	"fmt"
 	"github.com/kong/terraform-provider-konnect/v3/internal/sdk/internal/utils"
 )
 
-type ACLAgentAnchorType string
-
-const (
-	ACLAgentAnchorTypeAgent ACLAgentAnchorType = "agent"
-)
-
-func (e ACLAgentAnchorType) ToPointer() *ACLAgentAnchorType {
-	return &e
-}
-
-// ACLAgentAnchorTypeValues returns every known ACLAgentAnchorType value in schema order.
-func ACLAgentAnchorTypeValues() []ACLAgentAnchorType {
-	return []ACLAgentAnchorType{
-		ACLAgentAnchorTypeAgent,
-	}
-}
-func (e *ACLAgentAnchorType) UnmarshalJSON(data []byte) error {
-	var v string
-	if err := json.Unmarshal(data, &v); err != nil {
-		return err
-	}
-	switch v {
-	case "agent":
-		*e = ACLAgentAnchorType(v)
-		return nil
-	default:
-		return fmt.Errorf("invalid value for ACLAgentAnchorType: %v", v)
-	}
-}
-
 // ACLAgentAnchor - An agent anchor: with an id it applies to that agent; without an id it applies to every agent in the organization.
 type ACLAgentAnchor struct {
-	Type ACLAgentAnchorType `json:"type"`
+	//lint:ignore U1000 accessed via reflection for JSON marshaling
+	type_ string `const:"agent" json:"type"`
 	// The id of the anchored agent; omitted, the ACL applies to every agent in the organization.
 	//
 	ID *string `json:"id,omitempty"`
@@ -63,11 +32,8 @@ func (a *ACLAgentAnchor) UnmarshalJSON(data []byte) error {
 	return nil
 }
 
-func (a *ACLAgentAnchor) GetType() ACLAgentAnchorType {
-	if a == nil {
-		return ACLAgentAnchorType("")
-	}
-	return a.Type
+func (a *ACLAgentAnchor) GetType() string {
+	return "agent"
 }
 
 func (a *ACLAgentAnchor) GetID() *string {
@@ -89,47 +55,4 @@ func (a *ACLAgentAnchor) GetDisplayName() *string {
 		return nil
 	}
 	return a.DisplayName
-}
-
-// ACLAgentAnchorInput - An agent anchor: with an id it applies to that agent; without an id it applies to every agent in the organization.
-type ACLAgentAnchorInput struct {
-	Type ACLAgentAnchorType `json:"type"`
-	// The id of the anchored agent; omitted, the ACL applies to every agent in the organization.
-	//
-	ID *string `json:"id,omitempty"`
-	// The directory the agent lives in; required with the id and omitted without it. It is validated against the principal at write time.
-	//
-	DirectoryID *string `default:"null" json:"directory_id"`
-}
-
-func (a ACLAgentAnchorInput) MarshalJSON() ([]byte, error) {
-	return utils.MarshalJSON(a, "", false)
-}
-
-func (a *ACLAgentAnchorInput) UnmarshalJSON(data []byte) error {
-	if err := utils.UnmarshalJSON(data, &a, "", false, []string{"type"}); err != nil {
-		return err
-	}
-	return nil
-}
-
-func (a *ACLAgentAnchorInput) GetType() ACLAgentAnchorType {
-	if a == nil {
-		return ACLAgentAnchorType("")
-	}
-	return a.Type
-}
-
-func (a *ACLAgentAnchorInput) GetID() *string {
-	if a == nil {
-		return nil
-	}
-	return a.ID
-}
-
-func (a *ACLAgentAnchorInput) GetDirectoryID() *string {
-	if a == nil {
-		return nil
-	}
-	return a.DirectoryID
 }

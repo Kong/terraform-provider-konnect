@@ -33,9 +33,6 @@ type ACLAnchor struct {
 func CreateACLAnchorGroup(group ACLGroupAnchor) ACLAnchor {
 	typ := ACLAnchorTypeGroup
 
-	typStr := ACLGroupAnchorType(typ)
-	group.Type = typStr
-
 	return ACLAnchor{
 		ACLGroupAnchor: &group,
 		Type:           typ,
@@ -44,9 +41,6 @@ func CreateACLAnchorGroup(group ACLGroupAnchor) ACLAnchor {
 
 func CreateACLAnchorUser(user ACLUserAnchor) ACLAnchor {
 	typ := ACLAnchorTypeUser
-
-	typStr := ACLUserAnchorType(typ)
-	user.Type = typStr
 
 	return ACLAnchor{
 		ACLUserAnchor: &user,
@@ -57,9 +51,6 @@ func CreateACLAnchorUser(user ACLUserAnchor) ACLAnchor {
 func CreateACLAnchorAgent(agent ACLAgentAnchor) ACLAnchor {
 	typ := ACLAnchorTypeAgent
 
-	typStr := ACLAgentAnchorType(typ)
-	agent.Type = typStr
-
 	return ACLAnchor{
 		ACLAgentAnchor: &agent,
 		Type:           typ,
@@ -69,9 +60,6 @@ func CreateACLAnchorAgent(agent ACLAgentAnchor) ACLAnchor {
 func CreateACLAnchorProject(project ACLProjectAnchor) ACLAnchor {
 	typ := ACLAnchorTypeProject
 
-	typStr := ACLProjectAnchorType(typ)
-	project.Type = typStr
-
 	return ACLAnchor{
 		ACLProjectAnchor: &project,
 		Type:             typ,
@@ -80,9 +68,6 @@ func CreateACLAnchorProject(project ACLProjectAnchor) ACLAnchor {
 
 func CreateACLAnchorPrincipal(principal ACLPrincipalAnchor) ACLAnchor {
 	typ := ACLAnchorTypePrincipal
-
-	typStr := ACLPrincipalAnchorType(typ)
-	principal.Type = typStr
 
 	return ACLAnchor{
 		ACLPrincipalAnchor: &principal,

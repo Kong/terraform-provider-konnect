@@ -6,30 +6,6 @@ import (
 	"github.com/kong/terraform-provider-konnect/v3/internal/sdk/internal/utils"
 )
 
-// AICostKonnectWebhookNotificationChannelReplaceInputKonnectWebhook - The Konnect Notification Hub destination that delivers the channel's events.
-type AICostKonnectWebhookNotificationChannelReplaceInputKonnectWebhook struct {
-	// The id of the Konnect Notification Hub destination that delivers this channel's events. It can't change after the channel is created.
-	DestinationID string `json:"destination_id"`
-}
-
-func (a AICostKonnectWebhookNotificationChannelReplaceInputKonnectWebhook) MarshalJSON() ([]byte, error) {
-	return utils.MarshalJSON(a, "", false)
-}
-
-func (a *AICostKonnectWebhookNotificationChannelReplaceInputKonnectWebhook) UnmarshalJSON(data []byte) error {
-	if err := utils.UnmarshalJSON(data, &a, "", false, []string{"destination_id"}); err != nil {
-		return err
-	}
-	return nil
-}
-
-func (a *AICostKonnectWebhookNotificationChannelReplaceInputKonnectWebhook) GetDestinationID() string {
-	if a == nil {
-		return ""
-	}
-	return a.DestinationID
-}
-
 // AICostKonnectWebhookNotificationChannelReplaceInput - The body of a request that replaces a Konnect webhook channel. Only `name`, `labels`, and `managed_by` change: `konnect_webhook.destination_id` must equal the stored id, and a different one fails with `400`.
 type AICostKonnectWebhookNotificationChannelReplaceInput struct {
 	// A human-readable name for the channel.
@@ -42,16 +18,24 @@ type AICostKonnectWebhookNotificationChannelReplaceInput struct {
 	// Always `konnect_webhook` for a Konnect webhook channel, which stores a Konnect Notification Hub destination id in `konnect_webhook`.
 	//lint:ignore U1000 accessed via reflection for JSON marshaling
 	type_ string `const:"konnect_webhook" json:"type"`
-	// The Konnect Notification Hub destination that delivers the channel's events.
-	KonnectWebhook AICostKonnectWebhookNotificationChannelReplaceInputKonnectWebhook `json:"konnect_webhook"`
+	// The id of the Konnect Notification Hub destination that delivers this channel's events. It can't change after the channel is created.
+	DestinationID string `json:"destination_id"`
 }
 
 func (a AICostKonnectWebhookNotificationChannelReplaceInput) MarshalJSON() ([]byte, error) {
-	return utils.MarshalJSON(a, "", false)
+	jsonBytes, err := utils.MarshalJSON(a, "", false)
+	if err != nil {
+		return nil, err
+	}
+	out, err := utils.RunJQBytes(jsonBytes, ".konnect_webhook = { destination_id: .destination_id } | del(.destination_id)")
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
 }
 
 func (a *AICostKonnectWebhookNotificationChannelReplaceInput) UnmarshalJSON(data []byte) error {
-	if err := utils.UnmarshalJSON(data, &a, "", false, []string{"name", "type", "konnect_webhook"}); err != nil {
+	if err := utils.UnmarshalJSON(data, &a, "", false, []string{"name", "type", "destination_id"}); err != nil {
 		return err
 	}
 	return nil
@@ -82,9 +66,9 @@ func (a *AICostKonnectWebhookNotificationChannelReplaceInput) GetType() string {
 	return "konnect_webhook"
 }
 
-func (a *AICostKonnectWebhookNotificationChannelReplaceInput) GetKonnectWebhook() AICostKonnectWebhookNotificationChannelReplaceInputKonnectWebhook {
+func (a *AICostKonnectWebhookNotificationChannelReplaceInput) GetDestinationID() string {
 	if a == nil {
-		return AICostKonnectWebhookNotificationChannelReplaceInputKonnectWebhook{}
+		return ""
 	}
-	return a.KonnectWebhook
+	return a.DestinationID
 }

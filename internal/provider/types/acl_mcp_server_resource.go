@@ -9,5 +9,4 @@ import (
 type ACLMcpServerResource struct {
 	Name  types.String   `tfsdk:"name"`
 	Tools []types.String `tfsdk:"tools"`
-	Type  types.String   `tfsdk:"type"`
 }

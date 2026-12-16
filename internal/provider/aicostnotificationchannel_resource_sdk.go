@@ -47,10 +47,9 @@ func (r *AICostNotificationChannelResourceModel) RefreshFromSharedAICostNotifica
 			r.KonnectWebhook = &tfTypes.AICostKonnectWebhookNotificationChannel{}
 			r.KonnectWebhook.CreatedAt = types.StringValue(typeconvert.TimeToString(resp.AICostKonnectWebhookNotificationChannel.CreatedAt))
 			r.CreatedAt = r.KonnectWebhook.CreatedAt
+			r.KonnectWebhook.DestinationID = types.StringValue(resp.AICostKonnectWebhookNotificationChannel.DestinationID)
 			r.KonnectWebhook.ID = types.StringValue(resp.AICostKonnectWebhookNotificationChannel.ID)
 			r.ID = r.KonnectWebhook.ID
-			r.KonnectWebhook.KonnectWebhook = &tfTypes.KonnectWebhook{}
-			r.KonnectWebhook.KonnectWebhook.DestinationID = types.StringValue(resp.AICostKonnectWebhookNotificationChannel.KonnectWebhook.DestinationID)
 			if len(resp.AICostKonnectWebhookNotificationChannel.Labels) > 0 {
 				r.KonnectWebhook.Labels = make(map[string]types.String, len(resp.AICostKonnectWebhookNotificationChannel.Labels))
 				for key2, value2 := range resp.AICostKonnectWebhookNotificationChannel.Labels {
@@ -202,16 +201,13 @@ func (r *AICostNotificationChannelResourceModel) ToOperationsCreateCostNotificat
 			managedBy2[managedByKey2] = managedByInst2
 		}
 		var destinationID string
-		destinationID = r.KonnectWebhook.KonnectWebhook.DestinationID.ValueString()
+		destinationID = r.KonnectWebhook.DestinationID.ValueString()
 
-		konnectWebhook := shared.KonnectWebhook{
-			DestinationID: destinationID,
-		}
 		aiCostKonnectWebhookNotificationChannelInput = &shared.AICostKonnectWebhookNotificationChannelInput{
-			Name:           name2,
-			Labels:         labels2,
-			ManagedBy:      managedBy2,
-			KonnectWebhook: konnectWebhook,
+			Name:          name2,
+			Labels:        labels2,
+			ManagedBy:     managedBy2,
+			DestinationID: destinationID,
 		}
 	}
 	if aiCostKonnectWebhookNotificationChannelInput != nil {
@@ -375,16 +371,13 @@ func (r *AICostNotificationChannelResourceModel) ToOperationsUpsertCostNotificat
 			managedBy2[managedByKey2] = managedByInst2
 		}
 		var destinationID string
-		destinationID = r.KonnectWebhook.KonnectWebhook.DestinationID.ValueString()
+		destinationID = r.KonnectWebhook.DestinationID.ValueString()
 
-		konnectWebhook := shared.AICostKonnectWebhookNotificationChannelReplaceInputKonnectWebhook{
-			DestinationID: destinationID,
-		}
 		aiCostKonnectWebhookNotificationChannelReplaceInput = &shared.AICostKonnectWebhookNotificationChannelReplaceInput{
-			Name:           name2,
-			Labels:         labels2,
-			ManagedBy:      managedBy2,
-			KonnectWebhook: konnectWebhook,
+			Name:          name2,
+			Labels:        labels2,
+			ManagedBy:     managedBy2,
+			DestinationID: destinationID,
 		}
 	}
 	if aiCostKonnectWebhookNotificationChannelReplaceInput != nil {

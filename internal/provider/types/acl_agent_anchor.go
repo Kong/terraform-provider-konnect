@@ -10,5 +10,4 @@ type ACLAgentAnchor struct {
 	DirectoryID types.String `tfsdk:"directory_id"`
 	DisplayName types.String `tfsdk:"display_name"`
 	ID          types.String `tfsdk:"id"`
-	Type        types.String `tfsdk:"type"`
 }

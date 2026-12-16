@@ -17,6 +17,9 @@ resource "konnect_ai_gateway_settings" "my_aigatewaysettings" {
   access_policy_engine = {
     enabled = true
   }
+  budget_status = {
+    exposed = true
+  }
   gateway_id = "5f9fd312-a987-4628-b4c5-bb4f4fddd5f7"
   labels = {
     key = "value"
@@ -49,6 +52,11 @@ resource "konnect_ai_gateway_settings" "my_aigatewaysettings" {
 policies of the organization are evaluated on every request of the AI Gateway.
 
 **Requires a minimum runtime version of `2.4`**. (see [below for nested schema](#nestedatt--access_policy_engine))
+- `budget_status` (Attributes) Budget status information for the callers of the AI Gateway. When exposed, a caller can
+use their own credential to read the spend recorded for them and the budgets that apply to
+them. A caller can only read their own information.
+
+**Requires a minimum runtime version of `2.4`**. (see [below for nested schema](#nestedatt--budget_status))
 - `labels` (Map of String) Public labels store information about an entity that can be used for filtering a list of objects.
 
 Public labels are intended to store **PUBLIC** metadata. 
@@ -75,6 +83,14 @@ are sent to Konnect.
 Optional:
 
 - `enabled` (Boolean) Whether access policies are evaluated on every request. Default: false
+
+
+<a id="nestedatt--budget_status"></a>
+### Nested Schema for `budget_status`
+
+Optional:
+
+- `exposed` (Boolean) Whether callers can read their spend and budgets from the AI Gateway. Default: true
 
 
 <a id="nestedatt--observability"></a>

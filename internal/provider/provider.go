@@ -161,6 +161,7 @@ func (p *KonnectProvider) Actions(_ context.Context) []func() action.Action {
 
 func (p *KonnectProvider) Resources(ctx context.Context) []func() resource.Resource {
 	return []func() resource.Resource{
+		NewAICostAttributionPluginResource,
 		NewAICostBudgetResource,
 		NewAICostBudgetNotificationRuleResource,
 		NewAICostExportScheduleResource,
@@ -200,6 +201,8 @@ func (p *KonnectProvider) Resources(ctx context.Context) []func() resource.Resou
 		NewAuditLogResource,
 		NewAuditLogDestinationResource,
 		NewAuthenticationSettingsResource,
+		NewBotDetectorRuleResource,
+		NewBotDetectorSettingsResource,
 		NewCmekResource,
 		NewCatalogAiModelResource,
 		NewCatalogAiModelImplementationResource,
@@ -417,7 +420,6 @@ func (p *KonnectProvider) Resources(ctx context.Context) []func() resource.Resou
 		NewPortalResource,
 		NewPortalAppearanceResource,
 		NewPortalApplicationResource,
-		NewPortalApplicationCredentialResource,
 		NewPortalApplicationRegistrationResource,
 		NewPortalAuditLogWebhookResource,
 		NewPortalAuthResource,

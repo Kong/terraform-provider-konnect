@@ -7,30 +7,6 @@ import (
 	"time"
 )
 
-// AICostKonnectWebhookNotificationChannelKonnectWebhook - The Konnect Notification Hub destination that delivers the channel's events.
-type AICostKonnectWebhookNotificationChannelKonnectWebhook struct {
-	// The id of the Konnect Notification Hub destination that delivers this channel's events. It can't change after the channel is created.
-	DestinationID string `json:"destination_id"`
-}
-
-func (a AICostKonnectWebhookNotificationChannelKonnectWebhook) MarshalJSON() ([]byte, error) {
-	return utils.MarshalJSON(a, "", false)
-}
-
-func (a *AICostKonnectWebhookNotificationChannelKonnectWebhook) UnmarshalJSON(data []byte) error {
-	if err := utils.UnmarshalJSON(data, &a, "", false, []string{"destination_id"}); err != nil {
-		return err
-	}
-	return nil
-}
-
-func (a *AICostKonnectWebhookNotificationChannelKonnectWebhook) GetDestinationID() string {
-	if a == nil {
-		return ""
-	}
-	return a.DestinationID
-}
-
 // AICostKonnectWebhookNotificationChannel - A Konnect webhook channel stores the id of a Konnect Notification Hub destination and publishes each delivery to it as a Hub event. An organization admin creates that destination in Konnect Notifications and picks it in the console, which creates its subscription; this service never calls Konnect Notification Hub.
 //
 // A caller who creates a channel through the API does the same steps with an organization admin's credentials:
@@ -58,8 +34,8 @@ type AICostKonnectWebhookNotificationChannel struct {
 	// Always `konnect_webhook` for a Konnect webhook channel, which stores a Konnect Notification Hub destination id in `konnect_webhook`.
 	//lint:ignore U1000 accessed via reflection for JSON marshaling
 	type_ string `const:"konnect_webhook" json:"type"`
-	// The Konnect Notification Hub destination that delivers the channel's events.
-	KonnectWebhook AICostKonnectWebhookNotificationChannelKonnectWebhook `json:"konnect_webhook"`
+	// The id of the Konnect Notification Hub destination that delivers this channel's events. It can't change after the channel is created.
+	DestinationID string `json:"destination_id"`
 }
 
 func (a AICostKonnectWebhookNotificationChannel) MarshalJSON() ([]byte, error) {
@@ -67,7 +43,12 @@ func (a AICostKonnectWebhookNotificationChannel) MarshalJSON() ([]byte, error) {
 }
 
 func (a *AICostKonnectWebhookNotificationChannel) UnmarshalJSON(data []byte) error {
-	if err := utils.UnmarshalJSON(data, &a, "", false, []string{"id", "name", "labels", "managed_by", "created_at", "updated_at", "type", "konnect_webhook"}); err != nil {
+	if out, err := utils.RunJQBytes(data, ". + { destination_id: .konnect_webhook.destination_id } | del(.konnect_webhook)"); err != nil {
+		return err
+	} else {
+		data = out
+	}
+	if err := utils.UnmarshalJSON(data, &a, "", false, []string{"id", "name", "labels", "managed_by", "created_at", "updated_at", "type", "destination_id"}); err != nil {
 		return err
 	}
 	return nil
@@ -119,9 +100,9 @@ func (a *AICostKonnectWebhookNotificationChannel) GetType() string {
 	return "konnect_webhook"
 }
 
-func (a *AICostKonnectWebhookNotificationChannel) GetKonnectWebhook() AICostKonnectWebhookNotificationChannelKonnectWebhook {
+func (a *AICostKonnectWebhookNotificationChannel) GetDestinationID() string {
 	if a == nil {
-		return AICostKonnectWebhookNotificationChannelKonnectWebhook{}
+		return ""
 	}
-	return a.KonnectWebhook
+	return a.DestinationID
 }

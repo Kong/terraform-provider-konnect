@@ -7,11 +7,11 @@ import (
 )
 
 type AICostKonnectWebhookNotificationChannel struct {
-	CreatedAt      types.String            `tfsdk:"created_at"`
-	ID             types.String            `tfsdk:"id"`
-	KonnectWebhook *KonnectWebhook         `tfsdk:"konnect_webhook"`
-	Labels         map[string]types.String `tfsdk:"labels"`
-	ManagedBy      map[string]types.String `tfsdk:"managed_by"`
-	Name           types.String            `tfsdk:"name"`
-	UpdatedAt      types.String            `tfsdk:"updated_at"`
+	CreatedAt     types.String            `tfsdk:"created_at"`
+	DestinationID types.String            `tfsdk:"destination_id"`
+	ID            types.String            `tfsdk:"id"`
+	Labels        map[string]types.String `tfsdk:"labels"`
+	ManagedBy     map[string]types.String `tfsdk:"managed_by"`
+	Name          types.String            `tfsdk:"name"`
+	UpdatedAt     types.String            `tfsdk:"updated_at"`
 }

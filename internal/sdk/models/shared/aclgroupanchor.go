@@ -3,44 +3,13 @@
 package shared
 
 import (
-	"encoding/json"
-	"fmt"
 	"github.com/kong/terraform-provider-konnect/v3/internal/sdk/internal/utils"
 )
 
-type ACLGroupAnchorType string
-
-const (
-	ACLGroupAnchorTypeGroup ACLGroupAnchorType = "group"
-)
-
-func (e ACLGroupAnchorType) ToPointer() *ACLGroupAnchorType {
-	return &e
-}
-
-// ACLGroupAnchorTypeValues returns every known ACLGroupAnchorType value in schema order.
-func ACLGroupAnchorTypeValues() []ACLGroupAnchorType {
-	return []ACLGroupAnchorType{
-		ACLGroupAnchorTypeGroup,
-	}
-}
-func (e *ACLGroupAnchorType) UnmarshalJSON(data []byte) error {
-	var v string
-	if err := json.Unmarshal(data, &v); err != nil {
-		return err
-	}
-	switch v {
-	case "group":
-		*e = ACLGroupAnchorType(v)
-		return nil
-	default:
-		return fmt.Errorf("invalid value for ACLGroupAnchorType: %v", v)
-	}
-}
-
 // ACLGroupAnchor - A group anchor: with an id it applies to every principal that is a member of the group. Without an id it applies to every group that calls with its own API key, and not to group members. A team cannot be anchored, and since a team never calls as itself, an anchor without an id covers neither teams nor their members. A project is anchored with a project anchor, not a group anchor.
 type ACLGroupAnchor struct {
-	Type ACLGroupAnchorType `json:"type"`
+	//lint:ignore U1000 accessed via reflection for JSON marshaling
+	type_ string `const:"group" json:"type"`
 	// The id of the anchored group principal; omitted, the ACL applies to every group in the organization calling as itself.
 	//
 	ID *string `json:"id,omitempty"`
@@ -63,11 +32,8 @@ func (a *ACLGroupAnchor) UnmarshalJSON(data []byte) error {
 	return nil
 }
 
-func (a *ACLGroupAnchor) GetType() ACLGroupAnchorType {
-	if a == nil {
-		return ACLGroupAnchorType("")
-	}
-	return a.Type
+func (a *ACLGroupAnchor) GetType() string {
+	return "group"
 }
 
 func (a *ACLGroupAnchor) GetID() *string {
@@ -89,47 +55,4 @@ func (a *ACLGroupAnchor) GetDisplayName() *string {
 		return nil
 	}
 	return a.DisplayName
-}
-
-// ACLGroupAnchorInput - A group anchor: with an id it applies to every principal that is a member of the group. Without an id it applies to every group that calls with its own API key, and not to group members. A team cannot be anchored, and since a team never calls as itself, an anchor without an id covers neither teams nor their members. A project is anchored with a project anchor, not a group anchor.
-type ACLGroupAnchorInput struct {
-	Type ACLGroupAnchorType `json:"type"`
-	// The id of the anchored group principal; omitted, the ACL applies to every group in the organization calling as itself.
-	//
-	ID *string `json:"id,omitempty"`
-	// The directory the group lives in; required with the id and omitted without it. It is validated against the principal at write time.
-	//
-	DirectoryID *string `default:"null" json:"directory_id"`
-}
-
-func (a ACLGroupAnchorInput) MarshalJSON() ([]byte, error) {
-	return utils.MarshalJSON(a, "", false)
-}
-
-func (a *ACLGroupAnchorInput) UnmarshalJSON(data []byte) error {
-	if err := utils.UnmarshalJSON(data, &a, "", false, []string{"type"}); err != nil {
-		return err
-	}
-	return nil
-}
-
-func (a *ACLGroupAnchorInput) GetType() ACLGroupAnchorType {
-	if a == nil {
-		return ACLGroupAnchorType("")
-	}
-	return a.Type
-}
-
-func (a *ACLGroupAnchorInput) GetID() *string {
-	if a == nil {
-		return nil
-	}
-	return a.ID
-}
-
-func (a *ACLGroupAnchorInput) GetDirectoryID() *string {
-	if a == nil {
-		return nil
-	}
-	return a.DirectoryID
 }

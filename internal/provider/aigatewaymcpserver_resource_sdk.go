@@ -503,10 +503,10 @@ func (r *AIGatewayMCPServerResourceModel) RefreshFromSharedAIGatewayMCPServer(ct
 			r.ConversionListener.CreatedAt = types.StringValue(typeconvert.TimeToString(resp.AIGatewayMCPServerConversionListenerResponse.CreatedAt))
 			r.CreatedAt = r.ConversionListener.CreatedAt
 			if resp.AIGatewayMCPServerConversionListenerResponse.Datastores != nil {
-				r.ConversionListener.Datastores = []tfTypes.AIGatewayDatastoreRef{}
+				r.ConversionListener.Datastores = []tfTypes.AICostAttributionPluginPrefixMapping{}
 
 				for _, datastoresItem := range resp.AIGatewayMCPServerConversionListenerResponse.Datastores {
-					var datastores tfTypes.AIGatewayDatastoreRef
+					var datastores tfTypes.AICostAttributionPluginPrefixMapping
 
 					datastores.Name = types.StringValue(datastoresItem.Name)
 
@@ -974,10 +974,10 @@ func (r *AIGatewayMCPServerResourceModel) RefreshFromSharedAIGatewayMCPServer(ct
 			r.ConversionOnly.CreatedAt = types.StringValue(typeconvert.TimeToString(resp.AIGatewayMCPServerConversionOnlyResponse.CreatedAt))
 			r.CreatedAt = r.ConversionOnly.CreatedAt
 			if resp.AIGatewayMCPServerConversionOnlyResponse.Datastores != nil {
-				r.ConversionOnly.Datastores = []tfTypes.AIGatewayDatastoreRef{}
+				r.ConversionOnly.Datastores = []tfTypes.AICostAttributionPluginPrefixMapping{}
 
 				for _, datastoresItem1 := range resp.AIGatewayMCPServerConversionOnlyResponse.Datastores {
-					var datastores1 tfTypes.AIGatewayDatastoreRef
+					var datastores1 tfTypes.AICostAttributionPluginPrefixMapping
 
 					datastores1.Name = types.StringValue(datastoresItem1.Name)
 
@@ -1724,10 +1724,10 @@ func (r *AIGatewayMCPServerResourceModel) RefreshFromSharedAIGatewayMCPServer(ct
 			r.Listener.CreatedAt = types.StringValue(typeconvert.TimeToString(resp.AIGatewayMCPServerListenerResponse.CreatedAt))
 			r.CreatedAt = r.Listener.CreatedAt
 			if resp.AIGatewayMCPServerListenerResponse.Datastores != nil {
-				r.Listener.Datastores = []tfTypes.AIGatewayDatastoreRef{}
+				r.Listener.Datastores = []tfTypes.AICostAttributionPluginPrefixMapping{}
 
 				for _, datastoresItem2 := range resp.AIGatewayMCPServerListenerResponse.Datastores {
-					var datastores2 tfTypes.AIGatewayDatastoreRef
+					var datastores2 tfTypes.AICostAttributionPluginPrefixMapping
 
 					datastores2.Name = types.StringValue(datastoresItem2.Name)
 
@@ -2446,10 +2446,10 @@ func (r *AIGatewayMCPServerResourceModel) RefreshFromSharedAIGatewayMCPServer(ct
 			r.PassthroughListener.CreatedAt = types.StringValue(typeconvert.TimeToString(resp.AIGatewayMCPServerPassthroughListenerResponse.CreatedAt))
 			r.CreatedAt = r.PassthroughListener.CreatedAt
 			if resp.AIGatewayMCPServerPassthroughListenerResponse.Datastores != nil {
-				r.PassthroughListener.Datastores = []tfTypes.AIGatewayDatastoreRef{}
+				r.PassthroughListener.Datastores = []tfTypes.AICostAttributionPluginPrefixMapping{}
 
 				for _, datastoresItem3 := range resp.AIGatewayMCPServerPassthroughListenerResponse.Datastores {
-					var datastores3 tfTypes.AIGatewayDatastoreRef
+					var datastores3 tfTypes.AICostAttributionPluginPrefixMapping
 
 					datastores3.Name = types.StringValue(datastoresItem3.Name)
 
@@ -3036,10 +3036,10 @@ func (r *AIGatewayMCPServerResourceModel) RefreshFromSharedAIGatewayMCPServer(ct
 			r.UpstreamServer.CreatedAt = types.StringValue(typeconvert.TimeToString(resp.AIGatewayMCPServerUpstreamServerResponse.CreatedAt))
 			r.CreatedAt = r.UpstreamServer.CreatedAt
 			if resp.AIGatewayMCPServerUpstreamServerResponse.Datastores != nil {
-				r.UpstreamServer.Datastores = []tfTypes.AIGatewayDatastoreRef{}
+				r.UpstreamServer.Datastores = []tfTypes.AICostAttributionPluginPrefixMapping{}
 
 				for _, datastoresItem4 := range resp.AIGatewayMCPServerUpstreamServerResponse.Datastores {
-					var datastores4 tfTypes.AIGatewayDatastoreRef
+					var datastores4 tfTypes.AICostAttributionPluginPrefixMapping
 
 					datastores4.Name = types.StringValue(datastoresItem4.Name)
 

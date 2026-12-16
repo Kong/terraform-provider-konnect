@@ -3,44 +3,13 @@
 package shared
 
 import (
-	"encoding/json"
-	"fmt"
 	"github.com/kong/terraform-provider-konnect/v3/internal/sdk/internal/utils"
 )
 
-type ACLProjectAnchorType string
-
-const (
-	ACLProjectAnchorTypeProject ACLProjectAnchorType = "project"
-)
-
-func (e ACLProjectAnchorType) ToPointer() *ACLProjectAnchorType {
-	return &e
-}
-
-// ACLProjectAnchorTypeValues returns every known ACLProjectAnchorType value in schema order.
-func ACLProjectAnchorTypeValues() []ACLProjectAnchorType {
-	return []ACLProjectAnchorType{
-		ACLProjectAnchorTypeProject,
-	}
-}
-func (e *ACLProjectAnchorType) UnmarshalJSON(data []byte) error {
-	var v string
-	if err := json.Unmarshal(data, &v); err != nil {
-		return err
-	}
-	switch v {
-	case "project":
-		*e = ACLProjectAnchorType(v)
-		return nil
-	default:
-		return fmt.Errorf("invalid value for ACLProjectAnchorType: %v", v)
-	}
-}
-
 // ACLProjectAnchor - A project anchor: with an id it applies to the project itself, the principal a call made with one of the project's API keys authenticates as; without an id it applies to every project in the organization the same way. It never applies to project members.
 type ACLProjectAnchor struct {
-	Type ACLProjectAnchorType `json:"type"`
+	//lint:ignore U1000 accessed via reflection for JSON marshaling
+	type_ string `const:"project" json:"type"`
 	// The id of the anchored project principal; omitted, the ACL applies to every project in the organization.
 	//
 	ID *string `json:"id,omitempty"`
@@ -63,11 +32,8 @@ func (a *ACLProjectAnchor) UnmarshalJSON(data []byte) error {
 	return nil
 }
 
-func (a *ACLProjectAnchor) GetType() ACLProjectAnchorType {
-	if a == nil {
-		return ACLProjectAnchorType("")
-	}
-	return a.Type
+func (a *ACLProjectAnchor) GetType() string {
+	return "project"
 }
 
 func (a *ACLProjectAnchor) GetID() *string {
@@ -89,47 +55,4 @@ func (a *ACLProjectAnchor) GetDisplayName() *string {
 		return nil
 	}
 	return a.DisplayName
-}
-
-// ACLProjectAnchorInput - A project anchor: with an id it applies to the project itself, the principal a call made with one of the project's API keys authenticates as; without an id it applies to every project in the organization the same way. It never applies to project members.
-type ACLProjectAnchorInput struct {
-	Type ACLProjectAnchorType `json:"type"`
-	// The id of the anchored project principal; omitted, the ACL applies to every project in the organization.
-	//
-	ID *string `json:"id,omitempty"`
-	// The directory the project lives in; required with the id and omitted without it. It is validated against the principal at write time.
-	//
-	DirectoryID *string `default:"null" json:"directory_id"`
-}
-
-func (a ACLProjectAnchorInput) MarshalJSON() ([]byte, error) {
-	return utils.MarshalJSON(a, "", false)
-}
-
-func (a *ACLProjectAnchorInput) UnmarshalJSON(data []byte) error {
-	if err := utils.UnmarshalJSON(data, &a, "", false, []string{"type"}); err != nil {
-		return err
-	}
-	return nil
-}
-
-func (a *ACLProjectAnchorInput) GetType() ACLProjectAnchorType {
-	if a == nil {
-		return ACLProjectAnchorType("")
-	}
-	return a.Type
-}
-
-func (a *ACLProjectAnchorInput) GetID() *string {
-	if a == nil {
-		return nil
-	}
-	return a.ID
-}
-
-func (a *ACLProjectAnchorInput) GetDirectoryID() *string {
-	if a == nil {
-		return nil
-	}
-	return a.DirectoryID
 }

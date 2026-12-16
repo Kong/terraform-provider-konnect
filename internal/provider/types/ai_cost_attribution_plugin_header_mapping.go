@@ -6,6 +6,7 @@ import (
 	"github.com/hashicorp/terraform-plugin-framework/types"
 )
 
-type KonnectWebhook struct {
-	DestinationID types.String `tfsdk:"destination_id"`
+type AICostAttributionPluginHeaderMapping struct {
+	Name   types.String `tfsdk:"name"`
+	TagKey types.String `tfsdk:"tag_key"`
 }

@@ -99,15 +99,6 @@ func (r *IdentityACLResource) Schema(ctx context.Context, req resource.SchemaReq
 										Optional:    true,
 										Description: `The id of the anchored agent; omitted, the ACL applies to every agent in the organization.`,
 									},
-									"type": schema.StringAttribute{
-										Computed:    true,
-										Optional:    true,
-										Description: `Not Null; must be "agent"`,
-										Validators: []validator.String{
-											speakeasy_stringvalidators.NotNull(),
-											stringvalidator.OneOf("agent"),
-										},
-									},
 								},
 								Description: `An agent anchor: with an id it applies to that agent; without an id it applies to every agent in the organization.`,
 								Validators: []validator.Object{
@@ -137,15 +128,6 @@ func (r *IdentityACLResource) Schema(ctx context.Context, req resource.SchemaReq
 										Computed:    true,
 										Optional:    true,
 										Description: `The id of the anchored group principal; omitted, the ACL applies to every group in the organization calling as itself.`,
-									},
-									"type": schema.StringAttribute{
-										Computed:    true,
-										Optional:    true,
-										Description: `Not Null; must be "group"`,
-										Validators: []validator.String{
-											speakeasy_stringvalidators.NotNull(),
-											stringvalidator.OneOf("group"),
-										},
 									},
 								},
 								Description: `A group anchor: with an id it applies to every principal that is a member of the group. Without an id it applies to every group that calls with its own API key, and not to group members. A team cannot be anchored, and since a team never calls as itself, an anchor without an id covers neither teams nor their members. A project is anchored with a project anchor, not a group anchor.`,
@@ -177,17 +159,6 @@ func (r *IdentityACLResource) Schema(ctx context.Context, req resource.SchemaReq
 										Optional:    true,
 										Description: `The id of the anchored base principal; omitted, the ACL applies to every base principal in the organization.`,
 									},
-									"type": schema.StringAttribute{
-										Computed:    true,
-										Optional:    true,
-										Description: `Not Null; must be "principal"`,
-										Validators: []validator.String{
-											speakeasy_stringvalidators.NotNull(),
-											stringvalidator.OneOf(
-												"principal",
-											),
-										},
-									},
 								},
 								Description: `A base principal anchor. A base principal is a principal with no type, which the identity auth API reports as ` + "`" + `principal` + "`" + `. With an id it applies to that principal; without an id it applies to every base principal in the organization, and not to users, agents, groups or projects. To cover every principal, omit the anchor.`,
 								Validators: []validator.Object{
@@ -218,15 +189,6 @@ func (r *IdentityACLResource) Schema(ctx context.Context, req resource.SchemaReq
 										Optional:    true,
 										Description: `The id of the anchored project principal; omitted, the ACL applies to every project in the organization.`,
 									},
-									"type": schema.StringAttribute{
-										Computed:    true,
-										Optional:    true,
-										Description: `Not Null; must be "project"`,
-										Validators: []validator.String{
-											speakeasy_stringvalidators.NotNull(),
-											stringvalidator.OneOf("project"),
-										},
-									},
 								},
 								Description: `A project anchor: with an id it applies to the project itself, the principal a call made with one of the project's API keys authenticates as; without an id it applies to every project in the organization the same way. It never applies to project members.`,
 								Validators: []validator.Object{
@@ -256,15 +218,6 @@ func (r *IdentityACLResource) Schema(ctx context.Context, req resource.SchemaReq
 										Computed:    true,
 										Optional:    true,
 										Description: `The id of the anchored user; omitted, the ACL applies to every user in the organization.`,
-									},
-									"type": schema.StringAttribute{
-										Computed:    true,
-										Optional:    true,
-										Description: `Not Null; must be "user"`,
-										Validators: []validator.String{
-											speakeasy_stringvalidators.NotNull(),
-											stringvalidator.OneOf("user"),
-										},
 									},
 								},
 								Description: `A user anchor: with an id it applies to that user; without an id it applies to every user in the organization.`,
@@ -366,17 +319,6 @@ func (r *IdentityACLResource) Schema(ctx context.Context, req resource.SchemaReq
 												listvalidator.SizeAtMost(64),
 											},
 										},
-										"type": schema.StringAttribute{
-											Computed:    true,
-											Optional:    true,
-											Description: `The resource's type: an MCP server. Not Null; must be "McpServer"`,
-											Validators: []validator.String{
-												speakeasy_stringvalidators.NotNull(),
-												stringvalidator.OneOf(
-													"McpServer",
-												),
-											},
-										},
 									},
 									Description: `A Model Context Protocol server targeted by the ACL, selected by its id, or every server with the id ` + "`" + `*` + "`" + `. Without ` + "`" + `tools` + "`" + `, the ACL covers every MCP action on the server — the session and every tool call: whole-server coverage. With ` + "`" + `tools` + "`" + `, it selects individual tools by name: tool selection is by tool name alone, so it spans every server exposing a tool with that name. An allow also opens the server's session (` + "`" + `initialize` + "`" + `, ` + "`" + `tools/list` + "`" + `, notifications, the event stream); a whole-server deny closes it, while a deny on selected tools leaves it open for the other tools. Gateways enforce MCP ACLs only when MCP enforcement is enabled in their access policy configuration; without it, MCP requests are not checked against ACLs and are let through.`,
 									Validators: []validator.Object{
@@ -388,7 +330,7 @@ func (r *IdentityACLResource) Schema(ctx context.Context, req resource.SchemaReq
 								"model": schema.SingleNestedAttribute{
 									Optional: true,
 									Attributes: map[string]schema.Attribute{
-										"model_id": schema.StringAttribute{
+										"id": schema.StringAttribute{
 											Computed:    true,
 											Optional:    true,
 											Description: `The model reference targeted by the ACL: the model's alias when one is configured, else its name, following the rules of ` + "`" + `AclResourceName` + "`" + `. The value ` + "`" + `*` + "`" + ` alone selects every model; with a ` + "`" + `provider` + "`" + `, every model of that provider. In the generated CEDAR policy this value appears in the ` + "`" + `resource.model_id` + "`" + ` condition. Not Null`,
@@ -405,15 +347,6 @@ func (r *IdentityACLResource) Schema(ctx context.Context, req resource.SchemaReq
 											Validators: []validator.String{
 												stringvalidator.UTF8LengthBetween(1, 255),
 												stringvalidator.RegexMatches(regexp.MustCompile(`^[a-zA-Z0-9][a-zA-Z0-9._:/-]*$`), "must match pattern "+regexp.MustCompile(`^[a-zA-Z0-9][a-zA-Z0-9._:/-]*$`).String()),
-											},
-										},
-										"type": schema.StringAttribute{
-											Computed:    true,
-											Optional:    true,
-											Description: `The resource's type: an upstream AI model. Not Null; must be "Model"`,
-											Validators: []validator.String{
-												speakeasy_stringvalidators.NotNull(),
-												stringvalidator.OneOf("Model"),
 											},
 										},
 									},
@@ -561,17 +494,6 @@ func (r *IdentityACLResource) Schema(ctx context.Context, req resource.SchemaReq
 												listvalidator.SizeAtMost(64),
 											},
 										},
-										"type": schema.StringAttribute{
-											Computed:    true,
-											Optional:    true,
-											Description: `The resource's type: an MCP server. Not Null; must be "McpServer"`,
-											Validators: []validator.String{
-												speakeasy_stringvalidators.NotNull(),
-												stringvalidator.OneOf(
-													"McpServer",
-												),
-											},
-										},
 									},
 									Description: `A Model Context Protocol server targeted by the ACL, selected by its id, or every server with the id ` + "`" + `*` + "`" + `. Without ` + "`" + `tools` + "`" + `, the ACL covers every MCP action on the server — the session and every tool call: whole-server coverage. With ` + "`" + `tools` + "`" + `, it selects individual tools by name: tool selection is by tool name alone, so it spans every server exposing a tool with that name. An allow also opens the server's session (` + "`" + `initialize` + "`" + `, ` + "`" + `tools/list` + "`" + `, notifications, the event stream); a whole-server deny closes it, while a deny on selected tools leaves it open for the other tools. Gateways enforce MCP ACLs only when MCP enforcement is enabled in their access policy configuration; without it, MCP requests are not checked against ACLs and are let through.`,
 									Validators: []validator.Object{
@@ -583,7 +505,7 @@ func (r *IdentityACLResource) Schema(ctx context.Context, req resource.SchemaReq
 								"model": schema.SingleNestedAttribute{
 									Optional: true,
 									Attributes: map[string]schema.Attribute{
-										"model_id": schema.StringAttribute{
+										"id": schema.StringAttribute{
 											Computed:    true,
 											Optional:    true,
 											Description: `The model reference targeted by the ACL: the model's alias when one is configured, else its name, following the rules of ` + "`" + `AclResourceName` + "`" + `. The value ` + "`" + `*` + "`" + ` alone selects every model; with a ` + "`" + `provider` + "`" + `, every model of that provider. In the generated CEDAR policy this value appears in the ` + "`" + `resource.model_id` + "`" + ` condition. Not Null`,
@@ -600,15 +522,6 @@ func (r *IdentityACLResource) Schema(ctx context.Context, req resource.SchemaReq
 											Validators: []validator.String{
 												stringvalidator.UTF8LengthBetween(1, 255),
 												stringvalidator.RegexMatches(regexp.MustCompile(`^[a-zA-Z0-9][a-zA-Z0-9._:/-]*$`), "must match pattern "+regexp.MustCompile(`^[a-zA-Z0-9][a-zA-Z0-9._:/-]*$`).String()),
-											},
-										},
-										"type": schema.StringAttribute{
-											Computed:    true,
-											Optional:    true,
-											Description: `The resource's type: an upstream AI model. Not Null; must be "Model"`,
-											Validators: []validator.String{
-												speakeasy_stringvalidators.NotNull(),
-												stringvalidator.OneOf("Model"),
 											},
 										},
 									},

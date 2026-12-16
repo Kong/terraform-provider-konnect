@@ -36,6 +36,7 @@ type AIGatewaySettingsResource struct {
 // AIGatewaySettingsResourceModel describes the resource data model.
 type AIGatewaySettingsResourceModel struct {
 	AccessPolicyEngine *tfTypes.AIGatewaySettingsAccessPolicyEngine `tfsdk:"access_policy_engine"`
+	BudgetStatus       *tfTypes.AIGatewaySettingsBudgetStatus       `tfsdk:"budget_status"`
 	CreatedAt          types.String                                 `tfsdk:"created_at"`
 	GatewayID          types.String                                 `tfsdk:"gateway_id"`
 	Labels             map[string]types.String                      `tfsdk:"labels"`
@@ -64,6 +65,22 @@ func (r *AIGatewaySettingsResource) Schema(ctx context.Context, req resource.Sch
 				},
 				MarkdownDescription: `The access policy engine for all traffic of the AI Gateway. When enabled, the access` + "\n" +
 					`policies of the organization are evaluated on every request of the AI Gateway.` + "\n" +
+					`` + "\n" +
+					`**Requires a minimum runtime version of ` + "`" + `2.4` + "`" + `**.`,
+			},
+			"budget_status": schema.SingleNestedAttribute{
+				Optional: true,
+				Attributes: map[string]schema.Attribute{
+					"exposed": schema.BoolAttribute{
+						Computed:    true,
+						Optional:    true,
+						Default:     booldefault.StaticBool(true),
+						Description: `Whether callers can read their spend and budgets from the AI Gateway. Default: true`,
+					},
+				},
+				MarkdownDescription: `Budget status information for the callers of the AI Gateway. When exposed, a caller can` + "\n" +
+					`use their own credential to read the spend recorded for them and the budgets that apply to` + "\n" +
+					`them. A caller can only read their own information.` + "\n" +
 					`` + "\n" +
 					`**Requires a minimum runtime version of ` + "`" + `2.4` + "`" + `**.`,
 			},
@@ -439,7 +456,32 @@ func (r *AIGatewaySettingsResource) Delete(ctx context.Context, req resource.Del
 		return
 	}
 
-	// Not Implemented; entity does not have a configured DELETE operation
+	request, requestDiags := data.ToOperationsResetAiGatewaySettingsRequest(ctx)
+	resp.Diagnostics.Append(requestDiags...)
+
+	if resp.Diagnostics.HasError() {
+		return
+	}
+	res, err := r.client.AIGatewaySettings.ResetAiGatewaySettings(ctx, *request)
+	if err != nil {
+		resp.Diagnostics.AddError("failure to invoke API", redactSensitiveValues(ctx, err.Error()))
+		if res != nil && res.RawResponse != nil {
+			resp.Diagnostics.AddError("unexpected http request/response", debugResponse(res.RawResponse))
+		}
+		return
+	}
+	if res == nil {
+		resp.Diagnostics.AddError("unexpected response from API", fmt.Sprintf("%v", res))
+		return
+	}
+	switch res.StatusCode {
+	case 200, 404:
+		break
+	default:
+		resp.Diagnostics.AddError(fmt.Sprintf("unexpected response from API. Got an unexpected response code %v", res.StatusCode), debugResponse(res.RawResponse))
+		return
+	}
+
 }
 
 func (r *AIGatewaySettingsResource) ImportState(ctx context.Context, req resource.ImportStateRequest, resp *resource.ImportStateResponse) {

@@ -3,6 +3,6 @@
 package types
 
 type EventGatewayKeySource struct {
-	Aws    *AIGatewaySessionAffinityStorageLocal `queryParam:"inline" tfsdk:"aws"`
-	Static *AIGatewaySessionAffinityStorageLocal `queryParam:"inline" tfsdk:"static"`
+	Aws    *AIGatewayModelBalancerCostQualityTradeoffBalanced `queryParam:"inline" tfsdk:"aws"`
+	Static *AIGatewayModelBalancerCostQualityTradeoffBalanced `queryParam:"inline" tfsdk:"static"`
 }
