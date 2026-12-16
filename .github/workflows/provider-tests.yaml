@@ -70,6 +70,7 @@ jobs:
         shard:
           - gateway
           - aigateway
+          - botdetector
           - eventgateway
           - portalapi
           - identityorg
