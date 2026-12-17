@@ -33,6 +33,43 @@ func TestAIGateway(t *testing.T) {
 		})
 	})
 
+	t.Run("settings", func(t *testing.T) {
+		resource.Test(t, resource.TestCase{
+			ProtoV6ProviderFactories: providerFactory,
+			Steps: []resource.TestStep{
+				{
+					Config:          providerConfigUs,
+					ConfigDirectory: config.TestNameDirectory(),
+					Check: resource.ComposeAggregateTestCheckFunc(
+						resource.TestCheckResourceAttr("konnect_ai_gateway_settings.my_aigatewaysettings", "observability.access_logs.enabled", "true"),
+						resource.TestCheckResourceAttr("konnect_ai_gateway_settings.my_aigatewaysettings", "observability.payload_capture.sampling_rule", "consumer.username == 'support-bot'"),
+						resource.TestCheckResourceAttr("konnect_ai_gateway_settings.my_aigatewaysettings", "access_policy_engine.enabled", "true"),
+						resource.TestCheckResourceAttr("konnect_ai_gateway_settings.my_aigatewaysettings", "budget_status.exposed", "false"),
+					),
+				},
+				{
+					// Turn access logs and the access policy engine off
+					Config:          providerConfigUs,
+					ConfigDirectory: config.TestStepDirectory(),
+					Check: resource.ComposeAggregateTestCheckFunc(
+						resource.TestCheckResourceAttr("konnect_ai_gateway_settings.my_aigatewaysettings", "observability.access_logs.enabled", "false"),
+						resource.TestCheckResourceAttr("konnect_ai_gateway_settings.my_aigatewaysettings", "access_policy_engine.enabled", "false"),
+					),
+				},
+				{
+					// Remove access_logs from the config
+					Config:          providerConfigUs,
+					ConfigDirectory: config.TestStepDirectory(),
+					Check: resource.ComposeAggregateTestCheckFunc(
+						resource.TestCheckNoResourceAttr("konnect_ai_gateway_settings.my_aigatewaysettings", "observability.access_logs"),
+						resource.TestCheckResourceAttr("konnect_ai_gateway_settings.my_aigatewaysettings", "observability.payload_capture.enabled", "true"),
+						resource.TestCheckResourceAttr("konnect_ai_gateway_settings.my_aigatewaysettings", "budget_status.exposed", "true"),
+					),
+				},
+			},
+		})
+	})
+
 	t.Run("data-plane-certificate", func(t *testing.T) {
 		resource.Test(t, resource.TestCase{
 			ProtoV6ProviderFactories: providerFactory,
@@ -338,6 +375,7 @@ func TestAIGateway(t *testing.T) {
 						Check: resource.ComposeAggregateTestCheckFunc(
 							resource.TestCheckResourceAttr("konnect_ai_gateway_model.my_aigatewaymodel", "api.name", "tf-test-claude-5-model"),
 							resource.TestCheckResourceAttr("konnect_ai_gateway_model.my_aigatewaymodel", "api.display_name", "My Test Claude 5 model"),
+							resource.TestCheckResourceAttr("konnect_ai_gateway_model.my_aigatewaymodel", "api.config.balancer.round_robin.session_affinity.ttl", "3600"),
 						),
 					},
 					{
@@ -346,6 +384,33 @@ func TestAIGateway(t *testing.T) {
 						ConfigDirectory: config.TestStepDirectory(),
 						Check: resource.ComposeTestCheckFunc(
 							resource.TestCheckResourceAttr("konnect_ai_gateway_model.my_aigatewaymodel", "api.display_name", "My Test Claude 5 model Updated"),
+						),
+					},
+				},
+			})
+		})
+
+		t.Run("intelligent", func(t *testing.T) {
+			resource.Test(t, resource.TestCase{
+				ProtoV6ProviderFactories: providerFactory,
+				Steps: []resource.TestStep{
+					{
+						Config:          providerConfigUs,
+						ConfigDirectory: config.TestNameDirectory(),
+						Check: resource.ComposeAggregateTestCheckFunc(
+							resource.TestCheckResourceAttr("konnect_ai_gateway_model.my_aigatewaymodel", "api.name", "tf-test-intelligent-model"),
+							resource.TestCheckResourceAttr("konnect_ai_gateway_model.my_aigatewaymodel", "api.config.balancer.intelligent.classifier.custom.name", "jev-latest"),
+							resource.TestCheckResourceAttr("konnect_ai_gateway_model.my_aigatewaymodel", "api.config.balancer.intelligent.version", "v1"),
+							resource.TestCheckResourceAttrSet("konnect_ai_gateway_model.my_aigatewaymodel", "api.config.balancer.intelligent.cost_quality_tradeoff.balanced.%"),
+						),
+					},
+					{
+						// Change the tradeoff to quality and update api.display_name
+						Config:          providerConfigUs,
+						ConfigDirectory: config.TestStepDirectory(),
+						Check: resource.ComposeAggregateTestCheckFunc(
+							resource.TestCheckResourceAttr("konnect_ai_gateway_model.my_aigatewaymodel", "api.display_name", "My Test Intelligent model Updated"),
+							resource.TestCheckNoResourceAttr("konnect_ai_gateway_model.my_aigatewaymodel", "api.config.balancer.intelligent.cost_quality_tradeoff.balanced"),
 						),
 					},
 				},
@@ -504,6 +569,32 @@ func TestAIGateway(t *testing.T) {
 				},
 			})
 		})
+
+		t.Run("upstream-load-balancing", func(t *testing.T) {
+			resource.Test(t, resource.TestCase{
+				ProtoV6ProviderFactories: providerFactory,
+				Steps: []resource.TestStep{
+					{
+						Config:          providerConfigUs,
+						ConfigDirectory: config.TestNameDirectory(),
+						Check: resource.ComposeAggregateTestCheckFunc(
+							resource.TestCheckResourceAttr("konnect_ai_gateway_mcp_server.my_aigatewaymcpserver_lb", "upstream_server.config.targets.#", "2"),
+							resource.TestCheckResourceAttr("konnect_ai_gateway_mcp_server.my_aigatewaymcpserver_lb", "upstream_server.config.balancer.algorithm", "least-connections"),
+							resource.TestCheckNoResourceAttr("konnect_ai_gateway_mcp_server.my_aigatewaymcpserver_lb", "upstream_server.config.balancer.hash_on_header"),
+						),
+					},
+					{
+						// Switch to consistent-hashing, which requires hash_on_header
+						Config:          providerConfigUs,
+						ConfigDirectory: config.TestStepDirectory(),
+						Check: resource.ComposeTestCheckFunc(
+							resource.TestCheckResourceAttr("konnect_ai_gateway_mcp_server.my_aigatewaymcpserver_lb", "upstream_server.config.balancer.algorithm", "consistent-hashing"),
+							resource.TestCheckResourceAttr("konnect_ai_gateway_mcp_server.my_aigatewaymcpserver_lb", "upstream_server.config.balancer.hash_on_header", "X-Session-ID"),
+						),
+					},
+				},
+			})
+		})
 	})
 
 	t.Run("agent", func(t *testing.T) {
@@ -525,6 +616,110 @@ func TestAIGateway(t *testing.T) {
 					Check: resource.ComposeTestCheckFunc(
 						resource.TestCheckResourceAttr("konnect_ai_gateway_agent.my_aigatewayagent", "display_name", "Test TF Flight Booking Agent Updated"),
 					),
+				},
+			},
+		})
+	})
+
+	t.Run("agent-load-balancing", func(t *testing.T) {
+		resource.Test(t, resource.TestCase{
+			ProtoV6ProviderFactories: providerFactory,
+			Steps: []resource.TestStep{
+				{
+					Config:          providerConfigUs,
+					ConfigDirectory: config.TestNameDirectory(),
+					Check: resource.ComposeAggregateTestCheckFunc(
+						resource.TestCheckResourceAttr("konnect_ai_gateway_agent.my_aigatewayagent_lb", "config.targets.#", "3"),
+						resource.TestCheckResourceAttr("konnect_ai_gateway_agent.my_aigatewayagent_lb", "config.targets.2.failover", "true"),
+						resource.TestCheckResourceAttr("konnect_ai_gateway_agent.my_aigatewayagent_lb", "config.balancer.algorithm", "round-robin"),
+						resource.TestCheckNoResourceAttr("konnect_ai_gateway_agent.my_aigatewayagent_lb", "config.balancer.hash_on_header"),
+						resource.TestCheckResourceAttr("konnect_ai_gateway_agent.my_aigatewayagent_lb", "config.protocol", "https"),
+						resource.TestCheckResourceAttr("konnect_ai_gateway_agent.my_aigatewayagent_lb", "config.path", "/a2a"),
+					),
+				},
+				{
+					// Switch to consistent-hashing: requires hash_on_header and no failover target
+					Config:          providerConfigUs,
+					ConfigDirectory: config.TestStepDirectory(),
+					Check: resource.ComposeTestCheckFunc(
+						resource.TestCheckResourceAttr("konnect_ai_gateway_agent.my_aigatewayagent_lb", "config.targets.#", "2"),
+						resource.TestCheckResourceAttr("konnect_ai_gateway_agent.my_aigatewayagent_lb", "config.balancer.algorithm", "consistent-hashing"),
+						resource.TestCheckResourceAttr("konnect_ai_gateway_agent.my_aigatewayagent_lb", "config.balancer.hash_on_header", "X-Session-ID"),
+					),
+				},
+			},
+		})
+	})
+
+	t.Run("agent-url-to-targets", func(t *testing.T) {
+		resource.Test(t, resource.TestCase{
+			ProtoV6ProviderFactories: providerFactory,
+			Steps: []resource.TestStep{
+				{
+					Config:          providerConfigUs,
+					ConfigDirectory: config.TestNameDirectory(),
+					Check: resource.ComposeAggregateTestCheckFunc(
+						resource.TestCheckResourceAttr("konnect_ai_gateway_agent.my_aigatewayagent_url_targets", "config.url", "https://booking-agent.internal.kongair.com"),
+						resource.TestCheckNoResourceAttr("konnect_ai_gateway_agent.my_aigatewayagent_url_targets", "config.targets.#"),
+					),
+				},
+				{
+					// Replace url with targets: url must be cleared, not kept from state
+					Config:          providerConfigUs,
+					ConfigDirectory: config.TestStepDirectory(),
+					Check: resource.ComposeTestCheckFunc(
+						resource.TestCheckNoResourceAttr("konnect_ai_gateway_agent.my_aigatewayagent_url_targets", "config.url"),
+						resource.TestCheckResourceAttr("konnect_ai_gateway_agent.my_aigatewayagent_url_targets", "config.targets.#", "2"),
+					),
+				},
+				{
+					// Back to url: targets and balancer must be cleared
+					Config:          providerConfigUs,
+					ConfigDirectory: config.TestStepDirectory(),
+					Check: resource.ComposeTestCheckFunc(
+						resource.TestCheckResourceAttr("konnect_ai_gateway_agent.my_aigatewayagent_url_targets", "config.url", "https://booking-agent.internal.kongair.com"),
+						resource.TestCheckNoResourceAttr("konnect_ai_gateway_agent.my_aigatewayagent_url_targets", "config.targets.#"),
+						resource.TestCheckNoResourceAttr("konnect_ai_gateway_agent.my_aigatewayagent_url_targets", "config.balancer.algorithm"),
+					),
+				},
+			},
+		})
+	})
+
+	t.Run("agent-upstream-auth", func(t *testing.T) {
+		resource.Test(t, resource.TestCase{
+			ProtoV6ProviderFactories: providerFactory,
+			Steps: []resource.TestStep{
+				{
+					Config:          providerConfigUs,
+					ConfigDirectory: config.TestNameDirectory(),
+					Check: resource.ComposeAggregateTestCheckFunc(
+						resource.TestCheckResourceAttr("konnect_ai_gateway_agent.my_aigatewayagent_auth", "config.upstream.auth.aws.region", "us-east-1"),
+					),
+				},
+				{
+					// Update config.upstream.auth.aws.region
+					Config:          providerConfigUs,
+					ConfigDirectory: config.TestStepDirectory(),
+					Check: resource.ComposeTestCheckFunc(
+						resource.TestCheckResourceAttr("konnect_ai_gateway_agent.my_aigatewayagent_auth", "config.upstream.auth.aws.region", "eu-west-1"),
+					),
+				},
+			},
+		})
+	})
+
+	t.Run("agent-balancer-hash-header-required", func(t *testing.T) {
+		resource.Test(t, resource.TestCase{
+			ProtoV6ProviderFactories: providerFactory,
+			Steps: []resource.TestStep{
+				{
+					// The balancer union is collapsed in the schema, so the provider cannot
+					// check this at plan time. The server rejects it with an allOf error on
+					// config.balancer, which does not name hash_on_header.
+					Config:          providerConfigUs,
+					ConfigDirectory: config.TestNameDirectory(),
+					ExpectError:     regexp.MustCompile(`config\.balancer \[allOf\]`),
 				},
 			},
 		})
@@ -587,6 +782,7 @@ func TestAIGateway(t *testing.T) {
 						Check: resource.ComposeAggregateTestCheckFunc(
 							resource.TestCheckResourceAttrSet("konnect_ai_gateway_auth_strategy.my_aigatewayauthstrategy", "id"),
 							resource.TestCheckResourceAttr("konnect_ai_gateway_auth_strategy.my_aigatewayauthstrategy", "key_auth.display_name", "TF Test Key Auth"),
+							resource.TestCheckResourceAttr("konnect_ai_gateway_auth_strategy.my_aigatewayauthstrategy", "key_auth.config.header_auth_schemes.0", "Bearer"),
 						),
 					},
 					{
@@ -611,6 +807,7 @@ func TestAIGateway(t *testing.T) {
 						Check: resource.ComposeAggregateTestCheckFunc(
 							resource.TestCheckResourceAttrSet("konnect_ai_gateway_auth_strategy.my_aigatewayauthstrategy_oidc", "id"),
 							resource.TestCheckResourceAttr("konnect_ai_gateway_auth_strategy.my_aigatewayauthstrategy_oidc", "openid_connect.display_name", "TF Test OpenID Connect"),
+							resource.TestCheckResourceAttr("konnect_ai_gateway_auth_strategy.my_aigatewayauthstrategy_oidc", "openid_connect.config.principals.actors.sources.0.type", "client_id"),
 						),
 					},
 					{
