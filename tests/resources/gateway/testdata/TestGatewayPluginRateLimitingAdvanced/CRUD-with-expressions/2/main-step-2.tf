@@ -8,6 +8,8 @@ resource "konnect_gateway_plugin_rate_limiting_advanced" "my_rate_limiting_advan
   enabled = true
 
   config = {
+    # The gateway requires a literal config.<field> for each expressions.<field> that is set.
+    custom_key  = "my-custom-key"
     limit       = [200]
     window_size = [1800]
     window_type = "fixed"

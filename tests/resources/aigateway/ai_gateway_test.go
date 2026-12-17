@@ -63,7 +63,8 @@ func TestAIGateway(t *testing.T) {
 					Check: resource.ComposeAggregateTestCheckFunc(
 						resource.TestCheckNoResourceAttr("konnect_ai_gateway_settings.my_aigatewaysettings", "observability.access_logs"),
 						resource.TestCheckResourceAttr("konnect_ai_gateway_settings.my_aigatewaysettings", "observability.payload_capture.enabled", "true"),
-						resource.TestCheckResourceAttr("konnect_ai_gateway_settings.my_aigatewaysettings", "budget_status.exposed", "true"),
+						// An empty budget_status resets exposed to its default, false.
+						resource.TestCheckResourceAttr("konnect_ai_gateway_settings.my_aigatewaysettings", "budget_status.exposed", "false"),
 					),
 				},
 			},
