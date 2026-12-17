@@ -10,7 +10,6 @@ import (
 	"github.com/hashicorp/terraform-plugin-framework/resource"
 	"github.com/hashicorp/terraform-plugin-framework/resource/schema"
 	"github.com/hashicorp/terraform-plugin-framework/resource/schema/listdefault"
-	"github.com/hashicorp/terraform-plugin-framework/resource/schema/objectdefault"
 	"github.com/hashicorp/terraform-plugin-framework/resource/schema/planmodifier"
 	"github.com/hashicorp/terraform-plugin-framework/resource/schema/stringdefault"
 	"github.com/hashicorp/terraform-plugin-framework/types"
@@ -83,13 +82,7 @@ func (r *PortalAuthResource) Schema(ctx context.Context, req resource.SchemaRequ
 				Description:        `Deprecated. Use the [Identity Provider API](https://developer.konghq.com/api/konnect/portal-management/v3/#/operations/update-portal-identity-provider) instead.`,
 			},
 			"oidc_claim_mappings": schema.SingleNestedAttribute{
-				Computed: true,
 				Optional: true,
-				Default: objectdefault.StaticValue(types.ObjectNull(map[string]attr.Type{
-					"email":  types.StringType,
-					"groups": types.StringType,
-					"name":   types.StringType,
-				})),
 				Attributes: map[string]schema.Attribute{
 					"email": schema.StringAttribute{
 						Computed:    true,
@@ -197,6 +190,7 @@ func (r *PortalAuthResource) Schema(ctx context.Context, req resource.SchemaRequ
 				Description:        `Deprecated. Use the [Identity Provider API](https://developer.konghq.com/api/konnect/portal-management/v3/#/operations/update-portal-identity-provider) instead.`,
 			},
 			"oidc_scopes": schema.ListAttribute{
+				Computed:           true,
 				Optional:           true,
 				ElementType:        types.StringType,
 				DeprecationMessage: `This will be removed in a future release, please migrate away from it as soon as possible`,

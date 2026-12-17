@@ -68,6 +68,8 @@ type Konnect struct {
 	ServerlessCloudGateways *ServerlessCloudGateways
 	// The attribution plugin turns request headers and identity claims into cost tags on an AI Gateway. These operations install, update, and remove it per AI Gateway, and list the installations.
 	AttributionPlugins *AttributionPlugins
+	// The enforcement plugin makes an AI Gateway refuse the requests of enforced budgets that have reached their limits. These operations turn blocking on and off per AI Gateway, and list the installations.
+	EnforcementPlugins *EnforcementPlugins
 	// Budgets set spending limits, or exemptions from them, for parts of the organization's usage. These operations manage budgets and their notification rules, and read balances, firings, and notification events.
 	Budgets *Budgets
 	// Exports copy the organization's cost and usage data into files to download. These operations manage one-time exports and export schedules, and download the files.
@@ -555,6 +557,7 @@ func New(opts ...SDKOption) *Konnect {
 	sdk.PlatformIPs = newPlatformIPs(sdk, sdk.sdkConfiguration, sdk.hooks)
 	sdk.ServerlessCloudGateways = newServerlessCloudGateways(sdk, sdk.sdkConfiguration, sdk.hooks)
 	sdk.AttributionPlugins = newAttributionPlugins(sdk, sdk.sdkConfiguration, sdk.hooks)
+	sdk.EnforcementPlugins = newEnforcementPlugins(sdk, sdk.sdkConfiguration, sdk.hooks)
 	sdk.Budgets = newBudgets(sdk, sdk.sdkConfiguration, sdk.hooks)
 	sdk.Exports = newExports(sdk, sdk.sdkConfiguration, sdk.hooks)
 	sdk.NotificationChannels = newNotificationChannels(sdk, sdk.sdkConfiguration, sdk.hooks)

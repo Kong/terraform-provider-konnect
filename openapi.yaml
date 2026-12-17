@@ -348,6 +348,184 @@ paths:
                 $ref: '#/components/schemas/ConflictError'
       tags:
         - attribution-plugins
+  '/v1/ai-cost-management/ai-gateways/{gatewayId}/enforcement-plugin':
+    get:
+      x-speakeasy-entity-operation:
+        terraform-resource: AICostEnforcementPlugin#read
+        terraform-datasource: null
+      operationId: get-cost-enforcement-plugin
+      summary: Get an AI Gateway's enforcement plugin
+      description: |-
+        **Pre-release Endpoint**
+        This endpoint is currently in beta and is subject to change.
+
+        Returns the enforcement plugin installed on an AI Gateway: its version, the newest version, and whether the gateway holds the organization's current blocking rules. If blocking isn't turned on for the gateway, or the identifier isn't a valid ID, the request fails with `404`.
+      parameters:
+        - name: gatewayId
+          in: path
+          description: The ID of the AI Gateway.
+          required: true
+          schema:
+            type: string
+            format: uuid
+          example: 0fc89b27-1074-4e53-8d71-2ad3e2922383
+          x-speakeasy-param-force-new: true
+      responses:
+        '200':
+          description: The enforcement plugin installation.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/AICostEnforcementPlugin'
+        '401':
+          description: 'The request has no valid access token. The token is missing, malformed, or expired, or it fails another check, and the response doesn''t say which.'
+          content:
+            application/problem+json:
+              schema:
+                $ref: '#/components/schemas/UnauthorizedError'
+        '403':
+          description: 'The access token is valid, but its principal lacks the permission this operation requires. For an operation on one resource, the response doesn''t reveal whether that resource exists.'
+          content:
+            application/problem+json:
+              schema:
+                $ref: '#/components/schemas/ForbiddenError'
+        '404':
+          description: Blocking isn't turned on for the AI Gateway.
+          content:
+            application/problem+json:
+              schema:
+                $ref: '#/components/schemas/NotFoundError'
+      tags:
+        - enforcement-plugins
+    put:
+      x-speakeasy-entity-operation:
+        terraform-resource: 'AICostEnforcementPlugin#create,update'
+        terraform-datasource: null
+      operationId: upsert-cost-enforcement-plugin
+      summary: Turn on budget blocking for an AI Gateway
+      description: |-
+        **Pre-release Endpoint**
+        This endpoint is currently in beta and is subject to change.
+
+        Installs the latest enforcement plugin version on an AI Gateway, or reinstalls it, and returns the installation. While it is installed, the gateway answers `429` to the requests of callers whose enforced budgets have reached their limits. The request has no body.
+
+        - The plugin becomes a streaming custom policy named `ai-cost-budget-blocker` and a global policy that turns it on. The request creates or updates both through the AI Gateway API with the caller's credentials. The caller therefore needs the AI Gateways Admin role on the gateway. Turning blocking on copies the organization's budget rules to the gateway, so the caller also needs permission to edit budgets, which the AI Cost Management Admin role carries.
+        - Blocking uses the attribution plugin's tags, so the request first makes sure that the gateway has a version of that plugin that publishes them. A gateway without the attribution plugin gets it with no integrations, header mappings, prefixes, operator tags, or group patterns. An older version is updated and keeps its configuration. If the AI Gateway API then refuses or fails the enforcement plugin's write, the attribution plugin stays as this step left it. Its installation shows that result. The attribution plugin can't be removed while blocking is turned on.
+        - The enforcement plugin starts with the organization's current blocking rules, and AI Cost Management keeps them up to date from then on. The plugin's `sync_status` shows whether the gateway holds the current rules.
+        - Every request installs the latest version, so repeating the request updates an outdated installation.
+        - The plugin runs only on data planes that run AI Gateway 2.3 or later with `KONG_CUSTOM_PLUGIN_STREAMING_ENABLED=on`. If the gateway doesn't have the plugin yet, the request checks each data plane that the AI Gateway API lists. If one reports streaming off, or doesn't report the setting, the request fails with `409` and changes nothing. The response names those data planes. The API lists a data plane for 5 minutes after its last ping, so a data plane replaced in that time can still be named.
+        - If the request fails partway, repeating it finishes the installation.
+        - When the request starts, it checks the gateway for a custom policy or policy of this name that AI Cost Management didn't install. If it finds one, the request fails with `409` and changes nothing.
+        - If another change to the gateway's plugin is running, the request fails with `409` and changes nothing. A client can repeat the request once that change has finished.
+      parameters:
+        - name: gatewayId
+          in: path
+          description: The ID of the AI Gateway.
+          required: true
+          schema:
+            type: string
+            format: uuid
+          example: 0fc89b27-1074-4e53-8d71-2ad3e2922383
+          x-speakeasy-param-force-new: true
+      responses:
+        '200':
+          description: The installation after the reinstall.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/AICostEnforcementPlugin'
+        '201':
+          description: The new installation.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/AICostEnforcementPlugin'
+        '401':
+          description: 'The request has no valid access token. The token is missing, malformed, or expired, or it fails another check, and the response doesn''t say which.'
+          content:
+            application/problem+json:
+              schema:
+                $ref: '#/components/schemas/UnauthorizedError'
+        '403':
+          description: 'The access token is valid, but its principal lacks the permission this operation requires. For an operation on one resource, the response doesn''t reveal whether that resource exists.'
+          content:
+            application/problem+json:
+              schema:
+                $ref: '#/components/schemas/ForbiddenError'
+        '404':
+          description: The organization has no AI Gateway with this ID.
+          content:
+            application/problem+json:
+              schema:
+                $ref: '#/components/schemas/NotFoundError'
+        '409':
+          description: |-
+            One of these holds:
+
+            - The gateway already has a custom policy or policy with this plugin's name or the attribution plugin's name, and AI Cost Management didn't install it.
+            - The gateway doesn't have the plugin yet, and a data plane runs with streaming off or doesn't report the setting.
+            - Another change to either plugin on the gateway is running.
+            - The AI Gateway API answered a change to the gateway's policies with `409`.
+          content:
+            application/problem+json:
+              schema:
+                $ref: '#/components/schemas/ConflictError'
+      tags:
+        - enforcement-plugins
+    delete:
+      x-speakeasy-entity-operation:
+        terraform-resource: AICostEnforcementPlugin#delete
+        terraform-datasource: null
+      operationId: delete-cost-enforcement-plugin
+      summary: Turn off budget blocking for an AI Gateway
+      description: |-
+        **Pre-release Endpoint**
+        This endpoint is currently in beta and is subject to change.
+
+        Removes the enforcement plugin from an AI Gateway: the global policy that turns it on, the custom policy that holds it, and the installation. The gateway stops refusing requests because of budgets.
+
+        The request removes the policies through the AI Gateway API with the caller's credentials. The caller therefore needs the AI Gateways Admin role on the gateway. A policy that is already gone counts as removed.
+
+        If blocking isn't turned on for the gateway, or the identifier isn't a valid ID, the request fails with `404`. This includes removing the plugin again. If another change to the gateway's plugin is running, the request fails with `409` and changes nothing. A client can repeat the request once that change has finished.
+      parameters:
+        - name: gatewayId
+          in: path
+          description: The ID of the AI Gateway.
+          required: true
+          schema:
+            type: string
+            format: uuid
+          example: 0fc89b27-1074-4e53-8d71-2ad3e2922383
+          x-speakeasy-param-force-new: true
+      responses:
+        '204':
+          description: The plugin was removed.
+        '401':
+          description: 'The request has no valid access token. The token is missing, malformed, or expired, or it fails another check, and the response doesn''t say which.'
+          content:
+            application/problem+json:
+              schema:
+                $ref: '#/components/schemas/UnauthorizedError'
+        '403':
+          description: 'The access token is valid, but its principal lacks the permission this operation requires. For an operation on one resource, the response doesn''t reveal whether that resource exists.'
+          content:
+            application/problem+json:
+              schema:
+                $ref: '#/components/schemas/ForbiddenError'
+        '404':
+          description: Blocking isn't turned on for the AI Gateway.
+          content:
+            application/problem+json:
+              schema:
+                $ref: '#/components/schemas/NotFoundError'
+        '409':
+          description: 'Another change to the gateway''s plugin is running, or the AI Gateway API answered a change to the gateway''s policies with `409`.'
+          content:
+            application/problem+json:
+              schema:
+                $ref: '#/components/schemas/ConflictError'
+      tags:
+        - enforcement-plugins
   /v1/ai-cost-management/budgets:
     post:
       x-speakeasy-entity-operation:
@@ -40560,33 +40738,25 @@ components:
         oidc_issuer:
           description: 'Deprecated. Use the [Identity Provider API](https://developer.konghq.com/api/konnect/portal-management/v3/#/operations/update-portal-identity-provider) instead.'
           type: string
-          default: null
           deprecated: true
-          nullable: true
           x-speakeasy-param-computed: false
         oidc_client_id:
           description: 'Deprecated. Use the [Identity Provider API](https://developer.konghq.com/api/konnect/portal-management/v3/#/operations/update-portal-identity-provider) instead.'
           type: string
-          default: null
           deprecated: true
-          nullable: true
           x-speakeasy-param-computed: false
         oidc_client_secret:
           description: 'Deprecated. Use the [Identity Provider API](https://developer.konghq.com/api/konnect/portal-management/v3/#/operations/update-portal-identity-provider) instead.'
           type: string
-          default: null
           deprecated: true
-          nullable: true
           x-speakeasy-param-computed: false
         oidc_scopes:
           description: 'Deprecated. Use the [Identity Provider API](https://developer.konghq.com/api/konnect/portal-management/v3/#/operations/update-portal-identity-provider) instead.'
           type: array
           items:
             type: string
-          default: null
           deprecated: true
-          nullable: true
-          x-speakeasy-param-computed: false
+          x-speakeasy-param-computed: true
         oidc_claim_mappings:
           description: 'Deprecated. Use the [Identity Provider API](https://developer.konghq.com/api/konnect/portal-management/v3/#/operations/update-portal-identity-provider) instead.'
           type: object
@@ -40594,11 +40764,9 @@ components:
             name: name
             email: email
             groups: custom-group-claim
-          default: null
           deprecated: true
           maxProperties: 3
           minProperties: 0
-          nullable: true
           properties:
             name:
               type: string
@@ -74426,6 +74594,61 @@ components:
       additionalProperties: false
       required:
         - name
+    AICostEnforcementPlugin:
+      description: 'The enforcement plugin installed on one AI Gateway. While it is installed, the gateway refuses the requests of callers whose enforced budgets have reached their limits.'
+      type: object
+      properties:
+        gateway_id:
+          description: The ID of the AI Gateway that blocking is turned on for.
+          type: string
+          format: uuid
+        version:
+          description: The enforcement plugin version installed on the gateway.
+          type: string
+        latest_version:
+          description: 'The newest enforcement plugin version. When it differs from `version`, a `PUT` installs it.'
+          type: string
+        written_at:
+          description: 'When AI Cost Management last updated the organization''s blocking rules on the gateway, or `null` if it never has.'
+          type: string
+          format: date-time
+          default: null
+          nullable: true
+          x-speakeasy-param-computed: false
+        last_error:
+          description: 'Why the service''s last check or update of the gateway''s blocking rules failed, or `null` when it succeeded.'
+          type: string
+          default: null
+          nullable: true
+          x-speakeasy-param-computed: false
+        sync_status:
+          description: |-
+            Whether the gateway holds the organization's current blocking rules:
+
+            - `in_sync`: at the service's last check or update, the gateway held the current rules.
+            - `pending`: at the last check or update, the gateway held an earlier rule set. A later update brings the current one.
+            - `failing`: the last check or update failed, or the gateway no longer had the plugin's policy. `last_error` says why. The gateway receives no new rules until an update succeeds.
+            - `rejected`: a data plane rejected the configuration and kept its previous one.
+          type: string
+          enum:
+            - pending
+            - in_sync
+            - failing
+            - rejected
+          x-speakeasy-unknown-values: allow
+        created_at:
+          $ref: '#/components/schemas/CreatedAt'
+        updated_at:
+          $ref: '#/components/schemas/UpdatedAt'
+      required:
+        - gateway_id
+        - version
+        - latest_version
+        - written_at
+        - last_error
+        - sync_status
+        - created_at
+        - updated_at
     AICostAttributionPluginConfiguration:
       description: 'The configuration of an attribution plugin installation, and the tool that manages it. Header mappings follow tag capture''s rules, so a credential header isn''t accepted, and `headers` and `prefixes` hold at most 32 entries together.'
       type: object
@@ -127436,6 +127659,8 @@ tags:
     description: 'Exports copy the organization''s cost and usage data into files to download. These operations manage one-time exports and export schedules, and download the files.'
   - name: attribution-plugins
     description: 'The attribution plugin turns request headers and identity claims into cost tags on an AI Gateway. These operations install, update, and remove it per AI Gateway, and list the installations.'
+  - name: enforcement-plugins
+    description: 'The enforcement plugin makes an AI Gateway refuse the requests of enforced budgets that have reached their limits. These operations turn blocking on and off per AI Gateway, and list the installations.'
   - name: Kong Identity Directories
     description: |
       Use a directory to group consumers around an identity, defined by organizational boundaries,

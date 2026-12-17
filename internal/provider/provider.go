@@ -164,6 +164,7 @@ func (p *KonnectProvider) Resources(ctx context.Context) []func() resource.Resou
 		NewAICostAttributionPluginResource,
 		NewAICostBudgetResource,
 		NewAICostBudgetNotificationRuleResource,
+		NewAICostEnforcementPluginResource,
 		NewAICostExportScheduleResource,
 		NewAICostNotificationChannelResource,
 		NewAIGatewayResource,
