@@ -410,13 +410,16 @@ func (r *AIGatewayMCPServerResourceModel) RefreshFromSharedAIGatewayMCPServer(ct
 							r.ConversionListener.Config.Server.Session.Redis.Keepalive.Backlog = types.Int64PointerValue(resp.AIGatewayMCPServerConversionListenerResponse.Config.Server.Session.Redis.Keepalive.Backlog)
 							r.ConversionListener.Config.Server.Session.Redis.Keepalive.PoolSize = types.Int64PointerValue(resp.AIGatewayMCPServerConversionListenerResponse.Config.Server.Session.Redis.Keepalive.PoolSize)
 						}
-						r.ConversionListener.Config.Server.Session.Redis.Password = types.StringPointerValue(resp.AIGatewayMCPServerConversionListenerResponse.Config.Server.Session.Redis.Password)
 						r.ConversionListener.Config.Server.Session.Redis.Port = types.StringPointerValue(resp.AIGatewayMCPServerConversionListenerResponse.Config.Server.Session.Redis.Port)
 						r.ConversionListener.Config.Server.Session.Redis.ReadTimeout = types.Int64PointerValue(resp.AIGatewayMCPServerConversionListenerResponse.Config.Server.Session.Redis.ReadTimeout)
 						r.ConversionListener.Config.Server.Session.Redis.SendTimeout = types.Int64PointerValue(resp.AIGatewayMCPServerConversionListenerResponse.Config.Server.Session.Redis.SendTimeout)
 						if resp.AIGatewayMCPServerConversionListenerResponse.Config.Server.Session.Redis.Sentinel == nil {
 							r.ConversionListener.Config.Server.Session.Redis.Sentinel = nil
 						} else {
+							var sentinelPriorData *tfTypes.Sentinel
+							if redisPriorData != nil {
+								sentinelPriorData = redisPriorData.Sentinel
+							}
 							r.ConversionListener.Config.Server.Session.Redis.Sentinel = &tfTypes.Sentinel{}
 							r.ConversionListener.Config.Server.Session.Redis.Sentinel.Master = types.StringPointerValue(resp.AIGatewayMCPServerConversionListenerResponse.Config.Server.Session.Redis.Sentinel.Master)
 							if resp.AIGatewayMCPServerConversionListenerResponse.Config.Server.Session.Redis.Sentinel.Nodes != nil {
@@ -433,18 +436,23 @@ func (r *AIGatewayMCPServerResourceModel) RefreshFromSharedAIGatewayMCPServer(ct
 							} else {
 								r.ConversionListener.Config.Server.Session.Redis.Sentinel.Nodes = nil
 							}
-							r.ConversionListener.Config.Server.Session.Redis.Sentinel.Password = types.StringPointerValue(resp.AIGatewayMCPServerConversionListenerResponse.Config.Server.Session.Redis.Sentinel.Password)
 							if resp.AIGatewayMCPServerConversionListenerResponse.Config.Server.Session.Redis.Sentinel.Role != nil {
 								r.ConversionListener.Config.Server.Session.Redis.Sentinel.Role = types.StringValue(string(*resp.AIGatewayMCPServerConversionListenerResponse.Config.Server.Session.Redis.Sentinel.Role))
 							} else {
 								r.ConversionListener.Config.Server.Session.Redis.Sentinel.Role = types.StringNull()
 							}
 							r.ConversionListener.Config.Server.Session.Redis.Sentinel.Username = types.StringPointerValue(resp.AIGatewayMCPServerConversionListenerResponse.Config.Server.Session.Redis.Sentinel.Username)
+							if sentinelPriorData != nil {
+								r.ConversionListener.Config.Server.Session.Redis.Sentinel.Password = sentinelPriorData.Password
+							}
 						}
 						r.ConversionListener.Config.Server.Session.Redis.ServerName = types.StringPointerValue(resp.AIGatewayMCPServerConversionListenerResponse.Config.Server.Session.Redis.ServerName)
 						r.ConversionListener.Config.Server.Session.Redis.Ssl = types.BoolPointerValue(resp.AIGatewayMCPServerConversionListenerResponse.Config.Server.Session.Redis.Ssl)
 						r.ConversionListener.Config.Server.Session.Redis.SslVerify = types.BoolPointerValue(resp.AIGatewayMCPServerConversionListenerResponse.Config.Server.Session.Redis.SslVerify)
 						r.ConversionListener.Config.Server.Session.Redis.Username = types.StringPointerValue(resp.AIGatewayMCPServerConversionListenerResponse.Config.Server.Session.Redis.Username)
+						if redisPriorData != nil {
+							r.ConversionListener.Config.Server.Session.Redis.Password = redisPriorData.Password
+						}
 					}
 					r.ConversionListener.Config.Server.Session.SessionTTL = types.Int64PointerValue(resp.AIGatewayMCPServerConversionListenerResponse.Config.Server.Session.SessionTTL)
 					if resp.AIGatewayMCPServerConversionListenerResponse.Config.Server.Session.Strategy != nil {
@@ -653,13 +661,16 @@ func (r *AIGatewayMCPServerResourceModel) RefreshFromSharedAIGatewayMCPServer(ct
 							r.ConversionListener.TokenVault.Cache.Redis.Keepalive.Backlog = types.Int64PointerValue(resp.AIGatewayMCPServerConversionListenerResponse.TokenVault.Cache.Redis.Keepalive.Backlog)
 							r.ConversionListener.TokenVault.Cache.Redis.Keepalive.PoolSize = types.Int64PointerValue(resp.AIGatewayMCPServerConversionListenerResponse.TokenVault.Cache.Redis.Keepalive.PoolSize)
 						}
-						r.ConversionListener.TokenVault.Cache.Redis.Password = types.StringPointerValue(resp.AIGatewayMCPServerConversionListenerResponse.TokenVault.Cache.Redis.Password)
 						r.ConversionListener.TokenVault.Cache.Redis.Port = types.StringPointerValue(resp.AIGatewayMCPServerConversionListenerResponse.TokenVault.Cache.Redis.Port)
 						r.ConversionListener.TokenVault.Cache.Redis.ReadTimeout = types.Int64PointerValue(resp.AIGatewayMCPServerConversionListenerResponse.TokenVault.Cache.Redis.ReadTimeout)
 						r.ConversionListener.TokenVault.Cache.Redis.SendTimeout = types.Int64PointerValue(resp.AIGatewayMCPServerConversionListenerResponse.TokenVault.Cache.Redis.SendTimeout)
 						if resp.AIGatewayMCPServerConversionListenerResponse.TokenVault.Cache.Redis.Sentinel == nil {
 							r.ConversionListener.TokenVault.Cache.Redis.Sentinel = nil
 						} else {
+							var sentinelPriorData1 *tfTypes.Sentinel
+							if redisPriorData1 != nil {
+								sentinelPriorData1 = redisPriorData1.Sentinel
+							}
 							r.ConversionListener.TokenVault.Cache.Redis.Sentinel = &tfTypes.Sentinel{}
 							r.ConversionListener.TokenVault.Cache.Redis.Sentinel.Master = types.StringPointerValue(resp.AIGatewayMCPServerConversionListenerResponse.TokenVault.Cache.Redis.Sentinel.Master)
 							if resp.AIGatewayMCPServerConversionListenerResponse.TokenVault.Cache.Redis.Sentinel.Nodes != nil {
@@ -676,18 +687,23 @@ func (r *AIGatewayMCPServerResourceModel) RefreshFromSharedAIGatewayMCPServer(ct
 							} else {
 								r.ConversionListener.TokenVault.Cache.Redis.Sentinel.Nodes = nil
 							}
-							r.ConversionListener.TokenVault.Cache.Redis.Sentinel.Password = types.StringPointerValue(resp.AIGatewayMCPServerConversionListenerResponse.TokenVault.Cache.Redis.Sentinel.Password)
 							if resp.AIGatewayMCPServerConversionListenerResponse.TokenVault.Cache.Redis.Sentinel.Role != nil {
 								r.ConversionListener.TokenVault.Cache.Redis.Sentinel.Role = types.StringValue(string(*resp.AIGatewayMCPServerConversionListenerResponse.TokenVault.Cache.Redis.Sentinel.Role))
 							} else {
 								r.ConversionListener.TokenVault.Cache.Redis.Sentinel.Role = types.StringNull()
 							}
 							r.ConversionListener.TokenVault.Cache.Redis.Sentinel.Username = types.StringPointerValue(resp.AIGatewayMCPServerConversionListenerResponse.TokenVault.Cache.Redis.Sentinel.Username)
+							if sentinelPriorData1 != nil {
+								r.ConversionListener.TokenVault.Cache.Redis.Sentinel.Password = sentinelPriorData1.Password
+							}
 						}
 						r.ConversionListener.TokenVault.Cache.Redis.ServerName = types.StringPointerValue(resp.AIGatewayMCPServerConversionListenerResponse.TokenVault.Cache.Redis.ServerName)
 						r.ConversionListener.TokenVault.Cache.Redis.Ssl = types.BoolPointerValue(resp.AIGatewayMCPServerConversionListenerResponse.TokenVault.Cache.Redis.Ssl)
 						r.ConversionListener.TokenVault.Cache.Redis.SslVerify = types.BoolPointerValue(resp.AIGatewayMCPServerConversionListenerResponse.TokenVault.Cache.Redis.SslVerify)
 						r.ConversionListener.TokenVault.Cache.Redis.Username = types.StringPointerValue(resp.AIGatewayMCPServerConversionListenerResponse.TokenVault.Cache.Redis.Username)
+						if redisPriorData1 != nil {
+							r.ConversionListener.TokenVault.Cache.Redis.Password = redisPriorData1.Password
+						}
 					}
 				}
 				if resp.AIGatewayMCPServerConversionListenerResponse.TokenVault.Credential == nil {
@@ -1107,13 +1123,16 @@ func (r *AIGatewayMCPServerResourceModel) RefreshFromSharedAIGatewayMCPServer(ct
 							r.ConversionOnly.TokenVault.Cache.Redis.Keepalive.Backlog = types.Int64PointerValue(resp.AIGatewayMCPServerConversionOnlyResponse.TokenVault.Cache.Redis.Keepalive.Backlog)
 							r.ConversionOnly.TokenVault.Cache.Redis.Keepalive.PoolSize = types.Int64PointerValue(resp.AIGatewayMCPServerConversionOnlyResponse.TokenVault.Cache.Redis.Keepalive.PoolSize)
 						}
-						r.ConversionOnly.TokenVault.Cache.Redis.Password = types.StringPointerValue(resp.AIGatewayMCPServerConversionOnlyResponse.TokenVault.Cache.Redis.Password)
 						r.ConversionOnly.TokenVault.Cache.Redis.Port = types.StringPointerValue(resp.AIGatewayMCPServerConversionOnlyResponse.TokenVault.Cache.Redis.Port)
 						r.ConversionOnly.TokenVault.Cache.Redis.ReadTimeout = types.Int64PointerValue(resp.AIGatewayMCPServerConversionOnlyResponse.TokenVault.Cache.Redis.ReadTimeout)
 						r.ConversionOnly.TokenVault.Cache.Redis.SendTimeout = types.Int64PointerValue(resp.AIGatewayMCPServerConversionOnlyResponse.TokenVault.Cache.Redis.SendTimeout)
 						if resp.AIGatewayMCPServerConversionOnlyResponse.TokenVault.Cache.Redis.Sentinel == nil {
 							r.ConversionOnly.TokenVault.Cache.Redis.Sentinel = nil
 						} else {
+							var sentinelPriorData2 *tfTypes.Sentinel
+							if redisPriorData2 != nil {
+								sentinelPriorData2 = redisPriorData2.Sentinel
+							}
 							r.ConversionOnly.TokenVault.Cache.Redis.Sentinel = &tfTypes.Sentinel{}
 							r.ConversionOnly.TokenVault.Cache.Redis.Sentinel.Master = types.StringPointerValue(resp.AIGatewayMCPServerConversionOnlyResponse.TokenVault.Cache.Redis.Sentinel.Master)
 							if resp.AIGatewayMCPServerConversionOnlyResponse.TokenVault.Cache.Redis.Sentinel.Nodes != nil {
@@ -1130,18 +1149,23 @@ func (r *AIGatewayMCPServerResourceModel) RefreshFromSharedAIGatewayMCPServer(ct
 							} else {
 								r.ConversionOnly.TokenVault.Cache.Redis.Sentinel.Nodes = nil
 							}
-							r.ConversionOnly.TokenVault.Cache.Redis.Sentinel.Password = types.StringPointerValue(resp.AIGatewayMCPServerConversionOnlyResponse.TokenVault.Cache.Redis.Sentinel.Password)
 							if resp.AIGatewayMCPServerConversionOnlyResponse.TokenVault.Cache.Redis.Sentinel.Role != nil {
 								r.ConversionOnly.TokenVault.Cache.Redis.Sentinel.Role = types.StringValue(string(*resp.AIGatewayMCPServerConversionOnlyResponse.TokenVault.Cache.Redis.Sentinel.Role))
 							} else {
 								r.ConversionOnly.TokenVault.Cache.Redis.Sentinel.Role = types.StringNull()
 							}
 							r.ConversionOnly.TokenVault.Cache.Redis.Sentinel.Username = types.StringPointerValue(resp.AIGatewayMCPServerConversionOnlyResponse.TokenVault.Cache.Redis.Sentinel.Username)
+							if sentinelPriorData2 != nil {
+								r.ConversionOnly.TokenVault.Cache.Redis.Sentinel.Password = sentinelPriorData2.Password
+							}
 						}
 						r.ConversionOnly.TokenVault.Cache.Redis.ServerName = types.StringPointerValue(resp.AIGatewayMCPServerConversionOnlyResponse.TokenVault.Cache.Redis.ServerName)
 						r.ConversionOnly.TokenVault.Cache.Redis.Ssl = types.BoolPointerValue(resp.AIGatewayMCPServerConversionOnlyResponse.TokenVault.Cache.Redis.Ssl)
 						r.ConversionOnly.TokenVault.Cache.Redis.SslVerify = types.BoolPointerValue(resp.AIGatewayMCPServerConversionOnlyResponse.TokenVault.Cache.Redis.SslVerify)
 						r.ConversionOnly.TokenVault.Cache.Redis.Username = types.StringPointerValue(resp.AIGatewayMCPServerConversionOnlyResponse.TokenVault.Cache.Redis.Username)
+						if redisPriorData2 != nil {
+							r.ConversionOnly.TokenVault.Cache.Redis.Password = redisPriorData2.Password
+						}
 					}
 				}
 				if resp.AIGatewayMCPServerConversionOnlyResponse.TokenVault.Credential == nil {
@@ -1676,13 +1700,16 @@ func (r *AIGatewayMCPServerResourceModel) RefreshFromSharedAIGatewayMCPServer(ct
 							r.Listener.Config.Server.Session.Redis.Keepalive.Backlog = types.Int64PointerValue(resp.AIGatewayMCPServerListenerResponse.Config.Server.Session.Redis.Keepalive.Backlog)
 							r.Listener.Config.Server.Session.Redis.Keepalive.PoolSize = types.Int64PointerValue(resp.AIGatewayMCPServerListenerResponse.Config.Server.Session.Redis.Keepalive.PoolSize)
 						}
-						r.Listener.Config.Server.Session.Redis.Password = types.StringPointerValue(resp.AIGatewayMCPServerListenerResponse.Config.Server.Session.Redis.Password)
 						r.Listener.Config.Server.Session.Redis.Port = types.StringPointerValue(resp.AIGatewayMCPServerListenerResponse.Config.Server.Session.Redis.Port)
 						r.Listener.Config.Server.Session.Redis.ReadTimeout = types.Int64PointerValue(resp.AIGatewayMCPServerListenerResponse.Config.Server.Session.Redis.ReadTimeout)
 						r.Listener.Config.Server.Session.Redis.SendTimeout = types.Int64PointerValue(resp.AIGatewayMCPServerListenerResponse.Config.Server.Session.Redis.SendTimeout)
 						if resp.AIGatewayMCPServerListenerResponse.Config.Server.Session.Redis.Sentinel == nil {
 							r.Listener.Config.Server.Session.Redis.Sentinel = nil
 						} else {
+							var sentinelPriorData3 *tfTypes.Sentinel
+							if redisPriorData3 != nil {
+								sentinelPriorData3 = redisPriorData3.Sentinel
+							}
 							r.Listener.Config.Server.Session.Redis.Sentinel = &tfTypes.Sentinel{}
 							r.Listener.Config.Server.Session.Redis.Sentinel.Master = types.StringPointerValue(resp.AIGatewayMCPServerListenerResponse.Config.Server.Session.Redis.Sentinel.Master)
 							if resp.AIGatewayMCPServerListenerResponse.Config.Server.Session.Redis.Sentinel.Nodes != nil {
@@ -1699,18 +1726,23 @@ func (r *AIGatewayMCPServerResourceModel) RefreshFromSharedAIGatewayMCPServer(ct
 							} else {
 								r.Listener.Config.Server.Session.Redis.Sentinel.Nodes = nil
 							}
-							r.Listener.Config.Server.Session.Redis.Sentinel.Password = types.StringPointerValue(resp.AIGatewayMCPServerListenerResponse.Config.Server.Session.Redis.Sentinel.Password)
 							if resp.AIGatewayMCPServerListenerResponse.Config.Server.Session.Redis.Sentinel.Role != nil {
 								r.Listener.Config.Server.Session.Redis.Sentinel.Role = types.StringValue(string(*resp.AIGatewayMCPServerListenerResponse.Config.Server.Session.Redis.Sentinel.Role))
 							} else {
 								r.Listener.Config.Server.Session.Redis.Sentinel.Role = types.StringNull()
 							}
 							r.Listener.Config.Server.Session.Redis.Sentinel.Username = types.StringPointerValue(resp.AIGatewayMCPServerListenerResponse.Config.Server.Session.Redis.Sentinel.Username)
+							if sentinelPriorData3 != nil {
+								r.Listener.Config.Server.Session.Redis.Sentinel.Password = sentinelPriorData3.Password
+							}
 						}
 						r.Listener.Config.Server.Session.Redis.ServerName = types.StringPointerValue(resp.AIGatewayMCPServerListenerResponse.Config.Server.Session.Redis.ServerName)
 						r.Listener.Config.Server.Session.Redis.Ssl = types.BoolPointerValue(resp.AIGatewayMCPServerListenerResponse.Config.Server.Session.Redis.Ssl)
 						r.Listener.Config.Server.Session.Redis.SslVerify = types.BoolPointerValue(resp.AIGatewayMCPServerListenerResponse.Config.Server.Session.Redis.SslVerify)
 						r.Listener.Config.Server.Session.Redis.Username = types.StringPointerValue(resp.AIGatewayMCPServerListenerResponse.Config.Server.Session.Redis.Username)
+						if redisPriorData3 != nil {
+							r.Listener.Config.Server.Session.Redis.Password = redisPriorData3.Password
+						}
 					}
 					r.Listener.Config.Server.Session.SessionTTL = types.Int64PointerValue(resp.AIGatewayMCPServerListenerResponse.Config.Server.Session.SessionTTL)
 					if resp.AIGatewayMCPServerListenerResponse.Config.Server.Session.Strategy != nil {
@@ -1861,13 +1893,16 @@ func (r *AIGatewayMCPServerResourceModel) RefreshFromSharedAIGatewayMCPServer(ct
 							r.Listener.TokenVault.Cache.Redis.Keepalive.Backlog = types.Int64PointerValue(resp.AIGatewayMCPServerListenerResponse.TokenVault.Cache.Redis.Keepalive.Backlog)
 							r.Listener.TokenVault.Cache.Redis.Keepalive.PoolSize = types.Int64PointerValue(resp.AIGatewayMCPServerListenerResponse.TokenVault.Cache.Redis.Keepalive.PoolSize)
 						}
-						r.Listener.TokenVault.Cache.Redis.Password = types.StringPointerValue(resp.AIGatewayMCPServerListenerResponse.TokenVault.Cache.Redis.Password)
 						r.Listener.TokenVault.Cache.Redis.Port = types.StringPointerValue(resp.AIGatewayMCPServerListenerResponse.TokenVault.Cache.Redis.Port)
 						r.Listener.TokenVault.Cache.Redis.ReadTimeout = types.Int64PointerValue(resp.AIGatewayMCPServerListenerResponse.TokenVault.Cache.Redis.ReadTimeout)
 						r.Listener.TokenVault.Cache.Redis.SendTimeout = types.Int64PointerValue(resp.AIGatewayMCPServerListenerResponse.TokenVault.Cache.Redis.SendTimeout)
 						if resp.AIGatewayMCPServerListenerResponse.TokenVault.Cache.Redis.Sentinel == nil {
 							r.Listener.TokenVault.Cache.Redis.Sentinel = nil
 						} else {
+							var sentinelPriorData4 *tfTypes.Sentinel
+							if redisPriorData4 != nil {
+								sentinelPriorData4 = redisPriorData4.Sentinel
+							}
 							r.Listener.TokenVault.Cache.Redis.Sentinel = &tfTypes.Sentinel{}
 							r.Listener.TokenVault.Cache.Redis.Sentinel.Master = types.StringPointerValue(resp.AIGatewayMCPServerListenerResponse.TokenVault.Cache.Redis.Sentinel.Master)
 							if resp.AIGatewayMCPServerListenerResponse.TokenVault.Cache.Redis.Sentinel.Nodes != nil {
@@ -1884,18 +1919,23 @@ func (r *AIGatewayMCPServerResourceModel) RefreshFromSharedAIGatewayMCPServer(ct
 							} else {
 								r.Listener.TokenVault.Cache.Redis.Sentinel.Nodes = nil
 							}
-							r.Listener.TokenVault.Cache.Redis.Sentinel.Password = types.StringPointerValue(resp.AIGatewayMCPServerListenerResponse.TokenVault.Cache.Redis.Sentinel.Password)
 							if resp.AIGatewayMCPServerListenerResponse.TokenVault.Cache.Redis.Sentinel.Role != nil {
 								r.Listener.TokenVault.Cache.Redis.Sentinel.Role = types.StringValue(string(*resp.AIGatewayMCPServerListenerResponse.TokenVault.Cache.Redis.Sentinel.Role))
 							} else {
 								r.Listener.TokenVault.Cache.Redis.Sentinel.Role = types.StringNull()
 							}
 							r.Listener.TokenVault.Cache.Redis.Sentinel.Username = types.StringPointerValue(resp.AIGatewayMCPServerListenerResponse.TokenVault.Cache.Redis.Sentinel.Username)
+							if sentinelPriorData4 != nil {
+								r.Listener.TokenVault.Cache.Redis.Sentinel.Password = sentinelPriorData4.Password
+							}
 						}
 						r.Listener.TokenVault.Cache.Redis.ServerName = types.StringPointerValue(resp.AIGatewayMCPServerListenerResponse.TokenVault.Cache.Redis.ServerName)
 						r.Listener.TokenVault.Cache.Redis.Ssl = types.BoolPointerValue(resp.AIGatewayMCPServerListenerResponse.TokenVault.Cache.Redis.Ssl)
 						r.Listener.TokenVault.Cache.Redis.SslVerify = types.BoolPointerValue(resp.AIGatewayMCPServerListenerResponse.TokenVault.Cache.Redis.SslVerify)
 						r.Listener.TokenVault.Cache.Redis.Username = types.StringPointerValue(resp.AIGatewayMCPServerListenerResponse.TokenVault.Cache.Redis.Username)
+						if redisPriorData4 != nil {
+							r.Listener.TokenVault.Cache.Redis.Password = redisPriorData4.Password
+						}
 					}
 				}
 				if resp.AIGatewayMCPServerListenerResponse.TokenVault.Credential == nil {
@@ -2353,13 +2393,16 @@ func (r *AIGatewayMCPServerResourceModel) RefreshFromSharedAIGatewayMCPServer(ct
 							r.PassthroughListener.Config.Server.Session.Redis.Keepalive.Backlog = types.Int64PointerValue(resp.AIGatewayMCPServerPassthroughListenerResponse.Config.Server.Session.Redis.Keepalive.Backlog)
 							r.PassthroughListener.Config.Server.Session.Redis.Keepalive.PoolSize = types.Int64PointerValue(resp.AIGatewayMCPServerPassthroughListenerResponse.Config.Server.Session.Redis.Keepalive.PoolSize)
 						}
-						r.PassthroughListener.Config.Server.Session.Redis.Password = types.StringPointerValue(resp.AIGatewayMCPServerPassthroughListenerResponse.Config.Server.Session.Redis.Password)
 						r.PassthroughListener.Config.Server.Session.Redis.Port = types.StringPointerValue(resp.AIGatewayMCPServerPassthroughListenerResponse.Config.Server.Session.Redis.Port)
 						r.PassthroughListener.Config.Server.Session.Redis.ReadTimeout = types.Int64PointerValue(resp.AIGatewayMCPServerPassthroughListenerResponse.Config.Server.Session.Redis.ReadTimeout)
 						r.PassthroughListener.Config.Server.Session.Redis.SendTimeout = types.Int64PointerValue(resp.AIGatewayMCPServerPassthroughListenerResponse.Config.Server.Session.Redis.SendTimeout)
 						if resp.AIGatewayMCPServerPassthroughListenerResponse.Config.Server.Session.Redis.Sentinel == nil {
 							r.PassthroughListener.Config.Server.Session.Redis.Sentinel = nil
 						} else {
+							var sentinelPriorData5 *tfTypes.Sentinel
+							if redisPriorData5 != nil {
+								sentinelPriorData5 = redisPriorData5.Sentinel
+							}
 							r.PassthroughListener.Config.Server.Session.Redis.Sentinel = &tfTypes.Sentinel{}
 							r.PassthroughListener.Config.Server.Session.Redis.Sentinel.Master = types.StringPointerValue(resp.AIGatewayMCPServerPassthroughListenerResponse.Config.Server.Session.Redis.Sentinel.Master)
 							if resp.AIGatewayMCPServerPassthroughListenerResponse.Config.Server.Session.Redis.Sentinel.Nodes != nil {
@@ -2376,18 +2419,23 @@ func (r *AIGatewayMCPServerResourceModel) RefreshFromSharedAIGatewayMCPServer(ct
 							} else {
 								r.PassthroughListener.Config.Server.Session.Redis.Sentinel.Nodes = nil
 							}
-							r.PassthroughListener.Config.Server.Session.Redis.Sentinel.Password = types.StringPointerValue(resp.AIGatewayMCPServerPassthroughListenerResponse.Config.Server.Session.Redis.Sentinel.Password)
 							if resp.AIGatewayMCPServerPassthroughListenerResponse.Config.Server.Session.Redis.Sentinel.Role != nil {
 								r.PassthroughListener.Config.Server.Session.Redis.Sentinel.Role = types.StringValue(string(*resp.AIGatewayMCPServerPassthroughListenerResponse.Config.Server.Session.Redis.Sentinel.Role))
 							} else {
 								r.PassthroughListener.Config.Server.Session.Redis.Sentinel.Role = types.StringNull()
 							}
 							r.PassthroughListener.Config.Server.Session.Redis.Sentinel.Username = types.StringPointerValue(resp.AIGatewayMCPServerPassthroughListenerResponse.Config.Server.Session.Redis.Sentinel.Username)
+							if sentinelPriorData5 != nil {
+								r.PassthroughListener.Config.Server.Session.Redis.Sentinel.Password = sentinelPriorData5.Password
+							}
 						}
 						r.PassthroughListener.Config.Server.Session.Redis.ServerName = types.StringPointerValue(resp.AIGatewayMCPServerPassthroughListenerResponse.Config.Server.Session.Redis.ServerName)
 						r.PassthroughListener.Config.Server.Session.Redis.Ssl = types.BoolPointerValue(resp.AIGatewayMCPServerPassthroughListenerResponse.Config.Server.Session.Redis.Ssl)
 						r.PassthroughListener.Config.Server.Session.Redis.SslVerify = types.BoolPointerValue(resp.AIGatewayMCPServerPassthroughListenerResponse.Config.Server.Session.Redis.SslVerify)
 						r.PassthroughListener.Config.Server.Session.Redis.Username = types.StringPointerValue(resp.AIGatewayMCPServerPassthroughListenerResponse.Config.Server.Session.Redis.Username)
+						if redisPriorData5 != nil {
+							r.PassthroughListener.Config.Server.Session.Redis.Password = redisPriorData5.Password
+						}
 					}
 					r.PassthroughListener.Config.Server.Session.SessionTTL = types.Int64PointerValue(resp.AIGatewayMCPServerPassthroughListenerResponse.Config.Server.Session.SessionTTL)
 					if resp.AIGatewayMCPServerPassthroughListenerResponse.Config.Server.Session.Strategy != nil {
@@ -2596,13 +2644,16 @@ func (r *AIGatewayMCPServerResourceModel) RefreshFromSharedAIGatewayMCPServer(ct
 							r.PassthroughListener.TokenVault.Cache.Redis.Keepalive.Backlog = types.Int64PointerValue(resp.AIGatewayMCPServerPassthroughListenerResponse.TokenVault.Cache.Redis.Keepalive.Backlog)
 							r.PassthroughListener.TokenVault.Cache.Redis.Keepalive.PoolSize = types.Int64PointerValue(resp.AIGatewayMCPServerPassthroughListenerResponse.TokenVault.Cache.Redis.Keepalive.PoolSize)
 						}
-						r.PassthroughListener.TokenVault.Cache.Redis.Password = types.StringPointerValue(resp.AIGatewayMCPServerPassthroughListenerResponse.TokenVault.Cache.Redis.Password)
 						r.PassthroughListener.TokenVault.Cache.Redis.Port = types.StringPointerValue(resp.AIGatewayMCPServerPassthroughListenerResponse.TokenVault.Cache.Redis.Port)
 						r.PassthroughListener.TokenVault.Cache.Redis.ReadTimeout = types.Int64PointerValue(resp.AIGatewayMCPServerPassthroughListenerResponse.TokenVault.Cache.Redis.ReadTimeout)
 						r.PassthroughListener.TokenVault.Cache.Redis.SendTimeout = types.Int64PointerValue(resp.AIGatewayMCPServerPassthroughListenerResponse.TokenVault.Cache.Redis.SendTimeout)
 						if resp.AIGatewayMCPServerPassthroughListenerResponse.TokenVault.Cache.Redis.Sentinel == nil {
 							r.PassthroughListener.TokenVault.Cache.Redis.Sentinel = nil
 						} else {
+							var sentinelPriorData6 *tfTypes.Sentinel
+							if redisPriorData6 != nil {
+								sentinelPriorData6 = redisPriorData6.Sentinel
+							}
 							r.PassthroughListener.TokenVault.Cache.Redis.Sentinel = &tfTypes.Sentinel{}
 							r.PassthroughListener.TokenVault.Cache.Redis.Sentinel.Master = types.StringPointerValue(resp.AIGatewayMCPServerPassthroughListenerResponse.TokenVault.Cache.Redis.Sentinel.Master)
 							if resp.AIGatewayMCPServerPassthroughListenerResponse.TokenVault.Cache.Redis.Sentinel.Nodes != nil {
@@ -2619,18 +2670,23 @@ func (r *AIGatewayMCPServerResourceModel) RefreshFromSharedAIGatewayMCPServer(ct
 							} else {
 								r.PassthroughListener.TokenVault.Cache.Redis.Sentinel.Nodes = nil
 							}
-							r.PassthroughListener.TokenVault.Cache.Redis.Sentinel.Password = types.StringPointerValue(resp.AIGatewayMCPServerPassthroughListenerResponse.TokenVault.Cache.Redis.Sentinel.Password)
 							if resp.AIGatewayMCPServerPassthroughListenerResponse.TokenVault.Cache.Redis.Sentinel.Role != nil {
 								r.PassthroughListener.TokenVault.Cache.Redis.Sentinel.Role = types.StringValue(string(*resp.AIGatewayMCPServerPassthroughListenerResponse.TokenVault.Cache.Redis.Sentinel.Role))
 							} else {
 								r.PassthroughListener.TokenVault.Cache.Redis.Sentinel.Role = types.StringNull()
 							}
 							r.PassthroughListener.TokenVault.Cache.Redis.Sentinel.Username = types.StringPointerValue(resp.AIGatewayMCPServerPassthroughListenerResponse.TokenVault.Cache.Redis.Sentinel.Username)
+							if sentinelPriorData6 != nil {
+								r.PassthroughListener.TokenVault.Cache.Redis.Sentinel.Password = sentinelPriorData6.Password
+							}
 						}
 						r.PassthroughListener.TokenVault.Cache.Redis.ServerName = types.StringPointerValue(resp.AIGatewayMCPServerPassthroughListenerResponse.TokenVault.Cache.Redis.ServerName)
 						r.PassthroughListener.TokenVault.Cache.Redis.Ssl = types.BoolPointerValue(resp.AIGatewayMCPServerPassthroughListenerResponse.TokenVault.Cache.Redis.Ssl)
 						r.PassthroughListener.TokenVault.Cache.Redis.SslVerify = types.BoolPointerValue(resp.AIGatewayMCPServerPassthroughListenerResponse.TokenVault.Cache.Redis.SslVerify)
 						r.PassthroughListener.TokenVault.Cache.Redis.Username = types.StringPointerValue(resp.AIGatewayMCPServerPassthroughListenerResponse.TokenVault.Cache.Redis.Username)
+						if redisPriorData6 != nil {
+							r.PassthroughListener.TokenVault.Cache.Redis.Password = redisPriorData6.Password
+						}
 					}
 				}
 				if resp.AIGatewayMCPServerPassthroughListenerResponse.TokenVault.Credential == nil {
@@ -2912,13 +2968,16 @@ func (r *AIGatewayMCPServerResourceModel) RefreshFromSharedAIGatewayMCPServer(ct
 							r.UpstreamServer.Config.Server.Session.Redis.Keepalive.Backlog = types.Int64PointerValue(resp.AIGatewayMCPServerUpstreamServerResponse.Config.Server.Session.Redis.Keepalive.Backlog)
 							r.UpstreamServer.Config.Server.Session.Redis.Keepalive.PoolSize = types.Int64PointerValue(resp.AIGatewayMCPServerUpstreamServerResponse.Config.Server.Session.Redis.Keepalive.PoolSize)
 						}
-						r.UpstreamServer.Config.Server.Session.Redis.Password = types.StringPointerValue(resp.AIGatewayMCPServerUpstreamServerResponse.Config.Server.Session.Redis.Password)
 						r.UpstreamServer.Config.Server.Session.Redis.Port = types.StringPointerValue(resp.AIGatewayMCPServerUpstreamServerResponse.Config.Server.Session.Redis.Port)
 						r.UpstreamServer.Config.Server.Session.Redis.ReadTimeout = types.Int64PointerValue(resp.AIGatewayMCPServerUpstreamServerResponse.Config.Server.Session.Redis.ReadTimeout)
 						r.UpstreamServer.Config.Server.Session.Redis.SendTimeout = types.Int64PointerValue(resp.AIGatewayMCPServerUpstreamServerResponse.Config.Server.Session.Redis.SendTimeout)
 						if resp.AIGatewayMCPServerUpstreamServerResponse.Config.Server.Session.Redis.Sentinel == nil {
 							r.UpstreamServer.Config.Server.Session.Redis.Sentinel = nil
 						} else {
+							var sentinelPriorData7 *tfTypes.Sentinel
+							if redisPriorData7 != nil {
+								sentinelPriorData7 = redisPriorData7.Sentinel
+							}
 							r.UpstreamServer.Config.Server.Session.Redis.Sentinel = &tfTypes.Sentinel{}
 							r.UpstreamServer.Config.Server.Session.Redis.Sentinel.Master = types.StringPointerValue(resp.AIGatewayMCPServerUpstreamServerResponse.Config.Server.Session.Redis.Sentinel.Master)
 							if resp.AIGatewayMCPServerUpstreamServerResponse.Config.Server.Session.Redis.Sentinel.Nodes != nil {
@@ -2935,18 +2994,23 @@ func (r *AIGatewayMCPServerResourceModel) RefreshFromSharedAIGatewayMCPServer(ct
 							} else {
 								r.UpstreamServer.Config.Server.Session.Redis.Sentinel.Nodes = nil
 							}
-							r.UpstreamServer.Config.Server.Session.Redis.Sentinel.Password = types.StringPointerValue(resp.AIGatewayMCPServerUpstreamServerResponse.Config.Server.Session.Redis.Sentinel.Password)
 							if resp.AIGatewayMCPServerUpstreamServerResponse.Config.Server.Session.Redis.Sentinel.Role != nil {
 								r.UpstreamServer.Config.Server.Session.Redis.Sentinel.Role = types.StringValue(string(*resp.AIGatewayMCPServerUpstreamServerResponse.Config.Server.Session.Redis.Sentinel.Role))
 							} else {
 								r.UpstreamServer.Config.Server.Session.Redis.Sentinel.Role = types.StringNull()
 							}
 							r.UpstreamServer.Config.Server.Session.Redis.Sentinel.Username = types.StringPointerValue(resp.AIGatewayMCPServerUpstreamServerResponse.Config.Server.Session.Redis.Sentinel.Username)
+							if sentinelPriorData7 != nil {
+								r.UpstreamServer.Config.Server.Session.Redis.Sentinel.Password = sentinelPriorData7.Password
+							}
 						}
 						r.UpstreamServer.Config.Server.Session.Redis.ServerName = types.StringPointerValue(resp.AIGatewayMCPServerUpstreamServerResponse.Config.Server.Session.Redis.ServerName)
 						r.UpstreamServer.Config.Server.Session.Redis.Ssl = types.BoolPointerValue(resp.AIGatewayMCPServerUpstreamServerResponse.Config.Server.Session.Redis.Ssl)
 						r.UpstreamServer.Config.Server.Session.Redis.SslVerify = types.BoolPointerValue(resp.AIGatewayMCPServerUpstreamServerResponse.Config.Server.Session.Redis.SslVerify)
 						r.UpstreamServer.Config.Server.Session.Redis.Username = types.StringPointerValue(resp.AIGatewayMCPServerUpstreamServerResponse.Config.Server.Session.Redis.Username)
+						if redisPriorData7 != nil {
+							r.UpstreamServer.Config.Server.Session.Redis.Password = redisPriorData7.Password
+						}
 					}
 					r.UpstreamServer.Config.Server.Session.SessionTTL = types.Int64PointerValue(resp.AIGatewayMCPServerUpstreamServerResponse.Config.Server.Session.SessionTTL)
 					if resp.AIGatewayMCPServerUpstreamServerResponse.Config.Server.Session.Strategy != nil {
@@ -3169,13 +3233,16 @@ func (r *AIGatewayMCPServerResourceModel) RefreshFromSharedAIGatewayMCPServer(ct
 							r.UpstreamServer.TokenVault.Cache.Redis.Keepalive.Backlog = types.Int64PointerValue(resp.AIGatewayMCPServerUpstreamServerResponse.TokenVault.Cache.Redis.Keepalive.Backlog)
 							r.UpstreamServer.TokenVault.Cache.Redis.Keepalive.PoolSize = types.Int64PointerValue(resp.AIGatewayMCPServerUpstreamServerResponse.TokenVault.Cache.Redis.Keepalive.PoolSize)
 						}
-						r.UpstreamServer.TokenVault.Cache.Redis.Password = types.StringPointerValue(resp.AIGatewayMCPServerUpstreamServerResponse.TokenVault.Cache.Redis.Password)
 						r.UpstreamServer.TokenVault.Cache.Redis.Port = types.StringPointerValue(resp.AIGatewayMCPServerUpstreamServerResponse.TokenVault.Cache.Redis.Port)
 						r.UpstreamServer.TokenVault.Cache.Redis.ReadTimeout = types.Int64PointerValue(resp.AIGatewayMCPServerUpstreamServerResponse.TokenVault.Cache.Redis.ReadTimeout)
 						r.UpstreamServer.TokenVault.Cache.Redis.SendTimeout = types.Int64PointerValue(resp.AIGatewayMCPServerUpstreamServerResponse.TokenVault.Cache.Redis.SendTimeout)
 						if resp.AIGatewayMCPServerUpstreamServerResponse.TokenVault.Cache.Redis.Sentinel == nil {
 							r.UpstreamServer.TokenVault.Cache.Redis.Sentinel = nil
 						} else {
+							var sentinelPriorData8 *tfTypes.Sentinel
+							if redisPriorData8 != nil {
+								sentinelPriorData8 = redisPriorData8.Sentinel
+							}
 							r.UpstreamServer.TokenVault.Cache.Redis.Sentinel = &tfTypes.Sentinel{}
 							r.UpstreamServer.TokenVault.Cache.Redis.Sentinel.Master = types.StringPointerValue(resp.AIGatewayMCPServerUpstreamServerResponse.TokenVault.Cache.Redis.Sentinel.Master)
 							if resp.AIGatewayMCPServerUpstreamServerResponse.TokenVault.Cache.Redis.Sentinel.Nodes != nil {
@@ -3192,18 +3259,23 @@ func (r *AIGatewayMCPServerResourceModel) RefreshFromSharedAIGatewayMCPServer(ct
 							} else {
 								r.UpstreamServer.TokenVault.Cache.Redis.Sentinel.Nodes = nil
 							}
-							r.UpstreamServer.TokenVault.Cache.Redis.Sentinel.Password = types.StringPointerValue(resp.AIGatewayMCPServerUpstreamServerResponse.TokenVault.Cache.Redis.Sentinel.Password)
 							if resp.AIGatewayMCPServerUpstreamServerResponse.TokenVault.Cache.Redis.Sentinel.Role != nil {
 								r.UpstreamServer.TokenVault.Cache.Redis.Sentinel.Role = types.StringValue(string(*resp.AIGatewayMCPServerUpstreamServerResponse.TokenVault.Cache.Redis.Sentinel.Role))
 							} else {
 								r.UpstreamServer.TokenVault.Cache.Redis.Sentinel.Role = types.StringNull()
 							}
 							r.UpstreamServer.TokenVault.Cache.Redis.Sentinel.Username = types.StringPointerValue(resp.AIGatewayMCPServerUpstreamServerResponse.TokenVault.Cache.Redis.Sentinel.Username)
+							if sentinelPriorData8 != nil {
+								r.UpstreamServer.TokenVault.Cache.Redis.Sentinel.Password = sentinelPriorData8.Password
+							}
 						}
 						r.UpstreamServer.TokenVault.Cache.Redis.ServerName = types.StringPointerValue(resp.AIGatewayMCPServerUpstreamServerResponse.TokenVault.Cache.Redis.ServerName)
 						r.UpstreamServer.TokenVault.Cache.Redis.Ssl = types.BoolPointerValue(resp.AIGatewayMCPServerUpstreamServerResponse.TokenVault.Cache.Redis.Ssl)
 						r.UpstreamServer.TokenVault.Cache.Redis.SslVerify = types.BoolPointerValue(resp.AIGatewayMCPServerUpstreamServerResponse.TokenVault.Cache.Redis.SslVerify)
 						r.UpstreamServer.TokenVault.Cache.Redis.Username = types.StringPointerValue(resp.AIGatewayMCPServerUpstreamServerResponse.TokenVault.Cache.Redis.Username)
+						if redisPriorData8 != nil {
+							r.UpstreamServer.TokenVault.Cache.Redis.Password = redisPriorData8.Password
+						}
 					}
 				}
 				if resp.AIGatewayMCPServerUpstreamServerResponse.TokenVault.Credential == nil {

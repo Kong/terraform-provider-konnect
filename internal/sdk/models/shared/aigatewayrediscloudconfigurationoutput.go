@@ -169,16 +169,12 @@ func (e *Role) IsExact() bool {
 	return false
 }
 
-// Sentinel - Configuration for Redis Sentinel.
-type Sentinel struct {
+// AIGatewayRedisCloudConfigurationSentinel - Configuration for Redis Sentinel.
+type AIGatewayRedisCloudConfigurationSentinel struct {
 	// Sentinel master to use for Redis connections. Defining this value implies using Redis Sentinel.
 	Master *string `json:"master,omitempty"`
 	// Sentinel node addresses to use for Redis connections when the `redis` strategy is defined. Defining this field implies using a Redis Sentinel. The minimum length of the array is 1 element.
 	Nodes []AIGatewayRedisCloudConfigurationNodes `json:"nodes,omitempty"`
-	// Sentinel password to authenticate with a Redis Sentinel instance. If undefined, no AUTH commands are sent to Redis Sentinels.
-	// This field is [referenceable](https://developer.konghq.com/gateway/entities/vault/#how-do-i-reference-secrets-stored-in-a-vault).
-	//
-	Password *string `json:"password,omitempty"`
 	// Sentinel role to use for Redis connections when the `redis` strategy is defined. Defining this value implies using Redis Sentinel.
 	Role *Role `json:"role,omitempty"`
 	// Sentinel username to authenticate with a Redis Sentinel instance. If undefined, ACL authentication won't be performed. This requires Redis v6.2.0+.
@@ -187,50 +183,43 @@ type Sentinel struct {
 	Username *string `json:"username,omitempty"`
 }
 
-func (s Sentinel) MarshalJSON() ([]byte, error) {
-	return utils.MarshalJSON(s, "", false)
+func (a AIGatewayRedisCloudConfigurationSentinel) MarshalJSON() ([]byte, error) {
+	return utils.MarshalJSON(a, "", false)
 }
 
-func (s *Sentinel) UnmarshalJSON(data []byte) error {
-	if err := utils.UnmarshalJSON(data, &s, "", false, nil); err != nil {
+func (a *AIGatewayRedisCloudConfigurationSentinel) UnmarshalJSON(data []byte) error {
+	if err := utils.UnmarshalJSON(data, &a, "", false, nil); err != nil {
 		return err
 	}
 	return nil
 }
 
-func (s *Sentinel) GetMaster() *string {
-	if s == nil {
+func (a *AIGatewayRedisCloudConfigurationSentinel) GetMaster() *string {
+	if a == nil {
 		return nil
 	}
-	return s.Master
+	return a.Master
 }
 
-func (s *Sentinel) GetNodes() []AIGatewayRedisCloudConfigurationNodes {
-	if s == nil {
+func (a *AIGatewayRedisCloudConfigurationSentinel) GetNodes() []AIGatewayRedisCloudConfigurationNodes {
+	if a == nil {
 		return nil
 	}
-	return s.Nodes
+	return a.Nodes
 }
 
-func (s *Sentinel) GetPassword() *string {
-	if s == nil {
+func (a *AIGatewayRedisCloudConfigurationSentinel) GetRole() *Role {
+	if a == nil {
 		return nil
 	}
-	return s.Password
+	return a.Role
 }
 
-func (s *Sentinel) GetRole() *Role {
-	if s == nil {
+func (a *AIGatewayRedisCloudConfigurationSentinel) GetUsername() *string {
+	if a == nil {
 		return nil
 	}
-	return s.Role
-}
-
-func (s *Sentinel) GetUsername() *string {
-	if s == nil {
-		return nil
-	}
-	return s.Username
+	return a.Username
 }
 
 // AIGatewayRedisCloudConfigurationOutput - Config for connecting to a Cloud Provider's Redis instance.
@@ -249,10 +238,6 @@ type AIGatewayRedisCloudConfigurationOutput struct {
 	Host *string `default:"127.0.0.1" json:"host"`
 	// Keepalive configuration for the Redis connection.
 	Keepalive *Keepalive `json:"keepalive,omitempty"`
-	// Password to use for Redis connections. If undefined, no AUTH commands are sent to Redis.
-	// This field is [referenceable](https://developer.konghq.com/gateway/entities/vault/#how-do-i-reference-secrets-stored-in-a-vault).
-	//
-	Password *string `json:"password,omitempty"`
 	// An integer representing a port number between 0 and 65535, inclusive.
 	// This field is [referenceable](https://developer.konghq.com/gateway/entities/vault/#how-do-i-reference-secrets-stored-in-a-vault).
 	//
@@ -262,7 +247,7 @@ type AIGatewayRedisCloudConfigurationOutput struct {
 	// An integer representing a timeout in milliseconds. Must be between 0 and 2^31-2.
 	SendTimeout *int64 `default:"2000" json:"send_timeout"`
 	// Configuration for Redis Sentinel.
-	Sentinel *Sentinel `json:"sentinel,omitempty"`
+	Sentinel *AIGatewayRedisCloudConfigurationSentinel `json:"sentinel,omitempty"`
 	// A string representing an SNI (server name indication) value for TLS.
 	// This field is [referenceable](https://developer.konghq.com/gateway/entities/vault/#how-do-i-reference-secrets-stored-in-a-vault).
 	//
@@ -345,13 +330,6 @@ func (a *AIGatewayRedisCloudConfigurationOutput) GetKeepalive() *Keepalive {
 	return a.Keepalive
 }
 
-func (a *AIGatewayRedisCloudConfigurationOutput) GetPassword() *string {
-	if a == nil {
-		return nil
-	}
-	return a.Password
-}
-
 func (a *AIGatewayRedisCloudConfigurationOutput) GetPort() *string {
 	if a == nil {
 		return nil
@@ -373,7 +351,7 @@ func (a *AIGatewayRedisCloudConfigurationOutput) GetSendTimeout() *int64 {
 	return a.SendTimeout
 }
 
-func (a *AIGatewayRedisCloudConfigurationOutput) GetSentinel() *Sentinel {
+func (a *AIGatewayRedisCloudConfigurationOutput) GetSentinel() *AIGatewayRedisCloudConfigurationSentinel {
 	if a == nil {
 		return nil
 	}
@@ -434,6 +412,70 @@ func (a *AIGatewayRedisCloudConfigurationOutput) GetCloudAuthenticationGcp() *AI
 		return v.AIGatewayRedisGCPAuthenticationOutput
 	}
 	return nil
+}
+
+// Sentinel - Configuration for Redis Sentinel.
+type Sentinel struct {
+	// Sentinel master to use for Redis connections. Defining this value implies using Redis Sentinel.
+	Master *string `json:"master,omitempty"`
+	// Sentinel node addresses to use for Redis connections when the `redis` strategy is defined. Defining this field implies using a Redis Sentinel. The minimum length of the array is 1 element.
+	Nodes []AIGatewayRedisCloudConfigurationNodes `json:"nodes,omitempty"`
+	// Sentinel password to authenticate with a Redis Sentinel instance. If undefined, no AUTH commands are sent to Redis Sentinels.
+	// This field is [referenceable](https://developer.konghq.com/gateway/entities/vault/#how-do-i-reference-secrets-stored-in-a-vault).
+	//
+	Password *string `json:"password,omitempty"`
+	// Sentinel role to use for Redis connections when the `redis` strategy is defined. Defining this value implies using Redis Sentinel.
+	Role *Role `json:"role,omitempty"`
+	// Sentinel username to authenticate with a Redis Sentinel instance. If undefined, ACL authentication won't be performed. This requires Redis v6.2.0+.
+	// This field is [referenceable](https://developer.konghq.com/gateway/entities/vault/#how-do-i-reference-secrets-stored-in-a-vault).
+	//
+	Username *string `json:"username,omitempty"`
+}
+
+func (s Sentinel) MarshalJSON() ([]byte, error) {
+	return utils.MarshalJSON(s, "", false)
+}
+
+func (s *Sentinel) UnmarshalJSON(data []byte) error {
+	if err := utils.UnmarshalJSON(data, &s, "", false, nil); err != nil {
+		return err
+	}
+	return nil
+}
+
+func (s *Sentinel) GetMaster() *string {
+	if s == nil {
+		return nil
+	}
+	return s.Master
+}
+
+func (s *Sentinel) GetNodes() []AIGatewayRedisCloudConfigurationNodes {
+	if s == nil {
+		return nil
+	}
+	return s.Nodes
+}
+
+func (s *Sentinel) GetPassword() *string {
+	if s == nil {
+		return nil
+	}
+	return s.Password
+}
+
+func (s *Sentinel) GetRole() *Role {
+	if s == nil {
+		return nil
+	}
+	return s.Role
+}
+
+func (s *Sentinel) GetUsername() *string {
+	if s == nil {
+		return nil
+	}
+	return s.Username
 }
 
 // AIGatewayRedisCloudConfiguration - Config for connecting to a Cloud Provider's Redis instance.

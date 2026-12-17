@@ -98,7 +98,7 @@ func (r *AICostNotificationChannelResource) Schema(ctx context.Context, req reso
 						Optional: true,
 						MarkdownDescription: `A human-readable name for the channel.` + "\n" +
 							`` + "\n" +
-							`1 to 100 characters after the server removes leading and trailing whitespace. Several channels can share a name.` + "\n" +
+							`1 to 100 characters after the service removes leading and trailing whitespace. Several channels can share a name.` + "\n" +
 							`Not Null`,
 						Validators: []validator.String{
 							speakeasy_stringvalidators.NotNull(),
@@ -186,7 +186,7 @@ func (r *AICostNotificationChannelResource) Schema(ctx context.Context, req reso
 						Optional: true,
 						MarkdownDescription: `A human-readable name for the channel.` + "\n" +
 							`` + "\n" +
-							`1 to 100 characters after the server removes leading and trailing whitespace. Several channels can share a name.` + "\n" +
+							`1 to 100 characters after the service removes leading and trailing whitespace. Several channels can share a name.` + "\n" +
 							`Not Null`,
 						Validators: []validator.String{
 							speakeasy_stringvalidators.NotNull(),
@@ -250,7 +250,7 @@ func (r *AICostNotificationChannelResource) Schema(ctx context.Context, req reso
 						Optional: true,
 						MarkdownDescription: `A human-readable name for the channel.` + "\n" +
 							`` + "\n" +
-							`1 to 100 characters after the server removes leading and trailing whitespace. Several channels can share a name.` + "\n" +
+							`1 to 100 characters after the service removes leading and trailing whitespace. Several channels can share a name.` + "\n" +
 							`Not Null`,
 						Validators: []validator.String{
 							speakeasy_stringvalidators.NotNull(),

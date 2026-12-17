@@ -10,7 +10,7 @@ import (
 type AICostKonnectWebhookNotificationChannelReplaceInput struct {
 	// A human-readable name for the channel.
 	//
-	// 1 to 100 characters after the server removes leading and trailing whitespace. Several channels can share a name.
+	// 1 to 100 characters after the service removes leading and trailing whitespace. Several channels can share a name.
 	Name   string             `json:"name"`
 	Labels map[string]*string `json:"labels,omitempty"`
 	// Identifies the tool that manages this resource, such as `{"tool": "terraform-provider-konnect"}`. The service stores the value and never acts on it. An omitted value on replacement resets to `{}`.

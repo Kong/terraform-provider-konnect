@@ -37,9 +37,9 @@ type AICostNotificationRuleAction struct {
 	Thresholds []AICostNotificationThreshold `json:"thresholds"`
 	// The channels that receive the action's alerts, ordered by channel name.
 	Channels []AICostNotificationRuleActionChannels `json:"channels"`
-	// Who receives the rule's alerts by email beside its channels. The service looks the addresses up in the organization's Kong Identity directory each time it sends an alert, and it never stores them.
+	// Who receives the rule's alerts by email in addition to its channels. The service looks the addresses up in the organization's Kong Identity directory each time it sends an alert, and it never stores them.
 	//
-	// A recipient depends on the budget's scope. A request that turns one on for a budget that can't have it fails with `400`, and so does a budget replacement that would leave the rule with one. Turning a recipient on is available once alert recipients are enabled for the organization, which `alert_recipients` on `GET /v1/ai-cost-management/me` reports; before that it fails with `400`.
+	// A recipient depends on the budget's scope. A request that turns one on for a budget that can't have it fails with `400`. So does a budget replacement that would leave the rule with one. Until alert recipients are enabled for the organization, turning a recipient on fails with `400`. `alert_recipients` on `GET /v1/ai-cost-management/me` reports whether they are.
 	Recipients AICostNotificationRuleRecipients `json:"recipients"`
 }
 

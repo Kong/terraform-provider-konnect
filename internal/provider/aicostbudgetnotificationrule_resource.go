@@ -131,7 +131,7 @@ func (r *AICostBudgetNotificationRuleResource) Schema(ctx context.Context, req r
 						Required: true,
 						MarkdownDescription: `The text of the rule's alerts, as plain text that can contain placeholders such as ` + "`" + `{{budget.name}}` + "`" + `. Blank lines separate paragraphs.` + "\n" +
 							`` + "\n" +
-							`1 to 2000 characters after the server removes leading and trailing whitespace.`,
+							`1 to 2000 characters after the service removes leading and trailing whitespace.`,
 						Validators: []validator.String{
 							stringvalidator.UTF8LengthBetween(1, 2000),
 						},
@@ -140,7 +140,7 @@ func (r *AICostBudgetNotificationRuleResource) Schema(ctx context.Context, req r
 						Required: true,
 						MarkdownDescription: `The subject line of the rule's alerts, as plain text that can contain placeholders such as ` + "`" + `{{budget.name}}` + "`" + `.` + "\n" +
 							`` + "\n" +
-							`A single line of 1 to 200 characters after the server removes leading and trailing whitespace.`,
+							`A single line of 1 to 200 characters after the service removes leading and trailing whitespace.`,
 						Validators: []validator.String{
 							stringvalidator.UTF8LengthBetween(1, 200),
 							stringvalidator.RegexMatches(regexp.MustCompile(`^[^\r\n]*$`), "must match pattern "+regexp.MustCompile(`^[^\r\n]*$`).String()),
@@ -153,12 +153,13 @@ func (r *AICostBudgetNotificationRuleResource) Schema(ctx context.Context, req r
 					`` + "\n" +
 					`- ` + "`" + `{{budget.name}}` + "`" + `: the budget's name.` + "\n" +
 					`- ` + "`" + `{{budget.url}}` + "`" + `: a link to the budget in Konnect.` + "\n" +
+					`- ` + "`" + `{{usage.url}}` + "`" + `: a link to My Usage in Konnect, which shows each reader their own usage.` + "\n" +
 					`- ` + "`" + `{{threshold}}` + "`" + `: the threshold that was crossed, such as ` + "`" + `80%` + "`" + `.` + "\n" +
 					`- ` + "`" + `{{limit}}` + "`" + `: the limit that spend is measured against. With ` + "`" + `each` + "`" + `, the limit of one derived budget.` + "\n" +
 					`- ` + "`" + `{{spend}}` + "`" + `: the spend so far in the budget window.` + "\n" +
 					`- ` + "`" + `{{percent}}` + "`" + `: the spend as a share of the limit, such as ` + "`" + `82.51%` + "`" + `.` + "\n" +
 					`- ` + "`" + `{{remaining}}` + "`" + `: what is left of the limit, never below ` + "`" + `$0.00` + "`" + `.` + "\n" +
-					`- ` + "`" + `{{projected}}` + "`" + `: where spend ends the budget window at the current pace, as an amount and a share of the limit.` + "\n" +
+					`- ` + "`" + `{{projected}}` + "`" + `: the spend projected for the end of the budget window at the current pace, as an amount and a share of the limit.` + "\n" +
 					`- ` + "`" + `{{period}}` + "`" + `: the budget window, in the time zone of its anchor.` + "\n" +
 					`- ` + "`" + `{{period.start}}` + "`" + `: when the budget window started.` + "\n" +
 					`- ` + "`" + `{{period.end}}` + "`" + `: when the budget window ends and the budget resets.` + "\n" +
@@ -178,7 +179,7 @@ func (r *AICostBudgetNotificationRuleResource) Schema(ctx context.Context, req r
 						Default:  booldefault.StaticBool(false),
 						MarkdownDescription: `Whether the person an alert is about receives it by email, at the address the organization's Kong Identity directory holds for them.` + "\n" +
 							`` + "\n" +
-							`Only a budget for a person: one with ` + "`" + `each: subject` + "`" + `, or one without ` + "`" + `each` + "`" + ` whose scope selects one Kong Identity principal with ` + "`" + `subject eq` + "`" + ` in every branch, can turn it on. Defaults to ` + "`" + `false` + "`" + `.` + "\n" +
+							`Only a budget for a person can turn it on. A budget for a person has ` + "`" + `each: subject` + "`" + `, or no ` + "`" + `each` + "`" + ` and a scope that selects one Kong Identity principal with ` + "`" + `subject eq` + "`" + ` in every branch. Defaults to ` + "`" + `false` + "`" + `.` + "\n" +
 							`Default: false`,
 					},
 					"team_manager": schema.SingleNestedAttribute{
@@ -203,7 +204,7 @@ func (r *AICostBudgetNotificationRuleResource) Schema(ctx context.Context, req r
 						},
 						MarkdownDescription: `Whether team managers receive the alert by email, or ` + "`" + `null` + "`" + ` for off. On a budget for a person, the alert goes to the manager of each team the person is a direct member of. On a budget for a team, it goes to the team's own manager. ` + "`" + `levels` + "`" + ` adds the managers above them. An inactive manager receives no alert, and the managers of their teams take their place.` + "\n" +
 							`` + "\n" +
-							`Only a budget for a person: one with ` + "`" + `each: subject` + "`" + `, or one without ` + "`" + `each` + "`" + ` whose scope selects one Kong Identity principal with ` + "`" + `subject eq` + "`" + ` in every branch, or a budget for a team: one with ` + "`" + `each: team` + "`" + `, or one without ` + "`" + `each` + "`" + ` whose scope selects one Kong Identity team with ` + "`" + `team eq` + "`" + ` in every branch, can turn it on. Defaults to ` + "`" + `null` + "`" + `.`,
+							`Only a budget for a person or a team can turn it on. A budget for a person has ` + "`" + `each: subject` + "`" + `, or no ` + "`" + `each` + "`" + ` and a scope that selects one Kong Identity principal with ` + "`" + `subject eq` + "`" + ` in every branch. A budget for a team has ` + "`" + `each: team` + "`" + `, or no ` + "`" + `each` + "`" + ` and a scope that selects one Kong Identity team with ` + "`" + `team eq` + "`" + ` in every branch. Defaults to ` + "`" + `null` + "`" + `.`,
 					},
 				},
 				Description: `The recipients of a rule with one action. For a rule with several actions, a recipient is on when any action has it on, and ` + "`" + `team_manager.levels` + "`" + ` is the largest of the actions'. ` + "`" + `actions` + "`" + ` says which thresholds each recipient receives.`,
@@ -229,7 +230,7 @@ func (r *AICostBudgetNotificationRuleResource) Schema(ctx context.Context, req r
 						},
 					},
 				},
-				MarkdownDescription: `The shares of the limit at which the rule fires. Each threshold fires at most once per budget window, derived budget, and limit, and changing the limit lets the thresholds fire again.` + "\n" +
+				MarkdownDescription: `The shares of the limit at which the rule fires. Each threshold fires at most once per budget window, derived budget, and limit. Changing the limit lets the thresholds fire again.` + "\n" +
 					`` + "\n" +
 					`1 to 10 thresholds, each with a different ` + "`" + `percent` + "`" + `. Required unless the request sends ` + "`" + `actions` + "`" + `.`,
 				Validators: []validator.Set{

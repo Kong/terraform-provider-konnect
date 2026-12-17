@@ -869,7 +869,11 @@ func (r *AIGatewayMCPServerResource) Schema(ctx context.Context, req resource.Sc
 														Description: `Keepalive configuration for the Redis connection.`,
 													},
 													"password": schema.StringAttribute{
-														Optional: true,
+														Optional:  true,
+														Sensitive: true,
+														PlanModifiers: []planmodifier.String{
+															speakeasy_stringplanmodifier.UseConfigValue(),
+														},
 														MarkdownDescription: `Password to use for Redis connections. If undefined, no AUTH commands are sent to Redis.` + "\n" +
 															`This field is [referenceable](https://developer.konghq.com/gateway/entities/vault/#how-do-i-reference-secrets-stored-in-a-vault).`,
 													},
@@ -936,7 +940,11 @@ func (r *AIGatewayMCPServerResource) Schema(ctx context.Context, req resource.Sc
 																},
 															},
 															"password": schema.StringAttribute{
-																Optional: true,
+																Optional:  true,
+																Sensitive: true,
+																PlanModifiers: []planmodifier.String{
+																	speakeasy_stringplanmodifier.UseConfigValue(),
+																},
 																MarkdownDescription: `Sentinel password to authenticate with a Redis Sentinel instance. If undefined, no AUTH commands are sent to Redis Sentinels.` + "\n" +
 																	`This field is [referenceable](https://developer.konghq.com/gateway/entities/vault/#how-do-i-reference-secrets-stored-in-a-vault).`,
 															},
@@ -1479,7 +1487,11 @@ func (r *AIGatewayMCPServerResource) Schema(ctx context.Context, req resource.Sc
 												Description: `Keepalive configuration for the Redis connection.`,
 											},
 											"password": schema.StringAttribute{
-												Optional: true,
+												Optional:  true,
+												Sensitive: true,
+												PlanModifiers: []planmodifier.String{
+													speakeasy_stringplanmodifier.UseConfigValue(),
+												},
 												MarkdownDescription: `Password to use for Redis connections. If undefined, no AUTH commands are sent to Redis.` + "\n" +
 													`This field is [referenceable](https://developer.konghq.com/gateway/entities/vault/#how-do-i-reference-secrets-stored-in-a-vault).`,
 											},
@@ -1546,7 +1558,11 @@ func (r *AIGatewayMCPServerResource) Schema(ctx context.Context, req resource.Sc
 														},
 													},
 													"password": schema.StringAttribute{
-														Optional: true,
+														Optional:  true,
+														Sensitive: true,
+														PlanModifiers: []planmodifier.String{
+															speakeasy_stringplanmodifier.UseConfigValue(),
+														},
 														MarkdownDescription: `Sentinel password to authenticate with a Redis Sentinel instance. If undefined, no AUTH commands are sent to Redis Sentinels.` + "\n" +
 															`This field is [referenceable](https://developer.konghq.com/gateway/entities/vault/#how-do-i-reference-secrets-stored-in-a-vault).`,
 													},
@@ -2559,7 +2575,11 @@ func (r *AIGatewayMCPServerResource) Schema(ctx context.Context, req resource.Sc
 												Description: `Keepalive configuration for the Redis connection.`,
 											},
 											"password": schema.StringAttribute{
-												Optional: true,
+												Optional:  true,
+												Sensitive: true,
+												PlanModifiers: []planmodifier.String{
+													speakeasy_stringplanmodifier.UseConfigValue(),
+												},
 												MarkdownDescription: `Password to use for Redis connections. If undefined, no AUTH commands are sent to Redis.` + "\n" +
 													`This field is [referenceable](https://developer.konghq.com/gateway/entities/vault/#how-do-i-reference-secrets-stored-in-a-vault).`,
 											},
@@ -2626,7 +2646,11 @@ func (r *AIGatewayMCPServerResource) Schema(ctx context.Context, req resource.Sc
 														},
 													},
 													"password": schema.StringAttribute{
-														Optional: true,
+														Optional:  true,
+														Sensitive: true,
+														PlanModifiers: []planmodifier.String{
+															speakeasy_stringplanmodifier.UseConfigValue(),
+														},
 														MarkdownDescription: `Sentinel password to authenticate with a Redis Sentinel instance. If undefined, no AUTH commands are sent to Redis Sentinels.` + "\n" +
 															`This field is [referenceable](https://developer.konghq.com/gateway/entities/vault/#how-do-i-reference-secrets-stored-in-a-vault).`,
 													},
@@ -3779,7 +3803,11 @@ func (r *AIGatewayMCPServerResource) Schema(ctx context.Context, req resource.Sc
 														Description: `Keepalive configuration for the Redis connection.`,
 													},
 													"password": schema.StringAttribute{
-														Optional: true,
+														Optional:  true,
+														Sensitive: true,
+														PlanModifiers: []planmodifier.String{
+															speakeasy_stringplanmodifier.UseConfigValue(),
+														},
 														MarkdownDescription: `Password to use for Redis connections. If undefined, no AUTH commands are sent to Redis.` + "\n" +
 															`This field is [referenceable](https://developer.konghq.com/gateway/entities/vault/#how-do-i-reference-secrets-stored-in-a-vault).`,
 													},
@@ -3846,7 +3874,11 @@ func (r *AIGatewayMCPServerResource) Schema(ctx context.Context, req resource.Sc
 																},
 															},
 															"password": schema.StringAttribute{
-																Optional: true,
+																Optional:  true,
+																Sensitive: true,
+																PlanModifiers: []planmodifier.String{
+																	speakeasy_stringplanmodifier.UseConfigValue(),
+																},
 																MarkdownDescription: `Sentinel password to authenticate with a Redis Sentinel instance. If undefined, no AUTH commands are sent to Redis Sentinels.` + "\n" +
 																	`This field is [referenceable](https://developer.konghq.com/gateway/entities/vault/#how-do-i-reference-secrets-stored-in-a-vault).`,
 															},
@@ -4241,7 +4273,11 @@ func (r *AIGatewayMCPServerResource) Schema(ctx context.Context, req resource.Sc
 												Description: `Keepalive configuration for the Redis connection.`,
 											},
 											"password": schema.StringAttribute{
-												Optional: true,
+												Optional:  true,
+												Sensitive: true,
+												PlanModifiers: []planmodifier.String{
+													speakeasy_stringplanmodifier.UseConfigValue(),
+												},
 												MarkdownDescription: `Password to use for Redis connections. If undefined, no AUTH commands are sent to Redis.` + "\n" +
 													`This field is [referenceable](https://developer.konghq.com/gateway/entities/vault/#how-do-i-reference-secrets-stored-in-a-vault).`,
 											},
@@ -4308,7 +4344,11 @@ func (r *AIGatewayMCPServerResource) Schema(ctx context.Context, req resource.Sc
 														},
 													},
 													"password": schema.StringAttribute{
-														Optional: true,
+														Optional:  true,
+														Sensitive: true,
+														PlanModifiers: []planmodifier.String{
+															speakeasy_stringplanmodifier.UseConfigValue(),
+														},
 														MarkdownDescription: `Sentinel password to authenticate with a Redis Sentinel instance. If undefined, no AUTH commands are sent to Redis Sentinels.` + "\n" +
 															`This field is [referenceable](https://developer.konghq.com/gateway/entities/vault/#how-do-i-reference-secrets-stored-in-a-vault).`,
 													},
@@ -5313,7 +5353,11 @@ func (r *AIGatewayMCPServerResource) Schema(ctx context.Context, req resource.Sc
 														Description: `Keepalive configuration for the Redis connection.`,
 													},
 													"password": schema.StringAttribute{
-														Optional: true,
+														Optional:  true,
+														Sensitive: true,
+														PlanModifiers: []planmodifier.String{
+															speakeasy_stringplanmodifier.UseConfigValue(),
+														},
 														MarkdownDescription: `Password to use for Redis connections. If undefined, no AUTH commands are sent to Redis.` + "\n" +
 															`This field is [referenceable](https://developer.konghq.com/gateway/entities/vault/#how-do-i-reference-secrets-stored-in-a-vault).`,
 													},
@@ -5380,7 +5424,11 @@ func (r *AIGatewayMCPServerResource) Schema(ctx context.Context, req resource.Sc
 																},
 															},
 															"password": schema.StringAttribute{
-																Optional: true,
+																Optional:  true,
+																Sensitive: true,
+																PlanModifiers: []planmodifier.String{
+																	speakeasy_stringplanmodifier.UseConfigValue(),
+																},
 																MarkdownDescription: `Sentinel password to authenticate with a Redis Sentinel instance. If undefined, no AUTH commands are sent to Redis Sentinels.` + "\n" +
 																	`This field is [referenceable](https://developer.konghq.com/gateway/entities/vault/#how-do-i-reference-secrets-stored-in-a-vault).`,
 															},
@@ -5923,7 +5971,11 @@ func (r *AIGatewayMCPServerResource) Schema(ctx context.Context, req resource.Sc
 												Description: `Keepalive configuration for the Redis connection.`,
 											},
 											"password": schema.StringAttribute{
-												Optional: true,
+												Optional:  true,
+												Sensitive: true,
+												PlanModifiers: []planmodifier.String{
+													speakeasy_stringplanmodifier.UseConfigValue(),
+												},
 												MarkdownDescription: `Password to use for Redis connections. If undefined, no AUTH commands are sent to Redis.` + "\n" +
 													`This field is [referenceable](https://developer.konghq.com/gateway/entities/vault/#how-do-i-reference-secrets-stored-in-a-vault).`,
 											},
@@ -5990,7 +6042,11 @@ func (r *AIGatewayMCPServerResource) Schema(ctx context.Context, req resource.Sc
 														},
 													},
 													"password": schema.StringAttribute{
-														Optional: true,
+														Optional:  true,
+														Sensitive: true,
+														PlanModifiers: []planmodifier.String{
+															speakeasy_stringplanmodifier.UseConfigValue(),
+														},
 														MarkdownDescription: `Sentinel password to authenticate with a Redis Sentinel instance. If undefined, no AUTH commands are sent to Redis Sentinels.` + "\n" +
 															`This field is [referenceable](https://developer.konghq.com/gateway/entities/vault/#how-do-i-reference-secrets-stored-in-a-vault).`,
 													},
@@ -6718,7 +6774,11 @@ func (r *AIGatewayMCPServerResource) Schema(ctx context.Context, req resource.Sc
 														Description: `Keepalive configuration for the Redis connection.`,
 													},
 													"password": schema.StringAttribute{
-														Optional: true,
+														Optional:  true,
+														Sensitive: true,
+														PlanModifiers: []planmodifier.String{
+															speakeasy_stringplanmodifier.UseConfigValue(),
+														},
 														MarkdownDescription: `Password to use for Redis connections. If undefined, no AUTH commands are sent to Redis.` + "\n" +
 															`This field is [referenceable](https://developer.konghq.com/gateway/entities/vault/#how-do-i-reference-secrets-stored-in-a-vault).`,
 													},
@@ -6785,7 +6845,11 @@ func (r *AIGatewayMCPServerResource) Schema(ctx context.Context, req resource.Sc
 																},
 															},
 															"password": schema.StringAttribute{
-																Optional: true,
+																Optional:  true,
+																Sensitive: true,
+																PlanModifiers: []planmodifier.String{
+																	speakeasy_stringplanmodifier.UseConfigValue(),
+																},
 																MarkdownDescription: `Sentinel password to authenticate with a Redis Sentinel instance. If undefined, no AUTH commands are sent to Redis Sentinels.` + "\n" +
 																	`This field is [referenceable](https://developer.konghq.com/gateway/entities/vault/#how-do-i-reference-secrets-stored-in-a-vault).`,
 															},
@@ -7381,7 +7445,11 @@ func (r *AIGatewayMCPServerResource) Schema(ctx context.Context, req resource.Sc
 												Description: `Keepalive configuration for the Redis connection.`,
 											},
 											"password": schema.StringAttribute{
-												Optional: true,
+												Optional:  true,
+												Sensitive: true,
+												PlanModifiers: []planmodifier.String{
+													speakeasy_stringplanmodifier.UseConfigValue(),
+												},
 												MarkdownDescription: `Password to use for Redis connections. If undefined, no AUTH commands are sent to Redis.` + "\n" +
 													`This field is [referenceable](https://developer.konghq.com/gateway/entities/vault/#how-do-i-reference-secrets-stored-in-a-vault).`,
 											},
@@ -7448,7 +7516,11 @@ func (r *AIGatewayMCPServerResource) Schema(ctx context.Context, req resource.Sc
 														},
 													},
 													"password": schema.StringAttribute{
-														Optional: true,
+														Optional:  true,
+														Sensitive: true,
+														PlanModifiers: []planmodifier.String{
+															speakeasy_stringplanmodifier.UseConfigValue(),
+														},
 														MarkdownDescription: `Sentinel password to authenticate with a Redis Sentinel instance. If undefined, no AUTH commands are sent to Redis Sentinels.` + "\n" +
 															`This field is [referenceable](https://developer.konghq.com/gateway/entities/vault/#how-do-i-reference-secrets-stored-in-a-vault).`,
 													},
@@ -7803,6 +7875,8 @@ func (r *AIGatewayMCPServerResource) Create(ctx context.Context, req resource.Cr
 		return
 	}
 
+	ctx = withSensitiveValues(ctx, req.Config, req.Plan)
+
 	request, requestDiags := data.ToOperationsCreateAiGatewayMcpServerRequest(ctx)
 	resp.Diagnostics.Append(requestDiags...)
 
@@ -7870,6 +7944,8 @@ func (r *AIGatewayMCPServerResource) Read(ctx context.Context, req resource.Read
 		return
 	}
 
+	ctx = withSensitiveValues(ctx, req.State)
+
 	request, requestDiags := data.ToOperationsGetAiGatewayMcpServerRequest(ctx)
 	resp.Diagnostics.Append(requestDiags...)
 
@@ -7923,6 +7999,8 @@ func (r *AIGatewayMCPServerResource) Update(ctx context.Context, req resource.Up
 	if resp.Diagnostics.HasError() {
 		return
 	}
+
+	ctx = withSensitiveValues(ctx, req.Config, req.Plan, req.State)
 
 	request, requestDiags := data.ToOperationsUpdateAiGatewayMcpServerRequest(ctx)
 	resp.Diagnostics.Append(requestDiags...)
@@ -7983,6 +8061,8 @@ func (r *AIGatewayMCPServerResource) Delete(ctx context.Context, req resource.De
 	if resp.Diagnostics.HasError() {
 		return
 	}
+
+	ctx = withSensitiveValues(ctx, req.State)
 
 	request, requestDiags := data.ToOperationsDeleteAiGatewayMcpServerRequest(ctx)
 	resp.Diagnostics.Append(requestDiags...)

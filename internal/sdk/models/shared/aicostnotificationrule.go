@@ -66,7 +66,7 @@ func (m *Message) GetBody() string {
 type AICostNotificationRule struct {
 	// The budget the rule belongs to.
 	Budget AICostBudgetReference `json:"budget"`
-	// The shares of the limit at which the rule fires. Each threshold fires at most once per budget window, derived budget, and limit, and changing the limit lets the thresholds fire again.
+	// The shares of the limit at which the rule fires. Each threshold fires at most once per budget window, derived budget, and limit. Changing the limit lets the thresholds fire again.
 	//
 	// Every `percent` of the rule's actions, each listed once and ordered lowest first.
 	Thresholds []AICostNotificationThreshold `json:"thresholds"`

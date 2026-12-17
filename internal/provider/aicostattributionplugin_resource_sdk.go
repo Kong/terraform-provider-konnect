@@ -37,10 +37,16 @@ func (r *AICostAttributionPluginResourceModel) RefreshFromSharedAICostAttributio
 			r.Integrations = append(r.Integrations, types.StringValue(string(v)))
 		}
 		r.LatestVersion = types.StringValue(resp.LatestVersion)
+		if len(resp.ManagedBy) > 0 {
+			r.ManagedBy = make(map[string]types.String, len(resp.ManagedBy))
+			for key, value := range resp.ManagedBy {
+				r.ManagedBy[key] = types.StringValue(value)
+			}
+		}
 		if len(resp.OperatorTags) > 0 {
 			r.OperatorTags = make(map[string]types.String, len(resp.OperatorTags))
-			for key, value := range resp.OperatorTags {
-				r.OperatorTags[key] = types.StringValue(value)
+			for key1, value1 := range resp.OperatorTags {
+				r.OperatorTags[key1] = types.StringValue(value1)
 			}
 		}
 		r.Prefixes = []tfTypes.AICostAttributionPluginPrefixMapping{}
@@ -146,12 +152,20 @@ func (r *AICostAttributionPluginResourceModel) ToSharedAICostAttributionPluginCo
 	for groupPatternsIndex := range r.GroupPatterns {
 		groupPatterns = append(groupPatterns, r.GroupPatterns[groupPatternsIndex].ValueString())
 	}
+	managedBy := make(map[string]string)
+	for managedByKey := range r.ManagedBy {
+		var managedByInst string
+		managedByInst = r.ManagedBy[managedByKey].ValueString()
+
+		managedBy[managedByKey] = managedByInst
+	}
 	out := shared.AICostAttributionPluginConfiguration{
 		Integrations:  integrations,
 		Headers:       headers,
 		Prefixes:      prefixes,
 		OperatorTags:  operatorTags,
 		GroupPatterns: groupPatterns,
+		ManagedBy:     managedBy,
 	}
 
 	return &out, diags

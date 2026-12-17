@@ -45,20 +45,6 @@ func (a *AIGatewayModelBalancerSessionAffinityOutput) GetStorage() *AIGatewaySes
 	return a.Storage
 }
 
-func (a *AIGatewayModelBalancerSessionAffinityOutput) GetStorageLocal() *AIGatewaySessionAffinityStorageLocal {
-	if v := a.GetStorage(); v != nil {
-		return v.AIGatewaySessionAffinityStorageLocal
-	}
-	return nil
-}
-
-func (a *AIGatewayModelBalancerSessionAffinityOutput) GetStorageRedis() *AIGatewaySessionAffinityStorageRedisOutput {
-	if v := a.GetStorage(); v != nil {
-		return v.AIGatewaySessionAffinityStorageRedisOutput
-	}
-	return nil
-}
-
 func (a *AIGatewayModelBalancerSessionAffinityOutput) GetEnabled() *bool {
 	if a == nil {
 		return nil

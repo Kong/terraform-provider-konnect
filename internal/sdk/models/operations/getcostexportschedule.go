@@ -334,16 +334,16 @@ func (e *GetCostExportScheduleCompression) IsExact() bool {
 
 // GetCostExportScheduleResponseBody - An export schedule exports the organization's usage period by period, such as month by month. An `active` schedule creates one export of each period as the period ends. Each export is an ordinary export whose `schedule` names the schedule: it's listed, downloaded, and expires like a one-time export. Its files follow the dataset's rule: one for each day for `usage_events`, and one for each calendar month for `focus`. Each export of a `daily` `usage_events` schedule or a `monthly` `focus` schedule therefore has one file.
 //
-// - The export of a period has the period's start as `starts_at` and its end as `ends_at`, and the schedule's other settings as they are when the export is created.
+// - The export of a period has the period's start as `starts_at` and its end as `ends_at`. It takes the schedule's other settings as they are when the export is created.
 // - When a schedule becomes `active`, by creation or by resuming, its first period is the one in progress. That period's export covers the whole period, including the time before the schedule became `active`.
 // - A schedule exports each period once and never refreshes it, even when events of the period arrive later. A scheduled export that fails stays `failed`, and the schedule doesn't create it again. To include later events or to fill a failed period, a client creates a one-time export of the same range.
-// - When runs are late, for example after an outage, the schedule catches up on at most the 31 most recent periods that ended while it was `active`, and skips older ones.
+// - Runs can be late, for example after an outage. The schedule then catches up on at most the 31 most recent periods that ended while it was `active`, and skips older ones.
 type GetCostExportScheduleResponseBody struct {
 	// Contains a unique identifier used for this resource.
 	ID string `json:"id"`
 	// A human-readable name for the schedule.
 	//
-	// 1 to 100 characters after the server removes leading and trailing whitespace.
+	// 1 to 100 characters after the service removes leading and trailing whitespace.
 	Name string `json:"name"`
 	// The length of each period, which sets the range of each export.
 	//
@@ -373,7 +373,7 @@ type GetCostExportScheduleResponseBody struct {
 	Labels map[string]*string `json:"labels"`
 	// Identifies the tool that manages this resource, such as `{"tool": "terraform-provider-konnect"}`. The service stores the value and never acts on it.
 	ManagedBy map[string]string `json:"managed_by"`
-	// When the period in progress ends and the schedule creates its export, as an RFC 3339 timestamp in UTC. That export starts 6 hours later, so that events that arrive late can be stored first.
+	// When the period in progress ends and the schedule creates its export, as an RFC 3339 timestamp in UTC. That export starts 6 hours later, so it can include events that arrive late.
 	//
 	// `null` while the schedule is `paused`. It's in the past while a run is late.
 	NextRunAt *time.Time `default:"null" json:"next_run_at"`

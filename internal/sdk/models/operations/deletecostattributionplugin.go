@@ -44,7 +44,11 @@ type DeleteCostAttributionPluginResponse struct {
 	ForbiddenError *shared.ForbiddenError
 	// The AI Gateway has no attribution plugin installation.
 	NotFoundError *shared.NotFoundError
-	// Another change to the gateway's plugin is running, or the gateway has budget blocking turned on.
+	// One of these holds:
+	//
+	// - Another change to the gateway's plugin is running.
+	// - The gateway has budget blocking turned on.
+	// - The AI Gateway API answered a change to the gateway's policies with `409`.
 	ConflictError *shared.ConflictError
 }
 

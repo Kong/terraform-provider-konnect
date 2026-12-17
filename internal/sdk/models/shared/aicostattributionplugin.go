@@ -54,7 +54,7 @@ type AICostAttributionPlugin struct {
 	GatewayID string `json:"gateway_id"`
 	// The plugin version installed on the gateway.
 	Version string `json:"version"`
-	// The newest plugin version. When it differs from `version`, a `PUT` of the stored configuration installs it.
+	// The newest plugin version. When it differs from `version`, sending the current configuration again with `PUT` installs it.
 	LatestVersion string `json:"latest_version"`
 	// The integrations whose headers the plugin reads.
 	Integrations []Integrations `json:"integrations"`
@@ -66,6 +66,8 @@ type AICostAttributionPlugin struct {
 	OperatorTags map[string]string `json:"operator_tags"`
 	// PCRE regular expressions that choose which groups the plugin keeps from the caller's token.
 	GroupPatterns []string `json:"group_patterns"`
+	// Identifies the tool that manages this resource, such as `{"tool": "terraform-provider-konnect"}`. The service stores the value and never acts on it.
+	ManagedBy map[string]string `json:"managed_by"`
 	// An ISO-8601 timestamp representation of entity creation date.
 	CreatedAt time.Time `json:"created_at"`
 	// An ISO-8601 timestamp representation of entity update date.
@@ -77,7 +79,7 @@ func (a AICostAttributionPlugin) MarshalJSON() ([]byte, error) {
 }
 
 func (a *AICostAttributionPlugin) UnmarshalJSON(data []byte) error {
-	if err := utils.UnmarshalJSON(data, &a, "", false, []string{"gateway_id", "version", "latest_version", "integrations", "headers", "prefixes", "operator_tags", "group_patterns", "created_at", "updated_at"}); err != nil {
+	if err := utils.UnmarshalJSON(data, &a, "", false, []string{"gateway_id", "version", "latest_version", "integrations", "headers", "prefixes", "operator_tags", "group_patterns", "managed_by", "created_at", "updated_at"}); err != nil {
 		return err
 	}
 	return nil
@@ -137,6 +139,13 @@ func (a *AICostAttributionPlugin) GetGroupPatterns() []string {
 		return []string{}
 	}
 	return a.GroupPatterns
+}
+
+func (a *AICostAttributionPlugin) GetManagedBy() map[string]string {
+	if a == nil {
+		return map[string]string{}
+	}
+	return a.ManagedBy
 }
 
 func (a *AICostAttributionPlugin) GetCreatedAt() time.Time {

@@ -27,6 +27,9 @@ resource "konnect_ai_cost_attribution_plugin" "my_aicostattributionplugin" {
   integrations = [
     "opencode"
   ]
+  managed_by = {
+    key = "value"
+  }
   operator_tags = {
     key = "value"
   }
@@ -50,13 +53,14 @@ resource "konnect_ai_cost_attribution_plugin" "my_aicostattributionplugin" {
 
 - `group_patterns` (List of String) PCRE regular expressions that choose which groups the plugin keeps from the caller's token. A group is kept when any pattern matches its name, case-insensitively and anywhere in the name unless the pattern anchors itself. An empty list keeps every group, and each pattern appears once. Default: []
 - `headers` (Attributes List) Request headers mapped to tag keys. Each header name and each tag key appears once, and `headers` and `prefixes` hold at most 32 entries together. (see [below for nested schema](#nestedatt--headers))
+- `managed_by` (Map of String) Identifies the tool that manages this resource, such as `{"tool": "terraform-provider-konnect"}`. The service stores the value and never acts on it. An omitted value on replacement resets to `{}`.
 - `operator_tags` (Map of String) Tags the plugin adds to every request, as a map of tag key to value. A key has at most 128 characters: lowercase letters and digits in words joined by single hyphens.
 - `prefixes` (Attributes List) Header prefixes whose headers become tags. Each prefix appears once, and `headers` and `prefixes` hold at most 32 entries together. (see [below for nested schema](#nestedatt--prefixes))
 
 ### Read-Only
 
 - `created_at` (String) An ISO-8601 timestamp representation of entity creation date.
-- `latest_version` (String) The newest plugin version. When it differs from `version`, a `PUT` of the stored configuration installs it.
+- `latest_version` (String) The newest plugin version. When it differs from `version`, sending the current configuration again with `PUT` installs it.
 - `updated_at` (String) An ISO-8601 timestamp representation of entity update date.
 - `version` (String) The plugin version installed on the gateway.
 
@@ -65,7 +69,7 @@ resource "konnect_ai_cost_attribution_plugin" "my_aicostattributionplugin" {
 
 Optional:
 
-- `name` (String) The request header, compared case-insensitively. A credential header, or the start of one such as `x-goog` for `x-goog-api-key`, is refused. Not Null
+- `name` (String) The request header, compared case-insensitively. A credential header, or the start of one such as `x-goog` for `x-goog-api-key`, isn't accepted. Not Null
 - `tag_key` (String) The tag key the header's value becomes. Not Null
 
 
@@ -74,7 +78,7 @@ Optional:
 
 Optional:
 
-- `name` (String) The prefix, compared case-insensitively. Every header named `<name>-<remainder>` becomes the tag `<remainder>`. A credential header, or the start of one, is refused. Not Null
+- `name` (String) The prefix, compared case-insensitively. Every header named `<name>-<remainder>` becomes the tag `<remainder>`. A credential header, or the start of one, isn't accepted. Not Null
 
 ## Import
 

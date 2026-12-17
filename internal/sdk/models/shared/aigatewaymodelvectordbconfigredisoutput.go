@@ -200,16 +200,12 @@ func (e *AIGatewayModelVectorDBConfigRedisRole) IsExact() bool {
 	return false
 }
 
-// AIGatewayModelVectorDBConfigRedisSentinel - Configuration for Redis Sentinel.
-type AIGatewayModelVectorDBConfigRedisSentinel struct {
+// AIGatewayModelVectorDBConfigRedisSentinelOutput - Configuration for Redis Sentinel.
+type AIGatewayModelVectorDBConfigRedisSentinelOutput struct {
 	// Sentinel master to use for Redis connections. Defining this value implies using Redis Sentinel.
 	Master *string `json:"master,omitempty"`
 	// Sentinel node addresses to use for Redis connections when the `redis` strategy is defined. Defining this field implies using a Redis Sentinel. The minimum length of the array is 1 element.
 	Nodes []AIGatewayModelVectorDBConfigRedisSentinelNodes `json:"nodes,omitempty"`
-	// Sentinel password to authenticate with a Redis Sentinel instance. If undefined, no AUTH commands are sent to Redis Sentinels.
-	// This field is [referenceable](https://developer.konghq.com/gateway/entities/vault/#how-do-i-reference-secrets-stored-in-a-vault).
-	//
-	Password *string `json:"password,omitempty"`
 	// Sentinel role to use for Redis connections when the `redis` strategy is defined. Defining this value implies using Redis Sentinel.
 	Role *AIGatewayModelVectorDBConfigRedisRole `json:"role,omitempty"`
 	// Sentinel username to authenticate with a Redis Sentinel instance. If undefined, ACL authentication won't be performed. This requires Redis v6.2.0+.
@@ -218,46 +214,39 @@ type AIGatewayModelVectorDBConfigRedisSentinel struct {
 	Username *string `json:"username,omitempty"`
 }
 
-func (a AIGatewayModelVectorDBConfigRedisSentinel) MarshalJSON() ([]byte, error) {
+func (a AIGatewayModelVectorDBConfigRedisSentinelOutput) MarshalJSON() ([]byte, error) {
 	return utils.MarshalJSON(a, "", false)
 }
 
-func (a *AIGatewayModelVectorDBConfigRedisSentinel) UnmarshalJSON(data []byte) error {
+func (a *AIGatewayModelVectorDBConfigRedisSentinelOutput) UnmarshalJSON(data []byte) error {
 	if err := utils.UnmarshalJSON(data, &a, "", false, nil); err != nil {
 		return err
 	}
 	return nil
 }
 
-func (a *AIGatewayModelVectorDBConfigRedisSentinel) GetMaster() *string {
+func (a *AIGatewayModelVectorDBConfigRedisSentinelOutput) GetMaster() *string {
 	if a == nil {
 		return nil
 	}
 	return a.Master
 }
 
-func (a *AIGatewayModelVectorDBConfigRedisSentinel) GetNodes() []AIGatewayModelVectorDBConfigRedisSentinelNodes {
+func (a *AIGatewayModelVectorDBConfigRedisSentinelOutput) GetNodes() []AIGatewayModelVectorDBConfigRedisSentinelNodes {
 	if a == nil {
 		return nil
 	}
 	return a.Nodes
 }
 
-func (a *AIGatewayModelVectorDBConfigRedisSentinel) GetPassword() *string {
-	if a == nil {
-		return nil
-	}
-	return a.Password
-}
-
-func (a *AIGatewayModelVectorDBConfigRedisSentinel) GetRole() *AIGatewayModelVectorDBConfigRedisRole {
+func (a *AIGatewayModelVectorDBConfigRedisSentinelOutput) GetRole() *AIGatewayModelVectorDBConfigRedisRole {
 	if a == nil {
 		return nil
 	}
 	return a.Role
 }
 
-func (a *AIGatewayModelVectorDBConfigRedisSentinel) GetUsername() *string {
+func (a *AIGatewayModelVectorDBConfigRedisSentinelOutput) GetUsername() *string {
 	if a == nil {
 		return nil
 	}
@@ -288,10 +277,6 @@ type AIGatewayModelVectorDBConfigRedisOutput struct {
 	Host *string `default:"127.0.0.1" json:"host"`
 	// Keepalive configuration for the Redis connection.
 	Keepalive *AIGatewayModelVectorDBConfigRedisKeepalive `json:"keepalive,omitempty"`
-	// Password to use for Redis connections. If undefined, no AUTH commands are sent to Redis.
-	// This field is [referenceable](https://developer.konghq.com/gateway/entities/vault/#how-do-i-reference-secrets-stored-in-a-vault).
-	//
-	Password *string `json:"password,omitempty"`
 	// An integer representing a port number between 0 and 65535, inclusive.
 	// This field is [referenceable](https://developer.konghq.com/gateway/entities/vault/#how-do-i-reference-secrets-stored-in-a-vault).
 	//
@@ -301,7 +286,7 @@ type AIGatewayModelVectorDBConfigRedisOutput struct {
 	// An integer representing a timeout in milliseconds. Must be between 0 and 2^31-2.
 	SendTimeout *int64 `default:"2000" json:"send_timeout"`
 	// Configuration for Redis Sentinel.
-	Sentinel *AIGatewayModelVectorDBConfigRedisSentinel `json:"sentinel,omitempty"`
+	Sentinel *AIGatewayModelVectorDBConfigRedisSentinelOutput `json:"sentinel,omitempty"`
 	// A string representing an SNI (server name indication) value for TLS.
 	// This field is [referenceable](https://developer.konghq.com/gateway/entities/vault/#how-do-i-reference-secrets-stored-in-a-vault).
 	//
@@ -409,13 +394,6 @@ func (a *AIGatewayModelVectorDBConfigRedisOutput) GetKeepalive() *AIGatewayModel
 	return a.Keepalive
 }
 
-func (a *AIGatewayModelVectorDBConfigRedisOutput) GetPassword() *string {
-	if a == nil {
-		return nil
-	}
-	return a.Password
-}
-
 func (a *AIGatewayModelVectorDBConfigRedisOutput) GetPort() *string {
 	if a == nil {
 		return nil
@@ -437,7 +415,7 @@ func (a *AIGatewayModelVectorDBConfigRedisOutput) GetSendTimeout() *int64 {
 	return a.SendTimeout
 }
 
-func (a *AIGatewayModelVectorDBConfigRedisOutput) GetSentinel() *AIGatewayModelVectorDBConfigRedisSentinel {
+func (a *AIGatewayModelVectorDBConfigRedisOutput) GetSentinel() *AIGatewayModelVectorDBConfigRedisSentinelOutput {
 	if a == nil {
 		return nil
 	}
@@ -498,6 +476,70 @@ func (a *AIGatewayModelVectorDBConfigRedisOutput) GetCloudAuthenticationGcp() *A
 		return v.AIGatewayRedisGCPAuthenticationOutput
 	}
 	return nil
+}
+
+// AIGatewayModelVectorDBConfigRedisSentinel - Configuration for Redis Sentinel.
+type AIGatewayModelVectorDBConfigRedisSentinel struct {
+	// Sentinel master to use for Redis connections. Defining this value implies using Redis Sentinel.
+	Master *string `json:"master,omitempty"`
+	// Sentinel node addresses to use for Redis connections when the `redis` strategy is defined. Defining this field implies using a Redis Sentinel. The minimum length of the array is 1 element.
+	Nodes []AIGatewayModelVectorDBConfigRedisSentinelNodes `json:"nodes,omitempty"`
+	// Sentinel password to authenticate with a Redis Sentinel instance. If undefined, no AUTH commands are sent to Redis Sentinels.
+	// This field is [referenceable](https://developer.konghq.com/gateway/entities/vault/#how-do-i-reference-secrets-stored-in-a-vault).
+	//
+	Password *string `json:"password,omitempty"`
+	// Sentinel role to use for Redis connections when the `redis` strategy is defined. Defining this value implies using Redis Sentinel.
+	Role *AIGatewayModelVectorDBConfigRedisRole `json:"role,omitempty"`
+	// Sentinel username to authenticate with a Redis Sentinel instance. If undefined, ACL authentication won't be performed. This requires Redis v6.2.0+.
+	// This field is [referenceable](https://developer.konghq.com/gateway/entities/vault/#how-do-i-reference-secrets-stored-in-a-vault).
+	//
+	Username *string `json:"username,omitempty"`
+}
+
+func (a AIGatewayModelVectorDBConfigRedisSentinel) MarshalJSON() ([]byte, error) {
+	return utils.MarshalJSON(a, "", false)
+}
+
+func (a *AIGatewayModelVectorDBConfigRedisSentinel) UnmarshalJSON(data []byte) error {
+	if err := utils.UnmarshalJSON(data, &a, "", false, nil); err != nil {
+		return err
+	}
+	return nil
+}
+
+func (a *AIGatewayModelVectorDBConfigRedisSentinel) GetMaster() *string {
+	if a == nil {
+		return nil
+	}
+	return a.Master
+}
+
+func (a *AIGatewayModelVectorDBConfigRedisSentinel) GetNodes() []AIGatewayModelVectorDBConfigRedisSentinelNodes {
+	if a == nil {
+		return nil
+	}
+	return a.Nodes
+}
+
+func (a *AIGatewayModelVectorDBConfigRedisSentinel) GetPassword() *string {
+	if a == nil {
+		return nil
+	}
+	return a.Password
+}
+
+func (a *AIGatewayModelVectorDBConfigRedisSentinel) GetRole() *AIGatewayModelVectorDBConfigRedisRole {
+	if a == nil {
+		return nil
+	}
+	return a.Role
+}
+
+func (a *AIGatewayModelVectorDBConfigRedisSentinel) GetUsername() *string {
+	if a == nil {
+		return nil
+	}
+	return a.Username
 }
 
 // AIGatewayModelVectorDBConfigRedis - Config for connecting to a Cloud Provider's Redis instance.

@@ -33,12 +33,12 @@ func newBudgets(rootSDK *Konnect, sdkConfig config.SDKConfiguration, hooks *hook
 }
 
 // CreateCostBudget - Create a budget
-// Creates a budget and returns it. The server assigns the identifier and records the caller as `created_by`.
+// Creates a budget and returns it. The service assigns the identifier and records the caller as `created_by`.
 //
 // `effect` selects the kind of budget: a limit budget takes `limit`, `window`, and `posture`, and an exemption takes `validity`. A limit budget can split its limit with `scope.each`.
 //
 // - If the body is invalid, the request fails with `400`.
-// - For a caller whose access covers only particular principals or groups, a `scope` that doesn't lie within those principals and groups fails with `400`, and `invalid_parameters` names `scope`.
+// - For a caller whose access covers only particular principals or groups, a `scope` that doesn't lie within those principals and groups fails with `400`. `invalid_parameters` names `scope`.
 func (s *Budgets) CreateCostBudget(ctx context.Context, request operations.CreateCostBudgetRequestBody, opts ...operations.Option) (*operations.CreateCostBudgetResponse, error) {
 	o := operations.Options{}
 	supportedOptions := []string{
@@ -581,16 +581,16 @@ func (s *Budgets) GetCostBudget(ctx context.Context, request operations.GetCostB
 }
 
 // UpsertCostBudget - Replace a budget's updatable fields
-// Replaces a budget's `name`, `labels`, `priority`, and `scope`, with `limit`, `window`, and `posture` on a limit budget or `validity` on an exemption, and returns the result. The request carries the full budget. The budget keeps its identifier, notification rule, and recorded firings.
+// Replaces a budget's `name`, `labels`, `priority`, and `scope`, with `limit`, `window`, and `posture` on a limit budget or `validity` on an exemption. Returns the result. The request carries the full budget. The budget keeps its identifier, notification rule, and recorded firings.
 //
 // - An omitted `labels`, `managed_by`, `priority`, or `posture` resets to its default.
-// - `effect` can't change. If the request changes it, it fails with `400` naming `effect`.
+// - `effect` can't change. A request that changes it fails with `400` naming `effect`.
 // - A changed `limit`, `scope`, or `window` applies to the whole current budget window.
-// - Removing `scope.each` while the notification rule's message uses `{{entity.field}}` or `{{entity.value}}` fails with `400` naming `scope.each`. Change the message first.
-// - A `scope` that leaves the notification rule with a recipient it can't have fails with `400` naming `scope`: any recipient on a budget that is no longer for a person or a team, or `recipients.subject` on a budget that became a team's. Turn the recipient off in the rule first. Moving a budget from one person to another, or from one team to another, succeeds.
-// - Every replacement evaluates the budget's notification rule against the stored budget. A threshold that spend in the current budget window has reached fires at once, unless it already fired for that window and limit. A changed limit, or a changed window that moves the current window's start, therefore lets the thresholds fire again. A changed scope doesn't, but a changed `each` can fire for derived values new to the window. The evaluation runs after the budget is stored, so if it fails, retrying the same request completes it.
-// - A caller whose access covers only particular principals or groups replaces a budget that lies within its groups alone, or one within its principals and groups that it created. Replacing any other budget it can see fails with `403`. The replacement's `scope` must keep the budget replaceable by the caller, or the request fails with `400` naming `scope`.
-// - The server assigns identifiers, so if the organization has no budget with this identifier that the caller can see, or the identifier isn't a valid UUID, the request fails with `404` and doesn't create one.
+// - Removing `scope.each` while the notification rule's message uses `{{entity.field}}` or `{{entity.value}}` fails with `400` naming `scope.each`. It succeeds once the message no longer uses them.
+// - A `scope` that leaves the notification rule with a recipient it can't have fails with `400` naming `scope`. If the budget is no longer for a person or a team, its rule can't have either recipient on. If it became a team's budget, the rule can't have `recipients.subject` on. The request succeeds once the rule has that recipient off. Moving a budget from one person to another, or from one team to another, succeeds.
+// - Every replacement evaluates the budget's notification rule against the stored budget. A threshold that spend in the current budget window has reached fires at once, unless it already fired for that window and limit. A changed limit, or a changed window that moves the current window's start, therefore lets the thresholds fire again. A changed scope doesn't, but a changed `each` can fire thresholds for derived budgets new to the window. The service stores the budget before it evaluates the rule, so if the evaluation fails, retrying the same request completes it.
+// - A caller whose access covers only particular principals or groups can replace a budget that lies within its groups alone. It can also replace one within its principals and groups that it created. Replacing any other budget it can see fails with `403`. The replacement's `scope` must keep the budget replaceable by the caller, or the request fails with `400` naming `scope`.
+// - The service assigns identifiers, so the request never creates a budget. If the organization has no budget with this identifier that the caller can see, or the identifier isn't a valid UUID, the request fails with `404`.
 func (s *Budgets) UpsertCostBudget(ctx context.Context, request operations.UpsertCostBudgetRequest, opts ...operations.Option) (*operations.UpsertCostBudgetResponse, error) {
 	o := operations.Options{}
 	supportedOptions := []string{
@@ -888,7 +888,7 @@ func (s *Budgets) UpsertCostBudget(ctx context.Context, request operations.Upser
 // DeleteCostBudget - Delete a budget
 // Deletes a budget, with its notification rule and the rule's firings and deliveries. Deleting the same budget again fails with `404`.
 //
-// A caller whose access covers only particular principals or groups deletes a budget that lies within its groups alone, or one within its principals and groups that it created. Deleting any other budget it can see fails with `403`. If the organization has no budget with this identifier that the caller can see, or the identifier isn't a valid UUID, the request fails with `404`.
+// A caller whose access covers only particular principals or groups can delete a budget that lies within its groups alone. It can also delete one within its principals and groups that it created. Deleting any other budget it can see fails with `403`. If the organization has no budget with this identifier that the caller can see, or the identifier isn't a valid UUID, the request fails with `404`.
 func (s *Budgets) DeleteCostBudget(ctx context.Context, request operations.DeleteCostBudgetRequest, opts ...operations.Option) (*operations.DeleteCostBudgetResponse, error) {
 	o := operations.Options{}
 	supportedOptions := []string{
@@ -1131,9 +1131,15 @@ func (s *Budgets) DeleteCostBudget(ctx context.Context, request operations.Delet
 }
 
 // GetCostNotificationRule - Get a budget's notification rule
-// Returns a limit budget's notification rule: its actions, each with the thresholds at which it alerts and the channels and recipients that receive the alerts, and the wording of its messages. A budget has at most one rule.
+// Returns a limit budget's notification rule, with its actions and the wording of its messages. Each action has the thresholds at which it alerts and the channels and recipients that receive its alerts. A budget has at most one rule.
 //
-// If the budget has no rule, the organization has no budget with this identifier that the caller can see, or the identifier isn't a valid UUID, the request fails with `404`. An exemption has no rule, so if the budget is an exemption, the request fails with `400`.
+// The request fails with `404` in these cases:
+//
+// - The budget has no rule.
+// - The organization has no budget with this identifier that the caller can see.
+// - The identifier isn't a valid UUID.
+//
+// An exemption has no rule, so if the budget is an exemption, the request fails with `400`.
 func (s *Budgets) GetCostNotificationRule(ctx context.Context, request operations.GetCostNotificationRuleRequest, opts ...operations.Option) (*operations.GetCostNotificationRuleResponse, error) {
 	o := operations.Options{}
 	supportedOptions := []string{
@@ -1424,14 +1430,14 @@ func (s *Budgets) GetCostNotificationRule(ctx context.Context, request operation
 // UpsertCostNotificationRule - Create or replace a notification rule
 // Creates a limit budget's notification rule, or replaces its actions and `message`, and returns the rule. The response status is `201` when the request creates the rule and `200` when it replaces one.
 //
-// - A rule has one or more actions, each with its own thresholds, channels, and recipients. Send them in `actions`, or send one action as `thresholds` with the optional `channels` and `recipients`. A request with `actions` and any of those three fails with `400`, and `invalid_parameters` names `actions`.
+// - A rule has one or more actions, each with its own thresholds, channels, and recipients. A request sends them in `actions`, or sends one action as `thresholds` with the optional `channels` and `recipients`. A request with `actions` and any of those three fails with `400`, and `invalid_parameters` names `actions`.
 // - An action sends only the highest of its thresholds crossed so far. When spend crosses thresholds of several actions at once, each of those actions sends its own alert.
 // - The service evaluates the rule at once, so a threshold that spend in the current budget window has already reached fires right away. A threshold already recorded for this budget window, derived budget, and limit doesn't fire again. The evaluation runs after the rule is stored, so if it fails, retrying the same request completes it.
 // - Omitting `message` or sending `null` restores the built-in wording. An omitted `managed_by` resets to `{}`, and an omitted `recipients` turns both recipients off.
 // - Removing a threshold, channel, recipient, or action keeps the firings and deliveries already recorded, and pending deliveries are still sent.
 // - If `recipients` turns on a recipient that the budget's scope can't have, the request fails with `400`. `invalid_parameters` names `recipients.subject` or `recipients.team_manager` with the rule `dependent_fields` and `dependents: ["scope"]`. `subject` needs a budget for a person, and `team_manager` needs a budget for a person or a team. A member of an action is named by the action's position, such as `actions[1].recipients.subject`.
-// - Until alert recipients are enabled for the organization, a request that turns on a recipient the stored rule has on in no action fails with `400` naming that field. A request that keeps a stored recipient, moves it to another action, changes its `levels`, or turns it off succeeds. Until then a request with several actions also fails with `400` naming `actions`, unless the stored rule has several.
-// - If a listed channel doesn't exist in the organization, the request fails with `400`, and `invalid_parameters` names `channels[i].id`, or `actions[i].channels[j].id` for a channel of an action, with the rule `missing_reference`.
+// - Until alert recipients are enabled for the organization, a request can't turn on a recipient that no action of the stored rule has on. Such a request fails with `400` naming that field. A request that keeps a stored recipient, moves it to another action, changes its `levels`, or turns it off succeeds. Until then a request with several actions also fails with `400` naming `actions`, unless the stored rule has several.
+// - If a listed channel doesn't exist in the organization, the request fails with `400`. `invalid_parameters` names `channels[i].id`, or `actions[i].channels[j].id` for a channel of an action, with the rule `missing_reference`.
 // - If `message` has an unknown placeholder or a `{{` without a closing `}}`, the request fails with `400`. It fails the same way when `message` uses `{{entity.field}}` or `{{entity.value}}` on a budget without `each`.
 // - If the budget is an exemption, the request fails with `400`. If the organization has no budget with this identifier that the caller can see, or the identifier isn't a valid UUID, the request fails with `404`.
 func (s *Budgets) UpsertCostNotificationRule(ctx context.Context, request operations.UpsertCostNotificationRuleRequest, opts ...operations.Option) (*operations.UpsertCostNotificationRuleResponse, error) {
@@ -1733,7 +1739,13 @@ func (s *Budgets) UpsertCostNotificationRule(ctx context.Context, request operat
 // DeleteCostNotificationRule - Delete a budget's notification rule
 // Deletes a budget's notification rule, with its firings and their deliveries. The budget stays. Deleting the rule again fails with `404`.
 //
-// If the budget has no rule, the organization has no budget with this identifier that the caller can see, or the identifier isn't a valid UUID, the request fails with `404`. If the budget is an exemption, the request fails with `400`.
+// The request fails with `404` in these cases:
+//
+// - The budget has no rule.
+// - The organization has no budget with this identifier that the caller can see.
+// - The identifier isn't a valid UUID.
+//
+// If the budget is an exemption, the request fails with `400`.
 func (s *Budgets) DeleteCostNotificationRule(ctx context.Context, request operations.DeleteCostNotificationRuleRequest, opts ...operations.Option) (*operations.DeleteCostNotificationRuleResponse, error) {
 	o := operations.Options{}
 	supportedOptions := []string{

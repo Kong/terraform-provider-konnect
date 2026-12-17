@@ -7,17 +7,19 @@ import (
 	"time"
 )
 
-// AICostKonnectWebhookNotificationChannel - A Konnect webhook channel stores the id of a Konnect Notification Hub destination and publishes each delivery to it as a Hub event. An organization admin creates that destination in Konnect Notifications and picks it in the console, which creates its subscription; this service never calls Konnect Notification Hub.
-//
-// A caller who creates a channel through the API does the same steps with an organization admin's credentials:
+// AICostKonnectWebhookNotificationChannel - A Konnect webhook channel stores the id of a Konnect Notification Hub destination and publishes each delivery to it as a Hub event. The service doesn't create or delete Hub destinations or subscriptions, so a caller sets them up with an organization admin's credentials:
 //
 // 1. Create the destination with `POST /v1/notifications/destinations` on Hub's global API, with `type: http`, its URL, and any custom headers. Hub returns its id and its signing secret once.
-// 2. Create the channel through this operation with `konnect_webhook: { destination_id }`.
-// 3. Create the subscription with `POST /v1/notifications/configurations/organization/ai_cost_management.budget_threshold_reached/subscriptions`, with `destination_ids: [<destination id>]`, `regions: ["*"]`, `entities: [<channel id>]`, and `enabled: true`. The entity is the channel's own id, never `*`, which would send every webhook channel's events to the destination. Create it before a rule lists the channel, because Hub drops an event that is older than its subscription.
+// 2. Create the channel with `POST /v1/ai-cost-management/notification-channels` and `konnect_webhook: { destination_id }`.
+// 3. Create the subscription with `POST /v1/notifications/configurations/organization/ai_cost_management.budget_threshold_reached/subscriptions`. Send `destination_ids: [<destination id>]`, `regions: ["*"]`, `entities: [<channel id>]`, and `enabled: true`. The entity is the channel's own id, never `*`, which would send every webhook channel's events to the destination. Create the subscription before a rule lists the channel, because Hub drops an event that is older than its subscription.
 //
-// Hub starts the destination in `pending_verification`, delivers to it at once, and sets it to `enabled` after the first request that the endpoint answers with a `2xx` status. Add the signing secret to the endpoint, then check it with Hub's destination test, `POST /v1/notifications/destinations/{destinationId}/test`. Hub disables a destination whose deliveries keep failing, also while it is `pending_verification`; `PATCH /v1/notifications/destinations/{id}` with `state: enabled` enables it again.
+// Hub starts the destination in `pending_verification` and delivers to it at once. It sets the destination to `enabled` once the endpoint answers a request with a `2xx` status. The caller adds the signing secret to the endpoint and checks it with Hub's destination test, `POST /v1/notifications/destinations/{destinationId}/test`. Hub disables a destination whose deliveries keep failing, including one in `pending_verification`. A `PATCH /v1/notifications/destinations/{id}` with `state: enabled` enables it again.
 //
-// A rule lists a webhook channel like any other channel and needs nothing in Hub. Deleting the channel here leaves the destination and its subscription in Hub. Delete the subscription there, the one whose `entities` lists the channel's id, and keep the destination while anything else uses it. This service has no test for a webhook channel: its channel-test operation answers `400` for one, and Hub's destination test is its test.
+// A rule lists a webhook channel like any other channel and needs nothing in Hub.
+//
+// Deleting the channel leaves its destination and subscription in Hub. The caller then deletes the subscription whose `entities` lists the channel's id, and keeps the destination while anything else uses it.
+//
+// The service has no channel test for a Konnect webhook channel. `POST /v1/ai-cost-management/notification-channels/{channelId}/tests` fails with `400` for one, and Konnect Notification Hub's destination test takes its place.
 type AICostKonnectWebhookNotificationChannel struct {
 	// Contains a unique identifier used for this resource.
 	ID string `json:"id"`

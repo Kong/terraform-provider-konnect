@@ -31,7 +31,7 @@ func (a *AICostNotificationRuleActionInputChannels) GetID() string {
 
 // AICostNotificationRuleActionInputTeamManager - Whether team managers receive the alert by email, or `null` for off. On a budget for a person, the alert goes to the manager of each team the person is a direct member of. On a budget for a team, it goes to the team's own manager. `levels` adds the managers above them. An inactive manager receives no alert, and the managers of their teams take their place.
 //
-// Only a budget for a person: one with `each: subject`, or one without `each` whose scope selects one Kong Identity principal with `subject eq` in every branch, or a budget for a team: one with `each: team`, or one without `each` whose scope selects one Kong Identity team with `team eq` in every branch, can turn it on. Defaults to `null`.
+// Only a budget for a person or a team can turn it on. A budget for a person has `each: subject`, or no `each` and a scope that selects one Kong Identity principal with `subject eq` in every branch. A budget for a team has `each: team`, or no `each` and a scope that selects one Kong Identity team with `team eq` in every branch. Defaults to `null`.
 type AICostNotificationRuleActionInputTeamManager struct {
 	// How many levels of managers above the team manager also receive the alert. `0` alerts the team manager alone, and `1` adds the managers of that manager's teams. An inactive manager takes no level.
 	//
@@ -57,17 +57,17 @@ func (a *AICostNotificationRuleActionInputTeamManager) GetLevels() int64 {
 	return a.Levels
 }
 
-// Recipients - Who receives the rule's alerts by email beside its channels. The service looks the addresses up in the organization's Kong Identity directory each time it sends an alert, and it never stores them.
+// Recipients - Who receives the rule's alerts by email in addition to its channels. The service looks the addresses up in the organization's Kong Identity directory each time it sends an alert, and it never stores them.
 //
-// A recipient depends on the budget's scope. A request that turns one on for a budget that can't have it fails with `400`, and so does a budget replacement that would leave the rule with one. Turning a recipient on is available once alert recipients are enabled for the organization, which `alert_recipients` on `GET /v1/ai-cost-management/me` reports; before that it fails with `400`.
+// A recipient depends on the budget's scope. A request that turns one on for a budget that can't have it fails with `400`. So does a budget replacement that would leave the rule with one. Until alert recipients are enabled for the organization, turning a recipient on fails with `400`. `alert_recipients` on `GET /v1/ai-cost-management/me` reports whether they are.
 type Recipients struct {
 	// Whether the person an alert is about receives it by email, at the address the organization's Kong Identity directory holds for them.
 	//
-	// Only a budget for a person: one with `each: subject`, or one without `each` whose scope selects one Kong Identity principal with `subject eq` in every branch, can turn it on. Defaults to `false`.
+	// Only a budget for a person can turn it on. A budget for a person has `each: subject`, or no `each` and a scope that selects one Kong Identity principal with `subject eq` in every branch. Defaults to `false`.
 	Subject *bool `default:"false" json:"subject"`
 	// Whether team managers receive the alert by email, or `null` for off. On a budget for a person, the alert goes to the manager of each team the person is a direct member of. On a budget for a team, it goes to the team's own manager. `levels` adds the managers above them. An inactive manager receives no alert, and the managers of their teams take their place.
 	//
-	// Only a budget for a person: one with `each: subject`, or one without `each` whose scope selects one Kong Identity principal with `subject eq` in every branch, or a budget for a team: one with `each: team`, or one without `each` whose scope selects one Kong Identity team with `team eq` in every branch, can turn it on. Defaults to `null`.
+	// Only a budget for a person or a team can turn it on. A budget for a person has `each: subject`, or no `each` and a scope that selects one Kong Identity principal with `subject eq` in every branch. A budget for a team has `each: team`, or no `each` and a scope that selects one Kong Identity team with `team eq` in every branch. Defaults to `null`.
 	TeamManager *AICostNotificationRuleActionInputTeamManager `json:"team_manager"`
 }
 

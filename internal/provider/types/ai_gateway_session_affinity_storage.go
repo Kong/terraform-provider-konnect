@@ -2,7 +2,26 @@
 
 package types
 
+import (
+	"github.com/hashicorp/terraform-plugin-framework/types"
+)
+
 type AIGatewaySessionAffinityStorage struct {
-	Local *AIGatewayModelBalancerCostQualityTradeoffBalanced `queryParam:"inline" tfsdk:"local"`
-	Redis *AIGatewayRedisCloudConfiguration                  `queryParam:"inline" tfsdk:"redis"`
+	CloudAuthentication *AIGatewayRedisCloudAuthentication `tfsdk:"cloud_authentication"`
+	Cluster             *Cluster                           `tfsdk:"cluster"`
+	ConnectTimeout      types.Int64                        `tfsdk:"connect_timeout"`
+	ConnectionIsProxied types.Bool                         `tfsdk:"connection_is_proxied"`
+	Database            types.Int64                        `tfsdk:"database"`
+	Host                types.String                       `tfsdk:"host"`
+	Keepalive           *Keepalive                         `tfsdk:"keepalive"`
+	Password            types.String                       `tfsdk:"password"`
+	Port                types.String                       `tfsdk:"port"`
+	ReadTimeout         types.Int64                        `tfsdk:"read_timeout"`
+	SendTimeout         types.Int64                        `tfsdk:"send_timeout"`
+	Sentinel            *Sentinel                          `tfsdk:"sentinel"`
+	ServerName          types.String                       `tfsdk:"server_name"`
+	Ssl                 types.Bool                         `tfsdk:"ssl"`
+	SslVerify           types.Bool                         `tfsdk:"ssl_verify"`
+	Type                types.String                       `tfsdk:"type"`
+	Username            types.String                       `tfsdk:"username"`
 }

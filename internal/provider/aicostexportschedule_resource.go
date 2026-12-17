@@ -173,14 +173,14 @@ func (r *AICostExportScheduleResource) Schema(ctx context.Context, req resource.
 				Required: true,
 				MarkdownDescription: `A human-readable name for the schedule.` + "\n" +
 					`` + "\n" +
-					`1 to 100 characters after the server removes leading and trailing whitespace.`,
+					`1 to 100 characters after the service removes leading and trailing whitespace.`,
 				Validators: []validator.String{
 					stringvalidator.UTF8LengthBetween(1, 100),
 				},
 			},
 			"next_run_at": schema.StringAttribute{
 				Computed: true,
-				MarkdownDescription: `When the period in progress ends and the schedule creates its export, as an RFC 3339 timestamp in UTC. That export starts 6 hours later, so that events that arrive late can be stored first.` + "\n" +
+				MarkdownDescription: `When the period in progress ends and the schedule creates its export, as an RFC 3339 timestamp in UTC. That export starts 6 hours later, so it can include events that arrive late.` + "\n" +
 					`` + "\n" +
 					`` + "`" + `null` + "`" + ` while the schedule is ` + "`" + `paused` + "`" + `. It's in the past while a run is late.`,
 			},

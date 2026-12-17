@@ -83,6 +83,7 @@ func (s *AIGatewayMCPServers) CreateAiGatewayMcpServer(ctx context.Context, requ
 		defer cancel()
 	}
 
+	ctx = utils.WithOperation(ctx, "create-ai-gateway-mcp-server")
 	req, err := http.NewRequestWithContext(ctx, "POST", opURL, bodyReader)
 	if err != nil {
 		return nil, fmt.Errorf("error creating request: %w", err)
@@ -710,6 +711,7 @@ func (s *AIGatewayMCPServers) UpdateAiGatewayMcpServer(ctx context.Context, requ
 		defer cancel()
 	}
 
+	ctx = utils.WithOperation(ctx, "update-ai-gateway-mcp-server")
 	req, err := http.NewRequestWithContext(ctx, "PUT", opURL, bodyReader)
 	if err != nil {
 		return nil, fmt.Errorf("error creating request: %w", err)

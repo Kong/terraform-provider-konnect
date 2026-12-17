@@ -11,11 +11,11 @@ import (
 // State - Whether the budget can block requests.
 //
 // - `off`: the budget is `advisory`, or it is an exemption.
-// - `not_enforced`: the budget is set to `enforce`, but no blocking rule can be written for it. `reason` says why.
-// - `blocking`: the budget has reached its limit, or with `each`, at least one caller has reached theirs, and the gateways are told to refuse the requests that limit covers.
+// - `not_enforced`: the budget is set to `enforce`, but it doesn't block. `reason` says why.
+// - `blocking`: the budget has reached its limit, or with `each`, at least one derived budget has reached its limit. The service tells the gateways to refuse the requests that limit covers.
 // - `armed`: the budget is enforced and blocks no one yet. It starts blocking once spend reaches its limit.
 //
-// The state describes the rules this service computed, not what each gateway has loaded. Each gateway reports its own delivery status on its enforcement plugin.
+// `armed` and `blocking` mean that every gateway with blocking on receives the rules. The service updates the gateways' rules about once a minute. Each gateway reports its own delivery status in its enforcement plugin's `sync_status`.
 type State string
 
 const (
@@ -53,9 +53,10 @@ func (e *State) IsExact() bool {
 // Reason - Why a `not_enforced` budget blocks nothing, and `null` in every other state.
 //
 // - `no_gateway`: the organization has budget blocking turned on for no AI Gateway.
-// - `scope_not_evaluable`: a gateway can't tell for any request that the budget covers it, because of the fields in `unread_fields`, or the budget's window is longer than 12 months.
+// - `scope_not_evaluable`: the budget's window is longer than 12 months, or a gateway can't tell for any request that the budget covers it. The fields in `unread_fields` cause the second case.
 // - `outranked`: a higher-priority budget, named in `outranked_by`, could cover every caller, so this budget's rule could never apply.
 // - `rule_limit`: the budget has reached its limit, but the size limits on the gateway's rules leave no room for its rule.
+// - `delivery_failed`: at least one gateway with blocking on isn't receiving new rules. The last check or update of its rules failed, a data plane rejected them, or the gateway no longer has the enforcement plugin's policy. Requests through that gateway that the current rules would refuse pass, while the other gateways keep blocking. A gateway that still has its policy keeps the rules it loaded last. A block it received before the failure can still refuse requests until its window ends. A gateway without its policy blocks nothing until a client turns blocking on for it again. The gateway's enforcement plugin names the error.
 type Reason string
 
 const (
@@ -63,6 +64,7 @@ const (
 	ReasonScopeNotEvaluable Reason = "scope_not_evaluable"
 	ReasonOutranked         Reason = "outranked"
 	ReasonRuleLimit         Reason = "rule_limit"
+	ReasonDeliveryFailed    Reason = "delivery_failed"
 )
 
 func (e Reason) ToPointer() *Reason {
@@ -76,6 +78,7 @@ func ReasonValues() []Reason {
 		ReasonScopeNotEvaluable,
 		ReasonOutranked,
 		ReasonRuleLimit,
+		ReasonDeliveryFailed,
 	}
 }
 
@@ -83,7 +86,7 @@ func ReasonValues() []Reason {
 func (e *Reason) IsExact() bool {
 	if e != nil {
 		switch *e {
-		case "no_gateway", "scope_not_evaluable", "outranked", "rule_limit":
+		case "no_gateway", "scope_not_evaluable", "outranked", "rule_limit", "delivery_failed":
 			return true
 		}
 	}
@@ -288,26 +291,27 @@ type AICostBudgetEnforcement struct {
 	// Whether the budget can block requests.
 	//
 	// - `off`: the budget is `advisory`, or it is an exemption.
-	// - `not_enforced`: the budget is set to `enforce`, but no blocking rule can be written for it. `reason` says why.
-	// - `blocking`: the budget has reached its limit, or with `each`, at least one caller has reached theirs, and the gateways are told to refuse the requests that limit covers.
+	// - `not_enforced`: the budget is set to `enforce`, but it doesn't block. `reason` says why.
+	// - `blocking`: the budget has reached its limit, or with `each`, at least one derived budget has reached its limit. The service tells the gateways to refuse the requests that limit covers.
 	// - `armed`: the budget is enforced and blocks no one yet. It starts blocking once spend reaches its limit.
 	//
-	// The state describes the rules this service computed, not what each gateway has loaded. Each gateway reports its own delivery status on its enforcement plugin.
+	// `armed` and `blocking` mean that every gateway with blocking on receives the rules. The service updates the gateways' rules about once a minute. Each gateway reports its own delivery status in its enforcement plugin's `sync_status`.
 	State State `json:"state"`
 	// Why a `not_enforced` budget blocks nothing, and `null` in every other state.
 	//
 	// - `no_gateway`: the organization has budget blocking turned on for no AI Gateway.
-	// - `scope_not_evaluable`: a gateway can't tell for any request that the budget covers it, because of the fields in `unread_fields`, or the budget's window is longer than 12 months.
+	// - `scope_not_evaluable`: the budget's window is longer than 12 months, or a gateway can't tell for any request that the budget covers it. The fields in `unread_fields` cause the second case.
 	// - `outranked`: a higher-priority budget, named in `outranked_by`, could cover every caller, so this budget's rule could never apply.
 	// - `rule_limit`: the budget has reached its limit, but the size limits on the gateway's rules leave no room for its rule.
+	// - `delivery_failed`: at least one gateway with blocking on isn't receiving new rules. The last check or update of its rules failed, a data plane rejected them, or the gateway no longer has the enforcement plugin's policy. Requests through that gateway that the current rules would refuse pass, while the other gateways keep blocking. A gateway that still has its policy keeps the rules it loaded last. A block it received before the failure can still refuse requests until its window ends. A gateway without its policy blocks nothing until a client turns blocking on for it again. The gateway's enforcement plugin names the error.
 	Reason *Reason `json:"reason"`
 	// The higher-priority budget that outranks this one when `reason` is `outranked`, and `null` otherwise.
 	OutrankedBy *OutrankedBy `json:"outranked_by"`
-	// For a `blocking` or `armed` budget with `each`, how many of the values that have reached its limit are not blocked, because the size limits on the gateway's rules leave them out. It is `0` when there are none, and `null` in the other states.
+	// For a `blocking` or `armed` budget with `each`, how many of the values that have reached its limit aren't blocked. The gateway's rules leave them out because of the rules' size limits. It is `0` when there are none, and `null` in the other states.
 	WithheldCount *int64 `json:"withheld_count"`
-	// The fields of the budget's scope, and its `each` field, that a gateway can't always read from a request, in the order the scope names them. It is `null` when a gateway reads every field, and in the `off` state.
+	// The fields of the budget's scope, and its `each` field, that a gateway can't always read from a request. They're listed in the order the scope names them. It is `null` when a gateway reads every field, and in the `off` state.
 	//
-	// A budget that is `armed` or `blocking` with fields here blocks only part of the usage it counts. A gateway refuses a request only when it can tell that the budget covers it. For a request it can't tell that about, such as one whose match depends on a cost center, the request passes and still counts against the budget.
+	// A budget that is `armed` or `blocking` with fields here blocks only part of the usage it counts. A gateway refuses a request only when it can tell that the budget covers it. When it can't tell, such as when the match depends on a cost center, the request passes and still counts against the budget.
 	UnreadFields []UnreadFields `json:"unread_fields"`
 }
 

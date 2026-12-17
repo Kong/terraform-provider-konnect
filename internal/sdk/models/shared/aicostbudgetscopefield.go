@@ -12,7 +12,7 @@ package shared
 // - `model`: the model the producer chose to call. For a gateway, that is the model of the target that handled the invocation.
 // - `provider`: the provider that served the invocation.
 // - `request_mode`: how the invocation was served: `stream`, `oneshot`, or `realtime`.
-// - `cost_center`: the person's Kong Identity cost center at the time of the request, as the gateway reported it. It isn't the ledger of a funded budget. Usage has at most one, so `neq` and `nin` match only usage with a cost center, and the budgets that `each` derives from it don't overlap.
+// - `cost_center`: the person's Kong Identity cost center at the time of the request, as the gateway reported it. It only selects usage, and the budget holds no money for the cost center. Usage has at most one cost center. So `neq` and `nin` match only usage with a cost center, and the budgets that `each` derives from it don't overlap.
 //
 // A scope can also use `tags.<key>` for the value of one tag.
 type AICostBudgetScopeField string

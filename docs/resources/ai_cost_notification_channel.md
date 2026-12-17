@@ -52,7 +52,7 @@ Optional:
 - `managed_by` (Map of String) Identifies the tool that manages this resource, such as `{"tool": "terraform-provider-konnect"}`. The service stores the value and never acts on it. An omitted value on replacement resets to `{}`.
 - `name` (String) A human-readable name for the channel.
 
-1 to 100 characters after the server removes leading and trailing whitespace. Several channels can share a name.
+1 to 100 characters after the service removes leading and trailing whitespace. Several channels can share a name.
 Not Null
 - `recipients` (List of String) The email addresses that receive the channel's messages.
 
@@ -76,7 +76,7 @@ Optional:
 - `managed_by` (Map of String) Identifies the tool that manages this resource, such as `{"tool": "terraform-provider-konnect"}`. The service stores the value and never acts on it. An omitted value on replacement resets to `{}`.
 - `name` (String) A human-readable name for the channel.
 
-1 to 100 characters after the server removes leading and trailing whitespace. Several channels can share a name.
+1 to 100 characters after the service removes leading and trailing whitespace. Several channels can share a name.
 Not Null
 
 Read-Only:
@@ -95,7 +95,7 @@ Optional:
 - `managed_by` (Map of String) Identifies the tool that manages this resource, such as `{"tool": "terraform-provider-konnect"}`. The service stores the value and never acts on it. An omitted value on replacement resets to `{}`.
 - `name` (String) A human-readable name for the channel.
 
-1 to 100 characters after the server removes leading and trailing whitespace. Several channels can share a name.
+1 to 100 characters after the service removes leading and trailing whitespace. Several channels can share a name.
 Not Null
 - `webhook_url` (String, Sensitive) The Slack incoming webhook URL that receives the channel's messages. The organization creates the webhook in its own Slack workspace.
 

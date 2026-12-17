@@ -83,6 +83,7 @@ func (s *AIGatewayModels) CreateAiGatewayModel(ctx context.Context, request oper
 		defer cancel()
 	}
 
+	ctx = utils.WithOperation(ctx, "create-ai-gateway-model")
 	req, err := http.NewRequestWithContext(ctx, "POST", opURL, bodyReader)
 	if err != nil {
 		return nil, fmt.Errorf("error creating request: %w", err)
@@ -710,6 +711,7 @@ func (s *AIGatewayModels) UpdateAiGatewayModel(ctx context.Context, request oper
 		defer cancel()
 	}
 
+	ctx = utils.WithOperation(ctx, "update-ai-gateway-model")
 	req, err := http.NewRequestWithContext(ctx, "PUT", opURL, bodyReader)
 	if err != nil {
 		return nil, fmt.Errorf("error creating request: %w", err)

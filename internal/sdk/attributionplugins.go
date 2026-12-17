@@ -32,7 +32,7 @@ func newAttributionPlugins(rootSDK *Konnect, sdkConfig config.SDKConfiguration, 
 }
 
 // GetCostAttributionPlugin - Get an AI Gateway's attribution plugin
-// Returns the attribution plugin installed on an AI Gateway, with its version, the newest version, and its configuration. The installation is what this product last installed: a change made to the gateway's policies elsewhere doesn't show here. If the gateway has no installation, or the identifier isn't a valid ID, the request fails with `404`.
+// Returns the attribution plugin installed on an AI Gateway, with its version, the newest version, and its configuration. The response shows what AI Cost Management last installed, so a change made to the gateway's policies outside AI Cost Management doesn't show here. If the gateway has no installation, or the identifier isn't a valid ID, the request fails with `404`.
 func (s *AttributionPlugins) GetCostAttributionPlugin(ctx context.Context, request operations.GetCostAttributionPluginRequest, opts ...operations.Option) (*operations.GetCostAttributionPluginResponse, error) {
 	o := operations.Options{}
 	supportedOptions := []string{
@@ -300,16 +300,17 @@ func (s *AttributionPlugins) GetCostAttributionPlugin(ctx context.Context, reque
 }
 
 // UpsertCostAttributionPlugin - Install or replace an attribution plugin
-// Installs the latest attribution plugin version on an AI Gateway with this configuration, or replaces the installed plugin and its configuration, and returns the installation.
+// Installs the latest attribution plugin version on an AI Gateway with this configuration, or replaces the installed plugin and its configuration. Returns the installation.
 //
-// - The plugin becomes a streaming custom policy named `ai-cost-attribution` and a global policy that turns it on. The request writes both through the AI Gateway API as the caller, so the caller also needs the AI Gateways Admin role on the gateway.
-// - Every request installs the latest version, so a `PUT` of the stored configuration updates an outdated installation.
+// - The plugin becomes a streaming custom policy named `ai-cost-attribution` and a global policy that turns it on. The request creates or updates both through the AI Gateway API with the caller's credentials. The caller therefore needs the AI Gateways Admin role on the gateway.
+// - Every request installs the latest version, so sending the current configuration again updates an outdated installation.
+// - An omitted `managed_by` resets to `{}`. The plugin's configuration on the gateway never contains it.
 // - The plugin tags requests only on data planes that run AI Gateway 2.3 or later. Each data plane must run with `KONG_CUSTOM_PLUGIN_STREAMING_ENABLED=on`. A data plane with streaming off refuses the gateway's whole configuration while the plugin is installed.
-// - If the gateway doesn't have the plugin yet and a data plane the AI Gateway API lists reports streaming off, or doesn't report the setting because it runs an older release, the request fails with `409`, names those data planes, and changes nothing. The API lists a data plane for five minutes after its last ping, so a data plane replaced in that time can still be named. A data plane that connects later isn't checked, and neither is a gateway that already has the plugin.
+// - If the gateway doesn't have the plugin yet, the request checks each data plane that the AI Gateway API lists. If one reports streaming off, or runs a release too old to report the setting, the request fails with `409` and changes nothing. The response names those data planes. The API lists a data plane for 5 minutes after its last ping, so a data plane replaced in that time can still be named. The request doesn't check a data plane that connects later, or a gateway that already has the plugin.
 // - If the request fails partway, repeating it finishes the installation.
 // - If the body is invalid, the request fails with `400`. A header mapping that names a credential header, or repeats a header or tag key, counts as invalid.
-// - If the gateway already has a custom policy or policy of this name that this product didn't install, the request fails with `409` and changes nothing.
-// - If another change to the gateway's plugin is running, the request fails with `409` and changes nothing. Repeat it once that change has finished.
+// - If the gateway already has a custom policy or policy of this name that AI Cost Management didn't install, the request fails with `409` and changes nothing.
+// - If another change to the gateway's plugin is running, the request fails with `409` and changes nothing. A client can repeat the request once that change has finished.
 func (s *AttributionPlugins) UpsertCostAttributionPlugin(ctx context.Context, request operations.UpsertCostAttributionPluginRequest, opts ...operations.Option) (*operations.UpsertCostAttributionPluginResponse, error) {
 	o := operations.Options{}
 	supportedOptions := []string{
@@ -628,11 +629,13 @@ func (s *AttributionPlugins) UpsertCostAttributionPlugin(ctx context.Context, re
 }
 
 // DeleteCostAttributionPlugin - Remove an AI Gateway's attribution plugin
-// Removes the attribution plugin from an AI Gateway: the global policy that turns it on, the custom policy that holds it, and the installation. The gateway's requests stop getting the plugin's tags. The request writes through the AI Gateway API as the caller, so the caller also needs the AI Gateways Admin role on the gateway, and a policy that is already gone counts as removed.
+// Removes the attribution plugin from an AI Gateway: the global policy that turns it on, the custom policy that holds it, and the installation. The gateway's requests stop getting the plugin's tags.
 //
-// If the gateway has no installation, or the identifier isn't a valid ID, the request fails with `404`. This includes removing the plugin again. If another change to the gateway's plugin is running, the request fails with `409` and changes nothing. Repeat it once that change has finished.
+// The request removes the policies through the AI Gateway API with the caller's credentials. The caller therefore needs the AI Gateways Admin role on the gateway. A policy that is already gone counts as removed.
 //
-// While the gateway has budget blocking turned on, the request fails with `409` and changes nothing, because blocking reads the plugin's tags. Turn blocking off for the gateway first.
+// If the gateway has no installation, or the identifier isn't a valid ID, the request fails with `404`. This includes removing the plugin again. If another change to the gateway's plugin is running, the request fails with `409` and changes nothing. A client can repeat the request once that change has finished.
+//
+// While the gateway has budget blocking turned on, the request fails with `409` and changes nothing, because blocking uses the plugin's tags. A client turns blocking off for the gateway first.
 func (s *AttributionPlugins) DeleteCostAttributionPlugin(ctx context.Context, request operations.DeleteCostAttributionPluginRequest, opts ...operations.Option) (*operations.DeleteCostAttributionPluginResponse, error) {
 	o := operations.Options{}
 	supportedOptions := []string{

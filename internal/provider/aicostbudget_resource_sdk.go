@@ -153,6 +153,7 @@ func (r *AICostBudgetResourceModel) RefreshFromSharedAICostBudget(ctx context.Co
 					r.Limit.Labels[key2] = types.StringPointerValue(value2)
 				}
 			}
+			r.Limit.LiveOverrideCount = types.Int64PointerValue(resp.AICostLimitBudget.LiveOverrideCount)
 			if len(resp.AICostLimitBudget.ManagedBy) > 0 {
 				r.Limit.ManagedBy = make(map[string]types.String, len(resp.AICostLimitBudget.ManagedBy))
 				for key3, value3 := range resp.AICostLimitBudget.ManagedBy {

@@ -44,7 +44,7 @@ func (a *AICostExemptBudgetScope) GetEach() *string {
 
 // AICostExemptBudgetValidity - The period the exemption covers, from `starts_at` until `ends_at`.
 type AICostExemptBudgetValidity struct {
-	// When the exemption starts, as an RFC 3339 timestamp in UTC or as a date-time with a UTC offset and an IANA time zone in brackets, such as `2026-08-16T00:00:00+02:00[Europe/Budapest]`.
+	// When the exemption starts. An RFC 3339 timestamp in UTC, or a date-time with a UTC offset and an IANA time zone in brackets, such as `2026-08-16T00:00:00+02:00[Europe/Budapest]`.
 	//
 	// If the request omitted it, the budget's `created_at`.
 	StartsAt string `json:"starts_at"`
@@ -83,15 +83,15 @@ type AICostExemptBudget struct {
 	ID string `json:"id"`
 	// A human-readable name for the budget.
 	Name string `json:"name"`
-	// Key-value metadata on the budget. The budget list can filter by label. Balances and notification rules ignore labels.
+	// Key-value metadata on the budget. A client can filter the budget list by label. Balances and notification rules ignore labels.
 	Labels map[string]*string `json:"labels"`
 	// Identifies the tool that manages this resource, such as `{"tool": "terraform-provider-konnect"}`. The service stores the value and never acts on it.
 	ManagedBy map[string]string `json:"managed_by"`
 	// The usage the budget covers.
 	Scope AICostExemptBudgetScope `json:"scope"`
-	// The budget's priority, from 1 (highest) to 100 (lowest). When an AI Gateway decides whether to block a request, only the matching budgets with the highest priority apply, so a higher-priority limit or exemption replaces lower-priority caps for the requests it covers. You can filter and sort the budget list by it.
+	// The budget's priority, from 1 (highest) to 100 (lowest). When an AI Gateway decides whether to block a request, only the matching budgets with the highest priority apply. A higher-priority limit or exemption therefore replaces lower-priority limits for the requests it covers. A client can filter and sort the budget list by priority.
 	Priority int64 `json:"priority"`
-	// The `id` of the user or system account that created the budget, which the server records. A person with a budget of their own can replace and delete only the budgets they created.
+	// The `id` of the user or system account that created the budget. The service records it. A person with a budget of their own can replace and delete only the budgets they created.
 	//
 	// `null` for a budget created before the service recorded creators.
 	CreatedBy *string `default:"null" json:"created_by"`
@@ -114,6 +114,9 @@ type AICostExemptBudget struct {
 	Validity AICostExemptBudgetValidity `json:"validity"`
 	// Whether the budget can block requests at the AI Gateways, and if it can't, why. The service computes it; a request can't set it.
 	Enforcement AICostBudgetEnforcement `json:"enforcement"`
+	// Always `null`, because an exemption has no overrides.
+	//lint:ignore U1000 accessed via reflection for JSON marshaling
+	liveOverrideCount *string `const:"null" json:"live_override_count"`
 }
 
 func (a AICostExemptBudget) MarshalJSON() ([]byte, error) {
@@ -221,4 +224,8 @@ func (a *AICostExemptBudget) GetEnforcement() AICostBudgetEnforcement {
 		return AICostBudgetEnforcement{}
 	}
 	return a.Enforcement
+}
+
+func (a *AICostExemptBudget) GetLiveOverrideCount() *string {
+	return nil
 }

@@ -56,7 +56,12 @@ type UpsertCostAttributionPluginResponse struct {
 	ForbiddenError *shared.ForbiddenError
 	// The organization has no AI Gateway with this ID.
 	NotFoundError *shared.NotFoundError
-	// The gateway already has a custom policy or policy of this name that this product didn't install, a data plane of a gateway without the plugin runs with streaming off, or another change to its plugin is running.
+	// One of these holds:
+	//
+	// - The gateway already has a custom policy or policy of this name that AI Cost Management didn't install.
+	// - The gateway doesn't have the plugin yet, and a data plane runs with streaming off or doesn't report the setting.
+	// - Another change to the gateway's plugin is running.
+	// - The AI Gateway API answered a change to the gateway's policies with `409`.
 	ConflictError *shared.ConflictError
 }
 

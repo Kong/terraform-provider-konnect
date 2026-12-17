@@ -1725,7 +1725,7 @@ Optional:
 This field is [referenceable](https://developer.konghq.com/gateway/entities/vault/#how-do-i-reference-secrets-stored-in-a-vault).
 Default: "127.0.0.1"
 - `keepalive` (Attributes) Keepalive configuration for the Redis connection. (see [below for nested schema](#nestedatt--conversion_listener--config--server--session--redis--keepalive))
-- `password` (String) Password to use for Redis connections. If undefined, no AUTH commands are sent to Redis.
+- `password` (String, Sensitive) Password to use for Redis connections. If undefined, no AUTH commands are sent to Redis.
 This field is [referenceable](https://developer.konghq.com/gateway/entities/vault/#how-do-i-reference-secrets-stored-in-a-vault).
 - `port` (String) An integer representing a port number between 0 and 65535, inclusive.
 This field is [referenceable](https://developer.konghq.com/gateway/entities/vault/#how-do-i-reference-secrets-stored-in-a-vault).
@@ -1826,7 +1826,7 @@ Optional:
 
 - `master` (String) Sentinel master to use for Redis connections. Defining this value implies using Redis Sentinel.
 - `nodes` (Attributes List) Sentinel node addresses to use for Redis connections when the `redis` strategy is defined. Defining this field implies using a Redis Sentinel. The minimum length of the array is 1 element. (see [below for nested schema](#nestedatt--conversion_listener--config--server--session--redis--sentinel--nodes))
-- `password` (String) Sentinel password to authenticate with a Redis Sentinel instance. If undefined, no AUTH commands are sent to Redis Sentinels.
+- `password` (String, Sensitive) Sentinel password to authenticate with a Redis Sentinel instance. If undefined, no AUTH commands are sent to Redis Sentinels.
 This field is [referenceable](https://developer.konghq.com/gateway/entities/vault/#how-do-i-reference-secrets-stored-in-a-vault).
 - `role` (String) Sentinel role to use for Redis connections when the `redis` strategy is defined. Defining this value implies using Redis Sentinel. possible known values include one of ["any", "master", "slave"]
 - `username` (String) Sentinel username to authenticate with a Redis Sentinel instance. If undefined, ACL authentication won't be performed. This requires Redis v6.2.0+.
@@ -1970,7 +1970,7 @@ Optional:
 This field is [referenceable](https://developer.konghq.com/gateway/entities/vault/#how-do-i-reference-secrets-stored-in-a-vault).
 Default: "127.0.0.1"
 - `keepalive` (Attributes) Keepalive configuration for the Redis connection. (see [below for nested schema](#nestedatt--conversion_listener--token_vault--cache--redis--keepalive))
-- `password` (String) Password to use for Redis connections. If undefined, no AUTH commands are sent to Redis.
+- `password` (String, Sensitive) Password to use for Redis connections. If undefined, no AUTH commands are sent to Redis.
 This field is [referenceable](https://developer.konghq.com/gateway/entities/vault/#how-do-i-reference-secrets-stored-in-a-vault).
 - `port` (String) An integer representing a port number between 0 and 65535, inclusive.
 This field is [referenceable](https://developer.konghq.com/gateway/entities/vault/#how-do-i-reference-secrets-stored-in-a-vault).
@@ -2071,7 +2071,7 @@ Optional:
 
 - `master` (String) Sentinel master to use for Redis connections. Defining this value implies using Redis Sentinel.
 - `nodes` (Attributes List) Sentinel node addresses to use for Redis connections when the `redis` strategy is defined. Defining this field implies using a Redis Sentinel. The minimum length of the array is 1 element. (see [below for nested schema](#nestedatt--conversion_listener--token_vault--cache--redis--sentinel--nodes))
-- `password` (String) Sentinel password to authenticate with a Redis Sentinel instance. If undefined, no AUTH commands are sent to Redis Sentinels.
+- `password` (String, Sensitive) Sentinel password to authenticate with a Redis Sentinel instance. If undefined, no AUTH commands are sent to Redis Sentinels.
 This field is [referenceable](https://developer.konghq.com/gateway/entities/vault/#how-do-i-reference-secrets-stored-in-a-vault).
 - `role` (String) Sentinel role to use for Redis connections when the `redis` strategy is defined. Defining this value implies using Redis Sentinel. possible known values include one of ["any", "master", "slave"]
 - `username` (String) Sentinel username to authenticate with a Redis Sentinel instance. If undefined, ACL authentication won't be performed. This requires Redis v6.2.0+.
@@ -2449,7 +2449,7 @@ Optional:
 This field is [referenceable](https://developer.konghq.com/gateway/entities/vault/#how-do-i-reference-secrets-stored-in-a-vault).
 Default: "127.0.0.1"
 - `keepalive` (Attributes) Keepalive configuration for the Redis connection. (see [below for nested schema](#nestedatt--conversion_only--token_vault--cache--redis--keepalive))
-- `password` (String) Password to use for Redis connections. If undefined, no AUTH commands are sent to Redis.
+- `password` (String, Sensitive) Password to use for Redis connections. If undefined, no AUTH commands are sent to Redis.
 This field is [referenceable](https://developer.konghq.com/gateway/entities/vault/#how-do-i-reference-secrets-stored-in-a-vault).
 - `port` (String) An integer representing a port number between 0 and 65535, inclusive.
 This field is [referenceable](https://developer.konghq.com/gateway/entities/vault/#how-do-i-reference-secrets-stored-in-a-vault).
@@ -2550,7 +2550,7 @@ Optional:
 
 - `master` (String) Sentinel master to use for Redis connections. Defining this value implies using Redis Sentinel.
 - `nodes` (Attributes List) Sentinel node addresses to use for Redis connections when the `redis` strategy is defined. Defining this field implies using a Redis Sentinel. The minimum length of the array is 1 element. (see [below for nested schema](#nestedatt--conversion_only--token_vault--cache--redis--sentinel--nodes))
-- `password` (String) Sentinel password to authenticate with a Redis Sentinel instance. If undefined, no AUTH commands are sent to Redis Sentinels.
+- `password` (String, Sensitive) Sentinel password to authenticate with a Redis Sentinel instance. If undefined, no AUTH commands are sent to Redis Sentinels.
 This field is [referenceable](https://developer.konghq.com/gateway/entities/vault/#how-do-i-reference-secrets-stored-in-a-vault).
 - `role` (String) Sentinel role to use for Redis connections when the `redis` strategy is defined. Defining this value implies using Redis Sentinel. possible known values include one of ["any", "master", "slave"]
 - `username` (String) Sentinel username to authenticate with a Redis Sentinel instance. If undefined, ACL authentication won't be performed. This requires Redis v6.2.0+.
@@ -3009,7 +3009,7 @@ Optional:
 This field is [referenceable](https://developer.konghq.com/gateway/entities/vault/#how-do-i-reference-secrets-stored-in-a-vault).
 Default: "127.0.0.1"
 - `keepalive` (Attributes) Keepalive configuration for the Redis connection. (see [below for nested schema](#nestedatt--listener--config--server--session--redis--keepalive))
-- `password` (String) Password to use for Redis connections. If undefined, no AUTH commands are sent to Redis.
+- `password` (String, Sensitive) Password to use for Redis connections. If undefined, no AUTH commands are sent to Redis.
 This field is [referenceable](https://developer.konghq.com/gateway/entities/vault/#how-do-i-reference-secrets-stored-in-a-vault).
 - `port` (String) An integer representing a port number between 0 and 65535, inclusive.
 This field is [referenceable](https://developer.konghq.com/gateway/entities/vault/#how-do-i-reference-secrets-stored-in-a-vault).
@@ -3110,7 +3110,7 @@ Optional:
 
 - `master` (String) Sentinel master to use for Redis connections. Defining this value implies using Redis Sentinel.
 - `nodes` (Attributes List) Sentinel node addresses to use for Redis connections when the `redis` strategy is defined. Defining this field implies using a Redis Sentinel. The minimum length of the array is 1 element. (see [below for nested schema](#nestedatt--listener--config--server--session--redis--sentinel--nodes))
-- `password` (String) Sentinel password to authenticate with a Redis Sentinel instance. If undefined, no AUTH commands are sent to Redis Sentinels.
+- `password` (String, Sensitive) Sentinel password to authenticate with a Redis Sentinel instance. If undefined, no AUTH commands are sent to Redis Sentinels.
 This field is [referenceable](https://developer.konghq.com/gateway/entities/vault/#how-do-i-reference-secrets-stored-in-a-vault).
 - `role` (String) Sentinel role to use for Redis connections when the `redis` strategy is defined. Defining this value implies using Redis Sentinel. possible known values include one of ["any", "master", "slave"]
 - `username` (String) Sentinel username to authenticate with a Redis Sentinel instance. If undefined, ACL authentication won't be performed. This requires Redis v6.2.0+.
@@ -3187,7 +3187,7 @@ Optional:
 This field is [referenceable](https://developer.konghq.com/gateway/entities/vault/#how-do-i-reference-secrets-stored-in-a-vault).
 Default: "127.0.0.1"
 - `keepalive` (Attributes) Keepalive configuration for the Redis connection. (see [below for nested schema](#nestedatt--listener--token_vault--cache--redis--keepalive))
-- `password` (String) Password to use for Redis connections. If undefined, no AUTH commands are sent to Redis.
+- `password` (String, Sensitive) Password to use for Redis connections. If undefined, no AUTH commands are sent to Redis.
 This field is [referenceable](https://developer.konghq.com/gateway/entities/vault/#how-do-i-reference-secrets-stored-in-a-vault).
 - `port` (String) An integer representing a port number between 0 and 65535, inclusive.
 This field is [referenceable](https://developer.konghq.com/gateway/entities/vault/#how-do-i-reference-secrets-stored-in-a-vault).
@@ -3288,7 +3288,7 @@ Optional:
 
 - `master` (String) Sentinel master to use for Redis connections. Defining this value implies using Redis Sentinel.
 - `nodes` (Attributes List) Sentinel node addresses to use for Redis connections when the `redis` strategy is defined. Defining this field implies using a Redis Sentinel. The minimum length of the array is 1 element. (see [below for nested schema](#nestedatt--listener--token_vault--cache--redis--sentinel--nodes))
-- `password` (String) Sentinel password to authenticate with a Redis Sentinel instance. If undefined, no AUTH commands are sent to Redis Sentinels.
+- `password` (String, Sensitive) Sentinel password to authenticate with a Redis Sentinel instance. If undefined, no AUTH commands are sent to Redis Sentinels.
 This field is [referenceable](https://developer.konghq.com/gateway/entities/vault/#how-do-i-reference-secrets-stored-in-a-vault).
 - `role` (String) Sentinel role to use for Redis connections when the `redis` strategy is defined. Defining this value implies using Redis Sentinel. possible known values include one of ["any", "master", "slave"]
 - `username` (String) Sentinel username to authenticate with a Redis Sentinel instance. If undefined, ACL authentication won't be performed. This requires Redis v6.2.0+.
@@ -3719,7 +3719,7 @@ Optional:
 This field is [referenceable](https://developer.konghq.com/gateway/entities/vault/#how-do-i-reference-secrets-stored-in-a-vault).
 Default: "127.0.0.1"
 - `keepalive` (Attributes) Keepalive configuration for the Redis connection. (see [below for nested schema](#nestedatt--passthrough_listener--config--server--session--redis--keepalive))
-- `password` (String) Password to use for Redis connections. If undefined, no AUTH commands are sent to Redis.
+- `password` (String, Sensitive) Password to use for Redis connections. If undefined, no AUTH commands are sent to Redis.
 This field is [referenceable](https://developer.konghq.com/gateway/entities/vault/#how-do-i-reference-secrets-stored-in-a-vault).
 - `port` (String) An integer representing a port number between 0 and 65535, inclusive.
 This field is [referenceable](https://developer.konghq.com/gateway/entities/vault/#how-do-i-reference-secrets-stored-in-a-vault).
@@ -3820,7 +3820,7 @@ Optional:
 
 - `master` (String) Sentinel master to use for Redis connections. Defining this value implies using Redis Sentinel.
 - `nodes` (Attributes List) Sentinel node addresses to use for Redis connections when the `redis` strategy is defined. Defining this field implies using a Redis Sentinel. The minimum length of the array is 1 element. (see [below for nested schema](#nestedatt--passthrough_listener--config--server--session--redis--sentinel--nodes))
-- `password` (String) Sentinel password to authenticate with a Redis Sentinel instance. If undefined, no AUTH commands are sent to Redis Sentinels.
+- `password` (String, Sensitive) Sentinel password to authenticate with a Redis Sentinel instance. If undefined, no AUTH commands are sent to Redis Sentinels.
 This field is [referenceable](https://developer.konghq.com/gateway/entities/vault/#how-do-i-reference-secrets-stored-in-a-vault).
 - `role` (String) Sentinel role to use for Redis connections when the `redis` strategy is defined. Defining this value implies using Redis Sentinel. possible known values include one of ["any", "master", "slave"]
 - `username` (String) Sentinel username to authenticate with a Redis Sentinel instance. If undefined, ACL authentication won't be performed. This requires Redis v6.2.0+.
@@ -3964,7 +3964,7 @@ Optional:
 This field is [referenceable](https://developer.konghq.com/gateway/entities/vault/#how-do-i-reference-secrets-stored-in-a-vault).
 Default: "127.0.0.1"
 - `keepalive` (Attributes) Keepalive configuration for the Redis connection. (see [below for nested schema](#nestedatt--passthrough_listener--token_vault--cache--redis--keepalive))
-- `password` (String) Password to use for Redis connections. If undefined, no AUTH commands are sent to Redis.
+- `password` (String, Sensitive) Password to use for Redis connections. If undefined, no AUTH commands are sent to Redis.
 This field is [referenceable](https://developer.konghq.com/gateway/entities/vault/#how-do-i-reference-secrets-stored-in-a-vault).
 - `port` (String) An integer representing a port number between 0 and 65535, inclusive.
 This field is [referenceable](https://developer.konghq.com/gateway/entities/vault/#how-do-i-reference-secrets-stored-in-a-vault).
@@ -4065,7 +4065,7 @@ Optional:
 
 - `master` (String) Sentinel master to use for Redis connections. Defining this value implies using Redis Sentinel.
 - `nodes` (Attributes List) Sentinel node addresses to use for Redis connections when the `redis` strategy is defined. Defining this field implies using a Redis Sentinel. The minimum length of the array is 1 element. (see [below for nested schema](#nestedatt--passthrough_listener--token_vault--cache--redis--sentinel--nodes))
-- `password` (String) Sentinel password to authenticate with a Redis Sentinel instance. If undefined, no AUTH commands are sent to Redis Sentinels.
+- `password` (String, Sensitive) Sentinel password to authenticate with a Redis Sentinel instance. If undefined, no AUTH commands are sent to Redis Sentinels.
 This field is [referenceable](https://developer.konghq.com/gateway/entities/vault/#how-do-i-reference-secrets-stored-in-a-vault).
 - `role` (String) Sentinel role to use for Redis connections when the `redis` strategy is defined. Defining this value implies using Redis Sentinel. possible known values include one of ["any", "master", "slave"]
 - `username` (String) Sentinel username to authenticate with a Redis Sentinel instance. If undefined, ACL authentication won't be performed. This requires Redis v6.2.0+.
@@ -4359,7 +4359,7 @@ Optional:
 This field is [referenceable](https://developer.konghq.com/gateway/entities/vault/#how-do-i-reference-secrets-stored-in-a-vault).
 Default: "127.0.0.1"
 - `keepalive` (Attributes) Keepalive configuration for the Redis connection. (see [below for nested schema](#nestedatt--upstream_server--config--server--session--redis--keepalive))
-- `password` (String) Password to use for Redis connections. If undefined, no AUTH commands are sent to Redis.
+- `password` (String, Sensitive) Password to use for Redis connections. If undefined, no AUTH commands are sent to Redis.
 This field is [referenceable](https://developer.konghq.com/gateway/entities/vault/#how-do-i-reference-secrets-stored-in-a-vault).
 - `port` (String) An integer representing a port number between 0 and 65535, inclusive.
 This field is [referenceable](https://developer.konghq.com/gateway/entities/vault/#how-do-i-reference-secrets-stored-in-a-vault).
@@ -4460,7 +4460,7 @@ Optional:
 
 - `master` (String) Sentinel master to use for Redis connections. Defining this value implies using Redis Sentinel.
 - `nodes` (Attributes List) Sentinel node addresses to use for Redis connections when the `redis` strategy is defined. Defining this field implies using a Redis Sentinel. The minimum length of the array is 1 element. (see [below for nested schema](#nestedatt--upstream_server--config--server--session--redis--sentinel--nodes))
-- `password` (String) Sentinel password to authenticate with a Redis Sentinel instance. If undefined, no AUTH commands are sent to Redis Sentinels.
+- `password` (String, Sensitive) Sentinel password to authenticate with a Redis Sentinel instance. If undefined, no AUTH commands are sent to Redis Sentinels.
 This field is [referenceable](https://developer.konghq.com/gateway/entities/vault/#how-do-i-reference-secrets-stored-in-a-vault).
 - `role` (String) Sentinel role to use for Redis connections when the `redis` strategy is defined. Defining this value implies using Redis Sentinel. possible known values include one of ["any", "master", "slave"]
 - `username` (String) Sentinel username to authenticate with a Redis Sentinel instance. If undefined, ACL authentication won't be performed. This requires Redis v6.2.0+.
@@ -4630,7 +4630,7 @@ Optional:
 This field is [referenceable](https://developer.konghq.com/gateway/entities/vault/#how-do-i-reference-secrets-stored-in-a-vault).
 Default: "127.0.0.1"
 - `keepalive` (Attributes) Keepalive configuration for the Redis connection. (see [below for nested schema](#nestedatt--upstream_server--token_vault--cache--redis--keepalive))
-- `password` (String) Password to use for Redis connections. If undefined, no AUTH commands are sent to Redis.
+- `password` (String, Sensitive) Password to use for Redis connections. If undefined, no AUTH commands are sent to Redis.
 This field is [referenceable](https://developer.konghq.com/gateway/entities/vault/#how-do-i-reference-secrets-stored-in-a-vault).
 - `port` (String) An integer representing a port number between 0 and 65535, inclusive.
 This field is [referenceable](https://developer.konghq.com/gateway/entities/vault/#how-do-i-reference-secrets-stored-in-a-vault).
@@ -4731,7 +4731,7 @@ Optional:
 
 - `master` (String) Sentinel master to use for Redis connections. Defining this value implies using Redis Sentinel.
 - `nodes` (Attributes List) Sentinel node addresses to use for Redis connections when the `redis` strategy is defined. Defining this field implies using a Redis Sentinel. The minimum length of the array is 1 element. (see [below for nested schema](#nestedatt--upstream_server--token_vault--cache--redis--sentinel--nodes))
-- `password` (String) Sentinel password to authenticate with a Redis Sentinel instance. If undefined, no AUTH commands are sent to Redis Sentinels.
+- `password` (String, Sensitive) Sentinel password to authenticate with a Redis Sentinel instance. If undefined, no AUTH commands are sent to Redis Sentinels.
 This field is [referenceable](https://developer.konghq.com/gateway/entities/vault/#how-do-i-reference-secrets-stored-in-a-vault).
 - `role` (String) Sentinel role to use for Redis connections when the `redis` strategy is defined. Defining this value implies using Redis Sentinel. possible known values include one of ["any", "master", "slave"]
 - `username` (String) Sentinel username to authenticate with a Redis Sentinel instance. If undefined, ACL authentication won't be performed. This requires Redis v6.2.0+.

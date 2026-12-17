@@ -47,7 +47,7 @@ func (e *AICostAttributionPluginConfigurationIntegrations) IsExact() bool {
 	return false
 }
 
-// AICostAttributionPluginConfiguration - The configuration of an attribution plugin installation. Header mappings follow tag capture's rules, so a credential header is refused, and `headers` and `prefixes` hold at most 32 entries together.
+// AICostAttributionPluginConfiguration - The configuration of an attribution plugin installation, and the tool that manages it. Header mappings follow tag capture's rules, so a credential header isn't accepted, and `headers` and `prefixes` hold at most 32 entries together.
 type AICostAttributionPluginConfiguration struct {
 	// The integrations whose headers the plugin reads. Any other tool's headers are ignored.
 	Integrations []AICostAttributionPluginConfigurationIntegrations `json:"integrations"`
@@ -59,6 +59,8 @@ type AICostAttributionPluginConfiguration struct {
 	OperatorTags map[string]string `json:"operator_tags,omitempty"`
 	// PCRE regular expressions that choose which groups the plugin keeps from the caller's token. A group is kept when any pattern matches its name, case-insensitively and anywhere in the name unless the pattern anchors itself. An empty list keeps every group, and each pattern appears once.
 	GroupPatterns []string `json:"group_patterns,omitempty"`
+	// Identifies the tool that manages this resource, such as `{"tool": "terraform-provider-konnect"}`. The service stores the value and never acts on it. An omitted value on replacement resets to `{}`.
+	ManagedBy map[string]string `json:"managed_by,omitempty"`
 }
 
 func (a AICostAttributionPluginConfiguration) MarshalJSON() ([]byte, error) {
@@ -105,4 +107,11 @@ func (a *AICostAttributionPluginConfiguration) GetGroupPatterns() []string {
 		return nil
 	}
 	return a.GroupPatterns
+}
+
+func (a *AICostAttributionPluginConfiguration) GetManagedBy() map[string]string {
+	if a == nil {
+		return nil
+	}
+	return a.ManagedBy
 }

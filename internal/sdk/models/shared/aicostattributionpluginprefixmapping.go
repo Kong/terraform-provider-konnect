@@ -7,7 +7,7 @@ import (
 )
 
 type AICostAttributionPluginPrefixMapping struct {
-	// The prefix, compared case-insensitively. Every header named `<name>-<remainder>` becomes the tag `<remainder>`. A credential header, or the start of one, is refused.
+	// The prefix, compared case-insensitively. Every header named `<name>-<remainder>` becomes the tag `<remainder>`. A credential header, or the start of one, isn't accepted.
 	Name string `json:"name"`
 }
 

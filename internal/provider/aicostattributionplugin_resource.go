@@ -46,6 +46,7 @@ type AICostAttributionPluginResourceModel struct {
 	Headers       []tfTypes.AICostAttributionPluginHeaderMapping `tfsdk:"headers"`
 	Integrations  []types.String                                 `tfsdk:"integrations"`
 	LatestVersion types.String                                   `tfsdk:"latest_version"`
+	ManagedBy     map[string]types.String                        `tfsdk:"managed_by"`
 	OperatorTags  map[string]types.String                        `tfsdk:"operator_tags"`
 	Prefixes      []tfTypes.AICostAttributionPluginPrefixMapping `tfsdk:"prefixes"`
 	UpdatedAt     types.String                                   `tfsdk:"updated_at"`
@@ -93,7 +94,7 @@ func (r *AICostAttributionPluginResource) Schema(ctx context.Context, req resour
 						"name": schema.StringAttribute{
 							Computed:    true,
 							Optional:    true,
-							Description: `The request header, compared case-insensitively. A credential header, or the start of one such as ` + "`" + `x-goog` + "`" + ` for ` + "`" + `x-goog-api-key` + "`" + `, is refused. Not Null`,
+							Description: `The request header, compared case-insensitively. A credential header, or the start of one such as ` + "`" + `x-goog` + "`" + ` for ` + "`" + `x-goog-api-key` + "`" + `, isn't accepted. Not Null`,
 							Validators: []validator.String{
 								speakeasy_stringvalidators.NotNull(),
 								stringvalidator.RegexMatches(regexp.MustCompile(`^[A-Za-z0-9]+(-[A-Za-z0-9]+)*$`), "must match pattern "+regexp.MustCompile(`^[A-Za-z0-9]+(-[A-Za-z0-9]+)*$`).String()),
@@ -126,7 +127,13 @@ func (r *AICostAttributionPluginResource) Schema(ctx context.Context, req resour
 			},
 			"latest_version": schema.StringAttribute{
 				Computed:    true,
-				Description: `The newest plugin version. When it differs from ` + "`" + `version` + "`" + `, a ` + "`" + `PUT` + "`" + ` of the stored configuration installs it.`,
+				Description: `The newest plugin version. When it differs from ` + "`" + `version` + "`" + `, sending the current configuration again with ` + "`" + `PUT` + "`" + ` installs it.`,
+			},
+			"managed_by": schema.MapAttribute{
+				Computed:    true,
+				Optional:    true,
+				ElementType: types.StringType,
+				Description: `Identifies the tool that manages this resource, such as ` + "`" + `{"tool": "terraform-provider-konnect"}` + "`" + `. The service stores the value and never acts on it. An omitted value on replacement resets to ` + "`" + `{}` + "`" + `.`,
 			},
 			"operator_tags": schema.MapAttribute{
 				Computed:    true,
@@ -145,7 +152,7 @@ func (r *AICostAttributionPluginResource) Schema(ctx context.Context, req resour
 						"name": schema.StringAttribute{
 							Computed:    true,
 							Optional:    true,
-							Description: `The prefix, compared case-insensitively. Every header named ` + "`" + `<name>-<remainder>` + "`" + ` becomes the tag ` + "`" + `<remainder>` + "`" + `. A credential header, or the start of one, is refused. Not Null`,
+							Description: `The prefix, compared case-insensitively. Every header named ` + "`" + `<name>-<remainder>` + "`" + ` becomes the tag ` + "`" + `<remainder>` + "`" + `. A credential header, or the start of one, isn't accepted. Not Null`,
 							Validators: []validator.String{
 								speakeasy_stringvalidators.NotNull(),
 								stringvalidator.RegexMatches(regexp.MustCompile(`^[A-Za-z0-9]+(-[A-Za-z0-9]+)+$`), "must match pattern "+regexp.MustCompile(`^[A-Za-z0-9]+(-[A-Za-z0-9]+)+$`).String()),

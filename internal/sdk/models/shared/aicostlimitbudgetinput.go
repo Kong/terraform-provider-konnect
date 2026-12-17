@@ -16,7 +16,12 @@ type AICostLimitBudgetInputScope struct {
 	Filters any `json:"filters"`
 	// The field that splits the budget. With `each`, the limit applies separately to every value of that field, such as each subject. Each value gets its own derived budget, and usage without a value for the field belongs to none of them.
 	//
-	// A fixed usage field or `tags.<key>`, or `null` for a pooled budget, whose limit applies to all its usage together. An exemption can't use `each`. If the filters rule out every value of the field, or every branch fixes it to the same value with `eq`, the request fails with `400`, because the budget would have nothing to split. Defaults to `null`.
+	// A fixed usage field or `tags.<key>`, or `null` for a pooled budget, whose limit applies to all its usage together. An exemption can't use `each`. The request fails with `400` when the budget would have nothing to split. That happens in either case:
+	//
+	// - The filters rule out every value of the field.
+	// - Every branch fixes the field to the same value with `eq`.
+	//
+	// Defaults to `null`.
 	Each *string `default:"null" json:"each"`
 }
 
@@ -56,7 +61,7 @@ type Window struct {
 	//
 	// From 1 second to 100 years, in whole milliseconds.
 	Interval string `json:"interval"`
-	// A time when a budget window starts. Windows start a whole number of intervals before or after it. The intervals count in the local time of its time zone, so calendar units such as months stay aligned to the calendar. A window that would start on a day its month doesn't have, such as the 31st, starts on the month's last day.
+	// A time when a budget window starts. Windows start a whole number of intervals before or after it. The intervals count in the local time of the anchor's time zone, so calendar units such as months stay aligned to the calendar. A window that would start on a day its month doesn't have, such as the 31st, starts on the month's last day.
 	//
 	// A date-time with a UTC offset and an IANA time zone in brackets, such as `2026-01-01T00:00:00+01:00[Europe/Budapest]`, in a year from 1970 to 2200.
 	AnchoredAt string `json:"anchored_at"`
@@ -93,7 +98,12 @@ func (w *Window) GetAnchoredAt() string {
 
 // Posture - What the budget does when spend reaches the limit. `advisory`, the default, lets spend continue past it. `enforce` refuses the requests the budget covers at the AI Gateways that have budget blocking turned on. The budget's `enforcement` says whether `enforce` applies.
 //
-// A request that sets `enforce` fails with `400` unless the organization has budget blocking turned on or a replacement keeps a budget's stored `enforce`. With `enforce`, the window must be at most 12 months.
+// A request that sets `enforce` fails with `400`, unless one of these holds:
+//
+// - The organization has budget blocking turned on.
+// - The request replaces a budget whose stored posture is already `enforce`.
+//
+// With `enforce`, the window must be at most 12 months.
 type Posture string
 
 const (
@@ -133,7 +143,7 @@ type AICostLimitBudgetInput struct {
 	Labels map[string]*string `json:"labels,omitempty"`
 	// Identifies the tool that manages this resource, such as `{"tool": "terraform-provider-konnect"}`. The service stores the value and never acts on it. An omitted value on replacement resets to `{}`.
 	ManagedBy map[string]string `json:"managed_by,omitempty"`
-	// The budget's priority, from 1 (highest) to 100 (lowest). When an AI Gateway decides whether to block a request, only the matching budgets with the highest priority apply, so a higher-priority limit or exemption replaces lower-priority caps for the requests it covers. You can filter and sort the budget list by it.
+	// The budget's priority, from 1 (highest) to 100 (lowest). When an AI Gateway decides whether to block a request, only the matching budgets with the highest priority apply. A higher-priority limit or exemption therefore replaces lower-priority limits for the requests it covers. A client can filter and sort the budget list by priority.
 	//
 	// Defaults to `100`.
 	Priority *int64 `default:"100" json:"priority"`
@@ -152,7 +162,12 @@ type AICostLimitBudgetInput struct {
 	Window Window `json:"window"`
 	// What the budget does when spend reaches the limit. `advisory`, the default, lets spend continue past it. `enforce` refuses the requests the budget covers at the AI Gateways that have budget blocking turned on. The budget's `enforcement` says whether `enforce` applies.
 	//
-	// A request that sets `enforce` fails with `400` unless the organization has budget blocking turned on or a replacement keeps a budget's stored `enforce`. With `enforce`, the window must be at most 12 months.
+	// A request that sets `enforce` fails with `400`, unless one of these holds:
+	//
+	// - The organization has budget blocking turned on.
+	// - The request replaces a budget whose stored posture is already `enforce`.
+	//
+	// With `enforce`, the window must be at most 12 months.
 	Posture *Posture `default:"advisory" json:"posture"`
 	// The amount of the limit in major units of `currency`, as a decimal string such as `5000` or `0.2`.
 	//

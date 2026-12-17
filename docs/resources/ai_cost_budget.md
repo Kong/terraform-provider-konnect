@@ -46,13 +46,13 @@ resource "konnect_ai_cost_budget" "my_aicostbudget" {
 ### Read-Only
 
 - `created_at` (String) An ISO-8601 timestamp representation of entity creation date.
-- `created_by` (String) The `id` of the user or system account that created the budget, which the server records. A person with a budget of their own can replace and delete only the budgets they created.
+- `created_by` (String) The `id` of the user or system account that created the budget. The service records it. A person with a budget of their own can replace and delete only the budgets they created.
 
 `null` for a budget created before the service recorded creators.
 - `id` (String) Contains a unique identifier used for this resource.
 - `name` (String) A human-readable name for the budget.
 - `posture` (String) What the budget does when spend reaches the limit. `enforcement` says whether `enforce` applies.
-- `priority` (Number) The budget's priority, from 1 (highest) to 100 (lowest). When an AI Gateway decides whether to block a request, only the matching budgets with the highest priority apply, so a higher-priority limit or exemption replaces lower-priority caps for the requests it covers. You can filter and sort the budget list by it.
+- `priority` (Number) The budget's priority, from 1 (highest) to 100 (lowest). When an AI Gateway decides whether to block a request, only the matching budgets with the highest priority apply. A higher-priority limit or exemption therefore replaces lower-priority limits for the requests it covers. A client can filter and sort the budget list by priority.
 - `updated_at` (String) An ISO-8601 timestamp representation of entity update date.
 
 <a id="nestedatt--exempt"></a>
@@ -60,13 +60,13 @@ resource "konnect_ai_cost_budget" "my_aicostbudget" {
 
 Optional:
 
-- `labels` (Map of String) Key-value metadata on the budget. The budget list can filter by label. Balances and notification rules ignore labels.
+- `labels` (Map of String) Key-value metadata on the budget. A client can filter the budget list by label. Balances and notification rules ignore labels.
 - `managed_by` (Map of String) Identifies the tool that manages this resource, such as `{"tool": "terraform-provider-konnect"}`. The service stores the value and never acts on it. An omitted value on replacement resets to `{}`.
 - `name` (String) A human-readable name for the budget.
 
 1 to 255 characters.
 Not Null
-- `priority` (Number) The budget's priority, from 1 (highest) to 100 (lowest). When an AI Gateway decides whether to block a request, only the matching budgets with the highest priority apply, so a higher-priority limit or exemption replaces lower-priority caps for the requests it covers. You can filter and sort the budget list by it.
+- `priority` (Number) The budget's priority, from 1 (highest) to 100 (lowest). When an AI Gateway decides whether to block a request, only the matching budgets with the highest priority apply. A higher-priority limit or exemption therefore replaces lower-priority limits for the requests it covers. A client can filter and sort the budget list by priority.
 
 Defaults to `100`.
 Default: 100
@@ -79,7 +79,7 @@ Not Null (see [below for nested schema](#nestedatt--exempt--scope))
 Read-Only:
 
 - `created_at` (String) An ISO-8601 timestamp representation of entity creation date.
-- `created_by` (String) The `id` of the user or system account that created the budget, which the server records. A person with a budget of their own can replace and delete only the budgets they created.
+- `created_by` (String) The `id` of the user or system account that created the budget. The service records it. A person with a budget of their own can replace and delete only the budgets they created.
 
 `null` for a budget created before the service recorded creators.
 - `enforcement` (Attributes) Whether the budget can block requests at the AI Gateways, and if it can't, why. The service computes it; a request can't set it. (see [below for nested schema](#nestedatt--exempt--enforcement))
@@ -94,7 +94,12 @@ Optional:
 
 - `each` (String) The field that splits the budget. With `each`, the limit applies separately to every value of that field, such as each subject. Each value gets its own derived budget, and usage without a value for the field belongs to none of them.
 
-A fixed usage field or `tags.<key>`, or `null` for a pooled budget, whose limit applies to all its usage together. An exemption can't use `each`. If the filters rule out every value of the field, or every branch fixes it to the same value with `eq`, the request fails with `400`, because the budget would have nothing to split. Defaults to `null`.
+A fixed usage field or `tags.<key>`, or `null` for a pooled budget, whose limit applies to all its usage together. An exemption can't use `each`. The request fails with `400` when the budget would have nothing to split. That happens in either case:
+
+- The filters rule out every value of the field.
+- Every branch fixes the field to the same value with `eq`.
+
+Defaults to `null`.
 - `filters` (String) The filters that select the usage the budget counts. Usage must match every filter. An empty list covers all of the organization's usage.
 
 At most 15 predicates in total across all groups, each inside at most 4 nested groups.
@@ -110,7 +115,7 @@ Optional:
 
 Must be later than `starts_at`.
 Not Null
-- `starts_at` (String) When the exemption starts, as an RFC 3339 timestamp or as a date-time with a UTC offset and an IANA time zone in brackets, such as `2026-08-16T00:00:00+02:00[Europe/Budapest]`.
+- `starts_at` (String) When the exemption starts. An RFC 3339 timestamp, or a date-time with a UTC offset and an IANA time zone in brackets, such as `2026-08-16T00:00:00+02:00[Europe/Budapest]`.
 
 The service converts an RFC 3339 timestamp to UTC and keeps a date-time's IANA time zone. Defaults to the budget's `created_at`, also when a replacement omits it.
 
@@ -124,21 +129,22 @@ Read-Only:
 - `reason` (String) Why a `not_enforced` budget blocks nothing, and `null` in every other state.
 
 - `no_gateway`: the organization has budget blocking turned on for no AI Gateway.
-- `scope_not_evaluable`: a gateway can't tell for any request that the budget covers it, because of the fields in `unread_fields`, or the budget's window is longer than 12 months.
+- `scope_not_evaluable`: the budget's window is longer than 12 months, or a gateway can't tell for any request that the budget covers it. The fields in `unread_fields` cause the second case.
 - `outranked`: a higher-priority budget, named in `outranked_by`, could cover every caller, so this budget's rule could never apply.
 - `rule_limit`: the budget has reached its limit, but the size limits on the gateway's rules leave no room for its rule.
+- `delivery_failed`: at least one gateway with blocking on isn't receiving new rules. The last check or update of its rules failed, a data plane rejected them, or the gateway no longer has the enforcement plugin's policy. Requests through that gateway that the current rules would refuse pass, while the other gateways keep blocking. A gateway that still has its policy keeps the rules it loaded last. A block it received before the failure can still refuse requests until its window ends. A gateway without its policy blocks nothing until a client turns blocking on for it again. The gateway's enforcement plugin names the error.
 - `state` (String) Whether the budget can block requests.
 
 - `off`: the budget is `advisory`, or it is an exemption.
-- `not_enforced`: the budget is set to `enforce`, but no blocking rule can be written for it. `reason` says why.
-- `blocking`: the budget has reached its limit, or with `each`, at least one caller has reached theirs, and the gateways are told to refuse the requests that limit covers.
+- `not_enforced`: the budget is set to `enforce`, but it doesn't block. `reason` says why.
+- `blocking`: the budget has reached its limit, or with `each`, at least one derived budget has reached its limit. The service tells the gateways to refuse the requests that limit covers.
 - `armed`: the budget is enforced and blocks no one yet. It starts blocking once spend reaches its limit.
 
-The state describes the rules this service computed, not what each gateway has loaded. Each gateway reports its own delivery status on its enforcement plugin.
-- `unread_fields` (Attributes List) The fields of the budget's scope, and its `each` field, that a gateway can't always read from a request, in the order the scope names them. It is `null` when a gateway reads every field, and in the `off` state.
+`armed` and `blocking` mean that every gateway with blocking on receives the rules. The service updates the gateways' rules about once a minute. Each gateway reports its own delivery status in its enforcement plugin's `sync_status`.
+- `unread_fields` (Attributes List) The fields of the budget's scope, and its `each` field, that a gateway can't always read from a request. They're listed in the order the scope names them. It is `null` when a gateway reads every field, and in the `off` state.
 
-A budget that is `armed` or `blocking` with fields here blocks only part of the usage it counts. A gateway refuses a request only when it can tell that the budget covers it. For a request it can't tell that about, such as one whose match depends on a cost center, the request passes and still counts against the budget. (see [below for nested schema](#nestedatt--exempt--enforcement--unread_fields))
-- `withheld_count` (Number) For a `blocking` or `armed` budget with `each`, how many of the values that have reached its limit are not blocked, because the size limits on the gateway's rules leave them out. It is `0` when there are none, and `null` in the other states.
+A budget that is `armed` or `blocking` with fields here blocks only part of the usage it counts. A gateway refuses a request only when it can tell that the budget covers it. When it can't tell, such as when the match depends on a cost center, the request passes and still counts against the budget. (see [below for nested schema](#nestedatt--exempt--enforcement--unread_fields))
+- `withheld_count` (Number) For a `blocking` or `armed` budget with `each`, how many of the values that have reached its limit aren't blocked. The gateway's rules leave them out because of the rules' size limits. It is `0` when there are none, and `null` in the other states.
 
 <a id="nestedatt--exempt--enforcement--outranked_by"></a>
 ### Nested Schema for `exempt.enforcement.outranked_by`
@@ -172,7 +178,7 @@ Read-Only:
 - `model`: the model the producer chose to call. For a gateway, that is the model of the target that handled the invocation.
 - `provider`: the provider that served the invocation.
 - `request_mode`: how the invocation was served: `stream`, `oneshot`, or `realtime`.
-- `cost_center`: the person's Kong Identity cost center at the time of the request, as the gateway reported it. It isn't the ledger of a funded budget. Usage has at most one, so `neq` and `nin` match only usage with a cost center, and the budgets that `each` derives from it don't overlap.
+- `cost_center`: the person's Kong Identity cost center at the time of the request, as the gateway reported it. It only selects usage, and the budget holds no money for the cost center. Usage has at most one cost center. So `neq` and `nin` match only usage with a cost center, and the budgets that `each` derives from it don't overlap.
 
 A scope can also use `tags.<key>` for the value of one tag.
 - `str` (String)
@@ -186,7 +192,7 @@ A scope can also use `tags.<key>` for the value of one tag.
 Optional:
 
 - `currency` (String) The currency of `value`. Not Null; must be "USD"
-- `labels` (Map of String) Key-value metadata on the budget. The budget list can filter by label. Balances and notification rules ignore labels.
+- `labels` (Map of String) Key-value metadata on the budget. A client can filter the budget list by label. Balances and notification rules ignore labels.
 - `managed_by` (Map of String) Identifies the tool that manages this resource, such as `{"tool": "terraform-provider-konnect"}`. The service stores the value and never acts on it. An omitted value on replacement resets to `{}`.
 - `name` (String) A human-readable name for the budget.
 
@@ -194,9 +200,14 @@ Optional:
 Not Null
 - `posture` (String) What the budget does when spend reaches the limit. `advisory`, the default, lets spend continue past it. `enforce` refuses the requests the budget covers at the AI Gateways that have budget blocking turned on. The budget's `enforcement` says whether `enforce` applies.
 
-A request that sets `enforce` fails with `400` unless the organization has budget blocking turned on or a replacement keeps a budget's stored `enforce`. With `enforce`, the window must be at most 12 months.
+A request that sets `enforce` fails with `400`, unless one of these holds:
+
+- The organization has budget blocking turned on.
+- The request replaces a budget whose stored posture is already `enforce`.
+
+With `enforce`, the window must be at most 12 months.
 possible known values include one of ["advisory", "enforce"]; Default: "advisory"
-- `priority` (Number) The budget's priority, from 1 (highest) to 100 (lowest). When an AI Gateway decides whether to block a request, only the matching budgets with the highest priority apply, so a higher-priority limit or exemption replaces lower-priority caps for the requests it covers. You can filter and sort the budget list by it.
+- `priority` (Number) The budget's priority, from 1 (highest) to 100 (lowest). When an AI Gateway decides whether to block a request, only the matching budgets with the highest priority apply. A higher-priority limit or exemption therefore replaces lower-priority limits for the requests it covers. A client can filter and sort the budget list by priority.
 
 Defaults to `100`.
 Default: 100
@@ -216,11 +227,12 @@ Not Null (see [below for nested schema](#nestedatt--limit--window))
 Read-Only:
 
 - `created_at` (String) An ISO-8601 timestamp representation of entity creation date.
-- `created_by` (String) The `id` of the user or system account that created the budget, which the server records. A person with a budget of their own can replace and delete only the budgets they created.
+- `created_by` (String) The `id` of the user or system account that created the budget. The service records it. A person with a budget of their own can replace and delete only the budgets they created.
 
 `null` for a budget created before the service recorded creators.
 - `enforcement` (Attributes) Whether the budget can block requests at the AI Gateways, and if it can't, why. The service computes it; a request can't set it. (see [below for nested schema](#nestedatt--limit--enforcement))
 - `id` (String) Contains a unique identifier used for this resource.
+- `live_override_count` (Number) How many of the budget's overrides are `active` or `scheduled` at the time of the request. The service computes it; a request can't set it. The budget list can filter by it.
 - `updated_at` (String) An ISO-8601 timestamp representation of entity update date.
 
 <a id="nestedatt--limit--scope"></a>
@@ -230,7 +242,12 @@ Optional:
 
 - `each` (String) The field that splits the budget. With `each`, the limit applies separately to every value of that field, such as each subject. Each value gets its own derived budget, and usage without a value for the field belongs to none of them.
 
-A fixed usage field or `tags.<key>`, or `null` for a pooled budget, whose limit applies to all its usage together. An exemption can't use `each`. If the filters rule out every value of the field, or every branch fixes it to the same value with `eq`, the request fails with `400`, because the budget would have nothing to split. Defaults to `null`.
+A fixed usage field or `tags.<key>`, or `null` for a pooled budget, whose limit applies to all its usage together. An exemption can't use `each`. The request fails with `400` when the budget would have nothing to split. That happens in either case:
+
+- The filters rule out every value of the field.
+- Every branch fixes the field to the same value with `eq`.
+
+Defaults to `null`.
 - `filters` (String) The filters that select the usage the budget counts. Usage must match every filter. An empty list covers all of the organization's usage.
 
 At most 15 predicates in total across all groups, each inside at most 4 nested groups.
@@ -242,7 +259,7 @@ Not Null; Parsed as JSON.
 
 Optional:
 
-- `anchored_at` (String) A time when a budget window starts. Windows start a whole number of intervals before or after it. The intervals count in the local time of its time zone, so calendar units such as months stay aligned to the calendar. A window that would start on a day its month doesn't have, such as the 31st, starts on the month's last day.
+- `anchored_at` (String) A time when a budget window starts. Windows start a whole number of intervals before or after it. The intervals count in the local time of the anchor's time zone, so calendar units such as months stay aligned to the calendar. A window that would start on a day its month doesn't have, such as the 31st, starts on the month's last day.
 
 A date-time with a UTC offset and an IANA time zone in brackets, such as `2026-01-01T00:00:00+01:00[Europe/Budapest]`, in a year from 1970 to 2200.
 Not Null
@@ -261,21 +278,22 @@ Read-Only:
 - `reason` (String) Why a `not_enforced` budget blocks nothing, and `null` in every other state.
 
 - `no_gateway`: the organization has budget blocking turned on for no AI Gateway.
-- `scope_not_evaluable`: a gateway can't tell for any request that the budget covers it, because of the fields in `unread_fields`, or the budget's window is longer than 12 months.
+- `scope_not_evaluable`: the budget's window is longer than 12 months, or a gateway can't tell for any request that the budget covers it. The fields in `unread_fields` cause the second case.
 - `outranked`: a higher-priority budget, named in `outranked_by`, could cover every caller, so this budget's rule could never apply.
 - `rule_limit`: the budget has reached its limit, but the size limits on the gateway's rules leave no room for its rule.
+- `delivery_failed`: at least one gateway with blocking on isn't receiving new rules. The last check or update of its rules failed, a data plane rejected them, or the gateway no longer has the enforcement plugin's policy. Requests through that gateway that the current rules would refuse pass, while the other gateways keep blocking. A gateway that still has its policy keeps the rules it loaded last. A block it received before the failure can still refuse requests until its window ends. A gateway without its policy blocks nothing until a client turns blocking on for it again. The gateway's enforcement plugin names the error.
 - `state` (String) Whether the budget can block requests.
 
 - `off`: the budget is `advisory`, or it is an exemption.
-- `not_enforced`: the budget is set to `enforce`, but no blocking rule can be written for it. `reason` says why.
-- `blocking`: the budget has reached its limit, or with `each`, at least one caller has reached theirs, and the gateways are told to refuse the requests that limit covers.
+- `not_enforced`: the budget is set to `enforce`, but it doesn't block. `reason` says why.
+- `blocking`: the budget has reached its limit, or with `each`, at least one derived budget has reached its limit. The service tells the gateways to refuse the requests that limit covers.
 - `armed`: the budget is enforced and blocks no one yet. It starts blocking once spend reaches its limit.
 
-The state describes the rules this service computed, not what each gateway has loaded. Each gateway reports its own delivery status on its enforcement plugin.
-- `unread_fields` (Attributes List) The fields of the budget's scope, and its `each` field, that a gateway can't always read from a request, in the order the scope names them. It is `null` when a gateway reads every field, and in the `off` state.
+`armed` and `blocking` mean that every gateway with blocking on receives the rules. The service updates the gateways' rules about once a minute. Each gateway reports its own delivery status in its enforcement plugin's `sync_status`.
+- `unread_fields` (Attributes List) The fields of the budget's scope, and its `each` field, that a gateway can't always read from a request. They're listed in the order the scope names them. It is `null` when a gateway reads every field, and in the `off` state.
 
-A budget that is `armed` or `blocking` with fields here blocks only part of the usage it counts. A gateway refuses a request only when it can tell that the budget covers it. For a request it can't tell that about, such as one whose match depends on a cost center, the request passes and still counts against the budget. (see [below for nested schema](#nestedatt--limit--enforcement--unread_fields))
-- `withheld_count` (Number) For a `blocking` or `armed` budget with `each`, how many of the values that have reached its limit are not blocked, because the size limits on the gateway's rules leave them out. It is `0` when there are none, and `null` in the other states.
+A budget that is `armed` or `blocking` with fields here blocks only part of the usage it counts. A gateway refuses a request only when it can tell that the budget covers it. When it can't tell, such as when the match depends on a cost center, the request passes and still counts against the budget. (see [below for nested schema](#nestedatt--limit--enforcement--unread_fields))
+- `withheld_count` (Number) For a `blocking` or `armed` budget with `each`, how many of the values that have reached its limit aren't blocked. The gateway's rules leave them out because of the rules' size limits. It is `0` when there are none, and `null` in the other states.
 
 <a id="nestedatt--limit--enforcement--outranked_by"></a>
 ### Nested Schema for `limit.enforcement.outranked_by`
@@ -309,7 +327,7 @@ Read-Only:
 - `model`: the model the producer chose to call. For a gateway, that is the model of the target that handled the invocation.
 - `provider`: the provider that served the invocation.
 - `request_mode`: how the invocation was served: `stream`, `oneshot`, or `realtime`.
-- `cost_center`: the person's Kong Identity cost center at the time of the request, as the gateway reported it. It isn't the ledger of a funded budget. Usage has at most one, so `neq` and `nin` match only usage with a cost center, and the budgets that `each` derives from it don't overlap.
+- `cost_center`: the person's Kong Identity cost center at the time of the request, as the gateway reported it. It only selects usage, and the budget holds no money for the cost center. Usage has at most one cost center. So `neq` and `nin` match only usage with a cost center, and the budgets that `each` derives from it don't overlap.
 
 A scope can also use `tags.<key>` for the value of one tag.
 - `str` (String)
