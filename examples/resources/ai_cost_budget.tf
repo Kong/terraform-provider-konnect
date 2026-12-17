@@ -30,6 +30,29 @@ resource "konnect_ai_cost_budget" "team_models" {
   }
 }
 
+# A budget for each person. Only a budget for a person or a team can send
+# alerts to the person or to their managers (see the notification rule example).
+resource "konnect_ai_cost_budget" "per_user" {
+  limit = {
+    name     = "per-user-monthly"
+    priority = 20
+    posture  = "advisory"
+
+    currency = "USD"
+    value    = "200"
+
+    window = {
+      interval    = "P1M"
+      anchored_at = "2026-01-01T00:00:00+01:00[Europe/Budapest]"
+    }
+
+    scope = {
+      each    = "subject"
+      filters = jsonencode([{ field = "provider", op = "eq", value = "openai" }])
+    }
+  }
+}
+
 # An exemption takes `validity` instead of `limit`, `window` and `posture`.
 resource "konnect_ai_cost_budget" "free_tier" {
   exempt = {
