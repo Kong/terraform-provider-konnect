@@ -74,8 +74,8 @@ func (r *AIGatewaySettingsResource) Schema(ctx context.Context, req resource.Sch
 					"exposed": schema.BoolAttribute{
 						Computed:    true,
 						Optional:    true,
-						Default:     booldefault.StaticBool(true),
-						Description: `Whether callers can read their spend and budgets from the AI Gateway. Default: true`,
+						Default:     booldefault.StaticBool(false),
+						Description: `Whether callers can read their spend and budgets from the AI Gateway. Default: false`,
 					},
 				},
 				MarkdownDescription: `Budget status information for the callers of the AI Gateway. When exposed, a caller can` + "\n" +

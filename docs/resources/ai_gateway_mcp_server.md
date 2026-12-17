@@ -1495,7 +1495,7 @@ Optional:
 Nested claim can be fetched by using a jq filter starts with dot, e.g., “.user.email”: https://jqlang.org/manual/#object-identifier-index
 Not Null
 - `acls` (Attributes) Server-level access control rules for allowing or denying callers, evaluated against the
-value of the configured `access_token_claim_field`. This is the top-level gate: a caller
+authenticated groups provided by the configured AI Auth Strategy. This is the top-level gate: a caller
 must pass this check before any MCP protocol operation (`initialize`, `tools/list`,
 `tools/call`) is allowed, and before any tool-level `default_tool_acls` or per-tool
 `access.acls` check is evaluated. (see [below for nested schema](#nestedatt--conversion_listener--access--oauth_access_token--acls))
@@ -2824,7 +2824,7 @@ Optional:
 Nested claim can be fetched by using a jq filter starts with dot, e.g., “.user.email”: https://jqlang.org/manual/#object-identifier-index
 Not Null
 - `acls` (Attributes) Server-level access control rules for allowing or denying callers, evaluated against the
-value of the configured `access_token_claim_field`. This is the top-level gate: a caller
+authenticated groups provided by the configured AI Auth Strategy. This is the top-level gate: a caller
 must pass this check before any MCP protocol operation (`initialize`, `tools/list`,
 `tools/call`) is allowed, and before any tool-level `default_tool_acls` or per-tool
 `access.acls` check is evaluated. (see [below for nested schema](#nestedatt--listener--access--oauth_access_token--acls))
@@ -3490,7 +3490,7 @@ Optional:
 Nested claim can be fetched by using a jq filter starts with dot, e.g., “.user.email”: https://jqlang.org/manual/#object-identifier-index
 Not Null
 - `acls` (Attributes) Server-level access control rules for allowing or denying callers, evaluated against the
-value of the configured `access_token_claim_field`. This is the top-level gate: a caller
+authenticated groups provided by the configured AI Auth Strategy. This is the top-level gate: a caller
 must pass this check before any MCP protocol operation (`initialize`, `tools/list`,
 `tools/call`) is allowed, and before any tool-level `default_tool_acls` or per-tool
 `access.acls` check is evaluated. (see [below for nested schema](#nestedatt--passthrough_listener--access--oauth_access_token--acls))

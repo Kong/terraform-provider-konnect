@@ -76,7 +76,7 @@ Keys must be of length 1-63 characters, and cannot start with "kong", "konnect",
 - `notifications_developer_pii_visibility_enabled` (Boolean) When enabled, portal registration notifications include the registering developer's identifying information (such as name and email). Default: false
 - `rbac_enabled` (Boolean) Whether the portal resources are protected by Role Based Access Control (RBAC). If enabled, developers view or register for APIs until unless assigned to teams with access to view and consume specific APIs. Authentication must be enabled to use RBAC. Default: false
 - `sipr_enabled` (Boolean) Whether ip allow list is enabled for the portal. Default: false
-- `theme_name` (String) Name of the theme to use for the default content created upon creation of this portal. Must match an available theme name; if omitted or unrecognized, the default theme is used. Only applies when `create_default_content` is true. Requires replacement if changed.
+- `theme_name` (String) Name of the theme to use for the default content created upon creation of this portal. Must match an available theme name; if omitted or unrecognized, the default theme is used. Requires replacement if changed.
 
 ### Read-Only
 

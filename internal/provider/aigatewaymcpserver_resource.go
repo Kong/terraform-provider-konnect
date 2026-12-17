@@ -259,7 +259,7 @@ func (r *AIGatewayMCPServerResource) Schema(ctx context.Context, req resource.Sc
 											},
 										},
 										MarkdownDescription: `Server-level access control rules for allowing or denying callers, evaluated against the` + "\n" +
-											`value of the configured ` + "`" + `access_token_claim_field` + "`" + `. This is the top-level gate: a caller` + "\n" +
+											`authenticated groups provided by the configured AI Auth Strategy. This is the top-level gate: a caller` + "\n" +
 											`must pass this check before any MCP protocol operation (` + "`" + `initialize` + "`" + `, ` + "`" + `tools/list` + "`" + `,` + "\n" +
 											`` + "`" + `tools/call` + "`" + `) is allowed, and before any tool-level ` + "`" + `default_tool_acls` + "`" + ` or per-tool` + "\n" +
 											`` + "`" + `access.acls` + "`" + ` check is evaluated.`,
@@ -3240,7 +3240,7 @@ func (r *AIGatewayMCPServerResource) Schema(ctx context.Context, req resource.Sc
 											},
 										},
 										MarkdownDescription: `Server-level access control rules for allowing or denying callers, evaluated against the` + "\n" +
-											`value of the configured ` + "`" + `access_token_claim_field` + "`" + `. This is the top-level gate: a caller` + "\n" +
+											`authenticated groups provided by the configured AI Auth Strategy. This is the top-level gate: a caller` + "\n" +
 											`must pass this check before any MCP protocol operation (` + "`" + `initialize` + "`" + `, ` + "`" + `tools/list` + "`" + `,` + "\n" +
 											`` + "`" + `tools/call` + "`" + `) is allowed, and before any tool-level ` + "`" + `default_tool_acls` + "`" + ` or per-tool` + "\n" +
 											`` + "`" + `access.acls` + "`" + ` check is evaluated.`,
@@ -4702,7 +4702,7 @@ func (r *AIGatewayMCPServerResource) Schema(ctx context.Context, req resource.Sc
 											},
 										},
 										MarkdownDescription: `Server-level access control rules for allowing or denying callers, evaluated against the` + "\n" +
-											`value of the configured ` + "`" + `access_token_claim_field` + "`" + `. This is the top-level gate: a caller` + "\n" +
+											`authenticated groups provided by the configured AI Auth Strategy. This is the top-level gate: a caller` + "\n" +
 											`must pass this check before any MCP protocol operation (` + "`" + `initialize` + "`" + `, ` + "`" + `tools/list` + "`" + `,` + "\n" +
 											`` + "`" + `tools/call` + "`" + `) is allowed, and before any tool-level ` + "`" + `default_tool_acls` + "`" + ` or per-tool` + "\n" +
 											`` + "`" + `access.acls` + "`" + ` check is evaluated.`,

@@ -148,7 +148,8 @@ func (r *IdentityGroupMembershipResource) Schema(ctx context.Context, req resour
 					},
 				},
 				MarkdownDescription: `Identifies a single member (principal or group) to add to a group. Supply ` + "`" + `entity_type` + "`" + `; the deprecated` + "\n" +
-					`` + "`" + `type` + "`" + ` is accepted as an alias. Supplying both is rejected with a 400, and so is supplying neither.` + "\n" +
+					`` + "`" + `type` + "`" + ` is accepted as an alias. ` + "`" + `entity_type` + "`" + ` and ` + "`" + `type` + "`" + ` may both be supplied only if they are identical;` + "\n" +
+					`otherwise the request is rejected with a 400, as is supplying neither.` + "\n" +
 					`If ` + "`" + `entity_type` + "`" + ` is present, ` + "`" + `id` + "`" + ` must refer to an entity of that type.` + "\n" +
 					`Requires replacement if changed.`,
 			},

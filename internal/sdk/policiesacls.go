@@ -17,15 +17,14 @@ import (
 	"net/url"
 )
 
-// IdentityACLs - ACLs define access control entries that allow or deny access to a resource type. An ACL is anchored to a principal (a group, user, agent, project, or base principal) through its `anchor` and applies to that principal (for a group with an id, every principal that is a member of it) or, for an anchor without an id, to every principal of that type in the organization; an ACL without an anchor applies to the whole organization — a definition-form ACL's generated policy is unscoped, while a raw ACL's own `cedar_policy` text decides its coverage. Supports `Model` ACLs on upstream AI models and `McpServer` ACLs on Model Context Protocol servers and their tools.
-type IdentityACLs struct {
+type PoliciesAcls struct {
 	rootSDK          *Konnect
 	sdkConfiguration config.SDKConfiguration
 	hooks            *hooks.Hooks
 }
 
-func newIdentityACLs(rootSDK *Konnect, sdkConfig config.SDKConfiguration, hooks *hooks.Hooks) *IdentityACLs {
-	return &IdentityACLs{
+func newPoliciesAcls(rootSDK *Konnect, sdkConfig config.SDKConfiguration, hooks *hooks.Hooks) *PoliciesAcls {
+	return &PoliciesAcls{
 		rootSDK:          rootSDK,
 		sdkConfiguration: sdkConfig,
 		hooks:            hooks,
@@ -42,7 +41,7 @@ func newIdentityACLs(rootSDK *Konnect, sdkConfig config.SDKConfiguration, hooks 
 // Alternatively a raw `cedar_policy` may be supplied, but only for an un-anchored ACL: an anchored ACL is always generated from its definition, and a raw ACL never carries a definition. Every ACL without an anchor id, raw or generated, is served to every principal and compiled as one set, so their combined `cedar_policy` bytes stay under the gateway's compile cap (256 KiB): a write that would push the organization over it is rejected with a 400.
 //
 // When `effect` is `allow` the generated policy permits the matched resource; when it is `deny` the policy forbids it.
-func (s *IdentityACLs) CreateIdentityACL(ctx context.Context, request shared.CreateACLBody, opts ...operations.Option) (*operations.CreateIdentityACLResponse, error) {
+func (s *PoliciesAcls) CreateIdentityACL(ctx context.Context, request shared.CreateACLBody, opts ...operations.Option) (*operations.CreateIdentityACLResponse, error) {
 	o := operations.Options{}
 	supportedOptions := []string{
 		operations.SupportedOptionRetries,
@@ -338,7 +337,7 @@ func (s *IdentityACLs) CreateIdentityACL(ctx context.Context, request shared.Cre
 
 // GetIdentityACL - Get an ACL
 // Retrieves a specific ACL by its ID.
-func (s *IdentityACLs) GetIdentityACL(ctx context.Context, request operations.GetIdentityACLRequest, opts ...operations.Option) (*operations.GetIdentityACLResponse, error) {
+func (s *PoliciesAcls) GetIdentityACL(ctx context.Context, request operations.GetIdentityACLRequest, opts ...operations.Option) (*operations.GetIdentityACLResponse, error) {
 	o := operations.Options{}
 	supportedOptions := []string{
 		operations.SupportedOptionRetries,
@@ -610,7 +609,7 @@ func (s *IdentityACLs) GetIdentityACL(ctx context.Context, request operations.Ge
 // All fields must be specified; any omitted optional fields will be reset to their defaults. The same policy forms as creation apply: an anchored ACL carries its definition, an un-anchored ACL carries either a definition or a raw `cedar_policy`. A definition's CEDAR policy is regenerated from the new definition; a raw policy set is stored verbatim.
 //
 // The body's `anchor` replaces the stored one, so a replace can add, change or remove the anchor. A new anchor is validated as on creation (a 404 when its principal does not exist in its directory or its `type` does not match the principal's type), and a raw `cedar_policy` body with an `anchor` is rejected with a 400.
-func (s *IdentityACLs) ReplaceIdentityACL(ctx context.Context, request operations.ReplaceIdentityACLRequest, opts ...operations.Option) (*operations.ReplaceIdentityACLResponse, error) {
+func (s *PoliciesAcls) ReplaceIdentityACL(ctx context.Context, request operations.ReplaceIdentityACLRequest, opts ...operations.Option) (*operations.ReplaceIdentityACLResponse, error) {
 	o := operations.Options{}
 	supportedOptions := []string{
 		operations.SupportedOptionRetries,
@@ -906,7 +905,7 @@ func (s *IdentityACLs) ReplaceIdentityACL(ctx context.Context, request operation
 
 // DeleteIdentityACL - Delete an ACL
 // Permanently deletes an ACL.
-func (s *IdentityACLs) DeleteIdentityACL(ctx context.Context, request operations.DeleteIdentityACLRequest, opts ...operations.Option) (*operations.DeleteIdentityACLResponse, error) {
+func (s *PoliciesAcls) DeleteIdentityACL(ctx context.Context, request operations.DeleteIdentityACLRequest, opts ...operations.Option) (*operations.DeleteIdentityACLResponse, error) {
 	o := operations.Options{}
 	supportedOptions := []string{
 		operations.SupportedOptionRetries,

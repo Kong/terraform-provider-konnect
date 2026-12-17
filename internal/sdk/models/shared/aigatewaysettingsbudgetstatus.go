@@ -13,7 +13,7 @@ import (
 // **Requires a minimum runtime version of `2.4`**.
 type AIGatewaySettingsBudgetStatus struct {
 	// Whether callers can read their spend and budgets from the AI Gateway.
-	Exposed *bool `default:"true" json:"exposed"`
+	Exposed *bool `default:"false" json:"exposed"`
 }
 
 func (a AIGatewaySettingsBudgetStatus) MarshalJSON() ([]byte, error) {

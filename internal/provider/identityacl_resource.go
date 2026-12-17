@@ -624,7 +624,7 @@ func (r *IdentityACLResource) Create(ctx context.Context, req resource.CreateReq
 	if resp.Diagnostics.HasError() {
 		return
 	}
-	res, err := r.client.IdentityACLs.CreateIdentityACL(ctx, *request)
+	res, err := r.client.PoliciesAcls.CreateIdentityACL(ctx, *request)
 	if err != nil {
 		resp.Diagnostics.AddError("failure to invoke API", redactSensitiveValues(ctx, err.Error()))
 		if res != nil && res.RawResponse != nil {
@@ -684,7 +684,7 @@ func (r *IdentityACLResource) Read(ctx context.Context, req resource.ReadRequest
 	if resp.Diagnostics.HasError() {
 		return
 	}
-	res, err := r.client.IdentityACLs.GetIdentityACL(ctx, *request)
+	res, err := r.client.PoliciesAcls.GetIdentityACL(ctx, *request)
 	if err != nil {
 		resp.Diagnostics.AddError("failure to invoke API", redactSensitiveValues(ctx, err.Error()))
 		if res != nil && res.RawResponse != nil {
@@ -738,7 +738,7 @@ func (r *IdentityACLResource) Update(ctx context.Context, req resource.UpdateReq
 	if resp.Diagnostics.HasError() {
 		return
 	}
-	res, err := r.client.IdentityACLs.ReplaceIdentityACL(ctx, *request)
+	res, err := r.client.PoliciesAcls.ReplaceIdentityACL(ctx, *request)
 	if err != nil {
 		resp.Diagnostics.AddError("failure to invoke API", redactSensitiveValues(ctx, err.Error()))
 		if res != nil && res.RawResponse != nil {
@@ -798,7 +798,7 @@ func (r *IdentityACLResource) Delete(ctx context.Context, req resource.DeleteReq
 	if resp.Diagnostics.HasError() {
 		return
 	}
-	res, err := r.client.IdentityACLs.DeleteIdentityACL(ctx, *request)
+	res, err := r.client.PoliciesAcls.DeleteIdentityACL(ctx, *request)
 	if err != nil {
 		resp.Diagnostics.AddError("failure to invoke API", redactSensitiveValues(ctx, err.Error()))
 		if res != nil && res.RawResponse != nil {

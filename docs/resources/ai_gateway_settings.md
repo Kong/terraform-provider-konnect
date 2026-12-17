@@ -90,7 +90,7 @@ Optional:
 
 Optional:
 
-- `exposed` (Boolean) Whether callers can read their spend and budgets from the AI Gateway. Default: true
+- `exposed` (Boolean) Whether callers can read their spend and budgets from the AI Gateway. Default: false
 
 
 <a id="nestedatt--observability"></a>

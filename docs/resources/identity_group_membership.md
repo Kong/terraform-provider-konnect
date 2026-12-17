@@ -32,7 +32,8 @@ resource "konnect_identity_group_membership" "my_identitygroupmembership" {
 - `directory_id` (String) ID of the directory. Requires replacement if changed.
 - `group_id` (String) Unique identifier of the group (UUID format). Requires replacement if changed.
 - `member` (Attributes) Identifies a single member (principal or group) to add to a group. Supply `entity_type`; the deprecated
-`type` is accepted as an alias. Supplying both is rejected with a 400, and so is supplying neither.
+`type` is accepted as an alias. `entity_type` and `type` may both be supplied only if they are identical;
+otherwise the request is rejected with a 400, as is supplying neither.
 If `entity_type` is present, `id` must refer to an entity of that type.
 Requires replacement if changed. (see [below for nested schema](#nestedatt--member))
 

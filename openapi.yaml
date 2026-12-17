@@ -8030,7 +8030,8 @@ paths:
         '404':
           $ref: '#/components/responses/NotFound'
       tags:
-        - Identity ACLs
+        - Acls
+      x-speakeasy-group: Policies Acls
   '/v1/policies/acls/{aclId}':
     parameters:
       - $ref: '#/components/parameters/aclId'
@@ -8051,7 +8052,8 @@ paths:
         '404':
           $ref: '#/components/responses/NotFound'
       tags:
-        - Identity ACLs
+        - Acls
+      x-speakeasy-group: Policies Acls
     put:
       x-speakeasy-entity-operation:
         terraform-resource: IdentityACL#update
@@ -8078,7 +8080,8 @@ paths:
         '404':
           $ref: '#/components/responses/NotFound'
       tags:
-        - Identity ACLs
+        - Acls
+      x-speakeasy-group: Policies Acls
     delete:
       x-speakeasy-entity-operation:
         terraform-resource: IdentityACL#delete
@@ -8097,7 +8100,8 @@ paths:
         '404':
           $ref: '#/components/responses/NotFound'
       tags:
-        - Identity ACLs
+        - Acls
+      x-speakeasy-group: Policies Acls
   /v1/realms:
     post:
       x-speakeasy-entity-operation:
@@ -62860,7 +62864,7 @@ components:
         acls:
           description: |
             Server-level access control rules for allowing or denying callers, evaluated against the
-            value of the configured `access_token_claim_field`. This is the top-level gate: a caller
+            authenticated groups provided by the configured AI Auth Strategy. This is the top-level gate: a caller
             must pass this check before any MCP protocol operation (`initialize`, `tools/list`,
             `tools/call`) is allowed, and before any tool-level `default_tool_acls` or per-tool
             `access.acls` check is evaluated.
@@ -73037,8 +73041,8 @@ components:
         exposed:
           description: Whether callers can read their spend and budgets from the AI Gateway.
           type: boolean
-          example: false
-          default: true
+          example: true
+          default: false
       additionalProperties: false
       nullable: true
       title: AIGatewaySettingsBudgetStatus
@@ -75522,7 +75526,8 @@ components:
     KongGroupMemberRequest:
       description: |
         Identifies a single member (principal or group) to add to a group. Supply `entity_type`; the deprecated
-        `type` is accepted as an alias. Supplying both is rejected with a 400, and so is supplying neither.
+        `type` is accepted as an alias. `entity_type` and `type` may both be supplied only if they are identical;
+        otherwise the request is rejected with a 400, as is supplying neither.
         If `entity_type` is present, `id` must refer to an entity of that type.
       type: object
       properties:
@@ -123151,7 +123156,7 @@ components:
                 type: boolean
                 default: false
               theme_name:
-                description: 'Name of the theme to use for the default content created upon creation of this portal. Must match an available theme name; if omitted or unrecognized, the default theme is used. Only applies when `create_default_content` is true.'
+                description: 'Name of the theme to use for the default content created upon creation of this portal. Must match an available theme name; if omitted or unrecognized, the default theme is used.'
                 type: string
                 x-speakeasy-param-computed: false
             additionalProperties: false
@@ -127366,7 +127371,7 @@ tags:
     description: 'Operations related to org scoped notifications and their org subscriptions. The webhook channel of an org scoped notification is set up for the whole organization, and no user can switch it on or off. Only an org admin can use these operations. The routes exist only when webhook destinations are enabled.'
   - name: Destinations
     description: Operations related to webhook destinations and their deliveries. Only an org admin can use these operations. The destination routes exist only when webhook destinations are enabled.
-  - name: Identity ACLs
+  - name: Acls
     description: |
       ACLs define access control entries that allow or deny access to a resource type. An ACL is anchored to a principal (a group, user, agent, project, or base principal) through its `anchor` and applies to that principal (for a group with an id, every principal that is a member of it) or, for an anchor without an id, to every principal of that type in the organization; an ACL without an anchor applies to the whole organization — a definition-form ACL's generated policy is unscoped, while a raw ACL's own `cedar_policy` text decides its coverage. Supports `Model` ACLs on upstream AI models and `McpServer` ACLs on Model Context Protocol servers and their tools.
   - name: Bot Detector
