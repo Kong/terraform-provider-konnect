@@ -10,12 +10,8 @@ import (
 // KongGroupMembershipEntry - A single group membership entry, referencing either a principal or another group.
 type KongGroupMembershipEntry struct {
 	// Contains a unique identifier used for this resource.
-	ID string `json:"id"`
-	// Identifies a single member (principal or group) to add to a group. Supply `entity_type`; the deprecated
-	// `type` is accepted as an alias. Supplying both is rejected with a 400, and so is supplying neither.
-	// If `entity_type` is present, `id` must refer to an entity of that type.
-	//
-	Member KongGroupMemberRequest `json:"member"`
+	ID     string          `json:"id"`
+	Member KongGroupMember `json:"member"`
 	// An ISO-8601 timestamp representation of entity creation date.
 	CreatedAt time.Time `json:"created_at"`
 }
@@ -38,9 +34,9 @@ func (k *KongGroupMembershipEntry) GetID() string {
 	return k.ID
 }
 
-func (k *KongGroupMembershipEntry) GetMember() KongGroupMemberRequest {
+func (k *KongGroupMembershipEntry) GetMember() KongGroupMember {
 	if k == nil {
-		return KongGroupMemberRequest{}
+		return KongGroupMember{}
 	}
 	return k.Member
 }

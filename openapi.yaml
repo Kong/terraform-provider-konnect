@@ -75461,6 +75461,64 @@ components:
         - principal
         - group
       x-speakeasy-unknown-values: allow
+    KongGroupMember:
+      type: object
+      properties:
+        id:
+          $ref: '#/components/schemas/UUID'
+        type:
+          $ref: '#/components/schemas/KongGroupMembershipType'
+        display_name:
+          description: |-
+            Human-readable name of the member - the principal's `display_name`.
+
+            Human-readable name of the member - the group's `name`.
+          type: string
+          nullable: true
+          readOnly: true
+          x-speakeasy-param-suppress-computed-diff: true
+        entity_type:
+          description: |-
+            Always `principal`; the member is managed under the principals endpoints.
+
+            Always `group`; the member is managed under the groups endpoints.
+          type: string
+          enum:
+            - principal
+            - group
+          x-speakeasy-unknown-values: allow
+        kind:
+          description: |-
+            Classifies the kind of principal. `principal` is an unclassified principal, `user` is a human
+            in the organization, and `agent` is a deployed AI agent.
+            A stored type this API does not recognize is reported as `principal`.
+
+
+            Classifies the kind of group. There are three group kinds: `group`,
+            `team`, and `project`. `group` is the default policy-attachment point
+            for access across principals. `team` is a node of the organization
+            chart: its members are principals of kind `user` and other `team`
+            groups, and it may carry a `team_manager` custom identity referencing
+            a principal of kind `user`. `project` groups `user` and `agent`
+            principals. Groups do not admit groups or projects as members, and
+            projects cannot be members of groups.
+
+            Teams come from the organization import; of the three group kinds,
+            only `group` and `project` are mutable through this API.
+          type: string
+          enum:
+            - principal
+            - user
+            - agent
+            - group
+            - team
+            - project
+          x-speakeasy-unknown-values: allow
+      required:
+        - id
+        - type
+        - entity_type
+        - kind
     KongGroupMemberRequest:
       description: |
         Identifies a single member (principal or group) to add to a group. Supply `entity_type`; the deprecated
@@ -75731,7 +75789,7 @@ components:
         id:
           $ref: '#/components/schemas/UUID'
         member:
-          $ref: '#/components/schemas/KongGroupMemberRequest'
+          $ref: '#/components/schemas/KongGroupMember'
         created_at:
           $ref: '#/components/schemas/CreatedAt'
       required:

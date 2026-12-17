@@ -57,6 +57,28 @@ A stored type this API does not recognize is reported as `principal`.
 possible known values include one of ["principal", "group"]; Requires replacement if changed.
 - `type` (String, Deprecated) Deprecated: use `entity_type`. Classifies the member referenced by a group membership entry. possible known values include one of ["principal", "group"]; Requires replacement if changed.
 
+Read-Only:
+
+- `display_name` (String) Human-readable name of the member - the principal's `display_name`.
+
+Human-readable name of the member - the group's `name`.
+- `kind` (String) Classifies the kind of principal. `principal` is an unclassified principal, `user` is a human
+in the organization, and `agent` is a deployed AI agent.
+A stored type this API does not recognize is reported as `principal`.
+
+
+Classifies the kind of group. There are three group kinds: `group`,
+`team`, and `project`. `group` is the default policy-attachment point
+for access across principals. `team` is a node of the organization
+chart: its members are principals of kind `user` and other `team`
+groups, and it may carry a `team_manager` custom identity referencing
+a principal of kind `user`. `project` groups `user` and `agent`
+principals. Groups do not admit groups or projects as members, and
+projects cannot be members of groups.
+
+Teams come from the organization import; of the three group kinds,
+only `group` and `project` are mutable through this API.
+
 ## Import
 
 Import is supported using the following syntax:

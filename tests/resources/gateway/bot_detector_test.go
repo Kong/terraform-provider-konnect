@@ -1,4 +1,4 @@
-package botdetector
+package gateway
 
 import (
 	"fmt"

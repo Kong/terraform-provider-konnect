@@ -1,16 +1,16 @@
 lockVersion: 2.0.0
 id: 9d20c53e-7836-4ea8-88b8-a75fb7dce3a2
 management:
-  docChecksum: d61294625959b98fbdb0441d42671380
+  docChecksum: 4eb837ceb6dad5130bb8a12fcb0d9544
   docVersion: 2.0.0
   speakeasyVersion: 1.813.4
   generationVersion: 2.969.7
   releaseVersion: 3.31.0
   configChecksum: 986b872d4eef0df900d8580a5dac0985
 persistentEdits:
-  generation_id: ec90e9c3-f989-4d1d-9ec0-fdb4223097f4
-  pristine_commit_hash: 12ca7365fa219ef952c88761b1cd53f465ef1b1c
-  pristine_tree_hash: 08930064b81a9423930103789918773193b614d8
+  generation_id: 1354dcef-05d8-46cd-bbeb-613ed2d0679a
+  pristine_commit_hash: bc4017b465c4f13e7af28b45156526bd5b285720
+  pristine_tree_hash: efa7a41ee7050c97691f4a88f182bcd52c3bfa6c
 features:
   terraform:
     additionalDependencies: 0.1.0
@@ -5570,12 +5570,12 @@ trackedFiles:
     pristine_git_object: 09c6b7bae638aa30eccad59e29dc3b6afbf9ab73
   internal/provider/identitygroupmembership_resource.go:
     id: c53792d58827
-    last_write_checksum: sha1:4105be9ab8bc40f66a181452efb813f68742063b
-    pristine_git_object: 820f16fa892eb9ed828471e22227a68389c1b721
+    last_write_checksum: sha1:36c7adb644455e7bcbadaf752f23d0365af14945
+    pristine_git_object: 35c7f43975d1f17f46396043f67448c816ffbbf4
   internal/provider/identitygroupmembership_resource_sdk.go:
     id: 882af2130f82
-    last_write_checksum: sha1:529a8f72ac77ed039825a453760638b77adbd647
-    pristine_git_object: 3031dfc16340c9728771bafbe3d448c0d5b83d4c
+    last_write_checksum: sha1:6a157ae7a95bbd725c8dcfdc072439d7da90eea3
+    pristine_git_object: a7869d5c619faa09e3a0e72d6e4603ed27ad6c01
   internal/provider/identityprincipal_resource.go:
     id: 222ae148c783
     last_write_checksum: sha1:1a21b53fd4611220e02eec51e5fe80c300e3b2e3
@@ -8274,8 +8274,8 @@ trackedFiles:
     pristine_git_object: b82843d310bc34c67b9f681d0bbc6745524b9c72
   internal/provider/types/kong_group_member_request.go:
     id: ef13e1980095
-    last_write_checksum: sha1:20ffb05e12aeeeda4a72cc09457c9e0740b1b768
-    pristine_git_object: 504e0d9ceedb9f0f867360b716abe84dbd24f1f3
+    last_write_checksum: sha1:a6ece62b40f23e5f255eddf3941d10e9aaa55ec2
+    pristine_git_object: 036378ee646e172dbcd1bbbf5af8a1c23a1d136e
   internal/provider/types/kong_identity.go:
     id: cb8670c5c0a4
     last_write_checksum: sha1:a8da341c07457b22f193a434dddd4fea330ed93e
@@ -17940,14 +17940,18 @@ trackedFiles:
     id: 8e76ae7aba7e
     last_write_checksum: sha1:8781f6e52bf461f1ca822559f600ab34a79dd5fa
     pristine_git_object: a2234f1b1187e74a65a2559ec41d2bc55df004cb
+  internal/sdk/models/shared/konggroupmember.go:
+    id: 06e8ddde3ab2
+    last_write_checksum: sha1:438bcf9a40bc0158b9c96fbffc372592c19b909b
+    pristine_git_object: 02a49269b3db853002c3440a1369810f3074bb98
   internal/sdk/models/shared/konggroupmemberrequest.go:
     id: 2e3cc9bd5fe7
     last_write_checksum: sha1:e9ead6c1f7fe53e5aeb4c2b219595393cacb7adb
     pristine_git_object: 8e50317d4f707ef0630373c07104e4171479bc62
   internal/sdk/models/shared/konggroupmembershipentry.go:
     id: 4aaf0ed798f8
-    last_write_checksum: sha1:b970dc486e1ae1960ab8436e2feb0faf09ac5f73
-    pristine_git_object: 877ff9dcf601d56f2614d06949a4f48d893697fc
+    last_write_checksum: sha1:997c7e806d883e950ec99cfcee9cf01a3bac03e4
+    pristine_git_object: 1da42c234a2349f6a02f851f2a4a0fe2d1674960
   internal/sdk/models/shared/konggroupmembershiptype.go:
     id: d275c907e2b0
     last_write_checksum: sha1:ca23524d7ad6f45624c0345876de086d2b2f284e
@@ -38287,7 +38291,7 @@ examples:
         application/json: {"member": {"id": "5f9fd312-a987-4628-b4c5-bb4f4fddd5f7"}}
       responses:
         "201":
-          application/json: {"id": "5f9fd312-a987-4628-b4c5-bb4f4fddd5f7", "member": {"id": "5f9fd312-a987-4628-b4c5-bb4f4fddd5f7"}, "created_at": "2022-11-04T20:10:06.927Z"}
+          application/json: {"id": "5f9fd312-a987-4628-b4c5-bb4f4fddd5f7", "member": {"id": "5f9fd312-a987-4628-b4c5-bb4f4fddd5f7", "type": "principal", "entity_type": "principal", "kind": "team"}, "created_at": "2022-11-04T20:10:06.927Z"}
         "400":
           application/problem+json: {"status": 400, "title": "<value>", "instance": "<value>", "detail": "<value>", "invalid_parameters": []}
         "401":
@@ -38307,7 +38311,7 @@ examples:
           groupMembershipId: "9716bc2e-781f-442a-b0e6-5d601345bc8a"
       responses:
         "200":
-          application/json: {"id": "5f9fd312-a987-4628-b4c5-bb4f4fddd5f7", "member": {"id": "5f9fd312-a987-4628-b4c5-bb4f4fddd5f7"}, "created_at": "2022-11-04T20:10:06.927Z"}
+          application/json: {"id": "5f9fd312-a987-4628-b4c5-bb4f4fddd5f7", "member": {"id": "5f9fd312-a987-4628-b4c5-bb4f4fddd5f7", "type": "principal", "entity_type": "group", "kind": "project"}, "created_at": "2022-11-04T20:10:06.927Z"}
         "401":
           application/problem+json: {"status": 401, "title": "Unauthorized", "type": "https://httpstatuses.com/401", "instance": "kong:trace:1234567890", "detail": "Invalid credentials"}
         "403":

@@ -87,6 +87,15 @@ func (r *IdentityGroupMembershipResource) Schema(ctx context.Context, req resour
 					speakeasy_objectplanmodifier.SuppressDiff(speakeasy_objectplanmodifier.ExplicitSuppress),
 				},
 				Attributes: map[string]schema.Attribute{
+					"display_name": schema.StringAttribute{
+						Computed: true,
+						PlanModifiers: []planmodifier.String{
+							speakeasy_stringplanmodifier.SuppressDiff(speakeasy_stringplanmodifier.ExplicitSuppress),
+						},
+						MarkdownDescription: `Human-readable name of the member - the principal's ` + "`" + `display_name` + "`" + `.` + "\n" +
+							`` + "\n" +
+							`Human-readable name of the member - the group's ` + "`" + `name` + "`" + `.`,
+					},
 					"entity_type": schema.StringAttribute{
 						Computed: true,
 						Optional: true,
@@ -107,6 +116,25 @@ func (r *IdentityGroupMembershipResource) Schema(ctx context.Context, req resour
 							speakeasy_stringplanmodifier.SuppressDiff(speakeasy_stringplanmodifier.ExplicitSuppress),
 						},
 						Description: `Contains a unique identifier used for this resource. Requires replacement if changed.`,
+					},
+					"kind": schema.StringAttribute{
+						Computed: true,
+						MarkdownDescription: `Classifies the kind of principal. ` + "`" + `principal` + "`" + ` is an unclassified principal, ` + "`" + `user` + "`" + ` is a human` + "\n" +
+							`in the organization, and ` + "`" + `agent` + "`" + ` is a deployed AI agent.` + "\n" +
+							`A stored type this API does not recognize is reported as ` + "`" + `principal` + "`" + `.` + "\n" +
+							`` + "\n" +
+							`` + "\n" +
+							`Classifies the kind of group. There are three group kinds: ` + "`" + `group` + "`" + `,` + "\n" +
+							`` + "`" + `team` + "`" + `, and ` + "`" + `project` + "`" + `. ` + "`" + `group` + "`" + ` is the default policy-attachment point` + "\n" +
+							`for access across principals. ` + "`" + `team` + "`" + ` is a node of the organization` + "\n" +
+							`chart: its members are principals of kind ` + "`" + `user` + "`" + ` and other ` + "`" + `team` + "`" + `` + "\n" +
+							`groups, and it may carry a ` + "`" + `team_manager` + "`" + ` custom identity referencing` + "\n" +
+							`a principal of kind ` + "`" + `user` + "`" + `. ` + "`" + `project` + "`" + ` groups ` + "`" + `user` + "`" + ` and ` + "`" + `agent` + "`" + `` + "\n" +
+							`principals. Groups do not admit groups or projects as members, and` + "\n" +
+							`projects cannot be members of groups.` + "\n" +
+							`` + "\n" +
+							`Teams come from the organization import; of the three group kinds,` + "\n" +
+							`only ` + "`" + `group` + "`" + ` and ` + "`" + `project` + "`" + ` are mutable through this API.`,
 					},
 					"type": schema.StringAttribute{
 						Computed: true,

@@ -7,7 +7,9 @@ import (
 )
 
 type KongGroupMemberRequest struct {
-	EntityType types.String `tfsdk:"entity_type"`
-	ID         types.String `tfsdk:"id"`
-	Type       types.String `tfsdk:"type"`
+	DisplayName types.String `tfsdk:"display_name"`
+	EntityType  types.String `tfsdk:"entity_type"`
+	ID          types.String `tfsdk:"id"`
+	Kind        types.String `tfsdk:"kind"`
+	Type        types.String `tfsdk:"type"`
 }

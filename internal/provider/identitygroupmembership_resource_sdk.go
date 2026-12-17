@@ -19,17 +19,11 @@ func (r *IdentityGroupMembershipResourceModel) RefreshFromSharedKongGroupMembers
 		r.CreatedAt = types.StringValue(typeconvert.TimeToString(resp.CreatedAt))
 		r.ID = types.StringValue(resp.ID)
 		r.Member = &tfTypes.KongGroupMemberRequest{}
-		if resp.Member.EntityType != nil {
-			r.Member.EntityType = types.StringValue(string(*resp.Member.EntityType))
-		} else {
-			r.Member.EntityType = types.StringNull()
-		}
+		r.Member.DisplayName = types.StringPointerValue(resp.Member.DisplayName)
+		r.Member.EntityType = types.StringValue(string(resp.Member.EntityType))
 		r.Member.ID = types.StringValue(resp.Member.ID)
-		if resp.Member.Type != nil {
-			r.Member.Type = types.StringValue(string(*resp.Member.Type))
-		} else {
-			r.Member.Type = types.StringNull()
-		}
+		r.Member.Kind = types.StringValue(string(resp.Member.Kind))
+		r.Member.Type = types.StringValue(string(resp.Member.Type))
 	}
 
 	return diags
