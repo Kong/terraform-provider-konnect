@@ -22,10 +22,10 @@ func (r *AIGatewayPolicyResourceModel) RefreshFromSharedAIGatewayPolicy(ctx cont
 		configResult, _ := json.Marshal(resp.Config)
 		r.Config = jsontypes.NewNormalizedValue(string(configResult))
 		r.CreatedAt = types.StringValue(typeconvert.TimeToString(resp.CreatedAt))
-		r.Datastores = []tfTypes.AIGatewayDatastoreRef{}
+		r.Datastores = []tfTypes.AICostAttributionPluginPrefixMapping{}
 
 		for _, datastoresItem := range resp.Datastores {
-			var datastores tfTypes.AIGatewayDatastoreRef
+			var datastores tfTypes.AICostAttributionPluginPrefixMapping
 
 			datastores.Name = types.StringValue(datastoresItem.Name)
 

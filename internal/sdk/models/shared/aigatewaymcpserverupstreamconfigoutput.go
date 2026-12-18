@@ -9,31 +9,31 @@ import (
 	"github.com/kong/terraform-provider-konnect/v3/internal/sdk/internal/utils"
 )
 
-type AIGatewayMCPServerUpstreamConfigAuthOutputType string
+type AIGatewayMCPServerUpstreamConfigAuthType string
 
 const (
-	AIGatewayMCPServerUpstreamConfigAuthOutputTypeAws AIGatewayMCPServerUpstreamConfigAuthOutputType = "aws"
+	AIGatewayMCPServerUpstreamConfigAuthTypeAws AIGatewayMCPServerUpstreamConfigAuthType = "aws"
 )
 
-// AIGatewayMCPServerUpstreamConfigAuthOutput - Authentication to use when proxying to the upstream service.
-type AIGatewayMCPServerUpstreamConfigAuthOutput struct {
+// AIGatewayMCPServerUpstreamConfigAuth - Authentication to use when proxying to the upstream service.
+type AIGatewayMCPServerUpstreamConfigAuth struct {
 	AIGatewayUpstreamAuthAWSOutput *AIGatewayUpstreamAuthAWSOutput `queryParam:"inline" union:"member"`
 
-	Type AIGatewayMCPServerUpstreamConfigAuthOutputType
+	Type AIGatewayMCPServerUpstreamConfigAuthType
 }
 
-func CreateAIGatewayMCPServerUpstreamConfigAuthOutputAws(aws AIGatewayUpstreamAuthAWSOutput) AIGatewayMCPServerUpstreamConfigAuthOutput {
-	typ := AIGatewayMCPServerUpstreamConfigAuthOutputTypeAws
+func CreateAIGatewayMCPServerUpstreamConfigAuthAws(aws AIGatewayUpstreamAuthAWSOutput) AIGatewayMCPServerUpstreamConfigAuth {
+	typ := AIGatewayMCPServerUpstreamConfigAuthTypeAws
 
-	return AIGatewayMCPServerUpstreamConfigAuthOutput{
+	return AIGatewayMCPServerUpstreamConfigAuth{
 		AIGatewayUpstreamAuthAWSOutput: &aws,
 		Type:                           typ,
 	}
 }
 
-func (u *AIGatewayMCPServerUpstreamConfigAuthOutput) UnmarshalJSON(data []byte) (err error) {
+func (u *AIGatewayMCPServerUpstreamConfigAuth) UnmarshalJSON(data []byte) (err error) {
 	previous := *u
-	*u = AIGatewayMCPServerUpstreamConfigAuthOutput{}
+	*u = AIGatewayMCPServerUpstreamConfigAuth{}
 	defer func() {
 		if err != nil {
 			*u = previous
@@ -53,29 +53,29 @@ func (u *AIGatewayMCPServerUpstreamConfigAuthOutput) UnmarshalJSON(data []byte) 
 	case "aws":
 		aiGatewayUpstreamAuthAWSOutput := new(AIGatewayUpstreamAuthAWSOutput)
 		if err := utils.UnmarshalJSON(data, &aiGatewayUpstreamAuthAWSOutput, "", true, nil); err != nil {
-			return fmt.Errorf("could not unmarshal `%s` into expected (Type == aws) type AIGatewayUpstreamAuthAWSOutput within AIGatewayMCPServerUpstreamConfigAuthOutput: %w", string(data), err)
+			return fmt.Errorf("could not unmarshal `%s` into expected (Type == aws) type AIGatewayUpstreamAuthAWSOutput within AIGatewayMCPServerUpstreamConfigAuth: %w", string(data), err)
 		}
 
 		u.AIGatewayUpstreamAuthAWSOutput = aiGatewayUpstreamAuthAWSOutput
-		u.Type = AIGatewayMCPServerUpstreamConfigAuthOutputTypeAws
+		u.Type = AIGatewayMCPServerUpstreamConfigAuthTypeAws
 		return nil
 	}
 
-	return fmt.Errorf("could not unmarshal `%s` into any supported union types for AIGatewayMCPServerUpstreamConfigAuthOutput", string(data))
+	return fmt.Errorf("could not unmarshal `%s` into any supported union types for AIGatewayMCPServerUpstreamConfigAuth", string(data))
 }
 
-func (u AIGatewayMCPServerUpstreamConfigAuthOutput) MarshalJSON() ([]byte, error) {
+func (u AIGatewayMCPServerUpstreamConfigAuth) MarshalJSON() ([]byte, error) {
 	if u.AIGatewayUpstreamAuthAWSOutput != nil {
 		return utils.MarshalJSON(u.AIGatewayUpstreamAuthAWSOutput, "", true)
 	}
 
-	return nil, errors.New("could not marshal union type AIGatewayMCPServerUpstreamConfigAuthOutput: all fields are null")
+	return nil, errors.New("could not marshal union type AIGatewayMCPServerUpstreamConfigAuth: all fields are null")
 }
 
 // AIGatewayMCPServerUpstreamConfigOutput - Configuration applied when proxying to the upstream service, including authentication.
 type AIGatewayMCPServerUpstreamConfigOutput struct {
 	// Authentication to use when proxying to the upstream service.
-	Auth *AIGatewayMCPServerUpstreamConfigAuthOutput `json:"auth,omitempty"`
+	Auth *AIGatewayMCPServerUpstreamConfigAuth `json:"auth,omitempty"`
 }
 
 func (a AIGatewayMCPServerUpstreamConfigOutput) MarshalJSON() ([]byte, error) {
@@ -89,7 +89,7 @@ func (a *AIGatewayMCPServerUpstreamConfigOutput) UnmarshalJSON(data []byte) erro
 	return nil
 }
 
-func (a *AIGatewayMCPServerUpstreamConfigOutput) GetAuth() *AIGatewayMCPServerUpstreamConfigAuthOutput {
+func (a *AIGatewayMCPServerUpstreamConfigOutput) GetAuth() *AIGatewayMCPServerUpstreamConfigAuth {
 	if a == nil {
 		return nil
 	}

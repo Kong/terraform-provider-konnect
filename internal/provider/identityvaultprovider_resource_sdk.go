@@ -243,6 +243,12 @@ func (r *IdentityVaultProviderResourceModel) ToSharedReplaceVaultProviderBody(ct
 	} else {
 		authorizationEndpoint = nil
 	}
+	registrationEndpoint := new(string)
+	if !r.RegistrationEndpoint.IsUnknown() && !r.RegistrationEndpoint.IsNull() {
+		*registrationEndpoint = r.RegistrationEndpoint.ValueString()
+	} else {
+		registrationEndpoint = nil
+	}
 	scopes := make([]string, 0, len(r.Scopes))
 	for scopesIndex := range r.Scopes {
 		scopes = append(scopes, r.Scopes[scopesIndex].ValueString())
@@ -273,6 +279,7 @@ func (r *IdentityVaultProviderResourceModel) ToSharedReplaceVaultProviderBody(ct
 		Enabled:               enabled,
 		TokenEndpoint:         tokenEndpoint,
 		AuthorizationEndpoint: authorizationEndpoint,
+		RegistrationEndpoint:  registrationEndpoint,
 		Scopes:                scopes,
 		CredentialType:        credentialType,
 		PkceEnabled:           pkceEnabled,

@@ -20,6 +20,16 @@ func (e ResourceType) ToPointer() *ResourceType {
 	return &e
 }
 
+// ResourceTypeValues returns every known ResourceType value in schema order.
+func ResourceTypeValues() []ResourceType {
+	return []ResourceType{
+		ResourceTypeTopic,
+		ResourceTypeGroup,
+		ResourceTypeTransactionalID,
+		ResourceTypeCluster,
+	}
+}
+
 // IsExact returns true if the value matches a known enum value, false otherwise.
 func (e *ResourceType) IsExact() bool {
 	if e != nil {
@@ -31,20 +41,28 @@ func (e *ResourceType) IsExact() bool {
 	return false
 }
 
-// Action - How to handle the request if the rule matches
-type Action string
+// EventGatewayACLRuleAction - How to handle the request if the rule matches
+type EventGatewayACLRuleAction string
 
 const (
-	ActionAllow Action = "allow"
-	ActionDeny  Action = "deny"
+	EventGatewayACLRuleActionAllow EventGatewayACLRuleAction = "allow"
+	EventGatewayACLRuleActionDeny  EventGatewayACLRuleAction = "deny"
 )
 
-func (e Action) ToPointer() *Action {
+func (e EventGatewayACLRuleAction) ToPointer() *EventGatewayACLRuleAction {
 	return &e
 }
 
+// EventGatewayACLRuleActionValues returns every known EventGatewayACLRuleAction value in schema order.
+func EventGatewayACLRuleActionValues() []EventGatewayACLRuleAction {
+	return []EventGatewayACLRuleAction{
+		EventGatewayACLRuleActionAllow,
+		EventGatewayACLRuleActionDeny,
+	}
+}
+
 // IsExact returns true if the value matches a known enum value, false otherwise.
-func (e *Action) IsExact() bool {
+func (e *EventGatewayACLRuleAction) IsExact() bool {
 	if e != nil {
 		switch *e {
 		case "allow", "deny":
@@ -59,7 +77,7 @@ type EventGatewayACLRule struct {
 	// This rule applies to access only for type of resource
 	ResourceType ResourceType `json:"resource_type"`
 	// How to handle the request if the rule matches
-	Action Action `json:"action"`
+	Action EventGatewayACLRuleAction `json:"action"`
 	// Types of Kafka operations to match against. Note that not every operation can apply to every resource type.
 	Operations []EventGatewayACLOperation `json:"operations"`
 	// If any of these entries match, the resource name matches for this rule. A maximum of 50 entries are allowed.
@@ -84,9 +102,9 @@ func (e *EventGatewayACLRule) GetResourceType() ResourceType {
 	return e.ResourceType
 }
 
-func (e *EventGatewayACLRule) GetAction() Action {
+func (e *EventGatewayACLRule) GetAction() EventGatewayACLRuleAction {
 	if e == nil {
-		return Action("")
+		return EventGatewayACLRuleAction("")
 	}
 	return e.Action
 }

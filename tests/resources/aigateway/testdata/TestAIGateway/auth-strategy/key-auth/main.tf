@@ -1,6 +1,9 @@
 resource "konnect_ai_gateway" "my_aigateway" {
   display_name = "TF Test AIGW - auth-strategy"
   name         = "tf-test-aigw-auth-strategy"
+  # header_auth_schemes needs runtime 2.4
+  min_runtime_version  = "2.4"
+  runtime_auto_upgrade = false
 }
 
 resource "konnect_ai_gateway_auth_strategy" "my_aigatewayauthstrategy" {
@@ -14,6 +17,9 @@ resource "konnect_ai_gateway_auth_strategy" "my_aigatewayauthstrategy" {
       key_in_body      = false
       key_names = [
         "apikey"
+      ]
+      header_auth_schemes = [
+        "Bearer"
       ]
     }
     display_name = "TF Test Key Auth"

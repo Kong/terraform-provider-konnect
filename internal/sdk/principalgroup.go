@@ -1221,7 +1221,7 @@ func (s *PrincipalGroup) CreateGroupKey(ctx context.Context, request operations.
 		OAuth2Scopes:     nil,
 		SecuritySource:   s.sdkConfiguration.Security,
 	}
-	bodyReader, reqContentType, err := utils.SerializeRequestBody(ctx, request, false, false, "CreatePrincipalKeyBody", "json", `request:"mediaType=application/json"`)
+	bodyReader, reqContentType, err := utils.SerializeRequestBody(ctx, request, false, false, "CreateGroupKeyBody", "json", `request:"mediaType=application/json"`)
 	if err != nil {
 		return nil, err
 	}
@@ -1373,12 +1373,12 @@ func (s *PrincipalGroup) CreateGroupKey(ctx context.Context, request operations.
 				return nil, err
 			}
 
-			var out shared.KongPrincipalKeyWithSecret
+			var out shared.KongGroupKeyWithSecret
 			if err := utils.UnmarshalJsonFromResponseBody(bytes.NewBuffer(rawBody), &out, ""); err != nil {
 				return nil, err
 			}
 
-			res.KongPrincipalKeyWithSecret = &out
+			res.KongGroupKeyWithSecret = &out
 		default:
 			rawBody, err := utils.ConsumeRawBody(httpRes)
 			if err != nil {
@@ -1540,7 +1540,7 @@ func (s *PrincipalGroup) UpdateGroupKey(ctx context.Context, request operations.
 		OAuth2Scopes:     nil,
 		SecuritySource:   s.sdkConfiguration.Security,
 	}
-	bodyReader, reqContentType, err := utils.SerializeRequestBody(ctx, request, false, false, "UpdatePrincipalKeyBody", "json", `request:"mediaType=application/json"`)
+	bodyReader, reqContentType, err := utils.SerializeRequestBody(ctx, request, false, false, "UpdateGroupKeyBody", "json", `request:"mediaType=application/json"`)
 	if err != nil {
 		return nil, err
 	}
@@ -1691,12 +1691,12 @@ func (s *PrincipalGroup) UpdateGroupKey(ctx context.Context, request operations.
 				return nil, err
 			}
 
-			var out shared.KongPrincipalKey
+			var out shared.KongGroupKey
 			if err := utils.UnmarshalJsonFromResponseBody(bytes.NewBuffer(rawBody), &out, ""); err != nil {
 				return nil, err
 			}
 
-			res.KongPrincipalKey = &out
+			res.KongGroupKey = &out
 		default:
 			rawBody, err := utils.ConsumeRawBody(httpRes)
 			if err != nil {
@@ -2002,12 +2002,12 @@ func (s *PrincipalGroup) GetGroupKey(ctx context.Context, request operations.Get
 				return nil, err
 			}
 
-			var out shared.KongPrincipalKey
+			var out shared.KongGroupKey
 			if err := utils.UnmarshalJsonFromResponseBody(bytes.NewBuffer(rawBody), &out, ""); err != nil {
 				return nil, err
 			}
 
-			res.KongPrincipalKey = &out
+			res.KongGroupKey = &out
 		default:
 			rawBody, err := utils.ConsumeRawBody(httpRes)
 			if err != nil {

@@ -21,6 +21,15 @@ func (e ThemeName) ToPointer() *ThemeName {
 	return &e
 }
 
+// ThemeNameValues returns every known ThemeName value in schema order.
+func ThemeNameValues() []ThemeName {
+	return []ThemeName{
+		ThemeNameMintRocket,
+		ThemeNameDarkMode,
+		ThemeNameCustom,
+	}
+}
+
 // IsExact returns true if the value matches a known enum value, false otherwise.
 func (e *ThemeName) IsExact() bool {
 	if e != nil {

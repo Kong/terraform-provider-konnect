@@ -14,6 +14,8 @@ type UpdatePrincipalKeyBody struct {
 	Name *string `default:"null" json:"name"`
 	// An ISO-8601 timestamp representation of entity expiration date.
 	ExpiresAt *time.Time `default:"null" json:"expires_at"`
+	// A map of metadata key-value pairs associated with this entity. This metadata is passed to the data plane to enrich the execution context. During authentication, metadata is inherited and overridden in a hierarchical manner: Directory metadata is inherited by Principals, which is then inherited and overridden by Credentials.
+	Metadata any `json:"metadata,omitempty"`
 	// Stores information about what manages this entity, such as the tool or system responsible for its lifecycle (for example, `terraform`).
 	//
 	// Set a key's value to `null` to remove it.
@@ -48,6 +50,13 @@ func (u *UpdatePrincipalKeyBody) GetExpiresAt() *time.Time {
 		return nil
 	}
 	return u.ExpiresAt
+}
+
+func (u *UpdatePrincipalKeyBody) GetMetadata() any {
+	if u == nil {
+		return nil
+	}
+	return u.Metadata
 }
 
 func (u *UpdatePrincipalKeyBody) GetManagedBy() map[string]*string {

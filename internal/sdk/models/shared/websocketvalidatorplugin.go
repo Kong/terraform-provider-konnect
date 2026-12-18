@@ -132,6 +132,13 @@ const (
 func (e WebsocketValidatorPluginType) ToPointer() *WebsocketValidatorPluginType {
 	return &e
 }
+
+// WebsocketValidatorPluginTypeValues returns every known WebsocketValidatorPluginType value in schema order.
+func WebsocketValidatorPluginTypeValues() []WebsocketValidatorPluginType {
+	return []WebsocketValidatorPluginType{
+		WebsocketValidatorPluginTypeDraft4,
+	}
+}
 func (e *WebsocketValidatorPluginType) UnmarshalJSON(data []byte) error {
 	var v string
 	if err := json.Unmarshal(data, &v); err != nil {
@@ -187,6 +194,13 @@ const (
 
 func (e WebsocketValidatorPluginConfigType) ToPointer() *WebsocketValidatorPluginConfigType {
 	return &e
+}
+
+// WebsocketValidatorPluginConfigTypeValues returns every known WebsocketValidatorPluginConfigType value in schema order.
+func WebsocketValidatorPluginConfigTypeValues() []WebsocketValidatorPluginConfigType {
+	return []WebsocketValidatorPluginConfigType{
+		WebsocketValidatorPluginConfigTypeDraft4,
+	}
 }
 func (e *WebsocketValidatorPluginConfigType) UnmarshalJSON(data []byte) error {
 	var v string
@@ -274,6 +288,13 @@ const (
 func (e WebsocketValidatorPluginConfigUpstreamType) ToPointer() *WebsocketValidatorPluginConfigUpstreamType {
 	return &e
 }
+
+// WebsocketValidatorPluginConfigUpstreamTypeValues returns every known WebsocketValidatorPluginConfigUpstreamType value in schema order.
+func WebsocketValidatorPluginConfigUpstreamTypeValues() []WebsocketValidatorPluginConfigUpstreamType {
+	return []WebsocketValidatorPluginConfigUpstreamType{
+		WebsocketValidatorPluginConfigUpstreamTypeDraft4,
+	}
+}
 func (e *WebsocketValidatorPluginConfigUpstreamType) UnmarshalJSON(data []byte) error {
 	var v string
 	if err := json.Unmarshal(data, &v); err != nil {
@@ -329,6 +350,13 @@ const (
 
 func (e WebsocketValidatorPluginConfigUpstreamTextType) ToPointer() *WebsocketValidatorPluginConfigUpstreamTextType {
 	return &e
+}
+
+// WebsocketValidatorPluginConfigUpstreamTextTypeValues returns every known WebsocketValidatorPluginConfigUpstreamTextType value in schema order.
+func WebsocketValidatorPluginConfigUpstreamTextTypeValues() []WebsocketValidatorPluginConfigUpstreamTextType {
+	return []WebsocketValidatorPluginConfigUpstreamTextType{
+		WebsocketValidatorPluginConfigUpstreamTextTypeDraft4,
+	}
 }
 func (e *WebsocketValidatorPluginConfigUpstreamTextType) UnmarshalJSON(data []byte) error {
 	var v string
@@ -468,6 +496,14 @@ const (
 
 func (e WebsocketValidatorPluginProtocols) ToPointer() *WebsocketValidatorPluginProtocols {
 	return &e
+}
+
+// WebsocketValidatorPluginProtocolsValues returns every known WebsocketValidatorPluginProtocols value in schema order.
+func WebsocketValidatorPluginProtocolsValues() []WebsocketValidatorPluginProtocols {
+	return []WebsocketValidatorPluginProtocols{
+		WebsocketValidatorPluginProtocolsWs,
+		WebsocketValidatorPluginProtocolsWss,
+	}
 }
 
 // IsExact returns true if the value matches a known enum value, false otherwise.

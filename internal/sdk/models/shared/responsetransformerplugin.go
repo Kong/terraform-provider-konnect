@@ -132,6 +132,15 @@ func (e ResponseTransformerPluginJSONTypes) ToPointer() *ResponseTransformerPlug
 	return &e
 }
 
+// ResponseTransformerPluginJSONTypesValues returns every known ResponseTransformerPluginJSONTypes value in schema order.
+func ResponseTransformerPluginJSONTypesValues() []ResponseTransformerPluginJSONTypes {
+	return []ResponseTransformerPluginJSONTypes{
+		ResponseTransformerPluginJSONTypesBoolean,
+		ResponseTransformerPluginJSONTypesNumber,
+		ResponseTransformerPluginJSONTypesString,
+	}
+}
+
 // IsExact returns true if the value matches a known enum value, false otherwise.
 func (e *ResponseTransformerPluginJSONTypes) IsExact() bool {
 	if e != nil {
@@ -193,6 +202,15 @@ const (
 
 func (e ResponseTransformerPluginConfigJSONTypes) ToPointer() *ResponseTransformerPluginConfigJSONTypes {
 	return &e
+}
+
+// ResponseTransformerPluginConfigJSONTypesValues returns every known ResponseTransformerPluginConfigJSONTypes value in schema order.
+func ResponseTransformerPluginConfigJSONTypesValues() []ResponseTransformerPluginConfigJSONTypes {
+	return []ResponseTransformerPluginConfigJSONTypes{
+		ResponseTransformerPluginConfigJSONTypesBoolean,
+		ResponseTransformerPluginConfigJSONTypesNumber,
+		ResponseTransformerPluginConfigJSONTypesString,
+	}
 }
 
 // IsExact returns true if the value matches a known enum value, false otherwise.
@@ -316,6 +334,15 @@ const (
 
 func (e ResponseTransformerPluginConfigReplaceJSONTypes) ToPointer() *ResponseTransformerPluginConfigReplaceJSONTypes {
 	return &e
+}
+
+// ResponseTransformerPluginConfigReplaceJSONTypesValues returns every known ResponseTransformerPluginConfigReplaceJSONTypes value in schema order.
+func ResponseTransformerPluginConfigReplaceJSONTypesValues() []ResponseTransformerPluginConfigReplaceJSONTypes {
+	return []ResponseTransformerPluginConfigReplaceJSONTypes{
+		ResponseTransformerPluginConfigReplaceJSONTypesBoolean,
+		ResponseTransformerPluginConfigReplaceJSONTypesNumber,
+		ResponseTransformerPluginConfigReplaceJSONTypesString,
+	}
 }
 
 // IsExact returns true if the value matches a known enum value, false otherwise.
@@ -480,6 +507,16 @@ const (
 
 func (e ResponseTransformerPluginProtocols) ToPointer() *ResponseTransformerPluginProtocols {
 	return &e
+}
+
+// ResponseTransformerPluginProtocolsValues returns every known ResponseTransformerPluginProtocols value in schema order.
+func ResponseTransformerPluginProtocolsValues() []ResponseTransformerPluginProtocols {
+	return []ResponseTransformerPluginProtocols{
+		ResponseTransformerPluginProtocolsGrpc,
+		ResponseTransformerPluginProtocolsGrpcs,
+		ResponseTransformerPluginProtocolsHTTP,
+		ResponseTransformerPluginProtocolsHTTPS,
+	}
 }
 
 // IsExact returns true if the value matches a known enum value, false otherwise.

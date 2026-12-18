@@ -133,6 +133,15 @@ func (e StatsdAdvancedPluginConsumerIdentifierDefault) ToPointer() *StatsdAdvanc
 	return &e
 }
 
+// StatsdAdvancedPluginConsumerIdentifierDefaultValues returns every known StatsdAdvancedPluginConsumerIdentifierDefault value in schema order.
+func StatsdAdvancedPluginConsumerIdentifierDefaultValues() []StatsdAdvancedPluginConsumerIdentifierDefault {
+	return []StatsdAdvancedPluginConsumerIdentifierDefault{
+		StatsdAdvancedPluginConsumerIdentifierDefaultConsumerID,
+		StatsdAdvancedPluginConsumerIdentifierDefaultCustomID,
+		StatsdAdvancedPluginConsumerIdentifierDefaultUsername,
+	}
+}
+
 // IsExact returns true if the value matches a known enum value, false otherwise.
 func (e *StatsdAdvancedPluginConsumerIdentifierDefault) IsExact() bool {
 	if e != nil {
@@ -154,6 +163,15 @@ const (
 
 func (e StatsdAdvancedPluginConsumerIdentifier) ToPointer() *StatsdAdvancedPluginConsumerIdentifier {
 	return &e
+}
+
+// StatsdAdvancedPluginConsumerIdentifierValues returns every known StatsdAdvancedPluginConsumerIdentifier value in schema order.
+func StatsdAdvancedPluginConsumerIdentifierValues() []StatsdAdvancedPluginConsumerIdentifier {
+	return []StatsdAdvancedPluginConsumerIdentifier{
+		StatsdAdvancedPluginConsumerIdentifierConsumerID,
+		StatsdAdvancedPluginConsumerIdentifierCustomID,
+		StatsdAdvancedPluginConsumerIdentifierUsername,
+	}
 }
 
 // IsExact returns true if the value matches a known enum value, false otherwise.
@@ -191,6 +209,27 @@ func (e StatsdAdvancedPluginName) ToPointer() *StatsdAdvancedPluginName {
 	return &e
 }
 
+// StatsdAdvancedPluginNameValues returns every known StatsdAdvancedPluginName value in schema order.
+func StatsdAdvancedPluginNameValues() []StatsdAdvancedPluginName {
+	return []StatsdAdvancedPluginName{
+		StatsdAdvancedPluginNameCacheDatastoreHitsTotal,
+		StatsdAdvancedPluginNameCacheDatastoreMissesTotal,
+		StatsdAdvancedPluginNameKongLatency,
+		StatsdAdvancedPluginNameLatency,
+		StatsdAdvancedPluginNameRequestCount,
+		StatsdAdvancedPluginNameRequestPerUser,
+		StatsdAdvancedPluginNameRequestSize,
+		StatsdAdvancedPluginNameResponseSize,
+		StatsdAdvancedPluginNameShdictUsage,
+		StatsdAdvancedPluginNameStatusCount,
+		StatsdAdvancedPluginNameStatusCountPerUser,
+		StatsdAdvancedPluginNameStatusCountPerUserPerRoute,
+		StatsdAdvancedPluginNameStatusCountPerWorkspace,
+		StatsdAdvancedPluginNameUniqueUsers,
+		StatsdAdvancedPluginNameUpstreamLatency,
+	}
+}
+
 // IsExact returns true if the value matches a known enum value, false otherwise.
 func (e *StatsdAdvancedPluginName) IsExact() bool {
 	if e != nil {
@@ -213,6 +252,16 @@ const (
 
 func (e StatsdAdvancedPluginServiceIdentifier) ToPointer() *StatsdAdvancedPluginServiceIdentifier {
 	return &e
+}
+
+// StatsdAdvancedPluginServiceIdentifierValues returns every known StatsdAdvancedPluginServiceIdentifier value in schema order.
+func StatsdAdvancedPluginServiceIdentifierValues() []StatsdAdvancedPluginServiceIdentifier {
+	return []StatsdAdvancedPluginServiceIdentifier{
+		StatsdAdvancedPluginServiceIdentifierServiceHost,
+		StatsdAdvancedPluginServiceIdentifierServiceID,
+		StatsdAdvancedPluginServiceIdentifierServiceName,
+		StatsdAdvancedPluginServiceIdentifierServiceNameOrHost,
+	}
 }
 
 // IsExact returns true if the value matches a known enum value, false otherwise.
@@ -241,6 +290,18 @@ func (e StatsdAdvancedPluginStatType) ToPointer() *StatsdAdvancedPluginStatType 
 	return &e
 }
 
+// StatsdAdvancedPluginStatTypeValues returns every known StatsdAdvancedPluginStatType value in schema order.
+func StatsdAdvancedPluginStatTypeValues() []StatsdAdvancedPluginStatType {
+	return []StatsdAdvancedPluginStatType{
+		StatsdAdvancedPluginStatTypeCounter,
+		StatsdAdvancedPluginStatTypeGauge,
+		StatsdAdvancedPluginStatTypeHistogram,
+		StatsdAdvancedPluginStatTypeMeter,
+		StatsdAdvancedPluginStatTypeSet,
+		StatsdAdvancedPluginStatTypeTimer,
+	}
+}
+
 // IsExact returns true if the value matches a known enum value, false otherwise.
 func (e *StatsdAdvancedPluginStatType) IsExact() bool {
 	if e != nil {
@@ -261,6 +322,14 @@ const (
 
 func (e StatsdAdvancedPluginWorkspaceIdentifier) ToPointer() *StatsdAdvancedPluginWorkspaceIdentifier {
 	return &e
+}
+
+// StatsdAdvancedPluginWorkspaceIdentifierValues returns every known StatsdAdvancedPluginWorkspaceIdentifier value in schema order.
+func StatsdAdvancedPluginWorkspaceIdentifierValues() []StatsdAdvancedPluginWorkspaceIdentifier {
+	return []StatsdAdvancedPluginWorkspaceIdentifier{
+		StatsdAdvancedPluginWorkspaceIdentifierWorkspaceID,
+		StatsdAdvancedPluginWorkspaceIdentifierWorkspaceName,
+	}
 }
 
 // IsExact returns true if the value matches a known enum value, false otherwise.
@@ -346,6 +415,14 @@ const (
 
 func (e StatsdAdvancedPluginConcurrencyLimit) ToPointer() *StatsdAdvancedPluginConcurrencyLimit {
 	return &e
+}
+
+// StatsdAdvancedPluginConcurrencyLimitValues returns every known StatsdAdvancedPluginConcurrencyLimit value in schema order.
+func StatsdAdvancedPluginConcurrencyLimitValues() []StatsdAdvancedPluginConcurrencyLimit {
+	return []StatsdAdvancedPluginConcurrencyLimit{
+		StatsdAdvancedPluginConcurrencyLimitMinus1,
+		StatsdAdvancedPluginConcurrencyLimitOne,
+	}
 }
 
 // IsExact returns true if the value matches a known enum value, false otherwise.
@@ -477,6 +554,16 @@ func (e StatsdAdvancedPluginServiceIdentifierDefault) ToPointer() *StatsdAdvance
 	return &e
 }
 
+// StatsdAdvancedPluginServiceIdentifierDefaultValues returns every known StatsdAdvancedPluginServiceIdentifierDefault value in schema order.
+func StatsdAdvancedPluginServiceIdentifierDefaultValues() []StatsdAdvancedPluginServiceIdentifierDefault {
+	return []StatsdAdvancedPluginServiceIdentifierDefault{
+		StatsdAdvancedPluginServiceIdentifierDefaultServiceHost,
+		StatsdAdvancedPluginServiceIdentifierDefaultServiceID,
+		StatsdAdvancedPluginServiceIdentifierDefaultServiceName,
+		StatsdAdvancedPluginServiceIdentifierDefaultServiceNameOrHost,
+	}
+}
+
 // IsExact returns true if the value matches a known enum value, false otherwise.
 func (e *StatsdAdvancedPluginServiceIdentifierDefault) IsExact() bool {
 	if e != nil {
@@ -498,6 +585,14 @@ const (
 
 func (e StatsdAdvancedPluginWorkspaceIdentifierDefault) ToPointer() *StatsdAdvancedPluginWorkspaceIdentifierDefault {
 	return &e
+}
+
+// StatsdAdvancedPluginWorkspaceIdentifierDefaultValues returns every known StatsdAdvancedPluginWorkspaceIdentifierDefault value in schema order.
+func StatsdAdvancedPluginWorkspaceIdentifierDefaultValues() []StatsdAdvancedPluginWorkspaceIdentifierDefault {
+	return []StatsdAdvancedPluginWorkspaceIdentifierDefault{
+		StatsdAdvancedPluginWorkspaceIdentifierDefaultWorkspaceID,
+		StatsdAdvancedPluginWorkspaceIdentifierDefaultWorkspaceName,
+	}
 }
 
 // IsExact returns true if the value matches a known enum value, false otherwise.
@@ -673,6 +768,22 @@ const (
 
 func (e StatsdAdvancedPluginProtocols) ToPointer() *StatsdAdvancedPluginProtocols {
 	return &e
+}
+
+// StatsdAdvancedPluginProtocolsValues returns every known StatsdAdvancedPluginProtocols value in schema order.
+func StatsdAdvancedPluginProtocolsValues() []StatsdAdvancedPluginProtocols {
+	return []StatsdAdvancedPluginProtocols{
+		StatsdAdvancedPluginProtocolsGrpc,
+		StatsdAdvancedPluginProtocolsGrpcs,
+		StatsdAdvancedPluginProtocolsHTTP,
+		StatsdAdvancedPluginProtocolsHTTPS,
+		StatsdAdvancedPluginProtocolsTCP,
+		StatsdAdvancedPluginProtocolsTLS,
+		StatsdAdvancedPluginProtocolsTLSPassthrough,
+		StatsdAdvancedPluginProtocolsUDP,
+		StatsdAdvancedPluginProtocolsWs,
+		StatsdAdvancedPluginProtocolsWss,
+	}
 }
 
 // IsExact returns true if the value matches a known enum value, false otherwise.

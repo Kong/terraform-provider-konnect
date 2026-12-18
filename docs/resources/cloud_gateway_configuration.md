@@ -37,7 +37,10 @@ resource "konnect_cloud_gateway_configuration" "my_cloudgatewayconfiguration" {
       region   = "us-east-2"
     }
   ]
-  kind    = "dedicated.v0"
+  kind = "dedicated.v0"
+  managed_by = {
+    key = "value"
+  }
   type    = "api"
   version = "3.10"
 }
@@ -77,6 +80,11 @@ This feature is currently in beta and is subject to change.
 Kind of the Cloud Gateway deployment. If serverless.v1 is specified, the following fields
 should be omitted (will be ignored if provided): autoscale, cloud_gateway_network_id, version.
 possible known values include one of ["dedicated.v0", "serverless.v1"]; Default: "dedicated.v0"
+- `managed_by` (Map of String) Stores information about what manages this entity, such as the tool or system responsible for its lifecycle (for example, `terraform`).
+
+Keys must be 1–63 characters long, start and end with an alphanumeric character, and may contain dashes (`-`), underscores (`_`), and dots (`.`).
+Values must be 1–127 characters long and must not be empty.
+Keys and values must not contain spaces or control characters.
 - `type` (String) **Pre-release Feature**
 This feature is currently in beta and is subject to change.
 

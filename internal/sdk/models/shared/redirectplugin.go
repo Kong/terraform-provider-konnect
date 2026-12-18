@@ -220,6 +220,16 @@ func (e RedirectPluginProtocols) ToPointer() *RedirectPluginProtocols {
 	return &e
 }
 
+// RedirectPluginProtocolsValues returns every known RedirectPluginProtocols value in schema order.
+func RedirectPluginProtocolsValues() []RedirectPluginProtocols {
+	return []RedirectPluginProtocols{
+		RedirectPluginProtocolsGrpc,
+		RedirectPluginProtocolsGrpcs,
+		RedirectPluginProtocolsHTTP,
+		RedirectPluginProtocolsHTTPS,
+	}
+}
+
 // IsExact returns true if the value matches a known enum value, false otherwise.
 func (e *RedirectPluginProtocols) IsExact() bool {
 	if e != nil {

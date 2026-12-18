@@ -47,8 +47,8 @@ resource "konnect_ai_gateway_model" "my_aigatewaymodel" {
         provider = konnect_ai_gateway_model_provider.my_aigatewaymodelprovider.anthropic.name
         config = {
           anthropic = {
-            max_tokens    = 1024
-            temperature   = 0.7
+            max_tokens  = 1024
+            temperature = 0.7
           }
         }
       }

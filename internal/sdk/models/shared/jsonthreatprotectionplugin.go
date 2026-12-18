@@ -132,6 +132,14 @@ func (e JSONThreatProtectionPluginEnforcementMode) ToPointer() *JSONThreatProtec
 	return &e
 }
 
+// JSONThreatProtectionPluginEnforcementModeValues returns every known JSONThreatProtectionPluginEnforcementMode value in schema order.
+func JSONThreatProtectionPluginEnforcementModeValues() []JSONThreatProtectionPluginEnforcementMode {
+	return []JSONThreatProtectionPluginEnforcementMode{
+		JSONThreatProtectionPluginEnforcementModeBlock,
+		JSONThreatProtectionPluginEnforcementModeLogOnly,
+	}
+}
+
 // IsExact returns true if the value matches a known enum value, false otherwise.
 func (e *JSONThreatProtectionPluginEnforcementMode) IsExact() bool {
 	if e != nil {
@@ -267,6 +275,16 @@ const (
 
 func (e JSONThreatProtectionPluginProtocols) ToPointer() *JSONThreatProtectionPluginProtocols {
 	return &e
+}
+
+// JSONThreatProtectionPluginProtocolsValues returns every known JSONThreatProtectionPluginProtocols value in schema order.
+func JSONThreatProtectionPluginProtocolsValues() []JSONThreatProtectionPluginProtocols {
+	return []JSONThreatProtectionPluginProtocols{
+		JSONThreatProtectionPluginProtocolsGrpc,
+		JSONThreatProtectionPluginProtocolsGrpcs,
+		JSONThreatProtectionPluginProtocolsHTTP,
+		JSONThreatProtectionPluginProtocolsHTTPS,
+	}
 }
 
 // IsExact returns true if the value matches a known enum value, false otherwise.

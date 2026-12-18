@@ -23,7 +23,7 @@ func (r *APIProductDocumentResourceModel) RefreshFromSharedAPIProductDocument(ct
 		r.CreatedAt = types.StringValue(typeconvert.TimeToString(resp.CreatedAt))
 		r.ID = types.StringValue(resp.ID)
 		if r.Metadata == nil {
-			r.Metadata = &tfTypes.CreateAPIProductDocumentDTOMetadata{}
+			r.Metadata = &tfTypes.AIGatewaySessionAffinityStorageLocal{}
 		}
 		r.ParentDocumentID = types.StringPointerValue(resp.ParentDocumentID)
 		r.Slug = types.StringValue(resp.Slug)

@@ -341,6 +341,16 @@ func (e OasValidationPluginProtocols) ToPointer() *OasValidationPluginProtocols 
 	return &e
 }
 
+// OasValidationPluginProtocolsValues returns every known OasValidationPluginProtocols value in schema order.
+func OasValidationPluginProtocolsValues() []OasValidationPluginProtocols {
+	return []OasValidationPluginProtocols{
+		OasValidationPluginProtocolsGrpc,
+		OasValidationPluginProtocolsGrpcs,
+		OasValidationPluginProtocolsHTTP,
+		OasValidationPluginProtocolsHTTPS,
+	}
+}
+
 // IsExact returns true if the value matches a known enum value, false otherwise.
 func (e *OasValidationPluginProtocols) IsExact() bool {
 	if e != nil {

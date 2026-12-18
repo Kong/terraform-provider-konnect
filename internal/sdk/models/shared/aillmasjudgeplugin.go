@@ -132,6 +132,14 @@ func (e AiLlmAsJudgePluginParamLocation) ToPointer() *AiLlmAsJudgePluginParamLoc
 	return &e
 }
 
+// AiLlmAsJudgePluginParamLocationValues returns every known AiLlmAsJudgePluginParamLocation value in schema order.
+func AiLlmAsJudgePluginParamLocationValues() []AiLlmAsJudgePluginParamLocation {
+	return []AiLlmAsJudgePluginParamLocation{
+		AiLlmAsJudgePluginParamLocationBody,
+		AiLlmAsJudgePluginParamLocationQuery,
+	}
+}
+
 // IsExact returns true if the value matches a known enum value, false otherwise.
 func (e *AiLlmAsJudgePluginParamLocation) IsExact() bool {
 	if e != nil {
@@ -473,6 +481,17 @@ func (e AiLlmAsJudgePluginEmbeddingInputType) ToPointer() *AiLlmAsJudgePluginEmb
 	return &e
 }
 
+// AiLlmAsJudgePluginEmbeddingInputTypeValues returns every known AiLlmAsJudgePluginEmbeddingInputType value in schema order.
+func AiLlmAsJudgePluginEmbeddingInputTypeValues() []AiLlmAsJudgePluginEmbeddingInputType {
+	return []AiLlmAsJudgePluginEmbeddingInputType{
+		AiLlmAsJudgePluginEmbeddingInputTypeClassification,
+		AiLlmAsJudgePluginEmbeddingInputTypeClustering,
+		AiLlmAsJudgePluginEmbeddingInputTypeImage,
+		AiLlmAsJudgePluginEmbeddingInputTypeSearchDocument,
+		AiLlmAsJudgePluginEmbeddingInputTypeSearchQuery,
+	}
+}
+
 // IsExact returns true if the value matches a known enum value, false otherwise.
 func (e *AiLlmAsJudgePluginEmbeddingInputType) IsExact() bool {
 	if e != nil {
@@ -697,6 +716,15 @@ func (e AiLlmAsJudgePluginLlama2Format) ToPointer() *AiLlmAsJudgePluginLlama2For
 	return &e
 }
 
+// AiLlmAsJudgePluginLlama2FormatValues returns every known AiLlmAsJudgePluginLlama2Format value in schema order.
+func AiLlmAsJudgePluginLlama2FormatValues() []AiLlmAsJudgePluginLlama2Format {
+	return []AiLlmAsJudgePluginLlama2Format{
+		AiLlmAsJudgePluginLlama2FormatOllama,
+		AiLlmAsJudgePluginLlama2FormatOpenai,
+		AiLlmAsJudgePluginLlama2FormatRaw,
+	}
+}
+
 // IsExact returns true if the value matches a known enum value, false otherwise.
 func (e *AiLlmAsJudgePluginLlama2Format) IsExact() bool {
 	if e != nil {
@@ -718,6 +746,14 @@ const (
 
 func (e AiLlmAsJudgePluginMistralFormat) ToPointer() *AiLlmAsJudgePluginMistralFormat {
 	return &e
+}
+
+// AiLlmAsJudgePluginMistralFormatValues returns every known AiLlmAsJudgePluginMistralFormat value in schema order.
+func AiLlmAsJudgePluginMistralFormatValues() []AiLlmAsJudgePluginMistralFormat {
+	return []AiLlmAsJudgePluginMistralFormat{
+		AiLlmAsJudgePluginMistralFormatOllama,
+		AiLlmAsJudgePluginMistralFormatOpenai,
+	}
 }
 
 // IsExact returns true if the value matches a known enum value, false otherwise.
@@ -1031,6 +1067,28 @@ func (e AiLlmAsJudgePluginProvider) ToPointer() *AiLlmAsJudgePluginProvider {
 	return &e
 }
 
+// AiLlmAsJudgePluginProviderValues returns every known AiLlmAsJudgePluginProvider value in schema order.
+func AiLlmAsJudgePluginProviderValues() []AiLlmAsJudgePluginProvider {
+	return []AiLlmAsJudgePluginProvider{
+		AiLlmAsJudgePluginProviderAnthropic,
+		AiLlmAsJudgePluginProviderAzure,
+		AiLlmAsJudgePluginProviderBedrock,
+		AiLlmAsJudgePluginProviderCerebras,
+		AiLlmAsJudgePluginProviderCohere,
+		AiLlmAsJudgePluginProviderDashscope,
+		AiLlmAsJudgePluginProviderDatabricks,
+		AiLlmAsJudgePluginProviderDeepseek,
+		AiLlmAsJudgePluginProviderGemini,
+		AiLlmAsJudgePluginProviderHuggingface,
+		AiLlmAsJudgePluginProviderLlama2,
+		AiLlmAsJudgePluginProviderMistral,
+		AiLlmAsJudgePluginProviderOllama,
+		AiLlmAsJudgePluginProviderOpenai,
+		AiLlmAsJudgePluginProviderVllm,
+		AiLlmAsJudgePluginProviderXai,
+	}
+}
+
 // IsExact returns true if the value matches a known enum value, false otherwise.
 func (e *AiLlmAsJudgePluginProvider) IsExact() bool {
 	if e != nil {
@@ -1115,6 +1173,27 @@ const (
 
 func (e AiLlmAsJudgePluginRouteType) ToPointer() *AiLlmAsJudgePluginRouteType {
 	return &e
+}
+
+// AiLlmAsJudgePluginRouteTypeValues returns every known AiLlmAsJudgePluginRouteType value in schema order.
+func AiLlmAsJudgePluginRouteTypeValues() []AiLlmAsJudgePluginRouteType {
+	return []AiLlmAsJudgePluginRouteType{
+		AiLlmAsJudgePluginRouteTypeAudioV1AudioSpeech,
+		AiLlmAsJudgePluginRouteTypeAudioV1AudioTranscriptions,
+		AiLlmAsJudgePluginRouteTypeAudioV1AudioTranslations,
+		AiLlmAsJudgePluginRouteTypeImageV1ImagesEdits,
+		AiLlmAsJudgePluginRouteTypeImageV1ImagesGenerations,
+		AiLlmAsJudgePluginRouteTypeLlmV1Assistants,
+		AiLlmAsJudgePluginRouteTypeLlmV1Batches,
+		AiLlmAsJudgePluginRouteTypeLlmV1Chat,
+		AiLlmAsJudgePluginRouteTypeLlmV1Completions,
+		AiLlmAsJudgePluginRouteTypeLlmV1Embeddings,
+		AiLlmAsJudgePluginRouteTypeLlmV1Files,
+		AiLlmAsJudgePluginRouteTypeLlmV1Responses,
+		AiLlmAsJudgePluginRouteTypePreserve,
+		AiLlmAsJudgePluginRouteTypeRealtimeV1Realtime,
+		AiLlmAsJudgePluginRouteTypeVideoV1VideosGenerations,
+	}
 }
 
 // IsExact returns true if the value matches a known enum value, false otherwise.
@@ -1389,6 +1468,16 @@ const (
 
 func (e AiLlmAsJudgePluginProtocols) ToPointer() *AiLlmAsJudgePluginProtocols {
 	return &e
+}
+
+// AiLlmAsJudgePluginProtocolsValues returns every known AiLlmAsJudgePluginProtocols value in schema order.
+func AiLlmAsJudgePluginProtocolsValues() []AiLlmAsJudgePluginProtocols {
+	return []AiLlmAsJudgePluginProtocols{
+		AiLlmAsJudgePluginProtocolsGrpc,
+		AiLlmAsJudgePluginProtocolsGrpcs,
+		AiLlmAsJudgePluginProtocolsHTTP,
+		AiLlmAsJudgePluginProtocolsHTTPS,
+	}
 }
 
 // IsExact returns true if the value matches a known enum value, false otherwise.

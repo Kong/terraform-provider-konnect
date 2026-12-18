@@ -93,6 +93,10 @@ func (e *EventGatewayParsedRecordTranscodeProducePolicyCreate) GetConfigAvro() *
 	return e.GetConfig().EventGatewayParsedRecordTranscodeProduceConfigAvro
 }
 
+func (e *EventGatewayParsedRecordTranscodeProducePolicyCreate) GetConfigProtobuf() *EventGatewayParsedRecordTranscodeProduceConfigProtobuf {
+	return e.GetConfig().EventGatewayParsedRecordTranscodeProduceConfigProtobuf
+}
+
 func (e *EventGatewayParsedRecordTranscodeProducePolicyCreate) GetCondition() *string {
 	if e == nil {
 		return nil

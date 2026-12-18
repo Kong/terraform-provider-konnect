@@ -7,7 +7,8 @@ import (
 )
 
 type QueryParamFilter struct {
-	Description    *WorkspaceFilterParametersName `queryParam:"name=description" tfsdk:"description"`
-	KonnectManaged types.Bool                     `queryParam:"name=konnect_managed" tfsdk:"konnect_managed"`
-	Name           *WorkspaceFilterParametersName `queryParam:"name=name" tfsdk:"name"`
+	Description    *WorkspaceFilterParametersName               `queryParam:"name=description" tfsdk:"description"`
+	KonnectManaged types.Bool                                   `queryParam:"name=konnect_managed" tfsdk:"konnect_managed"`
+	ManagedBy      map[string]LegacyStringFieldFilterWithExists `queryParam:"name=managed_by" tfsdk:"managed_by"`
+	Name           *WorkspaceFilterParametersName               `queryParam:"name=name" tfsdk:"name"`
 }

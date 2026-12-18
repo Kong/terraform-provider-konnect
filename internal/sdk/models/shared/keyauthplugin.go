@@ -131,6 +131,14 @@ func (e KeyAuthPluginScope) ToPointer() *KeyAuthPluginScope {
 	return &e
 }
 
+// KeyAuthPluginScopeValues returns every known KeyAuthPluginScope value in schema order.
+func KeyAuthPluginScopeValues() []KeyAuthPluginScope {
+	return []KeyAuthPluginScope{
+		KeyAuthPluginScopeCp,
+		KeyAuthPluginScopeRealm,
+	}
+}
+
 // IsExact returns true if the value matches a known enum value, false otherwise.
 func (e *KeyAuthPluginScope) IsExact() bool {
 	if e != nil {
@@ -338,6 +346,18 @@ const (
 
 func (e KeyAuthPluginProtocols) ToPointer() *KeyAuthPluginProtocols {
 	return &e
+}
+
+// KeyAuthPluginProtocolsValues returns every known KeyAuthPluginProtocols value in schema order.
+func KeyAuthPluginProtocolsValues() []KeyAuthPluginProtocols {
+	return []KeyAuthPluginProtocols{
+		KeyAuthPluginProtocolsGrpc,
+		KeyAuthPluginProtocolsGrpcs,
+		KeyAuthPluginProtocolsHTTP,
+		KeyAuthPluginProtocolsHTTPS,
+		KeyAuthPluginProtocolsWs,
+		KeyAuthPluginProtocolsWss,
+	}
 }
 
 // IsExact returns true if the value matches a known enum value, false otherwise.

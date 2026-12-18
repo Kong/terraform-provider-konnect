@@ -19,11 +19,122 @@ func (e AIGatewayAgentType) ToPointer() *AIGatewayAgentType {
 	return &e
 }
 
+// AIGatewayAgentTypeValues returns every known AIGatewayAgentType value in schema order.
+func AIGatewayAgentTypeValues() []AIGatewayAgentType {
+	return []AIGatewayAgentType{
+		AIGatewayAgentTypeA2a,
+		AIGatewayAgentTypeHTTP,
+	}
+}
+
 // IsExact returns true if the value matches a known enum value, false otherwise.
 func (e *AIGatewayAgentType) IsExact() bool {
 	if e != nil {
 		switch *e {
 		case "a2a", "http":
+			return true
+		}
+	}
+	return false
+}
+
+type AIGatewayAgentAlgorithm string
+
+const (
+	AIGatewayAgentAlgorithmConsistentHashing AIGatewayAgentAlgorithm = "consistent-hashing"
+	AIGatewayAgentAlgorithmLeastConnections  AIGatewayAgentAlgorithm = "least-connections"
+	AIGatewayAgentAlgorithmLowestLatency     AIGatewayAgentAlgorithm = "lowest-latency"
+	AIGatewayAgentAlgorithmRoundRobin        AIGatewayAgentAlgorithm = "round-robin"
+)
+
+func (e AIGatewayAgentAlgorithm) ToPointer() *AIGatewayAgentAlgorithm {
+	return &e
+}
+
+// AIGatewayAgentAlgorithmValues returns every known AIGatewayAgentAlgorithm value in schema order.
+func AIGatewayAgentAlgorithmValues() []AIGatewayAgentAlgorithm {
+	return []AIGatewayAgentAlgorithm{
+		AIGatewayAgentAlgorithmConsistentHashing,
+		AIGatewayAgentAlgorithmLeastConnections,
+		AIGatewayAgentAlgorithmLowestLatency,
+		AIGatewayAgentAlgorithmRoundRobin,
+	}
+}
+
+// IsExact returns true if the value matches a known enum value, false otherwise.
+func (e *AIGatewayAgentAlgorithm) IsExact() bool {
+	if e != nil {
+		switch *e {
+		case "consistent-hashing", "least-connections", "lowest-latency", "round-robin":
+			return true
+		}
+	}
+	return false
+}
+
+// AIGatewayAgentBalancer - Load balancing configuration for `targets`. Only valid with `targets`.
+//
+// **Requires a minimum runtime version of `2.4`**.
+type AIGatewayAgentBalancer struct {
+	Algorithm AIGatewayAgentAlgorithm `json:"algorithm"`
+	// The request header whose value selects the target. Requests without the header all hash to the same target.
+	//
+	// Required if `algorithm` is `consistent-hashing`.
+	HashOnHeader *string `json:"hash_on_header,omitempty"`
+}
+
+func (a AIGatewayAgentBalancer) MarshalJSON() ([]byte, error) {
+	return utils.MarshalJSON(a, "", false)
+}
+
+func (a *AIGatewayAgentBalancer) UnmarshalJSON(data []byte) error {
+	if err := utils.UnmarshalJSON(data, &a, "", false, []string{"algorithm"}); err != nil {
+		return err
+	}
+	return nil
+}
+
+func (a *AIGatewayAgentBalancer) GetAlgorithm() AIGatewayAgentAlgorithm {
+	if a == nil {
+		return AIGatewayAgentAlgorithm("")
+	}
+	return a.Algorithm
+}
+
+func (a *AIGatewayAgentBalancer) GetHashOnHeader() *string {
+	if a == nil {
+		return nil
+	}
+	return a.HashOnHeader
+}
+
+// AIGatewayAgentProtocol - The protocol used to reach the `targets`. Only valid with `targets`. If unset, the gateway uses `https`.
+//
+// **Requires a minimum runtime version of `2.4`**.
+type AIGatewayAgentProtocol string
+
+const (
+	AIGatewayAgentProtocolHTTP  AIGatewayAgentProtocol = "http"
+	AIGatewayAgentProtocolHTTPS AIGatewayAgentProtocol = "https"
+)
+
+func (e AIGatewayAgentProtocol) ToPointer() *AIGatewayAgentProtocol {
+	return &e
+}
+
+// AIGatewayAgentProtocolValues returns every known AIGatewayAgentProtocol value in schema order.
+func AIGatewayAgentProtocolValues() []AIGatewayAgentProtocol {
+	return []AIGatewayAgentProtocol{
+		AIGatewayAgentProtocolHTTP,
+		AIGatewayAgentProtocolHTTPS,
+	}
+}
+
+// IsExact returns true if the value matches a known enum value, false otherwise.
+func (e *AIGatewayAgentProtocol) IsExact() bool {
+	if e != nil {
+		switch *e {
+		case "http", "https":
 			return true
 		}
 	}
@@ -67,9 +178,26 @@ type AIGatewayAgentConfig struct {
 	// Helper field to set protocol, host, port and path of the upstream A2A Agent using a URL.
 	// This is the same as a Kong Gateway Service URL: ${scheme}://${host}:${port}/${path}
 	//
-	URL *string `default:"null" json:"url"`
+	URL *string `json:"url,omitempty"`
+	// List of targets the upstream load balances requests across.
+	// Replaces `url`: set exactly one of `url` or `targets`.
+	//
+	// **Requires a minimum runtime version of `2.4`**.
+	Targets []AIGatewayUpstreamTarget `json:"targets,omitempty"`
+	// Load balancing configuration for `targets`. Only valid with `targets`.
+	//
+	// **Requires a minimum runtime version of `2.4`**.
+	Balancer *AIGatewayAgentBalancer `json:"balancer,omitempty"`
+	// The protocol used to reach the `targets`. Only valid with `targets`. If unset, the gateway uses `https`.
+	//
+	// **Requires a minimum runtime version of `2.4`**.
+	Protocol *AIGatewayAgentProtocol `json:"protocol,omitempty"`
+	// The path prefix of requests sent to the `targets`. Only valid with `targets`.
+	//
+	// **Requires a minimum runtime version of `2.4`**.
+	Path *string `json:"path,omitempty"`
 	// Configuration applied when proxying to the upstream service, including authentication.
-	Upstream *AIGatewayUpstreamConfigOutput `json:"upstream,omitempty"`
+	Upstream *AIGatewayMCPServerUpstreamConfigOutput `json:"upstream,omitempty"`
 	// Configuration for an AI Gateway route.
 	Route *AIGatewayRouteConfig `json:"route,omitempty"`
 	// HTTP/HTTPS proxy configuration for outbound requests to the upstream AI provider.
@@ -120,7 +248,35 @@ func (a *AIGatewayAgentConfig) GetURL() *string {
 	return a.URL
 }
 
-func (a *AIGatewayAgentConfig) GetUpstream() *AIGatewayUpstreamConfigOutput {
+func (a *AIGatewayAgentConfig) GetTargets() []AIGatewayUpstreamTarget {
+	if a == nil {
+		return nil
+	}
+	return a.Targets
+}
+
+func (a *AIGatewayAgentConfig) GetBalancer() *AIGatewayAgentBalancer {
+	if a == nil {
+		return nil
+	}
+	return a.Balancer
+}
+
+func (a *AIGatewayAgentConfig) GetProtocol() *AIGatewayAgentProtocol {
+	if a == nil {
+		return nil
+	}
+	return a.Protocol
+}
+
+func (a *AIGatewayAgentConfig) GetPath() *string {
+	if a == nil {
+		return nil
+	}
+	return a.Path
+}
+
+func (a *AIGatewayAgentConfig) GetUpstream() *AIGatewayMCPServerUpstreamConfigOutput {
 	if a == nil {
 		return nil
 	}

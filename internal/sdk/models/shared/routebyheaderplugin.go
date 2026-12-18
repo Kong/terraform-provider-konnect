@@ -209,6 +209,16 @@ func (e RouteByHeaderPluginProtocols) ToPointer() *RouteByHeaderPluginProtocols 
 	return &e
 }
 
+// RouteByHeaderPluginProtocolsValues returns every known RouteByHeaderPluginProtocols value in schema order.
+func RouteByHeaderPluginProtocolsValues() []RouteByHeaderPluginProtocols {
+	return []RouteByHeaderPluginProtocols{
+		RouteByHeaderPluginProtocolsGrpc,
+		RouteByHeaderPluginProtocolsGrpcs,
+		RouteByHeaderPluginProtocolsHTTP,
+		RouteByHeaderPluginProtocolsHTTPS,
+	}
+}
+
 // IsExact returns true if the value matches a known enum value, false otherwise.
 func (e *RouteByHeaderPluginProtocols) IsExact() bool {
 	if e != nil {

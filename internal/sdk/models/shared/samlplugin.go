@@ -134,6 +134,16 @@ func (e NameidFormat) ToPointer() *NameidFormat {
 	return &e
 }
 
+// NameidFormatValues returns every known NameidFormat value in schema order.
+func NameidFormatValues() []NameidFormat {
+	return []NameidFormat{
+		NameidFormatEmailAddress,
+		NameidFormatPersistent,
+		NameidFormatTransient,
+		NameidFormatUnspecified,
+	}
+}
+
 // IsExact returns true if the value matches a known enum value, false otherwise.
 func (e *NameidFormat) IsExact() bool {
 	if e != nil {
@@ -157,6 +167,16 @@ const (
 
 func (e SamlPluginAuthProvider) ToPointer() *SamlPluginAuthProvider {
 	return &e
+}
+
+// SamlPluginAuthProviderValues returns every known SamlPluginAuthProvider value in schema order.
+func SamlPluginAuthProviderValues() []SamlPluginAuthProvider {
+	return []SamlPluginAuthProvider{
+		SamlPluginAuthProviderAws,
+		SamlPluginAuthProviderAzure,
+		SamlPluginAuthProviderGcp,
+		SamlPluginAuthProviderOauth,
+	}
 }
 
 // IsExact returns true if the value matches a known enum value, false otherwise.
@@ -183,6 +203,15 @@ func (e SamlPluginAuthMethod) ToPointer() *SamlPluginAuthMethod {
 	return &e
 }
 
+// SamlPluginAuthMethodValues returns every known SamlPluginAuthMethod value in schema order.
+func SamlPluginAuthMethodValues() []SamlPluginAuthMethod {
+	return []SamlPluginAuthMethod{
+		SamlPluginAuthMethodClientSecretBasic,
+		SamlPluginAuthMethodClientSecretJwt,
+		SamlPluginAuthMethodClientSecretPost,
+	}
+}
+
 // IsExact returns true if the value matches a known enum value, false otherwise.
 func (e *SamlPluginAuthMethod) IsExact() bool {
 	if e != nil {
@@ -206,6 +235,14 @@ func (e SamlPluginClientSecretJwtAlg) ToPointer() *SamlPluginClientSecretJwtAlg 
 	return &e
 }
 
+// SamlPluginClientSecretJwtAlgValues returns every known SamlPluginClientSecretJwtAlg value in schema order.
+func SamlPluginClientSecretJwtAlgValues() []SamlPluginClientSecretJwtAlg {
+	return []SamlPluginClientSecretJwtAlg{
+		SamlPluginClientSecretJwtAlgHs256,
+		SamlPluginClientSecretJwtAlgHs512,
+	}
+}
+
 // IsExact returns true if the value matches a known enum value, false otherwise.
 func (e *SamlPluginClientSecretJwtAlg) IsExact() bool {
 	if e != nil {
@@ -227,6 +264,14 @@ const (
 
 func (e SamlPluginGrantType) ToPointer() *SamlPluginGrantType {
 	return &e
+}
+
+// SamlPluginGrantTypeValues returns every known SamlPluginGrantType value in schema order.
+func SamlPluginGrantTypeValues() []SamlPluginGrantType {
+	return []SamlPluginGrantType{
+		SamlPluginGrantTypeClientCredentials,
+		SamlPluginGrantTypePassword,
+	}
 }
 
 // IsExact returns true if the value matches a known enum value, false otherwise.
@@ -599,6 +644,15 @@ func (e SamlPluginSentinelRole) ToPointer() *SamlPluginSentinelRole {
 	return &e
 }
 
+// SamlPluginSentinelRoleValues returns every known SamlPluginSentinelRole value in schema order.
+func SamlPluginSentinelRoleValues() []SamlPluginSentinelRole {
+	return []SamlPluginSentinelRole{
+		SamlPluginSentinelRoleAny,
+		SamlPluginSentinelRoleMaster,
+		SamlPluginSentinelRoleSlave,
+	}
+}
+
 // IsExact returns true if the value matches a known enum value, false otherwise.
 func (e *SamlPluginSentinelRole) IsExact() bool {
 	if e != nil {
@@ -865,6 +919,14 @@ func (e RequestDigestAlgorithm) ToPointer() *RequestDigestAlgorithm {
 	return &e
 }
 
+// RequestDigestAlgorithmValues returns every known RequestDigestAlgorithm value in schema order.
+func RequestDigestAlgorithmValues() []RequestDigestAlgorithm {
+	return []RequestDigestAlgorithm{
+		RequestDigestAlgorithmSha1,
+		RequestDigestAlgorithmSha256,
+	}
+}
+
 // IsExact returns true if the value matches a known enum value, false otherwise.
 func (e *RequestDigestAlgorithm) IsExact() bool {
 	if e != nil {
@@ -889,6 +951,15 @@ func (e RequestSignatureAlgorithm) ToPointer() *RequestSignatureAlgorithm {
 	return &e
 }
 
+// RequestSignatureAlgorithmValues returns every known RequestSignatureAlgorithm value in schema order.
+func RequestSignatureAlgorithmValues() []RequestSignatureAlgorithm {
+	return []RequestSignatureAlgorithm{
+		RequestSignatureAlgorithmSha256,
+		RequestSignatureAlgorithmSha384,
+		RequestSignatureAlgorithmSha512,
+	}
+}
+
 // IsExact returns true if the value matches a known enum value, false otherwise.
 func (e *RequestSignatureAlgorithm) IsExact() bool {
 	if e != nil {
@@ -910,6 +981,14 @@ const (
 
 func (e ResponseDigestAlgorithm) ToPointer() *ResponseDigestAlgorithm {
 	return &e
+}
+
+// ResponseDigestAlgorithmValues returns every known ResponseDigestAlgorithm value in schema order.
+func ResponseDigestAlgorithmValues() []ResponseDigestAlgorithm {
+	return []ResponseDigestAlgorithm{
+		ResponseDigestAlgorithmSha1,
+		ResponseDigestAlgorithmSha256,
+	}
 }
 
 // IsExact returns true if the value matches a known enum value, false otherwise.
@@ -936,6 +1015,15 @@ func (e ResponseSignatureAlgorithm) ToPointer() *ResponseSignatureAlgorithm {
 	return &e
 }
 
+// ResponseSignatureAlgorithmValues returns every known ResponseSignatureAlgorithm value in schema order.
+func ResponseSignatureAlgorithmValues() []ResponseSignatureAlgorithm {
+	return []ResponseSignatureAlgorithm{
+		ResponseSignatureAlgorithmSha256,
+		ResponseSignatureAlgorithmSha384,
+		ResponseSignatureAlgorithmSha512,
+	}
+}
+
 // IsExact returns true if the value matches a known enum value, false otherwise.
 func (e *ResponseSignatureAlgorithm) IsExact() bool {
 	if e != nil {
@@ -959,6 +1047,16 @@ const (
 
 func (e SamlPluginSessionCookieSameSite) ToPointer() *SamlPluginSessionCookieSameSite {
 	return &e
+}
+
+// SamlPluginSessionCookieSameSiteValues returns every known SamlPluginSessionCookieSameSite value in schema order.
+func SamlPluginSessionCookieSameSiteValues() []SamlPluginSessionCookieSameSite {
+	return []SamlPluginSessionCookieSameSite{
+		SamlPluginSessionCookieSameSiteDefault,
+		SamlPluginSessionCookieSameSiteLax,
+		SamlPluginSessionCookieSameSiteNone,
+		SamlPluginSessionCookieSameSiteStrict,
+	}
 }
 
 // IsExact returns true if the value matches a known enum value, false otherwise.
@@ -988,6 +1086,19 @@ func (e SamlPluginSessionRequestHeaders) ToPointer() *SamlPluginSessionRequestHe
 	return &e
 }
 
+// SamlPluginSessionRequestHeadersValues returns every known SamlPluginSessionRequestHeaders value in schema order.
+func SamlPluginSessionRequestHeadersValues() []SamlPluginSessionRequestHeaders {
+	return []SamlPluginSessionRequestHeaders{
+		SamlPluginSessionRequestHeadersAbsoluteTimeout,
+		SamlPluginSessionRequestHeadersAudience,
+		SamlPluginSessionRequestHeadersID,
+		SamlPluginSessionRequestHeadersIdlingTimeout,
+		SamlPluginSessionRequestHeadersRollingTimeout,
+		SamlPluginSessionRequestHeadersSubject,
+		SamlPluginSessionRequestHeadersTimeout,
+	}
+}
+
 // IsExact returns true if the value matches a known enum value, false otherwise.
 func (e *SamlPluginSessionRequestHeaders) IsExact() bool {
 	if e != nil {
@@ -1015,6 +1126,19 @@ func (e SamlPluginSessionResponseHeaders) ToPointer() *SamlPluginSessionResponse
 	return &e
 }
 
+// SamlPluginSessionResponseHeadersValues returns every known SamlPluginSessionResponseHeaders value in schema order.
+func SamlPluginSessionResponseHeadersValues() []SamlPluginSessionResponseHeaders {
+	return []SamlPluginSessionResponseHeaders{
+		SamlPluginSessionResponseHeadersAbsoluteTimeout,
+		SamlPluginSessionResponseHeadersAudience,
+		SamlPluginSessionResponseHeadersID,
+		SamlPluginSessionResponseHeadersIdlingTimeout,
+		SamlPluginSessionResponseHeadersRollingTimeout,
+		SamlPluginSessionResponseHeadersSubject,
+		SamlPluginSessionResponseHeadersTimeout,
+	}
+}
+
 // IsExact returns true if the value matches a known enum value, false otherwise.
 func (e *SamlPluginSessionResponseHeaders) IsExact() bool {
 	if e != nil {
@@ -1038,6 +1162,16 @@ const (
 
 func (e SamlPluginSessionStorage) ToPointer() *SamlPluginSessionStorage {
 	return &e
+}
+
+// SamlPluginSessionStorageValues returns every known SamlPluginSessionStorage value in schema order.
+func SamlPluginSessionStorageValues() []SamlPluginSessionStorage {
+	return []SamlPluginSessionStorage{
+		SamlPluginSessionStorageCookie,
+		SamlPluginSessionStorageMemcache,
+		SamlPluginSessionStorageMemcached,
+		SamlPluginSessionStorageRedis,
+	}
 }
 
 // IsExact returns true if the value matches a known enum value, false otherwise.
@@ -1442,6 +1576,16 @@ const (
 
 func (e SamlPluginProtocols) ToPointer() *SamlPluginProtocols {
 	return &e
+}
+
+// SamlPluginProtocolsValues returns every known SamlPluginProtocols value in schema order.
+func SamlPluginProtocolsValues() []SamlPluginProtocols {
+	return []SamlPluginProtocols{
+		SamlPluginProtocolsGrpc,
+		SamlPluginProtocolsGrpcs,
+		SamlPluginProtocolsHTTP,
+		SamlPluginProtocolsHTTPS,
+	}
 }
 
 // IsExact returns true if the value matches a known enum value, false otherwise.

@@ -21,8 +21,11 @@ resource "konnect_cloud_gateway_network" "my_cloudgatewaynetwork" {
   ]
   cidr_block                        = "10.0.0.0/16"
   cloud_gateway_provider_account_id = "929b2449-c69f-44c4-b6ad-9ecec6f811ae"
-  name                              = "us-east-2-network"
-  region                            = "us-east-2"
+  managed_by = {
+    key = "value"
+  }
+  name   = "us-east-2-network"
+  region = "us-east-2"
 }
 ```
 
@@ -36,6 +39,14 @@ resource "konnect_cloud_gateway_network" "my_cloudgatewaynetwork" {
 - `cloud_gateway_provider_account_id` (String) Requires replacement if changed.
 - `name` (String) Human-readable name of the network.
 - `region` (String) Region ID for cloud provider region. Requires replacement if changed.
+
+### Optional
+
+- `managed_by` (Map of String) Stores information about what manages this entity, such as the tool or system responsible for its lifecycle (for example, `terraform`).
+
+Keys must be 1–63 characters long, start and end with an alphanumeric character, and may contain dashes (`-`), underscores (`_`), and dots (`.`).
+Values must be 1–127 characters long and must not be empty.
+Keys and values must not contain spaces or control characters.
 
 ### Read-Only
 

@@ -30,6 +30,30 @@ func (e V2AppearanceFontName) ToPointer() *V2AppearanceFontName {
 	return &e
 }
 
+// V2AppearanceFontNameValues returns every known V2AppearanceFontName value in schema order.
+func V2AppearanceFontNameValues() []V2AppearanceFontName {
+	return []V2AppearanceFontName{
+		V2AppearanceFontNameRoboto,
+		V2AppearanceFontNameInter,
+		V2AppearanceFontNameOpenSans,
+		V2AppearanceFontNameLato,
+		V2AppearanceFontNameSlabo27px,
+		V2AppearanceFontNameSlabo13px,
+		V2AppearanceFontNameOswald,
+		V2AppearanceFontNameSourceSansPro,
+		V2AppearanceFontNameMontserrat,
+		V2AppearanceFontNameRaleway,
+		V2AppearanceFontNamePtSans,
+		V2AppearanceFontNameLora,
+		V2AppearanceFontNameRobotoMono,
+		V2AppearanceFontNameInconsolata,
+		V2AppearanceFontNameSourceCodePro,
+		V2AppearanceFontNamePtMono,
+		V2AppearanceFontNameUbuntuMono,
+		V2AppearanceFontNameIbmPlexMono,
+	}
+}
+
 // IsExact returns true if the value matches a known enum value, false otherwise.
 func (e *V2AppearanceFontName) IsExact() bool {
 	if e != nil {

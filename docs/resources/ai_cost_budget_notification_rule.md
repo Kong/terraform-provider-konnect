@@ -27,6 +27,12 @@ resource "konnect_ai_cost_budget_notification_rule" "my_aicostbudgetnotification
     body    = "...my_body..."
     subject = "...my_subject..."
   }
+  recipients = {
+    subject = false
+    team_manager = {
+      levels = 7
+    }
+  }
   thresholds = [
     {
       percent = 704
@@ -41,9 +47,6 @@ resource "konnect_ai_cost_budget_notification_rule" "my_aicostbudgetnotification
 ### Required
 
 - `budget_id` (String) The `id` of the budget. Requires replacement if changed.
-- `thresholds` (Attributes Set) The shares of the limit at which the rule fires. Each threshold fires at most once per budget window, derived budget, and limit, and changing the limit lets the thresholds fire again.
-
-1 to 10 thresholds, each with a different `percent`. (see [below for nested schema](#nestedatt--thresholds))
 
 ### Optional
 
@@ -57,12 +60,13 @@ At most 10 channels, each listed once. Reads return them ordered by channel name
 
 - `{{budget.name}}`: the budget's name.
 - `{{budget.url}}`: a link to the budget in Konnect.
+- `{{usage.url}}`: a link to My Usage in Konnect, which shows each reader their own usage.
 - `{{threshold}}`: the threshold that was crossed, such as `80%`.
 - `{{limit}}`: the limit that spend is measured against. With `each`, the limit of one derived budget.
 - `{{spend}}`: the spend so far in the budget window.
 - `{{percent}}`: the spend as a share of the limit, such as `82.51%`.
 - `{{remaining}}`: what is left of the limit, never below `$0.00`.
-- `{{projected}}`: where spend ends the budget window at the current pace, as an amount and a share of the limit.
+- `{{projected}}`: the spend projected for the end of the budget window at the current pace, as an amount and a share of the limit.
 - `{{period}}`: the budget window, in the time zone of its anchor.
 - `{{period.start}}`: when the budget window started.
 - `{{period.end}}`: when the budget window ends and the budget resets.
@@ -71,23 +75,16 @@ At most 10 channels, each listed once. Reads return them ordered by channel name
 - `{{entity.value}}`: the value whose derived budget crossed the threshold. A Kong Identity principal or a consumer shows as its display name when the service can resolve it. Any other value, such as a Kong Identity group or team, shows as it is.
 
 `{{entity.field}}` and `{{entity.value}}` work only on a budget with `each`. Defaults to `null`. (see [below for nested schema](#nestedatt--message))
+- `recipients` (Attributes) The recipients of a rule with one action. For a rule with several actions, a recipient is on when any action has it on, and `team_manager.levels` is the largest of the actions'. `actions` says which thresholds each recipient receives. (see [below for nested schema](#nestedatt--recipients))
+- `thresholds` (Attributes Set) The shares of the limit at which the rule fires. Each threshold fires at most once per budget window, derived budget, and limit. Changing the limit lets the thresholds fire again.
+
+1 to 10 thresholds, each with a different `percent`. Required unless the request sends `actions`. (see [below for nested schema](#nestedatt--thresholds))
 
 ### Read-Only
 
 - `budget` (Attributes) The budget the rule belongs to. (see [below for nested schema](#nestedatt--budget))
 - `created_at` (String) An ISO-8601 timestamp representation of entity creation date.
 - `updated_at` (String) An ISO-8601 timestamp representation of entity update date.
-
-<a id="nestedatt--thresholds"></a>
-### Nested Schema for `thresholds`
-
-Optional:
-
-- `percent` (Number) The share of the limit, as a whole percent. A value above 100 fires on spend beyond the limit.
-
-1 to 1000.
-Not Null
-
 
 <a id="nestedatt--channels"></a>
 ### Nested Schema for `channels`
@@ -104,10 +101,46 @@ Required:
 
 - `body` (String) The text of the rule's alerts, as plain text that can contain placeholders such as `{{budget.name}}`. Blank lines separate paragraphs.
 
-1 to 2000 characters after the server removes leading and trailing whitespace.
+1 to 2000 characters after the service removes leading and trailing whitespace.
 - `subject` (String) The subject line of the rule's alerts, as plain text that can contain placeholders such as `{{budget.name}}`.
 
-A single line of 1 to 200 characters after the server removes leading and trailing whitespace.
+A single line of 1 to 200 characters after the service removes leading and trailing whitespace.
+
+
+<a id="nestedatt--recipients"></a>
+### Nested Schema for `recipients`
+
+Optional:
+
+- `subject` (Boolean) Whether the person an alert is about receives it by email, at the address the organization's Kong Identity directory holds for them.
+
+Only a budget for a person can turn it on. A budget for a person has `each: subject`, or no `each` and a scope that selects one Kong Identity principal with `subject eq` in every branch. Defaults to `false`.
+Default: false
+- `team_manager` (Attributes) Whether team managers receive the alert by email, or `null` for off. On a budget for a person, the alert goes to the manager of each team the person is a direct member of. On a budget for a team, it goes to the team's own manager. `levels` adds the managers above them. An inactive manager receives no alert, and the managers of their teams take their place.
+
+Only a budget for a person or a team can turn it on. A budget for a person has `each: subject`, or no `each` and a scope that selects one Kong Identity principal with `subject eq` in every branch. A budget for a team has `each: team`, or no `each` and a scope that selects one Kong Identity team with `team eq` in every branch. Defaults to `null`. (see [below for nested schema](#nestedatt--recipients--team_manager))
+
+<a id="nestedatt--recipients--team_manager"></a>
+### Nested Schema for `recipients.team_manager`
+
+Optional:
+
+- `levels` (Number) How many levels of managers above the team manager also receive the alert. `0` alerts the team manager alone, and `1` adds the managers of that manager's teams. An inactive manager takes no level.
+
+0 to 10.
+Not Null
+
+
+
+<a id="nestedatt--thresholds"></a>
+### Nested Schema for `thresholds`
+
+Optional:
+
+- `percent` (Number) The share of the limit, as a whole percent. A value above 100 fires on spend beyond the limit.
+
+1 to 1000.
+Not Null
 
 
 <a id="nestedatt--budget"></a>

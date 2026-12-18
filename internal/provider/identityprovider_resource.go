@@ -45,6 +45,7 @@ type IdentityProviderResourceModel struct {
 	Enabled   types.Bool                            `tfsdk:"enabled"`
 	ID        types.String                          `tfsdk:"id"`
 	LoginPath types.String                          `tfsdk:"login_path"`
+	ManagedBy map[string]types.String               `tfsdk:"managed_by"`
 	Type      types.String                          `tfsdk:"type"`
 	UpdatedAt types.String                          `tfsdk:"updated_at"`
 }
@@ -211,6 +212,16 @@ func (r *IdentityProviderResource) Schema(ctx context.Context, req resource.Sche
 				Computed:    true,
 				Optional:    true,
 				Description: `The path used for initiating login requests with the identity provider.`,
+			},
+			"managed_by": schema.MapAttribute{
+				Computed:    true,
+				Optional:    true,
+				ElementType: types.StringType,
+				MarkdownDescription: `Stores information about what manages this entity, such as the tool or system responsible for its lifecycle (for example, ` + "`" + `terraform` + "`" + `).` + "\n" +
+					`` + "\n" +
+					`Keys must be 1–63 characters long, start and end with an alphanumeric character, and may contain dashes (` + "`" + `-` + "`" + `), underscores (` + "`" + `_` + "`" + `), and dots (` + "`" + `.` + "`" + `).` + "\n" +
+					`Values must be 1–127 characters long and must not be empty.` + "\n" +
+					`Keys and values must not contain spaces or control characters.`,
 			},
 			"type": schema.StringAttribute{
 				Computed: true,

@@ -42,9 +42,11 @@ func (a *AICostExemptBudgetScope) GetEach() *string {
 	return a.Each
 }
 
-// AICostExemptBudgetValidity - The period the exemption covers, from `starts_at` until `ends_at`.
+// AICostExemptBudgetValidity - The period the exemption covers, from `starts_at` until `ends_at`. Blocking ignores it. Deprecated: it will be removed with exemptions.
+//
+// Deprecated: This will be removed in a future release, please migrate away from it as soon as possible.
 type AICostExemptBudgetValidity struct {
-	// When the exemption starts, as an RFC 3339 timestamp in UTC or as a date-time with a UTC offset and an IANA time zone in brackets, such as `2026-08-16T00:00:00+02:00[Europe/Budapest]`.
+	// When the exemption starts. An RFC 3339 timestamp in UTC, or a date-time with a UTC offset and an IANA time zone in brackets, such as `2026-08-16T00:00:00+02:00[Europe/Budapest]`.
 	//
 	// If the request omitted it, the budget's `created_at`.
 	StartsAt string `json:"starts_at"`
@@ -77,21 +79,25 @@ func (a *AICostExemptBudgetValidity) GetEndsAt() string {
 	return a.EndsAt
 }
 
-// AICostExemptBudget - An exemption declares that the usage in its scope is exempt from limits for a limited time. It sets no limit. The service stores and lists exemptions, but they change no balance or notification.
+// AICostExemptBudget - An exemption names usage and a period. It sets no limit. The service stores and lists exemptions, but they change no block, balance, or notification. Deprecated: exemptions will be removed. An `unlimited` override with an end lifts one budget's limit for a period.
+//
+// Deprecated: This will be removed in a future release, please migrate away from it as soon as possible.
 type AICostExemptBudget struct {
 	// Contains a unique identifier used for this resource.
 	ID string `json:"id"`
 	// A human-readable name for the budget.
 	Name string `json:"name"`
-	// Key-value metadata on the budget. The budget list can filter by label. Balances and notification rules ignore labels.
+	// Key-value metadata on the budget. A client can filter the budget list by label. Balances and notification rules ignore labels.
 	Labels map[string]*string `json:"labels"`
 	// Identifies the tool that manages this resource, such as `{"tool": "terraform-provider-konnect"}`. The service stores the value and never acts on it.
 	ManagedBy map[string]string `json:"managed_by"`
 	// The usage the budget covers.
 	Scope AICostExemptBudgetScope `json:"scope"`
-	// The budget's priority, from 1 (highest) to 100 (lowest). You can filter and sort the budget list by it.
+	// A number from 1 to 100 that the service stores and returns. Blocking ignores it: every matching `enforce` limit applies, and a budget's overrides raise or lift its own limit. Deprecated: the field will be removed. A client can still filter and sort the budget list by it until then.
+	//
+	// Deprecated: This will be removed in a future release, please migrate away from it as soon as possible.
 	Priority int64 `json:"priority"`
-	// The `id` of the user or system account that created the budget, which the server records. A person with a budget of their own can replace and delete only the budgets they created.
+	// The `id` of the user or system account that created the budget. The service records it. A person with a budget of their own can replace and delete only the budgets they created.
 	//
 	// `null` for a budget created before the service recorded creators.
 	CreatedBy *string `default:"null" json:"created_by"`
@@ -110,8 +116,15 @@ type AICostExemptBudget struct {
 	window *string `const:"null" json:"window"`
 	// Always `null`, because an exemption has no posture.
 	Posture *string `default:"null" json:"posture"`
-	// The period the exemption covers, from `starts_at` until `ends_at`.
+	// The period the exemption covers, from `starts_at` until `ends_at`. Blocking ignores it. Deprecated: it will be removed with exemptions.
+	//
+	// Deprecated: This will be removed in a future release, please migrate away from it as soon as possible.
 	Validity AICostExemptBudgetValidity `json:"validity"`
+	// Whether the budget can block requests at the AI Gateways, and if it can't, why. The service computes it; a request can't set it.
+	Enforcement AICostBudgetEnforcement `json:"enforcement"`
+	// Always `null`, because an exemption has no overrides.
+	//lint:ignore U1000 accessed via reflection for JSON marshaling
+	liveOverrideCount *string `const:"null" json:"live_override_count"`
 }
 
 func (a AICostExemptBudget) MarshalJSON() ([]byte, error) {
@@ -119,7 +132,7 @@ func (a AICostExemptBudget) MarshalJSON() ([]byte, error) {
 }
 
 func (a *AICostExemptBudget) UnmarshalJSON(data []byte) error {
-	if err := utils.UnmarshalJSON(data, &a, "", false, []string{"id", "name", "labels", "managed_by", "scope", "priority", "created_at", "updated_at", "effect", "validity"}); err != nil {
+	if err := utils.UnmarshalJSON(data, &a, "", false, []string{"id", "name", "labels", "managed_by", "scope", "priority", "created_at", "updated_at", "effect", "validity", "enforcement"}); err != nil {
 		return err
 	}
 	return nil
@@ -212,4 +225,15 @@ func (a *AICostExemptBudget) GetValidity() AICostExemptBudgetValidity {
 		return AICostExemptBudgetValidity{}
 	}
 	return a.Validity
+}
+
+func (a *AICostExemptBudget) GetEnforcement() AICostBudgetEnforcement {
+	if a == nil {
+		return AICostBudgetEnforcement{}
+	}
+	return a.Enforcement
+}
+
+func (a *AICostExemptBudget) GetLiveOverrideCount() *string {
+	return nil
 }

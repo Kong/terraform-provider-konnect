@@ -43,6 +43,30 @@ func (r *AICostNotificationChannelResourceModel) RefreshFromSharedAICostNotifica
 			r.Email.UpdatedAt = types.StringValue(typeconvert.TimeToString(resp.AICostEmailNotificationChannel.UpdatedAt))
 			r.UpdatedAt = r.Email.UpdatedAt
 		}
+		if resp.AICostKonnectWebhookNotificationChannel != nil {
+			r.KonnectWebhook = &tfTypes.AICostKonnectWebhookNotificationChannel{}
+			r.KonnectWebhook.CreatedAt = types.StringValue(typeconvert.TimeToString(resp.AICostKonnectWebhookNotificationChannel.CreatedAt))
+			r.CreatedAt = r.KonnectWebhook.CreatedAt
+			r.KonnectWebhook.DestinationID = types.StringValue(resp.AICostKonnectWebhookNotificationChannel.DestinationID)
+			r.KonnectWebhook.ID = types.StringValue(resp.AICostKonnectWebhookNotificationChannel.ID)
+			r.ID = r.KonnectWebhook.ID
+			if len(resp.AICostKonnectWebhookNotificationChannel.Labels) > 0 {
+				r.KonnectWebhook.Labels = make(map[string]types.String, len(resp.AICostKonnectWebhookNotificationChannel.Labels))
+				for key2, value2 := range resp.AICostKonnectWebhookNotificationChannel.Labels {
+					r.KonnectWebhook.Labels[key2] = types.StringPointerValue(value2)
+				}
+			}
+			if len(resp.AICostKonnectWebhookNotificationChannel.ManagedBy) > 0 {
+				r.KonnectWebhook.ManagedBy = make(map[string]types.String, len(resp.AICostKonnectWebhookNotificationChannel.ManagedBy))
+				for key3, value3 := range resp.AICostKonnectWebhookNotificationChannel.ManagedBy {
+					r.KonnectWebhook.ManagedBy[key3] = types.StringValue(value3)
+				}
+			}
+			r.KonnectWebhook.Name = types.StringValue(resp.AICostKonnectWebhookNotificationChannel.Name)
+			r.Name = r.KonnectWebhook.Name
+			r.KonnectWebhook.UpdatedAt = types.StringValue(typeconvert.TimeToString(resp.AICostKonnectWebhookNotificationChannel.UpdatedAt))
+			r.UpdatedAt = r.KonnectWebhook.UpdatedAt
+		}
 		if resp.AICostSlackNotificationChannel != nil {
 			slackPriorData := r.Slack
 			r.Slack = &tfTypes.AICostSlackNotificationChannel{}
@@ -52,14 +76,14 @@ func (r *AICostNotificationChannelResourceModel) RefreshFromSharedAICostNotifica
 			r.ID = r.Slack.ID
 			if len(resp.AICostSlackNotificationChannel.Labels) > 0 {
 				r.Slack.Labels = make(map[string]types.String, len(resp.AICostSlackNotificationChannel.Labels))
-				for key2, value2 := range resp.AICostSlackNotificationChannel.Labels {
-					r.Slack.Labels[key2] = types.StringPointerValue(value2)
+				for key4, value4 := range resp.AICostSlackNotificationChannel.Labels {
+					r.Slack.Labels[key4] = types.StringPointerValue(value4)
 				}
 			}
 			if len(resp.AICostSlackNotificationChannel.ManagedBy) > 0 {
 				r.Slack.ManagedBy = make(map[string]types.String, len(resp.AICostSlackNotificationChannel.ManagedBy))
-				for key3, value3 := range resp.AICostSlackNotificationChannel.ManagedBy {
-					r.Slack.ManagedBy[key3] = types.StringValue(value3)
+				for key5, value5 := range resp.AICostSlackNotificationChannel.ManagedBy {
+					r.Slack.ManagedBy[key5] = types.StringValue(value5)
 				}
 			}
 			r.Slack.Name = types.StringValue(resp.AICostSlackNotificationChannel.Name)
@@ -152,6 +176,43 @@ func (r *AICostNotificationChannelResourceModel) ToOperationsCreateCostNotificat
 	if aiCostSlackNotificationChannelInput != nil {
 		out = operations.CreateCostNotificationChannelRequestBody{
 			AICostSlackNotificationChannelInput: aiCostSlackNotificationChannelInput,
+		}
+	}
+	var aiCostKonnectWebhookNotificationChannelInput *shared.AICostKonnectWebhookNotificationChannelInput
+	if r.KonnectWebhook != nil {
+		var name2 string
+		name2 = r.KonnectWebhook.Name.ValueString()
+
+		labels2 := make(map[string]*string)
+		for labelsKey2 := range r.KonnectWebhook.Labels {
+			labelsInst2 := new(string)
+			if !r.KonnectWebhook.Labels[labelsKey2].IsUnknown() && !r.KonnectWebhook.Labels[labelsKey2].IsNull() {
+				*labelsInst2 = r.KonnectWebhook.Labels[labelsKey2].ValueString()
+			} else {
+				labelsInst2 = nil
+			}
+			labels2[labelsKey2] = labelsInst2
+		}
+		managedBy2 := make(map[string]string)
+		for managedByKey2 := range r.KonnectWebhook.ManagedBy {
+			var managedByInst2 string
+			managedByInst2 = r.KonnectWebhook.ManagedBy[managedByKey2].ValueString()
+
+			managedBy2[managedByKey2] = managedByInst2
+		}
+		var destinationID string
+		destinationID = r.KonnectWebhook.DestinationID.ValueString()
+
+		aiCostKonnectWebhookNotificationChannelInput = &shared.AICostKonnectWebhookNotificationChannelInput{
+			Name:          name2,
+			Labels:        labels2,
+			ManagedBy:     managedBy2,
+			DestinationID: destinationID,
+		}
+	}
+	if aiCostKonnectWebhookNotificationChannelInput != nil {
+		out = operations.CreateCostNotificationChannelRequestBody{
+			AICostKonnectWebhookNotificationChannelInput: aiCostKonnectWebhookNotificationChannelInput,
 		}
 	}
 
@@ -285,6 +346,43 @@ func (r *AICostNotificationChannelResourceModel) ToOperationsUpsertCostNotificat
 	if aiCostSlackNotificationChannelReplaceInput != nil {
 		out = operations.UpsertCostNotificationChannelRequestBody{
 			AICostSlackNotificationChannelReplaceInput: aiCostSlackNotificationChannelReplaceInput,
+		}
+	}
+	var aiCostKonnectWebhookNotificationChannelReplaceInput *shared.AICostKonnectWebhookNotificationChannelReplaceInput
+	if r.KonnectWebhook != nil {
+		var name2 string
+		name2 = r.KonnectWebhook.Name.ValueString()
+
+		labels2 := make(map[string]*string)
+		for labelsKey2 := range r.KonnectWebhook.Labels {
+			labelsInst2 := new(string)
+			if !r.KonnectWebhook.Labels[labelsKey2].IsUnknown() && !r.KonnectWebhook.Labels[labelsKey2].IsNull() {
+				*labelsInst2 = r.KonnectWebhook.Labels[labelsKey2].ValueString()
+			} else {
+				labelsInst2 = nil
+			}
+			labels2[labelsKey2] = labelsInst2
+		}
+		managedBy2 := make(map[string]string)
+		for managedByKey2 := range r.KonnectWebhook.ManagedBy {
+			var managedByInst2 string
+			managedByInst2 = r.KonnectWebhook.ManagedBy[managedByKey2].ValueString()
+
+			managedBy2[managedByKey2] = managedByInst2
+		}
+		var destinationID string
+		destinationID = r.KonnectWebhook.DestinationID.ValueString()
+
+		aiCostKonnectWebhookNotificationChannelReplaceInput = &shared.AICostKonnectWebhookNotificationChannelReplaceInput{
+			Name:          name2,
+			Labels:        labels2,
+			ManagedBy:     managedBy2,
+			DestinationID: destinationID,
+		}
+	}
+	if aiCostKonnectWebhookNotificationChannelReplaceInput != nil {
+		out = operations.UpsertCostNotificationChannelRequestBody{
+			AICostKonnectWebhookNotificationChannelReplaceInput: aiCostKonnectWebhookNotificationChannelReplaceInput,
 		}
 	}
 

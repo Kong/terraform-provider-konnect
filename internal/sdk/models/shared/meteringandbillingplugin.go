@@ -132,6 +132,14 @@ func (e MeteringAndBillingPluginSource) ToPointer() *MeteringAndBillingPluginSou
 	return &e
 }
 
+// MeteringAndBillingPluginSourceValues returns every known MeteringAndBillingPluginSource value in schema order.
+func MeteringAndBillingPluginSourceValues() []MeteringAndBillingPluginSource {
+	return []MeteringAndBillingPluginSource{
+		MeteringAndBillingPluginSourceHeader,
+		MeteringAndBillingPluginSourceQuery,
+	}
+}
+
 // IsExact returns true if the value matches a known enum value, false otherwise.
 func (e *MeteringAndBillingPluginSource) IsExact() bool {
 	if e != nil {
@@ -194,6 +202,14 @@ const (
 
 func (e MeteringAndBillingPluginConcurrencyLimit) ToPointer() *MeteringAndBillingPluginConcurrencyLimit {
 	return &e
+}
+
+// MeteringAndBillingPluginConcurrencyLimitValues returns every known MeteringAndBillingPluginConcurrencyLimit value in schema order.
+func MeteringAndBillingPluginConcurrencyLimitValues() []MeteringAndBillingPluginConcurrencyLimit {
+	return []MeteringAndBillingPluginConcurrencyLimit{
+		MeteringAndBillingPluginConcurrencyLimitMinus1,
+		MeteringAndBillingPluginConcurrencyLimitOne,
+	}
 }
 
 // IsExact returns true if the value matches a known enum value, false otherwise.
@@ -323,6 +339,16 @@ const (
 
 func (e MeteringAndBillingPluginLookUpValueIn) ToPointer() *MeteringAndBillingPluginLookUpValueIn {
 	return &e
+}
+
+// MeteringAndBillingPluginLookUpValueInValues returns every known MeteringAndBillingPluginLookUpValueIn value in schema order.
+func MeteringAndBillingPluginLookUpValueInValues() []MeteringAndBillingPluginLookUpValueIn {
+	return []MeteringAndBillingPluginLookUpValueIn{
+		MeteringAndBillingPluginLookUpValueInApplication,
+		MeteringAndBillingPluginLookUpValueInConsumer,
+		MeteringAndBillingPluginLookUpValueInHeader,
+		MeteringAndBillingPluginLookUpValueInQuery,
+	}
 }
 
 // IsExact returns true if the value matches a known enum value, false otherwise.
@@ -522,6 +548,22 @@ const (
 
 func (e MeteringAndBillingPluginProtocols) ToPointer() *MeteringAndBillingPluginProtocols {
 	return &e
+}
+
+// MeteringAndBillingPluginProtocolsValues returns every known MeteringAndBillingPluginProtocols value in schema order.
+func MeteringAndBillingPluginProtocolsValues() []MeteringAndBillingPluginProtocols {
+	return []MeteringAndBillingPluginProtocols{
+		MeteringAndBillingPluginProtocolsGrpc,
+		MeteringAndBillingPluginProtocolsGrpcs,
+		MeteringAndBillingPluginProtocolsHTTP,
+		MeteringAndBillingPluginProtocolsHTTPS,
+		MeteringAndBillingPluginProtocolsTCP,
+		MeteringAndBillingPluginProtocolsTLS,
+		MeteringAndBillingPluginProtocolsTLSPassthrough,
+		MeteringAndBillingPluginProtocolsUDP,
+		MeteringAndBillingPluginProtocolsWs,
+		MeteringAndBillingPluginProtocolsWss,
+	}
 }
 
 // IsExact returns true if the value matches a known enum value, false otherwise.

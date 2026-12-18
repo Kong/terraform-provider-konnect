@@ -16,6 +16,12 @@ var GetIdentityProvidersServerList = []string{
 type Filter struct {
 	// Filters on the given string field value by exact match.
 	Type *shared.StringFieldEqualsFilter `queryParam:"name=type"`
+	// Filters on the resource's `managed_by` field using dot-notation, for example
+	// `filter[managed_by.tool]=terraform`.
+	// Supported operators are `eq`, `contains`, and `exists`. Well-known keys are `tool`,
+	// `service`, `version`, `repository`, and `namespace`.
+	//
+	ManagedBy map[string]shared.LegacyStringFieldFilterWithExists `queryParam:"name=managed_by"`
 }
 
 func (f Filter) MarshalJSON() ([]byte, error) {
@@ -34,6 +40,13 @@ func (f *Filter) GetType() *shared.StringFieldEqualsFilter {
 		return nil
 	}
 	return f.Type
+}
+
+func (f *Filter) GetManagedBy() map[string]shared.LegacyStringFieldFilterWithExists {
+	if f == nil {
+		return nil
+	}
+	return f.ManagedBy
 }
 
 type GetIdentityProvidersRequest struct {

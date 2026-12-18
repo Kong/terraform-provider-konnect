@@ -225,6 +225,16 @@ func (e UpstreamOauthPluginAuthProvider) ToPointer() *UpstreamOauthPluginAuthPro
 	return &e
 }
 
+// UpstreamOauthPluginAuthProviderValues returns every known UpstreamOauthPluginAuthProvider value in schema order.
+func UpstreamOauthPluginAuthProviderValues() []UpstreamOauthPluginAuthProvider {
+	return []UpstreamOauthPluginAuthProvider{
+		UpstreamOauthPluginAuthProviderAws,
+		UpstreamOauthPluginAuthProviderAzure,
+		UpstreamOauthPluginAuthProviderGcp,
+		UpstreamOauthPluginAuthProviderOauth,
+	}
+}
+
 // IsExact returns true if the value matches a known enum value, false otherwise.
 func (e *UpstreamOauthPluginAuthProvider) IsExact() bool {
 	if e != nil {
@@ -247,6 +257,15 @@ const (
 
 func (e UpstreamOauthPluginAuthMethod) ToPointer() *UpstreamOauthPluginAuthMethod {
 	return &e
+}
+
+// UpstreamOauthPluginAuthMethodValues returns every known UpstreamOauthPluginAuthMethod value in schema order.
+func UpstreamOauthPluginAuthMethodValues() []UpstreamOauthPluginAuthMethod {
+	return []UpstreamOauthPluginAuthMethod{
+		UpstreamOauthPluginAuthMethodClientSecretBasic,
+		UpstreamOauthPluginAuthMethodClientSecretJwt,
+		UpstreamOauthPluginAuthMethodClientSecretPost,
+	}
 }
 
 // IsExact returns true if the value matches a known enum value, false otherwise.
@@ -272,6 +291,14 @@ func (e UpstreamOauthPluginClientSecretJwtAlg) ToPointer() *UpstreamOauthPluginC
 	return &e
 }
 
+// UpstreamOauthPluginClientSecretJwtAlgValues returns every known UpstreamOauthPluginClientSecretJwtAlg value in schema order.
+func UpstreamOauthPluginClientSecretJwtAlgValues() []UpstreamOauthPluginClientSecretJwtAlg {
+	return []UpstreamOauthPluginClientSecretJwtAlg{
+		UpstreamOauthPluginClientSecretJwtAlgHs256,
+		UpstreamOauthPluginClientSecretJwtAlgHs512,
+	}
+}
+
 // IsExact returns true if the value matches a known enum value, false otherwise.
 func (e *UpstreamOauthPluginClientSecretJwtAlg) IsExact() bool {
 	if e != nil {
@@ -293,6 +320,14 @@ const (
 
 func (e UpstreamOauthPluginConfigGrantType) ToPointer() *UpstreamOauthPluginConfigGrantType {
 	return &e
+}
+
+// UpstreamOauthPluginConfigGrantTypeValues returns every known UpstreamOauthPluginConfigGrantType value in schema order.
+func UpstreamOauthPluginConfigGrantTypeValues() []UpstreamOauthPluginConfigGrantType {
+	return []UpstreamOauthPluginConfigGrantType{
+		UpstreamOauthPluginConfigGrantTypeClientCredentials,
+		UpstreamOauthPluginConfigGrantTypePassword,
+	}
 }
 
 // IsExact returns true if the value matches a known enum value, false otherwise.
@@ -665,6 +700,15 @@ func (e UpstreamOauthPluginSentinelRole) ToPointer() *UpstreamOauthPluginSentine
 	return &e
 }
 
+// UpstreamOauthPluginSentinelRoleValues returns every known UpstreamOauthPluginSentinelRole value in schema order.
+func UpstreamOauthPluginSentinelRoleValues() []UpstreamOauthPluginSentinelRole {
+	return []UpstreamOauthPluginSentinelRole{
+		UpstreamOauthPluginSentinelRoleAny,
+		UpstreamOauthPluginSentinelRoleMaster,
+		UpstreamOauthPluginSentinelRoleSlave,
+	}
+}
+
 // IsExact returns true if the value matches a known enum value, false otherwise.
 func (e *UpstreamOauthPluginSentinelRole) IsExact() bool {
 	if e != nil {
@@ -913,6 +957,14 @@ func (e UpstreamOauthPluginStrategy) ToPointer() *UpstreamOauthPluginStrategy {
 	return &e
 }
 
+// UpstreamOauthPluginStrategyValues returns every known UpstreamOauthPluginStrategy value in schema order.
+func UpstreamOauthPluginStrategyValues() []UpstreamOauthPluginStrategy {
+	return []UpstreamOauthPluginStrategy{
+		UpstreamOauthPluginStrategyMemory,
+		UpstreamOauthPluginStrategyRedis,
+	}
+}
+
 // IsExact returns true if the value matches a known enum value, false otherwise.
 func (e *UpstreamOauthPluginStrategy) IsExact() bool {
 	if e != nil {
@@ -996,6 +1048,17 @@ func (e AuthMethod) ToPointer() *AuthMethod {
 	return &e
 }
 
+// AuthMethodValues returns every known AuthMethod value in schema order.
+func AuthMethodValues() []AuthMethod {
+	return []AuthMethod{
+		AuthMethodClientSecretBasic,
+		AuthMethodClientSecretJwt,
+		AuthMethodClientSecretPost,
+		AuthMethodNone,
+		AuthMethodPrivateKeyJwt,
+	}
+}
+
 // IsExact returns true if the value matches a known enum value, false otherwise.
 func (e *AuthMethod) IsExact() bool {
 	if e != nil {
@@ -1017,6 +1080,14 @@ const (
 
 func (e ClientSecretJwtAlg) ToPointer() *ClientSecretJwtAlg {
 	return &e
+}
+
+// ClientSecretJwtAlgValues returns every known ClientSecretJwtAlg value in schema order.
+func ClientSecretJwtAlgValues() []ClientSecretJwtAlg {
+	return []ClientSecretJwtAlg{
+		ClientSecretJwtAlgHs256,
+		ClientSecretJwtAlgHs512,
+	}
 }
 
 // IsExact returns true if the value matches a known enum value, false otherwise.
@@ -1058,6 +1129,32 @@ const (
 
 func (e PrivateKeyJwtAlg) ToPointer() *PrivateKeyJwtAlg {
 	return &e
+}
+
+// PrivateKeyJwtAlgValues returns every known PrivateKeyJwtAlg value in schema order.
+func PrivateKeyJwtAlgValues() []PrivateKeyJwtAlg {
+	return []PrivateKeyJwtAlg{
+		PrivateKeyJwtAlgEs256,
+		PrivateKeyJwtAlgEs256K,
+		PrivateKeyJwtAlgEs384,
+		PrivateKeyJwtAlgEs512,
+		PrivateKeyJwtAlgEsb256,
+		PrivateKeyJwtAlgEsb320,
+		PrivateKeyJwtAlgEsb384,
+		PrivateKeyJwtAlgEsb512,
+		PrivateKeyJwtAlgEsp256,
+		PrivateKeyJwtAlgEsp384,
+		PrivateKeyJwtAlgEsp512,
+		PrivateKeyJwtAlgEd25519,
+		PrivateKeyJwtAlgEd448,
+		PrivateKeyJwtAlgEdDsa,
+		PrivateKeyJwtAlgPs256,
+		PrivateKeyJwtAlgPs384,
+		PrivateKeyJwtAlgPs512,
+		PrivateKeyJwtAlgRs256,
+		PrivateKeyJwtAlgRs384,
+		PrivateKeyJwtAlgRs512,
+	}
 }
 
 // IsExact returns true if the value matches a known enum value, false otherwise.
@@ -1254,6 +1351,14 @@ const (
 
 func (e UpstreamOauthPluginGrantType) ToPointer() *UpstreamOauthPluginGrantType {
 	return &e
+}
+
+// UpstreamOauthPluginGrantTypeValues returns every known UpstreamOauthPluginGrantType value in schema order.
+func UpstreamOauthPluginGrantTypeValues() []UpstreamOauthPluginGrantType {
+	return []UpstreamOauthPluginGrantType{
+		UpstreamOauthPluginGrantTypeClientCredentials,
+		UpstreamOauthPluginGrantTypePassword,
+	}
 }
 
 // IsExact returns true if the value matches a known enum value, false otherwise.
@@ -1474,6 +1579,16 @@ const (
 
 func (e UpstreamOauthPluginProtocols) ToPointer() *UpstreamOauthPluginProtocols {
 	return &e
+}
+
+// UpstreamOauthPluginProtocolsValues returns every known UpstreamOauthPluginProtocols value in schema order.
+func UpstreamOauthPluginProtocolsValues() []UpstreamOauthPluginProtocols {
+	return []UpstreamOauthPluginProtocols{
+		UpstreamOauthPluginProtocolsGrpc,
+		UpstreamOauthPluginProtocolsGrpcs,
+		UpstreamOauthPluginProtocolsHTTP,
+		UpstreamOauthPluginProtocolsHTTPS,
+	}
 }
 
 // IsExact returns true if the value matches a known enum value, false otherwise.

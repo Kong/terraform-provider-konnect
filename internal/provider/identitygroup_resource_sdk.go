@@ -21,6 +21,7 @@ func (r *IdentityGroupResourceModel) RefreshFromSharedKongGroup(ctx context.Cont
 		r.CreatedAt = types.StringValue(typeconvert.TimeToString(resp.CreatedAt))
 		r.Description = types.StringValue(resp.Description)
 		r.ID = types.StringValue(resp.ID)
+		r.Kind = types.StringValue(string(resp.Kind))
 		if len(resp.Labels) > 0 {
 			r.Labels = make(map[string]types.String, len(resp.Labels))
 			for key, value := range resp.Labels {
@@ -154,6 +155,12 @@ func (r *IdentityGroupResourceModel) ToSharedCreateGroupBody(ctx context.Context
 	} else {
 		typeVar = nil
 	}
+	kind := new(shared.CreateGroupBodyKind)
+	if !r.Kind.IsUnknown() && !r.Kind.IsNull() {
+		*kind = shared.CreateGroupBodyKind(r.Kind.ValueString())
+	} else {
+		kind = nil
+	}
 	var metadata interface{}
 	if !r.Metadata.IsUnknown() && !r.Metadata.IsNull() {
 		_ = json.Unmarshal([]byte(r.Metadata.ValueString()), &metadata)
@@ -179,6 +186,7 @@ func (r *IdentityGroupResourceModel) ToSharedCreateGroupBody(ctx context.Context
 		Name:        name,
 		Description: description,
 		Type:        typeVar,
+		Kind:        kind,
 		Metadata:    metadata,
 		Labels:      labels,
 		ManagedBy:   managedBy,
@@ -205,6 +213,12 @@ func (r *IdentityGroupResourceModel) ToSharedReplaceGroupBody(ctx context.Contex
 	} else {
 		typeVar = nil
 	}
+	kind := new(shared.ReplaceGroupBodyKind)
+	if !r.Kind.IsUnknown() && !r.Kind.IsNull() {
+		*kind = shared.ReplaceGroupBodyKind(r.Kind.ValueString())
+	} else {
+		kind = nil
+	}
 	var metadata interface{}
 	if !r.Metadata.IsUnknown() && !r.Metadata.IsNull() {
 		_ = json.Unmarshal([]byte(r.Metadata.ValueString()), &metadata)
@@ -230,6 +244,7 @@ func (r *IdentityGroupResourceModel) ToSharedReplaceGroupBody(ctx context.Contex
 		Name:        name,
 		Description: description,
 		Type:        typeVar,
+		Kind:        kind,
 		Metadata:    metadata,
 		Labels:      labels,
 		ManagedBy:   managedBy,

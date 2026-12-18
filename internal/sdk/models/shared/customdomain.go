@@ -58,6 +58,13 @@ type CustomDomain struct {
 	ControlPlaneGeo ControlPlaneGeo `json:"control_plane_geo"`
 	// Domain name of the custom domain.
 	Domain string `json:"domain"`
+	// Stores information about what manages this entity, such as the tool or system responsible for its lifecycle (for example, `terraform`).
+	//
+	// Keys must be 1–63 characters long, start and end with an alphanumeric character, and may contain dashes (`-`), underscores (`_`), and dots (`.`).
+	// Values must be 1–127 characters long and must not be empty.
+	// Keys and values must not contain spaces or control characters.
+	//
+	ManagedBy map[string]string `json:"managed_by,omitempty"`
 	// Certificate ID for the certificate representing this domain and stored on data-planes for this
 	// control-plane. Can be retrieved via the control-planes API for this custom domain's control-plane.
 	//
@@ -137,6 +144,13 @@ func (c *CustomDomain) GetDomain() string {
 		return ""
 	}
 	return c.Domain
+}
+
+func (c *CustomDomain) GetManagedBy() map[string]string {
+	if c == nil {
+		return nil
+	}
+	return c.ManagedBy
 }
 
 func (c *CustomDomain) GetCertificateID() *string {

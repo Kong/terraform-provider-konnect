@@ -57,6 +57,12 @@ func (r *IdentityProviderResourceModel) RefreshFromSharedIdentityProvider(ctx co
 		r.Enabled = types.BoolPointerValue(resp.Enabled)
 		r.ID = types.StringPointerValue(resp.ID)
 		r.LoginPath = types.StringPointerValue(resp.LoginPath)
+		if len(resp.ManagedBy) > 0 {
+			r.ManagedBy = make(map[string]types.String, len(resp.ManagedBy))
+			for key, value := range resp.ManagedBy {
+				r.ManagedBy[key] = types.StringValue(value)
+			}
+		}
 		if resp.Type != nil {
 			r.Type = types.StringValue(string(*resp.Type))
 		} else {
@@ -220,11 +226,19 @@ func (r *IdentityProviderResourceModel) ToSharedCreateIdentityProvider(ctx conte
 			}
 		}
 	}
+	managedBy := make(map[string]string)
+	for managedByKey := range r.ManagedBy {
+		var managedByInst string
+		managedByInst = r.ManagedBy[managedByKey].ValueString()
+
+		managedBy[managedByKey] = managedByInst
+	}
 	out := shared.CreateIdentityProvider{
 		Type:      typeVar,
 		Enabled:   enabled,
 		LoginPath: loginPath,
 		Config:    config,
+		ManagedBy: managedBy,
 	}
 
 	return &out, diags
@@ -329,10 +343,21 @@ func (r *IdentityProviderResourceModel) ToSharedUpdateIdentityProvider(ctx conte
 			}
 		}
 	}
+	managedBy := make(map[string]*string)
+	for managedByKey := range r.ManagedBy {
+		managedByInst := new(string)
+		if !r.ManagedBy[managedByKey].IsUnknown() && !r.ManagedBy[managedByKey].IsNull() {
+			*managedByInst = r.ManagedBy[managedByKey].ValueString()
+		} else {
+			managedByInst = nil
+		}
+		managedBy[managedByKey] = managedByInst
+	}
 	out := shared.UpdateIdentityProvider{
 		Enabled:   enabled,
 		LoginPath: loginPath,
 		Config:    config,
+		ManagedBy: managedBy,
 	}
 
 	return &out, diags

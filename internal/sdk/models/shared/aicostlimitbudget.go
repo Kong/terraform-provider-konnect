@@ -49,7 +49,7 @@ type AICostLimitBudgetWindow struct {
 	type_ string `const:"fixed" json:"type"`
 	// The length of each budget window, as an ISO 8601 duration such as `P1M` for a month or `P1D` for a day.
 	Interval string `json:"interval"`
-	// A time when a budget window starts. Windows start a whole number of intervals before or after it. The intervals count in the local time of its time zone, so calendar units such as months stay aligned to the calendar. A window that would start on a day its month doesn't have, such as the 31st, starts on the month's last day.
+	// A time when a budget window starts. Windows start a whole number of intervals before or after it. The intervals count in the local time of the anchor's time zone, so calendar units such as months stay aligned to the calendar. A window that would start on a day its month doesn't have, such as the 31st, starts on the month's last day.
 	//
 	// A date-time with a UTC offset and an IANA time zone in brackets, such as `2026-01-01T00:00:00+01:00[Europe/Budapest]`.
 	AnchoredAt string `json:"anchored_at"`
@@ -84,7 +84,7 @@ func (a *AICostLimitBudgetWindow) GetAnchoredAt() string {
 	return a.AnchoredAt
 }
 
-// AICostLimitBudgetPosture - What the budget does when spend reaches its limit.
+// AICostLimitBudgetPosture - What the budget does when spend reaches the limit. `enforcement` says whether `enforce` applies.
 type AICostLimitBudgetPosture string
 
 const (
@@ -94,6 +94,14 @@ const (
 
 func (e AICostLimitBudgetPosture) ToPointer() *AICostLimitBudgetPosture {
 	return &e
+}
+
+// AICostLimitBudgetPostureValues returns every known AICostLimitBudgetPosture value in schema order.
+func AICostLimitBudgetPostureValues() []AICostLimitBudgetPosture {
+	return []AICostLimitBudgetPosture{
+		AICostLimitBudgetPostureAdvisory,
+		AICostLimitBudgetPostureEnforce,
+	}
 }
 
 // IsExact returns true if the value matches a known enum value, false otherwise.
@@ -113,15 +121,17 @@ type AICostLimitBudget struct {
 	ID string `json:"id"`
 	// A human-readable name for the budget.
 	Name string `json:"name"`
-	// Key-value metadata on the budget. The budget list can filter by label. Balances and notification rules ignore labels.
+	// Key-value metadata on the budget. A client can filter the budget list by label. Balances and notification rules ignore labels.
 	Labels map[string]*string `json:"labels"`
 	// Identifies the tool that manages this resource, such as `{"tool": "terraform-provider-konnect"}`. The service stores the value and never acts on it.
 	ManagedBy map[string]string `json:"managed_by,omitempty"`
 	// The usage the budget covers.
 	Scope AICostLimitBudgetScope `json:"scope"`
-	// The budget's priority, from 1 (highest) to 100 (lowest). You can filter and sort the budget list by it.
+	// A number from 1 to 100 that the service stores and returns. Blocking ignores it: every matching `enforce` limit applies, and a budget's overrides raise or lift its own limit. Deprecated: the field will be removed. A client can still filter and sort the budget list by it until then.
+	//
+	// Deprecated: This will be removed in a future release, please migrate away from it as soon as possible.
 	Priority int64 `json:"priority"`
-	// The `id` of the user or system account that created the budget, which the server records. A person with a budget of their own can replace and delete only the budgets they created.
+	// The `id` of the user or system account that created the budget. The service records it. A person with a budget of their own can replace and delete only the budgets they created.
 	//
 	// `null` for a budget created before the service recorded creators.
 	CreatedBy *string `default:"null" json:"created_by"`
@@ -134,11 +144,17 @@ type AICostLimitBudget struct {
 	effect string `const:"limit" json:"effect"`
 	// The budget window: the period the limit applies to, such as a calendar month. When one window ends, the next starts.
 	Window AICostLimitBudgetWindow `json:"window"`
-	// What the budget does when spend reaches its limit.
+	// What the budget does when spend reaches the limit. `enforcement` says whether `enforce` applies.
 	Posture AICostLimitBudgetPosture `json:"posture"`
 	// Always `null`, because only an exemption has `validity`.
+	//
+	// Deprecated: This will be removed in a future release, please migrate away from it as soon as possible.
 	//lint:ignore U1000 accessed via reflection for JSON marshaling
 	validity *string `const:"null" json:"validity"`
+	// Whether the budget can block requests at the AI Gateways, and if it can't, why. The service computes it; a request can't set it.
+	Enforcement *AICostBudgetEnforcement `json:"enforcement,omitempty"`
+	// How many of the budget's overrides are `active` or `scheduled` at the time of the request. The service computes it; a request can't set it. The budget list can filter by it.
+	LiveOverrideCount *int64 `json:"live_override_count,omitempty"`
 	// The amount in major units of `currency`, as a canonical decimal string such as `4125.5` or `0.004372`: at most 9 fractional digits, no trailing fractional zeros, no exponent, and a leading `-` only when the amount is negative.
 	Value string `json:"value"`
 	// The currency of `value`.
@@ -244,6 +260,20 @@ func (a *AICostLimitBudget) GetPosture() AICostLimitBudgetPosture {
 
 func (a *AICostLimitBudget) GetValidity() *string {
 	return nil
+}
+
+func (a *AICostLimitBudget) GetEnforcement() *AICostBudgetEnforcement {
+	if a == nil {
+		return nil
+	}
+	return a.Enforcement
+}
+
+func (a *AICostLimitBudget) GetLiveOverrideCount() *int64 {
+	if a == nil {
+		return nil
+	}
+	return a.LiveOverrideCount
 }
 
 func (a *AICostLimitBudget) GetValue() string {

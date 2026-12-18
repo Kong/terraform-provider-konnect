@@ -64,10 +64,13 @@ func (r *EventGatewayListenerPolicyTLSServerResource) Schema(ctx context.Context
 				Required: true,
 				Attributes: map[string]schema.Attribute{
 					"allow_plaintext": schema.BoolAttribute{
-						Computed:    true,
-						Optional:    true,
-						Default:     booldefault.StaticBool(false),
-						Description: `If false, only TLS connections are allowed. If true, both TLS and plaintext connections are allowed. Default: false`,
+						Computed:           true,
+						Optional:           true,
+						Default:            booldefault.StaticBool(false),
+						DeprecationMessage: `This will be removed in a future release, please migrate away from it as soon as possible`,
+						MarkdownDescription: `Deprecated. This property has no effect and will be removed in a future version.` + "\n" +
+							`Setting it does not change which connections the listener accepts.` + "\n" +
+							`Default: false`,
 					},
 					"certificates": schema.ListNestedAttribute{
 						Required: true,

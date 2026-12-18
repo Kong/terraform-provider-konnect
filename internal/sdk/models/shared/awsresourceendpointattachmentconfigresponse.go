@@ -17,6 +17,13 @@ const (
 func (e AWSResourceEndpointAttachmentConfigResponseAWSResourceEndpointAttachmentType) ToPointer() *AWSResourceEndpointAttachmentConfigResponseAWSResourceEndpointAttachmentType {
 	return &e
 }
+
+// AWSResourceEndpointAttachmentConfigResponseAWSResourceEndpointAttachmentTypeValues returns every known AWSResourceEndpointAttachmentConfigResponseAWSResourceEndpointAttachmentType value in schema order.
+func AWSResourceEndpointAttachmentConfigResponseAWSResourceEndpointAttachmentTypeValues() []AWSResourceEndpointAttachmentConfigResponseAWSResourceEndpointAttachmentType {
+	return []AWSResourceEndpointAttachmentConfigResponseAWSResourceEndpointAttachmentType{
+		AWSResourceEndpointAttachmentConfigResponseAWSResourceEndpointAttachmentTypeAwsResourceEndpointAttachment,
+	}
+}
 func (e *AWSResourceEndpointAttachmentConfigResponseAWSResourceEndpointAttachmentType) UnmarshalJSON(data []byte) error {
 	var v string
 	if err := json.Unmarshal(data, &v); err != nil {

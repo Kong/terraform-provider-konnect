@@ -17,6 +17,13 @@ const (
 func (e UpdateDcrProviderRequestAzureAdProviderType) ToPointer() *UpdateDcrProviderRequestAzureAdProviderType {
 	return &e
 }
+
+// UpdateDcrProviderRequestAzureAdProviderTypeValues returns every known UpdateDcrProviderRequestAzureAdProviderType value in schema order.
+func UpdateDcrProviderRequestAzureAdProviderTypeValues() []UpdateDcrProviderRequestAzureAdProviderType {
+	return []UpdateDcrProviderRequestAzureAdProviderType{
+		UpdateDcrProviderRequestAzureAdProviderTypeAzureAd,
+	}
+}
 func (e *UpdateDcrProviderRequestAzureAdProviderType) UnmarshalJSON(data []byte) error {
 	var v string
 	if err := json.Unmarshal(data, &v); err != nil {

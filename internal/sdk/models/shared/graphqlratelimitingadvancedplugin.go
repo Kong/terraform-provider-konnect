@@ -132,6 +132,14 @@ func (e CostStrategy) ToPointer() *CostStrategy {
 	return &e
 }
 
+// CostStrategyValues returns every known CostStrategy value in schema order.
+func CostStrategyValues() []CostStrategy {
+	return []CostStrategy{
+		CostStrategyDefault,
+		CostStrategyNodeQuantifier,
+	}
+}
+
 // IsExact returns true if the value matches a known enum value, false otherwise.
 func (e *CostStrategy) IsExact() bool {
 	if e != nil {
@@ -154,6 +162,15 @@ const (
 
 func (e GraphqlRateLimitingAdvancedPluginIdentifier) ToPointer() *GraphqlRateLimitingAdvancedPluginIdentifier {
 	return &e
+}
+
+// GraphqlRateLimitingAdvancedPluginIdentifierValues returns every known GraphqlRateLimitingAdvancedPluginIdentifier value in schema order.
+func GraphqlRateLimitingAdvancedPluginIdentifierValues() []GraphqlRateLimitingAdvancedPluginIdentifier {
+	return []GraphqlRateLimitingAdvancedPluginIdentifier{
+		GraphqlRateLimitingAdvancedPluginIdentifierConsumer,
+		GraphqlRateLimitingAdvancedPluginIdentifierCredential,
+		GraphqlRateLimitingAdvancedPluginIdentifierIP,
+	}
 }
 
 // IsExact returns true if the value matches a known enum value, false otherwise.
@@ -181,6 +198,16 @@ func (e GraphqlRateLimitingAdvancedPluginAuthProvider) ToPointer() *GraphqlRateL
 	return &e
 }
 
+// GraphqlRateLimitingAdvancedPluginAuthProviderValues returns every known GraphqlRateLimitingAdvancedPluginAuthProvider value in schema order.
+func GraphqlRateLimitingAdvancedPluginAuthProviderValues() []GraphqlRateLimitingAdvancedPluginAuthProvider {
+	return []GraphqlRateLimitingAdvancedPluginAuthProvider{
+		GraphqlRateLimitingAdvancedPluginAuthProviderAws,
+		GraphqlRateLimitingAdvancedPluginAuthProviderAzure,
+		GraphqlRateLimitingAdvancedPluginAuthProviderGcp,
+		GraphqlRateLimitingAdvancedPluginAuthProviderOauth,
+	}
+}
+
 // IsExact returns true if the value matches a known enum value, false otherwise.
 func (e *GraphqlRateLimitingAdvancedPluginAuthProvider) IsExact() bool {
 	if e != nil {
@@ -203,6 +230,15 @@ const (
 
 func (e GraphqlRateLimitingAdvancedPluginAuthMethod) ToPointer() *GraphqlRateLimitingAdvancedPluginAuthMethod {
 	return &e
+}
+
+// GraphqlRateLimitingAdvancedPluginAuthMethodValues returns every known GraphqlRateLimitingAdvancedPluginAuthMethod value in schema order.
+func GraphqlRateLimitingAdvancedPluginAuthMethodValues() []GraphqlRateLimitingAdvancedPluginAuthMethod {
+	return []GraphqlRateLimitingAdvancedPluginAuthMethod{
+		GraphqlRateLimitingAdvancedPluginAuthMethodClientSecretBasic,
+		GraphqlRateLimitingAdvancedPluginAuthMethodClientSecretJwt,
+		GraphqlRateLimitingAdvancedPluginAuthMethodClientSecretPost,
+	}
 }
 
 // IsExact returns true if the value matches a known enum value, false otherwise.
@@ -228,6 +264,14 @@ func (e GraphqlRateLimitingAdvancedPluginClientSecretJwtAlg) ToPointer() *Graphq
 	return &e
 }
 
+// GraphqlRateLimitingAdvancedPluginClientSecretJwtAlgValues returns every known GraphqlRateLimitingAdvancedPluginClientSecretJwtAlg value in schema order.
+func GraphqlRateLimitingAdvancedPluginClientSecretJwtAlgValues() []GraphqlRateLimitingAdvancedPluginClientSecretJwtAlg {
+	return []GraphqlRateLimitingAdvancedPluginClientSecretJwtAlg{
+		GraphqlRateLimitingAdvancedPluginClientSecretJwtAlgHs256,
+		GraphqlRateLimitingAdvancedPluginClientSecretJwtAlgHs512,
+	}
+}
+
 // IsExact returns true if the value matches a known enum value, false otherwise.
 func (e *GraphqlRateLimitingAdvancedPluginClientSecretJwtAlg) IsExact() bool {
 	if e != nil {
@@ -249,6 +293,14 @@ const (
 
 func (e GraphqlRateLimitingAdvancedPluginGrantType) ToPointer() *GraphqlRateLimitingAdvancedPluginGrantType {
 	return &e
+}
+
+// GraphqlRateLimitingAdvancedPluginGrantTypeValues returns every known GraphqlRateLimitingAdvancedPluginGrantType value in schema order.
+func GraphqlRateLimitingAdvancedPluginGrantTypeValues() []GraphqlRateLimitingAdvancedPluginGrantType {
+	return []GraphqlRateLimitingAdvancedPluginGrantType{
+		GraphqlRateLimitingAdvancedPluginGrantTypeClientCredentials,
+		GraphqlRateLimitingAdvancedPluginGrantTypePassword,
+	}
 }
 
 // IsExact returns true if the value matches a known enum value, false otherwise.
@@ -621,6 +673,15 @@ func (e GraphqlRateLimitingAdvancedPluginSentinelRole) ToPointer() *GraphqlRateL
 	return &e
 }
 
+// GraphqlRateLimitingAdvancedPluginSentinelRoleValues returns every known GraphqlRateLimitingAdvancedPluginSentinelRole value in schema order.
+func GraphqlRateLimitingAdvancedPluginSentinelRoleValues() []GraphqlRateLimitingAdvancedPluginSentinelRole {
+	return []GraphqlRateLimitingAdvancedPluginSentinelRole{
+		GraphqlRateLimitingAdvancedPluginSentinelRoleAny,
+		GraphqlRateLimitingAdvancedPluginSentinelRoleMaster,
+		GraphqlRateLimitingAdvancedPluginSentinelRoleSlave,
+	}
+}
+
 // IsExact returns true if the value matches a known enum value, false otherwise.
 func (e *GraphqlRateLimitingAdvancedPluginSentinelRole) IsExact() bool {
 	if e != nil {
@@ -869,6 +930,14 @@ func (e GraphqlRateLimitingAdvancedPluginStrategy) ToPointer() *GraphqlRateLimit
 	return &e
 }
 
+// GraphqlRateLimitingAdvancedPluginStrategyValues returns every known GraphqlRateLimitingAdvancedPluginStrategy value in schema order.
+func GraphqlRateLimitingAdvancedPluginStrategyValues() []GraphqlRateLimitingAdvancedPluginStrategy {
+	return []GraphqlRateLimitingAdvancedPluginStrategy{
+		GraphqlRateLimitingAdvancedPluginStrategyCluster,
+		GraphqlRateLimitingAdvancedPluginStrategyRedis,
+	}
+}
+
 // IsExact returns true if the value matches a known enum value, false otherwise.
 func (e *GraphqlRateLimitingAdvancedPluginStrategy) IsExact() bool {
 	if e != nil {
@@ -890,6 +959,14 @@ const (
 
 func (e GraphqlRateLimitingAdvancedPluginWindowType) ToPointer() *GraphqlRateLimitingAdvancedPluginWindowType {
 	return &e
+}
+
+// GraphqlRateLimitingAdvancedPluginWindowTypeValues returns every known GraphqlRateLimitingAdvancedPluginWindowType value in schema order.
+func GraphqlRateLimitingAdvancedPluginWindowTypeValues() []GraphqlRateLimitingAdvancedPluginWindowType {
+	return []GraphqlRateLimitingAdvancedPluginWindowType{
+		GraphqlRateLimitingAdvancedPluginWindowTypeFixed,
+		GraphqlRateLimitingAdvancedPluginWindowTypeSliding,
+	}
 }
 
 // IsExact returns true if the value matches a known enum value, false otherwise.
@@ -1076,6 +1153,16 @@ const (
 
 func (e GraphqlRateLimitingAdvancedPluginProtocols) ToPointer() *GraphqlRateLimitingAdvancedPluginProtocols {
 	return &e
+}
+
+// GraphqlRateLimitingAdvancedPluginProtocolsValues returns every known GraphqlRateLimitingAdvancedPluginProtocols value in schema order.
+func GraphqlRateLimitingAdvancedPluginProtocolsValues() []GraphqlRateLimitingAdvancedPluginProtocols {
+	return []GraphqlRateLimitingAdvancedPluginProtocols{
+		GraphqlRateLimitingAdvancedPluginProtocolsGrpc,
+		GraphqlRateLimitingAdvancedPluginProtocolsGrpcs,
+		GraphqlRateLimitingAdvancedPluginProtocolsHTTP,
+		GraphqlRateLimitingAdvancedPluginProtocolsHTTPS,
+	}
 }
 
 // IsExact returns true if the value matches a known enum value, false otherwise.

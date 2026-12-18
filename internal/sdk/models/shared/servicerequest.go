@@ -49,6 +49,22 @@ func (e ServiceRequestProtocol) ToPointer() *ServiceRequestProtocol {
 	return &e
 }
 
+// ServiceRequestProtocolValues returns every known ServiceRequestProtocol value in schema order.
+func ServiceRequestProtocolValues() []ServiceRequestProtocol {
+	return []ServiceRequestProtocol{
+		ServiceRequestProtocolGrpc,
+		ServiceRequestProtocolGrpcs,
+		ServiceRequestProtocolHTTP,
+		ServiceRequestProtocolHTTPS,
+		ServiceRequestProtocolTCP,
+		ServiceRequestProtocolTLS,
+		ServiceRequestProtocolTLSPassthrough,
+		ServiceRequestProtocolUDP,
+		ServiceRequestProtocolWs,
+		ServiceRequestProtocolWss,
+	}
+}
+
 // IsExact returns true if the value matches a known enum value, false otherwise.
 func (e *ServiceRequestProtocol) IsExact() bool {
 	if e != nil {

@@ -7,15 +7,16 @@ import (
 )
 
 type AICostExemptBudget struct {
-	CreatedAt types.String                  `tfsdk:"created_at"`
-	CreatedBy types.String                  `tfsdk:"created_by"`
-	ID        types.String                  `tfsdk:"id"`
-	Labels    map[string]types.String       `tfsdk:"labels"`
-	ManagedBy map[string]types.String       `tfsdk:"managed_by"`
-	Name      types.String                  `tfsdk:"name"`
-	Posture   types.String                  `tfsdk:"posture"`
-	Priority  types.Int64                   `tfsdk:"priority"`
-	Scope     *AICostExemptBudgetInputScope `tfsdk:"scope"`
-	UpdatedAt types.String                  `tfsdk:"updated_at"`
-	Validity  *Validity                     `tfsdk:"validity"`
+	CreatedAt   types.String                  `tfsdk:"created_at"`
+	CreatedBy   types.String                  `tfsdk:"created_by"`
+	Enforcement *AICostBudgetEnforcement      `tfsdk:"enforcement"`
+	ID          types.String                  `tfsdk:"id"`
+	Labels      map[string]types.String       `tfsdk:"labels"`
+	ManagedBy   map[string]types.String       `tfsdk:"managed_by"`
+	Name        types.String                  `tfsdk:"name"`
+	Posture     types.String                  `tfsdk:"posture"`
+	Priority    types.Int64                   `tfsdk:"priority"`
+	Scope       *AICostExemptBudgetInputScope `tfsdk:"scope"`
+	UpdatedAt   types.String                  `tfsdk:"updated_at"`
+	Validity    *Validity                     `tfsdk:"validity"`
 }

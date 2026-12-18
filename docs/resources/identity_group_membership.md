@@ -17,8 +17,9 @@ resource "konnect_identity_group_membership" "my_identitygroupmembership" {
   directory_id = "8a58fdbf-43c1-44f4-a374-04256712d369"
   group_id     = "7f2a67a4-2de2-4271-86de-6be741d5ce51"
   member = {
-    id   = "5f9fd312-a987-4628-b4c5-bb4f4fddd5f7"
-    type = "principal"
+    entity_type = "group"
+    id          = "5f9fd312-a987-4628-b4c5-bb4f4fddd5f7"
+    type        = "principal"
   }
 }
 ```
@@ -30,7 +31,11 @@ resource "konnect_identity_group_membership" "my_identitygroupmembership" {
 
 - `directory_id` (String) ID of the directory. Requires replacement if changed.
 - `group_id` (String) Unique identifier of the group (UUID format). Requires replacement if changed.
-- `member` (Attributes) Identifies a single member (principal or group) of a group. Requires replacement if changed. (see [below for nested schema](#nestedatt--member))
+- `member` (Attributes) Identifies a single member (principal or group) to add to a group. Supply `entity_type`; the deprecated
+`type` is accepted as an alias. `entity_type` and `type` may both be supplied only if they are identical;
+otherwise the request is rejected with a 400, as is supplying neither.
+If `entity_type` is present, `id` must refer to an entity of that type.
+Requires replacement if changed. (see [below for nested schema](#nestedatt--member))
 
 ### Read-Only
 
@@ -43,11 +48,37 @@ resource "konnect_identity_group_membership" "my_identitygroupmembership" {
 Required:
 
 - `id` (String) Contains a unique identifier used for this resource. Requires replacement if changed.
-- `type` (String) Classifies the kind of member referenced by a group membership entry. possible known values include one of ["principal", "group"]; Requires replacement if changed.
+
+Optional:
+
+- `entity_type` (String) Which collection of endpoints manages the entity: a `principal` is managed under
+`/directories/{directoryId}/principals/{principalId}`, a `group` under
+`/directories/{directoryId}/groups/{groupId}`. This is distinct from `kind`, which classifies the entity.
+A stored type this API does not recognize is reported as `principal`.
+possible known values include one of ["principal", "group"]; Requires replacement if changed.
+- `type` (String, Deprecated) Deprecated: use `entity_type`. Classifies the member referenced by a group membership entry. possible known values include one of ["principal", "group"]; Requires replacement if changed.
 
 Read-Only:
 
-- `display_name` (String) Human-readable name of the member. For a principal, its `display_name`; for a group, its `name`.
+- `display_name` (String) Human-readable name of the member - the principal's `display_name`.
+
+Human-readable name of the member - the group's `name`.
+- `kind` (String) Classifies the kind of principal. `principal` is an unclassified principal, `user` is a human
+in the organization, and `agent` is a deployed AI agent.
+A stored type this API does not recognize is reported as `principal`.
+
+
+Classifies the kind of group. There are three group kinds: `group`,
+`team`, and `project`. `group` is the default policy-attachment point
+for access across principals. `team` is a node of the organization
+chart: its members are principals of kind `user` and other `team`
+groups, and it may carry a `team_manager` custom identity referencing
+a principal of kind `user`. `project` groups `user` and `agent`
+principals. Groups do not admit groups or projects as members, and
+projects cannot be members of groups.
+
+Teams come from the organization import; of the three group kinds,
+only `group` and `project` are mutable through this API.
 
 ## Import
 

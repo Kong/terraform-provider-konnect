@@ -172,7 +172,7 @@ func (r *EventGatewayClusterPolicyAclsResourceModel) ToSharedEventGatewayACLsPol
 	rules := make([]shared.EventGatewayACLRule, 0, len(r.Config.Rules))
 	for rulesIndex := range r.Config.Rules {
 		resourceType := shared.ResourceType(r.Config.Rules[rulesIndex].ResourceType.ValueString())
-		action := shared.Action(r.Config.Rules[rulesIndex].Action.ValueString())
+		action := shared.EventGatewayACLRuleAction(r.Config.Rules[rulesIndex].Action.ValueString())
 		operationsVar := make([]shared.EventGatewayACLOperation, 0, len(r.Config.Rules[rulesIndex].Operations))
 		for operationsIndex := range r.Config.Rules[rulesIndex].Operations {
 			name1 := shared.Name(r.Config.Rules[rulesIndex].Operations[operationsIndex].Name.ValueString())

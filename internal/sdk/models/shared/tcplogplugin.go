@@ -249,6 +249,22 @@ func (e TCPLogPluginProtocols) ToPointer() *TCPLogPluginProtocols {
 	return &e
 }
 
+// TCPLogPluginProtocolsValues returns every known TCPLogPluginProtocols value in schema order.
+func TCPLogPluginProtocolsValues() []TCPLogPluginProtocols {
+	return []TCPLogPluginProtocols{
+		TCPLogPluginProtocolsGrpc,
+		TCPLogPluginProtocolsGrpcs,
+		TCPLogPluginProtocolsHTTP,
+		TCPLogPluginProtocolsHTTPS,
+		TCPLogPluginProtocolsTCP,
+		TCPLogPluginProtocolsTLS,
+		TCPLogPluginProtocolsTLSPassthrough,
+		TCPLogPluginProtocolsUDP,
+		TCPLogPluginProtocolsWs,
+		TCPLogPluginProtocolsWss,
+	}
+}
+
 // IsExact returns true if the value matches a known enum value, false otherwise.
 func (e *TCPLogPluginProtocols) IsExact() bool {
 	if e != nil {

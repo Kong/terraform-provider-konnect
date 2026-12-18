@@ -17,6 +17,13 @@ const (
 func (e UpdateDcrProviderRequestCurityProviderType) ToPointer() *UpdateDcrProviderRequestCurityProviderType {
 	return &e
 }
+
+// UpdateDcrProviderRequestCurityProviderTypeValues returns every known UpdateDcrProviderRequestCurityProviderType value in schema order.
+func UpdateDcrProviderRequestCurityProviderTypeValues() []UpdateDcrProviderRequestCurityProviderType {
+	return []UpdateDcrProviderRequestCurityProviderType{
+		UpdateDcrProviderRequestCurityProviderTypeCurity,
+	}
+}
 func (e *UpdateDcrProviderRequestCurityProviderType) UnmarshalJSON(data []byte) error {
 	var v string
 	if err := json.Unmarshal(data, &v); err != nil {

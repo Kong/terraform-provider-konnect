@@ -136,6 +136,16 @@ func (e KafkaUpstreamPluginMechanism) ToPointer() *KafkaUpstreamPluginMechanism 
 	return &e
 }
 
+// KafkaUpstreamPluginMechanismValues returns every known KafkaUpstreamPluginMechanism value in schema order.
+func KafkaUpstreamPluginMechanismValues() []KafkaUpstreamPluginMechanism {
+	return []KafkaUpstreamPluginMechanism{
+		KafkaUpstreamPluginMechanismOauthbearer,
+		KafkaUpstreamPluginMechanismPlain,
+		KafkaUpstreamPluginMechanismScramSha256,
+		KafkaUpstreamPluginMechanismScramSha512,
+	}
+}
+
 // IsExact returns true if the value matches a known enum value, false otherwise.
 func (e *KafkaUpstreamPluginMechanism) IsExact() bool {
 	if e != nil {
@@ -225,6 +235,13 @@ const (
 
 func (e KafkaUpstreamPluginStrategy) ToPointer() *KafkaUpstreamPluginStrategy {
 	return &e
+}
+
+// KafkaUpstreamPluginStrategyValues returns every known KafkaUpstreamPluginStrategy value in schema order.
+func KafkaUpstreamPluginStrategyValues() []KafkaUpstreamPluginStrategy {
+	return []KafkaUpstreamPluginStrategy{
+		KafkaUpstreamPluginStrategySasl,
+	}
 }
 func (e *KafkaUpstreamPluginStrategy) UnmarshalJSON(data []byte) error {
 	var v string
@@ -354,6 +371,16 @@ func (e KafkaUpstreamPluginCompressionType) ToPointer() *KafkaUpstreamPluginComp
 	return &e
 }
 
+// KafkaUpstreamPluginCompressionTypeValues returns every known KafkaUpstreamPluginCompressionType value in schema order.
+func KafkaUpstreamPluginCompressionTypeValues() []KafkaUpstreamPluginCompressionType {
+	return []KafkaUpstreamPluginCompressionType{
+		KafkaUpstreamPluginCompressionTypeGzip,
+		KafkaUpstreamPluginCompressionTypeLz4,
+		KafkaUpstreamPluginCompressionTypeNone,
+		KafkaUpstreamPluginCompressionTypeSnappy,
+	}
+}
+
 // IsExact returns true if the value matches a known enum value, false otherwise.
 func (e *KafkaUpstreamPluginCompressionType) IsExact() bool {
 	if e != nil {
@@ -399,6 +426,15 @@ const (
 
 func (e KafkaUpstreamPluginRepeatedHeadersBehavior) ToPointer() *KafkaUpstreamPluginRepeatedHeadersBehavior {
 	return &e
+}
+
+// KafkaUpstreamPluginRepeatedHeadersBehaviorValues returns every known KafkaUpstreamPluginRepeatedHeadersBehavior value in schema order.
+func KafkaUpstreamPluginRepeatedHeadersBehaviorValues() []KafkaUpstreamPluginRepeatedHeadersBehavior {
+	return []KafkaUpstreamPluginRepeatedHeadersBehavior{
+		KafkaUpstreamPluginRepeatedHeadersBehaviorConcatenateByComma,
+		KafkaUpstreamPluginRepeatedHeadersBehaviorRetainDuplicates,
+		KafkaUpstreamPluginRepeatedHeadersBehaviorTakeFirst,
+	}
 }
 
 // IsExact returns true if the value matches a known enum value, false otherwise.
@@ -494,6 +530,15 @@ func (e KafkaUpstreamPluginProducerRequestAcks) ToPointer() *KafkaUpstreamPlugin
 	return &e
 }
 
+// KafkaUpstreamPluginProducerRequestAcksValues returns every known KafkaUpstreamPluginProducerRequestAcks value in schema order.
+func KafkaUpstreamPluginProducerRequestAcksValues() []KafkaUpstreamPluginProducerRequestAcks {
+	return []KafkaUpstreamPluginProducerRequestAcks{
+		KafkaUpstreamPluginProducerRequestAcksMinus1,
+		KafkaUpstreamPluginProducerRequestAcksZero,
+		KafkaUpstreamPluginProducerRequestAcksOne,
+	}
+}
+
 // IsExact returns true if the value matches a known enum value, false otherwise.
 func (e *KafkaUpstreamPluginProducerRequestAcks) IsExact() bool {
 	if e != nil {
@@ -548,6 +593,15 @@ func (e KafkaUpstreamPluginMode) ToPointer() *KafkaUpstreamPluginMode {
 	return &e
 }
 
+// KafkaUpstreamPluginModeValues returns every known KafkaUpstreamPluginMode value in schema order.
+func KafkaUpstreamPluginModeValues() []KafkaUpstreamPluginMode {
+	return []KafkaUpstreamPluginMode{
+		KafkaUpstreamPluginModeBasic,
+		KafkaUpstreamPluginModeNone,
+		KafkaUpstreamPluginModeOauth2,
+	}
+}
+
 // IsExact returns true if the value matches a known enum value, false otherwise.
 func (e *KafkaUpstreamPluginMode) IsExact() bool {
 	if e != nil {
@@ -569,6 +623,14 @@ const (
 
 func (e KafkaUpstreamPluginGrantType) ToPointer() *KafkaUpstreamPluginGrantType {
 	return &e
+}
+
+// KafkaUpstreamPluginGrantTypeValues returns every known KafkaUpstreamPluginGrantType value in schema order.
+func KafkaUpstreamPluginGrantTypeValues() []KafkaUpstreamPluginGrantType {
+	return []KafkaUpstreamPluginGrantType{
+		KafkaUpstreamPluginGrantTypeClientCredentials,
+		KafkaUpstreamPluginGrantTypePassword,
+	}
 }
 
 // IsExact returns true if the value matches a known enum value, false otherwise.
@@ -703,6 +765,16 @@ func (e KafkaUpstreamPluginAuthMethod) ToPointer() *KafkaUpstreamPluginAuthMetho
 	return &e
 }
 
+// KafkaUpstreamPluginAuthMethodValues returns every known KafkaUpstreamPluginAuthMethod value in schema order.
+func KafkaUpstreamPluginAuthMethodValues() []KafkaUpstreamPluginAuthMethod {
+	return []KafkaUpstreamPluginAuthMethod{
+		KafkaUpstreamPluginAuthMethodClientSecretBasic,
+		KafkaUpstreamPluginAuthMethodClientSecretJwt,
+		KafkaUpstreamPluginAuthMethodClientSecretPost,
+		KafkaUpstreamPluginAuthMethodNone,
+	}
+}
+
 // IsExact returns true if the value matches a known enum value, false otherwise.
 func (e *KafkaUpstreamPluginAuthMethod) IsExact() bool {
 	if e != nil {
@@ -724,6 +796,14 @@ const (
 
 func (e KafkaUpstreamPluginClientSecretJwtAlg) ToPointer() *KafkaUpstreamPluginClientSecretJwtAlg {
 	return &e
+}
+
+// KafkaUpstreamPluginClientSecretJwtAlgValues returns every known KafkaUpstreamPluginClientSecretJwtAlg value in schema order.
+func KafkaUpstreamPluginClientSecretJwtAlgValues() []KafkaUpstreamPluginClientSecretJwtAlg {
+	return []KafkaUpstreamPluginClientSecretJwtAlg{
+		KafkaUpstreamPluginClientSecretJwtAlgHs256,
+		KafkaUpstreamPluginClientSecretJwtAlgHs512,
+	}
 }
 
 // IsExact returns true if the value matches a known enum value, false otherwise.
@@ -930,6 +1010,14 @@ func (e KafkaUpstreamPluginPayloadEncoding) ToPointer() *KafkaUpstreamPluginPayl
 	return &e
 }
 
+// KafkaUpstreamPluginPayloadEncodingValues returns every known KafkaUpstreamPluginPayloadEncoding value in schema order.
+func KafkaUpstreamPluginPayloadEncodingValues() []KafkaUpstreamPluginPayloadEncoding {
+	return []KafkaUpstreamPluginPayloadEncoding{
+		KafkaUpstreamPluginPayloadEncodingAvroJSON,
+		KafkaUpstreamPluginPayloadEncodingSimpleJSON,
+	}
+}
+
 // IsExact returns true if the value matches a known enum value, false otherwise.
 func (e *KafkaUpstreamPluginPayloadEncoding) IsExact() bool {
 	if e != nil {
@@ -992,6 +1080,14 @@ const (
 
 func (e KafkaUpstreamPluginConfigPayloadEncoding) ToPointer() *KafkaUpstreamPluginConfigPayloadEncoding {
 	return &e
+}
+
+// KafkaUpstreamPluginConfigPayloadEncodingValues returns every known KafkaUpstreamPluginConfigPayloadEncoding value in schema order.
+func KafkaUpstreamPluginConfigPayloadEncodingValues() []KafkaUpstreamPluginConfigPayloadEncoding {
+	return []KafkaUpstreamPluginConfigPayloadEncoding{
+		KafkaUpstreamPluginConfigPayloadEncodingAvroJSON,
+		KafkaUpstreamPluginConfigPayloadEncodingSimpleJSON,
+	}
 }
 
 // IsExact returns true if the value matches a known enum value, false otherwise.
@@ -1525,6 +1621,16 @@ const (
 
 func (e KafkaUpstreamPluginProtocols) ToPointer() *KafkaUpstreamPluginProtocols {
 	return &e
+}
+
+// KafkaUpstreamPluginProtocolsValues returns every known KafkaUpstreamPluginProtocols value in schema order.
+func KafkaUpstreamPluginProtocolsValues() []KafkaUpstreamPluginProtocols {
+	return []KafkaUpstreamPluginProtocols{
+		KafkaUpstreamPluginProtocolsGrpc,
+		KafkaUpstreamPluginProtocolsGrpcs,
+		KafkaUpstreamPluginProtocolsHTTP,
+		KafkaUpstreamPluginProtocolsHTTPS,
+	}
 }
 
 // IsExact returns true if the value matches a known enum value, false otherwise.

@@ -20,6 +20,14 @@ func (e CreateAPIProductVersionDTOPublishStatus) ToPointer() *CreateAPIProductVe
 	return &e
 }
 
+// CreateAPIProductVersionDTOPublishStatusValues returns every known CreateAPIProductVersionDTOPublishStatus value in schema order.
+func CreateAPIProductVersionDTOPublishStatusValues() []CreateAPIProductVersionDTOPublishStatus {
+	return []CreateAPIProductVersionDTOPublishStatus{
+		CreateAPIProductVersionDTOPublishStatusUnpublished,
+		CreateAPIProductVersionDTOPublishStatusPublished,
+	}
+}
+
 // IsExact returns true if the value matches a known enum value, false otherwise.
 func (e *CreateAPIProductVersionDTOPublishStatus) IsExact() bool {
 	if e != nil {

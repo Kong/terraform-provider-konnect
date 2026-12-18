@@ -24,6 +24,12 @@ func (r *CloudGatewayPrivateDNSResourceModel) RefreshFromSharedPrivateDNSRespons
 			r.EntityVersion = r.AwsPrivateDNSResolverResponse.EntityVersion
 			r.AwsPrivateDNSResolverResponse.ID = types.StringValue(resp.AwsPrivateDNSResolverResponse.ID)
 			r.ID = r.AwsPrivateDNSResolverResponse.ID
+			if len(resp.AwsPrivateDNSResolverResponse.ManagedBy) > 0 {
+				r.AwsPrivateDNSResolverResponse.ManagedBy = make(map[string]types.String, len(resp.AwsPrivateDNSResolverResponse.ManagedBy))
+				for key, value := range resp.AwsPrivateDNSResolverResponse.ManagedBy {
+					r.AwsPrivateDNSResolverResponse.ManagedBy[key] = types.StringValue(value)
+				}
+			}
 			r.AwsPrivateDNSResolverResponse.Name = types.StringValue(resp.AwsPrivateDNSResolverResponse.Name)
 			r.Name = r.AwsPrivateDNSResolverResponse.Name
 			r.AwsPrivateDNSResolverResponse.PrivateDNSAttachmentConfig = &tfTypes.AwsPrivateDNSResolverAttachmentConfig{}
@@ -56,6 +62,12 @@ func (r *CloudGatewayPrivateDNSResourceModel) RefreshFromSharedPrivateDNSRespons
 			r.EntityVersion = r.AwsPrivateHostedZoneResponse.EntityVersion
 			r.AwsPrivateHostedZoneResponse.ID = types.StringValue(resp.AwsPrivateHostedZoneResponse.ID)
 			r.ID = r.AwsPrivateHostedZoneResponse.ID
+			if len(resp.AwsPrivateHostedZoneResponse.ManagedBy) > 0 {
+				r.AwsPrivateHostedZoneResponse.ManagedBy = make(map[string]types.String, len(resp.AwsPrivateHostedZoneResponse.ManagedBy))
+				for key1, value1 := range resp.AwsPrivateHostedZoneResponse.ManagedBy {
+					r.AwsPrivateHostedZoneResponse.ManagedBy[key1] = types.StringValue(value1)
+				}
+			}
 			r.AwsPrivateHostedZoneResponse.Name = types.StringValue(resp.AwsPrivateHostedZoneResponse.Name)
 			r.Name = r.AwsPrivateHostedZoneResponse.Name
 			r.AwsPrivateHostedZoneResponse.PrivateDNSAttachmentConfig = &tfTypes.AwsPrivateHostedZoneAttachmentConfig{}
@@ -77,6 +89,12 @@ func (r *CloudGatewayPrivateDNSResourceModel) RefreshFromSharedPrivateDNSRespons
 			r.EntityVersion = r.AzurePrivateDNSResolverResponse.EntityVersion
 			r.AzurePrivateDNSResolverResponse.ID = types.StringValue(resp.AzurePrivateDNSResolverResponse.ID)
 			r.ID = r.AzurePrivateDNSResolverResponse.ID
+			if len(resp.AzurePrivateDNSResolverResponse.ManagedBy) > 0 {
+				r.AzurePrivateDNSResolverResponse.ManagedBy = make(map[string]types.String, len(resp.AzurePrivateDNSResolverResponse.ManagedBy))
+				for key2, value2 := range resp.AzurePrivateDNSResolverResponse.ManagedBy {
+					r.AzurePrivateDNSResolverResponse.ManagedBy[key2] = types.StringValue(value2)
+				}
+			}
 			r.AzurePrivateDNSResolverResponse.Name = types.StringValue(resp.AzurePrivateDNSResolverResponse.Name)
 			r.Name = r.AzurePrivateDNSResolverResponse.Name
 			r.AzurePrivateDNSResolverResponse.PrivateDNSAttachmentConfig = &tfTypes.AwsPrivateDNSResolverAttachmentConfig{}
@@ -109,6 +127,12 @@ func (r *CloudGatewayPrivateDNSResourceModel) RefreshFromSharedPrivateDNSRespons
 			r.EntityVersion = r.AzurePrivateHostedZoneResponse.EntityVersion
 			r.AzurePrivateHostedZoneResponse.ID = types.StringValue(resp.AzurePrivateHostedZoneResponse.ID)
 			r.ID = r.AzurePrivateHostedZoneResponse.ID
+			if len(resp.AzurePrivateHostedZoneResponse.ManagedBy) > 0 {
+				r.AzurePrivateHostedZoneResponse.ManagedBy = make(map[string]types.String, len(resp.AzurePrivateHostedZoneResponse.ManagedBy))
+				for key3, value3 := range resp.AzurePrivateHostedZoneResponse.ManagedBy {
+					r.AzurePrivateHostedZoneResponse.ManagedBy[key3] = types.StringValue(value3)
+				}
+			}
 			r.AzurePrivateHostedZoneResponse.Name = types.StringValue(resp.AzurePrivateHostedZoneResponse.Name)
 			r.Name = r.AzurePrivateHostedZoneResponse.Name
 			r.AzurePrivateHostedZoneResponse.PrivateDNSAttachmentConfig = &tfTypes.AzurePrivateHostedZoneAttachmentConfig{}
@@ -134,6 +158,12 @@ func (r *CloudGatewayPrivateDNSResourceModel) RefreshFromSharedPrivateDNSRespons
 			r.EntityVersion = r.GcpPrivateHostedZoneResponse.EntityVersion
 			r.GcpPrivateHostedZoneResponse.ID = types.StringValue(resp.GcpPrivateHostedZoneResponse.ID)
 			r.ID = r.GcpPrivateHostedZoneResponse.ID
+			if len(resp.GcpPrivateHostedZoneResponse.ManagedBy) > 0 {
+				r.GcpPrivateHostedZoneResponse.ManagedBy = make(map[string]types.String, len(resp.GcpPrivateHostedZoneResponse.ManagedBy))
+				for key4, value4 := range resp.GcpPrivateHostedZoneResponse.ManagedBy {
+					r.GcpPrivateHostedZoneResponse.ManagedBy[key4] = types.StringValue(value4)
+				}
+			}
 			r.GcpPrivateHostedZoneResponse.Name = types.StringValue(resp.GcpPrivateHostedZoneResponse.Name)
 			r.Name = r.GcpPrivateHostedZoneResponse.Name
 			r.GcpPrivateHostedZoneResponse.PrivateDNSAttachmentConfig = &tfTypes.GcpPrivateHostedZoneAttachmentConfig{}
@@ -217,6 +247,13 @@ func (r *CloudGatewayPrivateDNSResourceModel) ToSharedCreatePrivateDNSRequest(ct
 		*name = r.Name.ValueString()
 	} else {
 		name = nil
+	}
+	managedBy := make(map[string]string)
+	for managedByKey := range r.ManagedBy {
+		var managedByInst string
+		managedByInst = r.ManagedBy[managedByKey].ValueString()
+
+		managedBy[managedByKey] = managedByInst
 	}
 	var privateDNSAttachmentConfig *shared.PrivateDNSAttachmentConfig
 	if r.PrivateDNSAttachmentConfig != nil {
@@ -343,6 +380,7 @@ func (r *CloudGatewayPrivateDNSResourceModel) ToSharedCreatePrivateDNSRequest(ct
 	}
 	out := shared.CreatePrivateDNSRequest{
 		Name:                       name,
+		ManagedBy:                  managedBy,
 		PrivateDNSAttachmentConfig: privateDNSAttachmentConfig,
 	}
 

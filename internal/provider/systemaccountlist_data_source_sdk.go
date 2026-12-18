@@ -28,6 +28,12 @@ func (r *SystemAccountListDataSourceModel) RefreshFromSharedSystemAccountCollect
 				data.Description = types.StringPointerValue(dataItem.Description)
 				data.ID = types.StringPointerValue(dataItem.ID)
 				data.KonnectManaged = types.BoolPointerValue(dataItem.KonnectManaged)
+				if len(dataItem.ManagedBy) > 0 {
+					data.ManagedBy = make(map[string]types.String, len(dataItem.ManagedBy))
+					for key, value := range dataItem.ManagedBy {
+						data.ManagedBy[key] = types.StringValue(value)
+					}
+				}
 				data.Name = types.StringPointerValue(dataItem.Name)
 				data.UpdatedAt = types.StringPointerValue(typeconvert.TimePointerToStringPointer(dataItem.UpdatedAt))
 
@@ -90,10 +96,38 @@ func (r *SystemAccountListDataSourceModel) ToOperationsGetSystemAccountsRequest(
 		} else {
 			konnectManaged = nil
 		}
+		managedBy := make(map[string]shared.LegacyStringFieldFilterWithExists)
+		for managedByKey := range r.Filter.ManagedBy {
+			eq2 := new(string)
+			if !r.Filter.ManagedBy[managedByKey].Eq.IsUnknown() && !r.Filter.ManagedBy[managedByKey].Eq.IsNull() {
+				*eq2 = r.Filter.ManagedBy[managedByKey].Eq.ValueString()
+			} else {
+				eq2 = nil
+			}
+			contains2 := new(string)
+			if !r.Filter.ManagedBy[managedByKey].Contains.IsUnknown() && !r.Filter.ManagedBy[managedByKey].Contains.IsNull() {
+				*contains2 = r.Filter.ManagedBy[managedByKey].Contains.ValueString()
+			} else {
+				contains2 = nil
+			}
+			exists := new(bool)
+			if !r.Filter.ManagedBy[managedByKey].Exists.IsUnknown() && !r.Filter.ManagedBy[managedByKey].Exists.IsNull() {
+				*exists = r.Filter.ManagedBy[managedByKey].Exists.ValueBool()
+			} else {
+				exists = nil
+			}
+			managedByInst := shared.LegacyStringFieldFilterWithExists{
+				Eq:       eq2,
+				Contains: contains2,
+				Exists:   exists,
+			}
+			managedBy[managedByKey] = managedByInst
+		}
 		filter = &operations.QueryParamFilter{
 			Name:           name,
 			Description:    description,
 			KonnectManaged: konnectManaged,
+			ManagedBy:      managedBy,
 		}
 	}
 	out := operations.GetSystemAccountsRequest{

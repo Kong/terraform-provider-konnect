@@ -10,57 +10,141 @@ import (
 type RoleName string
 
 const (
-	RoleNameAdmin                     RoleName = "Admin"
-	RoleNameAppearanceMaintainer      RoleName = "Appearance Maintainer"
-	RoleNameApplicationRegistration   RoleName = "Application Registration"
-	RoleNameCertificateAdmin          RoleName = "Certificate Admin"
-	RoleNameCloudGatewayClusterAdmin  RoleName = "Cloud Gateway Cluster Admin"
-	RoleNameCloudGatewayClusterViewer RoleName = "Cloud Gateway Cluster Viewer"
-	RoleNameConsumerAdmin             RoleName = "Consumer Admin"
-	RoleNameConnector                 RoleName = "Connector"
-	RoleNameCreator                   RoleName = "Creator"
-	RoleNameDebugSessionCreator       RoleName = "Debug Session Creator"
-	RoleNameDeployer                  RoleName = "Deployer"
-	RoleNameDiscoveryAdmin            RoleName = "Discovery Admin"
-	RoleNameDiscoveryViewer           RoleName = "Discovery Viewer"
-	RoleNameEditor                    RoleName = "Editor"
-	RoleNameGatewayServiceAdmin       RoleName = "Gateway Service Admin"
-	RoleNameIntegrationAdmin          RoleName = "Integration Admin"
-	RoleNameIntegrationViewer         RoleName = "Integration Viewer"
-	RoleNameKeyAdmin                  RoleName = "Key Admin"
-	RoleNameMaintainer                RoleName = "Maintainer"
-	RoleNameNetworkAdmin              RoleName = "Network Admin"
-	RoleNameNetworkCreator            RoleName = "Network Creator"
-	RoleNameNetworkViewer             RoleName = "Network Viewer"
-	RoleNamePluginAdmin               RoleName = "Plugin Admin"
-	RoleNamePluginsAdmin              RoleName = "Plugins Admin"
-	RoleNameProductPublisher          RoleName = "Product Publisher"
-	RoleNamePublisher                 RoleName = "Publisher"
-	RoleNameRouteAdmin                RoleName = "Route Admin"
-	RoleNameSniAdmin                  RoleName = "SNI Admin"
-	RoleNameScorecardAdmin            RoleName = "Scorecard Admin"
-	RoleNameScorecardViewer           RoleName = "Scorecard Viewer"
-	RoleNameServiceAdmin              RoleName = "Service Admin"
-	RoleNameServiceCreator            RoleName = "Service Creator"
-	RoleNameServiceViewer             RoleName = "Service Viewer"
-	RoleNameUpstreamAdmin             RoleName = "Upstream Admin"
-	RoleNameVaultAdmin                RoleName = "Vault Admin"
-	RoleNameViewer                    RoleName = "Viewer"
-	RoleNameRegistrationApprover      RoleName = "Registration Approver"
-	RoleNameContentEditor             RoleName = "Content Editor"
-	RoleNameAddOnAdmin                RoleName = "Add On Admin"
-	RoleNameAddOnViewer               RoleName = "Add On Viewer"
+	RoleNameAdmin                        RoleName = "Admin"
+	RoleNameAiGatewaysAdmin              RoleName = "AI Gateways Admin"
+	RoleNameAiGatewaysCreator            RoleName = "AI Gateways Creator"
+	RoleNameAiGatewaysViewer             RoleName = "AI Gateways Viewer"
+	RoleNameAppearanceMaintainer         RoleName = "Appearance Maintainer"
+	RoleNameApplicationRegistration      RoleName = "Application Registration"
+	RoleNameCertificateAdmin             RoleName = "Certificate Admin"
+	RoleNameCloudGatewayClusterAdmin     RoleName = "Cloud Gateway Cluster Admin"
+	RoleNameCloudGatewayClusterViewer    RoleName = "Cloud Gateway Cluster Viewer"
+	RoleNameConsumerAdmin                RoleName = "Consumer Admin"
+	RoleNameConnector                    RoleName = "Connector"
+	RoleNameCreator                      RoleName = "Creator"
+	RoleNameDebugSessionCreator          RoleName = "Debug Session Creator"
+	RoleNameDeployer                     RoleName = "Deployer"
+	RoleNameDiscoveryAdmin               RoleName = "Discovery Admin"
+	RoleNameDiscoveryViewer              RoleName = "Discovery Viewer"
+	RoleNameEditor                       RoleName = "Editor"
+	RoleNameGatewayServiceAdmin          RoleName = "Gateway Service Admin"
+	RoleNameIntegrationAdmin             RoleName = "Integration Admin"
+	RoleNameIntegrationViewer            RoleName = "Integration Viewer"
+	RoleNameKeyAdmin                     RoleName = "Key Admin"
+	RoleNameMaintainer                   RoleName = "Maintainer"
+	RoleNameModelAdmin                   RoleName = "Model Admin"
+	RoleNameModelCreator                 RoleName = "Model Creator"
+	RoleNameModelViewer                  RoleName = "Model Viewer"
+	RoleNameNetworkAdmin                 RoleName = "Network Admin"
+	RoleNameNetworkCreator               RoleName = "Network Creator"
+	RoleNameNetworkViewer                RoleName = "Network Viewer"
+	RoleNamePluginAdmin                  RoleName = "Plugin Admin"
+	RoleNamePluginsAdmin                 RoleName = "Plugins Admin"
+	RoleNameProductPublisher             RoleName = "Product Publisher"
+	RoleNamePublisher                    RoleName = "Publisher"
+	RoleNameRouteAdmin                   RoleName = "Route Admin"
+	RoleNameSniAdmin                     RoleName = "SNI Admin"
+	RoleNameScorecardAdmin               RoleName = "Scorecard Admin"
+	RoleNameScorecardViewer              RoleName = "Scorecard Viewer"
+	RoleNameServiceAdmin                 RoleName = "Service Admin"
+	RoleNameServiceCreator               RoleName = "Service Creator"
+	RoleNameServiceViewer                RoleName = "Service Viewer"
+	RoleNameUpstreamAdmin                RoleName = "Upstream Admin"
+	RoleNameVaultAdmin                   RoleName = "Vault Admin"
+	RoleNameViewer                       RoleName = "Viewer"
+	RoleNameWorkspaceAdmin               RoleName = "Workspace Admin"
+	RoleNameWorkspaceCertificateAdmin    RoleName = "Workspace Certificate Admin"
+	RoleNameWorkspaceConsumerAdmin       RoleName = "Workspace Consumer Admin"
+	RoleNameWorkspaceCreator             RoleName = "Workspace Creator"
+	RoleNameWorkspaceDeployer            RoleName = "Workspace Deployer"
+	RoleNameWorkspaceGatewayServiceAdmin RoleName = "Workspace Gateway Service Admin"
+	RoleNameWorkspaceKeyAdmin            RoleName = "Workspace Key Admin"
+	RoleNameWorkspacePluginAdmin         RoleName = "Workspace Plugin Admin"
+	RoleNameWorkspaceRouteAdmin          RoleName = "Workspace Route Admin"
+	RoleNameWorkspaceSniAdmin            RoleName = "Workspace SNI Admin"
+	RoleNameWorkspaceUpstreamAdmin       RoleName = "Workspace Upstream Admin"
+	RoleNameWorkspaceVaultAdmin          RoleName = "Workspace Vault Admin"
+	RoleNameWorkspaceViewer              RoleName = "Workspace Viewer"
+	RoleNameRegistrationApprover         RoleName = "Registration Approver"
+	RoleNameContentEditor                RoleName = "Content Editor"
+	RoleNameAddOnAdmin                   RoleName = "Add On Admin"
+	RoleNameAddOnViewer                  RoleName = "Add On Viewer"
 )
 
 func (e RoleName) ToPointer() *RoleName {
 	return &e
 }
 
+// RoleNameValues returns every known RoleName value in schema order.
+func RoleNameValues() []RoleName {
+	return []RoleName{
+		RoleNameAdmin,
+		RoleNameAiGatewaysAdmin,
+		RoleNameAiGatewaysCreator,
+		RoleNameAiGatewaysViewer,
+		RoleNameAppearanceMaintainer,
+		RoleNameApplicationRegistration,
+		RoleNameCertificateAdmin,
+		RoleNameCloudGatewayClusterAdmin,
+		RoleNameCloudGatewayClusterViewer,
+		RoleNameConsumerAdmin,
+		RoleNameConnector,
+		RoleNameCreator,
+		RoleNameDebugSessionCreator,
+		RoleNameDeployer,
+		RoleNameDiscoveryAdmin,
+		RoleNameDiscoveryViewer,
+		RoleNameEditor,
+		RoleNameGatewayServiceAdmin,
+		RoleNameIntegrationAdmin,
+		RoleNameIntegrationViewer,
+		RoleNameKeyAdmin,
+		RoleNameMaintainer,
+		RoleNameModelAdmin,
+		RoleNameModelCreator,
+		RoleNameModelViewer,
+		RoleNameNetworkAdmin,
+		RoleNameNetworkCreator,
+		RoleNameNetworkViewer,
+		RoleNamePluginAdmin,
+		RoleNamePluginsAdmin,
+		RoleNameProductPublisher,
+		RoleNamePublisher,
+		RoleNameRouteAdmin,
+		RoleNameSniAdmin,
+		RoleNameScorecardAdmin,
+		RoleNameScorecardViewer,
+		RoleNameServiceAdmin,
+		RoleNameServiceCreator,
+		RoleNameServiceViewer,
+		RoleNameUpstreamAdmin,
+		RoleNameVaultAdmin,
+		RoleNameViewer,
+		RoleNameWorkspaceAdmin,
+		RoleNameWorkspaceCertificateAdmin,
+		RoleNameWorkspaceConsumerAdmin,
+		RoleNameWorkspaceCreator,
+		RoleNameWorkspaceDeployer,
+		RoleNameWorkspaceGatewayServiceAdmin,
+		RoleNameWorkspaceKeyAdmin,
+		RoleNameWorkspacePluginAdmin,
+		RoleNameWorkspaceRouteAdmin,
+		RoleNameWorkspaceSniAdmin,
+		RoleNameWorkspaceUpstreamAdmin,
+		RoleNameWorkspaceVaultAdmin,
+		RoleNameWorkspaceViewer,
+		RoleNameRegistrationApprover,
+		RoleNameContentEditor,
+		RoleNameAddOnAdmin,
+		RoleNameAddOnViewer,
+	}
+}
+
 // IsExact returns true if the value matches a known enum value, false otherwise.
 func (e *RoleName) IsExact() bool {
 	if e != nil {
 		switch *e {
-		case "Admin", "Appearance Maintainer", "Application Registration", "Certificate Admin", "Cloud Gateway Cluster Admin", "Cloud Gateway Cluster Viewer", "Consumer Admin", "Connector", "Creator", "Debug Session Creator", "Deployer", "Discovery Admin", "Discovery Viewer", "Editor", "Gateway Service Admin", "Integration Admin", "Integration Viewer", "Key Admin", "Maintainer", "Network Admin", "Network Creator", "Network Viewer", "Plugin Admin", "Plugins Admin", "Product Publisher", "Publisher", "Route Admin", "SNI Admin", "Scorecard Admin", "Scorecard Viewer", "Service Admin", "Service Creator", "Service Viewer", "Upstream Admin", "Vault Admin", "Viewer", "Registration Approver", "Content Editor", "Add On Admin", "Add On Viewer":
+		case "Admin", "AI Gateways Admin", "AI Gateways Creator", "AI Gateways Viewer", "Appearance Maintainer", "Application Registration", "Certificate Admin", "Cloud Gateway Cluster Admin", "Cloud Gateway Cluster Viewer", "Consumer Admin", "Connector", "Creator", "Debug Session Creator", "Deployer", "Discovery Admin", "Discovery Viewer", "Editor", "Gateway Service Admin", "Integration Admin", "Integration Viewer", "Key Admin", "Maintainer", "Model Admin", "Model Creator", "Model Viewer", "Network Admin", "Network Creator", "Network Viewer", "Plugin Admin", "Plugins Admin", "Product Publisher", "Publisher", "Route Admin", "SNI Admin", "Scorecard Admin", "Scorecard Viewer", "Service Admin", "Service Creator", "Service Viewer", "Upstream Admin", "Vault Admin", "Viewer", "Workspace Admin", "Workspace Certificate Admin", "Workspace Consumer Admin", "Workspace Creator", "Workspace Deployer", "Workspace Gateway Service Admin", "Workspace Key Admin", "Workspace Plugin Admin", "Workspace Route Admin", "Workspace SNI Admin", "Workspace Upstream Admin", "Workspace Vault Admin", "Workspace Viewer", "Registration Approver", "Content Editor", "Add On Admin", "Add On Viewer":
 			return true
 		}
 	}
@@ -72,6 +156,8 @@ type EntityTypeName string
 
 const (
 	EntityTypeNameAddOns                    EntityTypeName = "Add Ons"
+	EntityTypeNameAiGateways                EntityTypeName = "AI Gateways"
+	EntityTypeNameAiModels                  EntityTypeName = "AI Models"
 	EntityTypeNameApIs                      EntityTypeName = "APIs"
 	EntityTypeNameAPIProducts               EntityTypeName = "API Products"
 	EntityTypeNameApplicationAuthStrategies EntityTypeName = "Application Auth Strategies"
@@ -79,6 +165,8 @@ const (
 	EntityTypeNameControlPlanes             EntityTypeName = "Control Planes"
 	EntityTypeNameDashboards                EntityTypeName = "Dashboards"
 	EntityTypeNameDcrProviders              EntityTypeName = "DCR Providers"
+	EntityTypeNameEventGateway              EntityTypeName = "Event Gateway"
+	EntityTypeNameMcpServers                EntityTypeName = "MCP Servers"
 	EntityTypeNameMeshControlPlanes         EntityTypeName = "Mesh Control Planes"
 	EntityTypeNameNetworks                  EntityTypeName = "Networks"
 	EntityTypeNamePortals                   EntityTypeName = "Portals"
@@ -91,11 +179,35 @@ func (e EntityTypeName) ToPointer() *EntityTypeName {
 	return &e
 }
 
+// EntityTypeNameValues returns every known EntityTypeName value in schema order.
+func EntityTypeNameValues() []EntityTypeName {
+	return []EntityTypeName{
+		EntityTypeNameAddOns,
+		EntityTypeNameAiGateways,
+		EntityTypeNameAiModels,
+		EntityTypeNameApIs,
+		EntityTypeNameAPIProducts,
+		EntityTypeNameApplicationAuthStrategies,
+		EntityTypeNameAuditLogs,
+		EntityTypeNameControlPlanes,
+		EntityTypeNameDashboards,
+		EntityTypeNameDcrProviders,
+		EntityTypeNameEventGateway,
+		EntityTypeNameMcpServers,
+		EntityTypeNameMeshControlPlanes,
+		EntityTypeNameNetworks,
+		EntityTypeNamePortals,
+		EntityTypeNameReports,
+		EntityTypeNameServiceHub,
+		EntityTypeNameAuthServers,
+	}
+}
+
 // IsExact returns true if the value matches a known enum value, false otherwise.
 func (e *EntityTypeName) IsExact() bool {
 	if e != nil {
 		switch *e {
-		case "Add Ons", "APIs", "API Products", "Application Auth Strategies", "Audit Logs", "Control Planes", "Dashboards", "DCR Providers", "Mesh Control Planes", "Networks", "Portals", "Reports", "Service Hub", "Auth Servers":
+		case "Add Ons", "AI Gateways", "AI Models", "APIs", "API Products", "Application Auth Strategies", "Audit Logs", "Control Planes", "Dashboards", "DCR Providers", "Event Gateway", "MCP Servers", "Mesh Control Planes", "Networks", "Portals", "Reports", "Service Hub", "Auth Servers":
 			return true
 		}
 	}
@@ -117,6 +229,19 @@ const (
 
 func (e AssignRoleEntityRegion) ToPointer() *AssignRoleEntityRegion {
 	return &e
+}
+
+// AssignRoleEntityRegionValues returns every known AssignRoleEntityRegion value in schema order.
+func AssignRoleEntityRegionValues() []AssignRoleEntityRegion {
+	return []AssignRoleEntityRegion{
+		AssignRoleEntityRegionUs,
+		AssignRoleEntityRegionEu,
+		AssignRoleEntityRegionAu,
+		AssignRoleEntityRegionMe,
+		AssignRoleEntityRegionIn,
+		AssignRoleEntityRegionSg,
+		AssignRoleEntityRegionWildcard,
+	}
 }
 
 // IsExact returns true if the value matches a known enum value, false otherwise.

@@ -14,13 +14,15 @@ import (
 type CreateCostNotificationChannelRequestBodyType string
 
 const (
-	CreateCostNotificationChannelRequestBodyTypeEmail CreateCostNotificationChannelRequestBodyType = "email"
-	CreateCostNotificationChannelRequestBodyTypeSlack CreateCostNotificationChannelRequestBodyType = "slack"
+	CreateCostNotificationChannelRequestBodyTypeEmail          CreateCostNotificationChannelRequestBodyType = "email"
+	CreateCostNotificationChannelRequestBodyTypeSlack          CreateCostNotificationChannelRequestBodyType = "slack"
+	CreateCostNotificationChannelRequestBodyTypeKonnectWebhook CreateCostNotificationChannelRequestBodyType = "konnect_webhook"
 )
 
 type CreateCostNotificationChannelRequestBody struct {
-	AICostEmailNotificationChannelInput *shared.AICostEmailNotificationChannelInput `queryParam:"inline" union:"member"`
-	AICostSlackNotificationChannelInput *shared.AICostSlackNotificationChannelInput `queryParam:"inline" union:"member"`
+	AICostEmailNotificationChannelInput          *shared.AICostEmailNotificationChannelInput          `queryParam:"inline" union:"member"`
+	AICostSlackNotificationChannelInput          *shared.AICostSlackNotificationChannelInput          `queryParam:"inline" union:"member"`
+	AICostKonnectWebhookNotificationChannelInput *shared.AICostKonnectWebhookNotificationChannelInput `queryParam:"inline" union:"member"`
 
 	Type CreateCostNotificationChannelRequestBodyType
 }
@@ -40,6 +42,15 @@ func CreateCreateCostNotificationChannelRequestBodySlack(slack shared.AICostSlac
 	return CreateCostNotificationChannelRequestBody{
 		AICostSlackNotificationChannelInput: &slack,
 		Type:                                typ,
+	}
+}
+
+func CreateCreateCostNotificationChannelRequestBodyKonnectWebhook(konnectWebhook shared.AICostKonnectWebhookNotificationChannelInput) CreateCostNotificationChannelRequestBody {
+	typ := CreateCostNotificationChannelRequestBodyTypeKonnectWebhook
+
+	return CreateCostNotificationChannelRequestBody{
+		AICostKonnectWebhookNotificationChannelInput: &konnectWebhook,
+		Type: typ,
 	}
 }
 
@@ -80,6 +91,15 @@ func (u *CreateCostNotificationChannelRequestBody) UnmarshalJSON(data []byte) (e
 		u.AICostSlackNotificationChannelInput = aiCostSlackNotificationChannelInput
 		u.Type = CreateCostNotificationChannelRequestBodyTypeSlack
 		return nil
+	case "konnect_webhook":
+		aiCostKonnectWebhookNotificationChannelInput := new(shared.AICostKonnectWebhookNotificationChannelInput)
+		if err := utils.UnmarshalJSON(data, &aiCostKonnectWebhookNotificationChannelInput, "", true, nil); err != nil {
+			return fmt.Errorf("could not unmarshal `%s` into expected (Type == konnect_webhook) type shared.AICostKonnectWebhookNotificationChannelInput within CreateCostNotificationChannelRequestBody: %w", string(data), err)
+		}
+
+		u.AICostKonnectWebhookNotificationChannelInput = aiCostKonnectWebhookNotificationChannelInput
+		u.Type = CreateCostNotificationChannelRequestBodyTypeKonnectWebhook
+		return nil
 	}
 
 	return fmt.Errorf("could not unmarshal `%s` into any supported union types for CreateCostNotificationChannelRequestBody", string(data))
@@ -92,6 +112,10 @@ func (u CreateCostNotificationChannelRequestBody) MarshalJSON() ([]byte, error) 
 
 	if u.AICostSlackNotificationChannelInput != nil {
 		return utils.MarshalJSON(u.AICostSlackNotificationChannelInput, "", true)
+	}
+
+	if u.AICostKonnectWebhookNotificationChannelInput != nil {
+		return utils.MarshalJSON(u.AICostKonnectWebhookNotificationChannelInput, "", true)
 	}
 
 	return nil, errors.New("could not marshal union type CreateCostNotificationChannelRequestBody: all fields are null")
@@ -163,6 +187,13 @@ func (c *CreateCostNotificationChannelResponse) GetAICostNotificationChannelEmai
 func (c *CreateCostNotificationChannelResponse) GetAICostNotificationChannelSlack() *shared.AICostSlackNotificationChannel {
 	if v := c.GetAICostNotificationChannel(); v != nil {
 		return v.AICostSlackNotificationChannel
+	}
+	return nil
+}
+
+func (c *CreateCostNotificationChannelResponse) GetAICostNotificationChannelKonnectWebhook() *shared.AICostKonnectWebhookNotificationChannel {
+	if v := c.GetAICostNotificationChannel(); v != nil {
+		return v.AICostKonnectWebhookNotificationChannel
 	}
 	return nil
 }

@@ -48,13 +48,9 @@ func (r *PortalAuthResourceModel) RefreshFromSharedPortalAuthenticationSettingsR
 			}
 		}
 		r.OidcIssuer = types.StringPointerValue(resp.OidcIssuer)
-		if resp.OidcScopes != nil {
-			r.OidcScopes = make([]types.String, 0, len(resp.OidcScopes))
-			for _, v := range resp.OidcScopes {
-				r.OidcScopes = append(r.OidcScopes, types.StringValue(v))
-			}
-		} else {
-			r.OidcScopes = nil
+		r.OidcScopes = make([]types.String, 0, len(resp.OidcScopes))
+		for _, v := range resp.OidcScopes {
+			r.OidcScopes = append(r.OidcScopes, types.StringValue(v))
 		}
 		r.OidcTeamMappingEnabled = types.BoolValue(resp.OidcTeamMappingEnabled)
 		r.SamlAuthEnabled = types.BoolPointerValue(resp.SamlAuthEnabled)
@@ -154,12 +150,9 @@ func (r *PortalAuthResourceModel) ToSharedPortalAuthenticationSettingsUpdateRequ
 	} else {
 		oidcClientSecret = nil
 	}
-	var oidcScopes []string
-	if r.OidcScopes != nil {
-		oidcScopes = make([]string, 0, len(r.OidcScopes))
-		for oidcScopesIndex := range r.OidcScopes {
-			oidcScopes = append(oidcScopes, r.OidcScopes[oidcScopesIndex].ValueString())
-		}
+	oidcScopes := make([]string, 0, len(r.OidcScopes))
+	for oidcScopesIndex := range r.OidcScopes {
+		oidcScopes = append(oidcScopes, r.OidcScopes[oidcScopesIndex].ValueString())
 	}
 	var oidcClaimMappings *shared.PortalAuthenticationSettingsUpdateRequestPortalClaimMappings
 	if r.OidcClaimMappings != nil {

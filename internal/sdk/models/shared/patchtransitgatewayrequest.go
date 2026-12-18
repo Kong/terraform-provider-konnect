@@ -15,6 +15,15 @@ type PatchAWSTransitGatewayAWSTransitGateway struct {
 	// network.
 	//
 	CidrBlocks []string `json:"cidr_blocks"`
+	// Stores information about what manages this entity, such as the tool or system responsible for its lifecycle (for example, `terraform`).
+	//
+	// Set a key's value to `null` to remove it.
+	//
+	// Keys must be 1–63 characters long, start and end with an alphanumeric character, and may contain dashes (`-`), underscores (`_`), and dots (`.`).
+	// Values must be 1–127 characters long. Value can be null.
+	// Keys and values must not contain spaces or control characters.
+	//
+	ManagedBy map[string]*string `json:"managed_by,omitempty"`
 }
 
 func (p PatchAWSTransitGatewayAWSTransitGateway) MarshalJSON() ([]byte, error) {
@@ -35,6 +44,13 @@ func (p *PatchAWSTransitGatewayAWSTransitGateway) GetCidrBlocks() []string {
 	return p.CidrBlocks
 }
 
+func (p *PatchAWSTransitGatewayAWSTransitGateway) GetManagedBy() map[string]*string {
+	if p == nil {
+		return nil
+	}
+	return p.ManagedBy
+}
+
 type PatchAWSResourceEndpointGatewayAWSResourceEndpointAttachmentType string
 
 const (
@@ -43,6 +59,13 @@ const (
 
 func (e PatchAWSResourceEndpointGatewayAWSResourceEndpointAttachmentType) ToPointer() *PatchAWSResourceEndpointGatewayAWSResourceEndpointAttachmentType {
 	return &e
+}
+
+// PatchAWSResourceEndpointGatewayAWSResourceEndpointAttachmentTypeValues returns every known PatchAWSResourceEndpointGatewayAWSResourceEndpointAttachmentType value in schema order.
+func PatchAWSResourceEndpointGatewayAWSResourceEndpointAttachmentTypeValues() []PatchAWSResourceEndpointGatewayAWSResourceEndpointAttachmentType {
+	return []PatchAWSResourceEndpointGatewayAWSResourceEndpointAttachmentType{
+		PatchAWSResourceEndpointGatewayAWSResourceEndpointAttachmentTypeAwsResourceEndpointAttachment,
+	}
 }
 func (e *PatchAWSResourceEndpointGatewayAWSResourceEndpointAttachmentType) UnmarshalJSON(data []byte) error {
 	var v string
@@ -92,6 +115,15 @@ func (t *TransitGatewayAttachmentConfig) GetResourceConfig() []AwsResourceEndpoi
 
 // PatchAWSResourceEndpointGatewayAWSResourceEndpointGateway - Request schema for updating AWS Resource Endpoint.
 type PatchAWSResourceEndpointGatewayAWSResourceEndpointGateway struct {
+	// Stores information about what manages this entity, such as the tool or system responsible for its lifecycle (for example, `terraform`).
+	//
+	// Set a key's value to `null` to remove it.
+	//
+	// Keys must be 1–63 characters long, start and end with an alphanumeric character, and may contain dashes (`-`), underscores (`_`), and dots (`.`).
+	// Values must be 1–127 characters long. Value can be null.
+	// Keys and values must not contain spaces or control characters.
+	//
+	ManagedBy                      map[string]*string             `json:"managed_by,omitempty"`
 	TransitGatewayAttachmentConfig TransitGatewayAttachmentConfig `json:"transit_gateway_attachment_config"`
 }
 
@@ -106,6 +138,13 @@ func (p *PatchAWSResourceEndpointGatewayAWSResourceEndpointGateway) UnmarshalJSO
 	return nil
 }
 
+func (p *PatchAWSResourceEndpointGatewayAWSResourceEndpointGateway) GetManagedBy() map[string]*string {
+	if p == nil {
+		return nil
+	}
+	return p.ManagedBy
+}
+
 func (p *PatchAWSResourceEndpointGatewayAWSResourceEndpointGateway) GetTransitGatewayAttachmentConfig() TransitGatewayAttachmentConfig {
 	if p == nil {
 		return TransitGatewayAttachmentConfig{}
@@ -118,12 +157,14 @@ type PatchTransitGatewayRequestType string
 const (
 	PatchTransitGatewayRequestTypePatchAWSResourceEndpointGatewayAWSResourceEndpointGateway PatchTransitGatewayRequestType = "PatchAwsResourceEndpointGateway_AWSResourceEndpointGateway"
 	PatchTransitGatewayRequestTypePatchAWSTransitGatewayAWSTransitGateway                   PatchTransitGatewayRequestType = "PatchAwsTransitGateway_AWSTransitGateway"
+	PatchTransitGatewayRequestTypePatchTransitGatewayMetadata                               PatchTransitGatewayRequestType = "PatchTransitGatewayMetadata"
 )
 
 // PatchTransitGatewayRequest - Request schema for updating a transit gateway.
 type PatchTransitGatewayRequest struct {
 	PatchAWSResourceEndpointGatewayAWSResourceEndpointGateway *PatchAWSResourceEndpointGatewayAWSResourceEndpointGateway `queryParam:"inline" union:"member"`
 	PatchAWSTransitGatewayAWSTransitGateway                   *PatchAWSTransitGatewayAWSTransitGateway                   `queryParam:"inline" union:"member"`
+	PatchTransitGatewayMetadata                               *PatchTransitGatewayMetadata                               `queryParam:"inline" union:"member"`
 
 	Type PatchTransitGatewayRequestType
 }
@@ -143,6 +184,15 @@ func CreatePatchTransitGatewayRequestPatchAWSTransitGatewayAWSTransitGateway(pat
 	return PatchTransitGatewayRequest{
 		PatchAWSTransitGatewayAWSTransitGateway: &patchAWSTransitGatewayAWSTransitGateway,
 		Type:                                    typ,
+	}
+}
+
+func CreatePatchTransitGatewayRequestPatchTransitGatewayMetadata(patchTransitGatewayMetadata PatchTransitGatewayMetadata) PatchTransitGatewayRequest {
+	typ := PatchTransitGatewayRequestTypePatchTransitGatewayMetadata
+
+	return PatchTransitGatewayRequest{
+		PatchTransitGatewayMetadata: &patchTransitGatewayMetadata,
+		Type:                        typ,
 	}
 }
 
@@ -174,6 +224,14 @@ func (u *PatchTransitGatewayRequest) UnmarshalJSON(data []byte) (err error) {
 		})
 	}
 
+	var patchTransitGatewayMetadata PatchTransitGatewayMetadata = PatchTransitGatewayMetadata{}
+	if err := utils.UnmarshalJSON(data, &patchTransitGatewayMetadata, "", true, nil); err == nil {
+		candidates = append(candidates, utils.UnionCandidate{
+			Type:  PatchTransitGatewayRequestTypePatchTransitGatewayMetadata,
+			Value: &patchTransitGatewayMetadata,
+		})
+	}
+
 	if len(candidates) == 0 {
 		return fmt.Errorf("could not unmarshal `%s` into any supported union types for PatchTransitGatewayRequest", string(data))
 	}
@@ -193,6 +251,9 @@ func (u *PatchTransitGatewayRequest) UnmarshalJSON(data []byte) (err error) {
 	case PatchTransitGatewayRequestTypePatchAWSTransitGatewayAWSTransitGateway:
 		u.PatchAWSTransitGatewayAWSTransitGateway = best.Value.(*PatchAWSTransitGatewayAWSTransitGateway)
 		return nil
+	case PatchTransitGatewayRequestTypePatchTransitGatewayMetadata:
+		u.PatchTransitGatewayMetadata = best.Value.(*PatchTransitGatewayMetadata)
+		return nil
 	}
 
 	return fmt.Errorf("could not unmarshal `%s` into any supported union types for PatchTransitGatewayRequest", string(data))
@@ -205,6 +266,10 @@ func (u PatchTransitGatewayRequest) MarshalJSON() ([]byte, error) {
 
 	if u.PatchAWSTransitGatewayAWSTransitGateway != nil {
 		return utils.MarshalJSON(u.PatchAWSTransitGatewayAWSTransitGateway, "", true)
+	}
+
+	if u.PatchTransitGatewayMetadata != nil {
+		return utils.MarshalJSON(u.PatchTransitGatewayMetadata, "", true)
 	}
 
 	return nil, errors.New("could not marshal union type PatchTransitGatewayRequest: all fields are null")

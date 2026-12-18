@@ -10,6 +10,15 @@ import (
 type PatchNetworkRequest struct {
 	// Human-readable name of the network.
 	Name *string `json:"name,omitempty"`
+	// Stores information about what manages this entity, such as the tool or system responsible for its lifecycle (for example, `terraform`).
+	//
+	// Set a key's value to `null` to remove it.
+	//
+	// Keys must be 1–63 characters long, start and end with an alphanumeric character, and may contain dashes (`-`), underscores (`_`), and dots (`.`).
+	// Values must be 1–127 characters long. Value can be null.
+	// Keys and values must not contain spaces or control characters.
+	//
+	ManagedBy map[string]*string `json:"managed_by,omitempty"`
 }
 
 func (p PatchNetworkRequest) MarshalJSON() ([]byte, error) {
@@ -28,4 +37,11 @@ func (p *PatchNetworkRequest) GetName() *string {
 		return nil
 	}
 	return p.Name
+}
+
+func (p *PatchNetworkRequest) GetManagedBy() map[string]*string {
+	if p == nil {
+		return nil
+	}
+	return p.ManagedBy
 }

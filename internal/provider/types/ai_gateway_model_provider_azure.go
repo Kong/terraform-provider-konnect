@@ -7,14 +7,14 @@ import (
 )
 
 type AIGatewayModelProviderAzure struct {
-	Config      *AIGatewayModelProviderAzureConfig `tfsdk:"config"`
-	CreatedAt   types.String                       `tfsdk:"created_at"`
-	Datastores  []AIGatewayDatastoreRef            `tfsdk:"datastores"`
-	DisplayName types.String                       `tfsdk:"display_name"`
-	ID          types.String                       `tfsdk:"id"`
-	Labels      map[string]types.String            `tfsdk:"labels"`
-	ManagedBy   map[string]types.String            `tfsdk:"managed_by"`
-	Name        types.String                       `tfsdk:"name"`
-	TokenVault  *AIGatewayTokenVault               `tfsdk:"token_vault"`
-	UpdatedAt   types.String                       `tfsdk:"updated_at"`
+	Config      *AIGatewayModelProviderAzureConfig     `tfsdk:"config"`
+	CreatedAt   types.String                           `tfsdk:"created_at"`
+	Datastores  []AICostAttributionPluginPrefixMapping `tfsdk:"datastores"`
+	DisplayName types.String                           `tfsdk:"display_name"`
+	ID          types.String                           `tfsdk:"id"`
+	Labels      map[string]types.String                `tfsdk:"labels"`
+	ManagedBy   map[string]types.String                `tfsdk:"managed_by"`
+	Name        types.String                           `tfsdk:"name"`
+	TokenVault  *AIGatewayTokenVault                   `tfsdk:"token_vault"`
+	UpdatedAt   types.String                           `tfsdk:"updated_at"`
 }

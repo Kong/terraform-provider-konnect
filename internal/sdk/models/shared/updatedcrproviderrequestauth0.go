@@ -17,6 +17,13 @@ const (
 func (e ProviderType) ToPointer() *ProviderType {
 	return &e
 }
+
+// ProviderTypeValues returns every known ProviderType value in schema order.
+func ProviderTypeValues() []ProviderType {
+	return []ProviderType{
+		ProviderTypeAuth0,
+	}
+}
 func (e *ProviderType) UnmarshalJSON(data []byte) error {
 	var v string
 	if err := json.Unmarshal(data, &v); err != nil {

@@ -184,6 +184,14 @@ func (e WebsocketSizeLimitPluginProtocols) ToPointer() *WebsocketSizeLimitPlugin
 	return &e
 }
 
+// WebsocketSizeLimitPluginProtocolsValues returns every known WebsocketSizeLimitPluginProtocols value in schema order.
+func WebsocketSizeLimitPluginProtocolsValues() []WebsocketSizeLimitPluginProtocols {
+	return []WebsocketSizeLimitPluginProtocols{
+		WebsocketSizeLimitPluginProtocolsWs,
+		WebsocketSizeLimitPluginProtocolsWss,
+	}
+}
+
 // IsExact returns true if the value matches a known enum value, false otherwise.
 func (e *WebsocketSizeLimitPluginProtocols) IsExact() bool {
 	if e != nil {

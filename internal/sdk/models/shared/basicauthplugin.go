@@ -134,6 +134,16 @@ func (e BasicAuthPluginAuthProvider) ToPointer() *BasicAuthPluginAuthProvider {
 	return &e
 }
 
+// BasicAuthPluginAuthProviderValues returns every known BasicAuthPluginAuthProvider value in schema order.
+func BasicAuthPluginAuthProviderValues() []BasicAuthPluginAuthProvider {
+	return []BasicAuthPluginAuthProvider{
+		BasicAuthPluginAuthProviderAws,
+		BasicAuthPluginAuthProviderAzure,
+		BasicAuthPluginAuthProviderGcp,
+		BasicAuthPluginAuthProviderOauth,
+	}
+}
+
 // IsExact returns true if the value matches a known enum value, false otherwise.
 func (e *BasicAuthPluginAuthProvider) IsExact() bool {
 	if e != nil {
@@ -156,6 +166,15 @@ const (
 
 func (e BasicAuthPluginAuthMethod) ToPointer() *BasicAuthPluginAuthMethod {
 	return &e
+}
+
+// BasicAuthPluginAuthMethodValues returns every known BasicAuthPluginAuthMethod value in schema order.
+func BasicAuthPluginAuthMethodValues() []BasicAuthPluginAuthMethod {
+	return []BasicAuthPluginAuthMethod{
+		BasicAuthPluginAuthMethodClientSecretBasic,
+		BasicAuthPluginAuthMethodClientSecretJwt,
+		BasicAuthPluginAuthMethodClientSecretPost,
+	}
 }
 
 // IsExact returns true if the value matches a known enum value, false otherwise.
@@ -181,6 +200,14 @@ func (e BasicAuthPluginClientSecretJwtAlg) ToPointer() *BasicAuthPluginClientSec
 	return &e
 }
 
+// BasicAuthPluginClientSecretJwtAlgValues returns every known BasicAuthPluginClientSecretJwtAlg value in schema order.
+func BasicAuthPluginClientSecretJwtAlgValues() []BasicAuthPluginClientSecretJwtAlg {
+	return []BasicAuthPluginClientSecretJwtAlg{
+		BasicAuthPluginClientSecretJwtAlgHs256,
+		BasicAuthPluginClientSecretJwtAlgHs512,
+	}
+}
+
 // IsExact returns true if the value matches a known enum value, false otherwise.
 func (e *BasicAuthPluginClientSecretJwtAlg) IsExact() bool {
 	if e != nil {
@@ -202,6 +229,14 @@ const (
 
 func (e BasicAuthPluginGrantType) ToPointer() *BasicAuthPluginGrantType {
 	return &e
+}
+
+// BasicAuthPluginGrantTypeValues returns every known BasicAuthPluginGrantType value in schema order.
+func BasicAuthPluginGrantTypeValues() []BasicAuthPluginGrantType {
+	return []BasicAuthPluginGrantType{
+		BasicAuthPluginGrantTypeClientCredentials,
+		BasicAuthPluginGrantTypePassword,
+	}
 }
 
 // IsExact returns true if the value matches a known enum value, false otherwise.
@@ -629,6 +664,16 @@ func (e BasicAuthPluginStrategy) ToPointer() *BasicAuthPluginStrategy {
 	return &e
 }
 
+// BasicAuthPluginStrategyValues returns every known BasicAuthPluginStrategy value in schema order.
+func BasicAuthPluginStrategyValues() []BasicAuthPluginStrategy {
+	return []BasicAuthPluginStrategy{
+		BasicAuthPluginStrategyCluster,
+		BasicAuthPluginStrategyMemory,
+		BasicAuthPluginStrategyOff,
+		BasicAuthPluginStrategyRedis,
+	}
+}
+
 // IsExact returns true if the value matches a known enum value, false otherwise.
 func (e *BasicAuthPluginStrategy) IsExact() bool {
 	if e != nil {
@@ -783,6 +828,18 @@ const (
 
 func (e BasicAuthPluginProtocols) ToPointer() *BasicAuthPluginProtocols {
 	return &e
+}
+
+// BasicAuthPluginProtocolsValues returns every known BasicAuthPluginProtocols value in schema order.
+func BasicAuthPluginProtocolsValues() []BasicAuthPluginProtocols {
+	return []BasicAuthPluginProtocols{
+		BasicAuthPluginProtocolsGrpc,
+		BasicAuthPluginProtocolsGrpcs,
+		BasicAuthPluginProtocolsHTTP,
+		BasicAuthPluginProtocolsHTTPS,
+		BasicAuthPluginProtocolsWs,
+		BasicAuthPluginProtocolsWss,
+	}
 }
 
 // IsExact returns true if the value matches a known enum value, false otherwise.

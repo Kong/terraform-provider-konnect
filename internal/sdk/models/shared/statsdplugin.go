@@ -132,6 +132,15 @@ func (e ConsumerIdentifierDefault) ToPointer() *ConsumerIdentifierDefault {
 	return &e
 }
 
+// ConsumerIdentifierDefaultValues returns every known ConsumerIdentifierDefault value in schema order.
+func ConsumerIdentifierDefaultValues() []ConsumerIdentifierDefault {
+	return []ConsumerIdentifierDefault{
+		ConsumerIdentifierDefaultConsumerID,
+		ConsumerIdentifierDefaultCustomID,
+		ConsumerIdentifierDefaultUsername,
+	}
+}
+
 // IsExact returns true if the value matches a known enum value, false otherwise.
 func (e *ConsumerIdentifierDefault) IsExact() bool {
 	if e != nil {
@@ -154,6 +163,15 @@ const (
 
 func (e StatsdPluginConsumerIdentifier) ToPointer() *StatsdPluginConsumerIdentifier {
 	return &e
+}
+
+// StatsdPluginConsumerIdentifierValues returns every known StatsdPluginConsumerIdentifier value in schema order.
+func StatsdPluginConsumerIdentifierValues() []StatsdPluginConsumerIdentifier {
+	return []StatsdPluginConsumerIdentifier{
+		StatsdPluginConsumerIdentifierConsumerID,
+		StatsdPluginConsumerIdentifierCustomID,
+		StatsdPluginConsumerIdentifierUsername,
+	}
 }
 
 // IsExact returns true if the value matches a known enum value, false otherwise.
@@ -192,6 +210,27 @@ func (e StatsdPluginName) ToPointer() *StatsdPluginName {
 	return &e
 }
 
+// StatsdPluginNameValues returns every known StatsdPluginName value in schema order.
+func StatsdPluginNameValues() []StatsdPluginName {
+	return []StatsdPluginName{
+		StatsdPluginNameCacheDatastoreHitsTotal,
+		StatsdPluginNameCacheDatastoreMissesTotal,
+		StatsdPluginNameKongLatency,
+		StatsdPluginNameLatency,
+		StatsdPluginNameRequestCount,
+		StatsdPluginNameRequestPerUser,
+		StatsdPluginNameRequestSize,
+		StatsdPluginNameResponseSize,
+		StatsdPluginNameShdictUsage,
+		StatsdPluginNameStatusCount,
+		StatsdPluginNameStatusCountPerUser,
+		StatsdPluginNameStatusCountPerUserPerRoute,
+		StatsdPluginNameStatusCountPerWorkspace,
+		StatsdPluginNameUniqueUsers,
+		StatsdPluginNameUpstreamLatency,
+	}
+}
+
 // IsExact returns true if the value matches a known enum value, false otherwise.
 func (e *StatsdPluginName) IsExact() bool {
 	if e != nil {
@@ -215,6 +254,16 @@ const (
 
 func (e ServiceIdentifier) ToPointer() *ServiceIdentifier {
 	return &e
+}
+
+// ServiceIdentifierValues returns every known ServiceIdentifier value in schema order.
+func ServiceIdentifierValues() []ServiceIdentifier {
+	return []ServiceIdentifier{
+		ServiceIdentifierServiceHost,
+		ServiceIdentifierServiceID,
+		ServiceIdentifierServiceName,
+		ServiceIdentifierServiceNameOrHost,
+	}
 }
 
 // IsExact returns true if the value matches a known enum value, false otherwise.
@@ -244,6 +293,18 @@ func (e StatsdPluginStatType) ToPointer() *StatsdPluginStatType {
 	return &e
 }
 
+// StatsdPluginStatTypeValues returns every known StatsdPluginStatType value in schema order.
+func StatsdPluginStatTypeValues() []StatsdPluginStatType {
+	return []StatsdPluginStatType{
+		StatsdPluginStatTypeCounter,
+		StatsdPluginStatTypeGauge,
+		StatsdPluginStatTypeHistogram,
+		StatsdPluginStatTypeMeter,
+		StatsdPluginStatTypeSet,
+		StatsdPluginStatTypeTimer,
+	}
+}
+
 // IsExact returns true if the value matches a known enum value, false otherwise.
 func (e *StatsdPluginStatType) IsExact() bool {
 	if e != nil {
@@ -265,6 +326,14 @@ const (
 
 func (e WorkspaceIdentifier) ToPointer() *WorkspaceIdentifier {
 	return &e
+}
+
+// WorkspaceIdentifierValues returns every known WorkspaceIdentifier value in schema order.
+func WorkspaceIdentifierValues() []WorkspaceIdentifier {
+	return []WorkspaceIdentifier{
+		WorkspaceIdentifierWorkspaceID,
+		WorkspaceIdentifierWorkspaceName,
+	}
 }
 
 // IsExact returns true if the value matches a known enum value, false otherwise.
@@ -356,6 +425,14 @@ const (
 
 func (e StatsdPluginConcurrencyLimit) ToPointer() *StatsdPluginConcurrencyLimit {
 	return &e
+}
+
+// StatsdPluginConcurrencyLimitValues returns every known StatsdPluginConcurrencyLimit value in schema order.
+func StatsdPluginConcurrencyLimitValues() []StatsdPluginConcurrencyLimit {
+	return []StatsdPluginConcurrencyLimit{
+		StatsdPluginConcurrencyLimitMinus1,
+		StatsdPluginConcurrencyLimitOne,
+	}
 }
 
 // IsExact returns true if the value matches a known enum value, false otherwise.
@@ -486,6 +563,16 @@ func (e ServiceIdentifierDefault) ToPointer() *ServiceIdentifierDefault {
 	return &e
 }
 
+// ServiceIdentifierDefaultValues returns every known ServiceIdentifierDefault value in schema order.
+func ServiceIdentifierDefaultValues() []ServiceIdentifierDefault {
+	return []ServiceIdentifierDefault{
+		ServiceIdentifierDefaultServiceHost,
+		ServiceIdentifierDefaultServiceID,
+		ServiceIdentifierDefaultServiceName,
+		ServiceIdentifierDefaultServiceNameOrHost,
+	}
+}
+
 // IsExact returns true if the value matches a known enum value, false otherwise.
 func (e *ServiceIdentifierDefault) IsExact() bool {
 	if e != nil {
@@ -510,6 +597,16 @@ func (e TagStyle) ToPointer() *TagStyle {
 	return &e
 }
 
+// TagStyleValues returns every known TagStyle value in schema order.
+func TagStyleValues() []TagStyle {
+	return []TagStyle{
+		TagStyleDogstatsd,
+		TagStyleInfluxdb,
+		TagStyleLibrato,
+		TagStyleSignalfx,
+	}
+}
+
 // IsExact returns true if the value matches a known enum value, false otherwise.
 func (e *TagStyle) IsExact() bool {
 	if e != nil {
@@ -530,6 +627,14 @@ const (
 
 func (e WorkspaceIdentifierDefault) ToPointer() *WorkspaceIdentifierDefault {
 	return &e
+}
+
+// WorkspaceIdentifierDefaultValues returns every known WorkspaceIdentifierDefault value in schema order.
+func WorkspaceIdentifierDefaultValues() []WorkspaceIdentifierDefault {
+	return []WorkspaceIdentifierDefault{
+		WorkspaceIdentifierDefaultWorkspaceID,
+		WorkspaceIdentifierDefaultWorkspaceName,
+	}
 }
 
 // IsExact returns true if the value matches a known enum value, false otherwise.
@@ -731,6 +836,22 @@ const (
 
 func (e StatsdPluginProtocols) ToPointer() *StatsdPluginProtocols {
 	return &e
+}
+
+// StatsdPluginProtocolsValues returns every known StatsdPluginProtocols value in schema order.
+func StatsdPluginProtocolsValues() []StatsdPluginProtocols {
+	return []StatsdPluginProtocols{
+		StatsdPluginProtocolsGrpc,
+		StatsdPluginProtocolsGrpcs,
+		StatsdPluginProtocolsHTTP,
+		StatsdPluginProtocolsHTTPS,
+		StatsdPluginProtocolsTCP,
+		StatsdPluginProtocolsTLS,
+		StatsdPluginProtocolsTLSPassthrough,
+		StatsdPluginProtocolsUDP,
+		StatsdPluginProtocolsWs,
+		StatsdPluginProtocolsWss,
+	}
 }
 
 // IsExact returns true if the value matches a known enum value, false otherwise.

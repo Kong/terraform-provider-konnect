@@ -247,6 +247,16 @@ func (e RequestTerminationPluginProtocols) ToPointer() *RequestTerminationPlugin
 	return &e
 }
 
+// RequestTerminationPluginProtocolsValues returns every known RequestTerminationPluginProtocols value in schema order.
+func RequestTerminationPluginProtocolsValues() []RequestTerminationPluginProtocols {
+	return []RequestTerminationPluginProtocols{
+		RequestTerminationPluginProtocolsGrpc,
+		RequestTerminationPluginProtocolsGrpcs,
+		RequestTerminationPluginProtocolsHTTP,
+		RequestTerminationPluginProtocolsHTTPS,
+	}
+}
+
 // IsExact returns true if the value matches a known enum value, false otherwise.
 func (e *RequestTerminationPluginProtocols) IsExact() bool {
 	if e != nil {

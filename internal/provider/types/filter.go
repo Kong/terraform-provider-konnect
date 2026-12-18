@@ -3,5 +3,6 @@
 package types
 
 type Filter struct {
-	Type *StringFieldEqualsFilter `queryParam:"name=type" tfsdk:"type"`
+	ManagedBy map[string]LegacyStringFieldFilterWithExists `queryParam:"name=managed_by" tfsdk:"managed_by"`
+	Type      *StringFieldEqualsFilter                     `queryParam:"name=type" tfsdk:"type"`
 }

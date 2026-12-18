@@ -275,6 +275,18 @@ func (e LdapAuthPluginProtocols) ToPointer() *LdapAuthPluginProtocols {
 	return &e
 }
 
+// LdapAuthPluginProtocolsValues returns every known LdapAuthPluginProtocols value in schema order.
+func LdapAuthPluginProtocolsValues() []LdapAuthPluginProtocols {
+	return []LdapAuthPluginProtocols{
+		LdapAuthPluginProtocolsGrpc,
+		LdapAuthPluginProtocolsGrpcs,
+		LdapAuthPluginProtocolsHTTP,
+		LdapAuthPluginProtocolsHTTPS,
+		LdapAuthPluginProtocolsWs,
+		LdapAuthPluginProtocolsWss,
+	}
+}
+
 // IsExact returns true if the value matches a known enum value, false otherwise.
 func (e *LdapAuthPluginProtocols) IsExact() bool {
 	if e != nil {

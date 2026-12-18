@@ -70,23 +70,23 @@ type PortalAuthenticationSettingsUpdateRequest struct {
 	// Deprecated. Use the [Identity Provider API](https://developer.konghq.com/api/konnect/portal-management/v3/#/operations/update-portal-identity-provider) instead.
 	//
 	// Deprecated: This will be removed in a future release, please migrate away from it as soon as possible.
-	OidcIssuer *string `default:"null" json:"oidc_issuer"`
+	OidcIssuer *string `json:"oidc_issuer,omitempty"`
 	// Deprecated. Use the [Identity Provider API](https://developer.konghq.com/api/konnect/portal-management/v3/#/operations/update-portal-identity-provider) instead.
 	//
 	// Deprecated: This will be removed in a future release, please migrate away from it as soon as possible.
-	OidcClientID *string `default:"null" json:"oidc_client_id"`
+	OidcClientID *string `json:"oidc_client_id,omitempty"`
 	// Deprecated. Use the [Identity Provider API](https://developer.konghq.com/api/konnect/portal-management/v3/#/operations/update-portal-identity-provider) instead.
 	//
 	// Deprecated: This will be removed in a future release, please migrate away from it as soon as possible.
-	OidcClientSecret *string `default:"null" json:"oidc_client_secret"`
+	OidcClientSecret *string `json:"oidc_client_secret,omitempty"`
 	// Deprecated. Use the [Identity Provider API](https://developer.konghq.com/api/konnect/portal-management/v3/#/operations/update-portal-identity-provider) instead.
 	//
 	// Deprecated: This will be removed in a future release, please migrate away from it as soon as possible.
-	OidcScopes []string `json:"oidc_scopes"`
+	OidcScopes []string `json:"oidc_scopes,omitempty"`
 	// Deprecated. Use the [Identity Provider API](https://developer.konghq.com/api/konnect/portal-management/v3/#/operations/update-portal-identity-provider) instead.
 	//
 	// Deprecated: This will be removed in a future release, please migrate away from it as soon as possible.
-	OidcClaimMappings *PortalAuthenticationSettingsUpdateRequestPortalClaimMappings `json:"oidc_claim_mappings"`
+	OidcClaimMappings *PortalAuthenticationSettingsUpdateRequestPortalClaimMappings `json:"oidc_claim_mappings,omitempty"`
 }
 
 func (p PortalAuthenticationSettingsUpdateRequest) MarshalJSON() ([]byte, error) {

@@ -144,6 +144,14 @@ func (e Oauth2IntrospectionPluginConsumerBy) ToPointer() *Oauth2IntrospectionPlu
 	return &e
 }
 
+// Oauth2IntrospectionPluginConsumerByValues returns every known Oauth2IntrospectionPluginConsumerBy value in schema order.
+func Oauth2IntrospectionPluginConsumerByValues() []Oauth2IntrospectionPluginConsumerBy {
+	return []Oauth2IntrospectionPluginConsumerBy{
+		Oauth2IntrospectionPluginConsumerByClientID,
+		Oauth2IntrospectionPluginConsumerByUsername,
+	}
+}
+
 // IsExact returns true if the value matches a known enum value, false otherwise.
 func (e *Oauth2IntrospectionPluginConsumerBy) IsExact() bool {
 	if e != nil {
@@ -300,6 +308,16 @@ const (
 
 func (e Oauth2IntrospectionPluginProtocols) ToPointer() *Oauth2IntrospectionPluginProtocols {
 	return &e
+}
+
+// Oauth2IntrospectionPluginProtocolsValues returns every known Oauth2IntrospectionPluginProtocols value in schema order.
+func Oauth2IntrospectionPluginProtocolsValues() []Oauth2IntrospectionPluginProtocols {
+	return []Oauth2IntrospectionPluginProtocols{
+		Oauth2IntrospectionPluginProtocolsGrpc,
+		Oauth2IntrospectionPluginProtocolsGrpcs,
+		Oauth2IntrospectionPluginProtocolsHTTP,
+		Oauth2IntrospectionPluginProtocolsHTTPS,
+	}
 }
 
 // IsExact returns true if the value matches a known enum value, false otherwise.

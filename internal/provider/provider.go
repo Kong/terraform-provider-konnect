@@ -161,8 +161,11 @@ func (p *KonnectProvider) Actions(_ context.Context) []func() action.Action {
 
 func (p *KonnectProvider) Resources(ctx context.Context) []func() resource.Resource {
 	return []func() resource.Resource{
+		NewAICostAttributionPluginResource,
 		NewAICostBudgetResource,
 		NewAICostBudgetNotificationRuleResource,
+		NewAICostBudgetOverrideResource,
+		NewAICostEnforcementPluginResource,
 		NewAICostExportScheduleResource,
 		NewAICostNotificationChannelResource,
 		NewAIGatewayResource,
@@ -184,6 +187,7 @@ func (p *KonnectProvider) Resources(ctx context.Context) []func() resource.Resou
 		NewAIGatewayModelProviderResource,
 		NewAIGatewayPolicyResource,
 		NewAIGatewaySNIResource,
+		NewAIGatewaySettingsResource,
 		NewAIGatewayVaultResource,
 		NewAPIProductDocumentResource,
 		NewAPIProductSpecificationResource,
@@ -199,6 +203,8 @@ func (p *KonnectProvider) Resources(ctx context.Context) []func() resource.Resou
 		NewAuditLogResource,
 		NewAuditLogDestinationResource,
 		NewAuthenticationSettingsResource,
+		NewBotDetectorRuleResource,
+		NewBotDetectorSettingsResource,
 		NewCmekResource,
 		NewCatalogAiModelResource,
 		NewCatalogAiModelImplementationResource,
@@ -384,6 +390,7 @@ func (p *KonnectProvider) Resources(ctx context.Context) []func() resource.Resou
 		NewGatewayUpstreamResource,
 		NewGatewayVaultResource,
 		NewGatewayWorkspaceResource,
+		NewIdentityACLResource,
 		NewIdentityAuthServerResource,
 		NewIdentityAuthServerClaimResource,
 		NewIdentityAuthServerClientResource,

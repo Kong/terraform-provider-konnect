@@ -41,7 +41,7 @@ func (r *PortalDataSourceModel) RefreshFromSharedListPortalsResponsePortal(ctx c
 	if resp.Ai.Features.AiSearch == nil {
 		r.Ai.Features.AiSearch = nil
 	} else {
-		r.Ai.Features.AiSearch = &tfTypes.AuthStrategyPrincipals{}
+		r.Ai.Features.AiSearch = &tfTypes.AIGatewaySettingsAccessPolicyEngine{}
 		r.Ai.Features.AiSearch.Enabled = types.BoolPointerValue(resp.Ai.Features.AiSearch.Enabled)
 	}
 	if resp.Ai.Features.McpServer == nil {

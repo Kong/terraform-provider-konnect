@@ -132,6 +132,14 @@ func (e AwsImdsProtocolVersion) ToPointer() *AwsImdsProtocolVersion {
 	return &e
 }
 
+// AwsImdsProtocolVersionValues returns every known AwsImdsProtocolVersion value in schema order.
+func AwsImdsProtocolVersionValues() []AwsImdsProtocolVersion {
+	return []AwsImdsProtocolVersion{
+		AwsImdsProtocolVersionV1,
+		AwsImdsProtocolVersionV2,
+	}
+}
+
 // IsExact returns true if the value matches a known enum value, false otherwise.
 func (e *AwsImdsProtocolVersion) IsExact() bool {
 	if e != nil {
@@ -155,6 +163,14 @@ func (e AwsgatewayCompatiblePayloadVersion) ToPointer() *AwsgatewayCompatiblePay
 	return &e
 }
 
+// AwsgatewayCompatiblePayloadVersionValues returns every known AwsgatewayCompatiblePayloadVersion value in schema order.
+func AwsgatewayCompatiblePayloadVersionValues() []AwsgatewayCompatiblePayloadVersion {
+	return []AwsgatewayCompatiblePayloadVersion{
+		AwsgatewayCompatiblePayloadVersionOneDot0,
+		AwsgatewayCompatiblePayloadVersionTwoDot0,
+	}
+}
+
 // IsExact returns true if the value matches a known enum value, false otherwise.
 func (e *AwsgatewayCompatiblePayloadVersion) IsExact() bool {
 	if e != nil {
@@ -176,6 +192,14 @@ const (
 
 func (e EmptyArraysMode) ToPointer() *EmptyArraysMode {
 	return &e
+}
+
+// EmptyArraysModeValues returns every known EmptyArraysMode value in schema order.
+func EmptyArraysModeValues() []EmptyArraysMode {
+	return []EmptyArraysMode{
+		EmptyArraysModeCorrect,
+		EmptyArraysModeLegacy,
+	}
 }
 
 // IsExact returns true if the value matches a known enum value, false otherwise.
@@ -202,6 +226,15 @@ func (e InvocationType) ToPointer() *InvocationType {
 	return &e
 }
 
+// InvocationTypeValues returns every known InvocationType value in schema order.
+func InvocationTypeValues() []InvocationType {
+	return []InvocationType{
+		InvocationTypeDryRun,
+		InvocationTypeEvent,
+		InvocationTypeRequestResponse,
+	}
+}
+
 // IsExact returns true if the value matches a known enum value, false otherwise.
 func (e *InvocationType) IsExact() bool {
 	if e != nil {
@@ -223,6 +256,14 @@ const (
 
 func (e LogType) ToPointer() *LogType {
 	return &e
+}
+
+// LogTypeValues returns every known LogType value in schema order.
+func LogTypeValues() []LogType {
+	return []LogType{
+		LogTypeNone,
+		LogTypeTail,
+	}
 }
 
 // IsExact returns true if the value matches a known enum value, false otherwise.
@@ -553,6 +594,16 @@ const (
 
 func (e AwsLambdaPluginProtocols) ToPointer() *AwsLambdaPluginProtocols {
 	return &e
+}
+
+// AwsLambdaPluginProtocolsValues returns every known AwsLambdaPluginProtocols value in schema order.
+func AwsLambdaPluginProtocolsValues() []AwsLambdaPluginProtocols {
+	return []AwsLambdaPluginProtocols{
+		AwsLambdaPluginProtocolsGrpc,
+		AwsLambdaPluginProtocolsGrpcs,
+		AwsLambdaPluginProtocolsHTTP,
+		AwsLambdaPluginProtocolsHTTPS,
+	}
 }
 
 // IsExact returns true if the value matches a known enum value, false otherwise.

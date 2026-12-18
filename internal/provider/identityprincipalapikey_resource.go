@@ -7,6 +7,7 @@ import (
 	"context"
 	"encoding/json"
 	"fmt"
+	"github.com/hashicorp/terraform-plugin-framework-jsontypes/jsontypes"
 	"github.com/hashicorp/terraform-plugin-framework-validators/stringvalidator"
 	"github.com/hashicorp/terraform-plugin-framework/path"
 	"github.com/hashicorp/terraform-plugin-framework/resource"
@@ -42,6 +43,7 @@ type IdentityPrincipalAPIKeyResourceModel struct {
 	ExpiresAt   types.String            `tfsdk:"expires_at"`
 	ID          types.String            `tfsdk:"id"`
 	ManagedBy   map[string]types.String `tfsdk:"managed_by"`
+	Metadata    jsontypes.Normalized    `tfsdk:"metadata"`
 	Name        types.String            `tfsdk:"name"`
 	PrincipalID types.String            `tfsdk:"principal_id"`
 	Secret      types.String            `tfsdk:"secret"`
@@ -91,6 +93,12 @@ func (r *IdentityPrincipalAPIKeyResource) Schema(ctx context.Context, req resour
 					`Keys must be 1–63 characters long, start and end with an alphanumeric character, and may contain dashes (` + "`" + `-` + "`" + `), underscores (` + "`" + `_` + "`" + `), and dots (` + "`" + `.` + "`" + `).` + "\n" +
 					`Values must be 1–127 characters long and must not be empty.` + "\n" +
 					`Keys and values must not contain spaces or control characters.`,
+			},
+			"metadata": schema.StringAttribute{
+				CustomType:  jsontypes.NormalizedType{},
+				Computed:    true,
+				Optional:    true,
+				Description: `A map of metadata key-value pairs associated with this entity. This metadata is passed to the data plane to enrich the execution context. During authentication, metadata is inherited and overridden in a hierarchical manner: Directory metadata is inherited by Principals, which is then inherited and overridden by Credentials. Parsed as JSON.`,
 			},
 			"name": schema.StringAttribute{
 				Optional:    true,

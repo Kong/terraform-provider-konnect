@@ -133,6 +133,13 @@ func (e *EventGatewayConsumeSchemaValidationPolicyInlineSchemaConfig) GetKeyAvro
 	return nil
 }
 
+func (e *EventGatewayConsumeSchemaValidationPolicyInlineSchemaConfig) GetKeyProtobuf() *SchemaValidationInlineSchemaConfigProtobuf {
+	if v := e.GetKey(); v != nil {
+		return v.SchemaValidationInlineSchemaConfigProtobuf
+	}
+	return nil
+}
+
 func (e *EventGatewayConsumeSchemaValidationPolicyInlineSchemaConfig) GetValue() *SchemaValidationInlineSchemaConfig {
 	if e == nil {
 		return nil
@@ -150,6 +157,13 @@ func (e *EventGatewayConsumeSchemaValidationPolicyInlineSchemaConfig) GetValueJS
 func (e *EventGatewayConsumeSchemaValidationPolicyInlineSchemaConfig) GetValueAvro() *SchemaValidationInlineSchemaConfigAvro {
 	if v := e.GetValue(); v != nil {
 		return v.SchemaValidationInlineSchemaConfigAvro
+	}
+	return nil
+}
+
+func (e *EventGatewayConsumeSchemaValidationPolicyInlineSchemaConfig) GetValueProtobuf() *SchemaValidationInlineSchemaConfigProtobuf {
+	if v := e.GetValue(); v != nil {
+		return v.SchemaValidationInlineSchemaConfigProtobuf
 	}
 	return nil
 }

@@ -16,7 +16,12 @@ type AICostExemptBudgetInputScope struct {
 	Filters any `json:"filters"`
 	// The field that splits the budget. With `each`, the limit applies separately to every value of that field, such as each subject. Each value gets its own derived budget, and usage without a value for the field belongs to none of them.
 	//
-	// A fixed usage field or `tags.<key>`, or `null` for a pooled budget, whose limit applies to all its usage together. An exemption can't use `each`. If the filters rule out every value of the field, or every branch fixes it to the same value with `eq`, the request fails with `400`, because the budget would have nothing to split. Defaults to `null`.
+	// A fixed usage field or `tags.<key>`, or `null` for a pooled budget, whose limit applies to all its usage together. An exemption can't use `each`. The request fails with `400` when the budget would have nothing to split. That happens in either case:
+	//
+	// - The filters rule out every value of the field.
+	// - Every branch fixes the field to the same value with `eq`.
+	//
+	// Defaults to `null`.
 	Each *string `default:"null" json:"each"`
 }
 
@@ -45,9 +50,11 @@ func (a *AICostExemptBudgetInputScope) GetEach() *string {
 	return a.Each
 }
 
-// Validity - The period the exemption covers, from `starts_at` until `ends_at`.
+// Validity - The period the exemption covers, from `starts_at` until `ends_at`. Blocking ignores it. Deprecated: it will be removed with exemptions.
+//
+// Deprecated: This will be removed in a future release, please migrate away from it as soon as possible.
 type Validity struct {
-	// When the exemption starts, as an RFC 3339 timestamp or as a date-time with a UTC offset and an IANA time zone in brackets, such as `2026-08-16T00:00:00+02:00[Europe/Budapest]`.
+	// When the exemption starts. An RFC 3339 timestamp, or a date-time with a UTC offset and an IANA time zone in brackets, such as `2026-08-16T00:00:00+02:00[Europe/Budapest]`.
 	//
 	// The service converts an RFC 3339 timestamp to UTC and keeps a date-time's IANA time zone. Defaults to the budget's `created_at`, also when a replacement omits it.
 	StartsAt *string `default:"null" json:"starts_at"`
@@ -82,7 +89,9 @@ func (v *Validity) GetEndsAt() string {
 	return v.EndsAt
 }
 
-// AICostExemptBudgetInput - The body of a request that creates or replaces an exemption.
+// AICostExemptBudgetInput - The body of a request that creates or replaces a deprecated exemption.
+//
+// Deprecated: This will be removed in a future release, please migrate away from it as soon as possible.
 type AICostExemptBudgetInput struct {
 	// A human-readable name for the budget.
 	//
@@ -91,20 +100,31 @@ type AICostExemptBudgetInput struct {
 	Labels map[string]*string `json:"labels,omitempty"`
 	// Identifies the tool that manages this resource, such as `{"tool": "terraform-provider-konnect"}`. The service stores the value and never acts on it. An omitted value on replacement resets to `{}`.
 	ManagedBy map[string]string `json:"managed_by,omitempty"`
-	// The budget's priority, from 1 (highest) to 100 (lowest). You can filter and sort the budget list by it.
+	// A number from 1 to 100 that the service stores and returns. Blocking ignores it: every matching `enforce` limit applies, and a budget's overrides raise or lift its own limit. Deprecated: the field will be removed.
 	//
-	// Defaults to `100`.
+	// Defaults to `100`. A person's own budget must keep `100`, and any other value fails with `400`.
+	//
+	// Deprecated: This will be removed in a future release, please migrate away from it as soon as possible.
 	Priority *int64 `default:"100" json:"priority"`
 	// The usage the exemption covers.
 	//
 	// A replacement can change it.
 	Scope AICostExemptBudgetInputScope `json:"scope"`
-	// Always `exempt` for an exemption, which carries the period it covers in `validity`.
+	// Always `exempt` for an exemption, which carries the period it covers in `validity`. The service stores an exemption, but blocking, balances, and notifications ignore it. Deprecated: exemptions will be removed. An `unlimited` override with an end lifts one budget's limit for a period.
 	//
-	// A replacement can't change it. A person can't exempt their own usage: when the caller has access to only some principals, and the scope lies within the caller's principals rather than within their groups alone, the request fails with `400`. An organization-wide caller can create any exemption, and a Team Manager can create one for their groups.
+	// A replacement can't change it.
+	//
+	// A person can't exempt their own usage. The request fails with `400` when both of these hold:
+	//
+	// - The caller has access to only some principals.
+	// - The scope lies within the caller's principals rather than within their groups alone.
+	//
+	// An organization-wide caller can create any exemption, and a Team Manager can create one for their groups.
 	//lint:ignore U1000 accessed via reflection for JSON marshaling
 	effect string `const:"exempt" json:"effect"`
-	// The period the exemption covers, from `starts_at` until `ends_at`.
+	// The period the exemption covers, from `starts_at` until `ends_at`. Blocking ignores it. Deprecated: it will be removed with exemptions.
+	//
+	// Deprecated: This will be removed in a future release, please migrate away from it as soon as possible.
 	Validity Validity `json:"validity"`
 }
 

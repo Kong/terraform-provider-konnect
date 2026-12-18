@@ -233,6 +233,16 @@ func (e VaultAuthPluginProtocols) ToPointer() *VaultAuthPluginProtocols {
 	return &e
 }
 
+// VaultAuthPluginProtocolsValues returns every known VaultAuthPluginProtocols value in schema order.
+func VaultAuthPluginProtocolsValues() []VaultAuthPluginProtocols {
+	return []VaultAuthPluginProtocols{
+		VaultAuthPluginProtocolsGrpc,
+		VaultAuthPluginProtocolsGrpcs,
+		VaultAuthPluginProtocolsHTTP,
+		VaultAuthPluginProtocolsHTTPS,
+	}
+}
+
 // IsExact returns true if the value matches a known enum value, false otherwise.
 func (e *VaultAuthPluginProtocols) IsExact() bool {
 	if e != nil {

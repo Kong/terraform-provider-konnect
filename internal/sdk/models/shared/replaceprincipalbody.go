@@ -6,6 +6,40 @@ import (
 	"github.com/kong/terraform-provider-konnect/v3/internal/sdk/internal/utils"
 )
 
+// ReplacePrincipalBodyKind - Kind of the principal. Immutable after creation: omit it to keep the current kind, or send the current kind;
+// any other value is rejected with a 400. `kind` and the deprecated `type` may both be supplied only if they are identical; otherwise the request is rejected with a 400.
+type ReplacePrincipalBodyKind string
+
+const (
+	ReplacePrincipalBodyKindPrincipal ReplacePrincipalBodyKind = "principal"
+	ReplacePrincipalBodyKindUser      ReplacePrincipalBodyKind = "user"
+	ReplacePrincipalBodyKindAgent     ReplacePrincipalBodyKind = "agent"
+)
+
+func (e ReplacePrincipalBodyKind) ToPointer() *ReplacePrincipalBodyKind {
+	return &e
+}
+
+// ReplacePrincipalBodyKindValues returns every known ReplacePrincipalBodyKind value in schema order.
+func ReplacePrincipalBodyKindValues() []ReplacePrincipalBodyKind {
+	return []ReplacePrincipalBodyKind{
+		ReplacePrincipalBodyKindPrincipal,
+		ReplacePrincipalBodyKindUser,
+		ReplacePrincipalBodyKindAgent,
+	}
+}
+
+// IsExact returns true if the value matches a known enum value, false otherwise.
+func (e *ReplacePrincipalBodyKind) IsExact() bool {
+	if e != nil {
+		switch *e {
+		case "principal", "user", "agent":
+			return true
+		}
+	}
+	return false
+}
+
 // ReplacePrincipalBody - Principal to be replaced
 type ReplacePrincipalBody struct {
 	// Human-readable name of the principal.
@@ -14,11 +48,18 @@ type ReplacePrincipalBody struct {
 	// Optional description providing additional context about the principal's purpose or role.
 	//
 	Description *string `json:"description,omitempty"`
-	// Classifies the kind of principal. `agent` is a deployed AI agent,
-	// `user` is a human in the organization, and null means not classified.
+	// Deprecated: use `kind`. Classifies the kind of principal. `agent` is a deployed AI agent,
+	// `user` is a human in the organization, and null means not classified (`kind` `principal`).
 	// Immutable after creation: on update or replace, omit it or send the current value.
+	// In a request, `type` and `kind` may both be supplied only if they are identical; otherwise the request is rejected with a 400.
 	//
+	//
+	// Deprecated: This will be removed in a future release, please migrate away from it as soon as possible.
 	Type *KongPrincipalType `json:"type,omitempty"`
+	// Kind of the principal. Immutable after creation: omit it to keep the current kind, or send the current kind;
+	// any other value is rejected with a 400. `kind` and the deprecated `type` may both be supplied only if they are identical; otherwise the request is rejected with a 400.
+	//
+	Kind *ReplacePrincipalBodyKind `json:"kind,omitempty"`
 	// A map of metadata key-value pairs associated with this entity. This metadata is passed to the data plane to enrich the execution context. During authentication, metadata is inherited and overridden in a hierarchical manner: Directory metadata is inherited by Principals, which is then inherited and overridden by Credentials.
 	Metadata any `json:"metadata,omitempty"`
 	// Labels store metadata of an entity that can be used for filtering an entity list or for searching across entity types.
@@ -70,6 +111,13 @@ func (r *ReplacePrincipalBody) GetType() *KongPrincipalType {
 		return nil
 	}
 	return r.Type
+}
+
+func (r *ReplacePrincipalBody) GetKind() *ReplacePrincipalBodyKind {
+	if r == nil {
+		return nil
+	}
+	return r.Kind
 }
 
 func (r *ReplacePrincipalBody) GetMetadata() any {

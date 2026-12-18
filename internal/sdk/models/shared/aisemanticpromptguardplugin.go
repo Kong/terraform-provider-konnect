@@ -132,6 +132,14 @@ func (e AiSemanticPromptGuardPluginParamLocation) ToPointer() *AiSemanticPromptG
 	return &e
 }
 
+// AiSemanticPromptGuardPluginParamLocationValues returns every known AiSemanticPromptGuardPluginParamLocation value in schema order.
+func AiSemanticPromptGuardPluginParamLocationValues() []AiSemanticPromptGuardPluginParamLocation {
+	return []AiSemanticPromptGuardPluginParamLocation{
+		AiSemanticPromptGuardPluginParamLocationBody,
+		AiSemanticPromptGuardPluginParamLocationQuery,
+	}
+}
+
 // IsExact returns true if the value matches a known enum value, false otherwise.
 func (e *AiSemanticPromptGuardPluginParamLocation) IsExact() bool {
 	if e != nil {
@@ -583,6 +591,19 @@ func (e AiSemanticPromptGuardPluginProvider) ToPointer() *AiSemanticPromptGuardP
 	return &e
 }
 
+// AiSemanticPromptGuardPluginProviderValues returns every known AiSemanticPromptGuardPluginProvider value in schema order.
+func AiSemanticPromptGuardPluginProviderValues() []AiSemanticPromptGuardPluginProvider {
+	return []AiSemanticPromptGuardPluginProvider{
+		AiSemanticPromptGuardPluginProviderAzure,
+		AiSemanticPromptGuardPluginProviderBedrock,
+		AiSemanticPromptGuardPluginProviderGemini,
+		AiSemanticPromptGuardPluginProviderHuggingface,
+		AiSemanticPromptGuardPluginProviderMistral,
+		AiSemanticPromptGuardPluginProviderOllama,
+		AiSemanticPromptGuardPluginProviderOpenai,
+	}
+}
+
 // IsExact returns true if the value matches a known enum value, false otherwise.
 func (e *AiSemanticPromptGuardPluginProvider) IsExact() bool {
 	if e != nil {
@@ -682,6 +703,19 @@ func (e AiSemanticPromptGuardPluginGenaiCategory) ToPointer() *AiSemanticPromptG
 	return &e
 }
 
+// AiSemanticPromptGuardPluginGenaiCategoryValues returns every known AiSemanticPromptGuardPluginGenaiCategory value in schema order.
+func AiSemanticPromptGuardPluginGenaiCategoryValues() []AiSemanticPromptGuardPluginGenaiCategory {
+	return []AiSemanticPromptGuardPluginGenaiCategory{
+		AiSemanticPromptGuardPluginGenaiCategoryAudioSpeech,
+		AiSemanticPromptGuardPluginGenaiCategoryAudioTranscription,
+		AiSemanticPromptGuardPluginGenaiCategoryImageGeneration,
+		AiSemanticPromptGuardPluginGenaiCategoryRealtimeGeneration,
+		AiSemanticPromptGuardPluginGenaiCategoryTextEmbeddings,
+		AiSemanticPromptGuardPluginGenaiCategoryTextGeneration,
+		AiSemanticPromptGuardPluginGenaiCategoryVideoGeneration,
+	}
+}
+
 // IsExact returns true if the value matches a known enum value, false otherwise.
 func (e *AiSemanticPromptGuardPluginGenaiCategory) IsExact() bool {
 	if e != nil {
@@ -707,6 +741,18 @@ const (
 
 func (e AiSemanticPromptGuardPluginLlmFormat) ToPointer() *AiSemanticPromptGuardPluginLlmFormat {
 	return &e
+}
+
+// AiSemanticPromptGuardPluginLlmFormatValues returns every known AiSemanticPromptGuardPluginLlmFormat value in schema order.
+func AiSemanticPromptGuardPluginLlmFormatValues() []AiSemanticPromptGuardPluginLlmFormat {
+	return []AiSemanticPromptGuardPluginLlmFormat{
+		AiSemanticPromptGuardPluginLlmFormatAnthropic,
+		AiSemanticPromptGuardPluginLlmFormatBedrock,
+		AiSemanticPromptGuardPluginLlmFormatCohere,
+		AiSemanticPromptGuardPluginLlmFormatGemini,
+		AiSemanticPromptGuardPluginLlmFormatHuggingface,
+		AiSemanticPromptGuardPluginLlmFormatOpenai,
+	}
 }
 
 // IsExact returns true if the value matches a known enum value, false otherwise.
@@ -814,6 +860,14 @@ func (e AiSemanticPromptGuardPluginDistanceMetric) ToPointer() *AiSemanticPrompt
 	return &e
 }
 
+// AiSemanticPromptGuardPluginDistanceMetricValues returns every known AiSemanticPromptGuardPluginDistanceMetric value in schema order.
+func AiSemanticPromptGuardPluginDistanceMetricValues() []AiSemanticPromptGuardPluginDistanceMetric {
+	return []AiSemanticPromptGuardPluginDistanceMetric{
+		AiSemanticPromptGuardPluginDistanceMetricCosine,
+		AiSemanticPromptGuardPluginDistanceMetricEuclidean,
+	}
+}
+
 // IsExact returns true if the value matches a known enum value, false otherwise.
 func (e *AiSemanticPromptGuardPluginDistanceMetric) IsExact() bool {
 	if e != nil {
@@ -836,6 +890,15 @@ const (
 
 func (e AiSemanticPromptGuardPluginSslVersion) ToPointer() *AiSemanticPromptGuardPluginSslVersion {
 	return &e
+}
+
+// AiSemanticPromptGuardPluginSslVersionValues returns every known AiSemanticPromptGuardPluginSslVersion value in schema order.
+func AiSemanticPromptGuardPluginSslVersionValues() []AiSemanticPromptGuardPluginSslVersion {
+	return []AiSemanticPromptGuardPluginSslVersion{
+		AiSemanticPromptGuardPluginSslVersionAny,
+		AiSemanticPromptGuardPluginSslVersionTlsv12,
+		AiSemanticPromptGuardPluginSslVersionTlsv13,
+	}
 }
 
 // IsExact returns true if the value matches a known enum value, false otherwise.
@@ -985,6 +1048,16 @@ func (e AiSemanticPromptGuardPluginAuthProvider) ToPointer() *AiSemanticPromptGu
 	return &e
 }
 
+// AiSemanticPromptGuardPluginAuthProviderValues returns every known AiSemanticPromptGuardPluginAuthProvider value in schema order.
+func AiSemanticPromptGuardPluginAuthProviderValues() []AiSemanticPromptGuardPluginAuthProvider {
+	return []AiSemanticPromptGuardPluginAuthProvider{
+		AiSemanticPromptGuardPluginAuthProviderAws,
+		AiSemanticPromptGuardPluginAuthProviderAzure,
+		AiSemanticPromptGuardPluginAuthProviderGcp,
+		AiSemanticPromptGuardPluginAuthProviderOauth,
+	}
+}
+
 // IsExact returns true if the value matches a known enum value, false otherwise.
 func (e *AiSemanticPromptGuardPluginAuthProvider) IsExact() bool {
 	if e != nil {
@@ -1007,6 +1080,15 @@ const (
 
 func (e AiSemanticPromptGuardPluginAuthMethod) ToPointer() *AiSemanticPromptGuardPluginAuthMethod {
 	return &e
+}
+
+// AiSemanticPromptGuardPluginAuthMethodValues returns every known AiSemanticPromptGuardPluginAuthMethod value in schema order.
+func AiSemanticPromptGuardPluginAuthMethodValues() []AiSemanticPromptGuardPluginAuthMethod {
+	return []AiSemanticPromptGuardPluginAuthMethod{
+		AiSemanticPromptGuardPluginAuthMethodClientSecretBasic,
+		AiSemanticPromptGuardPluginAuthMethodClientSecretJwt,
+		AiSemanticPromptGuardPluginAuthMethodClientSecretPost,
+	}
 }
 
 // IsExact returns true if the value matches a known enum value, false otherwise.
@@ -1032,6 +1114,14 @@ func (e AiSemanticPromptGuardPluginClientSecretJwtAlg) ToPointer() *AiSemanticPr
 	return &e
 }
 
+// AiSemanticPromptGuardPluginClientSecretJwtAlgValues returns every known AiSemanticPromptGuardPluginClientSecretJwtAlg value in schema order.
+func AiSemanticPromptGuardPluginClientSecretJwtAlgValues() []AiSemanticPromptGuardPluginClientSecretJwtAlg {
+	return []AiSemanticPromptGuardPluginClientSecretJwtAlg{
+		AiSemanticPromptGuardPluginClientSecretJwtAlgHs256,
+		AiSemanticPromptGuardPluginClientSecretJwtAlgHs512,
+	}
+}
+
 // IsExact returns true if the value matches a known enum value, false otherwise.
 func (e *AiSemanticPromptGuardPluginClientSecretJwtAlg) IsExact() bool {
 	if e != nil {
@@ -1053,6 +1143,14 @@ const (
 
 func (e AiSemanticPromptGuardPluginGrantType) ToPointer() *AiSemanticPromptGuardPluginGrantType {
 	return &e
+}
+
+// AiSemanticPromptGuardPluginGrantTypeValues returns every known AiSemanticPromptGuardPluginGrantType value in schema order.
+func AiSemanticPromptGuardPluginGrantTypeValues() []AiSemanticPromptGuardPluginGrantType {
+	return []AiSemanticPromptGuardPluginGrantType{
+		AiSemanticPromptGuardPluginGrantTypeClientCredentials,
+		AiSemanticPromptGuardPluginGrantTypePassword,
+	}
 }
 
 // IsExact returns true if the value matches a known enum value, false otherwise.
@@ -1425,6 +1523,15 @@ func (e AiSemanticPromptGuardPluginSentinelRole) ToPointer() *AiSemanticPromptGu
 	return &e
 }
 
+// AiSemanticPromptGuardPluginSentinelRoleValues returns every known AiSemanticPromptGuardPluginSentinelRole value in schema order.
+func AiSemanticPromptGuardPluginSentinelRoleValues() []AiSemanticPromptGuardPluginSentinelRole {
+	return []AiSemanticPromptGuardPluginSentinelRole{
+		AiSemanticPromptGuardPluginSentinelRoleAny,
+		AiSemanticPromptGuardPluginSentinelRoleMaster,
+		AiSemanticPromptGuardPluginSentinelRoleSlave,
+	}
+}
+
 // IsExact returns true if the value matches a known enum value, false otherwise.
 func (e *AiSemanticPromptGuardPluginSentinelRole) IsExact() bool {
 	if e != nil {
@@ -1673,6 +1780,14 @@ func (e AiSemanticPromptGuardPluginStrategy) ToPointer() *AiSemanticPromptGuardP
 	return &e
 }
 
+// AiSemanticPromptGuardPluginStrategyValues returns every known AiSemanticPromptGuardPluginStrategy value in schema order.
+func AiSemanticPromptGuardPluginStrategyValues() []AiSemanticPromptGuardPluginStrategy {
+	return []AiSemanticPromptGuardPluginStrategy{
+		AiSemanticPromptGuardPluginStrategyPgvector,
+		AiSemanticPromptGuardPluginStrategyRedis,
+	}
+}
+
 // IsExact returns true if the value matches a known enum value, false otherwise.
 func (e *AiSemanticPromptGuardPluginStrategy) IsExact() bool {
 	if e != nil {
@@ -1880,6 +1995,16 @@ const (
 
 func (e AiSemanticPromptGuardPluginProtocols) ToPointer() *AiSemanticPromptGuardPluginProtocols {
 	return &e
+}
+
+// AiSemanticPromptGuardPluginProtocolsValues returns every known AiSemanticPromptGuardPluginProtocols value in schema order.
+func AiSemanticPromptGuardPluginProtocolsValues() []AiSemanticPromptGuardPluginProtocols {
+	return []AiSemanticPromptGuardPluginProtocols{
+		AiSemanticPromptGuardPluginProtocolsGrpc,
+		AiSemanticPromptGuardPluginProtocolsGrpcs,
+		AiSemanticPromptGuardPluginProtocolsHTTP,
+		AiSemanticPromptGuardPluginProtocolsHTTPS,
+	}
 }
 
 // IsExact returns true if the value matches a known enum value, false otherwise.

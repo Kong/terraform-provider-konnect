@@ -13,6 +13,14 @@ func (e PublishStatus) ToPointer() *PublishStatus {
 	return &e
 }
 
+// PublishStatusValues returns every known PublishStatus value in schema order.
+func PublishStatusValues() []PublishStatus {
+	return []PublishStatus{
+		PublishStatusPublished,
+		PublishStatusUnpublished,
+	}
+}
+
 // IsExact returns true if the value matches a known enum value, false otherwise.
 func (e *PublishStatus) IsExact() bool {
 	if e != nil {

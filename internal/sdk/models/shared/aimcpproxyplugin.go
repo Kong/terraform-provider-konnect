@@ -132,6 +132,14 @@ func (e ACLAttributeType) ToPointer() *ACLAttributeType {
 	return &e
 }
 
+// ACLAttributeTypeValues returns every known ACLAttributeType value in schema order.
+func ACLAttributeTypeValues() []ACLAttributeType {
+	return []ACLAttributeType{
+		ACLAttributeTypeConsumer,
+		ACLAttributeTypeOauthAccessToken,
+	}
+}
+
 // IsExact returns true if the value matches a known enum value, false otherwise.
 func (e *ACLAttributeType) IsExact() bool {
 	if e != nil {
@@ -154,6 +162,15 @@ const (
 
 func (e ConsumerIdentifier) ToPointer() *ConsumerIdentifier {
 	return &e
+}
+
+// ConsumerIdentifierValues returns every known ConsumerIdentifier value in schema order.
+func ConsumerIdentifierValues() []ConsumerIdentifier {
+	return []ConsumerIdentifier{
+		ConsumerIdentifierConsumerID,
+		ConsumerIdentifierCustomID,
+		ConsumerIdentifierUsername,
+	}
 }
 
 // IsExact returns true if the value matches a known enum value, false otherwise.
@@ -264,6 +281,16 @@ func (e AiMcpProxyPluginMode) ToPointer() *AiMcpProxyPluginMode {
 	return &e
 }
 
+// AiMcpProxyPluginModeValues returns every known AiMcpProxyPluginMode value in schema order.
+func AiMcpProxyPluginModeValues() []AiMcpProxyPluginMode {
+	return []AiMcpProxyPluginMode{
+		AiMcpProxyPluginModeConversionListener,
+		AiMcpProxyPluginModeConversionOnly,
+		AiMcpProxyPluginModeListener,
+		AiMcpProxyPluginModePassthroughListener,
+	}
+}
+
 // IsExact returns true if the value matches a known enum value, false otherwise.
 func (e *AiMcpProxyPluginMode) IsExact() bool {
 	if e != nil {
@@ -313,6 +340,16 @@ func (e AiMcpProxyPluginAuthProvider) ToPointer() *AiMcpProxyPluginAuthProvider 
 	return &e
 }
 
+// AiMcpProxyPluginAuthProviderValues returns every known AiMcpProxyPluginAuthProvider value in schema order.
+func AiMcpProxyPluginAuthProviderValues() []AiMcpProxyPluginAuthProvider {
+	return []AiMcpProxyPluginAuthProvider{
+		AiMcpProxyPluginAuthProviderAws,
+		AiMcpProxyPluginAuthProviderAzure,
+		AiMcpProxyPluginAuthProviderGcp,
+		AiMcpProxyPluginAuthProviderOauth,
+	}
+}
+
 // IsExact returns true if the value matches a known enum value, false otherwise.
 func (e *AiMcpProxyPluginAuthProvider) IsExact() bool {
 	if e != nil {
@@ -335,6 +372,15 @@ const (
 
 func (e AiMcpProxyPluginAuthMethod) ToPointer() *AiMcpProxyPluginAuthMethod {
 	return &e
+}
+
+// AiMcpProxyPluginAuthMethodValues returns every known AiMcpProxyPluginAuthMethod value in schema order.
+func AiMcpProxyPluginAuthMethodValues() []AiMcpProxyPluginAuthMethod {
+	return []AiMcpProxyPluginAuthMethod{
+		AiMcpProxyPluginAuthMethodClientSecretBasic,
+		AiMcpProxyPluginAuthMethodClientSecretJwt,
+		AiMcpProxyPluginAuthMethodClientSecretPost,
+	}
 }
 
 // IsExact returns true if the value matches a known enum value, false otherwise.
@@ -360,6 +406,14 @@ func (e AiMcpProxyPluginClientSecretJwtAlg) ToPointer() *AiMcpProxyPluginClientS
 	return &e
 }
 
+// AiMcpProxyPluginClientSecretJwtAlgValues returns every known AiMcpProxyPluginClientSecretJwtAlg value in schema order.
+func AiMcpProxyPluginClientSecretJwtAlgValues() []AiMcpProxyPluginClientSecretJwtAlg {
+	return []AiMcpProxyPluginClientSecretJwtAlg{
+		AiMcpProxyPluginClientSecretJwtAlgHs256,
+		AiMcpProxyPluginClientSecretJwtAlgHs512,
+	}
+}
+
 // IsExact returns true if the value matches a known enum value, false otherwise.
 func (e *AiMcpProxyPluginClientSecretJwtAlg) IsExact() bool {
 	if e != nil {
@@ -381,6 +435,14 @@ const (
 
 func (e AiMcpProxyPluginGrantType) ToPointer() *AiMcpProxyPluginGrantType {
 	return &e
+}
+
+// AiMcpProxyPluginGrantTypeValues returns every known AiMcpProxyPluginGrantType value in schema order.
+func AiMcpProxyPluginGrantTypeValues() []AiMcpProxyPluginGrantType {
+	return []AiMcpProxyPluginGrantType{
+		AiMcpProxyPluginGrantTypeClientCredentials,
+		AiMcpProxyPluginGrantTypePassword,
+	}
 }
 
 // IsExact returns true if the value matches a known enum value, false otherwise.
@@ -753,6 +815,15 @@ func (e AiMcpProxyPluginSentinelRole) ToPointer() *AiMcpProxyPluginSentinelRole 
 	return &e
 }
 
+// AiMcpProxyPluginSentinelRoleValues returns every known AiMcpProxyPluginSentinelRole value in schema order.
+func AiMcpProxyPluginSentinelRoleValues() []AiMcpProxyPluginSentinelRole {
+	return []AiMcpProxyPluginSentinelRole{
+		AiMcpProxyPluginSentinelRoleAny,
+		AiMcpProxyPluginSentinelRoleMaster,
+		AiMcpProxyPluginSentinelRoleSlave,
+	}
+}
+
 // IsExact returns true if the value matches a known enum value, false otherwise.
 func (e *AiMcpProxyPluginSentinelRole) IsExact() bool {
 	if e != nil {
@@ -1001,6 +1072,14 @@ func (e AiMcpProxyPluginStrategy) ToPointer() *AiMcpProxyPluginStrategy {
 	return &e
 }
 
+// AiMcpProxyPluginStrategyValues returns every known AiMcpProxyPluginStrategy value in schema order.
+func AiMcpProxyPluginStrategyValues() []AiMcpProxyPluginStrategy {
+	return []AiMcpProxyPluginStrategy{
+		AiMcpProxyPluginStrategyClient,
+		AiMcpProxyPluginStrategyRedis,
+	}
+}
+
 // IsExact returns true if the value matches a known enum value, false otherwise.
 func (e *AiMcpProxyPluginStrategy) IsExact() bool {
 	if e != nil {
@@ -1228,6 +1307,17 @@ func (e AiMcpProxyPluginMethod) ToPointer() *AiMcpProxyPluginMethod {
 	return &e
 }
 
+// AiMcpProxyPluginMethodValues returns every known AiMcpProxyPluginMethod value in schema order.
+func AiMcpProxyPluginMethodValues() []AiMcpProxyPluginMethod {
+	return []AiMcpProxyPluginMethod{
+		AiMcpProxyPluginMethodDelete,
+		AiMcpProxyPluginMethodGet,
+		AiMcpProxyPluginMethodPatch,
+		AiMcpProxyPluginMethodPost,
+		AiMcpProxyPluginMethodPut,
+	}
+}
+
 // IsExact returns true if the value matches a known enum value, false otherwise.
 func (e *AiMcpProxyPluginMethod) IsExact() bool {
 	if e != nil {
@@ -1325,6 +1415,14 @@ const (
 
 func (e AiMcpProxyPluginScheme) ToPointer() *AiMcpProxyPluginScheme {
 	return &e
+}
+
+// AiMcpProxyPluginSchemeValues returns every known AiMcpProxyPluginScheme value in schema order.
+func AiMcpProxyPluginSchemeValues() []AiMcpProxyPluginScheme {
+	return []AiMcpProxyPluginScheme{
+		AiMcpProxyPluginSchemeHTTP,
+		AiMcpProxyPluginSchemeHTTPS,
+	}
 }
 
 // IsExact returns true if the value matches a known enum value, false otherwise.
@@ -1580,6 +1678,16 @@ const (
 
 func (e AiMcpProxyPluginProtocols) ToPointer() *AiMcpProxyPluginProtocols {
 	return &e
+}
+
+// AiMcpProxyPluginProtocolsValues returns every known AiMcpProxyPluginProtocols value in schema order.
+func AiMcpProxyPluginProtocolsValues() []AiMcpProxyPluginProtocols {
+	return []AiMcpProxyPluginProtocols{
+		AiMcpProxyPluginProtocolsGrpc,
+		AiMcpProxyPluginProtocolsGrpcs,
+		AiMcpProxyPluginProtocolsHTTP,
+		AiMcpProxyPluginProtocolsHTTPS,
+	}
 }
 
 // IsExact returns true if the value matches a known enum value, false otherwise.

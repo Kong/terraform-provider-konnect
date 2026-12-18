@@ -8,6 +8,7 @@ import (
 
 type GcpVpcPeeringTransitGateway struct {
 	DNSConfig                      []TransitGatewayDNSConfig      `tfsdk:"dns_config"`
+	ManagedBy                      map[string]types.String        `tfsdk:"managed_by"`
 	Name                           types.String                   `tfsdk:"name"`
 	TransitGatewayAttachmentConfig *GCPVPCPeeringAttachmentConfig `tfsdk:"transit_gateway_attachment_config"`
 }

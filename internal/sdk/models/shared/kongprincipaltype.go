@@ -2,9 +2,12 @@
 
 package shared
 
-// KongPrincipalType - Classifies the kind of principal. `agent` is a deployed AI agent,
-// `user` is a human in the organization, and null means not classified.
+// KongPrincipalType - Deprecated: use `kind`. Classifies the kind of principal. `agent` is a deployed AI agent,
+// `user` is a human in the organization, and null means not classified (`kind` `principal`).
 // Immutable after creation: on update or replace, omit it or send the current value.
+// In a request, `type` and `kind` may both be supplied only if they are identical; otherwise the request is rejected with a 400.
+//
+// Deprecated: This will be removed in a future release, please migrate away from it as soon as possible.
 type KongPrincipalType string
 
 const (
@@ -14,6 +17,14 @@ const (
 
 func (e KongPrincipalType) ToPointer() *KongPrincipalType {
 	return &e
+}
+
+// KongPrincipalTypeValues returns every known KongPrincipalType value in schema order.
+func KongPrincipalTypeValues() []KongPrincipalType {
+	return []KongPrincipalType{
+		KongPrincipalTypeAgent,
+		KongPrincipalTypeUser,
+	}
 }
 
 // IsExact returns true if the value matches a known enum value, false otherwise.

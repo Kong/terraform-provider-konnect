@@ -136,6 +136,16 @@ func (e Mechanism) ToPointer() *Mechanism {
 	return &e
 }
 
+// MechanismValues returns every known Mechanism value in schema order.
+func MechanismValues() []Mechanism {
+	return []Mechanism{
+		MechanismOauthbearer,
+		MechanismPlain,
+		MechanismScramSha256,
+		MechanismScramSha512,
+	}
+}
+
 // IsExact returns true if the value matches a known enum value, false otherwise.
 func (e *Mechanism) IsExact() bool {
 	if e != nil {
@@ -225,6 +235,13 @@ const (
 
 func (e KafkaConsumePluginStrategy) ToPointer() *KafkaConsumePluginStrategy {
 	return &e
+}
+
+// KafkaConsumePluginStrategyValues returns every known KafkaConsumePluginStrategy value in schema order.
+func KafkaConsumePluginStrategyValues() []KafkaConsumePluginStrategy {
+	return []KafkaConsumePluginStrategy{
+		KafkaConsumePluginStrategySasl,
+	}
 }
 func (e *KafkaConsumePluginStrategy) UnmarshalJSON(data []byte) error {
 	var v string
@@ -320,6 +337,14 @@ func (e KafkaConsumePluginAutoOffsetReset) ToPointer() *KafkaConsumePluginAutoOf
 	return &e
 }
 
+// KafkaConsumePluginAutoOffsetResetValues returns every known KafkaConsumePluginAutoOffsetReset value in schema order.
+func KafkaConsumePluginAutoOffsetResetValues() []KafkaConsumePluginAutoOffsetReset {
+	return []KafkaConsumePluginAutoOffsetReset{
+		KafkaConsumePluginAutoOffsetResetEarliest,
+		KafkaConsumePluginAutoOffsetResetLatest,
+	}
+}
+
 // IsExact returns true if the value matches a known enum value, false otherwise.
 func (e *KafkaConsumePluginAutoOffsetReset) IsExact() bool {
 	if e != nil {
@@ -375,6 +400,14 @@ func (e KafkaConsumePluginCommitStrategy) ToPointer() *KafkaConsumePluginCommitS
 	return &e
 }
 
+// KafkaConsumePluginCommitStrategyValues returns every known KafkaConsumePluginCommitStrategy value in schema order.
+func KafkaConsumePluginCommitStrategyValues() []KafkaConsumePluginCommitStrategy {
+	return []KafkaConsumePluginCommitStrategy{
+		KafkaConsumePluginCommitStrategyAuto,
+		KafkaConsumePluginCommitStrategyOff,
+	}
+}
+
 // IsExact returns true if the value matches a known enum value, false otherwise.
 func (e *KafkaConsumePluginCommitStrategy) IsExact() bool {
 	if e != nil {
@@ -397,6 +430,15 @@ const (
 
 func (e KafkaConsumePluginConfigMode) ToPointer() *KafkaConsumePluginConfigMode {
 	return &e
+}
+
+// KafkaConsumePluginConfigModeValues returns every known KafkaConsumePluginConfigMode value in schema order.
+func KafkaConsumePluginConfigModeValues() []KafkaConsumePluginConfigMode {
+	return []KafkaConsumePluginConfigMode{
+		KafkaConsumePluginConfigModeKongConsumer,
+		KafkaConsumePluginConfigModeManual,
+		KafkaConsumePluginConfigModeRandom,
+	}
 }
 
 // IsExact returns true if the value matches a known enum value, false otherwise.
@@ -478,6 +520,14 @@ func (e KafkaConsumePluginMessageDeserializer) ToPointer() *KafkaConsumePluginMe
 	return &e
 }
 
+// KafkaConsumePluginMessageDeserializerValues returns every known KafkaConsumePluginMessageDeserializer value in schema order.
+func KafkaConsumePluginMessageDeserializerValues() []KafkaConsumePluginMessageDeserializer {
+	return []KafkaConsumePluginMessageDeserializer{
+		KafkaConsumePluginMessageDeserializerJSON,
+		KafkaConsumePluginMessageDeserializerNoop,
+	}
+}
+
 // IsExact returns true if the value matches a known enum value, false otherwise.
 func (e *KafkaConsumePluginMessageDeserializer) IsExact() bool {
 	if e != nil {
@@ -500,6 +550,15 @@ const (
 
 func (e KafkaConsumePluginMode) ToPointer() *KafkaConsumePluginMode {
 	return &e
+}
+
+// KafkaConsumePluginModeValues returns every known KafkaConsumePluginMode value in schema order.
+func KafkaConsumePluginModeValues() []KafkaConsumePluginMode {
+	return []KafkaConsumePluginMode{
+		KafkaConsumePluginModeHTTPGet,
+		KafkaConsumePluginModeServerSentEvents,
+		KafkaConsumePluginModeWebsocket,
+	}
 }
 
 // IsExact returns true if the value matches a known enum value, false otherwise.
@@ -556,6 +615,15 @@ func (e KafkaConsumePluginConfigSchemaRegistryMode) ToPointer() *KafkaConsumePlu
 	return &e
 }
 
+// KafkaConsumePluginConfigSchemaRegistryModeValues returns every known KafkaConsumePluginConfigSchemaRegistryMode value in schema order.
+func KafkaConsumePluginConfigSchemaRegistryModeValues() []KafkaConsumePluginConfigSchemaRegistryMode {
+	return []KafkaConsumePluginConfigSchemaRegistryMode{
+		KafkaConsumePluginConfigSchemaRegistryModeBasic,
+		KafkaConsumePluginConfigSchemaRegistryModeNone,
+		KafkaConsumePluginConfigSchemaRegistryModeOauth2,
+	}
+}
+
 // IsExact returns true if the value matches a known enum value, false otherwise.
 func (e *KafkaConsumePluginConfigSchemaRegistryMode) IsExact() bool {
 	if e != nil {
@@ -577,6 +645,14 @@ const (
 
 func (e KafkaConsumePluginGrantType) ToPointer() *KafkaConsumePluginGrantType {
 	return &e
+}
+
+// KafkaConsumePluginGrantTypeValues returns every known KafkaConsumePluginGrantType value in schema order.
+func KafkaConsumePluginGrantTypeValues() []KafkaConsumePluginGrantType {
+	return []KafkaConsumePluginGrantType{
+		KafkaConsumePluginGrantTypeClientCredentials,
+		KafkaConsumePluginGrantTypePassword,
+	}
 }
 
 // IsExact returns true if the value matches a known enum value, false otherwise.
@@ -711,6 +787,16 @@ func (e KafkaConsumePluginAuthMethod) ToPointer() *KafkaConsumePluginAuthMethod 
 	return &e
 }
 
+// KafkaConsumePluginAuthMethodValues returns every known KafkaConsumePluginAuthMethod value in schema order.
+func KafkaConsumePluginAuthMethodValues() []KafkaConsumePluginAuthMethod {
+	return []KafkaConsumePluginAuthMethod{
+		KafkaConsumePluginAuthMethodClientSecretBasic,
+		KafkaConsumePluginAuthMethodClientSecretJwt,
+		KafkaConsumePluginAuthMethodClientSecretPost,
+		KafkaConsumePluginAuthMethodNone,
+	}
+}
+
 // IsExact returns true if the value matches a known enum value, false otherwise.
 func (e *KafkaConsumePluginAuthMethod) IsExact() bool {
 	if e != nil {
@@ -732,6 +818,14 @@ const (
 
 func (e KafkaConsumePluginClientSecretJwtAlg) ToPointer() *KafkaConsumePluginClientSecretJwtAlg {
 	return &e
+}
+
+// KafkaConsumePluginClientSecretJwtAlgValues returns every known KafkaConsumePluginClientSecretJwtAlg value in schema order.
+func KafkaConsumePluginClientSecretJwtAlgValues() []KafkaConsumePluginClientSecretJwtAlg {
+	return []KafkaConsumePluginClientSecretJwtAlg{
+		KafkaConsumePluginClientSecretJwtAlgHs256,
+		KafkaConsumePluginClientSecretJwtAlgHs512,
+	}
 }
 
 // IsExact returns true if the value matches a known enum value, false otherwise.
@@ -1082,6 +1176,15 @@ func (e KafkaConsumePluginConfigTopicsMode) ToPointer() *KafkaConsumePluginConfi
 	return &e
 }
 
+// KafkaConsumePluginConfigTopicsModeValues returns every known KafkaConsumePluginConfigTopicsMode value in schema order.
+func KafkaConsumePluginConfigTopicsModeValues() []KafkaConsumePluginConfigTopicsMode {
+	return []KafkaConsumePluginConfigTopicsMode{
+		KafkaConsumePluginConfigTopicsModeBasic,
+		KafkaConsumePluginConfigTopicsModeNone,
+		KafkaConsumePluginConfigTopicsModeOauth2,
+	}
+}
+
 // IsExact returns true if the value matches a known enum value, false otherwise.
 func (e *KafkaConsumePluginConfigTopicsMode) IsExact() bool {
 	if e != nil {
@@ -1103,6 +1206,14 @@ const (
 
 func (e KafkaConsumePluginConfigGrantType) ToPointer() *KafkaConsumePluginConfigGrantType {
 	return &e
+}
+
+// KafkaConsumePluginConfigGrantTypeValues returns every known KafkaConsumePluginConfigGrantType value in schema order.
+func KafkaConsumePluginConfigGrantTypeValues() []KafkaConsumePluginConfigGrantType {
+	return []KafkaConsumePluginConfigGrantType{
+		KafkaConsumePluginConfigGrantTypeClientCredentials,
+		KafkaConsumePluginConfigGrantTypePassword,
+	}
 }
 
 // IsExact returns true if the value matches a known enum value, false otherwise.
@@ -1237,6 +1348,16 @@ func (e KafkaConsumePluginConfigAuthMethod) ToPointer() *KafkaConsumePluginConfi
 	return &e
 }
 
+// KafkaConsumePluginConfigAuthMethodValues returns every known KafkaConsumePluginConfigAuthMethod value in schema order.
+func KafkaConsumePluginConfigAuthMethodValues() []KafkaConsumePluginConfigAuthMethod {
+	return []KafkaConsumePluginConfigAuthMethod{
+		KafkaConsumePluginConfigAuthMethodClientSecretBasic,
+		KafkaConsumePluginConfigAuthMethodClientSecretJwt,
+		KafkaConsumePluginConfigAuthMethodClientSecretPost,
+		KafkaConsumePluginConfigAuthMethodNone,
+	}
+}
+
 // IsExact returns true if the value matches a known enum value, false otherwise.
 func (e *KafkaConsumePluginConfigAuthMethod) IsExact() bool {
 	if e != nil {
@@ -1258,6 +1379,14 @@ const (
 
 func (e KafkaConsumePluginConfigClientSecretJwtAlg) ToPointer() *KafkaConsumePluginConfigClientSecretJwtAlg {
 	return &e
+}
+
+// KafkaConsumePluginConfigClientSecretJwtAlgValues returns every known KafkaConsumePluginConfigClientSecretJwtAlg value in schema order.
+func KafkaConsumePluginConfigClientSecretJwtAlgValues() []KafkaConsumePluginConfigClientSecretJwtAlg {
+	return []KafkaConsumePluginConfigClientSecretJwtAlg{
+		KafkaConsumePluginConfigClientSecretJwtAlgHs256,
+		KafkaConsumePluginConfigClientSecretJwtAlgHs512,
+	}
 }
 
 // IsExact returns true if the value matches a known enum value, false otherwise.
@@ -1746,6 +1875,18 @@ const (
 
 func (e KafkaConsumePluginProtocols) ToPointer() *KafkaConsumePluginProtocols {
 	return &e
+}
+
+// KafkaConsumePluginProtocolsValues returns every known KafkaConsumePluginProtocols value in schema order.
+func KafkaConsumePluginProtocolsValues() []KafkaConsumePluginProtocols {
+	return []KafkaConsumePluginProtocols{
+		KafkaConsumePluginProtocolsGrpc,
+		KafkaConsumePluginProtocolsGrpcs,
+		KafkaConsumePluginProtocolsHTTP,
+		KafkaConsumePluginProtocolsHTTPS,
+		KafkaConsumePluginProtocolsWs,
+		KafkaConsumePluginProtocolsWss,
+	}
 }
 
 // IsExact returns true if the value matches a known enum value, false otherwise.

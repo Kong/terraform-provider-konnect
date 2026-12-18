@@ -19,6 +19,12 @@ func (r *SystemAccountResourceModel) RefreshFromSharedSystemAccount(ctx context.
 		r.Description = types.StringPointerValue(resp.Description)
 		r.ID = types.StringPointerValue(resp.ID)
 		r.KonnectManaged = types.BoolPointerValue(resp.KonnectManaged)
+		if len(resp.ManagedBy) > 0 {
+			r.ManagedBy = make(map[string]types.String, len(resp.ManagedBy))
+			for key, value := range resp.ManagedBy {
+				r.ManagedBy[key] = types.StringValue(value)
+			}
+		}
 		r.Name = types.StringPointerValue(resp.Name)
 		r.UpdatedAt = types.StringPointerValue(typeconvert.TimePointerToStringPointer(resp.UpdatedAt))
 	}
@@ -88,10 +94,18 @@ func (r *SystemAccountResourceModel) ToSharedCreateSystemAccount(ctx context.Con
 	} else {
 		konnectManaged = nil
 	}
+	managedBy := make(map[string]string)
+	for managedByKey := range r.ManagedBy {
+		var managedByInst string
+		managedByInst = r.ManagedBy[managedByKey].ValueString()
+
+		managedBy[managedByKey] = managedByInst
+	}
 	out := shared.CreateSystemAccount{
 		Name:           name,
 		Description:    description,
 		KonnectManaged: konnectManaged,
+		ManagedBy:      managedBy,
 	}
 
 	return &out, diags
@@ -112,9 +126,20 @@ func (r *SystemAccountResourceModel) ToSharedUpdateSystemAccount(ctx context.Con
 	} else {
 		description = nil
 	}
+	managedBy := make(map[string]*string)
+	for managedByKey := range r.ManagedBy {
+		managedByInst := new(string)
+		if !r.ManagedBy[managedByKey].IsUnknown() && !r.ManagedBy[managedByKey].IsNull() {
+			*managedByInst = r.ManagedBy[managedByKey].ValueString()
+		} else {
+			managedByInst = nil
+		}
+		managedBy[managedByKey] = managedByInst
+	}
 	out := shared.UpdateSystemAccount{
 		Name:        name,
 		Description: description,
+		ManagedBy:   managedBy,
 	}
 
 	return &out, diags

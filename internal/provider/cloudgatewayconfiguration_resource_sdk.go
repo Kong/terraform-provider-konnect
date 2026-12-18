@@ -95,6 +95,12 @@ func (r *CloudGatewayConfigurationResourceModel) RefreshFromSharedConfigurationM
 		} else {
 			r.Kind = types.StringNull()
 		}
+		if len(resp.ManagedBy) > 0 {
+			r.ManagedBy = make(map[string]types.String, len(resp.ManagedBy))
+			for key, value := range resp.ManagedBy {
+				r.ManagedBy[key] = types.StringValue(value)
+			}
+		}
 		if resp.Type != nil {
 			r.Type = types.StringValue(string(*resp.Type))
 		} else {
@@ -257,6 +263,13 @@ func (r *CloudGatewayConfigurationResourceModel) ToSharedCreateConfigurationRequ
 	} else {
 		apiAccess = nil
 	}
+	managedBy := make(map[string]string)
+	for managedByKey := range r.ManagedBy {
+		var managedByInst string
+		managedByInst = r.ManagedBy[managedByKey].ValueString()
+
+		managedBy[managedByKey] = managedByInst
+	}
 	out := shared.CreateConfigurationRequest{
 		ControlPlaneID:  controlPlaneID,
 		ControlPlaneGeo: controlPlaneGeo,
@@ -265,6 +278,7 @@ func (r *CloudGatewayConfigurationResourceModel) ToSharedCreateConfigurationRequ
 		Kind:            kind2,
 		Type:            typeVar,
 		APIAccess:       apiAccess,
+		ManagedBy:       managedBy,
 	}
 
 	return &out, diags

@@ -132,6 +132,15 @@ func (e Bind) ToPointer() *Bind {
 	return &e
 }
 
+// BindValues returns every known Bind value in schema order.
+func BindValues() []Bind {
+	return []Bind{
+		BindIP,
+		BindScheme,
+		BindUserAgent,
+	}
+}
+
 // IsExact returns true if the value matches a known enum value, false otherwise.
 func (e *Bind) IsExact() bool {
 	if e != nil {
@@ -157,6 +166,16 @@ func (e CookieSameSite) ToPointer() *CookieSameSite {
 	return &e
 }
 
+// CookieSameSiteValues returns every known CookieSameSite value in schema order.
+func CookieSameSiteValues() []CookieSameSite {
+	return []CookieSameSite{
+		CookieSameSiteDefault,
+		CookieSameSiteLax,
+		CookieSameSiteNone,
+		CookieSameSiteStrict,
+	}
+}
+
 // IsExact returns true if the value matches a known enum value, false otherwise.
 func (e *CookieSameSite) IsExact() bool {
 	if e != nil {
@@ -178,6 +197,15 @@ const (
 
 func (e SessionPluginLogoutMethods) ToPointer() *SessionPluginLogoutMethods {
 	return &e
+}
+
+// SessionPluginLogoutMethodsValues returns every known SessionPluginLogoutMethods value in schema order.
+func SessionPluginLogoutMethodsValues() []SessionPluginLogoutMethods {
+	return []SessionPluginLogoutMethods{
+		SessionPluginLogoutMethodsDelete,
+		SessionPluginLogoutMethodsGet,
+		SessionPluginLogoutMethodsPost,
+	}
 }
 
 // IsExact returns true if the value matches a known enum value, false otherwise.
@@ -207,6 +235,19 @@ func (e RequestHeaders) ToPointer() *RequestHeaders {
 	return &e
 }
 
+// RequestHeadersValues returns every known RequestHeaders value in schema order.
+func RequestHeadersValues() []RequestHeaders {
+	return []RequestHeaders{
+		RequestHeadersAbsoluteTimeout,
+		RequestHeadersAudience,
+		RequestHeadersID,
+		RequestHeadersIdlingTimeout,
+		RequestHeadersRollingTimeout,
+		RequestHeadersSubject,
+		RequestHeadersTimeout,
+	}
+}
+
 // IsExact returns true if the value matches a known enum value, false otherwise.
 func (e *RequestHeaders) IsExact() bool {
 	if e != nil {
@@ -234,6 +275,19 @@ func (e SessionPluginResponseHeaders) ToPointer() *SessionPluginResponseHeaders 
 	return &e
 }
 
+// SessionPluginResponseHeadersValues returns every known SessionPluginResponseHeaders value in schema order.
+func SessionPluginResponseHeadersValues() []SessionPluginResponseHeaders {
+	return []SessionPluginResponseHeaders{
+		SessionPluginResponseHeadersAbsoluteTimeout,
+		SessionPluginResponseHeadersAudience,
+		SessionPluginResponseHeadersID,
+		SessionPluginResponseHeadersIdlingTimeout,
+		SessionPluginResponseHeadersRollingTimeout,
+		SessionPluginResponseHeadersSubject,
+		SessionPluginResponseHeadersTimeout,
+	}
+}
+
 // IsExact returns true if the value matches a known enum value, false otherwise.
 func (e *SessionPluginResponseHeaders) IsExact() bool {
 	if e != nil {
@@ -255,6 +309,14 @@ const (
 
 func (e SessionPluginStorage) ToPointer() *SessionPluginStorage {
 	return &e
+}
+
+// SessionPluginStorageValues returns every known SessionPluginStorage value in schema order.
+func SessionPluginStorageValues() []SessionPluginStorage {
+	return []SessionPluginStorage{
+		SessionPluginStorageCookie,
+		SessionPluginStorageKong,
+	}
 }
 
 // IsExact returns true if the value matches a known enum value, false otherwise.
@@ -533,6 +595,22 @@ const (
 
 func (e SessionPluginProtocols) ToPointer() *SessionPluginProtocols {
 	return &e
+}
+
+// SessionPluginProtocolsValues returns every known SessionPluginProtocols value in schema order.
+func SessionPluginProtocolsValues() []SessionPluginProtocols {
+	return []SessionPluginProtocols{
+		SessionPluginProtocolsGrpc,
+		SessionPluginProtocolsGrpcs,
+		SessionPluginProtocolsHTTP,
+		SessionPluginProtocolsHTTPS,
+		SessionPluginProtocolsTCP,
+		SessionPluginProtocolsTLS,
+		SessionPluginProtocolsTLSPassthrough,
+		SessionPluginProtocolsUDP,
+		SessionPluginProtocolsWs,
+		SessionPluginProtocolsWss,
+	}
 }
 
 // IsExact returns true if the value matches a known enum value, false otherwise.

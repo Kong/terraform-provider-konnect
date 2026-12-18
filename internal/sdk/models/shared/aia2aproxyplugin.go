@@ -223,6 +223,16 @@ func (e AiA2aProxyPluginProtocols) ToPointer() *AiA2aProxyPluginProtocols {
 	return &e
 }
 
+// AiA2aProxyPluginProtocolsValues returns every known AiA2aProxyPluginProtocols value in schema order.
+func AiA2aProxyPluginProtocolsValues() []AiA2aProxyPluginProtocols {
+	return []AiA2aProxyPluginProtocols{
+		AiA2aProxyPluginProtocolsGrpc,
+		AiA2aProxyPluginProtocolsGrpcs,
+		AiA2aProxyPluginProtocolsHTTP,
+		AiA2aProxyPluginProtocolsHTTPS,
+	}
+}
+
 // IsExact returns true if the value matches a known enum value, false otherwise.
 func (e *AiA2aProxyPluginProtocols) IsExact() bool {
 	if e != nil {

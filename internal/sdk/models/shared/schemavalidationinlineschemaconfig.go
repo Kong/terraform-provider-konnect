@@ -12,16 +12,18 @@ import (
 type SchemaValidationInlineSchemaConfigType string
 
 const (
-	SchemaValidationInlineSchemaConfigTypeJSON SchemaValidationInlineSchemaConfigType = "json"
-	SchemaValidationInlineSchemaConfigTypeAvro SchemaValidationInlineSchemaConfigType = "avro"
+	SchemaValidationInlineSchemaConfigTypeJSON     SchemaValidationInlineSchemaConfigType = "json"
+	SchemaValidationInlineSchemaConfigTypeAvro     SchemaValidationInlineSchemaConfigType = "avro"
+	SchemaValidationInlineSchemaConfigTypeProtobuf SchemaValidationInlineSchemaConfigType = "protobuf"
 )
 
 // SchemaValidationInlineSchemaConfig - Defines the schema for a record key or value, inline.
 //
 // **Requires a minimum runtime version of `1.3`**.
 type SchemaValidationInlineSchemaConfig struct {
-	SchemaValidationInlineSchemaConfigJSON *SchemaValidationInlineSchemaConfigJSON `queryParam:"inline" union:"member"`
-	SchemaValidationInlineSchemaConfigAvro *SchemaValidationInlineSchemaConfigAvro `queryParam:"inline" union:"member"`
+	SchemaValidationInlineSchemaConfigJSON     *SchemaValidationInlineSchemaConfigJSON     `queryParam:"inline" union:"member"`
+	SchemaValidationInlineSchemaConfigAvro     *SchemaValidationInlineSchemaConfigAvro     `queryParam:"inline" union:"member"`
+	SchemaValidationInlineSchemaConfigProtobuf *SchemaValidationInlineSchemaConfigProtobuf `queryParam:"inline" union:"member"`
 
 	Type SchemaValidationInlineSchemaConfigType
 }
@@ -41,6 +43,15 @@ func CreateSchemaValidationInlineSchemaConfigAvro(avro SchemaValidationInlineSch
 	return SchemaValidationInlineSchemaConfig{
 		SchemaValidationInlineSchemaConfigAvro: &avro,
 		Type:                                   typ,
+	}
+}
+
+func CreateSchemaValidationInlineSchemaConfigProtobuf(protobuf SchemaValidationInlineSchemaConfigProtobuf) SchemaValidationInlineSchemaConfig {
+	typ := SchemaValidationInlineSchemaConfigTypeProtobuf
+
+	return SchemaValidationInlineSchemaConfig{
+		SchemaValidationInlineSchemaConfigProtobuf: &protobuf,
+		Type: typ,
 	}
 }
 
@@ -81,6 +92,15 @@ func (u *SchemaValidationInlineSchemaConfig) UnmarshalJSON(data []byte) (err err
 		u.SchemaValidationInlineSchemaConfigAvro = schemaValidationInlineSchemaConfigAvro
 		u.Type = SchemaValidationInlineSchemaConfigTypeAvro
 		return nil
+	case "protobuf":
+		schemaValidationInlineSchemaConfigProtobuf := new(SchemaValidationInlineSchemaConfigProtobuf)
+		if err := utils.UnmarshalJSON(data, &schemaValidationInlineSchemaConfigProtobuf, "", true, nil); err != nil {
+			return fmt.Errorf("could not unmarshal `%s` into expected (SchemaType == protobuf) type SchemaValidationInlineSchemaConfigProtobuf within SchemaValidationInlineSchemaConfig: %w", string(data), err)
+		}
+
+		u.SchemaValidationInlineSchemaConfigProtobuf = schemaValidationInlineSchemaConfigProtobuf
+		u.Type = SchemaValidationInlineSchemaConfigTypeProtobuf
+		return nil
 	}
 
 	return fmt.Errorf("could not unmarshal `%s` into any supported union types for SchemaValidationInlineSchemaConfig", string(data))
@@ -93,6 +113,10 @@ func (u SchemaValidationInlineSchemaConfig) MarshalJSON() ([]byte, error) {
 
 	if u.SchemaValidationInlineSchemaConfigAvro != nil {
 		return utils.MarshalJSON(u.SchemaValidationInlineSchemaConfigAvro, "", true)
+	}
+
+	if u.SchemaValidationInlineSchemaConfigProtobuf != nil {
+		return utils.MarshalJSON(u.SchemaValidationInlineSchemaConfigProtobuf, "", true)
 	}
 
 	return nil, errors.New("could not marshal union type SchemaValidationInlineSchemaConfig: all fields are null")

@@ -261,6 +261,16 @@ func (e AiPromptTemplatePluginProtocols) ToPointer() *AiPromptTemplatePluginProt
 	return &e
 }
 
+// AiPromptTemplatePluginProtocolsValues returns every known AiPromptTemplatePluginProtocols value in schema order.
+func AiPromptTemplatePluginProtocolsValues() []AiPromptTemplatePluginProtocols {
+	return []AiPromptTemplatePluginProtocols{
+		AiPromptTemplatePluginProtocolsGrpc,
+		AiPromptTemplatePluginProtocolsGrpcs,
+		AiPromptTemplatePluginProtocolsHTTP,
+		AiPromptTemplatePluginProtocolsHTTPS,
+	}
+}
+
 // IsExact returns true if the value matches a known enum value, false otherwise.
 func (e *AiPromptTemplatePluginProtocols) IsExact() bool {
 	if e != nil {

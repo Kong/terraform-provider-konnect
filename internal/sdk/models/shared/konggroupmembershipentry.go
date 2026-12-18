@@ -10,9 +10,7 @@ import (
 // KongGroupMembershipEntry - A single group membership entry, referencing either a principal or another group.
 type KongGroupMembershipEntry struct {
 	// Contains a unique identifier used for this resource.
-	ID string `json:"id"`
-	// Identifies a single member (principal or group) of a group.
-	//
+	ID     string          `json:"id"`
 	Member KongGroupMember `json:"member"`
 	// An ISO-8601 timestamp representation of entity creation date.
 	CreatedAt time.Time `json:"created_at"`

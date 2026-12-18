@@ -3,6 +3,7 @@
 package types
 
 type NetworksFilterParameters struct {
-	Name  *CloudGatewaysStringFieldFilterOverride `queryParam:"name=name" tfsdk:"name"`
-	State *NetworkStateFieldFilter                `queryParam:"name=state" tfsdk:"state"`
+	ManagedBy map[string]LegacyStringFieldFilterWithExists `queryParam:"name=managed_by" tfsdk:"managed_by"`
+	Name      *CloudGatewaysStringFieldFilterOverride      `queryParam:"name=name" tfsdk:"name"`
+	State     *NetworkStateFieldFilter                     `queryParam:"name=state" tfsdk:"state"`
 }

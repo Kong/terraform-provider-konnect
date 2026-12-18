@@ -133,6 +133,15 @@ func (e AiCustomGuardrailPluginGuardingMode) ToPointer() *AiCustomGuardrailPlugi
 	return &e
 }
 
+// AiCustomGuardrailPluginGuardingModeValues returns every known AiCustomGuardrailPluginGuardingMode value in schema order.
+func AiCustomGuardrailPluginGuardingModeValues() []AiCustomGuardrailPluginGuardingMode {
+	return []AiCustomGuardrailPluginGuardingMode{
+		AiCustomGuardrailPluginGuardingModeBoth,
+		AiCustomGuardrailPluginGuardingModeInput,
+		AiCustomGuardrailPluginGuardingModeOutput,
+	}
+}
+
 // IsExact returns true if the value matches a known enum value, false otherwise.
 func (e *AiCustomGuardrailPluginGuardingMode) IsExact() bool {
 	if e != nil {
@@ -196,6 +205,15 @@ const (
 
 func (e AiCustomGuardrailPluginLocation) ToPointer() *AiCustomGuardrailPluginLocation {
 	return &e
+}
+
+// AiCustomGuardrailPluginLocationValues returns every known AiCustomGuardrailPluginLocation value in schema order.
+func AiCustomGuardrailPluginLocationValues() []AiCustomGuardrailPluginLocation {
+	return []AiCustomGuardrailPluginLocation{
+		AiCustomGuardrailPluginLocationBody,
+		AiCustomGuardrailPluginLocationHeader,
+		AiCustomGuardrailPluginLocationQuery,
+	}
 }
 
 // IsExact returns true if the value matches a known enum value, false otherwise.
@@ -355,6 +373,15 @@ const (
 
 func (e AiCustomGuardrailPluginTextSource) ToPointer() *AiCustomGuardrailPluginTextSource {
 	return &e
+}
+
+// AiCustomGuardrailPluginTextSourceValues returns every known AiCustomGuardrailPluginTextSource value in schema order.
+func AiCustomGuardrailPluginTextSourceValues() []AiCustomGuardrailPluginTextSource {
+	return []AiCustomGuardrailPluginTextSource{
+		AiCustomGuardrailPluginTextSourceConcatenateAllContent,
+		AiCustomGuardrailPluginTextSourceConcatenateUserContent,
+		AiCustomGuardrailPluginTextSourceLastMessage,
+	}
 }
 
 // IsExact returns true if the value matches a known enum value, false otherwise.
@@ -555,6 +582,16 @@ const (
 
 func (e AiCustomGuardrailPluginProtocols) ToPointer() *AiCustomGuardrailPluginProtocols {
 	return &e
+}
+
+// AiCustomGuardrailPluginProtocolsValues returns every known AiCustomGuardrailPluginProtocols value in schema order.
+func AiCustomGuardrailPluginProtocolsValues() []AiCustomGuardrailPluginProtocols {
+	return []AiCustomGuardrailPluginProtocols{
+		AiCustomGuardrailPluginProtocolsGrpc,
+		AiCustomGuardrailPluginProtocolsGrpcs,
+		AiCustomGuardrailPluginProtocolsHTTP,
+		AiCustomGuardrailPluginProtocolsHTTPS,
+	}
 }
 
 // IsExact returns true if the value matches a known enum value, false otherwise.

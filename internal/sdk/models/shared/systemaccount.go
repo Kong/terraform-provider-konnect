@@ -21,6 +21,13 @@ type SystemAccount struct {
 	UpdatedAt *time.Time `json:"updated_at,omitempty"`
 	// The system account is managed by Konnect (true/false).
 	KonnectManaged *bool `default:"null" json:"konnect_managed"`
+	// Stores information about what manages this entity, such as the tool or system responsible for its lifecycle (for example, `terraform`).
+	//
+	// Keys must be 1–63 characters long, start and end with an alphanumeric character, and may contain dashes (`-`), underscores (`_`), and dots (`.`).
+	// Values must be 1–127 characters long and must not be empty.
+	// Keys and values must not contain spaces or control characters.
+	//
+	ManagedBy map[string]string `json:"managed_by,omitempty"`
 }
 
 func (s SystemAccount) MarshalJSON() ([]byte, error) {
@@ -74,4 +81,11 @@ func (s *SystemAccount) GetKonnectManaged() *bool {
 		return nil
 	}
 	return s.KonnectManaged
+}
+
+func (s *SystemAccount) GetManagedBy() map[string]string {
+	if s == nil {
+		return nil
+	}
+	return s.ManagedBy
 }
