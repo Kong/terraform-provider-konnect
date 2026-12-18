@@ -2,7 +2,7 @@
 
 all: speakeasy
 
-GO_VERSION ?= 1.27.4
+GO_VERSION ?= 1.27.5
 
 speakeasy: check-speakeasy
 	speakeasy run --skip-versioning --output console --minimal
