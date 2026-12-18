@@ -21,6 +21,35 @@ func (r *BotDetectorSettingsResourceModel) RefreshFromSharedEnabledState(ctx con
 	return diags
 }
 
+func (r *BotDetectorSettingsResourceModel) ToOperationsDisableBotDetectorRequest(ctx context.Context) (*operations.DisableBotDetectorRequest, diag.Diagnostics) {
+	var diags diag.Diagnostics
+
+	var controlPlaneID string
+	controlPlaneID = r.ControlPlaneID.ValueString()
+
+	requestBody, requestBodyDiags := r.ToOperationsDisableBotDetectorRequestBody(ctx)
+	diags.Append(requestBodyDiags...)
+
+	if diags.HasError() {
+		return nil, diags
+	}
+
+	out := operations.DisableBotDetectorRequest{
+		ControlPlaneID: controlPlaneID,
+		RequestBody:    *requestBody,
+	}
+
+	return &out, diags
+}
+
+func (r *BotDetectorSettingsResourceModel) ToOperationsDisableBotDetectorRequestBody(ctx context.Context) (*operations.DisableBotDetectorRequestBody, diag.Diagnostics) {
+	var diags diag.Diagnostics
+
+	out := operations.DisableBotDetectorRequestBody{}
+
+	return &out, diags
+}
+
 func (r *BotDetectorSettingsResourceModel) ToOperationsGetBotDetectorEnabledRequest(ctx context.Context) (*operations.GetBotDetectorEnabledRequest, diag.Diagnostics) {
 	var diags diag.Diagnostics
 

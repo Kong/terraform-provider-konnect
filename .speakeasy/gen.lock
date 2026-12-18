@@ -1,16 +1,16 @@
 lockVersion: 2.0.0
 id: 9d20c53e-7836-4ea8-88b8-a75fb7dce3a2
 management:
-  docChecksum: 67c45aa2e1eb44aa5d6a6de15bed9536
+  docChecksum: 74214bbd4f8142350f9c9194790ab951
   docVersion: 2.0.0
   speakeasyVersion: 1.813.4
   generationVersion: 2.969.7
   releaseVersion: 3.31.0
   configChecksum: 986b872d4eef0df900d8580a5dac0985
 persistentEdits:
-  generation_id: fc1ac829-a3a8-4bc3-b5c6-e432e09e8b4c
-  pristine_commit_hash: 528e5e79c36df0006b020b1fb76790ed2bc29015
-  pristine_tree_hash: db0acff88c90f128ea748659668d57bca7d3ce3d
+  generation_id: 497fbf0d-30d7-4de1-a602-43983da7253a
+  pristine_commit_hash: e9f6ce20cdd113a3fe552053bac21bc2d5ad48ea
+  pristine_tree_hash: 2c6643e96c223637215ad669d51f01b290bb627c
 features:
   terraform:
     additionalDependencies: 0.1.0
@@ -4010,12 +4010,12 @@ trackedFiles:
     pristine_git_object: 8e1c79cd94e03775ac6c93947422e25e4c0746dc
   internal/provider/botdetectorsettings_resource.go:
     id: 5040bca82c07
-    last_write_checksum: sha1:753613be83052d547914e81aae286e46d2ac70da
-    pristine_git_object: b66d5bd05d87925e871f59100bb4dbd773cf6e80
+    last_write_checksum: sha1:25992f5cff823668cb5544f1682f1d985d1c7ab0
+    pristine_git_object: a911ebe1b8ea7f8c6d83112a1bd38a458c162cdb
   internal/provider/botdetectorsettings_resource_sdk.go:
     id: 4d8be8012134
-    last_write_checksum: sha1:3385e9c90047f141cbce7413dbf18bec7ac413c2
-    pristine_git_object: beb10330414477b813642a71f934c9a2c1290285
+    last_write_checksum: sha1:2d5cb0a3d586971415e5d439466a715898d8d107
+    pristine_git_object: bd17b72cf292cda04cfc3aecbb79aa37fe885f7c
   internal/provider/catalogaimodel_resource.go:
     id: fb36bde7da9c
     last_write_checksum: sha1:dcbc53449cef7495d1fcfa38e76394668205a6a5
@@ -9778,8 +9778,8 @@ trackedFiles:
     pristine_git_object: 6ff9b62e9f5e7fc6328d5960bcf7d04e60b9fc05
   internal/sdk/botdetector.go:
     id: c566831fa1d5
-    last_write_checksum: sha1:faee2fbd05d72571a13b981368ef3feec6594a3a
-    pristine_git_object: f56791f9441d35ac7e39dc0ede9a695aea95832d
+    last_write_checksum: sha1:bfbfddf681c4158dd11187ceec89572c0aa8bc8f
+    pristine_git_object: 6bc936b92f30281ff7c46a1e7508ac3c6a61622b
   internal/sdk/budgets.go:
     id: d9ccc00bdbe5
     last_write_checksum: sha1:0f486602668f6b4126ce2487f28c2fcbb4cd861e
@@ -12224,6 +12224,10 @@ trackedFiles:
     id: 52e83463ae42
     last_write_checksum: sha1:058a515b3ee44648b6a672f074a77feca7a015d3
     pristine_git_object: a6068102367949f41944d5168017b5af98f493e3
+  internal/sdk/models/operations/disablebotdetector.go:
+    id: 0fc54f164486
+    last_write_checksum: sha1:5305f2a04e7600f06bc62ac39c98dfcb7da97089
+    pristine_git_object: c1cc8c218222b161669d08e588684597ecdaf7ca
   internal/sdk/models/operations/fetchapi.go:
     id: 96e628491a99
     last_write_checksum: sha1:be9f7a62abd7c4bb1ff3398763685fe69eb103a8
@@ -39899,6 +39903,20 @@ examples:
           application/problem+json: {"status": 403, "title": "Forbidden", "type": "https://httpstatuses.com/403", "instance": "kong:trace:1234567890", "detail": "Forbidden"}
         "404":
           application/problem+json: {"status": 404, "title": "Not Found", "type": "https://httpstatuses.com/404", "instance": "kong:trace:1234567890", "detail": "Not found"}
+  disable-bot-detector:
+    speakeasy-default-disable-bot-detector:
+      parameters:
+        path:
+          cpId: "9524ec7d-36d9-465d-a8c5-83a3c9390458"
+      requestBody:
+        application/json: {"enabled": false, "block_mode": false}
+      responses:
+        "200":
+          application/json: {"enabled": true, "block_mode": false}
+        "400":
+          application/problem+json: {"status": 400, "title": "<value>", "instance": "<value>", "detail": "<value>", "invalid_parameters": []}
+        "401":
+          application/problem+json: {"status": 401, "title": "Unauthorized", "type": "https://httpstatuses.com/401", "instance": "kong:trace:1234567890", "detail": "Invalid credentials"}
 examplesVersion: 1.0.2
 generatedTests: {}
 generatedFiles:

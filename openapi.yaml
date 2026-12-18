@@ -29452,6 +29452,43 @@ paths:
           $ref: '#/components/responses/TooManyRequests'
       tags:
         - AI Gateway Settings
+  '/v1/bot-plugin-manager-api/waap/{cpId}/enabled#delete':
+    parameters:
+      - $ref: '#/components/parameters/cpId'
+    post:
+      x-speakeasy-entity-operation:
+        terraform-resource: BotDetectorSettings#delete
+        terraform-datasource: null
+      operationId: disable-bot-detector
+      summary: Disable WAAP Bot Detection
+      description: Disables bot detection for the control plane. The rules stay in place.
+      requestBody:
+        description: The state that disables bot detection for the control plane.
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                enabled:
+                  type: boolean
+                  const: false
+                block_mode:
+                  type: boolean
+                  const: false
+              additionalProperties: false
+              required:
+                - enabled
+                - block_mode
+      responses:
+        '200':
+          $ref: '#/components/responses/EnabledState'
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+      tags:
+        - Bot Detector
 components:
   parameters:
     aclId:
