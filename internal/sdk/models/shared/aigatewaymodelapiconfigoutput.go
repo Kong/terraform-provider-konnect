@@ -111,13 +111,6 @@ func (a *AIGatewayModelAPIConfigOutput) GetBalancerConsistentHashing() *AIGatewa
 	return nil
 }
 
-func (a *AIGatewayModelAPIConfigOutput) GetBalancerIntelligent() *AIGatewayModelBalancerIntelligentConfigOutput {
-	if v := a.GetBalancer(); v != nil {
-		return v.AIGatewayModelBalancerIntelligentConfigOutput
-	}
-	return nil
-}
-
 func (a *AIGatewayModelAPIConfigOutput) GetBalancerLeastConnections() *AIGatewayModelBalancerLeastConnectionsConfigOutput {
 	if v := a.GetBalancer(); v != nil {
 		return v.AIGatewayModelBalancerLeastConnectionsConfigOutput
@@ -236,13 +229,6 @@ func (a *AIGatewayModelAPIConfig) GetBalancer() *AIGatewayModelBalancerConfig {
 func (a *AIGatewayModelAPIConfig) GetBalancerConsistentHashing() *AIGatewayModelBalancerConsistentHashingConfig {
 	if v := a.GetBalancer(); v != nil {
 		return v.AIGatewayModelBalancerConsistentHashingConfig
-	}
-	return nil
-}
-
-func (a *AIGatewayModelAPIConfig) GetBalancerIntelligent() *AIGatewayModelBalancerIntelligentConfig {
-	if v := a.GetBalancer(); v != nil {
-		return v.AIGatewayModelBalancerIntelligentConfig
 	}
 	return nil
 }

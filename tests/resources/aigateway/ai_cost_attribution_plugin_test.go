@@ -16,7 +16,7 @@ const (
 		resource "konnect_ai_gateway" "test_attribution_gateway" {
 			display_name         = "TF Test AIGW - cost attribution"
 			name                 = "tf-test-aigw-cost-attribution"
-			min_runtime_version  = "2.3"
+			min_runtime_version  = "2.4"
 			runtime_auto_upgrade = false
 		}
 	`

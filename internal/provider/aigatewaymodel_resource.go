@@ -24,7 +24,6 @@ import (
 	"github.com/hashicorp/terraform-plugin-framework/resource/schema/listdefault"
 	"github.com/hashicorp/terraform-plugin-framework/resource/schema/planmodifier"
 	"github.com/hashicorp/terraform-plugin-framework/resource/schema/stringdefault"
-	"github.com/hashicorp/terraform-plugin-framework/resource/schema/stringplanmodifier"
 	"github.com/hashicorp/terraform-plugin-framework/schema/validator"
 	"github.com/hashicorp/terraform-plugin-framework/types"
 	"github.com/hashicorp/terraform-plugin-framework/types/basetypes"
@@ -238,614 +237,6 @@ func (r *AIGatewayModelResource) Schema(ctx context.Context, req resource.Schema
 										},
 										Validators: []validator.Object{
 											objectvalidator.ConflictsWith(path.Expressions{
-												path.MatchRelative().AtParent().AtName("intelligent"),
-												path.MatchRelative().AtParent().AtName("least_connections"),
-												path.MatchRelative().AtParent().AtName("lowest_latency"),
-												path.MatchRelative().AtParent().AtName("lowest_usage"),
-												path.MatchRelative().AtParent().AtName("priority"),
-												path.MatchRelative().AtParent().AtName("round_robin"),
-												path.MatchRelative().AtParent().AtName("semantic"),
-											}...),
-										},
-									},
-									"intelligent": schema.SingleNestedAttribute{
-										Optional: true,
-										Attributes: map[string]schema.Attribute{
-											"classifier": schema.SingleNestedAttribute{
-												Optional: true,
-												Attributes: map[string]schema.Attribute{
-													"custom": schema.SingleNestedAttribute{
-														Optional: true,
-														Attributes: map[string]schema.Attribute{
-															"auth": schema.SingleNestedAttribute{
-																Optional: true,
-																Attributes: map[string]schema.Attribute{
-																	"basic": schema.SingleNestedAttribute{
-																		Optional: true,
-																		Attributes: map[string]schema.Attribute{
-																			"headers": schema.ListNestedAttribute{
-																				Optional: true,
-																				NestedObject: schema.NestedAttributeObject{
-																					Validators: []validator.Object{
-																						speakeasy_objectvalidators.NotNull(),
-																					},
-																					Attributes: map[string]schema.Attribute{
-																						"name": schema.StringAttribute{
-																							Computed: true,
-																							Optional: true,
-																							MarkdownDescription: `The name of the header used for authentication.` + "\n" +
-																								`This field is [referenceable](https://developer.konghq.com/gateway/entities/vault/#how-do-i-reference-secrets-stored-in-a-vault).` + "\n" +
-																								`Not Null`,
-																							Validators: []validator.String{
-																								speakeasy_stringvalidators.NotNull(),
-																								stringvalidator.UTF8LengthAtLeast(1),
-																							},
-																						},
-																						"value": schema.StringAttribute{
-																							Optional: true,
-																							PlanModifiers: []planmodifier.String{
-																								speakeasy_stringplanmodifier.UseConfigValue(),
-																							},
-																							MarkdownDescription: `The value of the header, for example ` + "`" + `Bearer key...` + "`" + `.` + "\n" +
-																								`This field is [referenceable](https://developer.konghq.com/gateway/entities/vault/#how-do-i-reference-secrets-stored-in-a-vault).`,
-																						},
-																					},
-																				},
-																				Description: `The header sent with each request to the classifier service.`,
-																				Validators: []validator.List{
-																					listvalidator.SizeAtMost(1),
-																				},
-																			},
-																		},
-																		MarkdownDescription: `Sends one header, such as an API key, with each request to the classifier service.` + "\n" +
-																			`` + "\n" +
-																			`**Requires a minimum runtime version of ` + "`" + `2.4` + "`" + `**.`,
-																	},
-																},
-																MarkdownDescription: `The credentials sent to the classifier service with each request.` + "\n" +
-																	`` + "\n" +
-																	`**Requires a minimum runtime version of ` + "`" + `2.4` + "`" + `**.`,
-															},
-															"context_window": schema.Int64Attribute{
-																Computed: true,
-																Optional: true,
-																MarkdownDescription: `The number of tokens the classifier model can read, from the model provider's documentation.` + "\n" +
-																	`The request text sent to the classifier is cut to fit.` + "\n" +
-																	`Not Null`,
-																Validators: []validator.Int64{
-																	speakeasy_int64validators.NotNull(),
-																	int64validator.Between(4096, 1048576),
-																},
-															},
-															"format": schema.StringAttribute{
-																Computed: true,
-																Optional: true,
-																Default:  stringdefault.StaticString(`/v1/systemone`),
-																MarkdownDescription: `The endpoint path appended to ` + "`" + `url` + "`" + `: the path of the System One decisions API. Some hosts serve` + "\n" +
-																	`it at another path.` + "\n" +
-																	`Default: "/v1/systemone"`,
-																Validators: []validator.String{
-																	stringvalidator.UTF8LengthAtLeast(1),
-																},
-															},
-															"name": schema.StringAttribute{
-																Computed:    true,
-																Optional:    true,
-																Description: `The name of the classifier model, sent in each request. Not Null`,
-																Validators: []validator.String{
-																	speakeasy_stringvalidators.NotNull(),
-																	stringvalidator.UTF8LengthAtLeast(1),
-																},
-															},
-															"timeout": schema.Int64Attribute{
-																Computed:    true,
-																Optional:    true,
-																Default:     int64default.StaticInt64(5000),
-																Description: `The time in milliseconds to wait for the classifier's answer. Default: 5000`,
-																Validators: []validator.Int64{
-																	int64validator.Between(100, 60000),
-																},
-															},
-															"url": schema.StringAttribute{
-																Computed: true,
-																Optional: true,
-																MarkdownDescription: `The classifier service's base URL. The ` + "`" + `format` + "`" + ` path is appended to it. It has no query string,` + "\n" +
-																	`fragment or user info.` + "\n" +
-																	`Not Null`,
-																Validators: []validator.String{
-																	speakeasy_stringvalidators.NotNull(),
-																	stringvalidator.RegexMatches(regexp.MustCompile(`^https?://[^?#@]*$`), "must match pattern "+regexp.MustCompile(`^https?://[^?#@]*$`).String()),
-																},
-															},
-														},
-														MarkdownDescription: `A classifier service configured by hand, by its address, model name and credentials.` + "\n" +
-															`` + "\n" +
-															`**Requires a minimum runtime version of ` + "`" + `2.4` + "`" + `**.`,
-													},
-												},
-												MarkdownDescription: `The classifier model the intelligent balancer asks what kind of work a conversation is, before it` + "\n" +
-													`selects a target. If the classifier does not answer in time or its answer cannot be used, the` + "\n" +
-													`balancer selects a target for general work.` + "\n" +
-													`` + "\n" +
-													`**Requires a minimum runtime version of ` + "`" + `2.4` + "`" + `**.` + "\n" +
-													`Not Null`,
-												Validators: []validator.Object{
-													speakeasy_objectvalidators.NotNull(),
-												},
-											},
-											"connect_timeout": schema.Int64Attribute{
-												Computed:    true,
-												Optional:    true,
-												Default:     int64default.StaticInt64(60000),
-												Description: `Default: 60000`,
-												Validators: []validator.Int64{
-													int64validator.Between(1, 2147483646),
-												},
-											},
-											"cost_quality_tradeoff": schema.SingleNestedAttribute{
-												Computed: true,
-												Optional: true,
-												Attributes: map[string]schema.Attribute{
-													"balanced": schema.SingleNestedAttribute{
-														Optional:    true,
-														Description: `Weighs both cost and quality.`,
-														Validators: []validator.Object{
-															objectvalidator.ConflictsWith(path.Expressions{
-																path.MatchRelative().AtParent().AtName("cost"),
-																path.MatchRelative().AtParent().AtName("quality"),
-															}...),
-														},
-													},
-													"cost": schema.SingleNestedAttribute{
-														Optional:    true,
-														Description: `Favors the cheapest available target.`,
-														Validators: []validator.Object{
-															objectvalidator.ConflictsWith(path.Expressions{
-																path.MatchRelative().AtParent().AtName("balanced"),
-																path.MatchRelative().AtParent().AtName("quality"),
-															}...),
-														},
-													},
-													"quality": schema.SingleNestedAttribute{
-														Optional:    true,
-														Description: `Favors the highest-quality target.`,
-														Validators: []validator.Object{
-															objectvalidator.ConflictsWith(path.Expressions{
-																path.MatchRelative().AtParent().AtName("balanced"),
-																path.MatchRelative().AtParent().AtName("cost"),
-															}...),
-														},
-													},
-												},
-												Description: `How the balancer weighs cost versus quality when selecting a target.`,
-											},
-											"fail_timeout": schema.Int64Attribute{
-												Computed:    true,
-												Optional:    true,
-												Default:     int64default.StaticInt64(10000),
-												Description: `The period of time (in milliseconds) the target will be considered unavailable after the number of unsuccessful attempts reaches ` + "`" + `max_fails` + "`" + `. Default: 10000`,
-												Validators: []validator.Int64{
-													int64validator.Between(1, 2147483646),
-												},
-											},
-											"failover_criteria": schema.ListAttribute{
-												Computed: true,
-												Optional: true,
-												Default: listdefault.StaticValue(types.ListValueMust(types.StringType, []attr.Value{
-													types.StringValue("error"),
-													types.StringValue("timeout"),
-												})),
-												ElementType: types.StringType,
-												Description: `Specifies in which cases an upstream response should be failover to the next target. Each option in the array is equivalent to the function of https://nginx.org/en/docs/http/ngx_http_proxy_module.html#proxy_next_upstream. Default: ["error","timeout"]`,
-											},
-											"max_fails": schema.Int64Attribute{
-												Computed:    true,
-												Optional:    true,
-												Default:     int64default.StaticInt64(0),
-												Description: `Number of unsuccessful attempts to communicate with a target that should occur in the duration defined by ` + "`" + `fail_timeout` + "`" + ` before the target is considered unavailable. The zero value disables the circuit breaker. What is considered an unsuccessful attempt is defined by ` + "`" + `failover_criteria` + "`" + `. Note the cases of ` + "`" + `error` + "`" + `, ` + "`" + `timeout` + "`" + ` and ` + "`" + `invalid_header` + "`" + ` are always considered unsuccessful attempts, while the cases of ` + "`" + `http_403` + "`" + ` and ` + "`" + `http_404` + "`" + ` are never considered unsuccessful attempts. Default: 0`,
-												Validators: []validator.Int64{
-													int64validator.Between(0, 32767),
-												},
-											},
-											"read_timeout": schema.Int64Attribute{
-												Computed:    true,
-												Optional:    true,
-												Default:     int64default.StaticInt64(60000),
-												Description: `Default: 60000`,
-												Validators: []validator.Int64{
-													int64validator.Between(1, 2147483646),
-												},
-											},
-											"retries": schema.Int64Attribute{
-												Computed:    true,
-												Optional:    true,
-												Default:     int64default.StaticInt64(5),
-												Description: `The number of retries to execute upon failure to proxy. Default: 5`,
-												Validators: []validator.Int64{
-													int64validator.Between(0, 32767),
-												},
-											},
-											"session_affinity": schema.SingleNestedAttribute{
-												Optional: true,
-												Attributes: map[string]schema.Attribute{
-													"enabled": schema.BoolAttribute{
-														Computed:    true,
-														Optional:    true,
-														Default:     booldefault.StaticBool(true),
-														Description: `Whether session affinity is enabled. Default: true`,
-													},
-													"storage": schema.SingleNestedAttribute{
-														Computed: true,
-														Optional: true,
-														Attributes: map[string]schema.Attribute{
-															"cloud_authentication": schema.SingleNestedAttribute{
-																Computed: true,
-																Optional: true,
-																Attributes: map[string]schema.Attribute{
-																	"aws": schema.SingleNestedAttribute{
-																		Optional: true,
-																		Attributes: map[string]schema.Attribute{
-																			"access_key_id": schema.StringAttribute{
-																				Optional: true,
-																				MarkdownDescription: `AWS Access Key ID to be used for authentication.` + "\n" +
-																					`This field is [referenceable](https://developer.konghq.com/gateway/entities/vault/#how-do-i-reference-secrets-stored-in-a-vault).`,
-																			},
-																			"assume_role_arn": schema.StringAttribute{
-																				Optional: true,
-																				MarkdownDescription: `The ARN of the IAM role to assume for generating ElastiCache IAM authentication tokens.` + "\n" +
-																					`This field is [referenceable](https://developer.konghq.com/gateway/entities/vault/#how-do-i-reference-secrets-stored-in-a-vault).`,
-																			},
-																			"cache_name": schema.StringAttribute{
-																				Optional: true,
-																				MarkdownDescription: `The name of the AWS Elasticache cluster.` + "\n" +
-																					`This field is [referenceable](https://developer.konghq.com/gateway/entities/vault/#how-do-i-reference-secrets-stored-in-a-vault).`,
-																			},
-																			"is_serverless": schema.BoolAttribute{
-																				Computed:    true,
-																				Optional:    true,
-																				Default:     booldefault.StaticBool(true),
-																				Description: `This flag specifies whether the cluster is serverless. Default: true`,
-																			},
-																			"region": schema.StringAttribute{
-																				Optional: true,
-																				MarkdownDescription: `The region of the AWS ElastiCache cluster.` + "\n" +
-																					`This field is [referenceable](https://developer.konghq.com/gateway/entities/vault/#how-do-i-reference-secrets-stored-in-a-vault).`,
-																			},
-																			"role_session_name": schema.StringAttribute{
-																				Optional: true,
-																				MarkdownDescription: `The session name for the temporary credentials when assuming the IAM role.` + "\n" +
-																					`This field is [referenceable](https://developer.konghq.com/gateway/entities/vault/#how-do-i-reference-secrets-stored-in-a-vault).`,
-																			},
-																			"secret_access_key": schema.StringAttribute{
-																				Optional: true,
-																				MarkdownDescription: `AWS Secret Access Key.` + "\n" +
-																					`This field is [referenceable](https://developer.konghq.com/gateway/entities/vault/#how-do-i-reference-secrets-stored-in-a-vault).`,
-																			},
-																		},
-																		Description: `AWS specific configs for connecting to a Cloud Provider's redis instance.`,
-																		Validators: []validator.Object{
-																			objectvalidator.ConflictsWith(path.Expressions{
-																				path.MatchRelative().AtParent().AtName("azure"),
-																				path.MatchRelative().AtParent().AtName("gcp"),
-																			}...),
-																		},
-																	},
-																	"azure": schema.SingleNestedAttribute{
-																		Optional: true,
-																		Attributes: map[string]schema.Attribute{
-																			"client_id": schema.StringAttribute{
-																				Optional: true,
-																				MarkdownDescription: `Azure Client ID.` + "\n" +
-																					`This field is [referenceable](https://developer.konghq.com/gateway/entities/vault/#how-do-i-reference-secrets-stored-in-a-vault).`,
-																			},
-																			"client_secret": schema.StringAttribute{
-																				Optional: true,
-																				MarkdownDescription: `Azure Client Secret.` + "\n" +
-																					`This field is [referenceable](https://developer.konghq.com/gateway/entities/vault/#how-do-i-reference-secrets-stored-in-a-vault).`,
-																			},
-																			"tenant_id": schema.StringAttribute{
-																				Optional: true,
-																				MarkdownDescription: `Azure Tenant ID.` + "\n" +
-																					`This field is [referenceable](https://developer.konghq.com/gateway/entities/vault/#how-do-i-reference-secrets-stored-in-a-vault).`,
-																			},
-																		},
-																		Description: `Azure specific configs for connecting to a Cloud Provider's redis instance.`,
-																		Validators: []validator.Object{
-																			objectvalidator.ConflictsWith(path.Expressions{
-																				path.MatchRelative().AtParent().AtName("aws"),
-																				path.MatchRelative().AtParent().AtName("gcp"),
-																			}...),
-																		},
-																	},
-																	"gcp": schema.SingleNestedAttribute{
-																		Optional: true,
-																		Attributes: map[string]schema.Attribute{
-																			"service_account_json": schema.StringAttribute{
-																				Optional: true,
-																				MarkdownDescription: `GCP Service Account JSON.` + "\n" +
-																					`This field is [referenceable](https://developer.konghq.com/gateway/entities/vault/#how-do-i-reference-secrets-stored-in-a-vault).`,
-																			},
-																		},
-																		Description: `GCP specific configs for connecting to a Cloud Provider's redis instance.`,
-																		Validators: []validator.Object{
-																			objectvalidator.ConflictsWith(path.Expressions{
-																				path.MatchRelative().AtParent().AtName("aws"),
-																				path.MatchRelative().AtParent().AtName("azure"),
-																			}...),
-																		},
-																	},
-																},
-																Description: `Auth related config for connecting to a Cloud Provider's Redis instance.`,
-															},
-															"cluster": schema.SingleNestedAttribute{
-																Optional: true,
-																Attributes: map[string]schema.Attribute{
-																	"max_redirections": schema.Int64Attribute{
-																		Computed:    true,
-																		Optional:    true,
-																		Default:     int64default.StaticInt64(5),
-																		Description: `Maximum retry attempts for redirection. Default: 5`,
-																		Validators: []validator.Int64{
-																			int64validator.Between(0, 2147483646),
-																		},
-																	},
-																	"nodes": schema.ListNestedAttribute{
-																		Optional: true,
-																		NestedObject: schema.NestedAttributeObject{
-																			Validators: []validator.Object{
-																				speakeasy_objectvalidators.NotNull(),
-																			},
-																			Attributes: map[string]schema.Attribute{
-																				"ip": schema.StringAttribute{
-																					Computed:    true,
-																					Optional:    true,
-																					Default:     stringdefault.StaticString(`127.0.0.1`),
-																					Description: `A string representing a host name, such as example.com. Default: "127.0.0.1"`,
-																				},
-																				"port": schema.Int64Attribute{
-																					Computed:    true,
-																					Optional:    true,
-																					Default:     int64default.StaticInt64(6379),
-																					Description: `An integer representing a port number between 0 and 65535, inclusive. Default: 6379`,
-																					Validators: []validator.Int64{
-																						int64validator.Between(0, 65535),
-																					},
-																				},
-																			},
-																		},
-																		Description: `Cluster addresses to use for Redis connections when the ` + "`" + `redis` + "`" + ` strategy is defined. Defining this field implies using a Redis Cluster. The minimum length of the array is 1 element.`,
-																		Validators: []validator.List{
-																			listvalidator.SizeAtLeast(1),
-																		},
-																	},
-																},
-																Description: `Cluster configuration for the Redis connection.`,
-															},
-															"connect_timeout": schema.Int64Attribute{
-																Computed:    true,
-																Optional:    true,
-																Description: `An integer representing a timeout in milliseconds. Must be between 0 and 2^31-2.`,
-																Validators: []validator.Int64{
-																	int64validator.Between(0, 2147483646),
-																},
-															},
-															"connection_is_proxied": schema.BoolAttribute{
-																Computed:    true,
-																Optional:    true,
-																Description: `If the connection to Redis is proxied (e.g. Envoy), set it ` + "`" + `true` + "`" + `. Set the ` + "`" + `host` + "`" + ` and ` + "`" + `port` + "`" + ` to point to the proxy address.`,
-															},
-															"database": schema.Int64Attribute{
-																Computed:    true,
-																Optional:    true,
-																Description: `Database to use for the Redis connection when using the ` + "`" + `redis` + "`" + ` strategy`,
-																Validators: []validator.Int64{
-																	int64validator.Between(0, 2147483646),
-																},
-															},
-															"host": schema.StringAttribute{
-																Computed: true,
-																Optional: true,
-																MarkdownDescription: `A string representing a host name, such as example.com.` + "\n" +
-																	`This field is [referenceable](https://developer.konghq.com/gateway/entities/vault/#how-do-i-reference-secrets-stored-in-a-vault).`,
-															},
-															"keepalive": schema.SingleNestedAttribute{
-																Optional: true,
-																Attributes: map[string]schema.Attribute{
-																	"backlog": schema.Int64Attribute{
-																		Optional:    true,
-																		Description: `Limits the total number of opened connections for a pool. If the connection pool is full, connection queues above the limit go into the backlog queue. If the backlog queue is full, subsequent connect operations fail and return ` + "`" + `nil` + "`" + `. Queued operations (subject to set timeouts) resume once the number of connections in the pool is less than ` + "`" + `pool_size` + "`" + `. If latency is high or throughput is low, try increasing this value. Empirically, this value is larger than ` + "`" + `pool_size` + "`" + `.`,
-																		Validators: []validator.Int64{
-																			int64validator.Between(0, 2147483646),
-																		},
-																	},
-																	"pool_size": schema.Int64Attribute{
-																		Computed:    true,
-																		Optional:    true,
-																		Default:     int64default.StaticInt64(256),
-																		Description: `The size limit for every cosocket connection pool associated with every remote server, per worker process. If neither ` + "`" + `pool_size` + "`" + ` nor ` + "`" + `backlog` + "`" + ` is specified, no pool is created. If ` + "`" + `pool_size` + "`" + ` isn't specified but ` + "`" + `backlog` + "`" + ` is specified, then the pool uses the default value. Try to increase (e.g. 512) this value if latency is high or throughput is low. Default: 256`,
-																		Validators: []validator.Int64{
-																			int64validator.Between(1, 2147483646),
-																		},
-																	},
-																},
-																Description: `Keepalive configuration for the Redis connection.`,
-															},
-															"password": schema.StringAttribute{
-																Optional:  true,
-																Sensitive: true,
-																PlanModifiers: []planmodifier.String{
-																	speakeasy_stringplanmodifier.UseConfigValue(),
-																},
-																MarkdownDescription: `Password to use for Redis connections. If undefined, no AUTH commands are sent to Redis.` + "\n" +
-																	`This field is [referenceable](https://developer.konghq.com/gateway/entities/vault/#how-do-i-reference-secrets-stored-in-a-vault).`,
-															},
-															"port": schema.StringAttribute{
-																Computed: true,
-																Optional: true,
-																MarkdownDescription: `An integer representing a port number between 0 and 65535, inclusive.` + "\n" +
-																	`This field is [referenceable](https://developer.konghq.com/gateway/entities/vault/#how-do-i-reference-secrets-stored-in-a-vault).`,
-															},
-															"read_timeout": schema.Int64Attribute{
-																Computed:    true,
-																Optional:    true,
-																Description: `An integer representing a timeout in milliseconds. Must be between 0 and 2^31-2.`,
-																Validators: []validator.Int64{
-																	int64validator.Between(0, 2147483646),
-																},
-															},
-															"send_timeout": schema.Int64Attribute{
-																Computed:    true,
-																Optional:    true,
-																Description: `An integer representing a timeout in milliseconds. Must be between 0 and 2^31-2.`,
-																Validators: []validator.Int64{
-																	int64validator.Between(0, 2147483646),
-																},
-															},
-															"sentinel": schema.SingleNestedAttribute{
-																Optional: true,
-																Attributes: map[string]schema.Attribute{
-																	"master": schema.StringAttribute{
-																		Optional:    true,
-																		Description: `Sentinel master to use for Redis connections. Defining this value implies using Redis Sentinel.`,
-																	},
-																	"nodes": schema.ListNestedAttribute{
-																		Optional: true,
-																		NestedObject: schema.NestedAttributeObject{
-																			Validators: []validator.Object{
-																				speakeasy_objectvalidators.NotNull(),
-																			},
-																			Attributes: map[string]schema.Attribute{
-																				"host": schema.StringAttribute{
-																					Computed:    true,
-																					Optional:    true,
-																					Default:     stringdefault.StaticString(`127.0.0.1`),
-																					Description: `A string representing a host name, such as example.com. Default: "127.0.0.1"`,
-																				},
-																				"port": schema.Int64Attribute{
-																					Computed:    true,
-																					Optional:    true,
-																					Default:     int64default.StaticInt64(6379),
-																					Description: `An integer representing a port number between 0 and 65535, inclusive. Default: 6379`,
-																					Validators: []validator.Int64{
-																						int64validator.Between(0, 65535),
-																					},
-																				},
-																			},
-																		},
-																		Description: `Sentinel node addresses to use for Redis connections when the ` + "`" + `redis` + "`" + ` strategy is defined. Defining this field implies using a Redis Sentinel. The minimum length of the array is 1 element.`,
-																		Validators: []validator.List{
-																			listvalidator.SizeAtLeast(1),
-																		},
-																	},
-																	"password": schema.StringAttribute{
-																		Optional:  true,
-																		Sensitive: true,
-																		PlanModifiers: []planmodifier.String{
-																			speakeasy_stringplanmodifier.UseConfigValue(),
-																		},
-																		MarkdownDescription: `Sentinel password to authenticate with a Redis Sentinel instance. If undefined, no AUTH commands are sent to Redis Sentinels.` + "\n" +
-																			`This field is [referenceable](https://developer.konghq.com/gateway/entities/vault/#how-do-i-reference-secrets-stored-in-a-vault).`,
-																	},
-																	"role": schema.StringAttribute{
-																		Computed:    true,
-																		Optional:    true,
-																		Description: `Sentinel role to use for Redis connections when the ` + "`" + `redis` + "`" + ` strategy is defined. Defining this value implies using Redis Sentinel. possible known values include one of ["any", "master", "slave"]`,
-																	},
-																	"username": schema.StringAttribute{
-																		Optional: true,
-																		MarkdownDescription: `Sentinel username to authenticate with a Redis Sentinel instance. If undefined, ACL authentication won't be performed. This requires Redis v6.2.0+.` + "\n" +
-																			`This field is [referenceable](https://developer.konghq.com/gateway/entities/vault/#how-do-i-reference-secrets-stored-in-a-vault).`,
-																	},
-																},
-																Description: `Configuration for Redis Sentinel.`,
-															},
-															"server_name": schema.StringAttribute{
-																Optional: true,
-																MarkdownDescription: `A string representing an SNI (server name indication) value for TLS.` + "\n" +
-																	`This field is [referenceable](https://developer.konghq.com/gateway/entities/vault/#how-do-i-reference-secrets-stored-in-a-vault).`,
-															},
-															"ssl": schema.BoolAttribute{
-																Computed:    true,
-																Optional:    true,
-																Description: `If set to true, uses SSL to connect to Redis.`,
-															},
-															"ssl_verify": schema.BoolAttribute{
-																Computed:    true,
-																Optional:    true,
-																Description: `If set to true, verifies the validity of the server SSL certificate. If setting this parameter, also configure ` + "`" + `lua_ssl_trusted_certificate` + "`" + ` in ` + "`" + `kong.conf` + "`" + ` to specify the CA (or server) certificate used by your Redis server. You may also need to configure ` + "`" + `lua_ssl_verify_depth` + "`" + ` accordingly.`,
-															},
-															"type": schema.StringAttribute{
-																Computed: true,
-																Optional: true,
-																PlanModifiers: []planmodifier.String{
-																	stringplanmodifier.RequiresReplaceIfConfigured(),
-																},
-																Description: `possible known values include one of ["local", "redis"]; Not Null; Requires replacement if changed.`,
-																Validators: []validator.String{
-																	speakeasy_stringvalidators.NotNull(),
-																},
-															},
-															"username": schema.StringAttribute{
-																Optional: true,
-																MarkdownDescription: `Username to use for Redis connections. If undefined, ACL authentication won't be performed. This requires Redis v6.0.0+. To be compatible with Redis v5.x.y, you can set it to ` + "`" + `default` + "`" + `.` + "\n" +
-																	`This field is [referenceable](https://developer.konghq.com/gateway/entities/vault/#how-do-i-reference-secrets-stored-in-a-vault).`,
-															},
-														},
-														Description: `Where session affinity state is stored.`,
-													},
-													"ttl": schema.Int64Attribute{
-														Computed:    true,
-														Optional:    true,
-														Default:     int64default.StaticInt64(21600),
-														Description: `The time in seconds that a conversation's preferred target is kept. Default: 21600`,
-														Validators: []validator.Int64{
-															int64validator.Between(1, 2147483646),
-														},
-													},
-												},
-												MarkdownDescription: `Sends later requests in a conversation to the target that served the earlier turn, if that` + "\n" +
-													`target can still take the request. This improves reuse of the provider's prompt cache.` + "\n" +
-													`Requests are matched by conversation content and provider response IDs, not by a session` + "\n" +
-													`header. Requests with the same conversation content can go to the same target. If the` + "\n" +
-													`preferred target is not available, the balancer algorithm picks the target.`,
-											},
-											"slots": schema.Int64Attribute{
-												Computed:    true,
-												Optional:    true,
-												Default:     int64default.StaticInt64(10000),
-												Description: `The number of slots in the load balancer algorithm. Default: 10000`,
-												Validators: []validator.Int64{
-													int64validator.Between(10, 65536),
-												},
-											},
-											"version": schema.StringAttribute{
-												Computed:    true,
-												Optional:    true,
-												Default:     stringdefault.StaticString(`v1`),
-												Description: `The version of the intelligent balancing algorithm. Default: "v1"; must be "v1"`,
-												Validators: []validator.String{
-													stringvalidator.OneOf("v1"),
-												},
-											},
-											"write_timeout": schema.Int64Attribute{
-												Computed:    true,
-												Optional:    true,
-												Default:     int64default.StaticInt64(60000),
-												Description: `Default: 60000`,
-												Validators: []validator.Int64{
-													int64validator.Between(1, 2147483646),
-												},
-											},
-										},
-										MarkdownDescription: `On the first request of a conversation, asks a classifier model what kind of work it is, then` + "\n" +
-											`selects a target by the cost and quality tradeoff. Later requests in the conversation go to the` + "\n" +
-											`same target through session affinity, which is always on for this algorithm: ` + "`" + `ttl` + "`" + ` and ` + "`" + `storage` + "`" + `` + "\n" +
-											`can be set, and ` + "`" + `session_affinity.enabled: false` + "`" + ` is rejected.` + "\n" +
-											`` + "\n" +
-											`**Requires a minimum runtime version of ` + "`" + `2.4` + "`" + `**.`,
-										Validators: []validator.Object{
-											objectvalidator.ConflictsWith(path.Expressions{
-												path.MatchRelative().AtParent().AtName("consistent_hashing"),
 												path.MatchRelative().AtParent().AtName("least_connections"),
 												path.MatchRelative().AtParent().AtName("lowest_latency"),
 												path.MatchRelative().AtParent().AtName("lowest_usage"),
@@ -926,264 +317,216 @@ func (r *AIGatewayModelResource) Schema(ctx context.Context, req resource.Schema
 														Computed: true,
 														Optional: true,
 														Attributes: map[string]schema.Attribute{
-															"cloud_authentication": schema.SingleNestedAttribute{
-																Computed: true,
+															"local": schema.SingleNestedAttribute{
+																Optional: true,
+																MarkdownDescription: `Stores session affinity state in the memory of each data plane node. A request that` + "\n" +
+																	`reaches a different node does not find the earlier target, so the balancer algorithm` + "\n" +
+																	`picks the target.`,
+																Validators: []validator.Object{
+																	objectvalidator.ConflictsWith(path.Expressions{
+																		path.MatchRelative().AtParent().AtName("redis"),
+																	}...),
+																},
+															},
+															"redis": schema.SingleNestedAttribute{
 																Optional: true,
 																Attributes: map[string]schema.Attribute{
-																	"aws": schema.SingleNestedAttribute{
+																	"cloud_authentication": schema.SingleNestedAttribute{
+																		Computed: true,
 																		Optional: true,
 																		Attributes: map[string]schema.Attribute{
-																			"access_key_id": schema.StringAttribute{
+																			"aws": schema.SingleNestedAttribute{
 																				Optional: true,
-																				MarkdownDescription: `AWS Access Key ID to be used for authentication.` + "\n" +
-																					`This field is [referenceable](https://developer.konghq.com/gateway/entities/vault/#how-do-i-reference-secrets-stored-in-a-vault).`,
+																				Attributes: map[string]schema.Attribute{
+																					"access_key_id": schema.StringAttribute{
+																						Optional: true,
+																						MarkdownDescription: `AWS Access Key ID to be used for authentication.` + "\n" +
+																							`This field is [referenceable](https://developer.konghq.com/gateway/entities/vault/#how-do-i-reference-secrets-stored-in-a-vault).`,
+																					},
+																					"assume_role_arn": schema.StringAttribute{
+																						Optional: true,
+																						MarkdownDescription: `The ARN of the IAM role to assume for generating ElastiCache IAM authentication tokens.` + "\n" +
+																							`This field is [referenceable](https://developer.konghq.com/gateway/entities/vault/#how-do-i-reference-secrets-stored-in-a-vault).`,
+																					},
+																					"cache_name": schema.StringAttribute{
+																						Optional: true,
+																						MarkdownDescription: `The name of the AWS Elasticache cluster.` + "\n" +
+																							`This field is [referenceable](https://developer.konghq.com/gateway/entities/vault/#how-do-i-reference-secrets-stored-in-a-vault).`,
+																					},
+																					"is_serverless": schema.BoolAttribute{
+																						Computed:    true,
+																						Optional:    true,
+																						Default:     booldefault.StaticBool(true),
+																						Description: `This flag specifies whether the cluster is serverless. Default: true`,
+																					},
+																					"region": schema.StringAttribute{
+																						Optional: true,
+																						MarkdownDescription: `The region of the AWS ElastiCache cluster.` + "\n" +
+																							`This field is [referenceable](https://developer.konghq.com/gateway/entities/vault/#how-do-i-reference-secrets-stored-in-a-vault).`,
+																					},
+																					"role_session_name": schema.StringAttribute{
+																						Optional: true,
+																						MarkdownDescription: `The session name for the temporary credentials when assuming the IAM role.` + "\n" +
+																							`This field is [referenceable](https://developer.konghq.com/gateway/entities/vault/#how-do-i-reference-secrets-stored-in-a-vault).`,
+																					},
+																					"secret_access_key": schema.StringAttribute{
+																						Optional: true,
+																						MarkdownDescription: `AWS Secret Access Key.` + "\n" +
+																							`This field is [referenceable](https://developer.konghq.com/gateway/entities/vault/#how-do-i-reference-secrets-stored-in-a-vault).`,
+																					},
+																				},
+																				Description: `AWS specific configs for connecting to a Cloud Provider's redis instance.`,
+																				Validators: []validator.Object{
+																					objectvalidator.ConflictsWith(path.Expressions{
+																						path.MatchRelative().AtParent().AtName("azure"),
+																						path.MatchRelative().AtParent().AtName("gcp"),
+																					}...),
+																				},
 																			},
-																			"assume_role_arn": schema.StringAttribute{
+																			"azure": schema.SingleNestedAttribute{
 																				Optional: true,
-																				MarkdownDescription: `The ARN of the IAM role to assume for generating ElastiCache IAM authentication tokens.` + "\n" +
-																					`This field is [referenceable](https://developer.konghq.com/gateway/entities/vault/#how-do-i-reference-secrets-stored-in-a-vault).`,
+																				Attributes: map[string]schema.Attribute{
+																					"client_id": schema.StringAttribute{
+																						Optional: true,
+																						MarkdownDescription: `Azure Client ID.` + "\n" +
+																							`This field is [referenceable](https://developer.konghq.com/gateway/entities/vault/#how-do-i-reference-secrets-stored-in-a-vault).`,
+																					},
+																					"client_secret": schema.StringAttribute{
+																						Optional: true,
+																						MarkdownDescription: `Azure Client Secret.` + "\n" +
+																							`This field is [referenceable](https://developer.konghq.com/gateway/entities/vault/#how-do-i-reference-secrets-stored-in-a-vault).`,
+																					},
+																					"tenant_id": schema.StringAttribute{
+																						Optional: true,
+																						MarkdownDescription: `Azure Tenant ID.` + "\n" +
+																							`This field is [referenceable](https://developer.konghq.com/gateway/entities/vault/#how-do-i-reference-secrets-stored-in-a-vault).`,
+																					},
+																				},
+																				Description: `Azure specific configs for connecting to a Cloud Provider's redis instance.`,
+																				Validators: []validator.Object{
+																					objectvalidator.ConflictsWith(path.Expressions{
+																						path.MatchRelative().AtParent().AtName("aws"),
+																						path.MatchRelative().AtParent().AtName("gcp"),
+																					}...),
+																				},
 																			},
-																			"cache_name": schema.StringAttribute{
+																			"gcp": schema.SingleNestedAttribute{
 																				Optional: true,
-																				MarkdownDescription: `The name of the AWS Elasticache cluster.` + "\n" +
-																					`This field is [referenceable](https://developer.konghq.com/gateway/entities/vault/#how-do-i-reference-secrets-stored-in-a-vault).`,
+																				Attributes: map[string]schema.Attribute{
+																					"service_account_json": schema.StringAttribute{
+																						Optional: true,
+																						MarkdownDescription: `GCP Service Account JSON.` + "\n" +
+																							`This field is [referenceable](https://developer.konghq.com/gateway/entities/vault/#how-do-i-reference-secrets-stored-in-a-vault).`,
+																					},
+																				},
+																				Description: `GCP specific configs for connecting to a Cloud Provider's redis instance.`,
+																				Validators: []validator.Object{
+																					objectvalidator.ConflictsWith(path.Expressions{
+																						path.MatchRelative().AtParent().AtName("aws"),
+																						path.MatchRelative().AtParent().AtName("azure"),
+																					}...),
+																				},
 																			},
-																			"is_serverless": schema.BoolAttribute{
+																		},
+																		Description: `Auth related config for connecting to a Cloud Provider's Redis instance.`,
+																	},
+																	"cluster": schema.SingleNestedAttribute{
+																		Optional: true,
+																		Attributes: map[string]schema.Attribute{
+																			"max_redirections": schema.Int64Attribute{
 																				Computed:    true,
 																				Optional:    true,
-																				Default:     booldefault.StaticBool(true),
-																				Description: `This flag specifies whether the cluster is serverless. Default: true`,
+																				Default:     int64default.StaticInt64(5),
+																				Description: `Maximum retry attempts for redirection. Default: 5`,
+																				Validators: []validator.Int64{
+																					int64validator.Between(0, 2147483646),
+																				},
 																			},
-																			"region": schema.StringAttribute{
+																			"nodes": schema.ListNestedAttribute{
 																				Optional: true,
-																				MarkdownDescription: `The region of the AWS ElastiCache cluster.` + "\n" +
-																					`This field is [referenceable](https://developer.konghq.com/gateway/entities/vault/#how-do-i-reference-secrets-stored-in-a-vault).`,
-																			},
-																			"role_session_name": schema.StringAttribute{
-																				Optional: true,
-																				MarkdownDescription: `The session name for the temporary credentials when assuming the IAM role.` + "\n" +
-																					`This field is [referenceable](https://developer.konghq.com/gateway/entities/vault/#how-do-i-reference-secrets-stored-in-a-vault).`,
-																			},
-																			"secret_access_key": schema.StringAttribute{
-																				Optional: true,
-																				MarkdownDescription: `AWS Secret Access Key.` + "\n" +
-																					`This field is [referenceable](https://developer.konghq.com/gateway/entities/vault/#how-do-i-reference-secrets-stored-in-a-vault).`,
+																				NestedObject: schema.NestedAttributeObject{
+																					Validators: []validator.Object{
+																						speakeasy_objectvalidators.NotNull(),
+																					},
+																					Attributes: map[string]schema.Attribute{
+																						"ip": schema.StringAttribute{
+																							Computed:    true,
+																							Optional:    true,
+																							Default:     stringdefault.StaticString(`127.0.0.1`),
+																							Description: `A string representing a host name, such as example.com. Default: "127.0.0.1"`,
+																						},
+																						"port": schema.Int64Attribute{
+																							Computed:    true,
+																							Optional:    true,
+																							Default:     int64default.StaticInt64(6379),
+																							Description: `An integer representing a port number between 0 and 65535, inclusive. Default: 6379`,
+																							Validators: []validator.Int64{
+																								int64validator.Between(0, 65535),
+																							},
+																						},
+																					},
+																				},
+																				Description: `Cluster addresses to use for Redis connections when the ` + "`" + `redis` + "`" + ` strategy is defined. Defining this field implies using a Redis Cluster. The minimum length of the array is 1 element.`,
+																				Validators: []validator.List{
+																					listvalidator.SizeAtLeast(1),
+																				},
 																			},
 																		},
-																		Description: `AWS specific configs for connecting to a Cloud Provider's redis instance.`,
-																		Validators: []validator.Object{
-																			objectvalidator.ConflictsWith(path.Expressions{
-																				path.MatchRelative().AtParent().AtName("azure"),
-																				path.MatchRelative().AtParent().AtName("gcp"),
-																			}...),
-																		},
+																		Description: `Cluster configuration for the Redis connection.`,
 																	},
-																	"azure": schema.SingleNestedAttribute{
-																		Optional: true,
-																		Attributes: map[string]schema.Attribute{
-																			"client_id": schema.StringAttribute{
-																				Optional: true,
-																				MarkdownDescription: `Azure Client ID.` + "\n" +
-																					`This field is [referenceable](https://developer.konghq.com/gateway/entities/vault/#how-do-i-reference-secrets-stored-in-a-vault).`,
-																			},
-																			"client_secret": schema.StringAttribute{
-																				Optional: true,
-																				MarkdownDescription: `Azure Client Secret.` + "\n" +
-																					`This field is [referenceable](https://developer.konghq.com/gateway/entities/vault/#how-do-i-reference-secrets-stored-in-a-vault).`,
-																			},
-																			"tenant_id": schema.StringAttribute{
-																				Optional: true,
-																				MarkdownDescription: `Azure Tenant ID.` + "\n" +
-																					`This field is [referenceable](https://developer.konghq.com/gateway/entities/vault/#how-do-i-reference-secrets-stored-in-a-vault).`,
-																			},
-																		},
-																		Description: `Azure specific configs for connecting to a Cloud Provider's redis instance.`,
-																		Validators: []validator.Object{
-																			objectvalidator.ConflictsWith(path.Expressions{
-																				path.MatchRelative().AtParent().AtName("aws"),
-																				path.MatchRelative().AtParent().AtName("gcp"),
-																			}...),
-																		},
-																	},
-																	"gcp": schema.SingleNestedAttribute{
-																		Optional: true,
-																		Attributes: map[string]schema.Attribute{
-																			"service_account_json": schema.StringAttribute{
-																				Optional: true,
-																				MarkdownDescription: `GCP Service Account JSON.` + "\n" +
-																					`This field is [referenceable](https://developer.konghq.com/gateway/entities/vault/#how-do-i-reference-secrets-stored-in-a-vault).`,
-																			},
-																		},
-																		Description: `GCP specific configs for connecting to a Cloud Provider's redis instance.`,
-																		Validators: []validator.Object{
-																			objectvalidator.ConflictsWith(path.Expressions{
-																				path.MatchRelative().AtParent().AtName("aws"),
-																				path.MatchRelative().AtParent().AtName("azure"),
-																			}...),
-																		},
-																	},
-																},
-																Description: `Auth related config for connecting to a Cloud Provider's Redis instance.`,
-															},
-															"cluster": schema.SingleNestedAttribute{
-																Optional: true,
-																Attributes: map[string]schema.Attribute{
-																	"max_redirections": schema.Int64Attribute{
+																	"connect_timeout": schema.Int64Attribute{
 																		Computed:    true,
 																		Optional:    true,
-																		Default:     int64default.StaticInt64(5),
-																		Description: `Maximum retry attempts for redirection. Default: 5`,
+																		Default:     int64default.StaticInt64(2000),
+																		Description: `An integer representing a timeout in milliseconds. Must be between 0 and 2^31-2. Default: 2000`,
 																		Validators: []validator.Int64{
 																			int64validator.Between(0, 2147483646),
 																		},
 																	},
-																	"nodes": schema.ListNestedAttribute{
-																		Optional: true,
-																		NestedObject: schema.NestedAttributeObject{
-																			Validators: []validator.Object{
-																				speakeasy_objectvalidators.NotNull(),
-																			},
-																			Attributes: map[string]schema.Attribute{
-																				"ip": schema.StringAttribute{
-																					Computed:    true,
-																					Optional:    true,
-																					Default:     stringdefault.StaticString(`127.0.0.1`),
-																					Description: `A string representing a host name, such as example.com. Default: "127.0.0.1"`,
-																				},
-																				"port": schema.Int64Attribute{
-																					Computed:    true,
-																					Optional:    true,
-																					Default:     int64default.StaticInt64(6379),
-																					Description: `An integer representing a port number between 0 and 65535, inclusive. Default: 6379`,
-																					Validators: []validator.Int64{
-																						int64validator.Between(0, 65535),
-																					},
-																				},
-																			},
-																		},
-																		Description: `Cluster addresses to use for Redis connections when the ` + "`" + `redis` + "`" + ` strategy is defined. Defining this field implies using a Redis Cluster. The minimum length of the array is 1 element.`,
-																		Validators: []validator.List{
-																			listvalidator.SizeAtLeast(1),
-																		},
-																	},
-																},
-																Description: `Cluster configuration for the Redis connection.`,
-															},
-															"connect_timeout": schema.Int64Attribute{
-																Computed:    true,
-																Optional:    true,
-																Description: `An integer representing a timeout in milliseconds. Must be between 0 and 2^31-2.`,
-																Validators: []validator.Int64{
-																	int64validator.Between(0, 2147483646),
-																},
-															},
-															"connection_is_proxied": schema.BoolAttribute{
-																Computed:    true,
-																Optional:    true,
-																Description: `If the connection to Redis is proxied (e.g. Envoy), set it ` + "`" + `true` + "`" + `. Set the ` + "`" + `host` + "`" + ` and ` + "`" + `port` + "`" + ` to point to the proxy address.`,
-															},
-															"database": schema.Int64Attribute{
-																Computed:    true,
-																Optional:    true,
-																Description: `Database to use for the Redis connection when using the ` + "`" + `redis` + "`" + ` strategy`,
-																Validators: []validator.Int64{
-																	int64validator.Between(0, 2147483646),
-																},
-															},
-															"host": schema.StringAttribute{
-																Computed: true,
-																Optional: true,
-																MarkdownDescription: `A string representing a host name, such as example.com.` + "\n" +
-																	`This field is [referenceable](https://developer.konghq.com/gateway/entities/vault/#how-do-i-reference-secrets-stored-in-a-vault).`,
-															},
-															"keepalive": schema.SingleNestedAttribute{
-																Optional: true,
-																Attributes: map[string]schema.Attribute{
-																	"backlog": schema.Int64Attribute{
+																	"connection_is_proxied": schema.BoolAttribute{
+																		Computed:    true,
 																		Optional:    true,
-																		Description: `Limits the total number of opened connections for a pool. If the connection pool is full, connection queues above the limit go into the backlog queue. If the backlog queue is full, subsequent connect operations fail and return ` + "`" + `nil` + "`" + `. Queued operations (subject to set timeouts) resume once the number of connections in the pool is less than ` + "`" + `pool_size` + "`" + `. If latency is high or throughput is low, try increasing this value. Empirically, this value is larger than ` + "`" + `pool_size` + "`" + `.`,
+																		Default:     booldefault.StaticBool(false),
+																		Description: `If the connection to Redis is proxied (e.g. Envoy), set it ` + "`" + `true` + "`" + `. Set the ` + "`" + `host` + "`" + ` and ` + "`" + `port` + "`" + ` to point to the proxy address. Default: false`,
+																	},
+																	"database": schema.Int64Attribute{
+																		Computed:    true,
+																		Optional:    true,
+																		Default:     int64default.StaticInt64(0),
+																		Description: `Database to use for the Redis connection when using the ` + "`" + `redis` + "`" + ` strategy. Default: 0`,
 																		Validators: []validator.Int64{
 																			int64validator.Between(0, 2147483646),
 																		},
 																	},
-																	"pool_size": schema.Int64Attribute{
-																		Computed:    true,
-																		Optional:    true,
-																		Default:     int64default.StaticInt64(256),
-																		Description: `The size limit for every cosocket connection pool associated with every remote server, per worker process. If neither ` + "`" + `pool_size` + "`" + ` nor ` + "`" + `backlog` + "`" + ` is specified, no pool is created. If ` + "`" + `pool_size` + "`" + ` isn't specified but ` + "`" + `backlog` + "`" + ` is specified, then the pool uses the default value. Try to increase (e.g. 512) this value if latency is high or throughput is low. Default: 256`,
-																		Validators: []validator.Int64{
-																			int64validator.Between(1, 2147483646),
-																		},
-																	},
-																},
-																Description: `Keepalive configuration for the Redis connection.`,
-															},
-															"password": schema.StringAttribute{
-																Optional:  true,
-																Sensitive: true,
-																PlanModifiers: []planmodifier.String{
-																	speakeasy_stringplanmodifier.UseConfigValue(),
-																},
-																MarkdownDescription: `Password to use for Redis connections. If undefined, no AUTH commands are sent to Redis.` + "\n" +
-																	`This field is [referenceable](https://developer.konghq.com/gateway/entities/vault/#how-do-i-reference-secrets-stored-in-a-vault).`,
-															},
-															"port": schema.StringAttribute{
-																Computed: true,
-																Optional: true,
-																MarkdownDescription: `An integer representing a port number between 0 and 65535, inclusive.` + "\n" +
-																	`This field is [referenceable](https://developer.konghq.com/gateway/entities/vault/#how-do-i-reference-secrets-stored-in-a-vault).`,
-															},
-															"read_timeout": schema.Int64Attribute{
-																Computed:    true,
-																Optional:    true,
-																Description: `An integer representing a timeout in milliseconds. Must be between 0 and 2^31-2.`,
-																Validators: []validator.Int64{
-																	int64validator.Between(0, 2147483646),
-																},
-															},
-															"send_timeout": schema.Int64Attribute{
-																Computed:    true,
-																Optional:    true,
-																Description: `An integer representing a timeout in milliseconds. Must be between 0 and 2^31-2.`,
-																Validators: []validator.Int64{
-																	int64validator.Between(0, 2147483646),
-																},
-															},
-															"sentinel": schema.SingleNestedAttribute{
-																Optional: true,
-																Attributes: map[string]schema.Attribute{
-																	"master": schema.StringAttribute{
-																		Optional:    true,
-																		Description: `Sentinel master to use for Redis connections. Defining this value implies using Redis Sentinel.`,
-																	},
-																	"nodes": schema.ListNestedAttribute{
+																	"host": schema.StringAttribute{
+																		Computed: true,
 																		Optional: true,
-																		NestedObject: schema.NestedAttributeObject{
-																			Validators: []validator.Object{
-																				speakeasy_objectvalidators.NotNull(),
-																			},
-																			Attributes: map[string]schema.Attribute{
-																				"host": schema.StringAttribute{
-																					Computed:    true,
-																					Optional:    true,
-																					Default:     stringdefault.StaticString(`127.0.0.1`),
-																					Description: `A string representing a host name, such as example.com. Default: "127.0.0.1"`,
+																		Default:  stringdefault.StaticString(`127.0.0.1`),
+																		MarkdownDescription: `A string representing a host name, such as example.com.` + "\n" +
+																			`This field is [referenceable](https://developer.konghq.com/gateway/entities/vault/#how-do-i-reference-secrets-stored-in-a-vault).` + "\n" +
+																			`Default: "127.0.0.1"`,
+																	},
+																	"keepalive": schema.SingleNestedAttribute{
+																		Optional: true,
+																		Attributes: map[string]schema.Attribute{
+																			"backlog": schema.Int64Attribute{
+																				Optional:    true,
+																				Description: `Limits the total number of opened connections for a pool. If the connection pool is full, connection queues above the limit go into the backlog queue. If the backlog queue is full, subsequent connect operations fail and return ` + "`" + `nil` + "`" + `. Queued operations (subject to set timeouts) resume once the number of connections in the pool is less than ` + "`" + `pool_size` + "`" + `. If latency is high or throughput is low, try increasing this value. Empirically, this value is larger than ` + "`" + `pool_size` + "`" + `.`,
+																				Validators: []validator.Int64{
+																					int64validator.Between(0, 2147483646),
 																				},
-																				"port": schema.Int64Attribute{
-																					Computed:    true,
-																					Optional:    true,
-																					Default:     int64default.StaticInt64(6379),
-																					Description: `An integer representing a port number between 0 and 65535, inclusive. Default: 6379`,
-																					Validators: []validator.Int64{
-																						int64validator.Between(0, 65535),
-																					},
+																			},
+																			"pool_size": schema.Int64Attribute{
+																				Computed:    true,
+																				Optional:    true,
+																				Default:     int64default.StaticInt64(256),
+																				Description: `The size limit for every cosocket connection pool associated with every remote server, per worker process. If neither ` + "`" + `pool_size` + "`" + ` nor ` + "`" + `backlog` + "`" + ` is specified, no pool is created. If ` + "`" + `pool_size` + "`" + ` isn't specified but ` + "`" + `backlog` + "`" + ` is specified, then the pool uses the default value. Try to increase (e.g. 512) this value if latency is high or throughput is low. Default: 256`,
+																				Validators: []validator.Int64{
+																					int64validator.Between(1, 2147483646),
 																				},
 																			},
 																		},
-																		Description: `Sentinel node addresses to use for Redis connections when the ` + "`" + `redis` + "`" + ` strategy is defined. Defining this field implies using a Redis Sentinel. The minimum length of the array is 1 element.`,
-																		Validators: []validator.List{
-																			listvalidator.SizeAtLeast(1),
-																		},
+																		Description: `Keepalive configuration for the Redis connection.`,
 																	},
 																	"password": schema.StringAttribute{
 																		Optional:  true,
@@ -1191,52 +534,124 @@ func (r *AIGatewayModelResource) Schema(ctx context.Context, req resource.Schema
 																		PlanModifiers: []planmodifier.String{
 																			speakeasy_stringplanmodifier.UseConfigValue(),
 																		},
-																		MarkdownDescription: `Sentinel password to authenticate with a Redis Sentinel instance. If undefined, no AUTH commands are sent to Redis Sentinels.` + "\n" +
+																		MarkdownDescription: `Password to use for Redis connections. If undefined, no AUTH commands are sent to Redis.` + "\n" +
 																			`This field is [referenceable](https://developer.konghq.com/gateway/entities/vault/#how-do-i-reference-secrets-stored-in-a-vault).`,
 																	},
-																	"role": schema.StringAttribute{
+																	"port": schema.StringAttribute{
+																		Computed: true,
+																		Optional: true,
+																		Default:  stringdefault.StaticString(`6379`),
+																		MarkdownDescription: `An integer representing a port number between 0 and 65535, inclusive.` + "\n" +
+																			`This field is [referenceable](https://developer.konghq.com/gateway/entities/vault/#how-do-i-reference-secrets-stored-in-a-vault).` + "\n" +
+																			`Default: "6379"`,
+																	},
+																	"read_timeout": schema.Int64Attribute{
 																		Computed:    true,
 																		Optional:    true,
-																		Description: `Sentinel role to use for Redis connections when the ` + "`" + `redis` + "`" + ` strategy is defined. Defining this value implies using Redis Sentinel. possible known values include one of ["any", "master", "slave"]`,
+																		Default:     int64default.StaticInt64(2000),
+																		Description: `An integer representing a timeout in milliseconds. Must be between 0 and 2^31-2. Default: 2000`,
+																		Validators: []validator.Int64{
+																			int64validator.Between(0, 2147483646),
+																		},
+																	},
+																	"send_timeout": schema.Int64Attribute{
+																		Computed:    true,
+																		Optional:    true,
+																		Default:     int64default.StaticInt64(2000),
+																		Description: `An integer representing a timeout in milliseconds. Must be between 0 and 2^31-2. Default: 2000`,
+																		Validators: []validator.Int64{
+																			int64validator.Between(0, 2147483646),
+																		},
+																	},
+																	"sentinel": schema.SingleNestedAttribute{
+																		Optional: true,
+																		Attributes: map[string]schema.Attribute{
+																			"master": schema.StringAttribute{
+																				Optional:    true,
+																				Description: `Sentinel master to use for Redis connections. Defining this value implies using Redis Sentinel.`,
+																			},
+																			"nodes": schema.ListNestedAttribute{
+																				Optional: true,
+																				NestedObject: schema.NestedAttributeObject{
+																					Validators: []validator.Object{
+																						speakeasy_objectvalidators.NotNull(),
+																					},
+																					Attributes: map[string]schema.Attribute{
+																						"host": schema.StringAttribute{
+																							Computed:    true,
+																							Optional:    true,
+																							Default:     stringdefault.StaticString(`127.0.0.1`),
+																							Description: `A string representing a host name, such as example.com. Default: "127.0.0.1"`,
+																						},
+																						"port": schema.Int64Attribute{
+																							Computed:    true,
+																							Optional:    true,
+																							Default:     int64default.StaticInt64(6379),
+																							Description: `An integer representing a port number between 0 and 65535, inclusive. Default: 6379`,
+																							Validators: []validator.Int64{
+																								int64validator.Between(0, 65535),
+																							},
+																						},
+																					},
+																				},
+																				Description: `Sentinel node addresses to use for Redis connections when the ` + "`" + `redis` + "`" + ` strategy is defined. Defining this field implies using a Redis Sentinel. The minimum length of the array is 1 element.`,
+																				Validators: []validator.List{
+																					listvalidator.SizeAtLeast(1),
+																				},
+																			},
+																			"password": schema.StringAttribute{
+																				Optional:  true,
+																				Sensitive: true,
+																				PlanModifiers: []planmodifier.String{
+																					speakeasy_stringplanmodifier.UseConfigValue(),
+																				},
+																				MarkdownDescription: `Sentinel password to authenticate with a Redis Sentinel instance. If undefined, no AUTH commands are sent to Redis Sentinels.` + "\n" +
+																					`This field is [referenceable](https://developer.konghq.com/gateway/entities/vault/#how-do-i-reference-secrets-stored-in-a-vault).`,
+																			},
+																			"role": schema.StringAttribute{
+																				Computed:    true,
+																				Optional:    true,
+																				Description: `Sentinel role to use for Redis connections when the ` + "`" + `redis` + "`" + ` strategy is defined. Defining this value implies using Redis Sentinel. possible known values include one of ["any", "master", "slave"]`,
+																			},
+																			"username": schema.StringAttribute{
+																				Optional: true,
+																				MarkdownDescription: `Sentinel username to authenticate with a Redis Sentinel instance. If undefined, ACL authentication won't be performed. This requires Redis v6.2.0+.` + "\n" +
+																					`This field is [referenceable](https://developer.konghq.com/gateway/entities/vault/#how-do-i-reference-secrets-stored-in-a-vault).`,
+																			},
+																		},
+																		Description: `Configuration for Redis Sentinel.`,
+																	},
+																	"server_name": schema.StringAttribute{
+																		Optional: true,
+																		MarkdownDescription: `A string representing an SNI (server name indication) value for TLS.` + "\n" +
+																			`This field is [referenceable](https://developer.konghq.com/gateway/entities/vault/#how-do-i-reference-secrets-stored-in-a-vault).`,
+																	},
+																	"ssl": schema.BoolAttribute{
+																		Computed:    true,
+																		Optional:    true,
+																		Default:     booldefault.StaticBool(true),
+																		Description: `If set to true, uses SSL to connect to Redis. Default: true`,
+																	},
+																	"ssl_verify": schema.BoolAttribute{
+																		Computed:    true,
+																		Optional:    true,
+																		Default:     booldefault.StaticBool(true),
+																		Description: `If set to true, verifies the validity of the server SSL certificate. If setting this parameter, also configure ` + "`" + `lua_ssl_trusted_certificate` + "`" + ` in ` + "`" + `kong.conf` + "`" + ` to specify the CA (or server) certificate used by your Redis server. You may also need to configure ` + "`" + `lua_ssl_verify_depth` + "`" + ` accordingly. Default: true`,
 																	},
 																	"username": schema.StringAttribute{
 																		Optional: true,
-																		MarkdownDescription: `Sentinel username to authenticate with a Redis Sentinel instance. If undefined, ACL authentication won't be performed. This requires Redis v6.2.0+.` + "\n" +
+																		MarkdownDescription: `Username to use for Redis connections. If undefined, ACL authentication won't be performed. This requires Redis v6.0.0+. To be compatible with Redis v5.x.y, you can set it to ` + "`" + `default` + "`" + `.` + "\n" +
 																			`This field is [referenceable](https://developer.konghq.com/gateway/entities/vault/#how-do-i-reference-secrets-stored-in-a-vault).`,
 																	},
 																},
-																Description: `Configuration for Redis Sentinel.`,
-															},
-															"server_name": schema.StringAttribute{
-																Optional: true,
-																MarkdownDescription: `A string representing an SNI (server name indication) value for TLS.` + "\n" +
-																	`This field is [referenceable](https://developer.konghq.com/gateway/entities/vault/#how-do-i-reference-secrets-stored-in-a-vault).`,
-															},
-															"ssl": schema.BoolAttribute{
-																Computed:    true,
-																Optional:    true,
-																Description: `If set to true, uses SSL to connect to Redis.`,
-															},
-															"ssl_verify": schema.BoolAttribute{
-																Computed:    true,
-																Optional:    true,
-																Description: `If set to true, verifies the validity of the server SSL certificate. If setting this parameter, also configure ` + "`" + `lua_ssl_trusted_certificate` + "`" + ` in ` + "`" + `kong.conf` + "`" + ` to specify the CA (or server) certificate used by your Redis server. You may also need to configure ` + "`" + `lua_ssl_verify_depth` + "`" + ` accordingly.`,
-															},
-															"type": schema.StringAttribute{
-																Computed: true,
-																Optional: true,
-																PlanModifiers: []planmodifier.String{
-																	stringplanmodifier.RequiresReplaceIfConfigured(),
+																MarkdownDescription: `Stores session affinity state in Redis, so that all data plane nodes share it.` + "\n" +
+																	`Set the inline connection details or reference a Datastore with purpose ` + "`" + `session-affinity` + "`" + `.` + "\n" +
+																	`The Datastore overrides the inline details and must have type ` + "`" + `redis-ee` + "`" + `.`,
+																Validators: []validator.Object{
+																	objectvalidator.ConflictsWith(path.Expressions{
+																		path.MatchRelative().AtParent().AtName("local"),
+																	}...),
 																},
-																Description: `possible known values include one of ["local", "redis"]; Not Null; Requires replacement if changed.`,
-																Validators: []validator.String{
-																	speakeasy_stringvalidators.NotNull(),
-																},
-															},
-															"username": schema.StringAttribute{
-																Optional: true,
-																MarkdownDescription: `Username to use for Redis connections. If undefined, ACL authentication won't be performed. This requires Redis v6.0.0+. To be compatible with Redis v5.x.y, you can set it to ` + "`" + `default` + "`" + `.` + "\n" +
-																	`This field is [referenceable](https://developer.konghq.com/gateway/entities/vault/#how-do-i-reference-secrets-stored-in-a-vault).`,
 															},
 														},
 														Description: `Where session affinity state is stored.`,
@@ -1279,7 +694,6 @@ func (r *AIGatewayModelResource) Schema(ctx context.Context, req resource.Schema
 										Validators: []validator.Object{
 											objectvalidator.ConflictsWith(path.Expressions{
 												path.MatchRelative().AtParent().AtName("consistent_hashing"),
-												path.MatchRelative().AtParent().AtName("intelligent"),
 												path.MatchRelative().AtParent().AtName("lowest_latency"),
 												path.MatchRelative().AtParent().AtName("lowest_usage"),
 												path.MatchRelative().AtParent().AtName("priority"),
@@ -1365,264 +779,216 @@ func (r *AIGatewayModelResource) Schema(ctx context.Context, req resource.Schema
 														Computed: true,
 														Optional: true,
 														Attributes: map[string]schema.Attribute{
-															"cloud_authentication": schema.SingleNestedAttribute{
-																Computed: true,
+															"local": schema.SingleNestedAttribute{
+																Optional: true,
+																MarkdownDescription: `Stores session affinity state in the memory of each data plane node. A request that` + "\n" +
+																	`reaches a different node does not find the earlier target, so the balancer algorithm` + "\n" +
+																	`picks the target.`,
+																Validators: []validator.Object{
+																	objectvalidator.ConflictsWith(path.Expressions{
+																		path.MatchRelative().AtParent().AtName("redis"),
+																	}...),
+																},
+															},
+															"redis": schema.SingleNestedAttribute{
 																Optional: true,
 																Attributes: map[string]schema.Attribute{
-																	"aws": schema.SingleNestedAttribute{
+																	"cloud_authentication": schema.SingleNestedAttribute{
+																		Computed: true,
 																		Optional: true,
 																		Attributes: map[string]schema.Attribute{
-																			"access_key_id": schema.StringAttribute{
+																			"aws": schema.SingleNestedAttribute{
 																				Optional: true,
-																				MarkdownDescription: `AWS Access Key ID to be used for authentication.` + "\n" +
-																					`This field is [referenceable](https://developer.konghq.com/gateway/entities/vault/#how-do-i-reference-secrets-stored-in-a-vault).`,
+																				Attributes: map[string]schema.Attribute{
+																					"access_key_id": schema.StringAttribute{
+																						Optional: true,
+																						MarkdownDescription: `AWS Access Key ID to be used for authentication.` + "\n" +
+																							`This field is [referenceable](https://developer.konghq.com/gateway/entities/vault/#how-do-i-reference-secrets-stored-in-a-vault).`,
+																					},
+																					"assume_role_arn": schema.StringAttribute{
+																						Optional: true,
+																						MarkdownDescription: `The ARN of the IAM role to assume for generating ElastiCache IAM authentication tokens.` + "\n" +
+																							`This field is [referenceable](https://developer.konghq.com/gateway/entities/vault/#how-do-i-reference-secrets-stored-in-a-vault).`,
+																					},
+																					"cache_name": schema.StringAttribute{
+																						Optional: true,
+																						MarkdownDescription: `The name of the AWS Elasticache cluster.` + "\n" +
+																							`This field is [referenceable](https://developer.konghq.com/gateway/entities/vault/#how-do-i-reference-secrets-stored-in-a-vault).`,
+																					},
+																					"is_serverless": schema.BoolAttribute{
+																						Computed:    true,
+																						Optional:    true,
+																						Default:     booldefault.StaticBool(true),
+																						Description: `This flag specifies whether the cluster is serverless. Default: true`,
+																					},
+																					"region": schema.StringAttribute{
+																						Optional: true,
+																						MarkdownDescription: `The region of the AWS ElastiCache cluster.` + "\n" +
+																							`This field is [referenceable](https://developer.konghq.com/gateway/entities/vault/#how-do-i-reference-secrets-stored-in-a-vault).`,
+																					},
+																					"role_session_name": schema.StringAttribute{
+																						Optional: true,
+																						MarkdownDescription: `The session name for the temporary credentials when assuming the IAM role.` + "\n" +
+																							`This field is [referenceable](https://developer.konghq.com/gateway/entities/vault/#how-do-i-reference-secrets-stored-in-a-vault).`,
+																					},
+																					"secret_access_key": schema.StringAttribute{
+																						Optional: true,
+																						MarkdownDescription: `AWS Secret Access Key.` + "\n" +
+																							`This field is [referenceable](https://developer.konghq.com/gateway/entities/vault/#how-do-i-reference-secrets-stored-in-a-vault).`,
+																					},
+																				},
+																				Description: `AWS specific configs for connecting to a Cloud Provider's redis instance.`,
+																				Validators: []validator.Object{
+																					objectvalidator.ConflictsWith(path.Expressions{
+																						path.MatchRelative().AtParent().AtName("azure"),
+																						path.MatchRelative().AtParent().AtName("gcp"),
+																					}...),
+																				},
 																			},
-																			"assume_role_arn": schema.StringAttribute{
+																			"azure": schema.SingleNestedAttribute{
 																				Optional: true,
-																				MarkdownDescription: `The ARN of the IAM role to assume for generating ElastiCache IAM authentication tokens.` + "\n" +
-																					`This field is [referenceable](https://developer.konghq.com/gateway/entities/vault/#how-do-i-reference-secrets-stored-in-a-vault).`,
+																				Attributes: map[string]schema.Attribute{
+																					"client_id": schema.StringAttribute{
+																						Optional: true,
+																						MarkdownDescription: `Azure Client ID.` + "\n" +
+																							`This field is [referenceable](https://developer.konghq.com/gateway/entities/vault/#how-do-i-reference-secrets-stored-in-a-vault).`,
+																					},
+																					"client_secret": schema.StringAttribute{
+																						Optional: true,
+																						MarkdownDescription: `Azure Client Secret.` + "\n" +
+																							`This field is [referenceable](https://developer.konghq.com/gateway/entities/vault/#how-do-i-reference-secrets-stored-in-a-vault).`,
+																					},
+																					"tenant_id": schema.StringAttribute{
+																						Optional: true,
+																						MarkdownDescription: `Azure Tenant ID.` + "\n" +
+																							`This field is [referenceable](https://developer.konghq.com/gateway/entities/vault/#how-do-i-reference-secrets-stored-in-a-vault).`,
+																					},
+																				},
+																				Description: `Azure specific configs for connecting to a Cloud Provider's redis instance.`,
+																				Validators: []validator.Object{
+																					objectvalidator.ConflictsWith(path.Expressions{
+																						path.MatchRelative().AtParent().AtName("aws"),
+																						path.MatchRelative().AtParent().AtName("gcp"),
+																					}...),
+																				},
 																			},
-																			"cache_name": schema.StringAttribute{
+																			"gcp": schema.SingleNestedAttribute{
 																				Optional: true,
-																				MarkdownDescription: `The name of the AWS Elasticache cluster.` + "\n" +
-																					`This field is [referenceable](https://developer.konghq.com/gateway/entities/vault/#how-do-i-reference-secrets-stored-in-a-vault).`,
+																				Attributes: map[string]schema.Attribute{
+																					"service_account_json": schema.StringAttribute{
+																						Optional: true,
+																						MarkdownDescription: `GCP Service Account JSON.` + "\n" +
+																							`This field is [referenceable](https://developer.konghq.com/gateway/entities/vault/#how-do-i-reference-secrets-stored-in-a-vault).`,
+																					},
+																				},
+																				Description: `GCP specific configs for connecting to a Cloud Provider's redis instance.`,
+																				Validators: []validator.Object{
+																					objectvalidator.ConflictsWith(path.Expressions{
+																						path.MatchRelative().AtParent().AtName("aws"),
+																						path.MatchRelative().AtParent().AtName("azure"),
+																					}...),
+																				},
 																			},
-																			"is_serverless": schema.BoolAttribute{
+																		},
+																		Description: `Auth related config for connecting to a Cloud Provider's Redis instance.`,
+																	},
+																	"cluster": schema.SingleNestedAttribute{
+																		Optional: true,
+																		Attributes: map[string]schema.Attribute{
+																			"max_redirections": schema.Int64Attribute{
 																				Computed:    true,
 																				Optional:    true,
-																				Default:     booldefault.StaticBool(true),
-																				Description: `This flag specifies whether the cluster is serverless. Default: true`,
+																				Default:     int64default.StaticInt64(5),
+																				Description: `Maximum retry attempts for redirection. Default: 5`,
+																				Validators: []validator.Int64{
+																					int64validator.Between(0, 2147483646),
+																				},
 																			},
-																			"region": schema.StringAttribute{
+																			"nodes": schema.ListNestedAttribute{
 																				Optional: true,
-																				MarkdownDescription: `The region of the AWS ElastiCache cluster.` + "\n" +
-																					`This field is [referenceable](https://developer.konghq.com/gateway/entities/vault/#how-do-i-reference-secrets-stored-in-a-vault).`,
-																			},
-																			"role_session_name": schema.StringAttribute{
-																				Optional: true,
-																				MarkdownDescription: `The session name for the temporary credentials when assuming the IAM role.` + "\n" +
-																					`This field is [referenceable](https://developer.konghq.com/gateway/entities/vault/#how-do-i-reference-secrets-stored-in-a-vault).`,
-																			},
-																			"secret_access_key": schema.StringAttribute{
-																				Optional: true,
-																				MarkdownDescription: `AWS Secret Access Key.` + "\n" +
-																					`This field is [referenceable](https://developer.konghq.com/gateway/entities/vault/#how-do-i-reference-secrets-stored-in-a-vault).`,
+																				NestedObject: schema.NestedAttributeObject{
+																					Validators: []validator.Object{
+																						speakeasy_objectvalidators.NotNull(),
+																					},
+																					Attributes: map[string]schema.Attribute{
+																						"ip": schema.StringAttribute{
+																							Computed:    true,
+																							Optional:    true,
+																							Default:     stringdefault.StaticString(`127.0.0.1`),
+																							Description: `A string representing a host name, such as example.com. Default: "127.0.0.1"`,
+																						},
+																						"port": schema.Int64Attribute{
+																							Computed:    true,
+																							Optional:    true,
+																							Default:     int64default.StaticInt64(6379),
+																							Description: `An integer representing a port number between 0 and 65535, inclusive. Default: 6379`,
+																							Validators: []validator.Int64{
+																								int64validator.Between(0, 65535),
+																							},
+																						},
+																					},
+																				},
+																				Description: `Cluster addresses to use for Redis connections when the ` + "`" + `redis` + "`" + ` strategy is defined. Defining this field implies using a Redis Cluster. The minimum length of the array is 1 element.`,
+																				Validators: []validator.List{
+																					listvalidator.SizeAtLeast(1),
+																				},
 																			},
 																		},
-																		Description: `AWS specific configs for connecting to a Cloud Provider's redis instance.`,
-																		Validators: []validator.Object{
-																			objectvalidator.ConflictsWith(path.Expressions{
-																				path.MatchRelative().AtParent().AtName("azure"),
-																				path.MatchRelative().AtParent().AtName("gcp"),
-																			}...),
-																		},
+																		Description: `Cluster configuration for the Redis connection.`,
 																	},
-																	"azure": schema.SingleNestedAttribute{
-																		Optional: true,
-																		Attributes: map[string]schema.Attribute{
-																			"client_id": schema.StringAttribute{
-																				Optional: true,
-																				MarkdownDescription: `Azure Client ID.` + "\n" +
-																					`This field is [referenceable](https://developer.konghq.com/gateway/entities/vault/#how-do-i-reference-secrets-stored-in-a-vault).`,
-																			},
-																			"client_secret": schema.StringAttribute{
-																				Optional: true,
-																				MarkdownDescription: `Azure Client Secret.` + "\n" +
-																					`This field is [referenceable](https://developer.konghq.com/gateway/entities/vault/#how-do-i-reference-secrets-stored-in-a-vault).`,
-																			},
-																			"tenant_id": schema.StringAttribute{
-																				Optional: true,
-																				MarkdownDescription: `Azure Tenant ID.` + "\n" +
-																					`This field is [referenceable](https://developer.konghq.com/gateway/entities/vault/#how-do-i-reference-secrets-stored-in-a-vault).`,
-																			},
-																		},
-																		Description: `Azure specific configs for connecting to a Cloud Provider's redis instance.`,
-																		Validators: []validator.Object{
-																			objectvalidator.ConflictsWith(path.Expressions{
-																				path.MatchRelative().AtParent().AtName("aws"),
-																				path.MatchRelative().AtParent().AtName("gcp"),
-																			}...),
-																		},
-																	},
-																	"gcp": schema.SingleNestedAttribute{
-																		Optional: true,
-																		Attributes: map[string]schema.Attribute{
-																			"service_account_json": schema.StringAttribute{
-																				Optional: true,
-																				MarkdownDescription: `GCP Service Account JSON.` + "\n" +
-																					`This field is [referenceable](https://developer.konghq.com/gateway/entities/vault/#how-do-i-reference-secrets-stored-in-a-vault).`,
-																			},
-																		},
-																		Description: `GCP specific configs for connecting to a Cloud Provider's redis instance.`,
-																		Validators: []validator.Object{
-																			objectvalidator.ConflictsWith(path.Expressions{
-																				path.MatchRelative().AtParent().AtName("aws"),
-																				path.MatchRelative().AtParent().AtName("azure"),
-																			}...),
-																		},
-																	},
-																},
-																Description: `Auth related config for connecting to a Cloud Provider's Redis instance.`,
-															},
-															"cluster": schema.SingleNestedAttribute{
-																Optional: true,
-																Attributes: map[string]schema.Attribute{
-																	"max_redirections": schema.Int64Attribute{
+																	"connect_timeout": schema.Int64Attribute{
 																		Computed:    true,
 																		Optional:    true,
-																		Default:     int64default.StaticInt64(5),
-																		Description: `Maximum retry attempts for redirection. Default: 5`,
+																		Default:     int64default.StaticInt64(2000),
+																		Description: `An integer representing a timeout in milliseconds. Must be between 0 and 2^31-2. Default: 2000`,
 																		Validators: []validator.Int64{
 																			int64validator.Between(0, 2147483646),
 																		},
 																	},
-																	"nodes": schema.ListNestedAttribute{
-																		Optional: true,
-																		NestedObject: schema.NestedAttributeObject{
-																			Validators: []validator.Object{
-																				speakeasy_objectvalidators.NotNull(),
-																			},
-																			Attributes: map[string]schema.Attribute{
-																				"ip": schema.StringAttribute{
-																					Computed:    true,
-																					Optional:    true,
-																					Default:     stringdefault.StaticString(`127.0.0.1`),
-																					Description: `A string representing a host name, such as example.com. Default: "127.0.0.1"`,
-																				},
-																				"port": schema.Int64Attribute{
-																					Computed:    true,
-																					Optional:    true,
-																					Default:     int64default.StaticInt64(6379),
-																					Description: `An integer representing a port number between 0 and 65535, inclusive. Default: 6379`,
-																					Validators: []validator.Int64{
-																						int64validator.Between(0, 65535),
-																					},
-																				},
-																			},
-																		},
-																		Description: `Cluster addresses to use for Redis connections when the ` + "`" + `redis` + "`" + ` strategy is defined. Defining this field implies using a Redis Cluster. The minimum length of the array is 1 element.`,
-																		Validators: []validator.List{
-																			listvalidator.SizeAtLeast(1),
-																		},
-																	},
-																},
-																Description: `Cluster configuration for the Redis connection.`,
-															},
-															"connect_timeout": schema.Int64Attribute{
-																Computed:    true,
-																Optional:    true,
-																Description: `An integer representing a timeout in milliseconds. Must be between 0 and 2^31-2.`,
-																Validators: []validator.Int64{
-																	int64validator.Between(0, 2147483646),
-																},
-															},
-															"connection_is_proxied": schema.BoolAttribute{
-																Computed:    true,
-																Optional:    true,
-																Description: `If the connection to Redis is proxied (e.g. Envoy), set it ` + "`" + `true` + "`" + `. Set the ` + "`" + `host` + "`" + ` and ` + "`" + `port` + "`" + ` to point to the proxy address.`,
-															},
-															"database": schema.Int64Attribute{
-																Computed:    true,
-																Optional:    true,
-																Description: `Database to use for the Redis connection when using the ` + "`" + `redis` + "`" + ` strategy`,
-																Validators: []validator.Int64{
-																	int64validator.Between(0, 2147483646),
-																},
-															},
-															"host": schema.StringAttribute{
-																Computed: true,
-																Optional: true,
-																MarkdownDescription: `A string representing a host name, such as example.com.` + "\n" +
-																	`This field is [referenceable](https://developer.konghq.com/gateway/entities/vault/#how-do-i-reference-secrets-stored-in-a-vault).`,
-															},
-															"keepalive": schema.SingleNestedAttribute{
-																Optional: true,
-																Attributes: map[string]schema.Attribute{
-																	"backlog": schema.Int64Attribute{
+																	"connection_is_proxied": schema.BoolAttribute{
+																		Computed:    true,
 																		Optional:    true,
-																		Description: `Limits the total number of opened connections for a pool. If the connection pool is full, connection queues above the limit go into the backlog queue. If the backlog queue is full, subsequent connect operations fail and return ` + "`" + `nil` + "`" + `. Queued operations (subject to set timeouts) resume once the number of connections in the pool is less than ` + "`" + `pool_size` + "`" + `. If latency is high or throughput is low, try increasing this value. Empirically, this value is larger than ` + "`" + `pool_size` + "`" + `.`,
+																		Default:     booldefault.StaticBool(false),
+																		Description: `If the connection to Redis is proxied (e.g. Envoy), set it ` + "`" + `true` + "`" + `. Set the ` + "`" + `host` + "`" + ` and ` + "`" + `port` + "`" + ` to point to the proxy address. Default: false`,
+																	},
+																	"database": schema.Int64Attribute{
+																		Computed:    true,
+																		Optional:    true,
+																		Default:     int64default.StaticInt64(0),
+																		Description: `Database to use for the Redis connection when using the ` + "`" + `redis` + "`" + ` strategy. Default: 0`,
 																		Validators: []validator.Int64{
 																			int64validator.Between(0, 2147483646),
 																		},
 																	},
-																	"pool_size": schema.Int64Attribute{
-																		Computed:    true,
-																		Optional:    true,
-																		Default:     int64default.StaticInt64(256),
-																		Description: `The size limit for every cosocket connection pool associated with every remote server, per worker process. If neither ` + "`" + `pool_size` + "`" + ` nor ` + "`" + `backlog` + "`" + ` is specified, no pool is created. If ` + "`" + `pool_size` + "`" + ` isn't specified but ` + "`" + `backlog` + "`" + ` is specified, then the pool uses the default value. Try to increase (e.g. 512) this value if latency is high or throughput is low. Default: 256`,
-																		Validators: []validator.Int64{
-																			int64validator.Between(1, 2147483646),
-																		},
-																	},
-																},
-																Description: `Keepalive configuration for the Redis connection.`,
-															},
-															"password": schema.StringAttribute{
-																Optional:  true,
-																Sensitive: true,
-																PlanModifiers: []planmodifier.String{
-																	speakeasy_stringplanmodifier.UseConfigValue(),
-																},
-																MarkdownDescription: `Password to use for Redis connections. If undefined, no AUTH commands are sent to Redis.` + "\n" +
-																	`This field is [referenceable](https://developer.konghq.com/gateway/entities/vault/#how-do-i-reference-secrets-stored-in-a-vault).`,
-															},
-															"port": schema.StringAttribute{
-																Computed: true,
-																Optional: true,
-																MarkdownDescription: `An integer representing a port number between 0 and 65535, inclusive.` + "\n" +
-																	`This field is [referenceable](https://developer.konghq.com/gateway/entities/vault/#how-do-i-reference-secrets-stored-in-a-vault).`,
-															},
-															"read_timeout": schema.Int64Attribute{
-																Computed:    true,
-																Optional:    true,
-																Description: `An integer representing a timeout in milliseconds. Must be between 0 and 2^31-2.`,
-																Validators: []validator.Int64{
-																	int64validator.Between(0, 2147483646),
-																},
-															},
-															"send_timeout": schema.Int64Attribute{
-																Computed:    true,
-																Optional:    true,
-																Description: `An integer representing a timeout in milliseconds. Must be between 0 and 2^31-2.`,
-																Validators: []validator.Int64{
-																	int64validator.Between(0, 2147483646),
-																},
-															},
-															"sentinel": schema.SingleNestedAttribute{
-																Optional: true,
-																Attributes: map[string]schema.Attribute{
-																	"master": schema.StringAttribute{
-																		Optional:    true,
-																		Description: `Sentinel master to use for Redis connections. Defining this value implies using Redis Sentinel.`,
-																	},
-																	"nodes": schema.ListNestedAttribute{
+																	"host": schema.StringAttribute{
+																		Computed: true,
 																		Optional: true,
-																		NestedObject: schema.NestedAttributeObject{
-																			Validators: []validator.Object{
-																				speakeasy_objectvalidators.NotNull(),
-																			},
-																			Attributes: map[string]schema.Attribute{
-																				"host": schema.StringAttribute{
-																					Computed:    true,
-																					Optional:    true,
-																					Default:     stringdefault.StaticString(`127.0.0.1`),
-																					Description: `A string representing a host name, such as example.com. Default: "127.0.0.1"`,
+																		Default:  stringdefault.StaticString(`127.0.0.1`),
+																		MarkdownDescription: `A string representing a host name, such as example.com.` + "\n" +
+																			`This field is [referenceable](https://developer.konghq.com/gateway/entities/vault/#how-do-i-reference-secrets-stored-in-a-vault).` + "\n" +
+																			`Default: "127.0.0.1"`,
+																	},
+																	"keepalive": schema.SingleNestedAttribute{
+																		Optional: true,
+																		Attributes: map[string]schema.Attribute{
+																			"backlog": schema.Int64Attribute{
+																				Optional:    true,
+																				Description: `Limits the total number of opened connections for a pool. If the connection pool is full, connection queues above the limit go into the backlog queue. If the backlog queue is full, subsequent connect operations fail and return ` + "`" + `nil` + "`" + `. Queued operations (subject to set timeouts) resume once the number of connections in the pool is less than ` + "`" + `pool_size` + "`" + `. If latency is high or throughput is low, try increasing this value. Empirically, this value is larger than ` + "`" + `pool_size` + "`" + `.`,
+																				Validators: []validator.Int64{
+																					int64validator.Between(0, 2147483646),
 																				},
-																				"port": schema.Int64Attribute{
-																					Computed:    true,
-																					Optional:    true,
-																					Default:     int64default.StaticInt64(6379),
-																					Description: `An integer representing a port number between 0 and 65535, inclusive. Default: 6379`,
-																					Validators: []validator.Int64{
-																						int64validator.Between(0, 65535),
-																					},
+																			},
+																			"pool_size": schema.Int64Attribute{
+																				Computed:    true,
+																				Optional:    true,
+																				Default:     int64default.StaticInt64(256),
+																				Description: `The size limit for every cosocket connection pool associated with every remote server, per worker process. If neither ` + "`" + `pool_size` + "`" + ` nor ` + "`" + `backlog` + "`" + ` is specified, no pool is created. If ` + "`" + `pool_size` + "`" + ` isn't specified but ` + "`" + `backlog` + "`" + ` is specified, then the pool uses the default value. Try to increase (e.g. 512) this value if latency is high or throughput is low. Default: 256`,
+																				Validators: []validator.Int64{
+																					int64validator.Between(1, 2147483646),
 																				},
 																			},
 																		},
-																		Description: `Sentinel node addresses to use for Redis connections when the ` + "`" + `redis` + "`" + ` strategy is defined. Defining this field implies using a Redis Sentinel. The minimum length of the array is 1 element.`,
-																		Validators: []validator.List{
-																			listvalidator.SizeAtLeast(1),
-																		},
+																		Description: `Keepalive configuration for the Redis connection.`,
 																	},
 																	"password": schema.StringAttribute{
 																		Optional:  true,
@@ -1630,52 +996,124 @@ func (r *AIGatewayModelResource) Schema(ctx context.Context, req resource.Schema
 																		PlanModifiers: []planmodifier.String{
 																			speakeasy_stringplanmodifier.UseConfigValue(),
 																		},
-																		MarkdownDescription: `Sentinel password to authenticate with a Redis Sentinel instance. If undefined, no AUTH commands are sent to Redis Sentinels.` + "\n" +
+																		MarkdownDescription: `Password to use for Redis connections. If undefined, no AUTH commands are sent to Redis.` + "\n" +
 																			`This field is [referenceable](https://developer.konghq.com/gateway/entities/vault/#how-do-i-reference-secrets-stored-in-a-vault).`,
 																	},
-																	"role": schema.StringAttribute{
+																	"port": schema.StringAttribute{
+																		Computed: true,
+																		Optional: true,
+																		Default:  stringdefault.StaticString(`6379`),
+																		MarkdownDescription: `An integer representing a port number between 0 and 65535, inclusive.` + "\n" +
+																			`This field is [referenceable](https://developer.konghq.com/gateway/entities/vault/#how-do-i-reference-secrets-stored-in-a-vault).` + "\n" +
+																			`Default: "6379"`,
+																	},
+																	"read_timeout": schema.Int64Attribute{
 																		Computed:    true,
 																		Optional:    true,
-																		Description: `Sentinel role to use for Redis connections when the ` + "`" + `redis` + "`" + ` strategy is defined. Defining this value implies using Redis Sentinel. possible known values include one of ["any", "master", "slave"]`,
+																		Default:     int64default.StaticInt64(2000),
+																		Description: `An integer representing a timeout in milliseconds. Must be between 0 and 2^31-2. Default: 2000`,
+																		Validators: []validator.Int64{
+																			int64validator.Between(0, 2147483646),
+																		},
+																	},
+																	"send_timeout": schema.Int64Attribute{
+																		Computed:    true,
+																		Optional:    true,
+																		Default:     int64default.StaticInt64(2000),
+																		Description: `An integer representing a timeout in milliseconds. Must be between 0 and 2^31-2. Default: 2000`,
+																		Validators: []validator.Int64{
+																			int64validator.Between(0, 2147483646),
+																		},
+																	},
+																	"sentinel": schema.SingleNestedAttribute{
+																		Optional: true,
+																		Attributes: map[string]schema.Attribute{
+																			"master": schema.StringAttribute{
+																				Optional:    true,
+																				Description: `Sentinel master to use for Redis connections. Defining this value implies using Redis Sentinel.`,
+																			},
+																			"nodes": schema.ListNestedAttribute{
+																				Optional: true,
+																				NestedObject: schema.NestedAttributeObject{
+																					Validators: []validator.Object{
+																						speakeasy_objectvalidators.NotNull(),
+																					},
+																					Attributes: map[string]schema.Attribute{
+																						"host": schema.StringAttribute{
+																							Computed:    true,
+																							Optional:    true,
+																							Default:     stringdefault.StaticString(`127.0.0.1`),
+																							Description: `A string representing a host name, such as example.com. Default: "127.0.0.1"`,
+																						},
+																						"port": schema.Int64Attribute{
+																							Computed:    true,
+																							Optional:    true,
+																							Default:     int64default.StaticInt64(6379),
+																							Description: `An integer representing a port number between 0 and 65535, inclusive. Default: 6379`,
+																							Validators: []validator.Int64{
+																								int64validator.Between(0, 65535),
+																							},
+																						},
+																					},
+																				},
+																				Description: `Sentinel node addresses to use for Redis connections when the ` + "`" + `redis` + "`" + ` strategy is defined. Defining this field implies using a Redis Sentinel. The minimum length of the array is 1 element.`,
+																				Validators: []validator.List{
+																					listvalidator.SizeAtLeast(1),
+																				},
+																			},
+																			"password": schema.StringAttribute{
+																				Optional:  true,
+																				Sensitive: true,
+																				PlanModifiers: []planmodifier.String{
+																					speakeasy_stringplanmodifier.UseConfigValue(),
+																				},
+																				MarkdownDescription: `Sentinel password to authenticate with a Redis Sentinel instance. If undefined, no AUTH commands are sent to Redis Sentinels.` + "\n" +
+																					`This field is [referenceable](https://developer.konghq.com/gateway/entities/vault/#how-do-i-reference-secrets-stored-in-a-vault).`,
+																			},
+																			"role": schema.StringAttribute{
+																				Computed:    true,
+																				Optional:    true,
+																				Description: `Sentinel role to use for Redis connections when the ` + "`" + `redis` + "`" + ` strategy is defined. Defining this value implies using Redis Sentinel. possible known values include one of ["any", "master", "slave"]`,
+																			},
+																			"username": schema.StringAttribute{
+																				Optional: true,
+																				MarkdownDescription: `Sentinel username to authenticate with a Redis Sentinel instance. If undefined, ACL authentication won't be performed. This requires Redis v6.2.0+.` + "\n" +
+																					`This field is [referenceable](https://developer.konghq.com/gateway/entities/vault/#how-do-i-reference-secrets-stored-in-a-vault).`,
+																			},
+																		},
+																		Description: `Configuration for Redis Sentinel.`,
+																	},
+																	"server_name": schema.StringAttribute{
+																		Optional: true,
+																		MarkdownDescription: `A string representing an SNI (server name indication) value for TLS.` + "\n" +
+																			`This field is [referenceable](https://developer.konghq.com/gateway/entities/vault/#how-do-i-reference-secrets-stored-in-a-vault).`,
+																	},
+																	"ssl": schema.BoolAttribute{
+																		Computed:    true,
+																		Optional:    true,
+																		Default:     booldefault.StaticBool(true),
+																		Description: `If set to true, uses SSL to connect to Redis. Default: true`,
+																	},
+																	"ssl_verify": schema.BoolAttribute{
+																		Computed:    true,
+																		Optional:    true,
+																		Default:     booldefault.StaticBool(true),
+																		Description: `If set to true, verifies the validity of the server SSL certificate. If setting this parameter, also configure ` + "`" + `lua_ssl_trusted_certificate` + "`" + ` in ` + "`" + `kong.conf` + "`" + ` to specify the CA (or server) certificate used by your Redis server. You may also need to configure ` + "`" + `lua_ssl_verify_depth` + "`" + ` accordingly. Default: true`,
 																	},
 																	"username": schema.StringAttribute{
 																		Optional: true,
-																		MarkdownDescription: `Sentinel username to authenticate with a Redis Sentinel instance. If undefined, ACL authentication won't be performed. This requires Redis v6.2.0+.` + "\n" +
+																		MarkdownDescription: `Username to use for Redis connections. If undefined, ACL authentication won't be performed. This requires Redis v6.0.0+. To be compatible with Redis v5.x.y, you can set it to ` + "`" + `default` + "`" + `.` + "\n" +
 																			`This field is [referenceable](https://developer.konghq.com/gateway/entities/vault/#how-do-i-reference-secrets-stored-in-a-vault).`,
 																	},
 																},
-																Description: `Configuration for Redis Sentinel.`,
-															},
-															"server_name": schema.StringAttribute{
-																Optional: true,
-																MarkdownDescription: `A string representing an SNI (server name indication) value for TLS.` + "\n" +
-																	`This field is [referenceable](https://developer.konghq.com/gateway/entities/vault/#how-do-i-reference-secrets-stored-in-a-vault).`,
-															},
-															"ssl": schema.BoolAttribute{
-																Computed:    true,
-																Optional:    true,
-																Description: `If set to true, uses SSL to connect to Redis.`,
-															},
-															"ssl_verify": schema.BoolAttribute{
-																Computed:    true,
-																Optional:    true,
-																Description: `If set to true, verifies the validity of the server SSL certificate. If setting this parameter, also configure ` + "`" + `lua_ssl_trusted_certificate` + "`" + ` in ` + "`" + `kong.conf` + "`" + ` to specify the CA (or server) certificate used by your Redis server. You may also need to configure ` + "`" + `lua_ssl_verify_depth` + "`" + ` accordingly.`,
-															},
-															"type": schema.StringAttribute{
-																Computed: true,
-																Optional: true,
-																PlanModifiers: []planmodifier.String{
-																	stringplanmodifier.RequiresReplaceIfConfigured(),
+																MarkdownDescription: `Stores session affinity state in Redis, so that all data plane nodes share it.` + "\n" +
+																	`Set the inline connection details or reference a Datastore with purpose ` + "`" + `session-affinity` + "`" + `.` + "\n" +
+																	`The Datastore overrides the inline details and must have type ` + "`" + `redis-ee` + "`" + `.`,
+																Validators: []validator.Object{
+																	objectvalidator.ConflictsWith(path.Expressions{
+																		path.MatchRelative().AtParent().AtName("local"),
+																	}...),
 																},
-																Description: `possible known values include one of ["local", "redis"]; Not Null; Requires replacement if changed.`,
-																Validators: []validator.String{
-																	speakeasy_stringvalidators.NotNull(),
-																},
-															},
-															"username": schema.StringAttribute{
-																Optional: true,
-																MarkdownDescription: `Username to use for Redis connections. If undefined, ACL authentication won't be performed. This requires Redis v6.0.0+. To be compatible with Redis v5.x.y, you can set it to ` + "`" + `default` + "`" + `.` + "\n" +
-																	`This field is [referenceable](https://developer.konghq.com/gateway/entities/vault/#how-do-i-reference-secrets-stored-in-a-vault).`,
 															},
 														},
 														Description: `Where session affinity state is stored.`,
@@ -1718,7 +1156,6 @@ func (r *AIGatewayModelResource) Schema(ctx context.Context, req resource.Schema
 										Validators: []validator.Object{
 											objectvalidator.ConflictsWith(path.Expressions{
 												path.MatchRelative().AtParent().AtName("consistent_hashing"),
-												path.MatchRelative().AtParent().AtName("intelligent"),
 												path.MatchRelative().AtParent().AtName("least_connections"),
 												path.MatchRelative().AtParent().AtName("lowest_usage"),
 												path.MatchRelative().AtParent().AtName("priority"),
@@ -1798,264 +1235,216 @@ func (r *AIGatewayModelResource) Schema(ctx context.Context, req resource.Schema
 														Computed: true,
 														Optional: true,
 														Attributes: map[string]schema.Attribute{
-															"cloud_authentication": schema.SingleNestedAttribute{
-																Computed: true,
+															"local": schema.SingleNestedAttribute{
+																Optional: true,
+																MarkdownDescription: `Stores session affinity state in the memory of each data plane node. A request that` + "\n" +
+																	`reaches a different node does not find the earlier target, so the balancer algorithm` + "\n" +
+																	`picks the target.`,
+																Validators: []validator.Object{
+																	objectvalidator.ConflictsWith(path.Expressions{
+																		path.MatchRelative().AtParent().AtName("redis"),
+																	}...),
+																},
+															},
+															"redis": schema.SingleNestedAttribute{
 																Optional: true,
 																Attributes: map[string]schema.Attribute{
-																	"aws": schema.SingleNestedAttribute{
+																	"cloud_authentication": schema.SingleNestedAttribute{
+																		Computed: true,
 																		Optional: true,
 																		Attributes: map[string]schema.Attribute{
-																			"access_key_id": schema.StringAttribute{
+																			"aws": schema.SingleNestedAttribute{
 																				Optional: true,
-																				MarkdownDescription: `AWS Access Key ID to be used for authentication.` + "\n" +
-																					`This field is [referenceable](https://developer.konghq.com/gateway/entities/vault/#how-do-i-reference-secrets-stored-in-a-vault).`,
+																				Attributes: map[string]schema.Attribute{
+																					"access_key_id": schema.StringAttribute{
+																						Optional: true,
+																						MarkdownDescription: `AWS Access Key ID to be used for authentication.` + "\n" +
+																							`This field is [referenceable](https://developer.konghq.com/gateway/entities/vault/#how-do-i-reference-secrets-stored-in-a-vault).`,
+																					},
+																					"assume_role_arn": schema.StringAttribute{
+																						Optional: true,
+																						MarkdownDescription: `The ARN of the IAM role to assume for generating ElastiCache IAM authentication tokens.` + "\n" +
+																							`This field is [referenceable](https://developer.konghq.com/gateway/entities/vault/#how-do-i-reference-secrets-stored-in-a-vault).`,
+																					},
+																					"cache_name": schema.StringAttribute{
+																						Optional: true,
+																						MarkdownDescription: `The name of the AWS Elasticache cluster.` + "\n" +
+																							`This field is [referenceable](https://developer.konghq.com/gateway/entities/vault/#how-do-i-reference-secrets-stored-in-a-vault).`,
+																					},
+																					"is_serverless": schema.BoolAttribute{
+																						Computed:    true,
+																						Optional:    true,
+																						Default:     booldefault.StaticBool(true),
+																						Description: `This flag specifies whether the cluster is serverless. Default: true`,
+																					},
+																					"region": schema.StringAttribute{
+																						Optional: true,
+																						MarkdownDescription: `The region of the AWS ElastiCache cluster.` + "\n" +
+																							`This field is [referenceable](https://developer.konghq.com/gateway/entities/vault/#how-do-i-reference-secrets-stored-in-a-vault).`,
+																					},
+																					"role_session_name": schema.StringAttribute{
+																						Optional: true,
+																						MarkdownDescription: `The session name for the temporary credentials when assuming the IAM role.` + "\n" +
+																							`This field is [referenceable](https://developer.konghq.com/gateway/entities/vault/#how-do-i-reference-secrets-stored-in-a-vault).`,
+																					},
+																					"secret_access_key": schema.StringAttribute{
+																						Optional: true,
+																						MarkdownDescription: `AWS Secret Access Key.` + "\n" +
+																							`This field is [referenceable](https://developer.konghq.com/gateway/entities/vault/#how-do-i-reference-secrets-stored-in-a-vault).`,
+																					},
+																				},
+																				Description: `AWS specific configs for connecting to a Cloud Provider's redis instance.`,
+																				Validators: []validator.Object{
+																					objectvalidator.ConflictsWith(path.Expressions{
+																						path.MatchRelative().AtParent().AtName("azure"),
+																						path.MatchRelative().AtParent().AtName("gcp"),
+																					}...),
+																				},
 																			},
-																			"assume_role_arn": schema.StringAttribute{
+																			"azure": schema.SingleNestedAttribute{
 																				Optional: true,
-																				MarkdownDescription: `The ARN of the IAM role to assume for generating ElastiCache IAM authentication tokens.` + "\n" +
-																					`This field is [referenceable](https://developer.konghq.com/gateway/entities/vault/#how-do-i-reference-secrets-stored-in-a-vault).`,
+																				Attributes: map[string]schema.Attribute{
+																					"client_id": schema.StringAttribute{
+																						Optional: true,
+																						MarkdownDescription: `Azure Client ID.` + "\n" +
+																							`This field is [referenceable](https://developer.konghq.com/gateway/entities/vault/#how-do-i-reference-secrets-stored-in-a-vault).`,
+																					},
+																					"client_secret": schema.StringAttribute{
+																						Optional: true,
+																						MarkdownDescription: `Azure Client Secret.` + "\n" +
+																							`This field is [referenceable](https://developer.konghq.com/gateway/entities/vault/#how-do-i-reference-secrets-stored-in-a-vault).`,
+																					},
+																					"tenant_id": schema.StringAttribute{
+																						Optional: true,
+																						MarkdownDescription: `Azure Tenant ID.` + "\n" +
+																							`This field is [referenceable](https://developer.konghq.com/gateway/entities/vault/#how-do-i-reference-secrets-stored-in-a-vault).`,
+																					},
+																				},
+																				Description: `Azure specific configs for connecting to a Cloud Provider's redis instance.`,
+																				Validators: []validator.Object{
+																					objectvalidator.ConflictsWith(path.Expressions{
+																						path.MatchRelative().AtParent().AtName("aws"),
+																						path.MatchRelative().AtParent().AtName("gcp"),
+																					}...),
+																				},
 																			},
-																			"cache_name": schema.StringAttribute{
+																			"gcp": schema.SingleNestedAttribute{
 																				Optional: true,
-																				MarkdownDescription: `The name of the AWS Elasticache cluster.` + "\n" +
-																					`This field is [referenceable](https://developer.konghq.com/gateway/entities/vault/#how-do-i-reference-secrets-stored-in-a-vault).`,
+																				Attributes: map[string]schema.Attribute{
+																					"service_account_json": schema.StringAttribute{
+																						Optional: true,
+																						MarkdownDescription: `GCP Service Account JSON.` + "\n" +
+																							`This field is [referenceable](https://developer.konghq.com/gateway/entities/vault/#how-do-i-reference-secrets-stored-in-a-vault).`,
+																					},
+																				},
+																				Description: `GCP specific configs for connecting to a Cloud Provider's redis instance.`,
+																				Validators: []validator.Object{
+																					objectvalidator.ConflictsWith(path.Expressions{
+																						path.MatchRelative().AtParent().AtName("aws"),
+																						path.MatchRelative().AtParent().AtName("azure"),
+																					}...),
+																				},
 																			},
-																			"is_serverless": schema.BoolAttribute{
+																		},
+																		Description: `Auth related config for connecting to a Cloud Provider's Redis instance.`,
+																	},
+																	"cluster": schema.SingleNestedAttribute{
+																		Optional: true,
+																		Attributes: map[string]schema.Attribute{
+																			"max_redirections": schema.Int64Attribute{
 																				Computed:    true,
 																				Optional:    true,
-																				Default:     booldefault.StaticBool(true),
-																				Description: `This flag specifies whether the cluster is serverless. Default: true`,
+																				Default:     int64default.StaticInt64(5),
+																				Description: `Maximum retry attempts for redirection. Default: 5`,
+																				Validators: []validator.Int64{
+																					int64validator.Between(0, 2147483646),
+																				},
 																			},
-																			"region": schema.StringAttribute{
+																			"nodes": schema.ListNestedAttribute{
 																				Optional: true,
-																				MarkdownDescription: `The region of the AWS ElastiCache cluster.` + "\n" +
-																					`This field is [referenceable](https://developer.konghq.com/gateway/entities/vault/#how-do-i-reference-secrets-stored-in-a-vault).`,
-																			},
-																			"role_session_name": schema.StringAttribute{
-																				Optional: true,
-																				MarkdownDescription: `The session name for the temporary credentials when assuming the IAM role.` + "\n" +
-																					`This field is [referenceable](https://developer.konghq.com/gateway/entities/vault/#how-do-i-reference-secrets-stored-in-a-vault).`,
-																			},
-																			"secret_access_key": schema.StringAttribute{
-																				Optional: true,
-																				MarkdownDescription: `AWS Secret Access Key.` + "\n" +
-																					`This field is [referenceable](https://developer.konghq.com/gateway/entities/vault/#how-do-i-reference-secrets-stored-in-a-vault).`,
+																				NestedObject: schema.NestedAttributeObject{
+																					Validators: []validator.Object{
+																						speakeasy_objectvalidators.NotNull(),
+																					},
+																					Attributes: map[string]schema.Attribute{
+																						"ip": schema.StringAttribute{
+																							Computed:    true,
+																							Optional:    true,
+																							Default:     stringdefault.StaticString(`127.0.0.1`),
+																							Description: `A string representing a host name, such as example.com. Default: "127.0.0.1"`,
+																						},
+																						"port": schema.Int64Attribute{
+																							Computed:    true,
+																							Optional:    true,
+																							Default:     int64default.StaticInt64(6379),
+																							Description: `An integer representing a port number between 0 and 65535, inclusive. Default: 6379`,
+																							Validators: []validator.Int64{
+																								int64validator.Between(0, 65535),
+																							},
+																						},
+																					},
+																				},
+																				Description: `Cluster addresses to use for Redis connections when the ` + "`" + `redis` + "`" + ` strategy is defined. Defining this field implies using a Redis Cluster. The minimum length of the array is 1 element.`,
+																				Validators: []validator.List{
+																					listvalidator.SizeAtLeast(1),
+																				},
 																			},
 																		},
-																		Description: `AWS specific configs for connecting to a Cloud Provider's redis instance.`,
-																		Validators: []validator.Object{
-																			objectvalidator.ConflictsWith(path.Expressions{
-																				path.MatchRelative().AtParent().AtName("azure"),
-																				path.MatchRelative().AtParent().AtName("gcp"),
-																			}...),
-																		},
+																		Description: `Cluster configuration for the Redis connection.`,
 																	},
-																	"azure": schema.SingleNestedAttribute{
-																		Optional: true,
-																		Attributes: map[string]schema.Attribute{
-																			"client_id": schema.StringAttribute{
-																				Optional: true,
-																				MarkdownDescription: `Azure Client ID.` + "\n" +
-																					`This field is [referenceable](https://developer.konghq.com/gateway/entities/vault/#how-do-i-reference-secrets-stored-in-a-vault).`,
-																			},
-																			"client_secret": schema.StringAttribute{
-																				Optional: true,
-																				MarkdownDescription: `Azure Client Secret.` + "\n" +
-																					`This field is [referenceable](https://developer.konghq.com/gateway/entities/vault/#how-do-i-reference-secrets-stored-in-a-vault).`,
-																			},
-																			"tenant_id": schema.StringAttribute{
-																				Optional: true,
-																				MarkdownDescription: `Azure Tenant ID.` + "\n" +
-																					`This field is [referenceable](https://developer.konghq.com/gateway/entities/vault/#how-do-i-reference-secrets-stored-in-a-vault).`,
-																			},
-																		},
-																		Description: `Azure specific configs for connecting to a Cloud Provider's redis instance.`,
-																		Validators: []validator.Object{
-																			objectvalidator.ConflictsWith(path.Expressions{
-																				path.MatchRelative().AtParent().AtName("aws"),
-																				path.MatchRelative().AtParent().AtName("gcp"),
-																			}...),
-																		},
-																	},
-																	"gcp": schema.SingleNestedAttribute{
-																		Optional: true,
-																		Attributes: map[string]schema.Attribute{
-																			"service_account_json": schema.StringAttribute{
-																				Optional: true,
-																				MarkdownDescription: `GCP Service Account JSON.` + "\n" +
-																					`This field is [referenceable](https://developer.konghq.com/gateway/entities/vault/#how-do-i-reference-secrets-stored-in-a-vault).`,
-																			},
-																		},
-																		Description: `GCP specific configs for connecting to a Cloud Provider's redis instance.`,
-																		Validators: []validator.Object{
-																			objectvalidator.ConflictsWith(path.Expressions{
-																				path.MatchRelative().AtParent().AtName("aws"),
-																				path.MatchRelative().AtParent().AtName("azure"),
-																			}...),
-																		},
-																	},
-																},
-																Description: `Auth related config for connecting to a Cloud Provider's Redis instance.`,
-															},
-															"cluster": schema.SingleNestedAttribute{
-																Optional: true,
-																Attributes: map[string]schema.Attribute{
-																	"max_redirections": schema.Int64Attribute{
+																	"connect_timeout": schema.Int64Attribute{
 																		Computed:    true,
 																		Optional:    true,
-																		Default:     int64default.StaticInt64(5),
-																		Description: `Maximum retry attempts for redirection. Default: 5`,
+																		Default:     int64default.StaticInt64(2000),
+																		Description: `An integer representing a timeout in milliseconds. Must be between 0 and 2^31-2. Default: 2000`,
 																		Validators: []validator.Int64{
 																			int64validator.Between(0, 2147483646),
 																		},
 																	},
-																	"nodes": schema.ListNestedAttribute{
-																		Optional: true,
-																		NestedObject: schema.NestedAttributeObject{
-																			Validators: []validator.Object{
-																				speakeasy_objectvalidators.NotNull(),
-																			},
-																			Attributes: map[string]schema.Attribute{
-																				"ip": schema.StringAttribute{
-																					Computed:    true,
-																					Optional:    true,
-																					Default:     stringdefault.StaticString(`127.0.0.1`),
-																					Description: `A string representing a host name, such as example.com. Default: "127.0.0.1"`,
-																				},
-																				"port": schema.Int64Attribute{
-																					Computed:    true,
-																					Optional:    true,
-																					Default:     int64default.StaticInt64(6379),
-																					Description: `An integer representing a port number between 0 and 65535, inclusive. Default: 6379`,
-																					Validators: []validator.Int64{
-																						int64validator.Between(0, 65535),
-																					},
-																				},
-																			},
-																		},
-																		Description: `Cluster addresses to use for Redis connections when the ` + "`" + `redis` + "`" + ` strategy is defined. Defining this field implies using a Redis Cluster. The minimum length of the array is 1 element.`,
-																		Validators: []validator.List{
-																			listvalidator.SizeAtLeast(1),
-																		},
-																	},
-																},
-																Description: `Cluster configuration for the Redis connection.`,
-															},
-															"connect_timeout": schema.Int64Attribute{
-																Computed:    true,
-																Optional:    true,
-																Description: `An integer representing a timeout in milliseconds. Must be between 0 and 2^31-2.`,
-																Validators: []validator.Int64{
-																	int64validator.Between(0, 2147483646),
-																},
-															},
-															"connection_is_proxied": schema.BoolAttribute{
-																Computed:    true,
-																Optional:    true,
-																Description: `If the connection to Redis is proxied (e.g. Envoy), set it ` + "`" + `true` + "`" + `. Set the ` + "`" + `host` + "`" + ` and ` + "`" + `port` + "`" + ` to point to the proxy address.`,
-															},
-															"database": schema.Int64Attribute{
-																Computed:    true,
-																Optional:    true,
-																Description: `Database to use for the Redis connection when using the ` + "`" + `redis` + "`" + ` strategy`,
-																Validators: []validator.Int64{
-																	int64validator.Between(0, 2147483646),
-																},
-															},
-															"host": schema.StringAttribute{
-																Computed: true,
-																Optional: true,
-																MarkdownDescription: `A string representing a host name, such as example.com.` + "\n" +
-																	`This field is [referenceable](https://developer.konghq.com/gateway/entities/vault/#how-do-i-reference-secrets-stored-in-a-vault).`,
-															},
-															"keepalive": schema.SingleNestedAttribute{
-																Optional: true,
-																Attributes: map[string]schema.Attribute{
-																	"backlog": schema.Int64Attribute{
+																	"connection_is_proxied": schema.BoolAttribute{
+																		Computed:    true,
 																		Optional:    true,
-																		Description: `Limits the total number of opened connections for a pool. If the connection pool is full, connection queues above the limit go into the backlog queue. If the backlog queue is full, subsequent connect operations fail and return ` + "`" + `nil` + "`" + `. Queued operations (subject to set timeouts) resume once the number of connections in the pool is less than ` + "`" + `pool_size` + "`" + `. If latency is high or throughput is low, try increasing this value. Empirically, this value is larger than ` + "`" + `pool_size` + "`" + `.`,
+																		Default:     booldefault.StaticBool(false),
+																		Description: `If the connection to Redis is proxied (e.g. Envoy), set it ` + "`" + `true` + "`" + `. Set the ` + "`" + `host` + "`" + ` and ` + "`" + `port` + "`" + ` to point to the proxy address. Default: false`,
+																	},
+																	"database": schema.Int64Attribute{
+																		Computed:    true,
+																		Optional:    true,
+																		Default:     int64default.StaticInt64(0),
+																		Description: `Database to use for the Redis connection when using the ` + "`" + `redis` + "`" + ` strategy. Default: 0`,
 																		Validators: []validator.Int64{
 																			int64validator.Between(0, 2147483646),
 																		},
 																	},
-																	"pool_size": schema.Int64Attribute{
-																		Computed:    true,
-																		Optional:    true,
-																		Default:     int64default.StaticInt64(256),
-																		Description: `The size limit for every cosocket connection pool associated with every remote server, per worker process. If neither ` + "`" + `pool_size` + "`" + ` nor ` + "`" + `backlog` + "`" + ` is specified, no pool is created. If ` + "`" + `pool_size` + "`" + ` isn't specified but ` + "`" + `backlog` + "`" + ` is specified, then the pool uses the default value. Try to increase (e.g. 512) this value if latency is high or throughput is low. Default: 256`,
-																		Validators: []validator.Int64{
-																			int64validator.Between(1, 2147483646),
-																		},
-																	},
-																},
-																Description: `Keepalive configuration for the Redis connection.`,
-															},
-															"password": schema.StringAttribute{
-																Optional:  true,
-																Sensitive: true,
-																PlanModifiers: []planmodifier.String{
-																	speakeasy_stringplanmodifier.UseConfigValue(),
-																},
-																MarkdownDescription: `Password to use for Redis connections. If undefined, no AUTH commands are sent to Redis.` + "\n" +
-																	`This field is [referenceable](https://developer.konghq.com/gateway/entities/vault/#how-do-i-reference-secrets-stored-in-a-vault).`,
-															},
-															"port": schema.StringAttribute{
-																Computed: true,
-																Optional: true,
-																MarkdownDescription: `An integer representing a port number between 0 and 65535, inclusive.` + "\n" +
-																	`This field is [referenceable](https://developer.konghq.com/gateway/entities/vault/#how-do-i-reference-secrets-stored-in-a-vault).`,
-															},
-															"read_timeout": schema.Int64Attribute{
-																Computed:    true,
-																Optional:    true,
-																Description: `An integer representing a timeout in milliseconds. Must be between 0 and 2^31-2.`,
-																Validators: []validator.Int64{
-																	int64validator.Between(0, 2147483646),
-																},
-															},
-															"send_timeout": schema.Int64Attribute{
-																Computed:    true,
-																Optional:    true,
-																Description: `An integer representing a timeout in milliseconds. Must be between 0 and 2^31-2.`,
-																Validators: []validator.Int64{
-																	int64validator.Between(0, 2147483646),
-																},
-															},
-															"sentinel": schema.SingleNestedAttribute{
-																Optional: true,
-																Attributes: map[string]schema.Attribute{
-																	"master": schema.StringAttribute{
-																		Optional:    true,
-																		Description: `Sentinel master to use for Redis connections. Defining this value implies using Redis Sentinel.`,
-																	},
-																	"nodes": schema.ListNestedAttribute{
+																	"host": schema.StringAttribute{
+																		Computed: true,
 																		Optional: true,
-																		NestedObject: schema.NestedAttributeObject{
-																			Validators: []validator.Object{
-																				speakeasy_objectvalidators.NotNull(),
-																			},
-																			Attributes: map[string]schema.Attribute{
-																				"host": schema.StringAttribute{
-																					Computed:    true,
-																					Optional:    true,
-																					Default:     stringdefault.StaticString(`127.0.0.1`),
-																					Description: `A string representing a host name, such as example.com. Default: "127.0.0.1"`,
+																		Default:  stringdefault.StaticString(`127.0.0.1`),
+																		MarkdownDescription: `A string representing a host name, such as example.com.` + "\n" +
+																			`This field is [referenceable](https://developer.konghq.com/gateway/entities/vault/#how-do-i-reference-secrets-stored-in-a-vault).` + "\n" +
+																			`Default: "127.0.0.1"`,
+																	},
+																	"keepalive": schema.SingleNestedAttribute{
+																		Optional: true,
+																		Attributes: map[string]schema.Attribute{
+																			"backlog": schema.Int64Attribute{
+																				Optional:    true,
+																				Description: `Limits the total number of opened connections for a pool. If the connection pool is full, connection queues above the limit go into the backlog queue. If the backlog queue is full, subsequent connect operations fail and return ` + "`" + `nil` + "`" + `. Queued operations (subject to set timeouts) resume once the number of connections in the pool is less than ` + "`" + `pool_size` + "`" + `. If latency is high or throughput is low, try increasing this value. Empirically, this value is larger than ` + "`" + `pool_size` + "`" + `.`,
+																				Validators: []validator.Int64{
+																					int64validator.Between(0, 2147483646),
 																				},
-																				"port": schema.Int64Attribute{
-																					Computed:    true,
-																					Optional:    true,
-																					Default:     int64default.StaticInt64(6379),
-																					Description: `An integer representing a port number between 0 and 65535, inclusive. Default: 6379`,
-																					Validators: []validator.Int64{
-																						int64validator.Between(0, 65535),
-																					},
+																			},
+																			"pool_size": schema.Int64Attribute{
+																				Computed:    true,
+																				Optional:    true,
+																				Default:     int64default.StaticInt64(256),
+																				Description: `The size limit for every cosocket connection pool associated with every remote server, per worker process. If neither ` + "`" + `pool_size` + "`" + ` nor ` + "`" + `backlog` + "`" + ` is specified, no pool is created. If ` + "`" + `pool_size` + "`" + ` isn't specified but ` + "`" + `backlog` + "`" + ` is specified, then the pool uses the default value. Try to increase (e.g. 512) this value if latency is high or throughput is low. Default: 256`,
+																				Validators: []validator.Int64{
+																					int64validator.Between(1, 2147483646),
 																				},
 																			},
 																		},
-																		Description: `Sentinel node addresses to use for Redis connections when the ` + "`" + `redis` + "`" + ` strategy is defined. Defining this field implies using a Redis Sentinel. The minimum length of the array is 1 element.`,
-																		Validators: []validator.List{
-																			listvalidator.SizeAtLeast(1),
-																		},
+																		Description: `Keepalive configuration for the Redis connection.`,
 																	},
 																	"password": schema.StringAttribute{
 																		Optional:  true,
@@ -2063,52 +1452,124 @@ func (r *AIGatewayModelResource) Schema(ctx context.Context, req resource.Schema
 																		PlanModifiers: []planmodifier.String{
 																			speakeasy_stringplanmodifier.UseConfigValue(),
 																		},
-																		MarkdownDescription: `Sentinel password to authenticate with a Redis Sentinel instance. If undefined, no AUTH commands are sent to Redis Sentinels.` + "\n" +
+																		MarkdownDescription: `Password to use for Redis connections. If undefined, no AUTH commands are sent to Redis.` + "\n" +
 																			`This field is [referenceable](https://developer.konghq.com/gateway/entities/vault/#how-do-i-reference-secrets-stored-in-a-vault).`,
 																	},
-																	"role": schema.StringAttribute{
+																	"port": schema.StringAttribute{
+																		Computed: true,
+																		Optional: true,
+																		Default:  stringdefault.StaticString(`6379`),
+																		MarkdownDescription: `An integer representing a port number between 0 and 65535, inclusive.` + "\n" +
+																			`This field is [referenceable](https://developer.konghq.com/gateway/entities/vault/#how-do-i-reference-secrets-stored-in-a-vault).` + "\n" +
+																			`Default: "6379"`,
+																	},
+																	"read_timeout": schema.Int64Attribute{
 																		Computed:    true,
 																		Optional:    true,
-																		Description: `Sentinel role to use for Redis connections when the ` + "`" + `redis` + "`" + ` strategy is defined. Defining this value implies using Redis Sentinel. possible known values include one of ["any", "master", "slave"]`,
+																		Default:     int64default.StaticInt64(2000),
+																		Description: `An integer representing a timeout in milliseconds. Must be between 0 and 2^31-2. Default: 2000`,
+																		Validators: []validator.Int64{
+																			int64validator.Between(0, 2147483646),
+																		},
+																	},
+																	"send_timeout": schema.Int64Attribute{
+																		Computed:    true,
+																		Optional:    true,
+																		Default:     int64default.StaticInt64(2000),
+																		Description: `An integer representing a timeout in milliseconds. Must be between 0 and 2^31-2. Default: 2000`,
+																		Validators: []validator.Int64{
+																			int64validator.Between(0, 2147483646),
+																		},
+																	},
+																	"sentinel": schema.SingleNestedAttribute{
+																		Optional: true,
+																		Attributes: map[string]schema.Attribute{
+																			"master": schema.StringAttribute{
+																				Optional:    true,
+																				Description: `Sentinel master to use for Redis connections. Defining this value implies using Redis Sentinel.`,
+																			},
+																			"nodes": schema.ListNestedAttribute{
+																				Optional: true,
+																				NestedObject: schema.NestedAttributeObject{
+																					Validators: []validator.Object{
+																						speakeasy_objectvalidators.NotNull(),
+																					},
+																					Attributes: map[string]schema.Attribute{
+																						"host": schema.StringAttribute{
+																							Computed:    true,
+																							Optional:    true,
+																							Default:     stringdefault.StaticString(`127.0.0.1`),
+																							Description: `A string representing a host name, such as example.com. Default: "127.0.0.1"`,
+																						},
+																						"port": schema.Int64Attribute{
+																							Computed:    true,
+																							Optional:    true,
+																							Default:     int64default.StaticInt64(6379),
+																							Description: `An integer representing a port number between 0 and 65535, inclusive. Default: 6379`,
+																							Validators: []validator.Int64{
+																								int64validator.Between(0, 65535),
+																							},
+																						},
+																					},
+																				},
+																				Description: `Sentinel node addresses to use for Redis connections when the ` + "`" + `redis` + "`" + ` strategy is defined. Defining this field implies using a Redis Sentinel. The minimum length of the array is 1 element.`,
+																				Validators: []validator.List{
+																					listvalidator.SizeAtLeast(1),
+																				},
+																			},
+																			"password": schema.StringAttribute{
+																				Optional:  true,
+																				Sensitive: true,
+																				PlanModifiers: []planmodifier.String{
+																					speakeasy_stringplanmodifier.UseConfigValue(),
+																				},
+																				MarkdownDescription: `Sentinel password to authenticate with a Redis Sentinel instance. If undefined, no AUTH commands are sent to Redis Sentinels.` + "\n" +
+																					`This field is [referenceable](https://developer.konghq.com/gateway/entities/vault/#how-do-i-reference-secrets-stored-in-a-vault).`,
+																			},
+																			"role": schema.StringAttribute{
+																				Computed:    true,
+																				Optional:    true,
+																				Description: `Sentinel role to use for Redis connections when the ` + "`" + `redis` + "`" + ` strategy is defined. Defining this value implies using Redis Sentinel. possible known values include one of ["any", "master", "slave"]`,
+																			},
+																			"username": schema.StringAttribute{
+																				Optional: true,
+																				MarkdownDescription: `Sentinel username to authenticate with a Redis Sentinel instance. If undefined, ACL authentication won't be performed. This requires Redis v6.2.0+.` + "\n" +
+																					`This field is [referenceable](https://developer.konghq.com/gateway/entities/vault/#how-do-i-reference-secrets-stored-in-a-vault).`,
+																			},
+																		},
+																		Description: `Configuration for Redis Sentinel.`,
+																	},
+																	"server_name": schema.StringAttribute{
+																		Optional: true,
+																		MarkdownDescription: `A string representing an SNI (server name indication) value for TLS.` + "\n" +
+																			`This field is [referenceable](https://developer.konghq.com/gateway/entities/vault/#how-do-i-reference-secrets-stored-in-a-vault).`,
+																	},
+																	"ssl": schema.BoolAttribute{
+																		Computed:    true,
+																		Optional:    true,
+																		Default:     booldefault.StaticBool(true),
+																		Description: `If set to true, uses SSL to connect to Redis. Default: true`,
+																	},
+																	"ssl_verify": schema.BoolAttribute{
+																		Computed:    true,
+																		Optional:    true,
+																		Default:     booldefault.StaticBool(true),
+																		Description: `If set to true, verifies the validity of the server SSL certificate. If setting this parameter, also configure ` + "`" + `lua_ssl_trusted_certificate` + "`" + ` in ` + "`" + `kong.conf` + "`" + ` to specify the CA (or server) certificate used by your Redis server. You may also need to configure ` + "`" + `lua_ssl_verify_depth` + "`" + ` accordingly. Default: true`,
 																	},
 																	"username": schema.StringAttribute{
 																		Optional: true,
-																		MarkdownDescription: `Sentinel username to authenticate with a Redis Sentinel instance. If undefined, ACL authentication won't be performed. This requires Redis v6.2.0+.` + "\n" +
+																		MarkdownDescription: `Username to use for Redis connections. If undefined, ACL authentication won't be performed. This requires Redis v6.0.0+. To be compatible with Redis v5.x.y, you can set it to ` + "`" + `default` + "`" + `.` + "\n" +
 																			`This field is [referenceable](https://developer.konghq.com/gateway/entities/vault/#how-do-i-reference-secrets-stored-in-a-vault).`,
 																	},
 																},
-																Description: `Configuration for Redis Sentinel.`,
-															},
-															"server_name": schema.StringAttribute{
-																Optional: true,
-																MarkdownDescription: `A string representing an SNI (server name indication) value for TLS.` + "\n" +
-																	`This field is [referenceable](https://developer.konghq.com/gateway/entities/vault/#how-do-i-reference-secrets-stored-in-a-vault).`,
-															},
-															"ssl": schema.BoolAttribute{
-																Computed:    true,
-																Optional:    true,
-																Description: `If set to true, uses SSL to connect to Redis.`,
-															},
-															"ssl_verify": schema.BoolAttribute{
-																Computed:    true,
-																Optional:    true,
-																Description: `If set to true, verifies the validity of the server SSL certificate. If setting this parameter, also configure ` + "`" + `lua_ssl_trusted_certificate` + "`" + ` in ` + "`" + `kong.conf` + "`" + ` to specify the CA (or server) certificate used by your Redis server. You may also need to configure ` + "`" + `lua_ssl_verify_depth` + "`" + ` accordingly.`,
-															},
-															"type": schema.StringAttribute{
-																Computed: true,
-																Optional: true,
-																PlanModifiers: []planmodifier.String{
-																	stringplanmodifier.RequiresReplaceIfConfigured(),
+																MarkdownDescription: `Stores session affinity state in Redis, so that all data plane nodes share it.` + "\n" +
+																	`Set the inline connection details or reference a Datastore with purpose ` + "`" + `session-affinity` + "`" + `.` + "\n" +
+																	`The Datastore overrides the inline details and must have type ` + "`" + `redis-ee` + "`" + `.`,
+																Validators: []validator.Object{
+																	objectvalidator.ConflictsWith(path.Expressions{
+																		path.MatchRelative().AtParent().AtName("local"),
+																	}...),
 																},
-																Description: `possible known values include one of ["local", "redis"]; Not Null; Requires replacement if changed.`,
-																Validators: []validator.String{
-																	speakeasy_stringvalidators.NotNull(),
-																},
-															},
-															"username": schema.StringAttribute{
-																Optional: true,
-																MarkdownDescription: `Username to use for Redis connections. If undefined, ACL authentication won't be performed. This requires Redis v6.0.0+. To be compatible with Redis v5.x.y, you can set it to ` + "`" + `default` + "`" + `.` + "\n" +
-																	`This field is [referenceable](https://developer.konghq.com/gateway/entities/vault/#how-do-i-reference-secrets-stored-in-a-vault).`,
 															},
 														},
 														Description: `Where session affinity state is stored.`,
@@ -2157,7 +1618,6 @@ func (r *AIGatewayModelResource) Schema(ctx context.Context, req resource.Schema
 										Validators: []validator.Object{
 											objectvalidator.ConflictsWith(path.Expressions{
 												path.MatchRelative().AtParent().AtName("consistent_hashing"),
-												path.MatchRelative().AtParent().AtName("intelligent"),
 												path.MatchRelative().AtParent().AtName("least_connections"),
 												path.MatchRelative().AtParent().AtName("lowest_latency"),
 												path.MatchRelative().AtParent().AtName("priority"),
@@ -2237,264 +1697,216 @@ func (r *AIGatewayModelResource) Schema(ctx context.Context, req resource.Schema
 														Computed: true,
 														Optional: true,
 														Attributes: map[string]schema.Attribute{
-															"cloud_authentication": schema.SingleNestedAttribute{
-																Computed: true,
+															"local": schema.SingleNestedAttribute{
+																Optional: true,
+																MarkdownDescription: `Stores session affinity state in the memory of each data plane node. A request that` + "\n" +
+																	`reaches a different node does not find the earlier target, so the balancer algorithm` + "\n" +
+																	`picks the target.`,
+																Validators: []validator.Object{
+																	objectvalidator.ConflictsWith(path.Expressions{
+																		path.MatchRelative().AtParent().AtName("redis"),
+																	}...),
+																},
+															},
+															"redis": schema.SingleNestedAttribute{
 																Optional: true,
 																Attributes: map[string]schema.Attribute{
-																	"aws": schema.SingleNestedAttribute{
+																	"cloud_authentication": schema.SingleNestedAttribute{
+																		Computed: true,
 																		Optional: true,
 																		Attributes: map[string]schema.Attribute{
-																			"access_key_id": schema.StringAttribute{
+																			"aws": schema.SingleNestedAttribute{
 																				Optional: true,
-																				MarkdownDescription: `AWS Access Key ID to be used for authentication.` + "\n" +
-																					`This field is [referenceable](https://developer.konghq.com/gateway/entities/vault/#how-do-i-reference-secrets-stored-in-a-vault).`,
+																				Attributes: map[string]schema.Attribute{
+																					"access_key_id": schema.StringAttribute{
+																						Optional: true,
+																						MarkdownDescription: `AWS Access Key ID to be used for authentication.` + "\n" +
+																							`This field is [referenceable](https://developer.konghq.com/gateway/entities/vault/#how-do-i-reference-secrets-stored-in-a-vault).`,
+																					},
+																					"assume_role_arn": schema.StringAttribute{
+																						Optional: true,
+																						MarkdownDescription: `The ARN of the IAM role to assume for generating ElastiCache IAM authentication tokens.` + "\n" +
+																							`This field is [referenceable](https://developer.konghq.com/gateway/entities/vault/#how-do-i-reference-secrets-stored-in-a-vault).`,
+																					},
+																					"cache_name": schema.StringAttribute{
+																						Optional: true,
+																						MarkdownDescription: `The name of the AWS Elasticache cluster.` + "\n" +
+																							`This field is [referenceable](https://developer.konghq.com/gateway/entities/vault/#how-do-i-reference-secrets-stored-in-a-vault).`,
+																					},
+																					"is_serverless": schema.BoolAttribute{
+																						Computed:    true,
+																						Optional:    true,
+																						Default:     booldefault.StaticBool(true),
+																						Description: `This flag specifies whether the cluster is serverless. Default: true`,
+																					},
+																					"region": schema.StringAttribute{
+																						Optional: true,
+																						MarkdownDescription: `The region of the AWS ElastiCache cluster.` + "\n" +
+																							`This field is [referenceable](https://developer.konghq.com/gateway/entities/vault/#how-do-i-reference-secrets-stored-in-a-vault).`,
+																					},
+																					"role_session_name": schema.StringAttribute{
+																						Optional: true,
+																						MarkdownDescription: `The session name for the temporary credentials when assuming the IAM role.` + "\n" +
+																							`This field is [referenceable](https://developer.konghq.com/gateway/entities/vault/#how-do-i-reference-secrets-stored-in-a-vault).`,
+																					},
+																					"secret_access_key": schema.StringAttribute{
+																						Optional: true,
+																						MarkdownDescription: `AWS Secret Access Key.` + "\n" +
+																							`This field is [referenceable](https://developer.konghq.com/gateway/entities/vault/#how-do-i-reference-secrets-stored-in-a-vault).`,
+																					},
+																				},
+																				Description: `AWS specific configs for connecting to a Cloud Provider's redis instance.`,
+																				Validators: []validator.Object{
+																					objectvalidator.ConflictsWith(path.Expressions{
+																						path.MatchRelative().AtParent().AtName("azure"),
+																						path.MatchRelative().AtParent().AtName("gcp"),
+																					}...),
+																				},
 																			},
-																			"assume_role_arn": schema.StringAttribute{
+																			"azure": schema.SingleNestedAttribute{
 																				Optional: true,
-																				MarkdownDescription: `The ARN of the IAM role to assume for generating ElastiCache IAM authentication tokens.` + "\n" +
-																					`This field is [referenceable](https://developer.konghq.com/gateway/entities/vault/#how-do-i-reference-secrets-stored-in-a-vault).`,
+																				Attributes: map[string]schema.Attribute{
+																					"client_id": schema.StringAttribute{
+																						Optional: true,
+																						MarkdownDescription: `Azure Client ID.` + "\n" +
+																							`This field is [referenceable](https://developer.konghq.com/gateway/entities/vault/#how-do-i-reference-secrets-stored-in-a-vault).`,
+																					},
+																					"client_secret": schema.StringAttribute{
+																						Optional: true,
+																						MarkdownDescription: `Azure Client Secret.` + "\n" +
+																							`This field is [referenceable](https://developer.konghq.com/gateway/entities/vault/#how-do-i-reference-secrets-stored-in-a-vault).`,
+																					},
+																					"tenant_id": schema.StringAttribute{
+																						Optional: true,
+																						MarkdownDescription: `Azure Tenant ID.` + "\n" +
+																							`This field is [referenceable](https://developer.konghq.com/gateway/entities/vault/#how-do-i-reference-secrets-stored-in-a-vault).`,
+																					},
+																				},
+																				Description: `Azure specific configs for connecting to a Cloud Provider's redis instance.`,
+																				Validators: []validator.Object{
+																					objectvalidator.ConflictsWith(path.Expressions{
+																						path.MatchRelative().AtParent().AtName("aws"),
+																						path.MatchRelative().AtParent().AtName("gcp"),
+																					}...),
+																				},
 																			},
-																			"cache_name": schema.StringAttribute{
+																			"gcp": schema.SingleNestedAttribute{
 																				Optional: true,
-																				MarkdownDescription: `The name of the AWS Elasticache cluster.` + "\n" +
-																					`This field is [referenceable](https://developer.konghq.com/gateway/entities/vault/#how-do-i-reference-secrets-stored-in-a-vault).`,
+																				Attributes: map[string]schema.Attribute{
+																					"service_account_json": schema.StringAttribute{
+																						Optional: true,
+																						MarkdownDescription: `GCP Service Account JSON.` + "\n" +
+																							`This field is [referenceable](https://developer.konghq.com/gateway/entities/vault/#how-do-i-reference-secrets-stored-in-a-vault).`,
+																					},
+																				},
+																				Description: `GCP specific configs for connecting to a Cloud Provider's redis instance.`,
+																				Validators: []validator.Object{
+																					objectvalidator.ConflictsWith(path.Expressions{
+																						path.MatchRelative().AtParent().AtName("aws"),
+																						path.MatchRelative().AtParent().AtName("azure"),
+																					}...),
+																				},
 																			},
-																			"is_serverless": schema.BoolAttribute{
+																		},
+																		Description: `Auth related config for connecting to a Cloud Provider's Redis instance.`,
+																	},
+																	"cluster": schema.SingleNestedAttribute{
+																		Optional: true,
+																		Attributes: map[string]schema.Attribute{
+																			"max_redirections": schema.Int64Attribute{
 																				Computed:    true,
 																				Optional:    true,
-																				Default:     booldefault.StaticBool(true),
-																				Description: `This flag specifies whether the cluster is serverless. Default: true`,
+																				Default:     int64default.StaticInt64(5),
+																				Description: `Maximum retry attempts for redirection. Default: 5`,
+																				Validators: []validator.Int64{
+																					int64validator.Between(0, 2147483646),
+																				},
 																			},
-																			"region": schema.StringAttribute{
+																			"nodes": schema.ListNestedAttribute{
 																				Optional: true,
-																				MarkdownDescription: `The region of the AWS ElastiCache cluster.` + "\n" +
-																					`This field is [referenceable](https://developer.konghq.com/gateway/entities/vault/#how-do-i-reference-secrets-stored-in-a-vault).`,
-																			},
-																			"role_session_name": schema.StringAttribute{
-																				Optional: true,
-																				MarkdownDescription: `The session name for the temporary credentials when assuming the IAM role.` + "\n" +
-																					`This field is [referenceable](https://developer.konghq.com/gateway/entities/vault/#how-do-i-reference-secrets-stored-in-a-vault).`,
-																			},
-																			"secret_access_key": schema.StringAttribute{
-																				Optional: true,
-																				MarkdownDescription: `AWS Secret Access Key.` + "\n" +
-																					`This field is [referenceable](https://developer.konghq.com/gateway/entities/vault/#how-do-i-reference-secrets-stored-in-a-vault).`,
+																				NestedObject: schema.NestedAttributeObject{
+																					Validators: []validator.Object{
+																						speakeasy_objectvalidators.NotNull(),
+																					},
+																					Attributes: map[string]schema.Attribute{
+																						"ip": schema.StringAttribute{
+																							Computed:    true,
+																							Optional:    true,
+																							Default:     stringdefault.StaticString(`127.0.0.1`),
+																							Description: `A string representing a host name, such as example.com. Default: "127.0.0.1"`,
+																						},
+																						"port": schema.Int64Attribute{
+																							Computed:    true,
+																							Optional:    true,
+																							Default:     int64default.StaticInt64(6379),
+																							Description: `An integer representing a port number between 0 and 65535, inclusive. Default: 6379`,
+																							Validators: []validator.Int64{
+																								int64validator.Between(0, 65535),
+																							},
+																						},
+																					},
+																				},
+																				Description: `Cluster addresses to use for Redis connections when the ` + "`" + `redis` + "`" + ` strategy is defined. Defining this field implies using a Redis Cluster. The minimum length of the array is 1 element.`,
+																				Validators: []validator.List{
+																					listvalidator.SizeAtLeast(1),
+																				},
 																			},
 																		},
-																		Description: `AWS specific configs for connecting to a Cloud Provider's redis instance.`,
-																		Validators: []validator.Object{
-																			objectvalidator.ConflictsWith(path.Expressions{
-																				path.MatchRelative().AtParent().AtName("azure"),
-																				path.MatchRelative().AtParent().AtName("gcp"),
-																			}...),
-																		},
+																		Description: `Cluster configuration for the Redis connection.`,
 																	},
-																	"azure": schema.SingleNestedAttribute{
-																		Optional: true,
-																		Attributes: map[string]schema.Attribute{
-																			"client_id": schema.StringAttribute{
-																				Optional: true,
-																				MarkdownDescription: `Azure Client ID.` + "\n" +
-																					`This field is [referenceable](https://developer.konghq.com/gateway/entities/vault/#how-do-i-reference-secrets-stored-in-a-vault).`,
-																			},
-																			"client_secret": schema.StringAttribute{
-																				Optional: true,
-																				MarkdownDescription: `Azure Client Secret.` + "\n" +
-																					`This field is [referenceable](https://developer.konghq.com/gateway/entities/vault/#how-do-i-reference-secrets-stored-in-a-vault).`,
-																			},
-																			"tenant_id": schema.StringAttribute{
-																				Optional: true,
-																				MarkdownDescription: `Azure Tenant ID.` + "\n" +
-																					`This field is [referenceable](https://developer.konghq.com/gateway/entities/vault/#how-do-i-reference-secrets-stored-in-a-vault).`,
-																			},
-																		},
-																		Description: `Azure specific configs for connecting to a Cloud Provider's redis instance.`,
-																		Validators: []validator.Object{
-																			objectvalidator.ConflictsWith(path.Expressions{
-																				path.MatchRelative().AtParent().AtName("aws"),
-																				path.MatchRelative().AtParent().AtName("gcp"),
-																			}...),
-																		},
-																	},
-																	"gcp": schema.SingleNestedAttribute{
-																		Optional: true,
-																		Attributes: map[string]schema.Attribute{
-																			"service_account_json": schema.StringAttribute{
-																				Optional: true,
-																				MarkdownDescription: `GCP Service Account JSON.` + "\n" +
-																					`This field is [referenceable](https://developer.konghq.com/gateway/entities/vault/#how-do-i-reference-secrets-stored-in-a-vault).`,
-																			},
-																		},
-																		Description: `GCP specific configs for connecting to a Cloud Provider's redis instance.`,
-																		Validators: []validator.Object{
-																			objectvalidator.ConflictsWith(path.Expressions{
-																				path.MatchRelative().AtParent().AtName("aws"),
-																				path.MatchRelative().AtParent().AtName("azure"),
-																			}...),
-																		},
-																	},
-																},
-																Description: `Auth related config for connecting to a Cloud Provider's Redis instance.`,
-															},
-															"cluster": schema.SingleNestedAttribute{
-																Optional: true,
-																Attributes: map[string]schema.Attribute{
-																	"max_redirections": schema.Int64Attribute{
+																	"connect_timeout": schema.Int64Attribute{
 																		Computed:    true,
 																		Optional:    true,
-																		Default:     int64default.StaticInt64(5),
-																		Description: `Maximum retry attempts for redirection. Default: 5`,
+																		Default:     int64default.StaticInt64(2000),
+																		Description: `An integer representing a timeout in milliseconds. Must be between 0 and 2^31-2. Default: 2000`,
 																		Validators: []validator.Int64{
 																			int64validator.Between(0, 2147483646),
 																		},
 																	},
-																	"nodes": schema.ListNestedAttribute{
-																		Optional: true,
-																		NestedObject: schema.NestedAttributeObject{
-																			Validators: []validator.Object{
-																				speakeasy_objectvalidators.NotNull(),
-																			},
-																			Attributes: map[string]schema.Attribute{
-																				"ip": schema.StringAttribute{
-																					Computed:    true,
-																					Optional:    true,
-																					Default:     stringdefault.StaticString(`127.0.0.1`),
-																					Description: `A string representing a host name, such as example.com. Default: "127.0.0.1"`,
-																				},
-																				"port": schema.Int64Attribute{
-																					Computed:    true,
-																					Optional:    true,
-																					Default:     int64default.StaticInt64(6379),
-																					Description: `An integer representing a port number between 0 and 65535, inclusive. Default: 6379`,
-																					Validators: []validator.Int64{
-																						int64validator.Between(0, 65535),
-																					},
-																				},
-																			},
-																		},
-																		Description: `Cluster addresses to use for Redis connections when the ` + "`" + `redis` + "`" + ` strategy is defined. Defining this field implies using a Redis Cluster. The minimum length of the array is 1 element.`,
-																		Validators: []validator.List{
-																			listvalidator.SizeAtLeast(1),
-																		},
-																	},
-																},
-																Description: `Cluster configuration for the Redis connection.`,
-															},
-															"connect_timeout": schema.Int64Attribute{
-																Computed:    true,
-																Optional:    true,
-																Description: `An integer representing a timeout in milliseconds. Must be between 0 and 2^31-2.`,
-																Validators: []validator.Int64{
-																	int64validator.Between(0, 2147483646),
-																},
-															},
-															"connection_is_proxied": schema.BoolAttribute{
-																Computed:    true,
-																Optional:    true,
-																Description: `If the connection to Redis is proxied (e.g. Envoy), set it ` + "`" + `true` + "`" + `. Set the ` + "`" + `host` + "`" + ` and ` + "`" + `port` + "`" + ` to point to the proxy address.`,
-															},
-															"database": schema.Int64Attribute{
-																Computed:    true,
-																Optional:    true,
-																Description: `Database to use for the Redis connection when using the ` + "`" + `redis` + "`" + ` strategy`,
-																Validators: []validator.Int64{
-																	int64validator.Between(0, 2147483646),
-																},
-															},
-															"host": schema.StringAttribute{
-																Computed: true,
-																Optional: true,
-																MarkdownDescription: `A string representing a host name, such as example.com.` + "\n" +
-																	`This field is [referenceable](https://developer.konghq.com/gateway/entities/vault/#how-do-i-reference-secrets-stored-in-a-vault).`,
-															},
-															"keepalive": schema.SingleNestedAttribute{
-																Optional: true,
-																Attributes: map[string]schema.Attribute{
-																	"backlog": schema.Int64Attribute{
+																	"connection_is_proxied": schema.BoolAttribute{
+																		Computed:    true,
 																		Optional:    true,
-																		Description: `Limits the total number of opened connections for a pool. If the connection pool is full, connection queues above the limit go into the backlog queue. If the backlog queue is full, subsequent connect operations fail and return ` + "`" + `nil` + "`" + `. Queued operations (subject to set timeouts) resume once the number of connections in the pool is less than ` + "`" + `pool_size` + "`" + `. If latency is high or throughput is low, try increasing this value. Empirically, this value is larger than ` + "`" + `pool_size` + "`" + `.`,
+																		Default:     booldefault.StaticBool(false),
+																		Description: `If the connection to Redis is proxied (e.g. Envoy), set it ` + "`" + `true` + "`" + `. Set the ` + "`" + `host` + "`" + ` and ` + "`" + `port` + "`" + ` to point to the proxy address. Default: false`,
+																	},
+																	"database": schema.Int64Attribute{
+																		Computed:    true,
+																		Optional:    true,
+																		Default:     int64default.StaticInt64(0),
+																		Description: `Database to use for the Redis connection when using the ` + "`" + `redis` + "`" + ` strategy. Default: 0`,
 																		Validators: []validator.Int64{
 																			int64validator.Between(0, 2147483646),
 																		},
 																	},
-																	"pool_size": schema.Int64Attribute{
-																		Computed:    true,
-																		Optional:    true,
-																		Default:     int64default.StaticInt64(256),
-																		Description: `The size limit for every cosocket connection pool associated with every remote server, per worker process. If neither ` + "`" + `pool_size` + "`" + ` nor ` + "`" + `backlog` + "`" + ` is specified, no pool is created. If ` + "`" + `pool_size` + "`" + ` isn't specified but ` + "`" + `backlog` + "`" + ` is specified, then the pool uses the default value. Try to increase (e.g. 512) this value if latency is high or throughput is low. Default: 256`,
-																		Validators: []validator.Int64{
-																			int64validator.Between(1, 2147483646),
-																		},
-																	},
-																},
-																Description: `Keepalive configuration for the Redis connection.`,
-															},
-															"password": schema.StringAttribute{
-																Optional:  true,
-																Sensitive: true,
-																PlanModifiers: []planmodifier.String{
-																	speakeasy_stringplanmodifier.UseConfigValue(),
-																},
-																MarkdownDescription: `Password to use for Redis connections. If undefined, no AUTH commands are sent to Redis.` + "\n" +
-																	`This field is [referenceable](https://developer.konghq.com/gateway/entities/vault/#how-do-i-reference-secrets-stored-in-a-vault).`,
-															},
-															"port": schema.StringAttribute{
-																Computed: true,
-																Optional: true,
-																MarkdownDescription: `An integer representing a port number between 0 and 65535, inclusive.` + "\n" +
-																	`This field is [referenceable](https://developer.konghq.com/gateway/entities/vault/#how-do-i-reference-secrets-stored-in-a-vault).`,
-															},
-															"read_timeout": schema.Int64Attribute{
-																Computed:    true,
-																Optional:    true,
-																Description: `An integer representing a timeout in milliseconds. Must be between 0 and 2^31-2.`,
-																Validators: []validator.Int64{
-																	int64validator.Between(0, 2147483646),
-																},
-															},
-															"send_timeout": schema.Int64Attribute{
-																Computed:    true,
-																Optional:    true,
-																Description: `An integer representing a timeout in milliseconds. Must be between 0 and 2^31-2.`,
-																Validators: []validator.Int64{
-																	int64validator.Between(0, 2147483646),
-																},
-															},
-															"sentinel": schema.SingleNestedAttribute{
-																Optional: true,
-																Attributes: map[string]schema.Attribute{
-																	"master": schema.StringAttribute{
-																		Optional:    true,
-																		Description: `Sentinel master to use for Redis connections. Defining this value implies using Redis Sentinel.`,
-																	},
-																	"nodes": schema.ListNestedAttribute{
+																	"host": schema.StringAttribute{
+																		Computed: true,
 																		Optional: true,
-																		NestedObject: schema.NestedAttributeObject{
-																			Validators: []validator.Object{
-																				speakeasy_objectvalidators.NotNull(),
-																			},
-																			Attributes: map[string]schema.Attribute{
-																				"host": schema.StringAttribute{
-																					Computed:    true,
-																					Optional:    true,
-																					Default:     stringdefault.StaticString(`127.0.0.1`),
-																					Description: `A string representing a host name, such as example.com. Default: "127.0.0.1"`,
+																		Default:  stringdefault.StaticString(`127.0.0.1`),
+																		MarkdownDescription: `A string representing a host name, such as example.com.` + "\n" +
+																			`This field is [referenceable](https://developer.konghq.com/gateway/entities/vault/#how-do-i-reference-secrets-stored-in-a-vault).` + "\n" +
+																			`Default: "127.0.0.1"`,
+																	},
+																	"keepalive": schema.SingleNestedAttribute{
+																		Optional: true,
+																		Attributes: map[string]schema.Attribute{
+																			"backlog": schema.Int64Attribute{
+																				Optional:    true,
+																				Description: `Limits the total number of opened connections for a pool. If the connection pool is full, connection queues above the limit go into the backlog queue. If the backlog queue is full, subsequent connect operations fail and return ` + "`" + `nil` + "`" + `. Queued operations (subject to set timeouts) resume once the number of connections in the pool is less than ` + "`" + `pool_size` + "`" + `. If latency is high or throughput is low, try increasing this value. Empirically, this value is larger than ` + "`" + `pool_size` + "`" + `.`,
+																				Validators: []validator.Int64{
+																					int64validator.Between(0, 2147483646),
 																				},
-																				"port": schema.Int64Attribute{
-																					Computed:    true,
-																					Optional:    true,
-																					Default:     int64default.StaticInt64(6379),
-																					Description: `An integer representing a port number between 0 and 65535, inclusive. Default: 6379`,
-																					Validators: []validator.Int64{
-																						int64validator.Between(0, 65535),
-																					},
+																			},
+																			"pool_size": schema.Int64Attribute{
+																				Computed:    true,
+																				Optional:    true,
+																				Default:     int64default.StaticInt64(256),
+																				Description: `The size limit for every cosocket connection pool associated with every remote server, per worker process. If neither ` + "`" + `pool_size` + "`" + ` nor ` + "`" + `backlog` + "`" + ` is specified, no pool is created. If ` + "`" + `pool_size` + "`" + ` isn't specified but ` + "`" + `backlog` + "`" + ` is specified, then the pool uses the default value. Try to increase (e.g. 512) this value if latency is high or throughput is low. Default: 256`,
+																				Validators: []validator.Int64{
+																					int64validator.Between(1, 2147483646),
 																				},
 																			},
 																		},
-																		Description: `Sentinel node addresses to use for Redis connections when the ` + "`" + `redis` + "`" + ` strategy is defined. Defining this field implies using a Redis Sentinel. The minimum length of the array is 1 element.`,
-																		Validators: []validator.List{
-																			listvalidator.SizeAtLeast(1),
-																		},
+																		Description: `Keepalive configuration for the Redis connection.`,
 																	},
 																	"password": schema.StringAttribute{
 																		Optional:  true,
@@ -2502,52 +1914,124 @@ func (r *AIGatewayModelResource) Schema(ctx context.Context, req resource.Schema
 																		PlanModifiers: []planmodifier.String{
 																			speakeasy_stringplanmodifier.UseConfigValue(),
 																		},
-																		MarkdownDescription: `Sentinel password to authenticate with a Redis Sentinel instance. If undefined, no AUTH commands are sent to Redis Sentinels.` + "\n" +
+																		MarkdownDescription: `Password to use for Redis connections. If undefined, no AUTH commands are sent to Redis.` + "\n" +
 																			`This field is [referenceable](https://developer.konghq.com/gateway/entities/vault/#how-do-i-reference-secrets-stored-in-a-vault).`,
 																	},
-																	"role": schema.StringAttribute{
+																	"port": schema.StringAttribute{
+																		Computed: true,
+																		Optional: true,
+																		Default:  stringdefault.StaticString(`6379`),
+																		MarkdownDescription: `An integer representing a port number between 0 and 65535, inclusive.` + "\n" +
+																			`This field is [referenceable](https://developer.konghq.com/gateway/entities/vault/#how-do-i-reference-secrets-stored-in-a-vault).` + "\n" +
+																			`Default: "6379"`,
+																	},
+																	"read_timeout": schema.Int64Attribute{
 																		Computed:    true,
 																		Optional:    true,
-																		Description: `Sentinel role to use for Redis connections when the ` + "`" + `redis` + "`" + ` strategy is defined. Defining this value implies using Redis Sentinel. possible known values include one of ["any", "master", "slave"]`,
+																		Default:     int64default.StaticInt64(2000),
+																		Description: `An integer representing a timeout in milliseconds. Must be between 0 and 2^31-2. Default: 2000`,
+																		Validators: []validator.Int64{
+																			int64validator.Between(0, 2147483646),
+																		},
+																	},
+																	"send_timeout": schema.Int64Attribute{
+																		Computed:    true,
+																		Optional:    true,
+																		Default:     int64default.StaticInt64(2000),
+																		Description: `An integer representing a timeout in milliseconds. Must be between 0 and 2^31-2. Default: 2000`,
+																		Validators: []validator.Int64{
+																			int64validator.Between(0, 2147483646),
+																		},
+																	},
+																	"sentinel": schema.SingleNestedAttribute{
+																		Optional: true,
+																		Attributes: map[string]schema.Attribute{
+																			"master": schema.StringAttribute{
+																				Optional:    true,
+																				Description: `Sentinel master to use for Redis connections. Defining this value implies using Redis Sentinel.`,
+																			},
+																			"nodes": schema.ListNestedAttribute{
+																				Optional: true,
+																				NestedObject: schema.NestedAttributeObject{
+																					Validators: []validator.Object{
+																						speakeasy_objectvalidators.NotNull(),
+																					},
+																					Attributes: map[string]schema.Attribute{
+																						"host": schema.StringAttribute{
+																							Computed:    true,
+																							Optional:    true,
+																							Default:     stringdefault.StaticString(`127.0.0.1`),
+																							Description: `A string representing a host name, such as example.com. Default: "127.0.0.1"`,
+																						},
+																						"port": schema.Int64Attribute{
+																							Computed:    true,
+																							Optional:    true,
+																							Default:     int64default.StaticInt64(6379),
+																							Description: `An integer representing a port number between 0 and 65535, inclusive. Default: 6379`,
+																							Validators: []validator.Int64{
+																								int64validator.Between(0, 65535),
+																							},
+																						},
+																					},
+																				},
+																				Description: `Sentinel node addresses to use for Redis connections when the ` + "`" + `redis` + "`" + ` strategy is defined. Defining this field implies using a Redis Sentinel. The minimum length of the array is 1 element.`,
+																				Validators: []validator.List{
+																					listvalidator.SizeAtLeast(1),
+																				},
+																			},
+																			"password": schema.StringAttribute{
+																				Optional:  true,
+																				Sensitive: true,
+																				PlanModifiers: []planmodifier.String{
+																					speakeasy_stringplanmodifier.UseConfigValue(),
+																				},
+																				MarkdownDescription: `Sentinel password to authenticate with a Redis Sentinel instance. If undefined, no AUTH commands are sent to Redis Sentinels.` + "\n" +
+																					`This field is [referenceable](https://developer.konghq.com/gateway/entities/vault/#how-do-i-reference-secrets-stored-in-a-vault).`,
+																			},
+																			"role": schema.StringAttribute{
+																				Computed:    true,
+																				Optional:    true,
+																				Description: `Sentinel role to use for Redis connections when the ` + "`" + `redis` + "`" + ` strategy is defined. Defining this value implies using Redis Sentinel. possible known values include one of ["any", "master", "slave"]`,
+																			},
+																			"username": schema.StringAttribute{
+																				Optional: true,
+																				MarkdownDescription: `Sentinel username to authenticate with a Redis Sentinel instance. If undefined, ACL authentication won't be performed. This requires Redis v6.2.0+.` + "\n" +
+																					`This field is [referenceable](https://developer.konghq.com/gateway/entities/vault/#how-do-i-reference-secrets-stored-in-a-vault).`,
+																			},
+																		},
+																		Description: `Configuration for Redis Sentinel.`,
+																	},
+																	"server_name": schema.StringAttribute{
+																		Optional: true,
+																		MarkdownDescription: `A string representing an SNI (server name indication) value for TLS.` + "\n" +
+																			`This field is [referenceable](https://developer.konghq.com/gateway/entities/vault/#how-do-i-reference-secrets-stored-in-a-vault).`,
+																	},
+																	"ssl": schema.BoolAttribute{
+																		Computed:    true,
+																		Optional:    true,
+																		Default:     booldefault.StaticBool(true),
+																		Description: `If set to true, uses SSL to connect to Redis. Default: true`,
+																	},
+																	"ssl_verify": schema.BoolAttribute{
+																		Computed:    true,
+																		Optional:    true,
+																		Default:     booldefault.StaticBool(true),
+																		Description: `If set to true, verifies the validity of the server SSL certificate. If setting this parameter, also configure ` + "`" + `lua_ssl_trusted_certificate` + "`" + ` in ` + "`" + `kong.conf` + "`" + ` to specify the CA (or server) certificate used by your Redis server. You may also need to configure ` + "`" + `lua_ssl_verify_depth` + "`" + ` accordingly. Default: true`,
 																	},
 																	"username": schema.StringAttribute{
 																		Optional: true,
-																		MarkdownDescription: `Sentinel username to authenticate with a Redis Sentinel instance. If undefined, ACL authentication won't be performed. This requires Redis v6.2.0+.` + "\n" +
+																		MarkdownDescription: `Username to use for Redis connections. If undefined, ACL authentication won't be performed. This requires Redis v6.0.0+. To be compatible with Redis v5.x.y, you can set it to ` + "`" + `default` + "`" + `.` + "\n" +
 																			`This field is [referenceable](https://developer.konghq.com/gateway/entities/vault/#how-do-i-reference-secrets-stored-in-a-vault).`,
 																	},
 																},
-																Description: `Configuration for Redis Sentinel.`,
-															},
-															"server_name": schema.StringAttribute{
-																Optional: true,
-																MarkdownDescription: `A string representing an SNI (server name indication) value for TLS.` + "\n" +
-																	`This field is [referenceable](https://developer.konghq.com/gateway/entities/vault/#how-do-i-reference-secrets-stored-in-a-vault).`,
-															},
-															"ssl": schema.BoolAttribute{
-																Computed:    true,
-																Optional:    true,
-																Description: `If set to true, uses SSL to connect to Redis.`,
-															},
-															"ssl_verify": schema.BoolAttribute{
-																Computed:    true,
-																Optional:    true,
-																Description: `If set to true, verifies the validity of the server SSL certificate. If setting this parameter, also configure ` + "`" + `lua_ssl_trusted_certificate` + "`" + ` in ` + "`" + `kong.conf` + "`" + ` to specify the CA (or server) certificate used by your Redis server. You may also need to configure ` + "`" + `lua_ssl_verify_depth` + "`" + ` accordingly.`,
-															},
-															"type": schema.StringAttribute{
-																Computed: true,
-																Optional: true,
-																PlanModifiers: []planmodifier.String{
-																	stringplanmodifier.RequiresReplaceIfConfigured(),
+																MarkdownDescription: `Stores session affinity state in Redis, so that all data plane nodes share it.` + "\n" +
+																	`Set the inline connection details or reference a Datastore with purpose ` + "`" + `session-affinity` + "`" + `.` + "\n" +
+																	`The Datastore overrides the inline details and must have type ` + "`" + `redis-ee` + "`" + `.`,
+																Validators: []validator.Object{
+																	objectvalidator.ConflictsWith(path.Expressions{
+																		path.MatchRelative().AtParent().AtName("local"),
+																	}...),
 																},
-																Description: `possible known values include one of ["local", "redis"]; Not Null; Requires replacement if changed.`,
-																Validators: []validator.String{
-																	speakeasy_stringvalidators.NotNull(),
-																},
-															},
-															"username": schema.StringAttribute{
-																Optional: true,
-																MarkdownDescription: `Username to use for Redis connections. If undefined, ACL authentication won't be performed. This requires Redis v6.0.0+. To be compatible with Redis v5.x.y, you can set it to ` + "`" + `default` + "`" + `.` + "\n" +
-																	`This field is [referenceable](https://developer.konghq.com/gateway/entities/vault/#how-do-i-reference-secrets-stored-in-a-vault).`,
 															},
 														},
 														Description: `Where session affinity state is stored.`,
@@ -2590,7 +2074,6 @@ func (r *AIGatewayModelResource) Schema(ctx context.Context, req resource.Schema
 										Validators: []validator.Object{
 											objectvalidator.ConflictsWith(path.Expressions{
 												path.MatchRelative().AtParent().AtName("consistent_hashing"),
-												path.MatchRelative().AtParent().AtName("intelligent"),
 												path.MatchRelative().AtParent().AtName("least_connections"),
 												path.MatchRelative().AtParent().AtName("lowest_latency"),
 												path.MatchRelative().AtParent().AtName("lowest_usage"),
@@ -2670,264 +2153,216 @@ func (r *AIGatewayModelResource) Schema(ctx context.Context, req resource.Schema
 														Computed: true,
 														Optional: true,
 														Attributes: map[string]schema.Attribute{
-															"cloud_authentication": schema.SingleNestedAttribute{
-																Computed: true,
+															"local": schema.SingleNestedAttribute{
+																Optional: true,
+																MarkdownDescription: `Stores session affinity state in the memory of each data plane node. A request that` + "\n" +
+																	`reaches a different node does not find the earlier target, so the balancer algorithm` + "\n" +
+																	`picks the target.`,
+																Validators: []validator.Object{
+																	objectvalidator.ConflictsWith(path.Expressions{
+																		path.MatchRelative().AtParent().AtName("redis"),
+																	}...),
+																},
+															},
+															"redis": schema.SingleNestedAttribute{
 																Optional: true,
 																Attributes: map[string]schema.Attribute{
-																	"aws": schema.SingleNestedAttribute{
+																	"cloud_authentication": schema.SingleNestedAttribute{
+																		Computed: true,
 																		Optional: true,
 																		Attributes: map[string]schema.Attribute{
-																			"access_key_id": schema.StringAttribute{
+																			"aws": schema.SingleNestedAttribute{
 																				Optional: true,
-																				MarkdownDescription: `AWS Access Key ID to be used for authentication.` + "\n" +
-																					`This field is [referenceable](https://developer.konghq.com/gateway/entities/vault/#how-do-i-reference-secrets-stored-in-a-vault).`,
+																				Attributes: map[string]schema.Attribute{
+																					"access_key_id": schema.StringAttribute{
+																						Optional: true,
+																						MarkdownDescription: `AWS Access Key ID to be used for authentication.` + "\n" +
+																							`This field is [referenceable](https://developer.konghq.com/gateway/entities/vault/#how-do-i-reference-secrets-stored-in-a-vault).`,
+																					},
+																					"assume_role_arn": schema.StringAttribute{
+																						Optional: true,
+																						MarkdownDescription: `The ARN of the IAM role to assume for generating ElastiCache IAM authentication tokens.` + "\n" +
+																							`This field is [referenceable](https://developer.konghq.com/gateway/entities/vault/#how-do-i-reference-secrets-stored-in-a-vault).`,
+																					},
+																					"cache_name": schema.StringAttribute{
+																						Optional: true,
+																						MarkdownDescription: `The name of the AWS Elasticache cluster.` + "\n" +
+																							`This field is [referenceable](https://developer.konghq.com/gateway/entities/vault/#how-do-i-reference-secrets-stored-in-a-vault).`,
+																					},
+																					"is_serverless": schema.BoolAttribute{
+																						Computed:    true,
+																						Optional:    true,
+																						Default:     booldefault.StaticBool(true),
+																						Description: `This flag specifies whether the cluster is serverless. Default: true`,
+																					},
+																					"region": schema.StringAttribute{
+																						Optional: true,
+																						MarkdownDescription: `The region of the AWS ElastiCache cluster.` + "\n" +
+																							`This field is [referenceable](https://developer.konghq.com/gateway/entities/vault/#how-do-i-reference-secrets-stored-in-a-vault).`,
+																					},
+																					"role_session_name": schema.StringAttribute{
+																						Optional: true,
+																						MarkdownDescription: `The session name for the temporary credentials when assuming the IAM role.` + "\n" +
+																							`This field is [referenceable](https://developer.konghq.com/gateway/entities/vault/#how-do-i-reference-secrets-stored-in-a-vault).`,
+																					},
+																					"secret_access_key": schema.StringAttribute{
+																						Optional: true,
+																						MarkdownDescription: `AWS Secret Access Key.` + "\n" +
+																							`This field is [referenceable](https://developer.konghq.com/gateway/entities/vault/#how-do-i-reference-secrets-stored-in-a-vault).`,
+																					},
+																				},
+																				Description: `AWS specific configs for connecting to a Cloud Provider's redis instance.`,
+																				Validators: []validator.Object{
+																					objectvalidator.ConflictsWith(path.Expressions{
+																						path.MatchRelative().AtParent().AtName("azure"),
+																						path.MatchRelative().AtParent().AtName("gcp"),
+																					}...),
+																				},
 																			},
-																			"assume_role_arn": schema.StringAttribute{
+																			"azure": schema.SingleNestedAttribute{
 																				Optional: true,
-																				MarkdownDescription: `The ARN of the IAM role to assume for generating ElastiCache IAM authentication tokens.` + "\n" +
-																					`This field is [referenceable](https://developer.konghq.com/gateway/entities/vault/#how-do-i-reference-secrets-stored-in-a-vault).`,
+																				Attributes: map[string]schema.Attribute{
+																					"client_id": schema.StringAttribute{
+																						Optional: true,
+																						MarkdownDescription: `Azure Client ID.` + "\n" +
+																							`This field is [referenceable](https://developer.konghq.com/gateway/entities/vault/#how-do-i-reference-secrets-stored-in-a-vault).`,
+																					},
+																					"client_secret": schema.StringAttribute{
+																						Optional: true,
+																						MarkdownDescription: `Azure Client Secret.` + "\n" +
+																							`This field is [referenceable](https://developer.konghq.com/gateway/entities/vault/#how-do-i-reference-secrets-stored-in-a-vault).`,
+																					},
+																					"tenant_id": schema.StringAttribute{
+																						Optional: true,
+																						MarkdownDescription: `Azure Tenant ID.` + "\n" +
+																							`This field is [referenceable](https://developer.konghq.com/gateway/entities/vault/#how-do-i-reference-secrets-stored-in-a-vault).`,
+																					},
+																				},
+																				Description: `Azure specific configs for connecting to a Cloud Provider's redis instance.`,
+																				Validators: []validator.Object{
+																					objectvalidator.ConflictsWith(path.Expressions{
+																						path.MatchRelative().AtParent().AtName("aws"),
+																						path.MatchRelative().AtParent().AtName("gcp"),
+																					}...),
+																				},
 																			},
-																			"cache_name": schema.StringAttribute{
+																			"gcp": schema.SingleNestedAttribute{
 																				Optional: true,
-																				MarkdownDescription: `The name of the AWS Elasticache cluster.` + "\n" +
-																					`This field is [referenceable](https://developer.konghq.com/gateway/entities/vault/#how-do-i-reference-secrets-stored-in-a-vault).`,
+																				Attributes: map[string]schema.Attribute{
+																					"service_account_json": schema.StringAttribute{
+																						Optional: true,
+																						MarkdownDescription: `GCP Service Account JSON.` + "\n" +
+																							`This field is [referenceable](https://developer.konghq.com/gateway/entities/vault/#how-do-i-reference-secrets-stored-in-a-vault).`,
+																					},
+																				},
+																				Description: `GCP specific configs for connecting to a Cloud Provider's redis instance.`,
+																				Validators: []validator.Object{
+																					objectvalidator.ConflictsWith(path.Expressions{
+																						path.MatchRelative().AtParent().AtName("aws"),
+																						path.MatchRelative().AtParent().AtName("azure"),
+																					}...),
+																				},
 																			},
-																			"is_serverless": schema.BoolAttribute{
+																		},
+																		Description: `Auth related config for connecting to a Cloud Provider's Redis instance.`,
+																	},
+																	"cluster": schema.SingleNestedAttribute{
+																		Optional: true,
+																		Attributes: map[string]schema.Attribute{
+																			"max_redirections": schema.Int64Attribute{
 																				Computed:    true,
 																				Optional:    true,
-																				Default:     booldefault.StaticBool(true),
-																				Description: `This flag specifies whether the cluster is serverless. Default: true`,
+																				Default:     int64default.StaticInt64(5),
+																				Description: `Maximum retry attempts for redirection. Default: 5`,
+																				Validators: []validator.Int64{
+																					int64validator.Between(0, 2147483646),
+																				},
 																			},
-																			"region": schema.StringAttribute{
+																			"nodes": schema.ListNestedAttribute{
 																				Optional: true,
-																				MarkdownDescription: `The region of the AWS ElastiCache cluster.` + "\n" +
-																					`This field is [referenceable](https://developer.konghq.com/gateway/entities/vault/#how-do-i-reference-secrets-stored-in-a-vault).`,
-																			},
-																			"role_session_name": schema.StringAttribute{
-																				Optional: true,
-																				MarkdownDescription: `The session name for the temporary credentials when assuming the IAM role.` + "\n" +
-																					`This field is [referenceable](https://developer.konghq.com/gateway/entities/vault/#how-do-i-reference-secrets-stored-in-a-vault).`,
-																			},
-																			"secret_access_key": schema.StringAttribute{
-																				Optional: true,
-																				MarkdownDescription: `AWS Secret Access Key.` + "\n" +
-																					`This field is [referenceable](https://developer.konghq.com/gateway/entities/vault/#how-do-i-reference-secrets-stored-in-a-vault).`,
+																				NestedObject: schema.NestedAttributeObject{
+																					Validators: []validator.Object{
+																						speakeasy_objectvalidators.NotNull(),
+																					},
+																					Attributes: map[string]schema.Attribute{
+																						"ip": schema.StringAttribute{
+																							Computed:    true,
+																							Optional:    true,
+																							Default:     stringdefault.StaticString(`127.0.0.1`),
+																							Description: `A string representing a host name, such as example.com. Default: "127.0.0.1"`,
+																						},
+																						"port": schema.Int64Attribute{
+																							Computed:    true,
+																							Optional:    true,
+																							Default:     int64default.StaticInt64(6379),
+																							Description: `An integer representing a port number between 0 and 65535, inclusive. Default: 6379`,
+																							Validators: []validator.Int64{
+																								int64validator.Between(0, 65535),
+																							},
+																						},
+																					},
+																				},
+																				Description: `Cluster addresses to use for Redis connections when the ` + "`" + `redis` + "`" + ` strategy is defined. Defining this field implies using a Redis Cluster. The minimum length of the array is 1 element.`,
+																				Validators: []validator.List{
+																					listvalidator.SizeAtLeast(1),
+																				},
 																			},
 																		},
-																		Description: `AWS specific configs for connecting to a Cloud Provider's redis instance.`,
-																		Validators: []validator.Object{
-																			objectvalidator.ConflictsWith(path.Expressions{
-																				path.MatchRelative().AtParent().AtName("azure"),
-																				path.MatchRelative().AtParent().AtName("gcp"),
-																			}...),
-																		},
+																		Description: `Cluster configuration for the Redis connection.`,
 																	},
-																	"azure": schema.SingleNestedAttribute{
-																		Optional: true,
-																		Attributes: map[string]schema.Attribute{
-																			"client_id": schema.StringAttribute{
-																				Optional: true,
-																				MarkdownDescription: `Azure Client ID.` + "\n" +
-																					`This field is [referenceable](https://developer.konghq.com/gateway/entities/vault/#how-do-i-reference-secrets-stored-in-a-vault).`,
-																			},
-																			"client_secret": schema.StringAttribute{
-																				Optional: true,
-																				MarkdownDescription: `Azure Client Secret.` + "\n" +
-																					`This field is [referenceable](https://developer.konghq.com/gateway/entities/vault/#how-do-i-reference-secrets-stored-in-a-vault).`,
-																			},
-																			"tenant_id": schema.StringAttribute{
-																				Optional: true,
-																				MarkdownDescription: `Azure Tenant ID.` + "\n" +
-																					`This field is [referenceable](https://developer.konghq.com/gateway/entities/vault/#how-do-i-reference-secrets-stored-in-a-vault).`,
-																			},
-																		},
-																		Description: `Azure specific configs for connecting to a Cloud Provider's redis instance.`,
-																		Validators: []validator.Object{
-																			objectvalidator.ConflictsWith(path.Expressions{
-																				path.MatchRelative().AtParent().AtName("aws"),
-																				path.MatchRelative().AtParent().AtName("gcp"),
-																			}...),
-																		},
-																	},
-																	"gcp": schema.SingleNestedAttribute{
-																		Optional: true,
-																		Attributes: map[string]schema.Attribute{
-																			"service_account_json": schema.StringAttribute{
-																				Optional: true,
-																				MarkdownDescription: `GCP Service Account JSON.` + "\n" +
-																					`This field is [referenceable](https://developer.konghq.com/gateway/entities/vault/#how-do-i-reference-secrets-stored-in-a-vault).`,
-																			},
-																		},
-																		Description: `GCP specific configs for connecting to a Cloud Provider's redis instance.`,
-																		Validators: []validator.Object{
-																			objectvalidator.ConflictsWith(path.Expressions{
-																				path.MatchRelative().AtParent().AtName("aws"),
-																				path.MatchRelative().AtParent().AtName("azure"),
-																			}...),
-																		},
-																	},
-																},
-																Description: `Auth related config for connecting to a Cloud Provider's Redis instance.`,
-															},
-															"cluster": schema.SingleNestedAttribute{
-																Optional: true,
-																Attributes: map[string]schema.Attribute{
-																	"max_redirections": schema.Int64Attribute{
+																	"connect_timeout": schema.Int64Attribute{
 																		Computed:    true,
 																		Optional:    true,
-																		Default:     int64default.StaticInt64(5),
-																		Description: `Maximum retry attempts for redirection. Default: 5`,
+																		Default:     int64default.StaticInt64(2000),
+																		Description: `An integer representing a timeout in milliseconds. Must be between 0 and 2^31-2. Default: 2000`,
 																		Validators: []validator.Int64{
 																			int64validator.Between(0, 2147483646),
 																		},
 																	},
-																	"nodes": schema.ListNestedAttribute{
-																		Optional: true,
-																		NestedObject: schema.NestedAttributeObject{
-																			Validators: []validator.Object{
-																				speakeasy_objectvalidators.NotNull(),
-																			},
-																			Attributes: map[string]schema.Attribute{
-																				"ip": schema.StringAttribute{
-																					Computed:    true,
-																					Optional:    true,
-																					Default:     stringdefault.StaticString(`127.0.0.1`),
-																					Description: `A string representing a host name, such as example.com. Default: "127.0.0.1"`,
-																				},
-																				"port": schema.Int64Attribute{
-																					Computed:    true,
-																					Optional:    true,
-																					Default:     int64default.StaticInt64(6379),
-																					Description: `An integer representing a port number between 0 and 65535, inclusive. Default: 6379`,
-																					Validators: []validator.Int64{
-																						int64validator.Between(0, 65535),
-																					},
-																				},
-																			},
-																		},
-																		Description: `Cluster addresses to use for Redis connections when the ` + "`" + `redis` + "`" + ` strategy is defined. Defining this field implies using a Redis Cluster. The minimum length of the array is 1 element.`,
-																		Validators: []validator.List{
-																			listvalidator.SizeAtLeast(1),
-																		},
-																	},
-																},
-																Description: `Cluster configuration for the Redis connection.`,
-															},
-															"connect_timeout": schema.Int64Attribute{
-																Computed:    true,
-																Optional:    true,
-																Description: `An integer representing a timeout in milliseconds. Must be between 0 and 2^31-2.`,
-																Validators: []validator.Int64{
-																	int64validator.Between(0, 2147483646),
-																},
-															},
-															"connection_is_proxied": schema.BoolAttribute{
-																Computed:    true,
-																Optional:    true,
-																Description: `If the connection to Redis is proxied (e.g. Envoy), set it ` + "`" + `true` + "`" + `. Set the ` + "`" + `host` + "`" + ` and ` + "`" + `port` + "`" + ` to point to the proxy address.`,
-															},
-															"database": schema.Int64Attribute{
-																Computed:    true,
-																Optional:    true,
-																Description: `Database to use for the Redis connection when using the ` + "`" + `redis` + "`" + ` strategy`,
-																Validators: []validator.Int64{
-																	int64validator.Between(0, 2147483646),
-																},
-															},
-															"host": schema.StringAttribute{
-																Computed: true,
-																Optional: true,
-																MarkdownDescription: `A string representing a host name, such as example.com.` + "\n" +
-																	`This field is [referenceable](https://developer.konghq.com/gateway/entities/vault/#how-do-i-reference-secrets-stored-in-a-vault).`,
-															},
-															"keepalive": schema.SingleNestedAttribute{
-																Optional: true,
-																Attributes: map[string]schema.Attribute{
-																	"backlog": schema.Int64Attribute{
+																	"connection_is_proxied": schema.BoolAttribute{
+																		Computed:    true,
 																		Optional:    true,
-																		Description: `Limits the total number of opened connections for a pool. If the connection pool is full, connection queues above the limit go into the backlog queue. If the backlog queue is full, subsequent connect operations fail and return ` + "`" + `nil` + "`" + `. Queued operations (subject to set timeouts) resume once the number of connections in the pool is less than ` + "`" + `pool_size` + "`" + `. If latency is high or throughput is low, try increasing this value. Empirically, this value is larger than ` + "`" + `pool_size` + "`" + `.`,
+																		Default:     booldefault.StaticBool(false),
+																		Description: `If the connection to Redis is proxied (e.g. Envoy), set it ` + "`" + `true` + "`" + `. Set the ` + "`" + `host` + "`" + ` and ` + "`" + `port` + "`" + ` to point to the proxy address. Default: false`,
+																	},
+																	"database": schema.Int64Attribute{
+																		Computed:    true,
+																		Optional:    true,
+																		Default:     int64default.StaticInt64(0),
+																		Description: `Database to use for the Redis connection when using the ` + "`" + `redis` + "`" + ` strategy. Default: 0`,
 																		Validators: []validator.Int64{
 																			int64validator.Between(0, 2147483646),
 																		},
 																	},
-																	"pool_size": schema.Int64Attribute{
-																		Computed:    true,
-																		Optional:    true,
-																		Default:     int64default.StaticInt64(256),
-																		Description: `The size limit for every cosocket connection pool associated with every remote server, per worker process. If neither ` + "`" + `pool_size` + "`" + ` nor ` + "`" + `backlog` + "`" + ` is specified, no pool is created. If ` + "`" + `pool_size` + "`" + ` isn't specified but ` + "`" + `backlog` + "`" + ` is specified, then the pool uses the default value. Try to increase (e.g. 512) this value if latency is high or throughput is low. Default: 256`,
-																		Validators: []validator.Int64{
-																			int64validator.Between(1, 2147483646),
-																		},
-																	},
-																},
-																Description: `Keepalive configuration for the Redis connection.`,
-															},
-															"password": schema.StringAttribute{
-																Optional:  true,
-																Sensitive: true,
-																PlanModifiers: []planmodifier.String{
-																	speakeasy_stringplanmodifier.UseConfigValue(),
-																},
-																MarkdownDescription: `Password to use for Redis connections. If undefined, no AUTH commands are sent to Redis.` + "\n" +
-																	`This field is [referenceable](https://developer.konghq.com/gateway/entities/vault/#how-do-i-reference-secrets-stored-in-a-vault).`,
-															},
-															"port": schema.StringAttribute{
-																Computed: true,
-																Optional: true,
-																MarkdownDescription: `An integer representing a port number between 0 and 65535, inclusive.` + "\n" +
-																	`This field is [referenceable](https://developer.konghq.com/gateway/entities/vault/#how-do-i-reference-secrets-stored-in-a-vault).`,
-															},
-															"read_timeout": schema.Int64Attribute{
-																Computed:    true,
-																Optional:    true,
-																Description: `An integer representing a timeout in milliseconds. Must be between 0 and 2^31-2.`,
-																Validators: []validator.Int64{
-																	int64validator.Between(0, 2147483646),
-																},
-															},
-															"send_timeout": schema.Int64Attribute{
-																Computed:    true,
-																Optional:    true,
-																Description: `An integer representing a timeout in milliseconds. Must be between 0 and 2^31-2.`,
-																Validators: []validator.Int64{
-																	int64validator.Between(0, 2147483646),
-																},
-															},
-															"sentinel": schema.SingleNestedAttribute{
-																Optional: true,
-																Attributes: map[string]schema.Attribute{
-																	"master": schema.StringAttribute{
-																		Optional:    true,
-																		Description: `Sentinel master to use for Redis connections. Defining this value implies using Redis Sentinel.`,
-																	},
-																	"nodes": schema.ListNestedAttribute{
+																	"host": schema.StringAttribute{
+																		Computed: true,
 																		Optional: true,
-																		NestedObject: schema.NestedAttributeObject{
-																			Validators: []validator.Object{
-																				speakeasy_objectvalidators.NotNull(),
-																			},
-																			Attributes: map[string]schema.Attribute{
-																				"host": schema.StringAttribute{
-																					Computed:    true,
-																					Optional:    true,
-																					Default:     stringdefault.StaticString(`127.0.0.1`),
-																					Description: `A string representing a host name, such as example.com. Default: "127.0.0.1"`,
+																		Default:  stringdefault.StaticString(`127.0.0.1`),
+																		MarkdownDescription: `A string representing a host name, such as example.com.` + "\n" +
+																			`This field is [referenceable](https://developer.konghq.com/gateway/entities/vault/#how-do-i-reference-secrets-stored-in-a-vault).` + "\n" +
+																			`Default: "127.0.0.1"`,
+																	},
+																	"keepalive": schema.SingleNestedAttribute{
+																		Optional: true,
+																		Attributes: map[string]schema.Attribute{
+																			"backlog": schema.Int64Attribute{
+																				Optional:    true,
+																				Description: `Limits the total number of opened connections for a pool. If the connection pool is full, connection queues above the limit go into the backlog queue. If the backlog queue is full, subsequent connect operations fail and return ` + "`" + `nil` + "`" + `. Queued operations (subject to set timeouts) resume once the number of connections in the pool is less than ` + "`" + `pool_size` + "`" + `. If latency is high or throughput is low, try increasing this value. Empirically, this value is larger than ` + "`" + `pool_size` + "`" + `.`,
+																				Validators: []validator.Int64{
+																					int64validator.Between(0, 2147483646),
 																				},
-																				"port": schema.Int64Attribute{
-																					Computed:    true,
-																					Optional:    true,
-																					Default:     int64default.StaticInt64(6379),
-																					Description: `An integer representing a port number between 0 and 65535, inclusive. Default: 6379`,
-																					Validators: []validator.Int64{
-																						int64validator.Between(0, 65535),
-																					},
+																			},
+																			"pool_size": schema.Int64Attribute{
+																				Computed:    true,
+																				Optional:    true,
+																				Default:     int64default.StaticInt64(256),
+																				Description: `The size limit for every cosocket connection pool associated with every remote server, per worker process. If neither ` + "`" + `pool_size` + "`" + ` nor ` + "`" + `backlog` + "`" + ` is specified, no pool is created. If ` + "`" + `pool_size` + "`" + ` isn't specified but ` + "`" + `backlog` + "`" + ` is specified, then the pool uses the default value. Try to increase (e.g. 512) this value if latency is high or throughput is low. Default: 256`,
+																				Validators: []validator.Int64{
+																					int64validator.Between(1, 2147483646),
 																				},
 																			},
 																		},
-																		Description: `Sentinel node addresses to use for Redis connections when the ` + "`" + `redis` + "`" + ` strategy is defined. Defining this field implies using a Redis Sentinel. The minimum length of the array is 1 element.`,
-																		Validators: []validator.List{
-																			listvalidator.SizeAtLeast(1),
-																		},
+																		Description: `Keepalive configuration for the Redis connection.`,
 																	},
 																	"password": schema.StringAttribute{
 																		Optional:  true,
@@ -2935,52 +2370,124 @@ func (r *AIGatewayModelResource) Schema(ctx context.Context, req resource.Schema
 																		PlanModifiers: []planmodifier.String{
 																			speakeasy_stringplanmodifier.UseConfigValue(),
 																		},
-																		MarkdownDescription: `Sentinel password to authenticate with a Redis Sentinel instance. If undefined, no AUTH commands are sent to Redis Sentinels.` + "\n" +
+																		MarkdownDescription: `Password to use for Redis connections. If undefined, no AUTH commands are sent to Redis.` + "\n" +
 																			`This field is [referenceable](https://developer.konghq.com/gateway/entities/vault/#how-do-i-reference-secrets-stored-in-a-vault).`,
 																	},
-																	"role": schema.StringAttribute{
+																	"port": schema.StringAttribute{
+																		Computed: true,
+																		Optional: true,
+																		Default:  stringdefault.StaticString(`6379`),
+																		MarkdownDescription: `An integer representing a port number between 0 and 65535, inclusive.` + "\n" +
+																			`This field is [referenceable](https://developer.konghq.com/gateway/entities/vault/#how-do-i-reference-secrets-stored-in-a-vault).` + "\n" +
+																			`Default: "6379"`,
+																	},
+																	"read_timeout": schema.Int64Attribute{
 																		Computed:    true,
 																		Optional:    true,
-																		Description: `Sentinel role to use for Redis connections when the ` + "`" + `redis` + "`" + ` strategy is defined. Defining this value implies using Redis Sentinel. possible known values include one of ["any", "master", "slave"]`,
+																		Default:     int64default.StaticInt64(2000),
+																		Description: `An integer representing a timeout in milliseconds. Must be between 0 and 2^31-2. Default: 2000`,
+																		Validators: []validator.Int64{
+																			int64validator.Between(0, 2147483646),
+																		},
+																	},
+																	"send_timeout": schema.Int64Attribute{
+																		Computed:    true,
+																		Optional:    true,
+																		Default:     int64default.StaticInt64(2000),
+																		Description: `An integer representing a timeout in milliseconds. Must be between 0 and 2^31-2. Default: 2000`,
+																		Validators: []validator.Int64{
+																			int64validator.Between(0, 2147483646),
+																		},
+																	},
+																	"sentinel": schema.SingleNestedAttribute{
+																		Optional: true,
+																		Attributes: map[string]schema.Attribute{
+																			"master": schema.StringAttribute{
+																				Optional:    true,
+																				Description: `Sentinel master to use for Redis connections. Defining this value implies using Redis Sentinel.`,
+																			},
+																			"nodes": schema.ListNestedAttribute{
+																				Optional: true,
+																				NestedObject: schema.NestedAttributeObject{
+																					Validators: []validator.Object{
+																						speakeasy_objectvalidators.NotNull(),
+																					},
+																					Attributes: map[string]schema.Attribute{
+																						"host": schema.StringAttribute{
+																							Computed:    true,
+																							Optional:    true,
+																							Default:     stringdefault.StaticString(`127.0.0.1`),
+																							Description: `A string representing a host name, such as example.com. Default: "127.0.0.1"`,
+																						},
+																						"port": schema.Int64Attribute{
+																							Computed:    true,
+																							Optional:    true,
+																							Default:     int64default.StaticInt64(6379),
+																							Description: `An integer representing a port number between 0 and 65535, inclusive. Default: 6379`,
+																							Validators: []validator.Int64{
+																								int64validator.Between(0, 65535),
+																							},
+																						},
+																					},
+																				},
+																				Description: `Sentinel node addresses to use for Redis connections when the ` + "`" + `redis` + "`" + ` strategy is defined. Defining this field implies using a Redis Sentinel. The minimum length of the array is 1 element.`,
+																				Validators: []validator.List{
+																					listvalidator.SizeAtLeast(1),
+																				},
+																			},
+																			"password": schema.StringAttribute{
+																				Optional:  true,
+																				Sensitive: true,
+																				PlanModifiers: []planmodifier.String{
+																					speakeasy_stringplanmodifier.UseConfigValue(),
+																				},
+																				MarkdownDescription: `Sentinel password to authenticate with a Redis Sentinel instance. If undefined, no AUTH commands are sent to Redis Sentinels.` + "\n" +
+																					`This field is [referenceable](https://developer.konghq.com/gateway/entities/vault/#how-do-i-reference-secrets-stored-in-a-vault).`,
+																			},
+																			"role": schema.StringAttribute{
+																				Computed:    true,
+																				Optional:    true,
+																				Description: `Sentinel role to use for Redis connections when the ` + "`" + `redis` + "`" + ` strategy is defined. Defining this value implies using Redis Sentinel. possible known values include one of ["any", "master", "slave"]`,
+																			},
+																			"username": schema.StringAttribute{
+																				Optional: true,
+																				MarkdownDescription: `Sentinel username to authenticate with a Redis Sentinel instance. If undefined, ACL authentication won't be performed. This requires Redis v6.2.0+.` + "\n" +
+																					`This field is [referenceable](https://developer.konghq.com/gateway/entities/vault/#how-do-i-reference-secrets-stored-in-a-vault).`,
+																			},
+																		},
+																		Description: `Configuration for Redis Sentinel.`,
+																	},
+																	"server_name": schema.StringAttribute{
+																		Optional: true,
+																		MarkdownDescription: `A string representing an SNI (server name indication) value for TLS.` + "\n" +
+																			`This field is [referenceable](https://developer.konghq.com/gateway/entities/vault/#how-do-i-reference-secrets-stored-in-a-vault).`,
+																	},
+																	"ssl": schema.BoolAttribute{
+																		Computed:    true,
+																		Optional:    true,
+																		Default:     booldefault.StaticBool(true),
+																		Description: `If set to true, uses SSL to connect to Redis. Default: true`,
+																	},
+																	"ssl_verify": schema.BoolAttribute{
+																		Computed:    true,
+																		Optional:    true,
+																		Default:     booldefault.StaticBool(true),
+																		Description: `If set to true, verifies the validity of the server SSL certificate. If setting this parameter, also configure ` + "`" + `lua_ssl_trusted_certificate` + "`" + ` in ` + "`" + `kong.conf` + "`" + ` to specify the CA (or server) certificate used by your Redis server. You may also need to configure ` + "`" + `lua_ssl_verify_depth` + "`" + ` accordingly. Default: true`,
 																	},
 																	"username": schema.StringAttribute{
 																		Optional: true,
-																		MarkdownDescription: `Sentinel username to authenticate with a Redis Sentinel instance. If undefined, ACL authentication won't be performed. This requires Redis v6.2.0+.` + "\n" +
+																		MarkdownDescription: `Username to use for Redis connections. If undefined, ACL authentication won't be performed. This requires Redis v6.0.0+. To be compatible with Redis v5.x.y, you can set it to ` + "`" + `default` + "`" + `.` + "\n" +
 																			`This field is [referenceable](https://developer.konghq.com/gateway/entities/vault/#how-do-i-reference-secrets-stored-in-a-vault).`,
 																	},
 																},
-																Description: `Configuration for Redis Sentinel.`,
-															},
-															"server_name": schema.StringAttribute{
-																Optional: true,
-																MarkdownDescription: `A string representing an SNI (server name indication) value for TLS.` + "\n" +
-																	`This field is [referenceable](https://developer.konghq.com/gateway/entities/vault/#how-do-i-reference-secrets-stored-in-a-vault).`,
-															},
-															"ssl": schema.BoolAttribute{
-																Computed:    true,
-																Optional:    true,
-																Description: `If set to true, uses SSL to connect to Redis.`,
-															},
-															"ssl_verify": schema.BoolAttribute{
-																Computed:    true,
-																Optional:    true,
-																Description: `If set to true, verifies the validity of the server SSL certificate. If setting this parameter, also configure ` + "`" + `lua_ssl_trusted_certificate` + "`" + ` in ` + "`" + `kong.conf` + "`" + ` to specify the CA (or server) certificate used by your Redis server. You may also need to configure ` + "`" + `lua_ssl_verify_depth` + "`" + ` accordingly.`,
-															},
-															"type": schema.StringAttribute{
-																Computed: true,
-																Optional: true,
-																PlanModifiers: []planmodifier.String{
-																	stringplanmodifier.RequiresReplaceIfConfigured(),
+																MarkdownDescription: `Stores session affinity state in Redis, so that all data plane nodes share it.` + "\n" +
+																	`Set the inline connection details or reference a Datastore with purpose ` + "`" + `session-affinity` + "`" + `.` + "\n" +
+																	`The Datastore overrides the inline details and must have type ` + "`" + `redis-ee` + "`" + `.`,
+																Validators: []validator.Object{
+																	objectvalidator.ConflictsWith(path.Expressions{
+																		path.MatchRelative().AtParent().AtName("local"),
+																	}...),
 																},
-																Description: `possible known values include one of ["local", "redis"]; Not Null; Requires replacement if changed.`,
-																Validators: []validator.String{
-																	speakeasy_stringvalidators.NotNull(),
-																},
-															},
-															"username": schema.StringAttribute{
-																Optional: true,
-																MarkdownDescription: `Username to use for Redis connections. If undefined, ACL authentication won't be performed. This requires Redis v6.0.0+. To be compatible with Redis v5.x.y, you can set it to ` + "`" + `default` + "`" + `.` + "\n" +
-																	`This field is [referenceable](https://developer.konghq.com/gateway/entities/vault/#how-do-i-reference-secrets-stored-in-a-vault).`,
 															},
 														},
 														Description: `Where session affinity state is stored.`,
@@ -3023,7 +2530,6 @@ func (r *AIGatewayModelResource) Schema(ctx context.Context, req resource.Schema
 										Validators: []validator.Object{
 											objectvalidator.ConflictsWith(path.Expressions{
 												path.MatchRelative().AtParent().AtName("consistent_hashing"),
-												path.MatchRelative().AtParent().AtName("intelligent"),
 												path.MatchRelative().AtParent().AtName("least_connections"),
 												path.MatchRelative().AtParent().AtName("lowest_latency"),
 												path.MatchRelative().AtParent().AtName("lowest_usage"),
@@ -3399,264 +2905,216 @@ func (r *AIGatewayModelResource) Schema(ctx context.Context, req resource.Schema
 														Computed: true,
 														Optional: true,
 														Attributes: map[string]schema.Attribute{
-															"cloud_authentication": schema.SingleNestedAttribute{
-																Computed: true,
+															"local": schema.SingleNestedAttribute{
+																Optional: true,
+																MarkdownDescription: `Stores session affinity state in the memory of each data plane node. A request that` + "\n" +
+																	`reaches a different node does not find the earlier target, so the balancer algorithm` + "\n" +
+																	`picks the target.`,
+																Validators: []validator.Object{
+																	objectvalidator.ConflictsWith(path.Expressions{
+																		path.MatchRelative().AtParent().AtName("redis"),
+																	}...),
+																},
+															},
+															"redis": schema.SingleNestedAttribute{
 																Optional: true,
 																Attributes: map[string]schema.Attribute{
-																	"aws": schema.SingleNestedAttribute{
+																	"cloud_authentication": schema.SingleNestedAttribute{
+																		Computed: true,
 																		Optional: true,
 																		Attributes: map[string]schema.Attribute{
-																			"access_key_id": schema.StringAttribute{
+																			"aws": schema.SingleNestedAttribute{
 																				Optional: true,
-																				MarkdownDescription: `AWS Access Key ID to be used for authentication.` + "\n" +
-																					`This field is [referenceable](https://developer.konghq.com/gateway/entities/vault/#how-do-i-reference-secrets-stored-in-a-vault).`,
+																				Attributes: map[string]schema.Attribute{
+																					"access_key_id": schema.StringAttribute{
+																						Optional: true,
+																						MarkdownDescription: `AWS Access Key ID to be used for authentication.` + "\n" +
+																							`This field is [referenceable](https://developer.konghq.com/gateway/entities/vault/#how-do-i-reference-secrets-stored-in-a-vault).`,
+																					},
+																					"assume_role_arn": schema.StringAttribute{
+																						Optional: true,
+																						MarkdownDescription: `The ARN of the IAM role to assume for generating ElastiCache IAM authentication tokens.` + "\n" +
+																							`This field is [referenceable](https://developer.konghq.com/gateway/entities/vault/#how-do-i-reference-secrets-stored-in-a-vault).`,
+																					},
+																					"cache_name": schema.StringAttribute{
+																						Optional: true,
+																						MarkdownDescription: `The name of the AWS Elasticache cluster.` + "\n" +
+																							`This field is [referenceable](https://developer.konghq.com/gateway/entities/vault/#how-do-i-reference-secrets-stored-in-a-vault).`,
+																					},
+																					"is_serverless": schema.BoolAttribute{
+																						Computed:    true,
+																						Optional:    true,
+																						Default:     booldefault.StaticBool(true),
+																						Description: `This flag specifies whether the cluster is serverless. Default: true`,
+																					},
+																					"region": schema.StringAttribute{
+																						Optional: true,
+																						MarkdownDescription: `The region of the AWS ElastiCache cluster.` + "\n" +
+																							`This field is [referenceable](https://developer.konghq.com/gateway/entities/vault/#how-do-i-reference-secrets-stored-in-a-vault).`,
+																					},
+																					"role_session_name": schema.StringAttribute{
+																						Optional: true,
+																						MarkdownDescription: `The session name for the temporary credentials when assuming the IAM role.` + "\n" +
+																							`This field is [referenceable](https://developer.konghq.com/gateway/entities/vault/#how-do-i-reference-secrets-stored-in-a-vault).`,
+																					},
+																					"secret_access_key": schema.StringAttribute{
+																						Optional: true,
+																						MarkdownDescription: `AWS Secret Access Key.` + "\n" +
+																							`This field is [referenceable](https://developer.konghq.com/gateway/entities/vault/#how-do-i-reference-secrets-stored-in-a-vault).`,
+																					},
+																				},
+																				Description: `AWS specific configs for connecting to a Cloud Provider's redis instance.`,
+																				Validators: []validator.Object{
+																					objectvalidator.ConflictsWith(path.Expressions{
+																						path.MatchRelative().AtParent().AtName("azure"),
+																						path.MatchRelative().AtParent().AtName("gcp"),
+																					}...),
+																				},
 																			},
-																			"assume_role_arn": schema.StringAttribute{
+																			"azure": schema.SingleNestedAttribute{
 																				Optional: true,
-																				MarkdownDescription: `The ARN of the IAM role to assume for generating ElastiCache IAM authentication tokens.` + "\n" +
-																					`This field is [referenceable](https://developer.konghq.com/gateway/entities/vault/#how-do-i-reference-secrets-stored-in-a-vault).`,
+																				Attributes: map[string]schema.Attribute{
+																					"client_id": schema.StringAttribute{
+																						Optional: true,
+																						MarkdownDescription: `Azure Client ID.` + "\n" +
+																							`This field is [referenceable](https://developer.konghq.com/gateway/entities/vault/#how-do-i-reference-secrets-stored-in-a-vault).`,
+																					},
+																					"client_secret": schema.StringAttribute{
+																						Optional: true,
+																						MarkdownDescription: `Azure Client Secret.` + "\n" +
+																							`This field is [referenceable](https://developer.konghq.com/gateway/entities/vault/#how-do-i-reference-secrets-stored-in-a-vault).`,
+																					},
+																					"tenant_id": schema.StringAttribute{
+																						Optional: true,
+																						MarkdownDescription: `Azure Tenant ID.` + "\n" +
+																							`This field is [referenceable](https://developer.konghq.com/gateway/entities/vault/#how-do-i-reference-secrets-stored-in-a-vault).`,
+																					},
+																				},
+																				Description: `Azure specific configs for connecting to a Cloud Provider's redis instance.`,
+																				Validators: []validator.Object{
+																					objectvalidator.ConflictsWith(path.Expressions{
+																						path.MatchRelative().AtParent().AtName("aws"),
+																						path.MatchRelative().AtParent().AtName("gcp"),
+																					}...),
+																				},
 																			},
-																			"cache_name": schema.StringAttribute{
+																			"gcp": schema.SingleNestedAttribute{
 																				Optional: true,
-																				MarkdownDescription: `The name of the AWS Elasticache cluster.` + "\n" +
-																					`This field is [referenceable](https://developer.konghq.com/gateway/entities/vault/#how-do-i-reference-secrets-stored-in-a-vault).`,
+																				Attributes: map[string]schema.Attribute{
+																					"service_account_json": schema.StringAttribute{
+																						Optional: true,
+																						MarkdownDescription: `GCP Service Account JSON.` + "\n" +
+																							`This field is [referenceable](https://developer.konghq.com/gateway/entities/vault/#how-do-i-reference-secrets-stored-in-a-vault).`,
+																					},
+																				},
+																				Description: `GCP specific configs for connecting to a Cloud Provider's redis instance.`,
+																				Validators: []validator.Object{
+																					objectvalidator.ConflictsWith(path.Expressions{
+																						path.MatchRelative().AtParent().AtName("aws"),
+																						path.MatchRelative().AtParent().AtName("azure"),
+																					}...),
+																				},
 																			},
-																			"is_serverless": schema.BoolAttribute{
+																		},
+																		Description: `Auth related config for connecting to a Cloud Provider's Redis instance.`,
+																	},
+																	"cluster": schema.SingleNestedAttribute{
+																		Optional: true,
+																		Attributes: map[string]schema.Attribute{
+																			"max_redirections": schema.Int64Attribute{
 																				Computed:    true,
 																				Optional:    true,
-																				Default:     booldefault.StaticBool(true),
-																				Description: `This flag specifies whether the cluster is serverless. Default: true`,
+																				Default:     int64default.StaticInt64(5),
+																				Description: `Maximum retry attempts for redirection. Default: 5`,
+																				Validators: []validator.Int64{
+																					int64validator.Between(0, 2147483646),
+																				},
 																			},
-																			"region": schema.StringAttribute{
+																			"nodes": schema.ListNestedAttribute{
 																				Optional: true,
-																				MarkdownDescription: `The region of the AWS ElastiCache cluster.` + "\n" +
-																					`This field is [referenceable](https://developer.konghq.com/gateway/entities/vault/#how-do-i-reference-secrets-stored-in-a-vault).`,
-																			},
-																			"role_session_name": schema.StringAttribute{
-																				Optional: true,
-																				MarkdownDescription: `The session name for the temporary credentials when assuming the IAM role.` + "\n" +
-																					`This field is [referenceable](https://developer.konghq.com/gateway/entities/vault/#how-do-i-reference-secrets-stored-in-a-vault).`,
-																			},
-																			"secret_access_key": schema.StringAttribute{
-																				Optional: true,
-																				MarkdownDescription: `AWS Secret Access Key.` + "\n" +
-																					`This field is [referenceable](https://developer.konghq.com/gateway/entities/vault/#how-do-i-reference-secrets-stored-in-a-vault).`,
+																				NestedObject: schema.NestedAttributeObject{
+																					Validators: []validator.Object{
+																						speakeasy_objectvalidators.NotNull(),
+																					},
+																					Attributes: map[string]schema.Attribute{
+																						"ip": schema.StringAttribute{
+																							Computed:    true,
+																							Optional:    true,
+																							Default:     stringdefault.StaticString(`127.0.0.1`),
+																							Description: `A string representing a host name, such as example.com. Default: "127.0.0.1"`,
+																						},
+																						"port": schema.Int64Attribute{
+																							Computed:    true,
+																							Optional:    true,
+																							Default:     int64default.StaticInt64(6379),
+																							Description: `An integer representing a port number between 0 and 65535, inclusive. Default: 6379`,
+																							Validators: []validator.Int64{
+																								int64validator.Between(0, 65535),
+																							},
+																						},
+																					},
+																				},
+																				Description: `Cluster addresses to use for Redis connections when the ` + "`" + `redis` + "`" + ` strategy is defined. Defining this field implies using a Redis Cluster. The minimum length of the array is 1 element.`,
+																				Validators: []validator.List{
+																					listvalidator.SizeAtLeast(1),
+																				},
 																			},
 																		},
-																		Description: `AWS specific configs for connecting to a Cloud Provider's redis instance.`,
-																		Validators: []validator.Object{
-																			objectvalidator.ConflictsWith(path.Expressions{
-																				path.MatchRelative().AtParent().AtName("azure"),
-																				path.MatchRelative().AtParent().AtName("gcp"),
-																			}...),
-																		},
+																		Description: `Cluster configuration for the Redis connection.`,
 																	},
-																	"azure": schema.SingleNestedAttribute{
-																		Optional: true,
-																		Attributes: map[string]schema.Attribute{
-																			"client_id": schema.StringAttribute{
-																				Optional: true,
-																				MarkdownDescription: `Azure Client ID.` + "\n" +
-																					`This field is [referenceable](https://developer.konghq.com/gateway/entities/vault/#how-do-i-reference-secrets-stored-in-a-vault).`,
-																			},
-																			"client_secret": schema.StringAttribute{
-																				Optional: true,
-																				MarkdownDescription: `Azure Client Secret.` + "\n" +
-																					`This field is [referenceable](https://developer.konghq.com/gateway/entities/vault/#how-do-i-reference-secrets-stored-in-a-vault).`,
-																			},
-																			"tenant_id": schema.StringAttribute{
-																				Optional: true,
-																				MarkdownDescription: `Azure Tenant ID.` + "\n" +
-																					`This field is [referenceable](https://developer.konghq.com/gateway/entities/vault/#how-do-i-reference-secrets-stored-in-a-vault).`,
-																			},
-																		},
-																		Description: `Azure specific configs for connecting to a Cloud Provider's redis instance.`,
-																		Validators: []validator.Object{
-																			objectvalidator.ConflictsWith(path.Expressions{
-																				path.MatchRelative().AtParent().AtName("aws"),
-																				path.MatchRelative().AtParent().AtName("gcp"),
-																			}...),
-																		},
-																	},
-																	"gcp": schema.SingleNestedAttribute{
-																		Optional: true,
-																		Attributes: map[string]schema.Attribute{
-																			"service_account_json": schema.StringAttribute{
-																				Optional: true,
-																				MarkdownDescription: `GCP Service Account JSON.` + "\n" +
-																					`This field is [referenceable](https://developer.konghq.com/gateway/entities/vault/#how-do-i-reference-secrets-stored-in-a-vault).`,
-																			},
-																		},
-																		Description: `GCP specific configs for connecting to a Cloud Provider's redis instance.`,
-																		Validators: []validator.Object{
-																			objectvalidator.ConflictsWith(path.Expressions{
-																				path.MatchRelative().AtParent().AtName("aws"),
-																				path.MatchRelative().AtParent().AtName("azure"),
-																			}...),
-																		},
-																	},
-																},
-																Description: `Auth related config for connecting to a Cloud Provider's Redis instance.`,
-															},
-															"cluster": schema.SingleNestedAttribute{
-																Optional: true,
-																Attributes: map[string]schema.Attribute{
-																	"max_redirections": schema.Int64Attribute{
+																	"connect_timeout": schema.Int64Attribute{
 																		Computed:    true,
 																		Optional:    true,
-																		Default:     int64default.StaticInt64(5),
-																		Description: `Maximum retry attempts for redirection. Default: 5`,
+																		Default:     int64default.StaticInt64(2000),
+																		Description: `An integer representing a timeout in milliseconds. Must be between 0 and 2^31-2. Default: 2000`,
 																		Validators: []validator.Int64{
 																			int64validator.Between(0, 2147483646),
 																		},
 																	},
-																	"nodes": schema.ListNestedAttribute{
-																		Optional: true,
-																		NestedObject: schema.NestedAttributeObject{
-																			Validators: []validator.Object{
-																				speakeasy_objectvalidators.NotNull(),
-																			},
-																			Attributes: map[string]schema.Attribute{
-																				"ip": schema.StringAttribute{
-																					Computed:    true,
-																					Optional:    true,
-																					Default:     stringdefault.StaticString(`127.0.0.1`),
-																					Description: `A string representing a host name, such as example.com. Default: "127.0.0.1"`,
-																				},
-																				"port": schema.Int64Attribute{
-																					Computed:    true,
-																					Optional:    true,
-																					Default:     int64default.StaticInt64(6379),
-																					Description: `An integer representing a port number between 0 and 65535, inclusive. Default: 6379`,
-																					Validators: []validator.Int64{
-																						int64validator.Between(0, 65535),
-																					},
-																				},
-																			},
-																		},
-																		Description: `Cluster addresses to use for Redis connections when the ` + "`" + `redis` + "`" + ` strategy is defined. Defining this field implies using a Redis Cluster. The minimum length of the array is 1 element.`,
-																		Validators: []validator.List{
-																			listvalidator.SizeAtLeast(1),
-																		},
-																	},
-																},
-																Description: `Cluster configuration for the Redis connection.`,
-															},
-															"connect_timeout": schema.Int64Attribute{
-																Computed:    true,
-																Optional:    true,
-																Description: `An integer representing a timeout in milliseconds. Must be between 0 and 2^31-2.`,
-																Validators: []validator.Int64{
-																	int64validator.Between(0, 2147483646),
-																},
-															},
-															"connection_is_proxied": schema.BoolAttribute{
-																Computed:    true,
-																Optional:    true,
-																Description: `If the connection to Redis is proxied (e.g. Envoy), set it ` + "`" + `true` + "`" + `. Set the ` + "`" + `host` + "`" + ` and ` + "`" + `port` + "`" + ` to point to the proxy address.`,
-															},
-															"database": schema.Int64Attribute{
-																Computed:    true,
-																Optional:    true,
-																Description: `Database to use for the Redis connection when using the ` + "`" + `redis` + "`" + ` strategy`,
-																Validators: []validator.Int64{
-																	int64validator.Between(0, 2147483646),
-																},
-															},
-															"host": schema.StringAttribute{
-																Computed: true,
-																Optional: true,
-																MarkdownDescription: `A string representing a host name, such as example.com.` + "\n" +
-																	`This field is [referenceable](https://developer.konghq.com/gateway/entities/vault/#how-do-i-reference-secrets-stored-in-a-vault).`,
-															},
-															"keepalive": schema.SingleNestedAttribute{
-																Optional: true,
-																Attributes: map[string]schema.Attribute{
-																	"backlog": schema.Int64Attribute{
+																	"connection_is_proxied": schema.BoolAttribute{
+																		Computed:    true,
 																		Optional:    true,
-																		Description: `Limits the total number of opened connections for a pool. If the connection pool is full, connection queues above the limit go into the backlog queue. If the backlog queue is full, subsequent connect operations fail and return ` + "`" + `nil` + "`" + `. Queued operations (subject to set timeouts) resume once the number of connections in the pool is less than ` + "`" + `pool_size` + "`" + `. If latency is high or throughput is low, try increasing this value. Empirically, this value is larger than ` + "`" + `pool_size` + "`" + `.`,
+																		Default:     booldefault.StaticBool(false),
+																		Description: `If the connection to Redis is proxied (e.g. Envoy), set it ` + "`" + `true` + "`" + `. Set the ` + "`" + `host` + "`" + ` and ` + "`" + `port` + "`" + ` to point to the proxy address. Default: false`,
+																	},
+																	"database": schema.Int64Attribute{
+																		Computed:    true,
+																		Optional:    true,
+																		Default:     int64default.StaticInt64(0),
+																		Description: `Database to use for the Redis connection when using the ` + "`" + `redis` + "`" + ` strategy. Default: 0`,
 																		Validators: []validator.Int64{
 																			int64validator.Between(0, 2147483646),
 																		},
 																	},
-																	"pool_size": schema.Int64Attribute{
-																		Computed:    true,
-																		Optional:    true,
-																		Default:     int64default.StaticInt64(256),
-																		Description: `The size limit for every cosocket connection pool associated with every remote server, per worker process. If neither ` + "`" + `pool_size` + "`" + ` nor ` + "`" + `backlog` + "`" + ` is specified, no pool is created. If ` + "`" + `pool_size` + "`" + ` isn't specified but ` + "`" + `backlog` + "`" + ` is specified, then the pool uses the default value. Try to increase (e.g. 512) this value if latency is high or throughput is low. Default: 256`,
-																		Validators: []validator.Int64{
-																			int64validator.Between(1, 2147483646),
-																		},
-																	},
-																},
-																Description: `Keepalive configuration for the Redis connection.`,
-															},
-															"password": schema.StringAttribute{
-																Optional:  true,
-																Sensitive: true,
-																PlanModifiers: []planmodifier.String{
-																	speakeasy_stringplanmodifier.UseConfigValue(),
-																},
-																MarkdownDescription: `Password to use for Redis connections. If undefined, no AUTH commands are sent to Redis.` + "\n" +
-																	`This field is [referenceable](https://developer.konghq.com/gateway/entities/vault/#how-do-i-reference-secrets-stored-in-a-vault).`,
-															},
-															"port": schema.StringAttribute{
-																Computed: true,
-																Optional: true,
-																MarkdownDescription: `An integer representing a port number between 0 and 65535, inclusive.` + "\n" +
-																	`This field is [referenceable](https://developer.konghq.com/gateway/entities/vault/#how-do-i-reference-secrets-stored-in-a-vault).`,
-															},
-															"read_timeout": schema.Int64Attribute{
-																Computed:    true,
-																Optional:    true,
-																Description: `An integer representing a timeout in milliseconds. Must be between 0 and 2^31-2.`,
-																Validators: []validator.Int64{
-																	int64validator.Between(0, 2147483646),
-																},
-															},
-															"send_timeout": schema.Int64Attribute{
-																Computed:    true,
-																Optional:    true,
-																Description: `An integer representing a timeout in milliseconds. Must be between 0 and 2^31-2.`,
-																Validators: []validator.Int64{
-																	int64validator.Between(0, 2147483646),
-																},
-															},
-															"sentinel": schema.SingleNestedAttribute{
-																Optional: true,
-																Attributes: map[string]schema.Attribute{
-																	"master": schema.StringAttribute{
-																		Optional:    true,
-																		Description: `Sentinel master to use for Redis connections. Defining this value implies using Redis Sentinel.`,
-																	},
-																	"nodes": schema.ListNestedAttribute{
+																	"host": schema.StringAttribute{
+																		Computed: true,
 																		Optional: true,
-																		NestedObject: schema.NestedAttributeObject{
-																			Validators: []validator.Object{
-																				speakeasy_objectvalidators.NotNull(),
-																			},
-																			Attributes: map[string]schema.Attribute{
-																				"host": schema.StringAttribute{
-																					Computed:    true,
-																					Optional:    true,
-																					Default:     stringdefault.StaticString(`127.0.0.1`),
-																					Description: `A string representing a host name, such as example.com. Default: "127.0.0.1"`,
+																		Default:  stringdefault.StaticString(`127.0.0.1`),
+																		MarkdownDescription: `A string representing a host name, such as example.com.` + "\n" +
+																			`This field is [referenceable](https://developer.konghq.com/gateway/entities/vault/#how-do-i-reference-secrets-stored-in-a-vault).` + "\n" +
+																			`Default: "127.0.0.1"`,
+																	},
+																	"keepalive": schema.SingleNestedAttribute{
+																		Optional: true,
+																		Attributes: map[string]schema.Attribute{
+																			"backlog": schema.Int64Attribute{
+																				Optional:    true,
+																				Description: `Limits the total number of opened connections for a pool. If the connection pool is full, connection queues above the limit go into the backlog queue. If the backlog queue is full, subsequent connect operations fail and return ` + "`" + `nil` + "`" + `. Queued operations (subject to set timeouts) resume once the number of connections in the pool is less than ` + "`" + `pool_size` + "`" + `. If latency is high or throughput is low, try increasing this value. Empirically, this value is larger than ` + "`" + `pool_size` + "`" + `.`,
+																				Validators: []validator.Int64{
+																					int64validator.Between(0, 2147483646),
 																				},
-																				"port": schema.Int64Attribute{
-																					Computed:    true,
-																					Optional:    true,
-																					Default:     int64default.StaticInt64(6379),
-																					Description: `An integer representing a port number between 0 and 65535, inclusive. Default: 6379`,
-																					Validators: []validator.Int64{
-																						int64validator.Between(0, 65535),
-																					},
+																			},
+																			"pool_size": schema.Int64Attribute{
+																				Computed:    true,
+																				Optional:    true,
+																				Default:     int64default.StaticInt64(256),
+																				Description: `The size limit for every cosocket connection pool associated with every remote server, per worker process. If neither ` + "`" + `pool_size` + "`" + ` nor ` + "`" + `backlog` + "`" + ` is specified, no pool is created. If ` + "`" + `pool_size` + "`" + ` isn't specified but ` + "`" + `backlog` + "`" + ` is specified, then the pool uses the default value. Try to increase (e.g. 512) this value if latency is high or throughput is low. Default: 256`,
+																				Validators: []validator.Int64{
+																					int64validator.Between(1, 2147483646),
 																				},
 																			},
 																		},
-																		Description: `Sentinel node addresses to use for Redis connections when the ` + "`" + `redis` + "`" + ` strategy is defined. Defining this field implies using a Redis Sentinel. The minimum length of the array is 1 element.`,
-																		Validators: []validator.List{
-																			listvalidator.SizeAtLeast(1),
-																		},
+																		Description: `Keepalive configuration for the Redis connection.`,
 																	},
 																	"password": schema.StringAttribute{
 																		Optional:  true,
@@ -3664,52 +3122,124 @@ func (r *AIGatewayModelResource) Schema(ctx context.Context, req resource.Schema
 																		PlanModifiers: []planmodifier.String{
 																			speakeasy_stringplanmodifier.UseConfigValue(),
 																		},
-																		MarkdownDescription: `Sentinel password to authenticate with a Redis Sentinel instance. If undefined, no AUTH commands are sent to Redis Sentinels.` + "\n" +
+																		MarkdownDescription: `Password to use for Redis connections. If undefined, no AUTH commands are sent to Redis.` + "\n" +
 																			`This field is [referenceable](https://developer.konghq.com/gateway/entities/vault/#how-do-i-reference-secrets-stored-in-a-vault).`,
 																	},
-																	"role": schema.StringAttribute{
+																	"port": schema.StringAttribute{
+																		Computed: true,
+																		Optional: true,
+																		Default:  stringdefault.StaticString(`6379`),
+																		MarkdownDescription: `An integer representing a port number between 0 and 65535, inclusive.` + "\n" +
+																			`This field is [referenceable](https://developer.konghq.com/gateway/entities/vault/#how-do-i-reference-secrets-stored-in-a-vault).` + "\n" +
+																			`Default: "6379"`,
+																	},
+																	"read_timeout": schema.Int64Attribute{
 																		Computed:    true,
 																		Optional:    true,
-																		Description: `Sentinel role to use for Redis connections when the ` + "`" + `redis` + "`" + ` strategy is defined. Defining this value implies using Redis Sentinel. possible known values include one of ["any", "master", "slave"]`,
+																		Default:     int64default.StaticInt64(2000),
+																		Description: `An integer representing a timeout in milliseconds. Must be between 0 and 2^31-2. Default: 2000`,
+																		Validators: []validator.Int64{
+																			int64validator.Between(0, 2147483646),
+																		},
+																	},
+																	"send_timeout": schema.Int64Attribute{
+																		Computed:    true,
+																		Optional:    true,
+																		Default:     int64default.StaticInt64(2000),
+																		Description: `An integer representing a timeout in milliseconds. Must be between 0 and 2^31-2. Default: 2000`,
+																		Validators: []validator.Int64{
+																			int64validator.Between(0, 2147483646),
+																		},
+																	},
+																	"sentinel": schema.SingleNestedAttribute{
+																		Optional: true,
+																		Attributes: map[string]schema.Attribute{
+																			"master": schema.StringAttribute{
+																				Optional:    true,
+																				Description: `Sentinel master to use for Redis connections. Defining this value implies using Redis Sentinel.`,
+																			},
+																			"nodes": schema.ListNestedAttribute{
+																				Optional: true,
+																				NestedObject: schema.NestedAttributeObject{
+																					Validators: []validator.Object{
+																						speakeasy_objectvalidators.NotNull(),
+																					},
+																					Attributes: map[string]schema.Attribute{
+																						"host": schema.StringAttribute{
+																							Computed:    true,
+																							Optional:    true,
+																							Default:     stringdefault.StaticString(`127.0.0.1`),
+																							Description: `A string representing a host name, such as example.com. Default: "127.0.0.1"`,
+																						},
+																						"port": schema.Int64Attribute{
+																							Computed:    true,
+																							Optional:    true,
+																							Default:     int64default.StaticInt64(6379),
+																							Description: `An integer representing a port number between 0 and 65535, inclusive. Default: 6379`,
+																							Validators: []validator.Int64{
+																								int64validator.Between(0, 65535),
+																							},
+																						},
+																					},
+																				},
+																				Description: `Sentinel node addresses to use for Redis connections when the ` + "`" + `redis` + "`" + ` strategy is defined. Defining this field implies using a Redis Sentinel. The minimum length of the array is 1 element.`,
+																				Validators: []validator.List{
+																					listvalidator.SizeAtLeast(1),
+																				},
+																			},
+																			"password": schema.StringAttribute{
+																				Optional:  true,
+																				Sensitive: true,
+																				PlanModifiers: []planmodifier.String{
+																					speakeasy_stringplanmodifier.UseConfigValue(),
+																				},
+																				MarkdownDescription: `Sentinel password to authenticate with a Redis Sentinel instance. If undefined, no AUTH commands are sent to Redis Sentinels.` + "\n" +
+																					`This field is [referenceable](https://developer.konghq.com/gateway/entities/vault/#how-do-i-reference-secrets-stored-in-a-vault).`,
+																			},
+																			"role": schema.StringAttribute{
+																				Computed:    true,
+																				Optional:    true,
+																				Description: `Sentinel role to use for Redis connections when the ` + "`" + `redis` + "`" + ` strategy is defined. Defining this value implies using Redis Sentinel. possible known values include one of ["any", "master", "slave"]`,
+																			},
+																			"username": schema.StringAttribute{
+																				Optional: true,
+																				MarkdownDescription: `Sentinel username to authenticate with a Redis Sentinel instance. If undefined, ACL authentication won't be performed. This requires Redis v6.2.0+.` + "\n" +
+																					`This field is [referenceable](https://developer.konghq.com/gateway/entities/vault/#how-do-i-reference-secrets-stored-in-a-vault).`,
+																			},
+																		},
+																		Description: `Configuration for Redis Sentinel.`,
+																	},
+																	"server_name": schema.StringAttribute{
+																		Optional: true,
+																		MarkdownDescription: `A string representing an SNI (server name indication) value for TLS.` + "\n" +
+																			`This field is [referenceable](https://developer.konghq.com/gateway/entities/vault/#how-do-i-reference-secrets-stored-in-a-vault).`,
+																	},
+																	"ssl": schema.BoolAttribute{
+																		Computed:    true,
+																		Optional:    true,
+																		Default:     booldefault.StaticBool(true),
+																		Description: `If set to true, uses SSL to connect to Redis. Default: true`,
+																	},
+																	"ssl_verify": schema.BoolAttribute{
+																		Computed:    true,
+																		Optional:    true,
+																		Default:     booldefault.StaticBool(true),
+																		Description: `If set to true, verifies the validity of the server SSL certificate. If setting this parameter, also configure ` + "`" + `lua_ssl_trusted_certificate` + "`" + ` in ` + "`" + `kong.conf` + "`" + ` to specify the CA (or server) certificate used by your Redis server. You may also need to configure ` + "`" + `lua_ssl_verify_depth` + "`" + ` accordingly. Default: true`,
 																	},
 																	"username": schema.StringAttribute{
 																		Optional: true,
-																		MarkdownDescription: `Sentinel username to authenticate with a Redis Sentinel instance. If undefined, ACL authentication won't be performed. This requires Redis v6.2.0+.` + "\n" +
+																		MarkdownDescription: `Username to use for Redis connections. If undefined, ACL authentication won't be performed. This requires Redis v6.0.0+. To be compatible with Redis v5.x.y, you can set it to ` + "`" + `default` + "`" + `.` + "\n" +
 																			`This field is [referenceable](https://developer.konghq.com/gateway/entities/vault/#how-do-i-reference-secrets-stored-in-a-vault).`,
 																	},
 																},
-																Description: `Configuration for Redis Sentinel.`,
-															},
-															"server_name": schema.StringAttribute{
-																Optional: true,
-																MarkdownDescription: `A string representing an SNI (server name indication) value for TLS.` + "\n" +
-																	`This field is [referenceable](https://developer.konghq.com/gateway/entities/vault/#how-do-i-reference-secrets-stored-in-a-vault).`,
-															},
-															"ssl": schema.BoolAttribute{
-																Computed:    true,
-																Optional:    true,
-																Description: `If set to true, uses SSL to connect to Redis.`,
-															},
-															"ssl_verify": schema.BoolAttribute{
-																Computed:    true,
-																Optional:    true,
-																Description: `If set to true, verifies the validity of the server SSL certificate. If setting this parameter, also configure ` + "`" + `lua_ssl_trusted_certificate` + "`" + ` in ` + "`" + `kong.conf` + "`" + ` to specify the CA (or server) certificate used by your Redis server. You may also need to configure ` + "`" + `lua_ssl_verify_depth` + "`" + ` accordingly.`,
-															},
-															"type": schema.StringAttribute{
-																Computed: true,
-																Optional: true,
-																PlanModifiers: []planmodifier.String{
-																	stringplanmodifier.RequiresReplaceIfConfigured(),
+																MarkdownDescription: `Stores session affinity state in Redis, so that all data plane nodes share it.` + "\n" +
+																	`Set the inline connection details or reference a Datastore with purpose ` + "`" + `session-affinity` + "`" + `.` + "\n" +
+																	`The Datastore overrides the inline details and must have type ` + "`" + `redis-ee` + "`" + `.`,
+																Validators: []validator.Object{
+																	objectvalidator.ConflictsWith(path.Expressions{
+																		path.MatchRelative().AtParent().AtName("local"),
+																	}...),
 																},
-																Description: `possible known values include one of ["local", "redis"]; Not Null; Requires replacement if changed.`,
-																Validators: []validator.String{
-																	speakeasy_stringvalidators.NotNull(),
-																},
-															},
-															"username": schema.StringAttribute{
-																Optional: true,
-																MarkdownDescription: `Username to use for Redis connections. If undefined, ACL authentication won't be performed. This requires Redis v6.0.0+. To be compatible with Redis v5.x.y, you can set it to ` + "`" + `default` + "`" + `.` + "\n" +
-																	`This field is [referenceable](https://developer.konghq.com/gateway/entities/vault/#how-do-i-reference-secrets-stored-in-a-vault).`,
 															},
 														},
 														Description: `Where session affinity state is stored.`,
@@ -4212,7 +3742,6 @@ func (r *AIGatewayModelResource) Schema(ctx context.Context, req resource.Schema
 										Validators: []validator.Object{
 											objectvalidator.ConflictsWith(path.Expressions{
 												path.MatchRelative().AtParent().AtName("consistent_hashing"),
-												path.MatchRelative().AtParent().AtName("intelligent"),
 												path.MatchRelative().AtParent().AtName("least_connections"),
 												path.MatchRelative().AtParent().AtName("lowest_latency"),
 												path.MatchRelative().AtParent().AtName("lowest_usage"),
@@ -12004,614 +11533,6 @@ func (r *AIGatewayModelResource) Schema(ctx context.Context, req resource.Schema
 										},
 										Validators: []validator.Object{
 											objectvalidator.ConflictsWith(path.Expressions{
-												path.MatchRelative().AtParent().AtName("intelligent"),
-												path.MatchRelative().AtParent().AtName("least_connections"),
-												path.MatchRelative().AtParent().AtName("lowest_latency"),
-												path.MatchRelative().AtParent().AtName("lowest_usage"),
-												path.MatchRelative().AtParent().AtName("priority"),
-												path.MatchRelative().AtParent().AtName("round_robin"),
-												path.MatchRelative().AtParent().AtName("semantic"),
-											}...),
-										},
-									},
-									"intelligent": schema.SingleNestedAttribute{
-										Optional: true,
-										Attributes: map[string]schema.Attribute{
-											"classifier": schema.SingleNestedAttribute{
-												Optional: true,
-												Attributes: map[string]schema.Attribute{
-													"custom": schema.SingleNestedAttribute{
-														Optional: true,
-														Attributes: map[string]schema.Attribute{
-															"auth": schema.SingleNestedAttribute{
-																Optional: true,
-																Attributes: map[string]schema.Attribute{
-																	"basic": schema.SingleNestedAttribute{
-																		Optional: true,
-																		Attributes: map[string]schema.Attribute{
-																			"headers": schema.ListNestedAttribute{
-																				Optional: true,
-																				NestedObject: schema.NestedAttributeObject{
-																					Validators: []validator.Object{
-																						speakeasy_objectvalidators.NotNull(),
-																					},
-																					Attributes: map[string]schema.Attribute{
-																						"name": schema.StringAttribute{
-																							Computed: true,
-																							Optional: true,
-																							MarkdownDescription: `The name of the header used for authentication.` + "\n" +
-																								`This field is [referenceable](https://developer.konghq.com/gateway/entities/vault/#how-do-i-reference-secrets-stored-in-a-vault).` + "\n" +
-																								`Not Null`,
-																							Validators: []validator.String{
-																								speakeasy_stringvalidators.NotNull(),
-																								stringvalidator.UTF8LengthAtLeast(1),
-																							},
-																						},
-																						"value": schema.StringAttribute{
-																							Optional: true,
-																							PlanModifiers: []planmodifier.String{
-																								speakeasy_stringplanmodifier.UseConfigValue(),
-																							},
-																							MarkdownDescription: `The value of the header, for example ` + "`" + `Bearer key...` + "`" + `.` + "\n" +
-																								`This field is [referenceable](https://developer.konghq.com/gateway/entities/vault/#how-do-i-reference-secrets-stored-in-a-vault).`,
-																						},
-																					},
-																				},
-																				Description: `The header sent with each request to the classifier service.`,
-																				Validators: []validator.List{
-																					listvalidator.SizeAtMost(1),
-																				},
-																			},
-																		},
-																		MarkdownDescription: `Sends one header, such as an API key, with each request to the classifier service.` + "\n" +
-																			`` + "\n" +
-																			`**Requires a minimum runtime version of ` + "`" + `2.4` + "`" + `**.`,
-																	},
-																},
-																MarkdownDescription: `The credentials sent to the classifier service with each request.` + "\n" +
-																	`` + "\n" +
-																	`**Requires a minimum runtime version of ` + "`" + `2.4` + "`" + `**.`,
-															},
-															"context_window": schema.Int64Attribute{
-																Computed: true,
-																Optional: true,
-																MarkdownDescription: `The number of tokens the classifier model can read, from the model provider's documentation.` + "\n" +
-																	`The request text sent to the classifier is cut to fit.` + "\n" +
-																	`Not Null`,
-																Validators: []validator.Int64{
-																	speakeasy_int64validators.NotNull(),
-																	int64validator.Between(4096, 1048576),
-																},
-															},
-															"format": schema.StringAttribute{
-																Computed: true,
-																Optional: true,
-																Default:  stringdefault.StaticString(`/v1/systemone`),
-																MarkdownDescription: `The endpoint path appended to ` + "`" + `url` + "`" + `: the path of the System One decisions API. Some hosts serve` + "\n" +
-																	`it at another path.` + "\n" +
-																	`Default: "/v1/systemone"`,
-																Validators: []validator.String{
-																	stringvalidator.UTF8LengthAtLeast(1),
-																},
-															},
-															"name": schema.StringAttribute{
-																Computed:    true,
-																Optional:    true,
-																Description: `The name of the classifier model, sent in each request. Not Null`,
-																Validators: []validator.String{
-																	speakeasy_stringvalidators.NotNull(),
-																	stringvalidator.UTF8LengthAtLeast(1),
-																},
-															},
-															"timeout": schema.Int64Attribute{
-																Computed:    true,
-																Optional:    true,
-																Default:     int64default.StaticInt64(5000),
-																Description: `The time in milliseconds to wait for the classifier's answer. Default: 5000`,
-																Validators: []validator.Int64{
-																	int64validator.Between(100, 60000),
-																},
-															},
-															"url": schema.StringAttribute{
-																Computed: true,
-																Optional: true,
-																MarkdownDescription: `The classifier service's base URL. The ` + "`" + `format` + "`" + ` path is appended to it. It has no query string,` + "\n" +
-																	`fragment or user info.` + "\n" +
-																	`Not Null`,
-																Validators: []validator.String{
-																	speakeasy_stringvalidators.NotNull(),
-																	stringvalidator.RegexMatches(regexp.MustCompile(`^https?://[^?#@]*$`), "must match pattern "+regexp.MustCompile(`^https?://[^?#@]*$`).String()),
-																},
-															},
-														},
-														MarkdownDescription: `A classifier service configured by hand, by its address, model name and credentials.` + "\n" +
-															`` + "\n" +
-															`**Requires a minimum runtime version of ` + "`" + `2.4` + "`" + `**.`,
-													},
-												},
-												MarkdownDescription: `The classifier model the intelligent balancer asks what kind of work a conversation is, before it` + "\n" +
-													`selects a target. If the classifier does not answer in time or its answer cannot be used, the` + "\n" +
-													`balancer selects a target for general work.` + "\n" +
-													`` + "\n" +
-													`**Requires a minimum runtime version of ` + "`" + `2.4` + "`" + `**.` + "\n" +
-													`Not Null`,
-												Validators: []validator.Object{
-													speakeasy_objectvalidators.NotNull(),
-												},
-											},
-											"connect_timeout": schema.Int64Attribute{
-												Computed:    true,
-												Optional:    true,
-												Default:     int64default.StaticInt64(60000),
-												Description: `Default: 60000`,
-												Validators: []validator.Int64{
-													int64validator.Between(1, 2147483646),
-												},
-											},
-											"cost_quality_tradeoff": schema.SingleNestedAttribute{
-												Computed: true,
-												Optional: true,
-												Attributes: map[string]schema.Attribute{
-													"balanced": schema.SingleNestedAttribute{
-														Optional:    true,
-														Description: `Weighs both cost and quality.`,
-														Validators: []validator.Object{
-															objectvalidator.ConflictsWith(path.Expressions{
-																path.MatchRelative().AtParent().AtName("cost"),
-																path.MatchRelative().AtParent().AtName("quality"),
-															}...),
-														},
-													},
-													"cost": schema.SingleNestedAttribute{
-														Optional:    true,
-														Description: `Favors the cheapest available target.`,
-														Validators: []validator.Object{
-															objectvalidator.ConflictsWith(path.Expressions{
-																path.MatchRelative().AtParent().AtName("balanced"),
-																path.MatchRelative().AtParent().AtName("quality"),
-															}...),
-														},
-													},
-													"quality": schema.SingleNestedAttribute{
-														Optional:    true,
-														Description: `Favors the highest-quality target.`,
-														Validators: []validator.Object{
-															objectvalidator.ConflictsWith(path.Expressions{
-																path.MatchRelative().AtParent().AtName("balanced"),
-																path.MatchRelative().AtParent().AtName("cost"),
-															}...),
-														},
-													},
-												},
-												Description: `How the balancer weighs cost versus quality when selecting a target.`,
-											},
-											"fail_timeout": schema.Int64Attribute{
-												Computed:    true,
-												Optional:    true,
-												Default:     int64default.StaticInt64(10000),
-												Description: `The period of time (in milliseconds) the target will be considered unavailable after the number of unsuccessful attempts reaches ` + "`" + `max_fails` + "`" + `. Default: 10000`,
-												Validators: []validator.Int64{
-													int64validator.Between(1, 2147483646),
-												},
-											},
-											"failover_criteria": schema.ListAttribute{
-												Computed: true,
-												Optional: true,
-												Default: listdefault.StaticValue(types.ListValueMust(types.StringType, []attr.Value{
-													types.StringValue("error"),
-													types.StringValue("timeout"),
-												})),
-												ElementType: types.StringType,
-												Description: `Specifies in which cases an upstream response should be failover to the next target. Each option in the array is equivalent to the function of https://nginx.org/en/docs/http/ngx_http_proxy_module.html#proxy_next_upstream. Default: ["error","timeout"]`,
-											},
-											"max_fails": schema.Int64Attribute{
-												Computed:    true,
-												Optional:    true,
-												Default:     int64default.StaticInt64(0),
-												Description: `Number of unsuccessful attempts to communicate with a target that should occur in the duration defined by ` + "`" + `fail_timeout` + "`" + ` before the target is considered unavailable. The zero value disables the circuit breaker. What is considered an unsuccessful attempt is defined by ` + "`" + `failover_criteria` + "`" + `. Note the cases of ` + "`" + `error` + "`" + `, ` + "`" + `timeout` + "`" + ` and ` + "`" + `invalid_header` + "`" + ` are always considered unsuccessful attempts, while the cases of ` + "`" + `http_403` + "`" + ` and ` + "`" + `http_404` + "`" + ` are never considered unsuccessful attempts. Default: 0`,
-												Validators: []validator.Int64{
-													int64validator.Between(0, 32767),
-												},
-											},
-											"read_timeout": schema.Int64Attribute{
-												Computed:    true,
-												Optional:    true,
-												Default:     int64default.StaticInt64(60000),
-												Description: `Default: 60000`,
-												Validators: []validator.Int64{
-													int64validator.Between(1, 2147483646),
-												},
-											},
-											"retries": schema.Int64Attribute{
-												Computed:    true,
-												Optional:    true,
-												Default:     int64default.StaticInt64(5),
-												Description: `The number of retries to execute upon failure to proxy. Default: 5`,
-												Validators: []validator.Int64{
-													int64validator.Between(0, 32767),
-												},
-											},
-											"session_affinity": schema.SingleNestedAttribute{
-												Optional: true,
-												Attributes: map[string]schema.Attribute{
-													"enabled": schema.BoolAttribute{
-														Computed:    true,
-														Optional:    true,
-														Default:     booldefault.StaticBool(true),
-														Description: `Whether session affinity is enabled. Default: true`,
-													},
-													"storage": schema.SingleNestedAttribute{
-														Computed: true,
-														Optional: true,
-														Attributes: map[string]schema.Attribute{
-															"cloud_authentication": schema.SingleNestedAttribute{
-																Computed: true,
-																Optional: true,
-																Attributes: map[string]schema.Attribute{
-																	"aws": schema.SingleNestedAttribute{
-																		Optional: true,
-																		Attributes: map[string]schema.Attribute{
-																			"access_key_id": schema.StringAttribute{
-																				Optional: true,
-																				MarkdownDescription: `AWS Access Key ID to be used for authentication.` + "\n" +
-																					`This field is [referenceable](https://developer.konghq.com/gateway/entities/vault/#how-do-i-reference-secrets-stored-in-a-vault).`,
-																			},
-																			"assume_role_arn": schema.StringAttribute{
-																				Optional: true,
-																				MarkdownDescription: `The ARN of the IAM role to assume for generating ElastiCache IAM authentication tokens.` + "\n" +
-																					`This field is [referenceable](https://developer.konghq.com/gateway/entities/vault/#how-do-i-reference-secrets-stored-in-a-vault).`,
-																			},
-																			"cache_name": schema.StringAttribute{
-																				Optional: true,
-																				MarkdownDescription: `The name of the AWS Elasticache cluster.` + "\n" +
-																					`This field is [referenceable](https://developer.konghq.com/gateway/entities/vault/#how-do-i-reference-secrets-stored-in-a-vault).`,
-																			},
-																			"is_serverless": schema.BoolAttribute{
-																				Computed:    true,
-																				Optional:    true,
-																				Default:     booldefault.StaticBool(true),
-																				Description: `This flag specifies whether the cluster is serverless. Default: true`,
-																			},
-																			"region": schema.StringAttribute{
-																				Optional: true,
-																				MarkdownDescription: `The region of the AWS ElastiCache cluster.` + "\n" +
-																					`This field is [referenceable](https://developer.konghq.com/gateway/entities/vault/#how-do-i-reference-secrets-stored-in-a-vault).`,
-																			},
-																			"role_session_name": schema.StringAttribute{
-																				Optional: true,
-																				MarkdownDescription: `The session name for the temporary credentials when assuming the IAM role.` + "\n" +
-																					`This field is [referenceable](https://developer.konghq.com/gateway/entities/vault/#how-do-i-reference-secrets-stored-in-a-vault).`,
-																			},
-																			"secret_access_key": schema.StringAttribute{
-																				Optional: true,
-																				MarkdownDescription: `AWS Secret Access Key.` + "\n" +
-																					`This field is [referenceable](https://developer.konghq.com/gateway/entities/vault/#how-do-i-reference-secrets-stored-in-a-vault).`,
-																			},
-																		},
-																		Description: `AWS specific configs for connecting to a Cloud Provider's redis instance.`,
-																		Validators: []validator.Object{
-																			objectvalidator.ConflictsWith(path.Expressions{
-																				path.MatchRelative().AtParent().AtName("azure"),
-																				path.MatchRelative().AtParent().AtName("gcp"),
-																			}...),
-																		},
-																	},
-																	"azure": schema.SingleNestedAttribute{
-																		Optional: true,
-																		Attributes: map[string]schema.Attribute{
-																			"client_id": schema.StringAttribute{
-																				Optional: true,
-																				MarkdownDescription: `Azure Client ID.` + "\n" +
-																					`This field is [referenceable](https://developer.konghq.com/gateway/entities/vault/#how-do-i-reference-secrets-stored-in-a-vault).`,
-																			},
-																			"client_secret": schema.StringAttribute{
-																				Optional: true,
-																				MarkdownDescription: `Azure Client Secret.` + "\n" +
-																					`This field is [referenceable](https://developer.konghq.com/gateway/entities/vault/#how-do-i-reference-secrets-stored-in-a-vault).`,
-																			},
-																			"tenant_id": schema.StringAttribute{
-																				Optional: true,
-																				MarkdownDescription: `Azure Tenant ID.` + "\n" +
-																					`This field is [referenceable](https://developer.konghq.com/gateway/entities/vault/#how-do-i-reference-secrets-stored-in-a-vault).`,
-																			},
-																		},
-																		Description: `Azure specific configs for connecting to a Cloud Provider's redis instance.`,
-																		Validators: []validator.Object{
-																			objectvalidator.ConflictsWith(path.Expressions{
-																				path.MatchRelative().AtParent().AtName("aws"),
-																				path.MatchRelative().AtParent().AtName("gcp"),
-																			}...),
-																		},
-																	},
-																	"gcp": schema.SingleNestedAttribute{
-																		Optional: true,
-																		Attributes: map[string]schema.Attribute{
-																			"service_account_json": schema.StringAttribute{
-																				Optional: true,
-																				MarkdownDescription: `GCP Service Account JSON.` + "\n" +
-																					`This field is [referenceable](https://developer.konghq.com/gateway/entities/vault/#how-do-i-reference-secrets-stored-in-a-vault).`,
-																			},
-																		},
-																		Description: `GCP specific configs for connecting to a Cloud Provider's redis instance.`,
-																		Validators: []validator.Object{
-																			objectvalidator.ConflictsWith(path.Expressions{
-																				path.MatchRelative().AtParent().AtName("aws"),
-																				path.MatchRelative().AtParent().AtName("azure"),
-																			}...),
-																		},
-																	},
-																},
-																Description: `Auth related config for connecting to a Cloud Provider's Redis instance.`,
-															},
-															"cluster": schema.SingleNestedAttribute{
-																Optional: true,
-																Attributes: map[string]schema.Attribute{
-																	"max_redirections": schema.Int64Attribute{
-																		Computed:    true,
-																		Optional:    true,
-																		Default:     int64default.StaticInt64(5),
-																		Description: `Maximum retry attempts for redirection. Default: 5`,
-																		Validators: []validator.Int64{
-																			int64validator.Between(0, 2147483646),
-																		},
-																	},
-																	"nodes": schema.ListNestedAttribute{
-																		Optional: true,
-																		NestedObject: schema.NestedAttributeObject{
-																			Validators: []validator.Object{
-																				speakeasy_objectvalidators.NotNull(),
-																			},
-																			Attributes: map[string]schema.Attribute{
-																				"ip": schema.StringAttribute{
-																					Computed:    true,
-																					Optional:    true,
-																					Default:     stringdefault.StaticString(`127.0.0.1`),
-																					Description: `A string representing a host name, such as example.com. Default: "127.0.0.1"`,
-																				},
-																				"port": schema.Int64Attribute{
-																					Computed:    true,
-																					Optional:    true,
-																					Default:     int64default.StaticInt64(6379),
-																					Description: `An integer representing a port number between 0 and 65535, inclusive. Default: 6379`,
-																					Validators: []validator.Int64{
-																						int64validator.Between(0, 65535),
-																					},
-																				},
-																			},
-																		},
-																		Description: `Cluster addresses to use for Redis connections when the ` + "`" + `redis` + "`" + ` strategy is defined. Defining this field implies using a Redis Cluster. The minimum length of the array is 1 element.`,
-																		Validators: []validator.List{
-																			listvalidator.SizeAtLeast(1),
-																		},
-																	},
-																},
-																Description: `Cluster configuration for the Redis connection.`,
-															},
-															"connect_timeout": schema.Int64Attribute{
-																Computed:    true,
-																Optional:    true,
-																Description: `An integer representing a timeout in milliseconds. Must be between 0 and 2^31-2.`,
-																Validators: []validator.Int64{
-																	int64validator.Between(0, 2147483646),
-																},
-															},
-															"connection_is_proxied": schema.BoolAttribute{
-																Computed:    true,
-																Optional:    true,
-																Description: `If the connection to Redis is proxied (e.g. Envoy), set it ` + "`" + `true` + "`" + `. Set the ` + "`" + `host` + "`" + ` and ` + "`" + `port` + "`" + ` to point to the proxy address.`,
-															},
-															"database": schema.Int64Attribute{
-																Computed:    true,
-																Optional:    true,
-																Description: `Database to use for the Redis connection when using the ` + "`" + `redis` + "`" + ` strategy`,
-																Validators: []validator.Int64{
-																	int64validator.Between(0, 2147483646),
-																},
-															},
-															"host": schema.StringAttribute{
-																Computed: true,
-																Optional: true,
-																MarkdownDescription: `A string representing a host name, such as example.com.` + "\n" +
-																	`This field is [referenceable](https://developer.konghq.com/gateway/entities/vault/#how-do-i-reference-secrets-stored-in-a-vault).`,
-															},
-															"keepalive": schema.SingleNestedAttribute{
-																Optional: true,
-																Attributes: map[string]schema.Attribute{
-																	"backlog": schema.Int64Attribute{
-																		Optional:    true,
-																		Description: `Limits the total number of opened connections for a pool. If the connection pool is full, connection queues above the limit go into the backlog queue. If the backlog queue is full, subsequent connect operations fail and return ` + "`" + `nil` + "`" + `. Queued operations (subject to set timeouts) resume once the number of connections in the pool is less than ` + "`" + `pool_size` + "`" + `. If latency is high or throughput is low, try increasing this value. Empirically, this value is larger than ` + "`" + `pool_size` + "`" + `.`,
-																		Validators: []validator.Int64{
-																			int64validator.Between(0, 2147483646),
-																		},
-																	},
-																	"pool_size": schema.Int64Attribute{
-																		Computed:    true,
-																		Optional:    true,
-																		Default:     int64default.StaticInt64(256),
-																		Description: `The size limit for every cosocket connection pool associated with every remote server, per worker process. If neither ` + "`" + `pool_size` + "`" + ` nor ` + "`" + `backlog` + "`" + ` is specified, no pool is created. If ` + "`" + `pool_size` + "`" + ` isn't specified but ` + "`" + `backlog` + "`" + ` is specified, then the pool uses the default value. Try to increase (e.g. 512) this value if latency is high or throughput is low. Default: 256`,
-																		Validators: []validator.Int64{
-																			int64validator.Between(1, 2147483646),
-																		},
-																	},
-																},
-																Description: `Keepalive configuration for the Redis connection.`,
-															},
-															"password": schema.StringAttribute{
-																Optional:  true,
-																Sensitive: true,
-																PlanModifiers: []planmodifier.String{
-																	speakeasy_stringplanmodifier.UseConfigValue(),
-																},
-																MarkdownDescription: `Password to use for Redis connections. If undefined, no AUTH commands are sent to Redis.` + "\n" +
-																	`This field is [referenceable](https://developer.konghq.com/gateway/entities/vault/#how-do-i-reference-secrets-stored-in-a-vault).`,
-															},
-															"port": schema.StringAttribute{
-																Computed: true,
-																Optional: true,
-																MarkdownDescription: `An integer representing a port number between 0 and 65535, inclusive.` + "\n" +
-																	`This field is [referenceable](https://developer.konghq.com/gateway/entities/vault/#how-do-i-reference-secrets-stored-in-a-vault).`,
-															},
-															"read_timeout": schema.Int64Attribute{
-																Computed:    true,
-																Optional:    true,
-																Description: `An integer representing a timeout in milliseconds. Must be between 0 and 2^31-2.`,
-																Validators: []validator.Int64{
-																	int64validator.Between(0, 2147483646),
-																},
-															},
-															"send_timeout": schema.Int64Attribute{
-																Computed:    true,
-																Optional:    true,
-																Description: `An integer representing a timeout in milliseconds. Must be between 0 and 2^31-2.`,
-																Validators: []validator.Int64{
-																	int64validator.Between(0, 2147483646),
-																},
-															},
-															"sentinel": schema.SingleNestedAttribute{
-																Optional: true,
-																Attributes: map[string]schema.Attribute{
-																	"master": schema.StringAttribute{
-																		Optional:    true,
-																		Description: `Sentinel master to use for Redis connections. Defining this value implies using Redis Sentinel.`,
-																	},
-																	"nodes": schema.ListNestedAttribute{
-																		Optional: true,
-																		NestedObject: schema.NestedAttributeObject{
-																			Validators: []validator.Object{
-																				speakeasy_objectvalidators.NotNull(),
-																			},
-																			Attributes: map[string]schema.Attribute{
-																				"host": schema.StringAttribute{
-																					Computed:    true,
-																					Optional:    true,
-																					Default:     stringdefault.StaticString(`127.0.0.1`),
-																					Description: `A string representing a host name, such as example.com. Default: "127.0.0.1"`,
-																				},
-																				"port": schema.Int64Attribute{
-																					Computed:    true,
-																					Optional:    true,
-																					Default:     int64default.StaticInt64(6379),
-																					Description: `An integer representing a port number between 0 and 65535, inclusive. Default: 6379`,
-																					Validators: []validator.Int64{
-																						int64validator.Between(0, 65535),
-																					},
-																				},
-																			},
-																		},
-																		Description: `Sentinel node addresses to use for Redis connections when the ` + "`" + `redis` + "`" + ` strategy is defined. Defining this field implies using a Redis Sentinel. The minimum length of the array is 1 element.`,
-																		Validators: []validator.List{
-																			listvalidator.SizeAtLeast(1),
-																		},
-																	},
-																	"password": schema.StringAttribute{
-																		Optional:  true,
-																		Sensitive: true,
-																		PlanModifiers: []planmodifier.String{
-																			speakeasy_stringplanmodifier.UseConfigValue(),
-																		},
-																		MarkdownDescription: `Sentinel password to authenticate with a Redis Sentinel instance. If undefined, no AUTH commands are sent to Redis Sentinels.` + "\n" +
-																			`This field is [referenceable](https://developer.konghq.com/gateway/entities/vault/#how-do-i-reference-secrets-stored-in-a-vault).`,
-																	},
-																	"role": schema.StringAttribute{
-																		Computed:    true,
-																		Optional:    true,
-																		Description: `Sentinel role to use for Redis connections when the ` + "`" + `redis` + "`" + ` strategy is defined. Defining this value implies using Redis Sentinel. possible known values include one of ["any", "master", "slave"]`,
-																	},
-																	"username": schema.StringAttribute{
-																		Optional: true,
-																		MarkdownDescription: `Sentinel username to authenticate with a Redis Sentinel instance. If undefined, ACL authentication won't be performed. This requires Redis v6.2.0+.` + "\n" +
-																			`This field is [referenceable](https://developer.konghq.com/gateway/entities/vault/#how-do-i-reference-secrets-stored-in-a-vault).`,
-																	},
-																},
-																Description: `Configuration for Redis Sentinel.`,
-															},
-															"server_name": schema.StringAttribute{
-																Optional: true,
-																MarkdownDescription: `A string representing an SNI (server name indication) value for TLS.` + "\n" +
-																	`This field is [referenceable](https://developer.konghq.com/gateway/entities/vault/#how-do-i-reference-secrets-stored-in-a-vault).`,
-															},
-															"ssl": schema.BoolAttribute{
-																Computed:    true,
-																Optional:    true,
-																Description: `If set to true, uses SSL to connect to Redis.`,
-															},
-															"ssl_verify": schema.BoolAttribute{
-																Computed:    true,
-																Optional:    true,
-																Description: `If set to true, verifies the validity of the server SSL certificate. If setting this parameter, also configure ` + "`" + `lua_ssl_trusted_certificate` + "`" + ` in ` + "`" + `kong.conf` + "`" + ` to specify the CA (or server) certificate used by your Redis server. You may also need to configure ` + "`" + `lua_ssl_verify_depth` + "`" + ` accordingly.`,
-															},
-															"type": schema.StringAttribute{
-																Computed: true,
-																Optional: true,
-																PlanModifiers: []planmodifier.String{
-																	stringplanmodifier.RequiresReplaceIfConfigured(),
-																},
-																Description: `possible known values include one of ["local", "redis"]; Not Null; Requires replacement if changed.`,
-																Validators: []validator.String{
-																	speakeasy_stringvalidators.NotNull(),
-																},
-															},
-															"username": schema.StringAttribute{
-																Optional: true,
-																MarkdownDescription: `Username to use for Redis connections. If undefined, ACL authentication won't be performed. This requires Redis v6.0.0+. To be compatible with Redis v5.x.y, you can set it to ` + "`" + `default` + "`" + `.` + "\n" +
-																	`This field is [referenceable](https://developer.konghq.com/gateway/entities/vault/#how-do-i-reference-secrets-stored-in-a-vault).`,
-															},
-														},
-														Description: `Where session affinity state is stored.`,
-													},
-													"ttl": schema.Int64Attribute{
-														Computed:    true,
-														Optional:    true,
-														Default:     int64default.StaticInt64(21600),
-														Description: `The time in seconds that a conversation's preferred target is kept. Default: 21600`,
-														Validators: []validator.Int64{
-															int64validator.Between(1, 2147483646),
-														},
-													},
-												},
-												MarkdownDescription: `Sends later requests in a conversation to the target that served the earlier turn, if that` + "\n" +
-													`target can still take the request. This improves reuse of the provider's prompt cache.` + "\n" +
-													`Requests are matched by conversation content and provider response IDs, not by a session` + "\n" +
-													`header. Requests with the same conversation content can go to the same target. If the` + "\n" +
-													`preferred target is not available, the balancer algorithm picks the target.`,
-											},
-											"slots": schema.Int64Attribute{
-												Computed:    true,
-												Optional:    true,
-												Default:     int64default.StaticInt64(10000),
-												Description: `The number of slots in the load balancer algorithm. Default: 10000`,
-												Validators: []validator.Int64{
-													int64validator.Between(10, 65536),
-												},
-											},
-											"version": schema.StringAttribute{
-												Computed:    true,
-												Optional:    true,
-												Default:     stringdefault.StaticString(`v1`),
-												Description: `The version of the intelligent balancing algorithm. Default: "v1"; must be "v1"`,
-												Validators: []validator.String{
-													stringvalidator.OneOf("v1"),
-												},
-											},
-											"write_timeout": schema.Int64Attribute{
-												Computed:    true,
-												Optional:    true,
-												Default:     int64default.StaticInt64(60000),
-												Description: `Default: 60000`,
-												Validators: []validator.Int64{
-													int64validator.Between(1, 2147483646),
-												},
-											},
-										},
-										MarkdownDescription: `On the first request of a conversation, asks a classifier model what kind of work it is, then` + "\n" +
-											`selects a target by the cost and quality tradeoff. Later requests in the conversation go to the` + "\n" +
-											`same target through session affinity, which is always on for this algorithm: ` + "`" + `ttl` + "`" + ` and ` + "`" + `storage` + "`" + `` + "\n" +
-											`can be set, and ` + "`" + `session_affinity.enabled: false` + "`" + ` is rejected.` + "\n" +
-											`` + "\n" +
-											`**Requires a minimum runtime version of ` + "`" + `2.4` + "`" + `**.`,
-										Validators: []validator.Object{
-											objectvalidator.ConflictsWith(path.Expressions{
-												path.MatchRelative().AtParent().AtName("consistent_hashing"),
 												path.MatchRelative().AtParent().AtName("least_connections"),
 												path.MatchRelative().AtParent().AtName("lowest_latency"),
 												path.MatchRelative().AtParent().AtName("lowest_usage"),
@@ -12692,264 +11613,216 @@ func (r *AIGatewayModelResource) Schema(ctx context.Context, req resource.Schema
 														Computed: true,
 														Optional: true,
 														Attributes: map[string]schema.Attribute{
-															"cloud_authentication": schema.SingleNestedAttribute{
-																Computed: true,
+															"local": schema.SingleNestedAttribute{
+																Optional: true,
+																MarkdownDescription: `Stores session affinity state in the memory of each data plane node. A request that` + "\n" +
+																	`reaches a different node does not find the earlier target, so the balancer algorithm` + "\n" +
+																	`picks the target.`,
+																Validators: []validator.Object{
+																	objectvalidator.ConflictsWith(path.Expressions{
+																		path.MatchRelative().AtParent().AtName("redis"),
+																	}...),
+																},
+															},
+															"redis": schema.SingleNestedAttribute{
 																Optional: true,
 																Attributes: map[string]schema.Attribute{
-																	"aws": schema.SingleNestedAttribute{
+																	"cloud_authentication": schema.SingleNestedAttribute{
+																		Computed: true,
 																		Optional: true,
 																		Attributes: map[string]schema.Attribute{
-																			"access_key_id": schema.StringAttribute{
+																			"aws": schema.SingleNestedAttribute{
 																				Optional: true,
-																				MarkdownDescription: `AWS Access Key ID to be used for authentication.` + "\n" +
-																					`This field is [referenceable](https://developer.konghq.com/gateway/entities/vault/#how-do-i-reference-secrets-stored-in-a-vault).`,
+																				Attributes: map[string]schema.Attribute{
+																					"access_key_id": schema.StringAttribute{
+																						Optional: true,
+																						MarkdownDescription: `AWS Access Key ID to be used for authentication.` + "\n" +
+																							`This field is [referenceable](https://developer.konghq.com/gateway/entities/vault/#how-do-i-reference-secrets-stored-in-a-vault).`,
+																					},
+																					"assume_role_arn": schema.StringAttribute{
+																						Optional: true,
+																						MarkdownDescription: `The ARN of the IAM role to assume for generating ElastiCache IAM authentication tokens.` + "\n" +
+																							`This field is [referenceable](https://developer.konghq.com/gateway/entities/vault/#how-do-i-reference-secrets-stored-in-a-vault).`,
+																					},
+																					"cache_name": schema.StringAttribute{
+																						Optional: true,
+																						MarkdownDescription: `The name of the AWS Elasticache cluster.` + "\n" +
+																							`This field is [referenceable](https://developer.konghq.com/gateway/entities/vault/#how-do-i-reference-secrets-stored-in-a-vault).`,
+																					},
+																					"is_serverless": schema.BoolAttribute{
+																						Computed:    true,
+																						Optional:    true,
+																						Default:     booldefault.StaticBool(true),
+																						Description: `This flag specifies whether the cluster is serverless. Default: true`,
+																					},
+																					"region": schema.StringAttribute{
+																						Optional: true,
+																						MarkdownDescription: `The region of the AWS ElastiCache cluster.` + "\n" +
+																							`This field is [referenceable](https://developer.konghq.com/gateway/entities/vault/#how-do-i-reference-secrets-stored-in-a-vault).`,
+																					},
+																					"role_session_name": schema.StringAttribute{
+																						Optional: true,
+																						MarkdownDescription: `The session name for the temporary credentials when assuming the IAM role.` + "\n" +
+																							`This field is [referenceable](https://developer.konghq.com/gateway/entities/vault/#how-do-i-reference-secrets-stored-in-a-vault).`,
+																					},
+																					"secret_access_key": schema.StringAttribute{
+																						Optional: true,
+																						MarkdownDescription: `AWS Secret Access Key.` + "\n" +
+																							`This field is [referenceable](https://developer.konghq.com/gateway/entities/vault/#how-do-i-reference-secrets-stored-in-a-vault).`,
+																					},
+																				},
+																				Description: `AWS specific configs for connecting to a Cloud Provider's redis instance.`,
+																				Validators: []validator.Object{
+																					objectvalidator.ConflictsWith(path.Expressions{
+																						path.MatchRelative().AtParent().AtName("azure"),
+																						path.MatchRelative().AtParent().AtName("gcp"),
+																					}...),
+																				},
 																			},
-																			"assume_role_arn": schema.StringAttribute{
+																			"azure": schema.SingleNestedAttribute{
 																				Optional: true,
-																				MarkdownDescription: `The ARN of the IAM role to assume for generating ElastiCache IAM authentication tokens.` + "\n" +
-																					`This field is [referenceable](https://developer.konghq.com/gateway/entities/vault/#how-do-i-reference-secrets-stored-in-a-vault).`,
+																				Attributes: map[string]schema.Attribute{
+																					"client_id": schema.StringAttribute{
+																						Optional: true,
+																						MarkdownDescription: `Azure Client ID.` + "\n" +
+																							`This field is [referenceable](https://developer.konghq.com/gateway/entities/vault/#how-do-i-reference-secrets-stored-in-a-vault).`,
+																					},
+																					"client_secret": schema.StringAttribute{
+																						Optional: true,
+																						MarkdownDescription: `Azure Client Secret.` + "\n" +
+																							`This field is [referenceable](https://developer.konghq.com/gateway/entities/vault/#how-do-i-reference-secrets-stored-in-a-vault).`,
+																					},
+																					"tenant_id": schema.StringAttribute{
+																						Optional: true,
+																						MarkdownDescription: `Azure Tenant ID.` + "\n" +
+																							`This field is [referenceable](https://developer.konghq.com/gateway/entities/vault/#how-do-i-reference-secrets-stored-in-a-vault).`,
+																					},
+																				},
+																				Description: `Azure specific configs for connecting to a Cloud Provider's redis instance.`,
+																				Validators: []validator.Object{
+																					objectvalidator.ConflictsWith(path.Expressions{
+																						path.MatchRelative().AtParent().AtName("aws"),
+																						path.MatchRelative().AtParent().AtName("gcp"),
+																					}...),
+																				},
 																			},
-																			"cache_name": schema.StringAttribute{
+																			"gcp": schema.SingleNestedAttribute{
 																				Optional: true,
-																				MarkdownDescription: `The name of the AWS Elasticache cluster.` + "\n" +
-																					`This field is [referenceable](https://developer.konghq.com/gateway/entities/vault/#how-do-i-reference-secrets-stored-in-a-vault).`,
+																				Attributes: map[string]schema.Attribute{
+																					"service_account_json": schema.StringAttribute{
+																						Optional: true,
+																						MarkdownDescription: `GCP Service Account JSON.` + "\n" +
+																							`This field is [referenceable](https://developer.konghq.com/gateway/entities/vault/#how-do-i-reference-secrets-stored-in-a-vault).`,
+																					},
+																				},
+																				Description: `GCP specific configs for connecting to a Cloud Provider's redis instance.`,
+																				Validators: []validator.Object{
+																					objectvalidator.ConflictsWith(path.Expressions{
+																						path.MatchRelative().AtParent().AtName("aws"),
+																						path.MatchRelative().AtParent().AtName("azure"),
+																					}...),
+																				},
 																			},
-																			"is_serverless": schema.BoolAttribute{
+																		},
+																		Description: `Auth related config for connecting to a Cloud Provider's Redis instance.`,
+																	},
+																	"cluster": schema.SingleNestedAttribute{
+																		Optional: true,
+																		Attributes: map[string]schema.Attribute{
+																			"max_redirections": schema.Int64Attribute{
 																				Computed:    true,
 																				Optional:    true,
-																				Default:     booldefault.StaticBool(true),
-																				Description: `This flag specifies whether the cluster is serverless. Default: true`,
+																				Default:     int64default.StaticInt64(5),
+																				Description: `Maximum retry attempts for redirection. Default: 5`,
+																				Validators: []validator.Int64{
+																					int64validator.Between(0, 2147483646),
+																				},
 																			},
-																			"region": schema.StringAttribute{
+																			"nodes": schema.ListNestedAttribute{
 																				Optional: true,
-																				MarkdownDescription: `The region of the AWS ElastiCache cluster.` + "\n" +
-																					`This field is [referenceable](https://developer.konghq.com/gateway/entities/vault/#how-do-i-reference-secrets-stored-in-a-vault).`,
-																			},
-																			"role_session_name": schema.StringAttribute{
-																				Optional: true,
-																				MarkdownDescription: `The session name for the temporary credentials when assuming the IAM role.` + "\n" +
-																					`This field is [referenceable](https://developer.konghq.com/gateway/entities/vault/#how-do-i-reference-secrets-stored-in-a-vault).`,
-																			},
-																			"secret_access_key": schema.StringAttribute{
-																				Optional: true,
-																				MarkdownDescription: `AWS Secret Access Key.` + "\n" +
-																					`This field is [referenceable](https://developer.konghq.com/gateway/entities/vault/#how-do-i-reference-secrets-stored-in-a-vault).`,
+																				NestedObject: schema.NestedAttributeObject{
+																					Validators: []validator.Object{
+																						speakeasy_objectvalidators.NotNull(),
+																					},
+																					Attributes: map[string]schema.Attribute{
+																						"ip": schema.StringAttribute{
+																							Computed:    true,
+																							Optional:    true,
+																							Default:     stringdefault.StaticString(`127.0.0.1`),
+																							Description: `A string representing a host name, such as example.com. Default: "127.0.0.1"`,
+																						},
+																						"port": schema.Int64Attribute{
+																							Computed:    true,
+																							Optional:    true,
+																							Default:     int64default.StaticInt64(6379),
+																							Description: `An integer representing a port number between 0 and 65535, inclusive. Default: 6379`,
+																							Validators: []validator.Int64{
+																								int64validator.Between(0, 65535),
+																							},
+																						},
+																					},
+																				},
+																				Description: `Cluster addresses to use for Redis connections when the ` + "`" + `redis` + "`" + ` strategy is defined. Defining this field implies using a Redis Cluster. The minimum length of the array is 1 element.`,
+																				Validators: []validator.List{
+																					listvalidator.SizeAtLeast(1),
+																				},
 																			},
 																		},
-																		Description: `AWS specific configs for connecting to a Cloud Provider's redis instance.`,
-																		Validators: []validator.Object{
-																			objectvalidator.ConflictsWith(path.Expressions{
-																				path.MatchRelative().AtParent().AtName("azure"),
-																				path.MatchRelative().AtParent().AtName("gcp"),
-																			}...),
-																		},
+																		Description: `Cluster configuration for the Redis connection.`,
 																	},
-																	"azure": schema.SingleNestedAttribute{
-																		Optional: true,
-																		Attributes: map[string]schema.Attribute{
-																			"client_id": schema.StringAttribute{
-																				Optional: true,
-																				MarkdownDescription: `Azure Client ID.` + "\n" +
-																					`This field is [referenceable](https://developer.konghq.com/gateway/entities/vault/#how-do-i-reference-secrets-stored-in-a-vault).`,
-																			},
-																			"client_secret": schema.StringAttribute{
-																				Optional: true,
-																				MarkdownDescription: `Azure Client Secret.` + "\n" +
-																					`This field is [referenceable](https://developer.konghq.com/gateway/entities/vault/#how-do-i-reference-secrets-stored-in-a-vault).`,
-																			},
-																			"tenant_id": schema.StringAttribute{
-																				Optional: true,
-																				MarkdownDescription: `Azure Tenant ID.` + "\n" +
-																					`This field is [referenceable](https://developer.konghq.com/gateway/entities/vault/#how-do-i-reference-secrets-stored-in-a-vault).`,
-																			},
-																		},
-																		Description: `Azure specific configs for connecting to a Cloud Provider's redis instance.`,
-																		Validators: []validator.Object{
-																			objectvalidator.ConflictsWith(path.Expressions{
-																				path.MatchRelative().AtParent().AtName("aws"),
-																				path.MatchRelative().AtParent().AtName("gcp"),
-																			}...),
-																		},
-																	},
-																	"gcp": schema.SingleNestedAttribute{
-																		Optional: true,
-																		Attributes: map[string]schema.Attribute{
-																			"service_account_json": schema.StringAttribute{
-																				Optional: true,
-																				MarkdownDescription: `GCP Service Account JSON.` + "\n" +
-																					`This field is [referenceable](https://developer.konghq.com/gateway/entities/vault/#how-do-i-reference-secrets-stored-in-a-vault).`,
-																			},
-																		},
-																		Description: `GCP specific configs for connecting to a Cloud Provider's redis instance.`,
-																		Validators: []validator.Object{
-																			objectvalidator.ConflictsWith(path.Expressions{
-																				path.MatchRelative().AtParent().AtName("aws"),
-																				path.MatchRelative().AtParent().AtName("azure"),
-																			}...),
-																		},
-																	},
-																},
-																Description: `Auth related config for connecting to a Cloud Provider's Redis instance.`,
-															},
-															"cluster": schema.SingleNestedAttribute{
-																Optional: true,
-																Attributes: map[string]schema.Attribute{
-																	"max_redirections": schema.Int64Attribute{
+																	"connect_timeout": schema.Int64Attribute{
 																		Computed:    true,
 																		Optional:    true,
-																		Default:     int64default.StaticInt64(5),
-																		Description: `Maximum retry attempts for redirection. Default: 5`,
+																		Default:     int64default.StaticInt64(2000),
+																		Description: `An integer representing a timeout in milliseconds. Must be between 0 and 2^31-2. Default: 2000`,
 																		Validators: []validator.Int64{
 																			int64validator.Between(0, 2147483646),
 																		},
 																	},
-																	"nodes": schema.ListNestedAttribute{
-																		Optional: true,
-																		NestedObject: schema.NestedAttributeObject{
-																			Validators: []validator.Object{
-																				speakeasy_objectvalidators.NotNull(),
-																			},
-																			Attributes: map[string]schema.Attribute{
-																				"ip": schema.StringAttribute{
-																					Computed:    true,
-																					Optional:    true,
-																					Default:     stringdefault.StaticString(`127.0.0.1`),
-																					Description: `A string representing a host name, such as example.com. Default: "127.0.0.1"`,
-																				},
-																				"port": schema.Int64Attribute{
-																					Computed:    true,
-																					Optional:    true,
-																					Default:     int64default.StaticInt64(6379),
-																					Description: `An integer representing a port number between 0 and 65535, inclusive. Default: 6379`,
-																					Validators: []validator.Int64{
-																						int64validator.Between(0, 65535),
-																					},
-																				},
-																			},
-																		},
-																		Description: `Cluster addresses to use for Redis connections when the ` + "`" + `redis` + "`" + ` strategy is defined. Defining this field implies using a Redis Cluster. The minimum length of the array is 1 element.`,
-																		Validators: []validator.List{
-																			listvalidator.SizeAtLeast(1),
-																		},
-																	},
-																},
-																Description: `Cluster configuration for the Redis connection.`,
-															},
-															"connect_timeout": schema.Int64Attribute{
-																Computed:    true,
-																Optional:    true,
-																Description: `An integer representing a timeout in milliseconds. Must be between 0 and 2^31-2.`,
-																Validators: []validator.Int64{
-																	int64validator.Between(0, 2147483646),
-																},
-															},
-															"connection_is_proxied": schema.BoolAttribute{
-																Computed:    true,
-																Optional:    true,
-																Description: `If the connection to Redis is proxied (e.g. Envoy), set it ` + "`" + `true` + "`" + `. Set the ` + "`" + `host` + "`" + ` and ` + "`" + `port` + "`" + ` to point to the proxy address.`,
-															},
-															"database": schema.Int64Attribute{
-																Computed:    true,
-																Optional:    true,
-																Description: `Database to use for the Redis connection when using the ` + "`" + `redis` + "`" + ` strategy`,
-																Validators: []validator.Int64{
-																	int64validator.Between(0, 2147483646),
-																},
-															},
-															"host": schema.StringAttribute{
-																Computed: true,
-																Optional: true,
-																MarkdownDescription: `A string representing a host name, such as example.com.` + "\n" +
-																	`This field is [referenceable](https://developer.konghq.com/gateway/entities/vault/#how-do-i-reference-secrets-stored-in-a-vault).`,
-															},
-															"keepalive": schema.SingleNestedAttribute{
-																Optional: true,
-																Attributes: map[string]schema.Attribute{
-																	"backlog": schema.Int64Attribute{
+																	"connection_is_proxied": schema.BoolAttribute{
+																		Computed:    true,
 																		Optional:    true,
-																		Description: `Limits the total number of opened connections for a pool. If the connection pool is full, connection queues above the limit go into the backlog queue. If the backlog queue is full, subsequent connect operations fail and return ` + "`" + `nil` + "`" + `. Queued operations (subject to set timeouts) resume once the number of connections in the pool is less than ` + "`" + `pool_size` + "`" + `. If latency is high or throughput is low, try increasing this value. Empirically, this value is larger than ` + "`" + `pool_size` + "`" + `.`,
+																		Default:     booldefault.StaticBool(false),
+																		Description: `If the connection to Redis is proxied (e.g. Envoy), set it ` + "`" + `true` + "`" + `. Set the ` + "`" + `host` + "`" + ` and ` + "`" + `port` + "`" + ` to point to the proxy address. Default: false`,
+																	},
+																	"database": schema.Int64Attribute{
+																		Computed:    true,
+																		Optional:    true,
+																		Default:     int64default.StaticInt64(0),
+																		Description: `Database to use for the Redis connection when using the ` + "`" + `redis` + "`" + ` strategy. Default: 0`,
 																		Validators: []validator.Int64{
 																			int64validator.Between(0, 2147483646),
 																		},
 																	},
-																	"pool_size": schema.Int64Attribute{
-																		Computed:    true,
-																		Optional:    true,
-																		Default:     int64default.StaticInt64(256),
-																		Description: `The size limit for every cosocket connection pool associated with every remote server, per worker process. If neither ` + "`" + `pool_size` + "`" + ` nor ` + "`" + `backlog` + "`" + ` is specified, no pool is created. If ` + "`" + `pool_size` + "`" + ` isn't specified but ` + "`" + `backlog` + "`" + ` is specified, then the pool uses the default value. Try to increase (e.g. 512) this value if latency is high or throughput is low. Default: 256`,
-																		Validators: []validator.Int64{
-																			int64validator.Between(1, 2147483646),
-																		},
-																	},
-																},
-																Description: `Keepalive configuration for the Redis connection.`,
-															},
-															"password": schema.StringAttribute{
-																Optional:  true,
-																Sensitive: true,
-																PlanModifiers: []planmodifier.String{
-																	speakeasy_stringplanmodifier.UseConfigValue(),
-																},
-																MarkdownDescription: `Password to use for Redis connections. If undefined, no AUTH commands are sent to Redis.` + "\n" +
-																	`This field is [referenceable](https://developer.konghq.com/gateway/entities/vault/#how-do-i-reference-secrets-stored-in-a-vault).`,
-															},
-															"port": schema.StringAttribute{
-																Computed: true,
-																Optional: true,
-																MarkdownDescription: `An integer representing a port number between 0 and 65535, inclusive.` + "\n" +
-																	`This field is [referenceable](https://developer.konghq.com/gateway/entities/vault/#how-do-i-reference-secrets-stored-in-a-vault).`,
-															},
-															"read_timeout": schema.Int64Attribute{
-																Computed:    true,
-																Optional:    true,
-																Description: `An integer representing a timeout in milliseconds. Must be between 0 and 2^31-2.`,
-																Validators: []validator.Int64{
-																	int64validator.Between(0, 2147483646),
-																},
-															},
-															"send_timeout": schema.Int64Attribute{
-																Computed:    true,
-																Optional:    true,
-																Description: `An integer representing a timeout in milliseconds. Must be between 0 and 2^31-2.`,
-																Validators: []validator.Int64{
-																	int64validator.Between(0, 2147483646),
-																},
-															},
-															"sentinel": schema.SingleNestedAttribute{
-																Optional: true,
-																Attributes: map[string]schema.Attribute{
-																	"master": schema.StringAttribute{
-																		Optional:    true,
-																		Description: `Sentinel master to use for Redis connections. Defining this value implies using Redis Sentinel.`,
-																	},
-																	"nodes": schema.ListNestedAttribute{
+																	"host": schema.StringAttribute{
+																		Computed: true,
 																		Optional: true,
-																		NestedObject: schema.NestedAttributeObject{
-																			Validators: []validator.Object{
-																				speakeasy_objectvalidators.NotNull(),
-																			},
-																			Attributes: map[string]schema.Attribute{
-																				"host": schema.StringAttribute{
-																					Computed:    true,
-																					Optional:    true,
-																					Default:     stringdefault.StaticString(`127.0.0.1`),
-																					Description: `A string representing a host name, such as example.com. Default: "127.0.0.1"`,
+																		Default:  stringdefault.StaticString(`127.0.0.1`),
+																		MarkdownDescription: `A string representing a host name, such as example.com.` + "\n" +
+																			`This field is [referenceable](https://developer.konghq.com/gateway/entities/vault/#how-do-i-reference-secrets-stored-in-a-vault).` + "\n" +
+																			`Default: "127.0.0.1"`,
+																	},
+																	"keepalive": schema.SingleNestedAttribute{
+																		Optional: true,
+																		Attributes: map[string]schema.Attribute{
+																			"backlog": schema.Int64Attribute{
+																				Optional:    true,
+																				Description: `Limits the total number of opened connections for a pool. If the connection pool is full, connection queues above the limit go into the backlog queue. If the backlog queue is full, subsequent connect operations fail and return ` + "`" + `nil` + "`" + `. Queued operations (subject to set timeouts) resume once the number of connections in the pool is less than ` + "`" + `pool_size` + "`" + `. If latency is high or throughput is low, try increasing this value. Empirically, this value is larger than ` + "`" + `pool_size` + "`" + `.`,
+																				Validators: []validator.Int64{
+																					int64validator.Between(0, 2147483646),
 																				},
-																				"port": schema.Int64Attribute{
-																					Computed:    true,
-																					Optional:    true,
-																					Default:     int64default.StaticInt64(6379),
-																					Description: `An integer representing a port number between 0 and 65535, inclusive. Default: 6379`,
-																					Validators: []validator.Int64{
-																						int64validator.Between(0, 65535),
-																					},
+																			},
+																			"pool_size": schema.Int64Attribute{
+																				Computed:    true,
+																				Optional:    true,
+																				Default:     int64default.StaticInt64(256),
+																				Description: `The size limit for every cosocket connection pool associated with every remote server, per worker process. If neither ` + "`" + `pool_size` + "`" + ` nor ` + "`" + `backlog` + "`" + ` is specified, no pool is created. If ` + "`" + `pool_size` + "`" + ` isn't specified but ` + "`" + `backlog` + "`" + ` is specified, then the pool uses the default value. Try to increase (e.g. 512) this value if latency is high or throughput is low. Default: 256`,
+																				Validators: []validator.Int64{
+																					int64validator.Between(1, 2147483646),
 																				},
 																			},
 																		},
-																		Description: `Sentinel node addresses to use for Redis connections when the ` + "`" + `redis` + "`" + ` strategy is defined. Defining this field implies using a Redis Sentinel. The minimum length of the array is 1 element.`,
-																		Validators: []validator.List{
-																			listvalidator.SizeAtLeast(1),
-																		},
+																		Description: `Keepalive configuration for the Redis connection.`,
 																	},
 																	"password": schema.StringAttribute{
 																		Optional:  true,
@@ -12957,52 +11830,124 @@ func (r *AIGatewayModelResource) Schema(ctx context.Context, req resource.Schema
 																		PlanModifiers: []planmodifier.String{
 																			speakeasy_stringplanmodifier.UseConfigValue(),
 																		},
-																		MarkdownDescription: `Sentinel password to authenticate with a Redis Sentinel instance. If undefined, no AUTH commands are sent to Redis Sentinels.` + "\n" +
+																		MarkdownDescription: `Password to use for Redis connections. If undefined, no AUTH commands are sent to Redis.` + "\n" +
 																			`This field is [referenceable](https://developer.konghq.com/gateway/entities/vault/#how-do-i-reference-secrets-stored-in-a-vault).`,
 																	},
-																	"role": schema.StringAttribute{
+																	"port": schema.StringAttribute{
+																		Computed: true,
+																		Optional: true,
+																		Default:  stringdefault.StaticString(`6379`),
+																		MarkdownDescription: `An integer representing a port number between 0 and 65535, inclusive.` + "\n" +
+																			`This field is [referenceable](https://developer.konghq.com/gateway/entities/vault/#how-do-i-reference-secrets-stored-in-a-vault).` + "\n" +
+																			`Default: "6379"`,
+																	},
+																	"read_timeout": schema.Int64Attribute{
 																		Computed:    true,
 																		Optional:    true,
-																		Description: `Sentinel role to use for Redis connections when the ` + "`" + `redis` + "`" + ` strategy is defined. Defining this value implies using Redis Sentinel. possible known values include one of ["any", "master", "slave"]`,
+																		Default:     int64default.StaticInt64(2000),
+																		Description: `An integer representing a timeout in milliseconds. Must be between 0 and 2^31-2. Default: 2000`,
+																		Validators: []validator.Int64{
+																			int64validator.Between(0, 2147483646),
+																		},
+																	},
+																	"send_timeout": schema.Int64Attribute{
+																		Computed:    true,
+																		Optional:    true,
+																		Default:     int64default.StaticInt64(2000),
+																		Description: `An integer representing a timeout in milliseconds. Must be between 0 and 2^31-2. Default: 2000`,
+																		Validators: []validator.Int64{
+																			int64validator.Between(0, 2147483646),
+																		},
+																	},
+																	"sentinel": schema.SingleNestedAttribute{
+																		Optional: true,
+																		Attributes: map[string]schema.Attribute{
+																			"master": schema.StringAttribute{
+																				Optional:    true,
+																				Description: `Sentinel master to use for Redis connections. Defining this value implies using Redis Sentinel.`,
+																			},
+																			"nodes": schema.ListNestedAttribute{
+																				Optional: true,
+																				NestedObject: schema.NestedAttributeObject{
+																					Validators: []validator.Object{
+																						speakeasy_objectvalidators.NotNull(),
+																					},
+																					Attributes: map[string]schema.Attribute{
+																						"host": schema.StringAttribute{
+																							Computed:    true,
+																							Optional:    true,
+																							Default:     stringdefault.StaticString(`127.0.0.1`),
+																							Description: `A string representing a host name, such as example.com. Default: "127.0.0.1"`,
+																						},
+																						"port": schema.Int64Attribute{
+																							Computed:    true,
+																							Optional:    true,
+																							Default:     int64default.StaticInt64(6379),
+																							Description: `An integer representing a port number between 0 and 65535, inclusive. Default: 6379`,
+																							Validators: []validator.Int64{
+																								int64validator.Between(0, 65535),
+																							},
+																						},
+																					},
+																				},
+																				Description: `Sentinel node addresses to use for Redis connections when the ` + "`" + `redis` + "`" + ` strategy is defined. Defining this field implies using a Redis Sentinel. The minimum length of the array is 1 element.`,
+																				Validators: []validator.List{
+																					listvalidator.SizeAtLeast(1),
+																				},
+																			},
+																			"password": schema.StringAttribute{
+																				Optional:  true,
+																				Sensitive: true,
+																				PlanModifiers: []planmodifier.String{
+																					speakeasy_stringplanmodifier.UseConfigValue(),
+																				},
+																				MarkdownDescription: `Sentinel password to authenticate with a Redis Sentinel instance. If undefined, no AUTH commands are sent to Redis Sentinels.` + "\n" +
+																					`This field is [referenceable](https://developer.konghq.com/gateway/entities/vault/#how-do-i-reference-secrets-stored-in-a-vault).`,
+																			},
+																			"role": schema.StringAttribute{
+																				Computed:    true,
+																				Optional:    true,
+																				Description: `Sentinel role to use for Redis connections when the ` + "`" + `redis` + "`" + ` strategy is defined. Defining this value implies using Redis Sentinel. possible known values include one of ["any", "master", "slave"]`,
+																			},
+																			"username": schema.StringAttribute{
+																				Optional: true,
+																				MarkdownDescription: `Sentinel username to authenticate with a Redis Sentinel instance. If undefined, ACL authentication won't be performed. This requires Redis v6.2.0+.` + "\n" +
+																					`This field is [referenceable](https://developer.konghq.com/gateway/entities/vault/#how-do-i-reference-secrets-stored-in-a-vault).`,
+																			},
+																		},
+																		Description: `Configuration for Redis Sentinel.`,
+																	},
+																	"server_name": schema.StringAttribute{
+																		Optional: true,
+																		MarkdownDescription: `A string representing an SNI (server name indication) value for TLS.` + "\n" +
+																			`This field is [referenceable](https://developer.konghq.com/gateway/entities/vault/#how-do-i-reference-secrets-stored-in-a-vault).`,
+																	},
+																	"ssl": schema.BoolAttribute{
+																		Computed:    true,
+																		Optional:    true,
+																		Default:     booldefault.StaticBool(true),
+																		Description: `If set to true, uses SSL to connect to Redis. Default: true`,
+																	},
+																	"ssl_verify": schema.BoolAttribute{
+																		Computed:    true,
+																		Optional:    true,
+																		Default:     booldefault.StaticBool(true),
+																		Description: `If set to true, verifies the validity of the server SSL certificate. If setting this parameter, also configure ` + "`" + `lua_ssl_trusted_certificate` + "`" + ` in ` + "`" + `kong.conf` + "`" + ` to specify the CA (or server) certificate used by your Redis server. You may also need to configure ` + "`" + `lua_ssl_verify_depth` + "`" + ` accordingly. Default: true`,
 																	},
 																	"username": schema.StringAttribute{
 																		Optional: true,
-																		MarkdownDescription: `Sentinel username to authenticate with a Redis Sentinel instance. If undefined, ACL authentication won't be performed. This requires Redis v6.2.0+.` + "\n" +
+																		MarkdownDescription: `Username to use for Redis connections. If undefined, ACL authentication won't be performed. This requires Redis v6.0.0+. To be compatible with Redis v5.x.y, you can set it to ` + "`" + `default` + "`" + `.` + "\n" +
 																			`This field is [referenceable](https://developer.konghq.com/gateway/entities/vault/#how-do-i-reference-secrets-stored-in-a-vault).`,
 																	},
 																},
-																Description: `Configuration for Redis Sentinel.`,
-															},
-															"server_name": schema.StringAttribute{
-																Optional: true,
-																MarkdownDescription: `A string representing an SNI (server name indication) value for TLS.` + "\n" +
-																	`This field is [referenceable](https://developer.konghq.com/gateway/entities/vault/#how-do-i-reference-secrets-stored-in-a-vault).`,
-															},
-															"ssl": schema.BoolAttribute{
-																Computed:    true,
-																Optional:    true,
-																Description: `If set to true, uses SSL to connect to Redis.`,
-															},
-															"ssl_verify": schema.BoolAttribute{
-																Computed:    true,
-																Optional:    true,
-																Description: `If set to true, verifies the validity of the server SSL certificate. If setting this parameter, also configure ` + "`" + `lua_ssl_trusted_certificate` + "`" + ` in ` + "`" + `kong.conf` + "`" + ` to specify the CA (or server) certificate used by your Redis server. You may also need to configure ` + "`" + `lua_ssl_verify_depth` + "`" + ` accordingly.`,
-															},
-															"type": schema.StringAttribute{
-																Computed: true,
-																Optional: true,
-																PlanModifiers: []planmodifier.String{
-																	stringplanmodifier.RequiresReplaceIfConfigured(),
+																MarkdownDescription: `Stores session affinity state in Redis, so that all data plane nodes share it.` + "\n" +
+																	`Set the inline connection details or reference a Datastore with purpose ` + "`" + `session-affinity` + "`" + `.` + "\n" +
+																	`The Datastore overrides the inline details and must have type ` + "`" + `redis-ee` + "`" + `.`,
+																Validators: []validator.Object{
+																	objectvalidator.ConflictsWith(path.Expressions{
+																		path.MatchRelative().AtParent().AtName("local"),
+																	}...),
 																},
-																Description: `possible known values include one of ["local", "redis"]; Not Null; Requires replacement if changed.`,
-																Validators: []validator.String{
-																	speakeasy_stringvalidators.NotNull(),
-																},
-															},
-															"username": schema.StringAttribute{
-																Optional: true,
-																MarkdownDescription: `Username to use for Redis connections. If undefined, ACL authentication won't be performed. This requires Redis v6.0.0+. To be compatible with Redis v5.x.y, you can set it to ` + "`" + `default` + "`" + `.` + "\n" +
-																	`This field is [referenceable](https://developer.konghq.com/gateway/entities/vault/#how-do-i-reference-secrets-stored-in-a-vault).`,
 															},
 														},
 														Description: `Where session affinity state is stored.`,
@@ -13045,7 +11990,6 @@ func (r *AIGatewayModelResource) Schema(ctx context.Context, req resource.Schema
 										Validators: []validator.Object{
 											objectvalidator.ConflictsWith(path.Expressions{
 												path.MatchRelative().AtParent().AtName("consistent_hashing"),
-												path.MatchRelative().AtParent().AtName("intelligent"),
 												path.MatchRelative().AtParent().AtName("lowest_latency"),
 												path.MatchRelative().AtParent().AtName("lowest_usage"),
 												path.MatchRelative().AtParent().AtName("priority"),
@@ -13131,264 +12075,216 @@ func (r *AIGatewayModelResource) Schema(ctx context.Context, req resource.Schema
 														Computed: true,
 														Optional: true,
 														Attributes: map[string]schema.Attribute{
-															"cloud_authentication": schema.SingleNestedAttribute{
-																Computed: true,
+															"local": schema.SingleNestedAttribute{
+																Optional: true,
+																MarkdownDescription: `Stores session affinity state in the memory of each data plane node. A request that` + "\n" +
+																	`reaches a different node does not find the earlier target, so the balancer algorithm` + "\n" +
+																	`picks the target.`,
+																Validators: []validator.Object{
+																	objectvalidator.ConflictsWith(path.Expressions{
+																		path.MatchRelative().AtParent().AtName("redis"),
+																	}...),
+																},
+															},
+															"redis": schema.SingleNestedAttribute{
 																Optional: true,
 																Attributes: map[string]schema.Attribute{
-																	"aws": schema.SingleNestedAttribute{
+																	"cloud_authentication": schema.SingleNestedAttribute{
+																		Computed: true,
 																		Optional: true,
 																		Attributes: map[string]schema.Attribute{
-																			"access_key_id": schema.StringAttribute{
+																			"aws": schema.SingleNestedAttribute{
 																				Optional: true,
-																				MarkdownDescription: `AWS Access Key ID to be used for authentication.` + "\n" +
-																					`This field is [referenceable](https://developer.konghq.com/gateway/entities/vault/#how-do-i-reference-secrets-stored-in-a-vault).`,
+																				Attributes: map[string]schema.Attribute{
+																					"access_key_id": schema.StringAttribute{
+																						Optional: true,
+																						MarkdownDescription: `AWS Access Key ID to be used for authentication.` + "\n" +
+																							`This field is [referenceable](https://developer.konghq.com/gateway/entities/vault/#how-do-i-reference-secrets-stored-in-a-vault).`,
+																					},
+																					"assume_role_arn": schema.StringAttribute{
+																						Optional: true,
+																						MarkdownDescription: `The ARN of the IAM role to assume for generating ElastiCache IAM authentication tokens.` + "\n" +
+																							`This field is [referenceable](https://developer.konghq.com/gateway/entities/vault/#how-do-i-reference-secrets-stored-in-a-vault).`,
+																					},
+																					"cache_name": schema.StringAttribute{
+																						Optional: true,
+																						MarkdownDescription: `The name of the AWS Elasticache cluster.` + "\n" +
+																							`This field is [referenceable](https://developer.konghq.com/gateway/entities/vault/#how-do-i-reference-secrets-stored-in-a-vault).`,
+																					},
+																					"is_serverless": schema.BoolAttribute{
+																						Computed:    true,
+																						Optional:    true,
+																						Default:     booldefault.StaticBool(true),
+																						Description: `This flag specifies whether the cluster is serverless. Default: true`,
+																					},
+																					"region": schema.StringAttribute{
+																						Optional: true,
+																						MarkdownDescription: `The region of the AWS ElastiCache cluster.` + "\n" +
+																							`This field is [referenceable](https://developer.konghq.com/gateway/entities/vault/#how-do-i-reference-secrets-stored-in-a-vault).`,
+																					},
+																					"role_session_name": schema.StringAttribute{
+																						Optional: true,
+																						MarkdownDescription: `The session name for the temporary credentials when assuming the IAM role.` + "\n" +
+																							`This field is [referenceable](https://developer.konghq.com/gateway/entities/vault/#how-do-i-reference-secrets-stored-in-a-vault).`,
+																					},
+																					"secret_access_key": schema.StringAttribute{
+																						Optional: true,
+																						MarkdownDescription: `AWS Secret Access Key.` + "\n" +
+																							`This field is [referenceable](https://developer.konghq.com/gateway/entities/vault/#how-do-i-reference-secrets-stored-in-a-vault).`,
+																					},
+																				},
+																				Description: `AWS specific configs for connecting to a Cloud Provider's redis instance.`,
+																				Validators: []validator.Object{
+																					objectvalidator.ConflictsWith(path.Expressions{
+																						path.MatchRelative().AtParent().AtName("azure"),
+																						path.MatchRelative().AtParent().AtName("gcp"),
+																					}...),
+																				},
 																			},
-																			"assume_role_arn": schema.StringAttribute{
+																			"azure": schema.SingleNestedAttribute{
 																				Optional: true,
-																				MarkdownDescription: `The ARN of the IAM role to assume for generating ElastiCache IAM authentication tokens.` + "\n" +
-																					`This field is [referenceable](https://developer.konghq.com/gateway/entities/vault/#how-do-i-reference-secrets-stored-in-a-vault).`,
+																				Attributes: map[string]schema.Attribute{
+																					"client_id": schema.StringAttribute{
+																						Optional: true,
+																						MarkdownDescription: `Azure Client ID.` + "\n" +
+																							`This field is [referenceable](https://developer.konghq.com/gateway/entities/vault/#how-do-i-reference-secrets-stored-in-a-vault).`,
+																					},
+																					"client_secret": schema.StringAttribute{
+																						Optional: true,
+																						MarkdownDescription: `Azure Client Secret.` + "\n" +
+																							`This field is [referenceable](https://developer.konghq.com/gateway/entities/vault/#how-do-i-reference-secrets-stored-in-a-vault).`,
+																					},
+																					"tenant_id": schema.StringAttribute{
+																						Optional: true,
+																						MarkdownDescription: `Azure Tenant ID.` + "\n" +
+																							`This field is [referenceable](https://developer.konghq.com/gateway/entities/vault/#how-do-i-reference-secrets-stored-in-a-vault).`,
+																					},
+																				},
+																				Description: `Azure specific configs for connecting to a Cloud Provider's redis instance.`,
+																				Validators: []validator.Object{
+																					objectvalidator.ConflictsWith(path.Expressions{
+																						path.MatchRelative().AtParent().AtName("aws"),
+																						path.MatchRelative().AtParent().AtName("gcp"),
+																					}...),
+																				},
 																			},
-																			"cache_name": schema.StringAttribute{
+																			"gcp": schema.SingleNestedAttribute{
 																				Optional: true,
-																				MarkdownDescription: `The name of the AWS Elasticache cluster.` + "\n" +
-																					`This field is [referenceable](https://developer.konghq.com/gateway/entities/vault/#how-do-i-reference-secrets-stored-in-a-vault).`,
+																				Attributes: map[string]schema.Attribute{
+																					"service_account_json": schema.StringAttribute{
+																						Optional: true,
+																						MarkdownDescription: `GCP Service Account JSON.` + "\n" +
+																							`This field is [referenceable](https://developer.konghq.com/gateway/entities/vault/#how-do-i-reference-secrets-stored-in-a-vault).`,
+																					},
+																				},
+																				Description: `GCP specific configs for connecting to a Cloud Provider's redis instance.`,
+																				Validators: []validator.Object{
+																					objectvalidator.ConflictsWith(path.Expressions{
+																						path.MatchRelative().AtParent().AtName("aws"),
+																						path.MatchRelative().AtParent().AtName("azure"),
+																					}...),
+																				},
 																			},
-																			"is_serverless": schema.BoolAttribute{
+																		},
+																		Description: `Auth related config for connecting to a Cloud Provider's Redis instance.`,
+																	},
+																	"cluster": schema.SingleNestedAttribute{
+																		Optional: true,
+																		Attributes: map[string]schema.Attribute{
+																			"max_redirections": schema.Int64Attribute{
 																				Computed:    true,
 																				Optional:    true,
-																				Default:     booldefault.StaticBool(true),
-																				Description: `This flag specifies whether the cluster is serverless. Default: true`,
+																				Default:     int64default.StaticInt64(5),
+																				Description: `Maximum retry attempts for redirection. Default: 5`,
+																				Validators: []validator.Int64{
+																					int64validator.Between(0, 2147483646),
+																				},
 																			},
-																			"region": schema.StringAttribute{
+																			"nodes": schema.ListNestedAttribute{
 																				Optional: true,
-																				MarkdownDescription: `The region of the AWS ElastiCache cluster.` + "\n" +
-																					`This field is [referenceable](https://developer.konghq.com/gateway/entities/vault/#how-do-i-reference-secrets-stored-in-a-vault).`,
-																			},
-																			"role_session_name": schema.StringAttribute{
-																				Optional: true,
-																				MarkdownDescription: `The session name for the temporary credentials when assuming the IAM role.` + "\n" +
-																					`This field is [referenceable](https://developer.konghq.com/gateway/entities/vault/#how-do-i-reference-secrets-stored-in-a-vault).`,
-																			},
-																			"secret_access_key": schema.StringAttribute{
-																				Optional: true,
-																				MarkdownDescription: `AWS Secret Access Key.` + "\n" +
-																					`This field is [referenceable](https://developer.konghq.com/gateway/entities/vault/#how-do-i-reference-secrets-stored-in-a-vault).`,
+																				NestedObject: schema.NestedAttributeObject{
+																					Validators: []validator.Object{
+																						speakeasy_objectvalidators.NotNull(),
+																					},
+																					Attributes: map[string]schema.Attribute{
+																						"ip": schema.StringAttribute{
+																							Computed:    true,
+																							Optional:    true,
+																							Default:     stringdefault.StaticString(`127.0.0.1`),
+																							Description: `A string representing a host name, such as example.com. Default: "127.0.0.1"`,
+																						},
+																						"port": schema.Int64Attribute{
+																							Computed:    true,
+																							Optional:    true,
+																							Default:     int64default.StaticInt64(6379),
+																							Description: `An integer representing a port number between 0 and 65535, inclusive. Default: 6379`,
+																							Validators: []validator.Int64{
+																								int64validator.Between(0, 65535),
+																							},
+																						},
+																					},
+																				},
+																				Description: `Cluster addresses to use for Redis connections when the ` + "`" + `redis` + "`" + ` strategy is defined. Defining this field implies using a Redis Cluster. The minimum length of the array is 1 element.`,
+																				Validators: []validator.List{
+																					listvalidator.SizeAtLeast(1),
+																				},
 																			},
 																		},
-																		Description: `AWS specific configs for connecting to a Cloud Provider's redis instance.`,
-																		Validators: []validator.Object{
-																			objectvalidator.ConflictsWith(path.Expressions{
-																				path.MatchRelative().AtParent().AtName("azure"),
-																				path.MatchRelative().AtParent().AtName("gcp"),
-																			}...),
-																		},
+																		Description: `Cluster configuration for the Redis connection.`,
 																	},
-																	"azure": schema.SingleNestedAttribute{
-																		Optional: true,
-																		Attributes: map[string]schema.Attribute{
-																			"client_id": schema.StringAttribute{
-																				Optional: true,
-																				MarkdownDescription: `Azure Client ID.` + "\n" +
-																					`This field is [referenceable](https://developer.konghq.com/gateway/entities/vault/#how-do-i-reference-secrets-stored-in-a-vault).`,
-																			},
-																			"client_secret": schema.StringAttribute{
-																				Optional: true,
-																				MarkdownDescription: `Azure Client Secret.` + "\n" +
-																					`This field is [referenceable](https://developer.konghq.com/gateway/entities/vault/#how-do-i-reference-secrets-stored-in-a-vault).`,
-																			},
-																			"tenant_id": schema.StringAttribute{
-																				Optional: true,
-																				MarkdownDescription: `Azure Tenant ID.` + "\n" +
-																					`This field is [referenceable](https://developer.konghq.com/gateway/entities/vault/#how-do-i-reference-secrets-stored-in-a-vault).`,
-																			},
-																		},
-																		Description: `Azure specific configs for connecting to a Cloud Provider's redis instance.`,
-																		Validators: []validator.Object{
-																			objectvalidator.ConflictsWith(path.Expressions{
-																				path.MatchRelative().AtParent().AtName("aws"),
-																				path.MatchRelative().AtParent().AtName("gcp"),
-																			}...),
-																		},
-																	},
-																	"gcp": schema.SingleNestedAttribute{
-																		Optional: true,
-																		Attributes: map[string]schema.Attribute{
-																			"service_account_json": schema.StringAttribute{
-																				Optional: true,
-																				MarkdownDescription: `GCP Service Account JSON.` + "\n" +
-																					`This field is [referenceable](https://developer.konghq.com/gateway/entities/vault/#how-do-i-reference-secrets-stored-in-a-vault).`,
-																			},
-																		},
-																		Description: `GCP specific configs for connecting to a Cloud Provider's redis instance.`,
-																		Validators: []validator.Object{
-																			objectvalidator.ConflictsWith(path.Expressions{
-																				path.MatchRelative().AtParent().AtName("aws"),
-																				path.MatchRelative().AtParent().AtName("azure"),
-																			}...),
-																		},
-																	},
-																},
-																Description: `Auth related config for connecting to a Cloud Provider's Redis instance.`,
-															},
-															"cluster": schema.SingleNestedAttribute{
-																Optional: true,
-																Attributes: map[string]schema.Attribute{
-																	"max_redirections": schema.Int64Attribute{
+																	"connect_timeout": schema.Int64Attribute{
 																		Computed:    true,
 																		Optional:    true,
-																		Default:     int64default.StaticInt64(5),
-																		Description: `Maximum retry attempts for redirection. Default: 5`,
+																		Default:     int64default.StaticInt64(2000),
+																		Description: `An integer representing a timeout in milliseconds. Must be between 0 and 2^31-2. Default: 2000`,
 																		Validators: []validator.Int64{
 																			int64validator.Between(0, 2147483646),
 																		},
 																	},
-																	"nodes": schema.ListNestedAttribute{
-																		Optional: true,
-																		NestedObject: schema.NestedAttributeObject{
-																			Validators: []validator.Object{
-																				speakeasy_objectvalidators.NotNull(),
-																			},
-																			Attributes: map[string]schema.Attribute{
-																				"ip": schema.StringAttribute{
-																					Computed:    true,
-																					Optional:    true,
-																					Default:     stringdefault.StaticString(`127.0.0.1`),
-																					Description: `A string representing a host name, such as example.com. Default: "127.0.0.1"`,
-																				},
-																				"port": schema.Int64Attribute{
-																					Computed:    true,
-																					Optional:    true,
-																					Default:     int64default.StaticInt64(6379),
-																					Description: `An integer representing a port number between 0 and 65535, inclusive. Default: 6379`,
-																					Validators: []validator.Int64{
-																						int64validator.Between(0, 65535),
-																					},
-																				},
-																			},
-																		},
-																		Description: `Cluster addresses to use for Redis connections when the ` + "`" + `redis` + "`" + ` strategy is defined. Defining this field implies using a Redis Cluster. The minimum length of the array is 1 element.`,
-																		Validators: []validator.List{
-																			listvalidator.SizeAtLeast(1),
-																		},
-																	},
-																},
-																Description: `Cluster configuration for the Redis connection.`,
-															},
-															"connect_timeout": schema.Int64Attribute{
-																Computed:    true,
-																Optional:    true,
-																Description: `An integer representing a timeout in milliseconds. Must be between 0 and 2^31-2.`,
-																Validators: []validator.Int64{
-																	int64validator.Between(0, 2147483646),
-																},
-															},
-															"connection_is_proxied": schema.BoolAttribute{
-																Computed:    true,
-																Optional:    true,
-																Description: `If the connection to Redis is proxied (e.g. Envoy), set it ` + "`" + `true` + "`" + `. Set the ` + "`" + `host` + "`" + ` and ` + "`" + `port` + "`" + ` to point to the proxy address.`,
-															},
-															"database": schema.Int64Attribute{
-																Computed:    true,
-																Optional:    true,
-																Description: `Database to use for the Redis connection when using the ` + "`" + `redis` + "`" + ` strategy`,
-																Validators: []validator.Int64{
-																	int64validator.Between(0, 2147483646),
-																},
-															},
-															"host": schema.StringAttribute{
-																Computed: true,
-																Optional: true,
-																MarkdownDescription: `A string representing a host name, such as example.com.` + "\n" +
-																	`This field is [referenceable](https://developer.konghq.com/gateway/entities/vault/#how-do-i-reference-secrets-stored-in-a-vault).`,
-															},
-															"keepalive": schema.SingleNestedAttribute{
-																Optional: true,
-																Attributes: map[string]schema.Attribute{
-																	"backlog": schema.Int64Attribute{
+																	"connection_is_proxied": schema.BoolAttribute{
+																		Computed:    true,
 																		Optional:    true,
-																		Description: `Limits the total number of opened connections for a pool. If the connection pool is full, connection queues above the limit go into the backlog queue. If the backlog queue is full, subsequent connect operations fail and return ` + "`" + `nil` + "`" + `. Queued operations (subject to set timeouts) resume once the number of connections in the pool is less than ` + "`" + `pool_size` + "`" + `. If latency is high or throughput is low, try increasing this value. Empirically, this value is larger than ` + "`" + `pool_size` + "`" + `.`,
+																		Default:     booldefault.StaticBool(false),
+																		Description: `If the connection to Redis is proxied (e.g. Envoy), set it ` + "`" + `true` + "`" + `. Set the ` + "`" + `host` + "`" + ` and ` + "`" + `port` + "`" + ` to point to the proxy address. Default: false`,
+																	},
+																	"database": schema.Int64Attribute{
+																		Computed:    true,
+																		Optional:    true,
+																		Default:     int64default.StaticInt64(0),
+																		Description: `Database to use for the Redis connection when using the ` + "`" + `redis` + "`" + ` strategy. Default: 0`,
 																		Validators: []validator.Int64{
 																			int64validator.Between(0, 2147483646),
 																		},
 																	},
-																	"pool_size": schema.Int64Attribute{
-																		Computed:    true,
-																		Optional:    true,
-																		Default:     int64default.StaticInt64(256),
-																		Description: `The size limit for every cosocket connection pool associated with every remote server, per worker process. If neither ` + "`" + `pool_size` + "`" + ` nor ` + "`" + `backlog` + "`" + ` is specified, no pool is created. If ` + "`" + `pool_size` + "`" + ` isn't specified but ` + "`" + `backlog` + "`" + ` is specified, then the pool uses the default value. Try to increase (e.g. 512) this value if latency is high or throughput is low. Default: 256`,
-																		Validators: []validator.Int64{
-																			int64validator.Between(1, 2147483646),
-																		},
-																	},
-																},
-																Description: `Keepalive configuration for the Redis connection.`,
-															},
-															"password": schema.StringAttribute{
-																Optional:  true,
-																Sensitive: true,
-																PlanModifiers: []planmodifier.String{
-																	speakeasy_stringplanmodifier.UseConfigValue(),
-																},
-																MarkdownDescription: `Password to use for Redis connections. If undefined, no AUTH commands are sent to Redis.` + "\n" +
-																	`This field is [referenceable](https://developer.konghq.com/gateway/entities/vault/#how-do-i-reference-secrets-stored-in-a-vault).`,
-															},
-															"port": schema.StringAttribute{
-																Computed: true,
-																Optional: true,
-																MarkdownDescription: `An integer representing a port number between 0 and 65535, inclusive.` + "\n" +
-																	`This field is [referenceable](https://developer.konghq.com/gateway/entities/vault/#how-do-i-reference-secrets-stored-in-a-vault).`,
-															},
-															"read_timeout": schema.Int64Attribute{
-																Computed:    true,
-																Optional:    true,
-																Description: `An integer representing a timeout in milliseconds. Must be between 0 and 2^31-2.`,
-																Validators: []validator.Int64{
-																	int64validator.Between(0, 2147483646),
-																},
-															},
-															"send_timeout": schema.Int64Attribute{
-																Computed:    true,
-																Optional:    true,
-																Description: `An integer representing a timeout in milliseconds. Must be between 0 and 2^31-2.`,
-																Validators: []validator.Int64{
-																	int64validator.Between(0, 2147483646),
-																},
-															},
-															"sentinel": schema.SingleNestedAttribute{
-																Optional: true,
-																Attributes: map[string]schema.Attribute{
-																	"master": schema.StringAttribute{
-																		Optional:    true,
-																		Description: `Sentinel master to use for Redis connections. Defining this value implies using Redis Sentinel.`,
-																	},
-																	"nodes": schema.ListNestedAttribute{
+																	"host": schema.StringAttribute{
+																		Computed: true,
 																		Optional: true,
-																		NestedObject: schema.NestedAttributeObject{
-																			Validators: []validator.Object{
-																				speakeasy_objectvalidators.NotNull(),
-																			},
-																			Attributes: map[string]schema.Attribute{
-																				"host": schema.StringAttribute{
-																					Computed:    true,
-																					Optional:    true,
-																					Default:     stringdefault.StaticString(`127.0.0.1`),
-																					Description: `A string representing a host name, such as example.com. Default: "127.0.0.1"`,
+																		Default:  stringdefault.StaticString(`127.0.0.1`),
+																		MarkdownDescription: `A string representing a host name, such as example.com.` + "\n" +
+																			`This field is [referenceable](https://developer.konghq.com/gateway/entities/vault/#how-do-i-reference-secrets-stored-in-a-vault).` + "\n" +
+																			`Default: "127.0.0.1"`,
+																	},
+																	"keepalive": schema.SingleNestedAttribute{
+																		Optional: true,
+																		Attributes: map[string]schema.Attribute{
+																			"backlog": schema.Int64Attribute{
+																				Optional:    true,
+																				Description: `Limits the total number of opened connections for a pool. If the connection pool is full, connection queues above the limit go into the backlog queue. If the backlog queue is full, subsequent connect operations fail and return ` + "`" + `nil` + "`" + `. Queued operations (subject to set timeouts) resume once the number of connections in the pool is less than ` + "`" + `pool_size` + "`" + `. If latency is high or throughput is low, try increasing this value. Empirically, this value is larger than ` + "`" + `pool_size` + "`" + `.`,
+																				Validators: []validator.Int64{
+																					int64validator.Between(0, 2147483646),
 																				},
-																				"port": schema.Int64Attribute{
-																					Computed:    true,
-																					Optional:    true,
-																					Default:     int64default.StaticInt64(6379),
-																					Description: `An integer representing a port number between 0 and 65535, inclusive. Default: 6379`,
-																					Validators: []validator.Int64{
-																						int64validator.Between(0, 65535),
-																					},
+																			},
+																			"pool_size": schema.Int64Attribute{
+																				Computed:    true,
+																				Optional:    true,
+																				Default:     int64default.StaticInt64(256),
+																				Description: `The size limit for every cosocket connection pool associated with every remote server, per worker process. If neither ` + "`" + `pool_size` + "`" + ` nor ` + "`" + `backlog` + "`" + ` is specified, no pool is created. If ` + "`" + `pool_size` + "`" + ` isn't specified but ` + "`" + `backlog` + "`" + ` is specified, then the pool uses the default value. Try to increase (e.g. 512) this value if latency is high or throughput is low. Default: 256`,
+																				Validators: []validator.Int64{
+																					int64validator.Between(1, 2147483646),
 																				},
 																			},
 																		},
-																		Description: `Sentinel node addresses to use for Redis connections when the ` + "`" + `redis` + "`" + ` strategy is defined. Defining this field implies using a Redis Sentinel. The minimum length of the array is 1 element.`,
-																		Validators: []validator.List{
-																			listvalidator.SizeAtLeast(1),
-																		},
+																		Description: `Keepalive configuration for the Redis connection.`,
 																	},
 																	"password": schema.StringAttribute{
 																		Optional:  true,
@@ -13396,52 +12292,124 @@ func (r *AIGatewayModelResource) Schema(ctx context.Context, req resource.Schema
 																		PlanModifiers: []planmodifier.String{
 																			speakeasy_stringplanmodifier.UseConfigValue(),
 																		},
-																		MarkdownDescription: `Sentinel password to authenticate with a Redis Sentinel instance. If undefined, no AUTH commands are sent to Redis Sentinels.` + "\n" +
+																		MarkdownDescription: `Password to use for Redis connections. If undefined, no AUTH commands are sent to Redis.` + "\n" +
 																			`This field is [referenceable](https://developer.konghq.com/gateway/entities/vault/#how-do-i-reference-secrets-stored-in-a-vault).`,
 																	},
-																	"role": schema.StringAttribute{
+																	"port": schema.StringAttribute{
+																		Computed: true,
+																		Optional: true,
+																		Default:  stringdefault.StaticString(`6379`),
+																		MarkdownDescription: `An integer representing a port number between 0 and 65535, inclusive.` + "\n" +
+																			`This field is [referenceable](https://developer.konghq.com/gateway/entities/vault/#how-do-i-reference-secrets-stored-in-a-vault).` + "\n" +
+																			`Default: "6379"`,
+																	},
+																	"read_timeout": schema.Int64Attribute{
 																		Computed:    true,
 																		Optional:    true,
-																		Description: `Sentinel role to use for Redis connections when the ` + "`" + `redis` + "`" + ` strategy is defined. Defining this value implies using Redis Sentinel. possible known values include one of ["any", "master", "slave"]`,
+																		Default:     int64default.StaticInt64(2000),
+																		Description: `An integer representing a timeout in milliseconds. Must be between 0 and 2^31-2. Default: 2000`,
+																		Validators: []validator.Int64{
+																			int64validator.Between(0, 2147483646),
+																		},
+																	},
+																	"send_timeout": schema.Int64Attribute{
+																		Computed:    true,
+																		Optional:    true,
+																		Default:     int64default.StaticInt64(2000),
+																		Description: `An integer representing a timeout in milliseconds. Must be between 0 and 2^31-2. Default: 2000`,
+																		Validators: []validator.Int64{
+																			int64validator.Between(0, 2147483646),
+																		},
+																	},
+																	"sentinel": schema.SingleNestedAttribute{
+																		Optional: true,
+																		Attributes: map[string]schema.Attribute{
+																			"master": schema.StringAttribute{
+																				Optional:    true,
+																				Description: `Sentinel master to use for Redis connections. Defining this value implies using Redis Sentinel.`,
+																			},
+																			"nodes": schema.ListNestedAttribute{
+																				Optional: true,
+																				NestedObject: schema.NestedAttributeObject{
+																					Validators: []validator.Object{
+																						speakeasy_objectvalidators.NotNull(),
+																					},
+																					Attributes: map[string]schema.Attribute{
+																						"host": schema.StringAttribute{
+																							Computed:    true,
+																							Optional:    true,
+																							Default:     stringdefault.StaticString(`127.0.0.1`),
+																							Description: `A string representing a host name, such as example.com. Default: "127.0.0.1"`,
+																						},
+																						"port": schema.Int64Attribute{
+																							Computed:    true,
+																							Optional:    true,
+																							Default:     int64default.StaticInt64(6379),
+																							Description: `An integer representing a port number between 0 and 65535, inclusive. Default: 6379`,
+																							Validators: []validator.Int64{
+																								int64validator.Between(0, 65535),
+																							},
+																						},
+																					},
+																				},
+																				Description: `Sentinel node addresses to use for Redis connections when the ` + "`" + `redis` + "`" + ` strategy is defined. Defining this field implies using a Redis Sentinel. The minimum length of the array is 1 element.`,
+																				Validators: []validator.List{
+																					listvalidator.SizeAtLeast(1),
+																				},
+																			},
+																			"password": schema.StringAttribute{
+																				Optional:  true,
+																				Sensitive: true,
+																				PlanModifiers: []planmodifier.String{
+																					speakeasy_stringplanmodifier.UseConfigValue(),
+																				},
+																				MarkdownDescription: `Sentinel password to authenticate with a Redis Sentinel instance. If undefined, no AUTH commands are sent to Redis Sentinels.` + "\n" +
+																					`This field is [referenceable](https://developer.konghq.com/gateway/entities/vault/#how-do-i-reference-secrets-stored-in-a-vault).`,
+																			},
+																			"role": schema.StringAttribute{
+																				Computed:    true,
+																				Optional:    true,
+																				Description: `Sentinel role to use for Redis connections when the ` + "`" + `redis` + "`" + ` strategy is defined. Defining this value implies using Redis Sentinel. possible known values include one of ["any", "master", "slave"]`,
+																			},
+																			"username": schema.StringAttribute{
+																				Optional: true,
+																				MarkdownDescription: `Sentinel username to authenticate with a Redis Sentinel instance. If undefined, ACL authentication won't be performed. This requires Redis v6.2.0+.` + "\n" +
+																					`This field is [referenceable](https://developer.konghq.com/gateway/entities/vault/#how-do-i-reference-secrets-stored-in-a-vault).`,
+																			},
+																		},
+																		Description: `Configuration for Redis Sentinel.`,
+																	},
+																	"server_name": schema.StringAttribute{
+																		Optional: true,
+																		MarkdownDescription: `A string representing an SNI (server name indication) value for TLS.` + "\n" +
+																			`This field is [referenceable](https://developer.konghq.com/gateway/entities/vault/#how-do-i-reference-secrets-stored-in-a-vault).`,
+																	},
+																	"ssl": schema.BoolAttribute{
+																		Computed:    true,
+																		Optional:    true,
+																		Default:     booldefault.StaticBool(true),
+																		Description: `If set to true, uses SSL to connect to Redis. Default: true`,
+																	},
+																	"ssl_verify": schema.BoolAttribute{
+																		Computed:    true,
+																		Optional:    true,
+																		Default:     booldefault.StaticBool(true),
+																		Description: `If set to true, verifies the validity of the server SSL certificate. If setting this parameter, also configure ` + "`" + `lua_ssl_trusted_certificate` + "`" + ` in ` + "`" + `kong.conf` + "`" + ` to specify the CA (or server) certificate used by your Redis server. You may also need to configure ` + "`" + `lua_ssl_verify_depth` + "`" + ` accordingly. Default: true`,
 																	},
 																	"username": schema.StringAttribute{
 																		Optional: true,
-																		MarkdownDescription: `Sentinel username to authenticate with a Redis Sentinel instance. If undefined, ACL authentication won't be performed. This requires Redis v6.2.0+.` + "\n" +
+																		MarkdownDescription: `Username to use for Redis connections. If undefined, ACL authentication won't be performed. This requires Redis v6.0.0+. To be compatible with Redis v5.x.y, you can set it to ` + "`" + `default` + "`" + `.` + "\n" +
 																			`This field is [referenceable](https://developer.konghq.com/gateway/entities/vault/#how-do-i-reference-secrets-stored-in-a-vault).`,
 																	},
 																},
-																Description: `Configuration for Redis Sentinel.`,
-															},
-															"server_name": schema.StringAttribute{
-																Optional: true,
-																MarkdownDescription: `A string representing an SNI (server name indication) value for TLS.` + "\n" +
-																	`This field is [referenceable](https://developer.konghq.com/gateway/entities/vault/#how-do-i-reference-secrets-stored-in-a-vault).`,
-															},
-															"ssl": schema.BoolAttribute{
-																Computed:    true,
-																Optional:    true,
-																Description: `If set to true, uses SSL to connect to Redis.`,
-															},
-															"ssl_verify": schema.BoolAttribute{
-																Computed:    true,
-																Optional:    true,
-																Description: `If set to true, verifies the validity of the server SSL certificate. If setting this parameter, also configure ` + "`" + `lua_ssl_trusted_certificate` + "`" + ` in ` + "`" + `kong.conf` + "`" + ` to specify the CA (or server) certificate used by your Redis server. You may also need to configure ` + "`" + `lua_ssl_verify_depth` + "`" + ` accordingly.`,
-															},
-															"type": schema.StringAttribute{
-																Computed: true,
-																Optional: true,
-																PlanModifiers: []planmodifier.String{
-																	stringplanmodifier.RequiresReplaceIfConfigured(),
+																MarkdownDescription: `Stores session affinity state in Redis, so that all data plane nodes share it.` + "\n" +
+																	`Set the inline connection details or reference a Datastore with purpose ` + "`" + `session-affinity` + "`" + `.` + "\n" +
+																	`The Datastore overrides the inline details and must have type ` + "`" + `redis-ee` + "`" + `.`,
+																Validators: []validator.Object{
+																	objectvalidator.ConflictsWith(path.Expressions{
+																		path.MatchRelative().AtParent().AtName("local"),
+																	}...),
 																},
-																Description: `possible known values include one of ["local", "redis"]; Not Null; Requires replacement if changed.`,
-																Validators: []validator.String{
-																	speakeasy_stringvalidators.NotNull(),
-																},
-															},
-															"username": schema.StringAttribute{
-																Optional: true,
-																MarkdownDescription: `Username to use for Redis connections. If undefined, ACL authentication won't be performed. This requires Redis v6.0.0+. To be compatible with Redis v5.x.y, you can set it to ` + "`" + `default` + "`" + `.` + "\n" +
-																	`This field is [referenceable](https://developer.konghq.com/gateway/entities/vault/#how-do-i-reference-secrets-stored-in-a-vault).`,
 															},
 														},
 														Description: `Where session affinity state is stored.`,
@@ -13484,7 +12452,6 @@ func (r *AIGatewayModelResource) Schema(ctx context.Context, req resource.Schema
 										Validators: []validator.Object{
 											objectvalidator.ConflictsWith(path.Expressions{
 												path.MatchRelative().AtParent().AtName("consistent_hashing"),
-												path.MatchRelative().AtParent().AtName("intelligent"),
 												path.MatchRelative().AtParent().AtName("least_connections"),
 												path.MatchRelative().AtParent().AtName("lowest_usage"),
 												path.MatchRelative().AtParent().AtName("priority"),
@@ -13564,264 +12531,216 @@ func (r *AIGatewayModelResource) Schema(ctx context.Context, req resource.Schema
 														Computed: true,
 														Optional: true,
 														Attributes: map[string]schema.Attribute{
-															"cloud_authentication": schema.SingleNestedAttribute{
-																Computed: true,
+															"local": schema.SingleNestedAttribute{
+																Optional: true,
+																MarkdownDescription: `Stores session affinity state in the memory of each data plane node. A request that` + "\n" +
+																	`reaches a different node does not find the earlier target, so the balancer algorithm` + "\n" +
+																	`picks the target.`,
+																Validators: []validator.Object{
+																	objectvalidator.ConflictsWith(path.Expressions{
+																		path.MatchRelative().AtParent().AtName("redis"),
+																	}...),
+																},
+															},
+															"redis": schema.SingleNestedAttribute{
 																Optional: true,
 																Attributes: map[string]schema.Attribute{
-																	"aws": schema.SingleNestedAttribute{
+																	"cloud_authentication": schema.SingleNestedAttribute{
+																		Computed: true,
 																		Optional: true,
 																		Attributes: map[string]schema.Attribute{
-																			"access_key_id": schema.StringAttribute{
+																			"aws": schema.SingleNestedAttribute{
 																				Optional: true,
-																				MarkdownDescription: `AWS Access Key ID to be used for authentication.` + "\n" +
-																					`This field is [referenceable](https://developer.konghq.com/gateway/entities/vault/#how-do-i-reference-secrets-stored-in-a-vault).`,
+																				Attributes: map[string]schema.Attribute{
+																					"access_key_id": schema.StringAttribute{
+																						Optional: true,
+																						MarkdownDescription: `AWS Access Key ID to be used for authentication.` + "\n" +
+																							`This field is [referenceable](https://developer.konghq.com/gateway/entities/vault/#how-do-i-reference-secrets-stored-in-a-vault).`,
+																					},
+																					"assume_role_arn": schema.StringAttribute{
+																						Optional: true,
+																						MarkdownDescription: `The ARN of the IAM role to assume for generating ElastiCache IAM authentication tokens.` + "\n" +
+																							`This field is [referenceable](https://developer.konghq.com/gateway/entities/vault/#how-do-i-reference-secrets-stored-in-a-vault).`,
+																					},
+																					"cache_name": schema.StringAttribute{
+																						Optional: true,
+																						MarkdownDescription: `The name of the AWS Elasticache cluster.` + "\n" +
+																							`This field is [referenceable](https://developer.konghq.com/gateway/entities/vault/#how-do-i-reference-secrets-stored-in-a-vault).`,
+																					},
+																					"is_serverless": schema.BoolAttribute{
+																						Computed:    true,
+																						Optional:    true,
+																						Default:     booldefault.StaticBool(true),
+																						Description: `This flag specifies whether the cluster is serverless. Default: true`,
+																					},
+																					"region": schema.StringAttribute{
+																						Optional: true,
+																						MarkdownDescription: `The region of the AWS ElastiCache cluster.` + "\n" +
+																							`This field is [referenceable](https://developer.konghq.com/gateway/entities/vault/#how-do-i-reference-secrets-stored-in-a-vault).`,
+																					},
+																					"role_session_name": schema.StringAttribute{
+																						Optional: true,
+																						MarkdownDescription: `The session name for the temporary credentials when assuming the IAM role.` + "\n" +
+																							`This field is [referenceable](https://developer.konghq.com/gateway/entities/vault/#how-do-i-reference-secrets-stored-in-a-vault).`,
+																					},
+																					"secret_access_key": schema.StringAttribute{
+																						Optional: true,
+																						MarkdownDescription: `AWS Secret Access Key.` + "\n" +
+																							`This field is [referenceable](https://developer.konghq.com/gateway/entities/vault/#how-do-i-reference-secrets-stored-in-a-vault).`,
+																					},
+																				},
+																				Description: `AWS specific configs for connecting to a Cloud Provider's redis instance.`,
+																				Validators: []validator.Object{
+																					objectvalidator.ConflictsWith(path.Expressions{
+																						path.MatchRelative().AtParent().AtName("azure"),
+																						path.MatchRelative().AtParent().AtName("gcp"),
+																					}...),
+																				},
 																			},
-																			"assume_role_arn": schema.StringAttribute{
+																			"azure": schema.SingleNestedAttribute{
 																				Optional: true,
-																				MarkdownDescription: `The ARN of the IAM role to assume for generating ElastiCache IAM authentication tokens.` + "\n" +
-																					`This field is [referenceable](https://developer.konghq.com/gateway/entities/vault/#how-do-i-reference-secrets-stored-in-a-vault).`,
+																				Attributes: map[string]schema.Attribute{
+																					"client_id": schema.StringAttribute{
+																						Optional: true,
+																						MarkdownDescription: `Azure Client ID.` + "\n" +
+																							`This field is [referenceable](https://developer.konghq.com/gateway/entities/vault/#how-do-i-reference-secrets-stored-in-a-vault).`,
+																					},
+																					"client_secret": schema.StringAttribute{
+																						Optional: true,
+																						MarkdownDescription: `Azure Client Secret.` + "\n" +
+																							`This field is [referenceable](https://developer.konghq.com/gateway/entities/vault/#how-do-i-reference-secrets-stored-in-a-vault).`,
+																					},
+																					"tenant_id": schema.StringAttribute{
+																						Optional: true,
+																						MarkdownDescription: `Azure Tenant ID.` + "\n" +
+																							`This field is [referenceable](https://developer.konghq.com/gateway/entities/vault/#how-do-i-reference-secrets-stored-in-a-vault).`,
+																					},
+																				},
+																				Description: `Azure specific configs for connecting to a Cloud Provider's redis instance.`,
+																				Validators: []validator.Object{
+																					objectvalidator.ConflictsWith(path.Expressions{
+																						path.MatchRelative().AtParent().AtName("aws"),
+																						path.MatchRelative().AtParent().AtName("gcp"),
+																					}...),
+																				},
 																			},
-																			"cache_name": schema.StringAttribute{
+																			"gcp": schema.SingleNestedAttribute{
 																				Optional: true,
-																				MarkdownDescription: `The name of the AWS Elasticache cluster.` + "\n" +
-																					`This field is [referenceable](https://developer.konghq.com/gateway/entities/vault/#how-do-i-reference-secrets-stored-in-a-vault).`,
+																				Attributes: map[string]schema.Attribute{
+																					"service_account_json": schema.StringAttribute{
+																						Optional: true,
+																						MarkdownDescription: `GCP Service Account JSON.` + "\n" +
+																							`This field is [referenceable](https://developer.konghq.com/gateway/entities/vault/#how-do-i-reference-secrets-stored-in-a-vault).`,
+																					},
+																				},
+																				Description: `GCP specific configs for connecting to a Cloud Provider's redis instance.`,
+																				Validators: []validator.Object{
+																					objectvalidator.ConflictsWith(path.Expressions{
+																						path.MatchRelative().AtParent().AtName("aws"),
+																						path.MatchRelative().AtParent().AtName("azure"),
+																					}...),
+																				},
 																			},
-																			"is_serverless": schema.BoolAttribute{
+																		},
+																		Description: `Auth related config for connecting to a Cloud Provider's Redis instance.`,
+																	},
+																	"cluster": schema.SingleNestedAttribute{
+																		Optional: true,
+																		Attributes: map[string]schema.Attribute{
+																			"max_redirections": schema.Int64Attribute{
 																				Computed:    true,
 																				Optional:    true,
-																				Default:     booldefault.StaticBool(true),
-																				Description: `This flag specifies whether the cluster is serverless. Default: true`,
+																				Default:     int64default.StaticInt64(5),
+																				Description: `Maximum retry attempts for redirection. Default: 5`,
+																				Validators: []validator.Int64{
+																					int64validator.Between(0, 2147483646),
+																				},
 																			},
-																			"region": schema.StringAttribute{
+																			"nodes": schema.ListNestedAttribute{
 																				Optional: true,
-																				MarkdownDescription: `The region of the AWS ElastiCache cluster.` + "\n" +
-																					`This field is [referenceable](https://developer.konghq.com/gateway/entities/vault/#how-do-i-reference-secrets-stored-in-a-vault).`,
-																			},
-																			"role_session_name": schema.StringAttribute{
-																				Optional: true,
-																				MarkdownDescription: `The session name for the temporary credentials when assuming the IAM role.` + "\n" +
-																					`This field is [referenceable](https://developer.konghq.com/gateway/entities/vault/#how-do-i-reference-secrets-stored-in-a-vault).`,
-																			},
-																			"secret_access_key": schema.StringAttribute{
-																				Optional: true,
-																				MarkdownDescription: `AWS Secret Access Key.` + "\n" +
-																					`This field is [referenceable](https://developer.konghq.com/gateway/entities/vault/#how-do-i-reference-secrets-stored-in-a-vault).`,
+																				NestedObject: schema.NestedAttributeObject{
+																					Validators: []validator.Object{
+																						speakeasy_objectvalidators.NotNull(),
+																					},
+																					Attributes: map[string]schema.Attribute{
+																						"ip": schema.StringAttribute{
+																							Computed:    true,
+																							Optional:    true,
+																							Default:     stringdefault.StaticString(`127.0.0.1`),
+																							Description: `A string representing a host name, such as example.com. Default: "127.0.0.1"`,
+																						},
+																						"port": schema.Int64Attribute{
+																							Computed:    true,
+																							Optional:    true,
+																							Default:     int64default.StaticInt64(6379),
+																							Description: `An integer representing a port number between 0 and 65535, inclusive. Default: 6379`,
+																							Validators: []validator.Int64{
+																								int64validator.Between(0, 65535),
+																							},
+																						},
+																					},
+																				},
+																				Description: `Cluster addresses to use for Redis connections when the ` + "`" + `redis` + "`" + ` strategy is defined. Defining this field implies using a Redis Cluster. The minimum length of the array is 1 element.`,
+																				Validators: []validator.List{
+																					listvalidator.SizeAtLeast(1),
+																				},
 																			},
 																		},
-																		Description: `AWS specific configs for connecting to a Cloud Provider's redis instance.`,
-																		Validators: []validator.Object{
-																			objectvalidator.ConflictsWith(path.Expressions{
-																				path.MatchRelative().AtParent().AtName("azure"),
-																				path.MatchRelative().AtParent().AtName("gcp"),
-																			}...),
-																		},
+																		Description: `Cluster configuration for the Redis connection.`,
 																	},
-																	"azure": schema.SingleNestedAttribute{
-																		Optional: true,
-																		Attributes: map[string]schema.Attribute{
-																			"client_id": schema.StringAttribute{
-																				Optional: true,
-																				MarkdownDescription: `Azure Client ID.` + "\n" +
-																					`This field is [referenceable](https://developer.konghq.com/gateway/entities/vault/#how-do-i-reference-secrets-stored-in-a-vault).`,
-																			},
-																			"client_secret": schema.StringAttribute{
-																				Optional: true,
-																				MarkdownDescription: `Azure Client Secret.` + "\n" +
-																					`This field is [referenceable](https://developer.konghq.com/gateway/entities/vault/#how-do-i-reference-secrets-stored-in-a-vault).`,
-																			},
-																			"tenant_id": schema.StringAttribute{
-																				Optional: true,
-																				MarkdownDescription: `Azure Tenant ID.` + "\n" +
-																					`This field is [referenceable](https://developer.konghq.com/gateway/entities/vault/#how-do-i-reference-secrets-stored-in-a-vault).`,
-																			},
-																		},
-																		Description: `Azure specific configs for connecting to a Cloud Provider's redis instance.`,
-																		Validators: []validator.Object{
-																			objectvalidator.ConflictsWith(path.Expressions{
-																				path.MatchRelative().AtParent().AtName("aws"),
-																				path.MatchRelative().AtParent().AtName("gcp"),
-																			}...),
-																		},
-																	},
-																	"gcp": schema.SingleNestedAttribute{
-																		Optional: true,
-																		Attributes: map[string]schema.Attribute{
-																			"service_account_json": schema.StringAttribute{
-																				Optional: true,
-																				MarkdownDescription: `GCP Service Account JSON.` + "\n" +
-																					`This field is [referenceable](https://developer.konghq.com/gateway/entities/vault/#how-do-i-reference-secrets-stored-in-a-vault).`,
-																			},
-																		},
-																		Description: `GCP specific configs for connecting to a Cloud Provider's redis instance.`,
-																		Validators: []validator.Object{
-																			objectvalidator.ConflictsWith(path.Expressions{
-																				path.MatchRelative().AtParent().AtName("aws"),
-																				path.MatchRelative().AtParent().AtName("azure"),
-																			}...),
-																		},
-																	},
-																},
-																Description: `Auth related config for connecting to a Cloud Provider's Redis instance.`,
-															},
-															"cluster": schema.SingleNestedAttribute{
-																Optional: true,
-																Attributes: map[string]schema.Attribute{
-																	"max_redirections": schema.Int64Attribute{
+																	"connect_timeout": schema.Int64Attribute{
 																		Computed:    true,
 																		Optional:    true,
-																		Default:     int64default.StaticInt64(5),
-																		Description: `Maximum retry attempts for redirection. Default: 5`,
+																		Default:     int64default.StaticInt64(2000),
+																		Description: `An integer representing a timeout in milliseconds. Must be between 0 and 2^31-2. Default: 2000`,
 																		Validators: []validator.Int64{
 																			int64validator.Between(0, 2147483646),
 																		},
 																	},
-																	"nodes": schema.ListNestedAttribute{
-																		Optional: true,
-																		NestedObject: schema.NestedAttributeObject{
-																			Validators: []validator.Object{
-																				speakeasy_objectvalidators.NotNull(),
-																			},
-																			Attributes: map[string]schema.Attribute{
-																				"ip": schema.StringAttribute{
-																					Computed:    true,
-																					Optional:    true,
-																					Default:     stringdefault.StaticString(`127.0.0.1`),
-																					Description: `A string representing a host name, such as example.com. Default: "127.0.0.1"`,
-																				},
-																				"port": schema.Int64Attribute{
-																					Computed:    true,
-																					Optional:    true,
-																					Default:     int64default.StaticInt64(6379),
-																					Description: `An integer representing a port number between 0 and 65535, inclusive. Default: 6379`,
-																					Validators: []validator.Int64{
-																						int64validator.Between(0, 65535),
-																					},
-																				},
-																			},
-																		},
-																		Description: `Cluster addresses to use for Redis connections when the ` + "`" + `redis` + "`" + ` strategy is defined. Defining this field implies using a Redis Cluster. The minimum length of the array is 1 element.`,
-																		Validators: []validator.List{
-																			listvalidator.SizeAtLeast(1),
-																		},
-																	},
-																},
-																Description: `Cluster configuration for the Redis connection.`,
-															},
-															"connect_timeout": schema.Int64Attribute{
-																Computed:    true,
-																Optional:    true,
-																Description: `An integer representing a timeout in milliseconds. Must be between 0 and 2^31-2.`,
-																Validators: []validator.Int64{
-																	int64validator.Between(0, 2147483646),
-																},
-															},
-															"connection_is_proxied": schema.BoolAttribute{
-																Computed:    true,
-																Optional:    true,
-																Description: `If the connection to Redis is proxied (e.g. Envoy), set it ` + "`" + `true` + "`" + `. Set the ` + "`" + `host` + "`" + ` and ` + "`" + `port` + "`" + ` to point to the proxy address.`,
-															},
-															"database": schema.Int64Attribute{
-																Computed:    true,
-																Optional:    true,
-																Description: `Database to use for the Redis connection when using the ` + "`" + `redis` + "`" + ` strategy`,
-																Validators: []validator.Int64{
-																	int64validator.Between(0, 2147483646),
-																},
-															},
-															"host": schema.StringAttribute{
-																Computed: true,
-																Optional: true,
-																MarkdownDescription: `A string representing a host name, such as example.com.` + "\n" +
-																	`This field is [referenceable](https://developer.konghq.com/gateway/entities/vault/#how-do-i-reference-secrets-stored-in-a-vault).`,
-															},
-															"keepalive": schema.SingleNestedAttribute{
-																Optional: true,
-																Attributes: map[string]schema.Attribute{
-																	"backlog": schema.Int64Attribute{
+																	"connection_is_proxied": schema.BoolAttribute{
+																		Computed:    true,
 																		Optional:    true,
-																		Description: `Limits the total number of opened connections for a pool. If the connection pool is full, connection queues above the limit go into the backlog queue. If the backlog queue is full, subsequent connect operations fail and return ` + "`" + `nil` + "`" + `. Queued operations (subject to set timeouts) resume once the number of connections in the pool is less than ` + "`" + `pool_size` + "`" + `. If latency is high or throughput is low, try increasing this value. Empirically, this value is larger than ` + "`" + `pool_size` + "`" + `.`,
+																		Default:     booldefault.StaticBool(false),
+																		Description: `If the connection to Redis is proxied (e.g. Envoy), set it ` + "`" + `true` + "`" + `. Set the ` + "`" + `host` + "`" + ` and ` + "`" + `port` + "`" + ` to point to the proxy address. Default: false`,
+																	},
+																	"database": schema.Int64Attribute{
+																		Computed:    true,
+																		Optional:    true,
+																		Default:     int64default.StaticInt64(0),
+																		Description: `Database to use for the Redis connection when using the ` + "`" + `redis` + "`" + ` strategy. Default: 0`,
 																		Validators: []validator.Int64{
 																			int64validator.Between(0, 2147483646),
 																		},
 																	},
-																	"pool_size": schema.Int64Attribute{
-																		Computed:    true,
-																		Optional:    true,
-																		Default:     int64default.StaticInt64(256),
-																		Description: `The size limit for every cosocket connection pool associated with every remote server, per worker process. If neither ` + "`" + `pool_size` + "`" + ` nor ` + "`" + `backlog` + "`" + ` is specified, no pool is created. If ` + "`" + `pool_size` + "`" + ` isn't specified but ` + "`" + `backlog` + "`" + ` is specified, then the pool uses the default value. Try to increase (e.g. 512) this value if latency is high or throughput is low. Default: 256`,
-																		Validators: []validator.Int64{
-																			int64validator.Between(1, 2147483646),
-																		},
-																	},
-																},
-																Description: `Keepalive configuration for the Redis connection.`,
-															},
-															"password": schema.StringAttribute{
-																Optional:  true,
-																Sensitive: true,
-																PlanModifiers: []planmodifier.String{
-																	speakeasy_stringplanmodifier.UseConfigValue(),
-																},
-																MarkdownDescription: `Password to use for Redis connections. If undefined, no AUTH commands are sent to Redis.` + "\n" +
-																	`This field is [referenceable](https://developer.konghq.com/gateway/entities/vault/#how-do-i-reference-secrets-stored-in-a-vault).`,
-															},
-															"port": schema.StringAttribute{
-																Computed: true,
-																Optional: true,
-																MarkdownDescription: `An integer representing a port number between 0 and 65535, inclusive.` + "\n" +
-																	`This field is [referenceable](https://developer.konghq.com/gateway/entities/vault/#how-do-i-reference-secrets-stored-in-a-vault).`,
-															},
-															"read_timeout": schema.Int64Attribute{
-																Computed:    true,
-																Optional:    true,
-																Description: `An integer representing a timeout in milliseconds. Must be between 0 and 2^31-2.`,
-																Validators: []validator.Int64{
-																	int64validator.Between(0, 2147483646),
-																},
-															},
-															"send_timeout": schema.Int64Attribute{
-																Computed:    true,
-																Optional:    true,
-																Description: `An integer representing a timeout in milliseconds. Must be between 0 and 2^31-2.`,
-																Validators: []validator.Int64{
-																	int64validator.Between(0, 2147483646),
-																},
-															},
-															"sentinel": schema.SingleNestedAttribute{
-																Optional: true,
-																Attributes: map[string]schema.Attribute{
-																	"master": schema.StringAttribute{
-																		Optional:    true,
-																		Description: `Sentinel master to use for Redis connections. Defining this value implies using Redis Sentinel.`,
-																	},
-																	"nodes": schema.ListNestedAttribute{
+																	"host": schema.StringAttribute{
+																		Computed: true,
 																		Optional: true,
-																		NestedObject: schema.NestedAttributeObject{
-																			Validators: []validator.Object{
-																				speakeasy_objectvalidators.NotNull(),
-																			},
-																			Attributes: map[string]schema.Attribute{
-																				"host": schema.StringAttribute{
-																					Computed:    true,
-																					Optional:    true,
-																					Default:     stringdefault.StaticString(`127.0.0.1`),
-																					Description: `A string representing a host name, such as example.com. Default: "127.0.0.1"`,
+																		Default:  stringdefault.StaticString(`127.0.0.1`),
+																		MarkdownDescription: `A string representing a host name, such as example.com.` + "\n" +
+																			`This field is [referenceable](https://developer.konghq.com/gateway/entities/vault/#how-do-i-reference-secrets-stored-in-a-vault).` + "\n" +
+																			`Default: "127.0.0.1"`,
+																	},
+																	"keepalive": schema.SingleNestedAttribute{
+																		Optional: true,
+																		Attributes: map[string]schema.Attribute{
+																			"backlog": schema.Int64Attribute{
+																				Optional:    true,
+																				Description: `Limits the total number of opened connections for a pool. If the connection pool is full, connection queues above the limit go into the backlog queue. If the backlog queue is full, subsequent connect operations fail and return ` + "`" + `nil` + "`" + `. Queued operations (subject to set timeouts) resume once the number of connections in the pool is less than ` + "`" + `pool_size` + "`" + `. If latency is high or throughput is low, try increasing this value. Empirically, this value is larger than ` + "`" + `pool_size` + "`" + `.`,
+																				Validators: []validator.Int64{
+																					int64validator.Between(0, 2147483646),
 																				},
-																				"port": schema.Int64Attribute{
-																					Computed:    true,
-																					Optional:    true,
-																					Default:     int64default.StaticInt64(6379),
-																					Description: `An integer representing a port number between 0 and 65535, inclusive. Default: 6379`,
-																					Validators: []validator.Int64{
-																						int64validator.Between(0, 65535),
-																					},
+																			},
+																			"pool_size": schema.Int64Attribute{
+																				Computed:    true,
+																				Optional:    true,
+																				Default:     int64default.StaticInt64(256),
+																				Description: `The size limit for every cosocket connection pool associated with every remote server, per worker process. If neither ` + "`" + `pool_size` + "`" + ` nor ` + "`" + `backlog` + "`" + ` is specified, no pool is created. If ` + "`" + `pool_size` + "`" + ` isn't specified but ` + "`" + `backlog` + "`" + ` is specified, then the pool uses the default value. Try to increase (e.g. 512) this value if latency is high or throughput is low. Default: 256`,
+																				Validators: []validator.Int64{
+																					int64validator.Between(1, 2147483646),
 																				},
 																			},
 																		},
-																		Description: `Sentinel node addresses to use for Redis connections when the ` + "`" + `redis` + "`" + ` strategy is defined. Defining this field implies using a Redis Sentinel. The minimum length of the array is 1 element.`,
-																		Validators: []validator.List{
-																			listvalidator.SizeAtLeast(1),
-																		},
+																		Description: `Keepalive configuration for the Redis connection.`,
 																	},
 																	"password": schema.StringAttribute{
 																		Optional:  true,
@@ -13829,52 +12748,124 @@ func (r *AIGatewayModelResource) Schema(ctx context.Context, req resource.Schema
 																		PlanModifiers: []planmodifier.String{
 																			speakeasy_stringplanmodifier.UseConfigValue(),
 																		},
-																		MarkdownDescription: `Sentinel password to authenticate with a Redis Sentinel instance. If undefined, no AUTH commands are sent to Redis Sentinels.` + "\n" +
+																		MarkdownDescription: `Password to use for Redis connections. If undefined, no AUTH commands are sent to Redis.` + "\n" +
 																			`This field is [referenceable](https://developer.konghq.com/gateway/entities/vault/#how-do-i-reference-secrets-stored-in-a-vault).`,
 																	},
-																	"role": schema.StringAttribute{
+																	"port": schema.StringAttribute{
+																		Computed: true,
+																		Optional: true,
+																		Default:  stringdefault.StaticString(`6379`),
+																		MarkdownDescription: `An integer representing a port number between 0 and 65535, inclusive.` + "\n" +
+																			`This field is [referenceable](https://developer.konghq.com/gateway/entities/vault/#how-do-i-reference-secrets-stored-in-a-vault).` + "\n" +
+																			`Default: "6379"`,
+																	},
+																	"read_timeout": schema.Int64Attribute{
 																		Computed:    true,
 																		Optional:    true,
-																		Description: `Sentinel role to use for Redis connections when the ` + "`" + `redis` + "`" + ` strategy is defined. Defining this value implies using Redis Sentinel. possible known values include one of ["any", "master", "slave"]`,
+																		Default:     int64default.StaticInt64(2000),
+																		Description: `An integer representing a timeout in milliseconds. Must be between 0 and 2^31-2. Default: 2000`,
+																		Validators: []validator.Int64{
+																			int64validator.Between(0, 2147483646),
+																		},
+																	},
+																	"send_timeout": schema.Int64Attribute{
+																		Computed:    true,
+																		Optional:    true,
+																		Default:     int64default.StaticInt64(2000),
+																		Description: `An integer representing a timeout in milliseconds. Must be between 0 and 2^31-2. Default: 2000`,
+																		Validators: []validator.Int64{
+																			int64validator.Between(0, 2147483646),
+																		},
+																	},
+																	"sentinel": schema.SingleNestedAttribute{
+																		Optional: true,
+																		Attributes: map[string]schema.Attribute{
+																			"master": schema.StringAttribute{
+																				Optional:    true,
+																				Description: `Sentinel master to use for Redis connections. Defining this value implies using Redis Sentinel.`,
+																			},
+																			"nodes": schema.ListNestedAttribute{
+																				Optional: true,
+																				NestedObject: schema.NestedAttributeObject{
+																					Validators: []validator.Object{
+																						speakeasy_objectvalidators.NotNull(),
+																					},
+																					Attributes: map[string]schema.Attribute{
+																						"host": schema.StringAttribute{
+																							Computed:    true,
+																							Optional:    true,
+																							Default:     stringdefault.StaticString(`127.0.0.1`),
+																							Description: `A string representing a host name, such as example.com. Default: "127.0.0.1"`,
+																						},
+																						"port": schema.Int64Attribute{
+																							Computed:    true,
+																							Optional:    true,
+																							Default:     int64default.StaticInt64(6379),
+																							Description: `An integer representing a port number between 0 and 65535, inclusive. Default: 6379`,
+																							Validators: []validator.Int64{
+																								int64validator.Between(0, 65535),
+																							},
+																						},
+																					},
+																				},
+																				Description: `Sentinel node addresses to use for Redis connections when the ` + "`" + `redis` + "`" + ` strategy is defined. Defining this field implies using a Redis Sentinel. The minimum length of the array is 1 element.`,
+																				Validators: []validator.List{
+																					listvalidator.SizeAtLeast(1),
+																				},
+																			},
+																			"password": schema.StringAttribute{
+																				Optional:  true,
+																				Sensitive: true,
+																				PlanModifiers: []planmodifier.String{
+																					speakeasy_stringplanmodifier.UseConfigValue(),
+																				},
+																				MarkdownDescription: `Sentinel password to authenticate with a Redis Sentinel instance. If undefined, no AUTH commands are sent to Redis Sentinels.` + "\n" +
+																					`This field is [referenceable](https://developer.konghq.com/gateway/entities/vault/#how-do-i-reference-secrets-stored-in-a-vault).`,
+																			},
+																			"role": schema.StringAttribute{
+																				Computed:    true,
+																				Optional:    true,
+																				Description: `Sentinel role to use for Redis connections when the ` + "`" + `redis` + "`" + ` strategy is defined. Defining this value implies using Redis Sentinel. possible known values include one of ["any", "master", "slave"]`,
+																			},
+																			"username": schema.StringAttribute{
+																				Optional: true,
+																				MarkdownDescription: `Sentinel username to authenticate with a Redis Sentinel instance. If undefined, ACL authentication won't be performed. This requires Redis v6.2.0+.` + "\n" +
+																					`This field is [referenceable](https://developer.konghq.com/gateway/entities/vault/#how-do-i-reference-secrets-stored-in-a-vault).`,
+																			},
+																		},
+																		Description: `Configuration for Redis Sentinel.`,
+																	},
+																	"server_name": schema.StringAttribute{
+																		Optional: true,
+																		MarkdownDescription: `A string representing an SNI (server name indication) value for TLS.` + "\n" +
+																			`This field is [referenceable](https://developer.konghq.com/gateway/entities/vault/#how-do-i-reference-secrets-stored-in-a-vault).`,
+																	},
+																	"ssl": schema.BoolAttribute{
+																		Computed:    true,
+																		Optional:    true,
+																		Default:     booldefault.StaticBool(true),
+																		Description: `If set to true, uses SSL to connect to Redis. Default: true`,
+																	},
+																	"ssl_verify": schema.BoolAttribute{
+																		Computed:    true,
+																		Optional:    true,
+																		Default:     booldefault.StaticBool(true),
+																		Description: `If set to true, verifies the validity of the server SSL certificate. If setting this parameter, also configure ` + "`" + `lua_ssl_trusted_certificate` + "`" + ` in ` + "`" + `kong.conf` + "`" + ` to specify the CA (or server) certificate used by your Redis server. You may also need to configure ` + "`" + `lua_ssl_verify_depth` + "`" + ` accordingly. Default: true`,
 																	},
 																	"username": schema.StringAttribute{
 																		Optional: true,
-																		MarkdownDescription: `Sentinel username to authenticate with a Redis Sentinel instance. If undefined, ACL authentication won't be performed. This requires Redis v6.2.0+.` + "\n" +
+																		MarkdownDescription: `Username to use for Redis connections. If undefined, ACL authentication won't be performed. This requires Redis v6.0.0+. To be compatible with Redis v5.x.y, you can set it to ` + "`" + `default` + "`" + `.` + "\n" +
 																			`This field is [referenceable](https://developer.konghq.com/gateway/entities/vault/#how-do-i-reference-secrets-stored-in-a-vault).`,
 																	},
 																},
-																Description: `Configuration for Redis Sentinel.`,
-															},
-															"server_name": schema.StringAttribute{
-																Optional: true,
-																MarkdownDescription: `A string representing an SNI (server name indication) value for TLS.` + "\n" +
-																	`This field is [referenceable](https://developer.konghq.com/gateway/entities/vault/#how-do-i-reference-secrets-stored-in-a-vault).`,
-															},
-															"ssl": schema.BoolAttribute{
-																Computed:    true,
-																Optional:    true,
-																Description: `If set to true, uses SSL to connect to Redis.`,
-															},
-															"ssl_verify": schema.BoolAttribute{
-																Computed:    true,
-																Optional:    true,
-																Description: `If set to true, verifies the validity of the server SSL certificate. If setting this parameter, also configure ` + "`" + `lua_ssl_trusted_certificate` + "`" + ` in ` + "`" + `kong.conf` + "`" + ` to specify the CA (or server) certificate used by your Redis server. You may also need to configure ` + "`" + `lua_ssl_verify_depth` + "`" + ` accordingly.`,
-															},
-															"type": schema.StringAttribute{
-																Computed: true,
-																Optional: true,
-																PlanModifiers: []planmodifier.String{
-																	stringplanmodifier.RequiresReplaceIfConfigured(),
+																MarkdownDescription: `Stores session affinity state in Redis, so that all data plane nodes share it.` + "\n" +
+																	`Set the inline connection details or reference a Datastore with purpose ` + "`" + `session-affinity` + "`" + `.` + "\n" +
+																	`The Datastore overrides the inline details and must have type ` + "`" + `redis-ee` + "`" + `.`,
+																Validators: []validator.Object{
+																	objectvalidator.ConflictsWith(path.Expressions{
+																		path.MatchRelative().AtParent().AtName("local"),
+																	}...),
 																},
-																Description: `possible known values include one of ["local", "redis"]; Not Null; Requires replacement if changed.`,
-																Validators: []validator.String{
-																	speakeasy_stringvalidators.NotNull(),
-																},
-															},
-															"username": schema.StringAttribute{
-																Optional: true,
-																MarkdownDescription: `Username to use for Redis connections. If undefined, ACL authentication won't be performed. This requires Redis v6.0.0+. To be compatible with Redis v5.x.y, you can set it to ` + "`" + `default` + "`" + `.` + "\n" +
-																	`This field is [referenceable](https://developer.konghq.com/gateway/entities/vault/#how-do-i-reference-secrets-stored-in-a-vault).`,
 															},
 														},
 														Description: `Where session affinity state is stored.`,
@@ -13923,7 +12914,6 @@ func (r *AIGatewayModelResource) Schema(ctx context.Context, req resource.Schema
 										Validators: []validator.Object{
 											objectvalidator.ConflictsWith(path.Expressions{
 												path.MatchRelative().AtParent().AtName("consistent_hashing"),
-												path.MatchRelative().AtParent().AtName("intelligent"),
 												path.MatchRelative().AtParent().AtName("least_connections"),
 												path.MatchRelative().AtParent().AtName("lowest_latency"),
 												path.MatchRelative().AtParent().AtName("priority"),
@@ -14003,264 +12993,216 @@ func (r *AIGatewayModelResource) Schema(ctx context.Context, req resource.Schema
 														Computed: true,
 														Optional: true,
 														Attributes: map[string]schema.Attribute{
-															"cloud_authentication": schema.SingleNestedAttribute{
-																Computed: true,
+															"local": schema.SingleNestedAttribute{
+																Optional: true,
+																MarkdownDescription: `Stores session affinity state in the memory of each data plane node. A request that` + "\n" +
+																	`reaches a different node does not find the earlier target, so the balancer algorithm` + "\n" +
+																	`picks the target.`,
+																Validators: []validator.Object{
+																	objectvalidator.ConflictsWith(path.Expressions{
+																		path.MatchRelative().AtParent().AtName("redis"),
+																	}...),
+																},
+															},
+															"redis": schema.SingleNestedAttribute{
 																Optional: true,
 																Attributes: map[string]schema.Attribute{
-																	"aws": schema.SingleNestedAttribute{
+																	"cloud_authentication": schema.SingleNestedAttribute{
+																		Computed: true,
 																		Optional: true,
 																		Attributes: map[string]schema.Attribute{
-																			"access_key_id": schema.StringAttribute{
+																			"aws": schema.SingleNestedAttribute{
 																				Optional: true,
-																				MarkdownDescription: `AWS Access Key ID to be used for authentication.` + "\n" +
-																					`This field is [referenceable](https://developer.konghq.com/gateway/entities/vault/#how-do-i-reference-secrets-stored-in-a-vault).`,
+																				Attributes: map[string]schema.Attribute{
+																					"access_key_id": schema.StringAttribute{
+																						Optional: true,
+																						MarkdownDescription: `AWS Access Key ID to be used for authentication.` + "\n" +
+																							`This field is [referenceable](https://developer.konghq.com/gateway/entities/vault/#how-do-i-reference-secrets-stored-in-a-vault).`,
+																					},
+																					"assume_role_arn": schema.StringAttribute{
+																						Optional: true,
+																						MarkdownDescription: `The ARN of the IAM role to assume for generating ElastiCache IAM authentication tokens.` + "\n" +
+																							`This field is [referenceable](https://developer.konghq.com/gateway/entities/vault/#how-do-i-reference-secrets-stored-in-a-vault).`,
+																					},
+																					"cache_name": schema.StringAttribute{
+																						Optional: true,
+																						MarkdownDescription: `The name of the AWS Elasticache cluster.` + "\n" +
+																							`This field is [referenceable](https://developer.konghq.com/gateway/entities/vault/#how-do-i-reference-secrets-stored-in-a-vault).`,
+																					},
+																					"is_serverless": schema.BoolAttribute{
+																						Computed:    true,
+																						Optional:    true,
+																						Default:     booldefault.StaticBool(true),
+																						Description: `This flag specifies whether the cluster is serverless. Default: true`,
+																					},
+																					"region": schema.StringAttribute{
+																						Optional: true,
+																						MarkdownDescription: `The region of the AWS ElastiCache cluster.` + "\n" +
+																							`This field is [referenceable](https://developer.konghq.com/gateway/entities/vault/#how-do-i-reference-secrets-stored-in-a-vault).`,
+																					},
+																					"role_session_name": schema.StringAttribute{
+																						Optional: true,
+																						MarkdownDescription: `The session name for the temporary credentials when assuming the IAM role.` + "\n" +
+																							`This field is [referenceable](https://developer.konghq.com/gateway/entities/vault/#how-do-i-reference-secrets-stored-in-a-vault).`,
+																					},
+																					"secret_access_key": schema.StringAttribute{
+																						Optional: true,
+																						MarkdownDescription: `AWS Secret Access Key.` + "\n" +
+																							`This field is [referenceable](https://developer.konghq.com/gateway/entities/vault/#how-do-i-reference-secrets-stored-in-a-vault).`,
+																					},
+																				},
+																				Description: `AWS specific configs for connecting to a Cloud Provider's redis instance.`,
+																				Validators: []validator.Object{
+																					objectvalidator.ConflictsWith(path.Expressions{
+																						path.MatchRelative().AtParent().AtName("azure"),
+																						path.MatchRelative().AtParent().AtName("gcp"),
+																					}...),
+																				},
 																			},
-																			"assume_role_arn": schema.StringAttribute{
+																			"azure": schema.SingleNestedAttribute{
 																				Optional: true,
-																				MarkdownDescription: `The ARN of the IAM role to assume for generating ElastiCache IAM authentication tokens.` + "\n" +
-																					`This field is [referenceable](https://developer.konghq.com/gateway/entities/vault/#how-do-i-reference-secrets-stored-in-a-vault).`,
+																				Attributes: map[string]schema.Attribute{
+																					"client_id": schema.StringAttribute{
+																						Optional: true,
+																						MarkdownDescription: `Azure Client ID.` + "\n" +
+																							`This field is [referenceable](https://developer.konghq.com/gateway/entities/vault/#how-do-i-reference-secrets-stored-in-a-vault).`,
+																					},
+																					"client_secret": schema.StringAttribute{
+																						Optional: true,
+																						MarkdownDescription: `Azure Client Secret.` + "\n" +
+																							`This field is [referenceable](https://developer.konghq.com/gateway/entities/vault/#how-do-i-reference-secrets-stored-in-a-vault).`,
+																					},
+																					"tenant_id": schema.StringAttribute{
+																						Optional: true,
+																						MarkdownDescription: `Azure Tenant ID.` + "\n" +
+																							`This field is [referenceable](https://developer.konghq.com/gateway/entities/vault/#how-do-i-reference-secrets-stored-in-a-vault).`,
+																					},
+																				},
+																				Description: `Azure specific configs for connecting to a Cloud Provider's redis instance.`,
+																				Validators: []validator.Object{
+																					objectvalidator.ConflictsWith(path.Expressions{
+																						path.MatchRelative().AtParent().AtName("aws"),
+																						path.MatchRelative().AtParent().AtName("gcp"),
+																					}...),
+																				},
 																			},
-																			"cache_name": schema.StringAttribute{
+																			"gcp": schema.SingleNestedAttribute{
 																				Optional: true,
-																				MarkdownDescription: `The name of the AWS Elasticache cluster.` + "\n" +
-																					`This field is [referenceable](https://developer.konghq.com/gateway/entities/vault/#how-do-i-reference-secrets-stored-in-a-vault).`,
+																				Attributes: map[string]schema.Attribute{
+																					"service_account_json": schema.StringAttribute{
+																						Optional: true,
+																						MarkdownDescription: `GCP Service Account JSON.` + "\n" +
+																							`This field is [referenceable](https://developer.konghq.com/gateway/entities/vault/#how-do-i-reference-secrets-stored-in-a-vault).`,
+																					},
+																				},
+																				Description: `GCP specific configs for connecting to a Cloud Provider's redis instance.`,
+																				Validators: []validator.Object{
+																					objectvalidator.ConflictsWith(path.Expressions{
+																						path.MatchRelative().AtParent().AtName("aws"),
+																						path.MatchRelative().AtParent().AtName("azure"),
+																					}...),
+																				},
 																			},
-																			"is_serverless": schema.BoolAttribute{
+																		},
+																		Description: `Auth related config for connecting to a Cloud Provider's Redis instance.`,
+																	},
+																	"cluster": schema.SingleNestedAttribute{
+																		Optional: true,
+																		Attributes: map[string]schema.Attribute{
+																			"max_redirections": schema.Int64Attribute{
 																				Computed:    true,
 																				Optional:    true,
-																				Default:     booldefault.StaticBool(true),
-																				Description: `This flag specifies whether the cluster is serverless. Default: true`,
+																				Default:     int64default.StaticInt64(5),
+																				Description: `Maximum retry attempts for redirection. Default: 5`,
+																				Validators: []validator.Int64{
+																					int64validator.Between(0, 2147483646),
+																				},
 																			},
-																			"region": schema.StringAttribute{
+																			"nodes": schema.ListNestedAttribute{
 																				Optional: true,
-																				MarkdownDescription: `The region of the AWS ElastiCache cluster.` + "\n" +
-																					`This field is [referenceable](https://developer.konghq.com/gateway/entities/vault/#how-do-i-reference-secrets-stored-in-a-vault).`,
-																			},
-																			"role_session_name": schema.StringAttribute{
-																				Optional: true,
-																				MarkdownDescription: `The session name for the temporary credentials when assuming the IAM role.` + "\n" +
-																					`This field is [referenceable](https://developer.konghq.com/gateway/entities/vault/#how-do-i-reference-secrets-stored-in-a-vault).`,
-																			},
-																			"secret_access_key": schema.StringAttribute{
-																				Optional: true,
-																				MarkdownDescription: `AWS Secret Access Key.` + "\n" +
-																					`This field is [referenceable](https://developer.konghq.com/gateway/entities/vault/#how-do-i-reference-secrets-stored-in-a-vault).`,
+																				NestedObject: schema.NestedAttributeObject{
+																					Validators: []validator.Object{
+																						speakeasy_objectvalidators.NotNull(),
+																					},
+																					Attributes: map[string]schema.Attribute{
+																						"ip": schema.StringAttribute{
+																							Computed:    true,
+																							Optional:    true,
+																							Default:     stringdefault.StaticString(`127.0.0.1`),
+																							Description: `A string representing a host name, such as example.com. Default: "127.0.0.1"`,
+																						},
+																						"port": schema.Int64Attribute{
+																							Computed:    true,
+																							Optional:    true,
+																							Default:     int64default.StaticInt64(6379),
+																							Description: `An integer representing a port number between 0 and 65535, inclusive. Default: 6379`,
+																							Validators: []validator.Int64{
+																								int64validator.Between(0, 65535),
+																							},
+																						},
+																					},
+																				},
+																				Description: `Cluster addresses to use for Redis connections when the ` + "`" + `redis` + "`" + ` strategy is defined. Defining this field implies using a Redis Cluster. The minimum length of the array is 1 element.`,
+																				Validators: []validator.List{
+																					listvalidator.SizeAtLeast(1),
+																				},
 																			},
 																		},
-																		Description: `AWS specific configs for connecting to a Cloud Provider's redis instance.`,
-																		Validators: []validator.Object{
-																			objectvalidator.ConflictsWith(path.Expressions{
-																				path.MatchRelative().AtParent().AtName("azure"),
-																				path.MatchRelative().AtParent().AtName("gcp"),
-																			}...),
-																		},
+																		Description: `Cluster configuration for the Redis connection.`,
 																	},
-																	"azure": schema.SingleNestedAttribute{
-																		Optional: true,
-																		Attributes: map[string]schema.Attribute{
-																			"client_id": schema.StringAttribute{
-																				Optional: true,
-																				MarkdownDescription: `Azure Client ID.` + "\n" +
-																					`This field is [referenceable](https://developer.konghq.com/gateway/entities/vault/#how-do-i-reference-secrets-stored-in-a-vault).`,
-																			},
-																			"client_secret": schema.StringAttribute{
-																				Optional: true,
-																				MarkdownDescription: `Azure Client Secret.` + "\n" +
-																					`This field is [referenceable](https://developer.konghq.com/gateway/entities/vault/#how-do-i-reference-secrets-stored-in-a-vault).`,
-																			},
-																			"tenant_id": schema.StringAttribute{
-																				Optional: true,
-																				MarkdownDescription: `Azure Tenant ID.` + "\n" +
-																					`This field is [referenceable](https://developer.konghq.com/gateway/entities/vault/#how-do-i-reference-secrets-stored-in-a-vault).`,
-																			},
-																		},
-																		Description: `Azure specific configs for connecting to a Cloud Provider's redis instance.`,
-																		Validators: []validator.Object{
-																			objectvalidator.ConflictsWith(path.Expressions{
-																				path.MatchRelative().AtParent().AtName("aws"),
-																				path.MatchRelative().AtParent().AtName("gcp"),
-																			}...),
-																		},
-																	},
-																	"gcp": schema.SingleNestedAttribute{
-																		Optional: true,
-																		Attributes: map[string]schema.Attribute{
-																			"service_account_json": schema.StringAttribute{
-																				Optional: true,
-																				MarkdownDescription: `GCP Service Account JSON.` + "\n" +
-																					`This field is [referenceable](https://developer.konghq.com/gateway/entities/vault/#how-do-i-reference-secrets-stored-in-a-vault).`,
-																			},
-																		},
-																		Description: `GCP specific configs for connecting to a Cloud Provider's redis instance.`,
-																		Validators: []validator.Object{
-																			objectvalidator.ConflictsWith(path.Expressions{
-																				path.MatchRelative().AtParent().AtName("aws"),
-																				path.MatchRelative().AtParent().AtName("azure"),
-																			}...),
-																		},
-																	},
-																},
-																Description: `Auth related config for connecting to a Cloud Provider's Redis instance.`,
-															},
-															"cluster": schema.SingleNestedAttribute{
-																Optional: true,
-																Attributes: map[string]schema.Attribute{
-																	"max_redirections": schema.Int64Attribute{
+																	"connect_timeout": schema.Int64Attribute{
 																		Computed:    true,
 																		Optional:    true,
-																		Default:     int64default.StaticInt64(5),
-																		Description: `Maximum retry attempts for redirection. Default: 5`,
+																		Default:     int64default.StaticInt64(2000),
+																		Description: `An integer representing a timeout in milliseconds. Must be between 0 and 2^31-2. Default: 2000`,
 																		Validators: []validator.Int64{
 																			int64validator.Between(0, 2147483646),
 																		},
 																	},
-																	"nodes": schema.ListNestedAttribute{
-																		Optional: true,
-																		NestedObject: schema.NestedAttributeObject{
-																			Validators: []validator.Object{
-																				speakeasy_objectvalidators.NotNull(),
-																			},
-																			Attributes: map[string]schema.Attribute{
-																				"ip": schema.StringAttribute{
-																					Computed:    true,
-																					Optional:    true,
-																					Default:     stringdefault.StaticString(`127.0.0.1`),
-																					Description: `A string representing a host name, such as example.com. Default: "127.0.0.1"`,
-																				},
-																				"port": schema.Int64Attribute{
-																					Computed:    true,
-																					Optional:    true,
-																					Default:     int64default.StaticInt64(6379),
-																					Description: `An integer representing a port number between 0 and 65535, inclusive. Default: 6379`,
-																					Validators: []validator.Int64{
-																						int64validator.Between(0, 65535),
-																					},
-																				},
-																			},
-																		},
-																		Description: `Cluster addresses to use for Redis connections when the ` + "`" + `redis` + "`" + ` strategy is defined. Defining this field implies using a Redis Cluster. The minimum length of the array is 1 element.`,
-																		Validators: []validator.List{
-																			listvalidator.SizeAtLeast(1),
-																		},
-																	},
-																},
-																Description: `Cluster configuration for the Redis connection.`,
-															},
-															"connect_timeout": schema.Int64Attribute{
-																Computed:    true,
-																Optional:    true,
-																Description: `An integer representing a timeout in milliseconds. Must be between 0 and 2^31-2.`,
-																Validators: []validator.Int64{
-																	int64validator.Between(0, 2147483646),
-																},
-															},
-															"connection_is_proxied": schema.BoolAttribute{
-																Computed:    true,
-																Optional:    true,
-																Description: `If the connection to Redis is proxied (e.g. Envoy), set it ` + "`" + `true` + "`" + `. Set the ` + "`" + `host` + "`" + ` and ` + "`" + `port` + "`" + ` to point to the proxy address.`,
-															},
-															"database": schema.Int64Attribute{
-																Computed:    true,
-																Optional:    true,
-																Description: `Database to use for the Redis connection when using the ` + "`" + `redis` + "`" + ` strategy`,
-																Validators: []validator.Int64{
-																	int64validator.Between(0, 2147483646),
-																},
-															},
-															"host": schema.StringAttribute{
-																Computed: true,
-																Optional: true,
-																MarkdownDescription: `A string representing a host name, such as example.com.` + "\n" +
-																	`This field is [referenceable](https://developer.konghq.com/gateway/entities/vault/#how-do-i-reference-secrets-stored-in-a-vault).`,
-															},
-															"keepalive": schema.SingleNestedAttribute{
-																Optional: true,
-																Attributes: map[string]schema.Attribute{
-																	"backlog": schema.Int64Attribute{
+																	"connection_is_proxied": schema.BoolAttribute{
+																		Computed:    true,
 																		Optional:    true,
-																		Description: `Limits the total number of opened connections for a pool. If the connection pool is full, connection queues above the limit go into the backlog queue. If the backlog queue is full, subsequent connect operations fail and return ` + "`" + `nil` + "`" + `. Queued operations (subject to set timeouts) resume once the number of connections in the pool is less than ` + "`" + `pool_size` + "`" + `. If latency is high or throughput is low, try increasing this value. Empirically, this value is larger than ` + "`" + `pool_size` + "`" + `.`,
+																		Default:     booldefault.StaticBool(false),
+																		Description: `If the connection to Redis is proxied (e.g. Envoy), set it ` + "`" + `true` + "`" + `. Set the ` + "`" + `host` + "`" + ` and ` + "`" + `port` + "`" + ` to point to the proxy address. Default: false`,
+																	},
+																	"database": schema.Int64Attribute{
+																		Computed:    true,
+																		Optional:    true,
+																		Default:     int64default.StaticInt64(0),
+																		Description: `Database to use for the Redis connection when using the ` + "`" + `redis` + "`" + ` strategy. Default: 0`,
 																		Validators: []validator.Int64{
 																			int64validator.Between(0, 2147483646),
 																		},
 																	},
-																	"pool_size": schema.Int64Attribute{
-																		Computed:    true,
-																		Optional:    true,
-																		Default:     int64default.StaticInt64(256),
-																		Description: `The size limit for every cosocket connection pool associated with every remote server, per worker process. If neither ` + "`" + `pool_size` + "`" + ` nor ` + "`" + `backlog` + "`" + ` is specified, no pool is created. If ` + "`" + `pool_size` + "`" + ` isn't specified but ` + "`" + `backlog` + "`" + ` is specified, then the pool uses the default value. Try to increase (e.g. 512) this value if latency is high or throughput is low. Default: 256`,
-																		Validators: []validator.Int64{
-																			int64validator.Between(1, 2147483646),
-																		},
-																	},
-																},
-																Description: `Keepalive configuration for the Redis connection.`,
-															},
-															"password": schema.StringAttribute{
-																Optional:  true,
-																Sensitive: true,
-																PlanModifiers: []planmodifier.String{
-																	speakeasy_stringplanmodifier.UseConfigValue(),
-																},
-																MarkdownDescription: `Password to use for Redis connections. If undefined, no AUTH commands are sent to Redis.` + "\n" +
-																	`This field is [referenceable](https://developer.konghq.com/gateway/entities/vault/#how-do-i-reference-secrets-stored-in-a-vault).`,
-															},
-															"port": schema.StringAttribute{
-																Computed: true,
-																Optional: true,
-																MarkdownDescription: `An integer representing a port number between 0 and 65535, inclusive.` + "\n" +
-																	`This field is [referenceable](https://developer.konghq.com/gateway/entities/vault/#how-do-i-reference-secrets-stored-in-a-vault).`,
-															},
-															"read_timeout": schema.Int64Attribute{
-																Computed:    true,
-																Optional:    true,
-																Description: `An integer representing a timeout in milliseconds. Must be between 0 and 2^31-2.`,
-																Validators: []validator.Int64{
-																	int64validator.Between(0, 2147483646),
-																},
-															},
-															"send_timeout": schema.Int64Attribute{
-																Computed:    true,
-																Optional:    true,
-																Description: `An integer representing a timeout in milliseconds. Must be between 0 and 2^31-2.`,
-																Validators: []validator.Int64{
-																	int64validator.Between(0, 2147483646),
-																},
-															},
-															"sentinel": schema.SingleNestedAttribute{
-																Optional: true,
-																Attributes: map[string]schema.Attribute{
-																	"master": schema.StringAttribute{
-																		Optional:    true,
-																		Description: `Sentinel master to use for Redis connections. Defining this value implies using Redis Sentinel.`,
-																	},
-																	"nodes": schema.ListNestedAttribute{
+																	"host": schema.StringAttribute{
+																		Computed: true,
 																		Optional: true,
-																		NestedObject: schema.NestedAttributeObject{
-																			Validators: []validator.Object{
-																				speakeasy_objectvalidators.NotNull(),
-																			},
-																			Attributes: map[string]schema.Attribute{
-																				"host": schema.StringAttribute{
-																					Computed:    true,
-																					Optional:    true,
-																					Default:     stringdefault.StaticString(`127.0.0.1`),
-																					Description: `A string representing a host name, such as example.com. Default: "127.0.0.1"`,
+																		Default:  stringdefault.StaticString(`127.0.0.1`),
+																		MarkdownDescription: `A string representing a host name, such as example.com.` + "\n" +
+																			`This field is [referenceable](https://developer.konghq.com/gateway/entities/vault/#how-do-i-reference-secrets-stored-in-a-vault).` + "\n" +
+																			`Default: "127.0.0.1"`,
+																	},
+																	"keepalive": schema.SingleNestedAttribute{
+																		Optional: true,
+																		Attributes: map[string]schema.Attribute{
+																			"backlog": schema.Int64Attribute{
+																				Optional:    true,
+																				Description: `Limits the total number of opened connections for a pool. If the connection pool is full, connection queues above the limit go into the backlog queue. If the backlog queue is full, subsequent connect operations fail and return ` + "`" + `nil` + "`" + `. Queued operations (subject to set timeouts) resume once the number of connections in the pool is less than ` + "`" + `pool_size` + "`" + `. If latency is high or throughput is low, try increasing this value. Empirically, this value is larger than ` + "`" + `pool_size` + "`" + `.`,
+																				Validators: []validator.Int64{
+																					int64validator.Between(0, 2147483646),
 																				},
-																				"port": schema.Int64Attribute{
-																					Computed:    true,
-																					Optional:    true,
-																					Default:     int64default.StaticInt64(6379),
-																					Description: `An integer representing a port number between 0 and 65535, inclusive. Default: 6379`,
-																					Validators: []validator.Int64{
-																						int64validator.Between(0, 65535),
-																					},
+																			},
+																			"pool_size": schema.Int64Attribute{
+																				Computed:    true,
+																				Optional:    true,
+																				Default:     int64default.StaticInt64(256),
+																				Description: `The size limit for every cosocket connection pool associated with every remote server, per worker process. If neither ` + "`" + `pool_size` + "`" + ` nor ` + "`" + `backlog` + "`" + ` is specified, no pool is created. If ` + "`" + `pool_size` + "`" + ` isn't specified but ` + "`" + `backlog` + "`" + ` is specified, then the pool uses the default value. Try to increase (e.g. 512) this value if latency is high or throughput is low. Default: 256`,
+																				Validators: []validator.Int64{
+																					int64validator.Between(1, 2147483646),
 																				},
 																			},
 																		},
-																		Description: `Sentinel node addresses to use for Redis connections when the ` + "`" + `redis` + "`" + ` strategy is defined. Defining this field implies using a Redis Sentinel. The minimum length of the array is 1 element.`,
-																		Validators: []validator.List{
-																			listvalidator.SizeAtLeast(1),
-																		},
+																		Description: `Keepalive configuration for the Redis connection.`,
 																	},
 																	"password": schema.StringAttribute{
 																		Optional:  true,
@@ -14268,52 +13210,124 @@ func (r *AIGatewayModelResource) Schema(ctx context.Context, req resource.Schema
 																		PlanModifiers: []planmodifier.String{
 																			speakeasy_stringplanmodifier.UseConfigValue(),
 																		},
-																		MarkdownDescription: `Sentinel password to authenticate with a Redis Sentinel instance. If undefined, no AUTH commands are sent to Redis Sentinels.` + "\n" +
+																		MarkdownDescription: `Password to use for Redis connections. If undefined, no AUTH commands are sent to Redis.` + "\n" +
 																			`This field is [referenceable](https://developer.konghq.com/gateway/entities/vault/#how-do-i-reference-secrets-stored-in-a-vault).`,
 																	},
-																	"role": schema.StringAttribute{
+																	"port": schema.StringAttribute{
+																		Computed: true,
+																		Optional: true,
+																		Default:  stringdefault.StaticString(`6379`),
+																		MarkdownDescription: `An integer representing a port number between 0 and 65535, inclusive.` + "\n" +
+																			`This field is [referenceable](https://developer.konghq.com/gateway/entities/vault/#how-do-i-reference-secrets-stored-in-a-vault).` + "\n" +
+																			`Default: "6379"`,
+																	},
+																	"read_timeout": schema.Int64Attribute{
 																		Computed:    true,
 																		Optional:    true,
-																		Description: `Sentinel role to use for Redis connections when the ` + "`" + `redis` + "`" + ` strategy is defined. Defining this value implies using Redis Sentinel. possible known values include one of ["any", "master", "slave"]`,
+																		Default:     int64default.StaticInt64(2000),
+																		Description: `An integer representing a timeout in milliseconds. Must be between 0 and 2^31-2. Default: 2000`,
+																		Validators: []validator.Int64{
+																			int64validator.Between(0, 2147483646),
+																		},
+																	},
+																	"send_timeout": schema.Int64Attribute{
+																		Computed:    true,
+																		Optional:    true,
+																		Default:     int64default.StaticInt64(2000),
+																		Description: `An integer representing a timeout in milliseconds. Must be between 0 and 2^31-2. Default: 2000`,
+																		Validators: []validator.Int64{
+																			int64validator.Between(0, 2147483646),
+																		},
+																	},
+																	"sentinel": schema.SingleNestedAttribute{
+																		Optional: true,
+																		Attributes: map[string]schema.Attribute{
+																			"master": schema.StringAttribute{
+																				Optional:    true,
+																				Description: `Sentinel master to use for Redis connections. Defining this value implies using Redis Sentinel.`,
+																			},
+																			"nodes": schema.ListNestedAttribute{
+																				Optional: true,
+																				NestedObject: schema.NestedAttributeObject{
+																					Validators: []validator.Object{
+																						speakeasy_objectvalidators.NotNull(),
+																					},
+																					Attributes: map[string]schema.Attribute{
+																						"host": schema.StringAttribute{
+																							Computed:    true,
+																							Optional:    true,
+																							Default:     stringdefault.StaticString(`127.0.0.1`),
+																							Description: `A string representing a host name, such as example.com. Default: "127.0.0.1"`,
+																						},
+																						"port": schema.Int64Attribute{
+																							Computed:    true,
+																							Optional:    true,
+																							Default:     int64default.StaticInt64(6379),
+																							Description: `An integer representing a port number between 0 and 65535, inclusive. Default: 6379`,
+																							Validators: []validator.Int64{
+																								int64validator.Between(0, 65535),
+																							},
+																						},
+																					},
+																				},
+																				Description: `Sentinel node addresses to use for Redis connections when the ` + "`" + `redis` + "`" + ` strategy is defined. Defining this field implies using a Redis Sentinel. The minimum length of the array is 1 element.`,
+																				Validators: []validator.List{
+																					listvalidator.SizeAtLeast(1),
+																				},
+																			},
+																			"password": schema.StringAttribute{
+																				Optional:  true,
+																				Sensitive: true,
+																				PlanModifiers: []planmodifier.String{
+																					speakeasy_stringplanmodifier.UseConfigValue(),
+																				},
+																				MarkdownDescription: `Sentinel password to authenticate with a Redis Sentinel instance. If undefined, no AUTH commands are sent to Redis Sentinels.` + "\n" +
+																					`This field is [referenceable](https://developer.konghq.com/gateway/entities/vault/#how-do-i-reference-secrets-stored-in-a-vault).`,
+																			},
+																			"role": schema.StringAttribute{
+																				Computed:    true,
+																				Optional:    true,
+																				Description: `Sentinel role to use for Redis connections when the ` + "`" + `redis` + "`" + ` strategy is defined. Defining this value implies using Redis Sentinel. possible known values include one of ["any", "master", "slave"]`,
+																			},
+																			"username": schema.StringAttribute{
+																				Optional: true,
+																				MarkdownDescription: `Sentinel username to authenticate with a Redis Sentinel instance. If undefined, ACL authentication won't be performed. This requires Redis v6.2.0+.` + "\n" +
+																					`This field is [referenceable](https://developer.konghq.com/gateway/entities/vault/#how-do-i-reference-secrets-stored-in-a-vault).`,
+																			},
+																		},
+																		Description: `Configuration for Redis Sentinel.`,
+																	},
+																	"server_name": schema.StringAttribute{
+																		Optional: true,
+																		MarkdownDescription: `A string representing an SNI (server name indication) value for TLS.` + "\n" +
+																			`This field is [referenceable](https://developer.konghq.com/gateway/entities/vault/#how-do-i-reference-secrets-stored-in-a-vault).`,
+																	},
+																	"ssl": schema.BoolAttribute{
+																		Computed:    true,
+																		Optional:    true,
+																		Default:     booldefault.StaticBool(true),
+																		Description: `If set to true, uses SSL to connect to Redis. Default: true`,
+																	},
+																	"ssl_verify": schema.BoolAttribute{
+																		Computed:    true,
+																		Optional:    true,
+																		Default:     booldefault.StaticBool(true),
+																		Description: `If set to true, verifies the validity of the server SSL certificate. If setting this parameter, also configure ` + "`" + `lua_ssl_trusted_certificate` + "`" + ` in ` + "`" + `kong.conf` + "`" + ` to specify the CA (or server) certificate used by your Redis server. You may also need to configure ` + "`" + `lua_ssl_verify_depth` + "`" + ` accordingly. Default: true`,
 																	},
 																	"username": schema.StringAttribute{
 																		Optional: true,
-																		MarkdownDescription: `Sentinel username to authenticate with a Redis Sentinel instance. If undefined, ACL authentication won't be performed. This requires Redis v6.2.0+.` + "\n" +
+																		MarkdownDescription: `Username to use for Redis connections. If undefined, ACL authentication won't be performed. This requires Redis v6.0.0+. To be compatible with Redis v5.x.y, you can set it to ` + "`" + `default` + "`" + `.` + "\n" +
 																			`This field is [referenceable](https://developer.konghq.com/gateway/entities/vault/#how-do-i-reference-secrets-stored-in-a-vault).`,
 																	},
 																},
-																Description: `Configuration for Redis Sentinel.`,
-															},
-															"server_name": schema.StringAttribute{
-																Optional: true,
-																MarkdownDescription: `A string representing an SNI (server name indication) value for TLS.` + "\n" +
-																	`This field is [referenceable](https://developer.konghq.com/gateway/entities/vault/#how-do-i-reference-secrets-stored-in-a-vault).`,
-															},
-															"ssl": schema.BoolAttribute{
-																Computed:    true,
-																Optional:    true,
-																Description: `If set to true, uses SSL to connect to Redis.`,
-															},
-															"ssl_verify": schema.BoolAttribute{
-																Computed:    true,
-																Optional:    true,
-																Description: `If set to true, verifies the validity of the server SSL certificate. If setting this parameter, also configure ` + "`" + `lua_ssl_trusted_certificate` + "`" + ` in ` + "`" + `kong.conf` + "`" + ` to specify the CA (or server) certificate used by your Redis server. You may also need to configure ` + "`" + `lua_ssl_verify_depth` + "`" + ` accordingly.`,
-															},
-															"type": schema.StringAttribute{
-																Computed: true,
-																Optional: true,
-																PlanModifiers: []planmodifier.String{
-																	stringplanmodifier.RequiresReplaceIfConfigured(),
+																MarkdownDescription: `Stores session affinity state in Redis, so that all data plane nodes share it.` + "\n" +
+																	`Set the inline connection details or reference a Datastore with purpose ` + "`" + `session-affinity` + "`" + `.` + "\n" +
+																	`The Datastore overrides the inline details and must have type ` + "`" + `redis-ee` + "`" + `.`,
+																Validators: []validator.Object{
+																	objectvalidator.ConflictsWith(path.Expressions{
+																		path.MatchRelative().AtParent().AtName("local"),
+																	}...),
 																},
-																Description: `possible known values include one of ["local", "redis"]; Not Null; Requires replacement if changed.`,
-																Validators: []validator.String{
-																	speakeasy_stringvalidators.NotNull(),
-																},
-															},
-															"username": schema.StringAttribute{
-																Optional: true,
-																MarkdownDescription: `Username to use for Redis connections. If undefined, ACL authentication won't be performed. This requires Redis v6.0.0+. To be compatible with Redis v5.x.y, you can set it to ` + "`" + `default` + "`" + `.` + "\n" +
-																	`This field is [referenceable](https://developer.konghq.com/gateway/entities/vault/#how-do-i-reference-secrets-stored-in-a-vault).`,
 															},
 														},
 														Description: `Where session affinity state is stored.`,
@@ -14356,7 +13370,6 @@ func (r *AIGatewayModelResource) Schema(ctx context.Context, req resource.Schema
 										Validators: []validator.Object{
 											objectvalidator.ConflictsWith(path.Expressions{
 												path.MatchRelative().AtParent().AtName("consistent_hashing"),
-												path.MatchRelative().AtParent().AtName("intelligent"),
 												path.MatchRelative().AtParent().AtName("least_connections"),
 												path.MatchRelative().AtParent().AtName("lowest_latency"),
 												path.MatchRelative().AtParent().AtName("lowest_usage"),
@@ -14436,264 +13449,216 @@ func (r *AIGatewayModelResource) Schema(ctx context.Context, req resource.Schema
 														Computed: true,
 														Optional: true,
 														Attributes: map[string]schema.Attribute{
-															"cloud_authentication": schema.SingleNestedAttribute{
-																Computed: true,
+															"local": schema.SingleNestedAttribute{
+																Optional: true,
+																MarkdownDescription: `Stores session affinity state in the memory of each data plane node. A request that` + "\n" +
+																	`reaches a different node does not find the earlier target, so the balancer algorithm` + "\n" +
+																	`picks the target.`,
+																Validators: []validator.Object{
+																	objectvalidator.ConflictsWith(path.Expressions{
+																		path.MatchRelative().AtParent().AtName("redis"),
+																	}...),
+																},
+															},
+															"redis": schema.SingleNestedAttribute{
 																Optional: true,
 																Attributes: map[string]schema.Attribute{
-																	"aws": schema.SingleNestedAttribute{
+																	"cloud_authentication": schema.SingleNestedAttribute{
+																		Computed: true,
 																		Optional: true,
 																		Attributes: map[string]schema.Attribute{
-																			"access_key_id": schema.StringAttribute{
+																			"aws": schema.SingleNestedAttribute{
 																				Optional: true,
-																				MarkdownDescription: `AWS Access Key ID to be used for authentication.` + "\n" +
-																					`This field is [referenceable](https://developer.konghq.com/gateway/entities/vault/#how-do-i-reference-secrets-stored-in-a-vault).`,
+																				Attributes: map[string]schema.Attribute{
+																					"access_key_id": schema.StringAttribute{
+																						Optional: true,
+																						MarkdownDescription: `AWS Access Key ID to be used for authentication.` + "\n" +
+																							`This field is [referenceable](https://developer.konghq.com/gateway/entities/vault/#how-do-i-reference-secrets-stored-in-a-vault).`,
+																					},
+																					"assume_role_arn": schema.StringAttribute{
+																						Optional: true,
+																						MarkdownDescription: `The ARN of the IAM role to assume for generating ElastiCache IAM authentication tokens.` + "\n" +
+																							`This field is [referenceable](https://developer.konghq.com/gateway/entities/vault/#how-do-i-reference-secrets-stored-in-a-vault).`,
+																					},
+																					"cache_name": schema.StringAttribute{
+																						Optional: true,
+																						MarkdownDescription: `The name of the AWS Elasticache cluster.` + "\n" +
+																							`This field is [referenceable](https://developer.konghq.com/gateway/entities/vault/#how-do-i-reference-secrets-stored-in-a-vault).`,
+																					},
+																					"is_serverless": schema.BoolAttribute{
+																						Computed:    true,
+																						Optional:    true,
+																						Default:     booldefault.StaticBool(true),
+																						Description: `This flag specifies whether the cluster is serverless. Default: true`,
+																					},
+																					"region": schema.StringAttribute{
+																						Optional: true,
+																						MarkdownDescription: `The region of the AWS ElastiCache cluster.` + "\n" +
+																							`This field is [referenceable](https://developer.konghq.com/gateway/entities/vault/#how-do-i-reference-secrets-stored-in-a-vault).`,
+																					},
+																					"role_session_name": schema.StringAttribute{
+																						Optional: true,
+																						MarkdownDescription: `The session name for the temporary credentials when assuming the IAM role.` + "\n" +
+																							`This field is [referenceable](https://developer.konghq.com/gateway/entities/vault/#how-do-i-reference-secrets-stored-in-a-vault).`,
+																					},
+																					"secret_access_key": schema.StringAttribute{
+																						Optional: true,
+																						MarkdownDescription: `AWS Secret Access Key.` + "\n" +
+																							`This field is [referenceable](https://developer.konghq.com/gateway/entities/vault/#how-do-i-reference-secrets-stored-in-a-vault).`,
+																					},
+																				},
+																				Description: `AWS specific configs for connecting to a Cloud Provider's redis instance.`,
+																				Validators: []validator.Object{
+																					objectvalidator.ConflictsWith(path.Expressions{
+																						path.MatchRelative().AtParent().AtName("azure"),
+																						path.MatchRelative().AtParent().AtName("gcp"),
+																					}...),
+																				},
 																			},
-																			"assume_role_arn": schema.StringAttribute{
+																			"azure": schema.SingleNestedAttribute{
 																				Optional: true,
-																				MarkdownDescription: `The ARN of the IAM role to assume for generating ElastiCache IAM authentication tokens.` + "\n" +
-																					`This field is [referenceable](https://developer.konghq.com/gateway/entities/vault/#how-do-i-reference-secrets-stored-in-a-vault).`,
+																				Attributes: map[string]schema.Attribute{
+																					"client_id": schema.StringAttribute{
+																						Optional: true,
+																						MarkdownDescription: `Azure Client ID.` + "\n" +
+																							`This field is [referenceable](https://developer.konghq.com/gateway/entities/vault/#how-do-i-reference-secrets-stored-in-a-vault).`,
+																					},
+																					"client_secret": schema.StringAttribute{
+																						Optional: true,
+																						MarkdownDescription: `Azure Client Secret.` + "\n" +
+																							`This field is [referenceable](https://developer.konghq.com/gateway/entities/vault/#how-do-i-reference-secrets-stored-in-a-vault).`,
+																					},
+																					"tenant_id": schema.StringAttribute{
+																						Optional: true,
+																						MarkdownDescription: `Azure Tenant ID.` + "\n" +
+																							`This field is [referenceable](https://developer.konghq.com/gateway/entities/vault/#how-do-i-reference-secrets-stored-in-a-vault).`,
+																					},
+																				},
+																				Description: `Azure specific configs for connecting to a Cloud Provider's redis instance.`,
+																				Validators: []validator.Object{
+																					objectvalidator.ConflictsWith(path.Expressions{
+																						path.MatchRelative().AtParent().AtName("aws"),
+																						path.MatchRelative().AtParent().AtName("gcp"),
+																					}...),
+																				},
 																			},
-																			"cache_name": schema.StringAttribute{
+																			"gcp": schema.SingleNestedAttribute{
 																				Optional: true,
-																				MarkdownDescription: `The name of the AWS Elasticache cluster.` + "\n" +
-																					`This field is [referenceable](https://developer.konghq.com/gateway/entities/vault/#how-do-i-reference-secrets-stored-in-a-vault).`,
+																				Attributes: map[string]schema.Attribute{
+																					"service_account_json": schema.StringAttribute{
+																						Optional: true,
+																						MarkdownDescription: `GCP Service Account JSON.` + "\n" +
+																							`This field is [referenceable](https://developer.konghq.com/gateway/entities/vault/#how-do-i-reference-secrets-stored-in-a-vault).`,
+																					},
+																				},
+																				Description: `GCP specific configs for connecting to a Cloud Provider's redis instance.`,
+																				Validators: []validator.Object{
+																					objectvalidator.ConflictsWith(path.Expressions{
+																						path.MatchRelative().AtParent().AtName("aws"),
+																						path.MatchRelative().AtParent().AtName("azure"),
+																					}...),
+																				},
 																			},
-																			"is_serverless": schema.BoolAttribute{
+																		},
+																		Description: `Auth related config for connecting to a Cloud Provider's Redis instance.`,
+																	},
+																	"cluster": schema.SingleNestedAttribute{
+																		Optional: true,
+																		Attributes: map[string]schema.Attribute{
+																			"max_redirections": schema.Int64Attribute{
 																				Computed:    true,
 																				Optional:    true,
-																				Default:     booldefault.StaticBool(true),
-																				Description: `This flag specifies whether the cluster is serverless. Default: true`,
+																				Default:     int64default.StaticInt64(5),
+																				Description: `Maximum retry attempts for redirection. Default: 5`,
+																				Validators: []validator.Int64{
+																					int64validator.Between(0, 2147483646),
+																				},
 																			},
-																			"region": schema.StringAttribute{
+																			"nodes": schema.ListNestedAttribute{
 																				Optional: true,
-																				MarkdownDescription: `The region of the AWS ElastiCache cluster.` + "\n" +
-																					`This field is [referenceable](https://developer.konghq.com/gateway/entities/vault/#how-do-i-reference-secrets-stored-in-a-vault).`,
-																			},
-																			"role_session_name": schema.StringAttribute{
-																				Optional: true,
-																				MarkdownDescription: `The session name for the temporary credentials when assuming the IAM role.` + "\n" +
-																					`This field is [referenceable](https://developer.konghq.com/gateway/entities/vault/#how-do-i-reference-secrets-stored-in-a-vault).`,
-																			},
-																			"secret_access_key": schema.StringAttribute{
-																				Optional: true,
-																				MarkdownDescription: `AWS Secret Access Key.` + "\n" +
-																					`This field is [referenceable](https://developer.konghq.com/gateway/entities/vault/#how-do-i-reference-secrets-stored-in-a-vault).`,
+																				NestedObject: schema.NestedAttributeObject{
+																					Validators: []validator.Object{
+																						speakeasy_objectvalidators.NotNull(),
+																					},
+																					Attributes: map[string]schema.Attribute{
+																						"ip": schema.StringAttribute{
+																							Computed:    true,
+																							Optional:    true,
+																							Default:     stringdefault.StaticString(`127.0.0.1`),
+																							Description: `A string representing a host name, such as example.com. Default: "127.0.0.1"`,
+																						},
+																						"port": schema.Int64Attribute{
+																							Computed:    true,
+																							Optional:    true,
+																							Default:     int64default.StaticInt64(6379),
+																							Description: `An integer representing a port number between 0 and 65535, inclusive. Default: 6379`,
+																							Validators: []validator.Int64{
+																								int64validator.Between(0, 65535),
+																							},
+																						},
+																					},
+																				},
+																				Description: `Cluster addresses to use for Redis connections when the ` + "`" + `redis` + "`" + ` strategy is defined. Defining this field implies using a Redis Cluster. The minimum length of the array is 1 element.`,
+																				Validators: []validator.List{
+																					listvalidator.SizeAtLeast(1),
+																				},
 																			},
 																		},
-																		Description: `AWS specific configs for connecting to a Cloud Provider's redis instance.`,
-																		Validators: []validator.Object{
-																			objectvalidator.ConflictsWith(path.Expressions{
-																				path.MatchRelative().AtParent().AtName("azure"),
-																				path.MatchRelative().AtParent().AtName("gcp"),
-																			}...),
-																		},
+																		Description: `Cluster configuration for the Redis connection.`,
 																	},
-																	"azure": schema.SingleNestedAttribute{
-																		Optional: true,
-																		Attributes: map[string]schema.Attribute{
-																			"client_id": schema.StringAttribute{
-																				Optional: true,
-																				MarkdownDescription: `Azure Client ID.` + "\n" +
-																					`This field is [referenceable](https://developer.konghq.com/gateway/entities/vault/#how-do-i-reference-secrets-stored-in-a-vault).`,
-																			},
-																			"client_secret": schema.StringAttribute{
-																				Optional: true,
-																				MarkdownDescription: `Azure Client Secret.` + "\n" +
-																					`This field is [referenceable](https://developer.konghq.com/gateway/entities/vault/#how-do-i-reference-secrets-stored-in-a-vault).`,
-																			},
-																			"tenant_id": schema.StringAttribute{
-																				Optional: true,
-																				MarkdownDescription: `Azure Tenant ID.` + "\n" +
-																					`This field is [referenceable](https://developer.konghq.com/gateway/entities/vault/#how-do-i-reference-secrets-stored-in-a-vault).`,
-																			},
-																		},
-																		Description: `Azure specific configs for connecting to a Cloud Provider's redis instance.`,
-																		Validators: []validator.Object{
-																			objectvalidator.ConflictsWith(path.Expressions{
-																				path.MatchRelative().AtParent().AtName("aws"),
-																				path.MatchRelative().AtParent().AtName("gcp"),
-																			}...),
-																		},
-																	},
-																	"gcp": schema.SingleNestedAttribute{
-																		Optional: true,
-																		Attributes: map[string]schema.Attribute{
-																			"service_account_json": schema.StringAttribute{
-																				Optional: true,
-																				MarkdownDescription: `GCP Service Account JSON.` + "\n" +
-																					`This field is [referenceable](https://developer.konghq.com/gateway/entities/vault/#how-do-i-reference-secrets-stored-in-a-vault).`,
-																			},
-																		},
-																		Description: `GCP specific configs for connecting to a Cloud Provider's redis instance.`,
-																		Validators: []validator.Object{
-																			objectvalidator.ConflictsWith(path.Expressions{
-																				path.MatchRelative().AtParent().AtName("aws"),
-																				path.MatchRelative().AtParent().AtName("azure"),
-																			}...),
-																		},
-																	},
-																},
-																Description: `Auth related config for connecting to a Cloud Provider's Redis instance.`,
-															},
-															"cluster": schema.SingleNestedAttribute{
-																Optional: true,
-																Attributes: map[string]schema.Attribute{
-																	"max_redirections": schema.Int64Attribute{
+																	"connect_timeout": schema.Int64Attribute{
 																		Computed:    true,
 																		Optional:    true,
-																		Default:     int64default.StaticInt64(5),
-																		Description: `Maximum retry attempts for redirection. Default: 5`,
+																		Default:     int64default.StaticInt64(2000),
+																		Description: `An integer representing a timeout in milliseconds. Must be between 0 and 2^31-2. Default: 2000`,
 																		Validators: []validator.Int64{
 																			int64validator.Between(0, 2147483646),
 																		},
 																	},
-																	"nodes": schema.ListNestedAttribute{
-																		Optional: true,
-																		NestedObject: schema.NestedAttributeObject{
-																			Validators: []validator.Object{
-																				speakeasy_objectvalidators.NotNull(),
-																			},
-																			Attributes: map[string]schema.Attribute{
-																				"ip": schema.StringAttribute{
-																					Computed:    true,
-																					Optional:    true,
-																					Default:     stringdefault.StaticString(`127.0.0.1`),
-																					Description: `A string representing a host name, such as example.com. Default: "127.0.0.1"`,
-																				},
-																				"port": schema.Int64Attribute{
-																					Computed:    true,
-																					Optional:    true,
-																					Default:     int64default.StaticInt64(6379),
-																					Description: `An integer representing a port number between 0 and 65535, inclusive. Default: 6379`,
-																					Validators: []validator.Int64{
-																						int64validator.Between(0, 65535),
-																					},
-																				},
-																			},
-																		},
-																		Description: `Cluster addresses to use for Redis connections when the ` + "`" + `redis` + "`" + ` strategy is defined. Defining this field implies using a Redis Cluster. The minimum length of the array is 1 element.`,
-																		Validators: []validator.List{
-																			listvalidator.SizeAtLeast(1),
-																		},
-																	},
-																},
-																Description: `Cluster configuration for the Redis connection.`,
-															},
-															"connect_timeout": schema.Int64Attribute{
-																Computed:    true,
-																Optional:    true,
-																Description: `An integer representing a timeout in milliseconds. Must be between 0 and 2^31-2.`,
-																Validators: []validator.Int64{
-																	int64validator.Between(0, 2147483646),
-																},
-															},
-															"connection_is_proxied": schema.BoolAttribute{
-																Computed:    true,
-																Optional:    true,
-																Description: `If the connection to Redis is proxied (e.g. Envoy), set it ` + "`" + `true` + "`" + `. Set the ` + "`" + `host` + "`" + ` and ` + "`" + `port` + "`" + ` to point to the proxy address.`,
-															},
-															"database": schema.Int64Attribute{
-																Computed:    true,
-																Optional:    true,
-																Description: `Database to use for the Redis connection when using the ` + "`" + `redis` + "`" + ` strategy`,
-																Validators: []validator.Int64{
-																	int64validator.Between(0, 2147483646),
-																},
-															},
-															"host": schema.StringAttribute{
-																Computed: true,
-																Optional: true,
-																MarkdownDescription: `A string representing a host name, such as example.com.` + "\n" +
-																	`This field is [referenceable](https://developer.konghq.com/gateway/entities/vault/#how-do-i-reference-secrets-stored-in-a-vault).`,
-															},
-															"keepalive": schema.SingleNestedAttribute{
-																Optional: true,
-																Attributes: map[string]schema.Attribute{
-																	"backlog": schema.Int64Attribute{
+																	"connection_is_proxied": schema.BoolAttribute{
+																		Computed:    true,
 																		Optional:    true,
-																		Description: `Limits the total number of opened connections for a pool. If the connection pool is full, connection queues above the limit go into the backlog queue. If the backlog queue is full, subsequent connect operations fail and return ` + "`" + `nil` + "`" + `. Queued operations (subject to set timeouts) resume once the number of connections in the pool is less than ` + "`" + `pool_size` + "`" + `. If latency is high or throughput is low, try increasing this value. Empirically, this value is larger than ` + "`" + `pool_size` + "`" + `.`,
+																		Default:     booldefault.StaticBool(false),
+																		Description: `If the connection to Redis is proxied (e.g. Envoy), set it ` + "`" + `true` + "`" + `. Set the ` + "`" + `host` + "`" + ` and ` + "`" + `port` + "`" + ` to point to the proxy address. Default: false`,
+																	},
+																	"database": schema.Int64Attribute{
+																		Computed:    true,
+																		Optional:    true,
+																		Default:     int64default.StaticInt64(0),
+																		Description: `Database to use for the Redis connection when using the ` + "`" + `redis` + "`" + ` strategy. Default: 0`,
 																		Validators: []validator.Int64{
 																			int64validator.Between(0, 2147483646),
 																		},
 																	},
-																	"pool_size": schema.Int64Attribute{
-																		Computed:    true,
-																		Optional:    true,
-																		Default:     int64default.StaticInt64(256),
-																		Description: `The size limit for every cosocket connection pool associated with every remote server, per worker process. If neither ` + "`" + `pool_size` + "`" + ` nor ` + "`" + `backlog` + "`" + ` is specified, no pool is created. If ` + "`" + `pool_size` + "`" + ` isn't specified but ` + "`" + `backlog` + "`" + ` is specified, then the pool uses the default value. Try to increase (e.g. 512) this value if latency is high or throughput is low. Default: 256`,
-																		Validators: []validator.Int64{
-																			int64validator.Between(1, 2147483646),
-																		},
-																	},
-																},
-																Description: `Keepalive configuration for the Redis connection.`,
-															},
-															"password": schema.StringAttribute{
-																Optional:  true,
-																Sensitive: true,
-																PlanModifiers: []planmodifier.String{
-																	speakeasy_stringplanmodifier.UseConfigValue(),
-																},
-																MarkdownDescription: `Password to use for Redis connections. If undefined, no AUTH commands are sent to Redis.` + "\n" +
-																	`This field is [referenceable](https://developer.konghq.com/gateway/entities/vault/#how-do-i-reference-secrets-stored-in-a-vault).`,
-															},
-															"port": schema.StringAttribute{
-																Computed: true,
-																Optional: true,
-																MarkdownDescription: `An integer representing a port number between 0 and 65535, inclusive.` + "\n" +
-																	`This field is [referenceable](https://developer.konghq.com/gateway/entities/vault/#how-do-i-reference-secrets-stored-in-a-vault).`,
-															},
-															"read_timeout": schema.Int64Attribute{
-																Computed:    true,
-																Optional:    true,
-																Description: `An integer representing a timeout in milliseconds. Must be between 0 and 2^31-2.`,
-																Validators: []validator.Int64{
-																	int64validator.Between(0, 2147483646),
-																},
-															},
-															"send_timeout": schema.Int64Attribute{
-																Computed:    true,
-																Optional:    true,
-																Description: `An integer representing a timeout in milliseconds. Must be between 0 and 2^31-2.`,
-																Validators: []validator.Int64{
-																	int64validator.Between(0, 2147483646),
-																},
-															},
-															"sentinel": schema.SingleNestedAttribute{
-																Optional: true,
-																Attributes: map[string]schema.Attribute{
-																	"master": schema.StringAttribute{
-																		Optional:    true,
-																		Description: `Sentinel master to use for Redis connections. Defining this value implies using Redis Sentinel.`,
-																	},
-																	"nodes": schema.ListNestedAttribute{
+																	"host": schema.StringAttribute{
+																		Computed: true,
 																		Optional: true,
-																		NestedObject: schema.NestedAttributeObject{
-																			Validators: []validator.Object{
-																				speakeasy_objectvalidators.NotNull(),
-																			},
-																			Attributes: map[string]schema.Attribute{
-																				"host": schema.StringAttribute{
-																					Computed:    true,
-																					Optional:    true,
-																					Default:     stringdefault.StaticString(`127.0.0.1`),
-																					Description: `A string representing a host name, such as example.com. Default: "127.0.0.1"`,
+																		Default:  stringdefault.StaticString(`127.0.0.1`),
+																		MarkdownDescription: `A string representing a host name, such as example.com.` + "\n" +
+																			`This field is [referenceable](https://developer.konghq.com/gateway/entities/vault/#how-do-i-reference-secrets-stored-in-a-vault).` + "\n" +
+																			`Default: "127.0.0.1"`,
+																	},
+																	"keepalive": schema.SingleNestedAttribute{
+																		Optional: true,
+																		Attributes: map[string]schema.Attribute{
+																			"backlog": schema.Int64Attribute{
+																				Optional:    true,
+																				Description: `Limits the total number of opened connections for a pool. If the connection pool is full, connection queues above the limit go into the backlog queue. If the backlog queue is full, subsequent connect operations fail and return ` + "`" + `nil` + "`" + `. Queued operations (subject to set timeouts) resume once the number of connections in the pool is less than ` + "`" + `pool_size` + "`" + `. If latency is high or throughput is low, try increasing this value. Empirically, this value is larger than ` + "`" + `pool_size` + "`" + `.`,
+																				Validators: []validator.Int64{
+																					int64validator.Between(0, 2147483646),
 																				},
-																				"port": schema.Int64Attribute{
-																					Computed:    true,
-																					Optional:    true,
-																					Default:     int64default.StaticInt64(6379),
-																					Description: `An integer representing a port number between 0 and 65535, inclusive. Default: 6379`,
-																					Validators: []validator.Int64{
-																						int64validator.Between(0, 65535),
-																					},
+																			},
+																			"pool_size": schema.Int64Attribute{
+																				Computed:    true,
+																				Optional:    true,
+																				Default:     int64default.StaticInt64(256),
+																				Description: `The size limit for every cosocket connection pool associated with every remote server, per worker process. If neither ` + "`" + `pool_size` + "`" + ` nor ` + "`" + `backlog` + "`" + ` is specified, no pool is created. If ` + "`" + `pool_size` + "`" + ` isn't specified but ` + "`" + `backlog` + "`" + ` is specified, then the pool uses the default value. Try to increase (e.g. 512) this value if latency is high or throughput is low. Default: 256`,
+																				Validators: []validator.Int64{
+																					int64validator.Between(1, 2147483646),
 																				},
 																			},
 																		},
-																		Description: `Sentinel node addresses to use for Redis connections when the ` + "`" + `redis` + "`" + ` strategy is defined. Defining this field implies using a Redis Sentinel. The minimum length of the array is 1 element.`,
-																		Validators: []validator.List{
-																			listvalidator.SizeAtLeast(1),
-																		},
+																		Description: `Keepalive configuration for the Redis connection.`,
 																	},
 																	"password": schema.StringAttribute{
 																		Optional:  true,
@@ -14701,52 +13666,124 @@ func (r *AIGatewayModelResource) Schema(ctx context.Context, req resource.Schema
 																		PlanModifiers: []planmodifier.String{
 																			speakeasy_stringplanmodifier.UseConfigValue(),
 																		},
-																		MarkdownDescription: `Sentinel password to authenticate with a Redis Sentinel instance. If undefined, no AUTH commands are sent to Redis Sentinels.` + "\n" +
+																		MarkdownDescription: `Password to use for Redis connections. If undefined, no AUTH commands are sent to Redis.` + "\n" +
 																			`This field is [referenceable](https://developer.konghq.com/gateway/entities/vault/#how-do-i-reference-secrets-stored-in-a-vault).`,
 																	},
-																	"role": schema.StringAttribute{
+																	"port": schema.StringAttribute{
+																		Computed: true,
+																		Optional: true,
+																		Default:  stringdefault.StaticString(`6379`),
+																		MarkdownDescription: `An integer representing a port number between 0 and 65535, inclusive.` + "\n" +
+																			`This field is [referenceable](https://developer.konghq.com/gateway/entities/vault/#how-do-i-reference-secrets-stored-in-a-vault).` + "\n" +
+																			`Default: "6379"`,
+																	},
+																	"read_timeout": schema.Int64Attribute{
 																		Computed:    true,
 																		Optional:    true,
-																		Description: `Sentinel role to use for Redis connections when the ` + "`" + `redis` + "`" + ` strategy is defined. Defining this value implies using Redis Sentinel. possible known values include one of ["any", "master", "slave"]`,
+																		Default:     int64default.StaticInt64(2000),
+																		Description: `An integer representing a timeout in milliseconds. Must be between 0 and 2^31-2. Default: 2000`,
+																		Validators: []validator.Int64{
+																			int64validator.Between(0, 2147483646),
+																		},
+																	},
+																	"send_timeout": schema.Int64Attribute{
+																		Computed:    true,
+																		Optional:    true,
+																		Default:     int64default.StaticInt64(2000),
+																		Description: `An integer representing a timeout in milliseconds. Must be between 0 and 2^31-2. Default: 2000`,
+																		Validators: []validator.Int64{
+																			int64validator.Between(0, 2147483646),
+																		},
+																	},
+																	"sentinel": schema.SingleNestedAttribute{
+																		Optional: true,
+																		Attributes: map[string]schema.Attribute{
+																			"master": schema.StringAttribute{
+																				Optional:    true,
+																				Description: `Sentinel master to use for Redis connections. Defining this value implies using Redis Sentinel.`,
+																			},
+																			"nodes": schema.ListNestedAttribute{
+																				Optional: true,
+																				NestedObject: schema.NestedAttributeObject{
+																					Validators: []validator.Object{
+																						speakeasy_objectvalidators.NotNull(),
+																					},
+																					Attributes: map[string]schema.Attribute{
+																						"host": schema.StringAttribute{
+																							Computed:    true,
+																							Optional:    true,
+																							Default:     stringdefault.StaticString(`127.0.0.1`),
+																							Description: `A string representing a host name, such as example.com. Default: "127.0.0.1"`,
+																						},
+																						"port": schema.Int64Attribute{
+																							Computed:    true,
+																							Optional:    true,
+																							Default:     int64default.StaticInt64(6379),
+																							Description: `An integer representing a port number between 0 and 65535, inclusive. Default: 6379`,
+																							Validators: []validator.Int64{
+																								int64validator.Between(0, 65535),
+																							},
+																						},
+																					},
+																				},
+																				Description: `Sentinel node addresses to use for Redis connections when the ` + "`" + `redis` + "`" + ` strategy is defined. Defining this field implies using a Redis Sentinel. The minimum length of the array is 1 element.`,
+																				Validators: []validator.List{
+																					listvalidator.SizeAtLeast(1),
+																				},
+																			},
+																			"password": schema.StringAttribute{
+																				Optional:  true,
+																				Sensitive: true,
+																				PlanModifiers: []planmodifier.String{
+																					speakeasy_stringplanmodifier.UseConfigValue(),
+																				},
+																				MarkdownDescription: `Sentinel password to authenticate with a Redis Sentinel instance. If undefined, no AUTH commands are sent to Redis Sentinels.` + "\n" +
+																					`This field is [referenceable](https://developer.konghq.com/gateway/entities/vault/#how-do-i-reference-secrets-stored-in-a-vault).`,
+																			},
+																			"role": schema.StringAttribute{
+																				Computed:    true,
+																				Optional:    true,
+																				Description: `Sentinel role to use for Redis connections when the ` + "`" + `redis` + "`" + ` strategy is defined. Defining this value implies using Redis Sentinel. possible known values include one of ["any", "master", "slave"]`,
+																			},
+																			"username": schema.StringAttribute{
+																				Optional: true,
+																				MarkdownDescription: `Sentinel username to authenticate with a Redis Sentinel instance. If undefined, ACL authentication won't be performed. This requires Redis v6.2.0+.` + "\n" +
+																					`This field is [referenceable](https://developer.konghq.com/gateway/entities/vault/#how-do-i-reference-secrets-stored-in-a-vault).`,
+																			},
+																		},
+																		Description: `Configuration for Redis Sentinel.`,
+																	},
+																	"server_name": schema.StringAttribute{
+																		Optional: true,
+																		MarkdownDescription: `A string representing an SNI (server name indication) value for TLS.` + "\n" +
+																			`This field is [referenceable](https://developer.konghq.com/gateway/entities/vault/#how-do-i-reference-secrets-stored-in-a-vault).`,
+																	},
+																	"ssl": schema.BoolAttribute{
+																		Computed:    true,
+																		Optional:    true,
+																		Default:     booldefault.StaticBool(true),
+																		Description: `If set to true, uses SSL to connect to Redis. Default: true`,
+																	},
+																	"ssl_verify": schema.BoolAttribute{
+																		Computed:    true,
+																		Optional:    true,
+																		Default:     booldefault.StaticBool(true),
+																		Description: `If set to true, verifies the validity of the server SSL certificate. If setting this parameter, also configure ` + "`" + `lua_ssl_trusted_certificate` + "`" + ` in ` + "`" + `kong.conf` + "`" + ` to specify the CA (or server) certificate used by your Redis server. You may also need to configure ` + "`" + `lua_ssl_verify_depth` + "`" + ` accordingly. Default: true`,
 																	},
 																	"username": schema.StringAttribute{
 																		Optional: true,
-																		MarkdownDescription: `Sentinel username to authenticate with a Redis Sentinel instance. If undefined, ACL authentication won't be performed. This requires Redis v6.2.0+.` + "\n" +
+																		MarkdownDescription: `Username to use for Redis connections. If undefined, ACL authentication won't be performed. This requires Redis v6.0.0+. To be compatible with Redis v5.x.y, you can set it to ` + "`" + `default` + "`" + `.` + "\n" +
 																			`This field is [referenceable](https://developer.konghq.com/gateway/entities/vault/#how-do-i-reference-secrets-stored-in-a-vault).`,
 																	},
 																},
-																Description: `Configuration for Redis Sentinel.`,
-															},
-															"server_name": schema.StringAttribute{
-																Optional: true,
-																MarkdownDescription: `A string representing an SNI (server name indication) value for TLS.` + "\n" +
-																	`This field is [referenceable](https://developer.konghq.com/gateway/entities/vault/#how-do-i-reference-secrets-stored-in-a-vault).`,
-															},
-															"ssl": schema.BoolAttribute{
-																Computed:    true,
-																Optional:    true,
-																Description: `If set to true, uses SSL to connect to Redis.`,
-															},
-															"ssl_verify": schema.BoolAttribute{
-																Computed:    true,
-																Optional:    true,
-																Description: `If set to true, verifies the validity of the server SSL certificate. If setting this parameter, also configure ` + "`" + `lua_ssl_trusted_certificate` + "`" + ` in ` + "`" + `kong.conf` + "`" + ` to specify the CA (or server) certificate used by your Redis server. You may also need to configure ` + "`" + `lua_ssl_verify_depth` + "`" + ` accordingly.`,
-															},
-															"type": schema.StringAttribute{
-																Computed: true,
-																Optional: true,
-																PlanModifiers: []planmodifier.String{
-																	stringplanmodifier.RequiresReplaceIfConfigured(),
+																MarkdownDescription: `Stores session affinity state in Redis, so that all data plane nodes share it.` + "\n" +
+																	`Set the inline connection details or reference a Datastore with purpose ` + "`" + `session-affinity` + "`" + `.` + "\n" +
+																	`The Datastore overrides the inline details and must have type ` + "`" + `redis-ee` + "`" + `.`,
+																Validators: []validator.Object{
+																	objectvalidator.ConflictsWith(path.Expressions{
+																		path.MatchRelative().AtParent().AtName("local"),
+																	}...),
 																},
-																Description: `possible known values include one of ["local", "redis"]; Not Null; Requires replacement if changed.`,
-																Validators: []validator.String{
-																	speakeasy_stringvalidators.NotNull(),
-																},
-															},
-															"username": schema.StringAttribute{
-																Optional: true,
-																MarkdownDescription: `Username to use for Redis connections. If undefined, ACL authentication won't be performed. This requires Redis v6.0.0+. To be compatible with Redis v5.x.y, you can set it to ` + "`" + `default` + "`" + `.` + "\n" +
-																	`This field is [referenceable](https://developer.konghq.com/gateway/entities/vault/#how-do-i-reference-secrets-stored-in-a-vault).`,
 															},
 														},
 														Description: `Where session affinity state is stored.`,
@@ -14789,7 +13826,6 @@ func (r *AIGatewayModelResource) Schema(ctx context.Context, req resource.Schema
 										Validators: []validator.Object{
 											objectvalidator.ConflictsWith(path.Expressions{
 												path.MatchRelative().AtParent().AtName("consistent_hashing"),
-												path.MatchRelative().AtParent().AtName("intelligent"),
 												path.MatchRelative().AtParent().AtName("least_connections"),
 												path.MatchRelative().AtParent().AtName("lowest_latency"),
 												path.MatchRelative().AtParent().AtName("lowest_usage"),
@@ -15165,264 +14201,216 @@ func (r *AIGatewayModelResource) Schema(ctx context.Context, req resource.Schema
 														Computed: true,
 														Optional: true,
 														Attributes: map[string]schema.Attribute{
-															"cloud_authentication": schema.SingleNestedAttribute{
-																Computed: true,
+															"local": schema.SingleNestedAttribute{
+																Optional: true,
+																MarkdownDescription: `Stores session affinity state in the memory of each data plane node. A request that` + "\n" +
+																	`reaches a different node does not find the earlier target, so the balancer algorithm` + "\n" +
+																	`picks the target.`,
+																Validators: []validator.Object{
+																	objectvalidator.ConflictsWith(path.Expressions{
+																		path.MatchRelative().AtParent().AtName("redis"),
+																	}...),
+																},
+															},
+															"redis": schema.SingleNestedAttribute{
 																Optional: true,
 																Attributes: map[string]schema.Attribute{
-																	"aws": schema.SingleNestedAttribute{
+																	"cloud_authentication": schema.SingleNestedAttribute{
+																		Computed: true,
 																		Optional: true,
 																		Attributes: map[string]schema.Attribute{
-																			"access_key_id": schema.StringAttribute{
+																			"aws": schema.SingleNestedAttribute{
 																				Optional: true,
-																				MarkdownDescription: `AWS Access Key ID to be used for authentication.` + "\n" +
-																					`This field is [referenceable](https://developer.konghq.com/gateway/entities/vault/#how-do-i-reference-secrets-stored-in-a-vault).`,
+																				Attributes: map[string]schema.Attribute{
+																					"access_key_id": schema.StringAttribute{
+																						Optional: true,
+																						MarkdownDescription: `AWS Access Key ID to be used for authentication.` + "\n" +
+																							`This field is [referenceable](https://developer.konghq.com/gateway/entities/vault/#how-do-i-reference-secrets-stored-in-a-vault).`,
+																					},
+																					"assume_role_arn": schema.StringAttribute{
+																						Optional: true,
+																						MarkdownDescription: `The ARN of the IAM role to assume for generating ElastiCache IAM authentication tokens.` + "\n" +
+																							`This field is [referenceable](https://developer.konghq.com/gateway/entities/vault/#how-do-i-reference-secrets-stored-in-a-vault).`,
+																					},
+																					"cache_name": schema.StringAttribute{
+																						Optional: true,
+																						MarkdownDescription: `The name of the AWS Elasticache cluster.` + "\n" +
+																							`This field is [referenceable](https://developer.konghq.com/gateway/entities/vault/#how-do-i-reference-secrets-stored-in-a-vault).`,
+																					},
+																					"is_serverless": schema.BoolAttribute{
+																						Computed:    true,
+																						Optional:    true,
+																						Default:     booldefault.StaticBool(true),
+																						Description: `This flag specifies whether the cluster is serverless. Default: true`,
+																					},
+																					"region": schema.StringAttribute{
+																						Optional: true,
+																						MarkdownDescription: `The region of the AWS ElastiCache cluster.` + "\n" +
+																							`This field is [referenceable](https://developer.konghq.com/gateway/entities/vault/#how-do-i-reference-secrets-stored-in-a-vault).`,
+																					},
+																					"role_session_name": schema.StringAttribute{
+																						Optional: true,
+																						MarkdownDescription: `The session name for the temporary credentials when assuming the IAM role.` + "\n" +
+																							`This field is [referenceable](https://developer.konghq.com/gateway/entities/vault/#how-do-i-reference-secrets-stored-in-a-vault).`,
+																					},
+																					"secret_access_key": schema.StringAttribute{
+																						Optional: true,
+																						MarkdownDescription: `AWS Secret Access Key.` + "\n" +
+																							`This field is [referenceable](https://developer.konghq.com/gateway/entities/vault/#how-do-i-reference-secrets-stored-in-a-vault).`,
+																					},
+																				},
+																				Description: `AWS specific configs for connecting to a Cloud Provider's redis instance.`,
+																				Validators: []validator.Object{
+																					objectvalidator.ConflictsWith(path.Expressions{
+																						path.MatchRelative().AtParent().AtName("azure"),
+																						path.MatchRelative().AtParent().AtName("gcp"),
+																					}...),
+																				},
 																			},
-																			"assume_role_arn": schema.StringAttribute{
+																			"azure": schema.SingleNestedAttribute{
 																				Optional: true,
-																				MarkdownDescription: `The ARN of the IAM role to assume for generating ElastiCache IAM authentication tokens.` + "\n" +
-																					`This field is [referenceable](https://developer.konghq.com/gateway/entities/vault/#how-do-i-reference-secrets-stored-in-a-vault).`,
+																				Attributes: map[string]schema.Attribute{
+																					"client_id": schema.StringAttribute{
+																						Optional: true,
+																						MarkdownDescription: `Azure Client ID.` + "\n" +
+																							`This field is [referenceable](https://developer.konghq.com/gateway/entities/vault/#how-do-i-reference-secrets-stored-in-a-vault).`,
+																					},
+																					"client_secret": schema.StringAttribute{
+																						Optional: true,
+																						MarkdownDescription: `Azure Client Secret.` + "\n" +
+																							`This field is [referenceable](https://developer.konghq.com/gateway/entities/vault/#how-do-i-reference-secrets-stored-in-a-vault).`,
+																					},
+																					"tenant_id": schema.StringAttribute{
+																						Optional: true,
+																						MarkdownDescription: `Azure Tenant ID.` + "\n" +
+																							`This field is [referenceable](https://developer.konghq.com/gateway/entities/vault/#how-do-i-reference-secrets-stored-in-a-vault).`,
+																					},
+																				},
+																				Description: `Azure specific configs for connecting to a Cloud Provider's redis instance.`,
+																				Validators: []validator.Object{
+																					objectvalidator.ConflictsWith(path.Expressions{
+																						path.MatchRelative().AtParent().AtName("aws"),
+																						path.MatchRelative().AtParent().AtName("gcp"),
+																					}...),
+																				},
 																			},
-																			"cache_name": schema.StringAttribute{
+																			"gcp": schema.SingleNestedAttribute{
 																				Optional: true,
-																				MarkdownDescription: `The name of the AWS Elasticache cluster.` + "\n" +
-																					`This field is [referenceable](https://developer.konghq.com/gateway/entities/vault/#how-do-i-reference-secrets-stored-in-a-vault).`,
+																				Attributes: map[string]schema.Attribute{
+																					"service_account_json": schema.StringAttribute{
+																						Optional: true,
+																						MarkdownDescription: `GCP Service Account JSON.` + "\n" +
+																							`This field is [referenceable](https://developer.konghq.com/gateway/entities/vault/#how-do-i-reference-secrets-stored-in-a-vault).`,
+																					},
+																				},
+																				Description: `GCP specific configs for connecting to a Cloud Provider's redis instance.`,
+																				Validators: []validator.Object{
+																					objectvalidator.ConflictsWith(path.Expressions{
+																						path.MatchRelative().AtParent().AtName("aws"),
+																						path.MatchRelative().AtParent().AtName("azure"),
+																					}...),
+																				},
 																			},
-																			"is_serverless": schema.BoolAttribute{
+																		},
+																		Description: `Auth related config for connecting to a Cloud Provider's Redis instance.`,
+																	},
+																	"cluster": schema.SingleNestedAttribute{
+																		Optional: true,
+																		Attributes: map[string]schema.Attribute{
+																			"max_redirections": schema.Int64Attribute{
 																				Computed:    true,
 																				Optional:    true,
-																				Default:     booldefault.StaticBool(true),
-																				Description: `This flag specifies whether the cluster is serverless. Default: true`,
+																				Default:     int64default.StaticInt64(5),
+																				Description: `Maximum retry attempts for redirection. Default: 5`,
+																				Validators: []validator.Int64{
+																					int64validator.Between(0, 2147483646),
+																				},
 																			},
-																			"region": schema.StringAttribute{
+																			"nodes": schema.ListNestedAttribute{
 																				Optional: true,
-																				MarkdownDescription: `The region of the AWS ElastiCache cluster.` + "\n" +
-																					`This field is [referenceable](https://developer.konghq.com/gateway/entities/vault/#how-do-i-reference-secrets-stored-in-a-vault).`,
-																			},
-																			"role_session_name": schema.StringAttribute{
-																				Optional: true,
-																				MarkdownDescription: `The session name for the temporary credentials when assuming the IAM role.` + "\n" +
-																					`This field is [referenceable](https://developer.konghq.com/gateway/entities/vault/#how-do-i-reference-secrets-stored-in-a-vault).`,
-																			},
-																			"secret_access_key": schema.StringAttribute{
-																				Optional: true,
-																				MarkdownDescription: `AWS Secret Access Key.` + "\n" +
-																					`This field is [referenceable](https://developer.konghq.com/gateway/entities/vault/#how-do-i-reference-secrets-stored-in-a-vault).`,
+																				NestedObject: schema.NestedAttributeObject{
+																					Validators: []validator.Object{
+																						speakeasy_objectvalidators.NotNull(),
+																					},
+																					Attributes: map[string]schema.Attribute{
+																						"ip": schema.StringAttribute{
+																							Computed:    true,
+																							Optional:    true,
+																							Default:     stringdefault.StaticString(`127.0.0.1`),
+																							Description: `A string representing a host name, such as example.com. Default: "127.0.0.1"`,
+																						},
+																						"port": schema.Int64Attribute{
+																							Computed:    true,
+																							Optional:    true,
+																							Default:     int64default.StaticInt64(6379),
+																							Description: `An integer representing a port number between 0 and 65535, inclusive. Default: 6379`,
+																							Validators: []validator.Int64{
+																								int64validator.Between(0, 65535),
+																							},
+																						},
+																					},
+																				},
+																				Description: `Cluster addresses to use for Redis connections when the ` + "`" + `redis` + "`" + ` strategy is defined. Defining this field implies using a Redis Cluster. The minimum length of the array is 1 element.`,
+																				Validators: []validator.List{
+																					listvalidator.SizeAtLeast(1),
+																				},
 																			},
 																		},
-																		Description: `AWS specific configs for connecting to a Cloud Provider's redis instance.`,
-																		Validators: []validator.Object{
-																			objectvalidator.ConflictsWith(path.Expressions{
-																				path.MatchRelative().AtParent().AtName("azure"),
-																				path.MatchRelative().AtParent().AtName("gcp"),
-																			}...),
-																		},
+																		Description: `Cluster configuration for the Redis connection.`,
 																	},
-																	"azure": schema.SingleNestedAttribute{
-																		Optional: true,
-																		Attributes: map[string]schema.Attribute{
-																			"client_id": schema.StringAttribute{
-																				Optional: true,
-																				MarkdownDescription: `Azure Client ID.` + "\n" +
-																					`This field is [referenceable](https://developer.konghq.com/gateway/entities/vault/#how-do-i-reference-secrets-stored-in-a-vault).`,
-																			},
-																			"client_secret": schema.StringAttribute{
-																				Optional: true,
-																				MarkdownDescription: `Azure Client Secret.` + "\n" +
-																					`This field is [referenceable](https://developer.konghq.com/gateway/entities/vault/#how-do-i-reference-secrets-stored-in-a-vault).`,
-																			},
-																			"tenant_id": schema.StringAttribute{
-																				Optional: true,
-																				MarkdownDescription: `Azure Tenant ID.` + "\n" +
-																					`This field is [referenceable](https://developer.konghq.com/gateway/entities/vault/#how-do-i-reference-secrets-stored-in-a-vault).`,
-																			},
-																		},
-																		Description: `Azure specific configs for connecting to a Cloud Provider's redis instance.`,
-																		Validators: []validator.Object{
-																			objectvalidator.ConflictsWith(path.Expressions{
-																				path.MatchRelative().AtParent().AtName("aws"),
-																				path.MatchRelative().AtParent().AtName("gcp"),
-																			}...),
-																		},
-																	},
-																	"gcp": schema.SingleNestedAttribute{
-																		Optional: true,
-																		Attributes: map[string]schema.Attribute{
-																			"service_account_json": schema.StringAttribute{
-																				Optional: true,
-																				MarkdownDescription: `GCP Service Account JSON.` + "\n" +
-																					`This field is [referenceable](https://developer.konghq.com/gateway/entities/vault/#how-do-i-reference-secrets-stored-in-a-vault).`,
-																			},
-																		},
-																		Description: `GCP specific configs for connecting to a Cloud Provider's redis instance.`,
-																		Validators: []validator.Object{
-																			objectvalidator.ConflictsWith(path.Expressions{
-																				path.MatchRelative().AtParent().AtName("aws"),
-																				path.MatchRelative().AtParent().AtName("azure"),
-																			}...),
-																		},
-																	},
-																},
-																Description: `Auth related config for connecting to a Cloud Provider's Redis instance.`,
-															},
-															"cluster": schema.SingleNestedAttribute{
-																Optional: true,
-																Attributes: map[string]schema.Attribute{
-																	"max_redirections": schema.Int64Attribute{
+																	"connect_timeout": schema.Int64Attribute{
 																		Computed:    true,
 																		Optional:    true,
-																		Default:     int64default.StaticInt64(5),
-																		Description: `Maximum retry attempts for redirection. Default: 5`,
+																		Default:     int64default.StaticInt64(2000),
+																		Description: `An integer representing a timeout in milliseconds. Must be between 0 and 2^31-2. Default: 2000`,
 																		Validators: []validator.Int64{
 																			int64validator.Between(0, 2147483646),
 																		},
 																	},
-																	"nodes": schema.ListNestedAttribute{
-																		Optional: true,
-																		NestedObject: schema.NestedAttributeObject{
-																			Validators: []validator.Object{
-																				speakeasy_objectvalidators.NotNull(),
-																			},
-																			Attributes: map[string]schema.Attribute{
-																				"ip": schema.StringAttribute{
-																					Computed:    true,
-																					Optional:    true,
-																					Default:     stringdefault.StaticString(`127.0.0.1`),
-																					Description: `A string representing a host name, such as example.com. Default: "127.0.0.1"`,
-																				},
-																				"port": schema.Int64Attribute{
-																					Computed:    true,
-																					Optional:    true,
-																					Default:     int64default.StaticInt64(6379),
-																					Description: `An integer representing a port number between 0 and 65535, inclusive. Default: 6379`,
-																					Validators: []validator.Int64{
-																						int64validator.Between(0, 65535),
-																					},
-																				},
-																			},
-																		},
-																		Description: `Cluster addresses to use for Redis connections when the ` + "`" + `redis` + "`" + ` strategy is defined. Defining this field implies using a Redis Cluster. The minimum length of the array is 1 element.`,
-																		Validators: []validator.List{
-																			listvalidator.SizeAtLeast(1),
-																		},
-																	},
-																},
-																Description: `Cluster configuration for the Redis connection.`,
-															},
-															"connect_timeout": schema.Int64Attribute{
-																Computed:    true,
-																Optional:    true,
-																Description: `An integer representing a timeout in milliseconds. Must be between 0 and 2^31-2.`,
-																Validators: []validator.Int64{
-																	int64validator.Between(0, 2147483646),
-																},
-															},
-															"connection_is_proxied": schema.BoolAttribute{
-																Computed:    true,
-																Optional:    true,
-																Description: `If the connection to Redis is proxied (e.g. Envoy), set it ` + "`" + `true` + "`" + `. Set the ` + "`" + `host` + "`" + ` and ` + "`" + `port` + "`" + ` to point to the proxy address.`,
-															},
-															"database": schema.Int64Attribute{
-																Computed:    true,
-																Optional:    true,
-																Description: `Database to use for the Redis connection when using the ` + "`" + `redis` + "`" + ` strategy`,
-																Validators: []validator.Int64{
-																	int64validator.Between(0, 2147483646),
-																},
-															},
-															"host": schema.StringAttribute{
-																Computed: true,
-																Optional: true,
-																MarkdownDescription: `A string representing a host name, such as example.com.` + "\n" +
-																	`This field is [referenceable](https://developer.konghq.com/gateway/entities/vault/#how-do-i-reference-secrets-stored-in-a-vault).`,
-															},
-															"keepalive": schema.SingleNestedAttribute{
-																Optional: true,
-																Attributes: map[string]schema.Attribute{
-																	"backlog": schema.Int64Attribute{
+																	"connection_is_proxied": schema.BoolAttribute{
+																		Computed:    true,
 																		Optional:    true,
-																		Description: `Limits the total number of opened connections for a pool. If the connection pool is full, connection queues above the limit go into the backlog queue. If the backlog queue is full, subsequent connect operations fail and return ` + "`" + `nil` + "`" + `. Queued operations (subject to set timeouts) resume once the number of connections in the pool is less than ` + "`" + `pool_size` + "`" + `. If latency is high or throughput is low, try increasing this value. Empirically, this value is larger than ` + "`" + `pool_size` + "`" + `.`,
+																		Default:     booldefault.StaticBool(false),
+																		Description: `If the connection to Redis is proxied (e.g. Envoy), set it ` + "`" + `true` + "`" + `. Set the ` + "`" + `host` + "`" + ` and ` + "`" + `port` + "`" + ` to point to the proxy address. Default: false`,
+																	},
+																	"database": schema.Int64Attribute{
+																		Computed:    true,
+																		Optional:    true,
+																		Default:     int64default.StaticInt64(0),
+																		Description: `Database to use for the Redis connection when using the ` + "`" + `redis` + "`" + ` strategy. Default: 0`,
 																		Validators: []validator.Int64{
 																			int64validator.Between(0, 2147483646),
 																		},
 																	},
-																	"pool_size": schema.Int64Attribute{
-																		Computed:    true,
-																		Optional:    true,
-																		Default:     int64default.StaticInt64(256),
-																		Description: `The size limit for every cosocket connection pool associated with every remote server, per worker process. If neither ` + "`" + `pool_size` + "`" + ` nor ` + "`" + `backlog` + "`" + ` is specified, no pool is created. If ` + "`" + `pool_size` + "`" + ` isn't specified but ` + "`" + `backlog` + "`" + ` is specified, then the pool uses the default value. Try to increase (e.g. 512) this value if latency is high or throughput is low. Default: 256`,
-																		Validators: []validator.Int64{
-																			int64validator.Between(1, 2147483646),
-																		},
-																	},
-																},
-																Description: `Keepalive configuration for the Redis connection.`,
-															},
-															"password": schema.StringAttribute{
-																Optional:  true,
-																Sensitive: true,
-																PlanModifiers: []planmodifier.String{
-																	speakeasy_stringplanmodifier.UseConfigValue(),
-																},
-																MarkdownDescription: `Password to use for Redis connections. If undefined, no AUTH commands are sent to Redis.` + "\n" +
-																	`This field is [referenceable](https://developer.konghq.com/gateway/entities/vault/#how-do-i-reference-secrets-stored-in-a-vault).`,
-															},
-															"port": schema.StringAttribute{
-																Computed: true,
-																Optional: true,
-																MarkdownDescription: `An integer representing a port number between 0 and 65535, inclusive.` + "\n" +
-																	`This field is [referenceable](https://developer.konghq.com/gateway/entities/vault/#how-do-i-reference-secrets-stored-in-a-vault).`,
-															},
-															"read_timeout": schema.Int64Attribute{
-																Computed:    true,
-																Optional:    true,
-																Description: `An integer representing a timeout in milliseconds. Must be between 0 and 2^31-2.`,
-																Validators: []validator.Int64{
-																	int64validator.Between(0, 2147483646),
-																},
-															},
-															"send_timeout": schema.Int64Attribute{
-																Computed:    true,
-																Optional:    true,
-																Description: `An integer representing a timeout in milliseconds. Must be between 0 and 2^31-2.`,
-																Validators: []validator.Int64{
-																	int64validator.Between(0, 2147483646),
-																},
-															},
-															"sentinel": schema.SingleNestedAttribute{
-																Optional: true,
-																Attributes: map[string]schema.Attribute{
-																	"master": schema.StringAttribute{
-																		Optional:    true,
-																		Description: `Sentinel master to use for Redis connections. Defining this value implies using Redis Sentinel.`,
-																	},
-																	"nodes": schema.ListNestedAttribute{
+																	"host": schema.StringAttribute{
+																		Computed: true,
 																		Optional: true,
-																		NestedObject: schema.NestedAttributeObject{
-																			Validators: []validator.Object{
-																				speakeasy_objectvalidators.NotNull(),
-																			},
-																			Attributes: map[string]schema.Attribute{
-																				"host": schema.StringAttribute{
-																					Computed:    true,
-																					Optional:    true,
-																					Default:     stringdefault.StaticString(`127.0.0.1`),
-																					Description: `A string representing a host name, such as example.com. Default: "127.0.0.1"`,
+																		Default:  stringdefault.StaticString(`127.0.0.1`),
+																		MarkdownDescription: `A string representing a host name, such as example.com.` + "\n" +
+																			`This field is [referenceable](https://developer.konghq.com/gateway/entities/vault/#how-do-i-reference-secrets-stored-in-a-vault).` + "\n" +
+																			`Default: "127.0.0.1"`,
+																	},
+																	"keepalive": schema.SingleNestedAttribute{
+																		Optional: true,
+																		Attributes: map[string]schema.Attribute{
+																			"backlog": schema.Int64Attribute{
+																				Optional:    true,
+																				Description: `Limits the total number of opened connections for a pool. If the connection pool is full, connection queues above the limit go into the backlog queue. If the backlog queue is full, subsequent connect operations fail and return ` + "`" + `nil` + "`" + `. Queued operations (subject to set timeouts) resume once the number of connections in the pool is less than ` + "`" + `pool_size` + "`" + `. If latency is high or throughput is low, try increasing this value. Empirically, this value is larger than ` + "`" + `pool_size` + "`" + `.`,
+																				Validators: []validator.Int64{
+																					int64validator.Between(0, 2147483646),
 																				},
-																				"port": schema.Int64Attribute{
-																					Computed:    true,
-																					Optional:    true,
-																					Default:     int64default.StaticInt64(6379),
-																					Description: `An integer representing a port number between 0 and 65535, inclusive. Default: 6379`,
-																					Validators: []validator.Int64{
-																						int64validator.Between(0, 65535),
-																					},
+																			},
+																			"pool_size": schema.Int64Attribute{
+																				Computed:    true,
+																				Optional:    true,
+																				Default:     int64default.StaticInt64(256),
+																				Description: `The size limit for every cosocket connection pool associated with every remote server, per worker process. If neither ` + "`" + `pool_size` + "`" + ` nor ` + "`" + `backlog` + "`" + ` is specified, no pool is created. If ` + "`" + `pool_size` + "`" + ` isn't specified but ` + "`" + `backlog` + "`" + ` is specified, then the pool uses the default value. Try to increase (e.g. 512) this value if latency is high or throughput is low. Default: 256`,
+																				Validators: []validator.Int64{
+																					int64validator.Between(1, 2147483646),
 																				},
 																			},
 																		},
-																		Description: `Sentinel node addresses to use for Redis connections when the ` + "`" + `redis` + "`" + ` strategy is defined. Defining this field implies using a Redis Sentinel. The minimum length of the array is 1 element.`,
-																		Validators: []validator.List{
-																			listvalidator.SizeAtLeast(1),
-																		},
+																		Description: `Keepalive configuration for the Redis connection.`,
 																	},
 																	"password": schema.StringAttribute{
 																		Optional:  true,
@@ -15430,52 +14418,124 @@ func (r *AIGatewayModelResource) Schema(ctx context.Context, req resource.Schema
 																		PlanModifiers: []planmodifier.String{
 																			speakeasy_stringplanmodifier.UseConfigValue(),
 																		},
-																		MarkdownDescription: `Sentinel password to authenticate with a Redis Sentinel instance. If undefined, no AUTH commands are sent to Redis Sentinels.` + "\n" +
+																		MarkdownDescription: `Password to use for Redis connections. If undefined, no AUTH commands are sent to Redis.` + "\n" +
 																			`This field is [referenceable](https://developer.konghq.com/gateway/entities/vault/#how-do-i-reference-secrets-stored-in-a-vault).`,
 																	},
-																	"role": schema.StringAttribute{
+																	"port": schema.StringAttribute{
+																		Computed: true,
+																		Optional: true,
+																		Default:  stringdefault.StaticString(`6379`),
+																		MarkdownDescription: `An integer representing a port number between 0 and 65535, inclusive.` + "\n" +
+																			`This field is [referenceable](https://developer.konghq.com/gateway/entities/vault/#how-do-i-reference-secrets-stored-in-a-vault).` + "\n" +
+																			`Default: "6379"`,
+																	},
+																	"read_timeout": schema.Int64Attribute{
 																		Computed:    true,
 																		Optional:    true,
-																		Description: `Sentinel role to use for Redis connections when the ` + "`" + `redis` + "`" + ` strategy is defined. Defining this value implies using Redis Sentinel. possible known values include one of ["any", "master", "slave"]`,
+																		Default:     int64default.StaticInt64(2000),
+																		Description: `An integer representing a timeout in milliseconds. Must be between 0 and 2^31-2. Default: 2000`,
+																		Validators: []validator.Int64{
+																			int64validator.Between(0, 2147483646),
+																		},
+																	},
+																	"send_timeout": schema.Int64Attribute{
+																		Computed:    true,
+																		Optional:    true,
+																		Default:     int64default.StaticInt64(2000),
+																		Description: `An integer representing a timeout in milliseconds. Must be between 0 and 2^31-2. Default: 2000`,
+																		Validators: []validator.Int64{
+																			int64validator.Between(0, 2147483646),
+																		},
+																	},
+																	"sentinel": schema.SingleNestedAttribute{
+																		Optional: true,
+																		Attributes: map[string]schema.Attribute{
+																			"master": schema.StringAttribute{
+																				Optional:    true,
+																				Description: `Sentinel master to use for Redis connections. Defining this value implies using Redis Sentinel.`,
+																			},
+																			"nodes": schema.ListNestedAttribute{
+																				Optional: true,
+																				NestedObject: schema.NestedAttributeObject{
+																					Validators: []validator.Object{
+																						speakeasy_objectvalidators.NotNull(),
+																					},
+																					Attributes: map[string]schema.Attribute{
+																						"host": schema.StringAttribute{
+																							Computed:    true,
+																							Optional:    true,
+																							Default:     stringdefault.StaticString(`127.0.0.1`),
+																							Description: `A string representing a host name, such as example.com. Default: "127.0.0.1"`,
+																						},
+																						"port": schema.Int64Attribute{
+																							Computed:    true,
+																							Optional:    true,
+																							Default:     int64default.StaticInt64(6379),
+																							Description: `An integer representing a port number between 0 and 65535, inclusive. Default: 6379`,
+																							Validators: []validator.Int64{
+																								int64validator.Between(0, 65535),
+																							},
+																						},
+																					},
+																				},
+																				Description: `Sentinel node addresses to use for Redis connections when the ` + "`" + `redis` + "`" + ` strategy is defined. Defining this field implies using a Redis Sentinel. The minimum length of the array is 1 element.`,
+																				Validators: []validator.List{
+																					listvalidator.SizeAtLeast(1),
+																				},
+																			},
+																			"password": schema.StringAttribute{
+																				Optional:  true,
+																				Sensitive: true,
+																				PlanModifiers: []planmodifier.String{
+																					speakeasy_stringplanmodifier.UseConfigValue(),
+																				},
+																				MarkdownDescription: `Sentinel password to authenticate with a Redis Sentinel instance. If undefined, no AUTH commands are sent to Redis Sentinels.` + "\n" +
+																					`This field is [referenceable](https://developer.konghq.com/gateway/entities/vault/#how-do-i-reference-secrets-stored-in-a-vault).`,
+																			},
+																			"role": schema.StringAttribute{
+																				Computed:    true,
+																				Optional:    true,
+																				Description: `Sentinel role to use for Redis connections when the ` + "`" + `redis` + "`" + ` strategy is defined. Defining this value implies using Redis Sentinel. possible known values include one of ["any", "master", "slave"]`,
+																			},
+																			"username": schema.StringAttribute{
+																				Optional: true,
+																				MarkdownDescription: `Sentinel username to authenticate with a Redis Sentinel instance. If undefined, ACL authentication won't be performed. This requires Redis v6.2.0+.` + "\n" +
+																					`This field is [referenceable](https://developer.konghq.com/gateway/entities/vault/#how-do-i-reference-secrets-stored-in-a-vault).`,
+																			},
+																		},
+																		Description: `Configuration for Redis Sentinel.`,
+																	},
+																	"server_name": schema.StringAttribute{
+																		Optional: true,
+																		MarkdownDescription: `A string representing an SNI (server name indication) value for TLS.` + "\n" +
+																			`This field is [referenceable](https://developer.konghq.com/gateway/entities/vault/#how-do-i-reference-secrets-stored-in-a-vault).`,
+																	},
+																	"ssl": schema.BoolAttribute{
+																		Computed:    true,
+																		Optional:    true,
+																		Default:     booldefault.StaticBool(true),
+																		Description: `If set to true, uses SSL to connect to Redis. Default: true`,
+																	},
+																	"ssl_verify": schema.BoolAttribute{
+																		Computed:    true,
+																		Optional:    true,
+																		Default:     booldefault.StaticBool(true),
+																		Description: `If set to true, verifies the validity of the server SSL certificate. If setting this parameter, also configure ` + "`" + `lua_ssl_trusted_certificate` + "`" + ` in ` + "`" + `kong.conf` + "`" + ` to specify the CA (or server) certificate used by your Redis server. You may also need to configure ` + "`" + `lua_ssl_verify_depth` + "`" + ` accordingly. Default: true`,
 																	},
 																	"username": schema.StringAttribute{
 																		Optional: true,
-																		MarkdownDescription: `Sentinel username to authenticate with a Redis Sentinel instance. If undefined, ACL authentication won't be performed. This requires Redis v6.2.0+.` + "\n" +
+																		MarkdownDescription: `Username to use for Redis connections. If undefined, ACL authentication won't be performed. This requires Redis v6.0.0+. To be compatible with Redis v5.x.y, you can set it to ` + "`" + `default` + "`" + `.` + "\n" +
 																			`This field is [referenceable](https://developer.konghq.com/gateway/entities/vault/#how-do-i-reference-secrets-stored-in-a-vault).`,
 																	},
 																},
-																Description: `Configuration for Redis Sentinel.`,
-															},
-															"server_name": schema.StringAttribute{
-																Optional: true,
-																MarkdownDescription: `A string representing an SNI (server name indication) value for TLS.` + "\n" +
-																	`This field is [referenceable](https://developer.konghq.com/gateway/entities/vault/#how-do-i-reference-secrets-stored-in-a-vault).`,
-															},
-															"ssl": schema.BoolAttribute{
-																Computed:    true,
-																Optional:    true,
-																Description: `If set to true, uses SSL to connect to Redis.`,
-															},
-															"ssl_verify": schema.BoolAttribute{
-																Computed:    true,
-																Optional:    true,
-																Description: `If set to true, verifies the validity of the server SSL certificate. If setting this parameter, also configure ` + "`" + `lua_ssl_trusted_certificate` + "`" + ` in ` + "`" + `kong.conf` + "`" + ` to specify the CA (or server) certificate used by your Redis server. You may also need to configure ` + "`" + `lua_ssl_verify_depth` + "`" + ` accordingly.`,
-															},
-															"type": schema.StringAttribute{
-																Computed: true,
-																Optional: true,
-																PlanModifiers: []planmodifier.String{
-																	stringplanmodifier.RequiresReplaceIfConfigured(),
+																MarkdownDescription: `Stores session affinity state in Redis, so that all data plane nodes share it.` + "\n" +
+																	`Set the inline connection details or reference a Datastore with purpose ` + "`" + `session-affinity` + "`" + `.` + "\n" +
+																	`The Datastore overrides the inline details and must have type ` + "`" + `redis-ee` + "`" + `.`,
+																Validators: []validator.Object{
+																	objectvalidator.ConflictsWith(path.Expressions{
+																		path.MatchRelative().AtParent().AtName("local"),
+																	}...),
 																},
-																Description: `possible known values include one of ["local", "redis"]; Not Null; Requires replacement if changed.`,
-																Validators: []validator.String{
-																	speakeasy_stringvalidators.NotNull(),
-																},
-															},
-															"username": schema.StringAttribute{
-																Optional: true,
-																MarkdownDescription: `Username to use for Redis connections. If undefined, ACL authentication won't be performed. This requires Redis v6.0.0+. To be compatible with Redis v5.x.y, you can set it to ` + "`" + `default` + "`" + `.` + "\n" +
-																	`This field is [referenceable](https://developer.konghq.com/gateway/entities/vault/#how-do-i-reference-secrets-stored-in-a-vault).`,
 															},
 														},
 														Description: `Where session affinity state is stored.`,
@@ -15978,7 +15038,6 @@ func (r *AIGatewayModelResource) Schema(ctx context.Context, req resource.Schema
 										Validators: []validator.Object{
 											objectvalidator.ConflictsWith(path.Expressions{
 												path.MatchRelative().AtParent().AtName("consistent_hashing"),
-												path.MatchRelative().AtParent().AtName("intelligent"),
 												path.MatchRelative().AtParent().AtName("least_connections"),
 												path.MatchRelative().AtParent().AtName("lowest_latency"),
 												path.MatchRelative().AtParent().AtName("lowest_usage"),

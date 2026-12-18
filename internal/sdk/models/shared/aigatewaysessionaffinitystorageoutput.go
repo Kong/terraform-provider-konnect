@@ -3,726 +3,95 @@
 package shared
 
 import (
+	"encoding/json"
+	"errors"
+	"fmt"
 	"github.com/kong/terraform-provider-konnect/v3/internal/sdk/internal/utils"
 )
 
-type AIGatewaySessionAffinityStorageType string
+type AIGatewaySessionAffinityStorageOutputType string
 
 const (
-	AIGatewaySessionAffinityStorageTypeLocal AIGatewaySessionAffinityStorageType = "local"
-	AIGatewaySessionAffinityStorageTypeRedis AIGatewaySessionAffinityStorageType = "redis"
+	AIGatewaySessionAffinityStorageOutputTypeLocal AIGatewaySessionAffinityStorageOutputType = "local"
+	AIGatewaySessionAffinityStorageOutputTypeRedis AIGatewaySessionAffinityStorageOutputType = "redis"
 )
-
-func (e AIGatewaySessionAffinityStorageType) ToPointer() *AIGatewaySessionAffinityStorageType {
-	return &e
-}
-
-// AIGatewaySessionAffinityStorageTypeValues returns every known AIGatewaySessionAffinityStorageType value in schema order.
-func AIGatewaySessionAffinityStorageTypeValues() []AIGatewaySessionAffinityStorageType {
-	return []AIGatewaySessionAffinityStorageType{
-		AIGatewaySessionAffinityStorageTypeLocal,
-		AIGatewaySessionAffinityStorageTypeRedis,
-	}
-}
-
-// IsExact returns true if the value matches a known enum value, false otherwise.
-func (e *AIGatewaySessionAffinityStorageType) IsExact() bool {
-	if e != nil {
-		switch *e {
-		case "local", "redis":
-			return true
-		}
-	}
-	return false
-}
-
-type AIGatewaySessionAffinityStorageNodes struct {
-	// A string representing a host name, such as example.com.
-	IP *string `default:"127.0.0.1" json:"ip"`
-	// An integer representing a port number between 0 and 65535, inclusive.
-	Port *int64 `default:"6379" json:"port"`
-}
-
-func (a AIGatewaySessionAffinityStorageNodes) MarshalJSON() ([]byte, error) {
-	return utils.MarshalJSON(a, "", false)
-}
-
-func (a *AIGatewaySessionAffinityStorageNodes) UnmarshalJSON(data []byte) error {
-	if err := utils.UnmarshalJSON(data, &a, "", false, nil); err != nil {
-		return err
-	}
-	return nil
-}
-
-func (a *AIGatewaySessionAffinityStorageNodes) GetIP() *string {
-	if a == nil {
-		return nil
-	}
-	return a.IP
-}
-
-func (a *AIGatewaySessionAffinityStorageNodes) GetPort() *int64 {
-	if a == nil {
-		return nil
-	}
-	return a.Port
-}
-
-// AIGatewaySessionAffinityStorageCluster - Cluster configuration for the Redis connection.
-type AIGatewaySessionAffinityStorageCluster struct {
-	// Maximum retry attempts for redirection.
-	MaxRedirections *int64 `default:"5" json:"max_redirections"`
-	// Cluster addresses to use for Redis connections when the `redis` strategy is defined. Defining this field implies using a Redis Cluster. The minimum length of the array is 1 element.
-	Nodes []AIGatewaySessionAffinityStorageNodes `json:"nodes,omitempty"`
-}
-
-func (a AIGatewaySessionAffinityStorageCluster) MarshalJSON() ([]byte, error) {
-	return utils.MarshalJSON(a, "", false)
-}
-
-func (a *AIGatewaySessionAffinityStorageCluster) UnmarshalJSON(data []byte) error {
-	if err := utils.UnmarshalJSON(data, &a, "", false, nil); err != nil {
-		return err
-	}
-	return nil
-}
-
-func (a *AIGatewaySessionAffinityStorageCluster) GetMaxRedirections() *int64 {
-	if a == nil {
-		return nil
-	}
-	return a.MaxRedirections
-}
-
-func (a *AIGatewaySessionAffinityStorageCluster) GetNodes() []AIGatewaySessionAffinityStorageNodes {
-	if a == nil {
-		return nil
-	}
-	return a.Nodes
-}
-
-// AIGatewaySessionAffinityStorageKeepalive - Keepalive configuration for the Redis connection.
-type AIGatewaySessionAffinityStorageKeepalive struct {
-	// Limits the total number of opened connections for a pool. If the connection pool is full, connection queues above the limit go into the backlog queue. If the backlog queue is full, subsequent connect operations fail and return `nil`. Queued operations (subject to set timeouts) resume once the number of connections in the pool is less than `pool_size`. If latency is high or throughput is low, try increasing this value. Empirically, this value is larger than `pool_size`.
-	Backlog *int64 `json:"backlog,omitempty"`
-	// The size limit for every cosocket connection pool associated with every remote server, per worker process. If neither `pool_size` nor `backlog` is specified, no pool is created. If `pool_size` isn't specified but `backlog` is specified, then the pool uses the default value. Try to increase (e.g. 512) this value if latency is high or throughput is low.
-	PoolSize *int64 `default:"256" json:"pool_size"`
-}
-
-func (a AIGatewaySessionAffinityStorageKeepalive) MarshalJSON() ([]byte, error) {
-	return utils.MarshalJSON(a, "", false)
-}
-
-func (a *AIGatewaySessionAffinityStorageKeepalive) UnmarshalJSON(data []byte) error {
-	if err := utils.UnmarshalJSON(data, &a, "", false, nil); err != nil {
-		return err
-	}
-	return nil
-}
-
-func (a *AIGatewaySessionAffinityStorageKeepalive) GetBacklog() *int64 {
-	if a == nil {
-		return nil
-	}
-	return a.Backlog
-}
-
-func (a *AIGatewaySessionAffinityStorageKeepalive) GetPoolSize() *int64 {
-	if a == nil {
-		return nil
-	}
-	return a.PoolSize
-}
-
-type AIGatewaySessionAffinityStorageSentinelNodes struct {
-	// A string representing a host name, such as example.com.
-	Host *string `default:"127.0.0.1" json:"host"`
-	// An integer representing a port number between 0 and 65535, inclusive.
-	Port *int64 `default:"6379" json:"port"`
-}
-
-func (a AIGatewaySessionAffinityStorageSentinelNodes) MarshalJSON() ([]byte, error) {
-	return utils.MarshalJSON(a, "", false)
-}
-
-func (a *AIGatewaySessionAffinityStorageSentinelNodes) UnmarshalJSON(data []byte) error {
-	if err := utils.UnmarshalJSON(data, &a, "", false, nil); err != nil {
-		return err
-	}
-	return nil
-}
-
-func (a *AIGatewaySessionAffinityStorageSentinelNodes) GetHost() *string {
-	if a == nil {
-		return nil
-	}
-	return a.Host
-}
-
-func (a *AIGatewaySessionAffinityStorageSentinelNodes) GetPort() *int64 {
-	if a == nil {
-		return nil
-	}
-	return a.Port
-}
-
-// AIGatewaySessionAffinityStorageRole - Sentinel role to use for Redis connections when the `redis` strategy is defined. Defining this value implies using Redis Sentinel.
-type AIGatewaySessionAffinityStorageRole string
-
-const (
-	AIGatewaySessionAffinityStorageRoleAny    AIGatewaySessionAffinityStorageRole = "any"
-	AIGatewaySessionAffinityStorageRoleMaster AIGatewaySessionAffinityStorageRole = "master"
-	AIGatewaySessionAffinityStorageRoleSlave  AIGatewaySessionAffinityStorageRole = "slave"
-)
-
-func (e AIGatewaySessionAffinityStorageRole) ToPointer() *AIGatewaySessionAffinityStorageRole {
-	return &e
-}
-
-// AIGatewaySessionAffinityStorageRoleValues returns every known AIGatewaySessionAffinityStorageRole value in schema order.
-func AIGatewaySessionAffinityStorageRoleValues() []AIGatewaySessionAffinityStorageRole {
-	return []AIGatewaySessionAffinityStorageRole{
-		AIGatewaySessionAffinityStorageRoleAny,
-		AIGatewaySessionAffinityStorageRoleMaster,
-		AIGatewaySessionAffinityStorageRoleSlave,
-	}
-}
-
-// IsExact returns true if the value matches a known enum value, false otherwise.
-func (e *AIGatewaySessionAffinityStorageRole) IsExact() bool {
-	if e != nil {
-		switch *e {
-		case "any", "master", "slave":
-			return true
-		}
-	}
-	return false
-}
-
-// AIGatewaySessionAffinityStorageSentinelOutput - Configuration for Redis Sentinel.
-type AIGatewaySessionAffinityStorageSentinelOutput struct {
-	// Sentinel master to use for Redis connections. Defining this value implies using Redis Sentinel.
-	Master *string `json:"master,omitempty"`
-	// Sentinel node addresses to use for Redis connections when the `redis` strategy is defined. Defining this field implies using a Redis Sentinel. The minimum length of the array is 1 element.
-	Nodes []AIGatewaySessionAffinityStorageSentinelNodes `json:"nodes,omitempty"`
-	// Sentinel role to use for Redis connections when the `redis` strategy is defined. Defining this value implies using Redis Sentinel.
-	Role *AIGatewaySessionAffinityStorageRole `json:"role,omitempty"`
-	// Sentinel username to authenticate with a Redis Sentinel instance. If undefined, ACL authentication won't be performed. This requires Redis v6.2.0+.
-	// This field is [referenceable](https://developer.konghq.com/gateway/entities/vault/#how-do-i-reference-secrets-stored-in-a-vault).
-	//
-	Username *string `json:"username,omitempty"`
-}
-
-func (a AIGatewaySessionAffinityStorageSentinelOutput) MarshalJSON() ([]byte, error) {
-	return utils.MarshalJSON(a, "", false)
-}
-
-func (a *AIGatewaySessionAffinityStorageSentinelOutput) UnmarshalJSON(data []byte) error {
-	if err := utils.UnmarshalJSON(data, &a, "", false, nil); err != nil {
-		return err
-	}
-	return nil
-}
-
-func (a *AIGatewaySessionAffinityStorageSentinelOutput) GetMaster() *string {
-	if a == nil {
-		return nil
-	}
-	return a.Master
-}
-
-func (a *AIGatewaySessionAffinityStorageSentinelOutput) GetNodes() []AIGatewaySessionAffinityStorageSentinelNodes {
-	if a == nil {
-		return nil
-	}
-	return a.Nodes
-}
-
-func (a *AIGatewaySessionAffinityStorageSentinelOutput) GetRole() *AIGatewaySessionAffinityStorageRole {
-	if a == nil {
-		return nil
-	}
-	return a.Role
-}
-
-func (a *AIGatewaySessionAffinityStorageSentinelOutput) GetUsername() *string {
-	if a == nil {
-		return nil
-	}
-	return a.Username
-}
 
 // AIGatewaySessionAffinityStorageOutput - Where session affinity state is stored.
 type AIGatewaySessionAffinityStorageOutput struct {
-	Type AIGatewaySessionAffinityStorageType `json:"type"`
-	// Cluster configuration for the Redis connection.
-	Cluster *AIGatewaySessionAffinityStorageCluster `json:"cluster,omitempty"`
-	// An integer representing a timeout in milliseconds. Must be between 0 and 2^31-2.
-	ConnectTimeout *int64 `json:"connect_timeout,omitempty"`
-	// If the connection to Redis is proxied (e.g. Envoy), set it `true`. Set the `host` and `port` to point to the proxy address.
-	ConnectionIsProxied *bool `json:"connection_is_proxied,omitempty"`
-	// Database to use for the Redis connection when using the `redis` strategy
-	Database *int64 `json:"database,omitempty"`
-	// A string representing a host name, such as example.com.
-	// This field is [referenceable](https://developer.konghq.com/gateway/entities/vault/#how-do-i-reference-secrets-stored-in-a-vault).
-	//
-	Host *string `json:"host,omitempty"`
-	// Keepalive configuration for the Redis connection.
-	Keepalive *AIGatewaySessionAffinityStorageKeepalive `json:"keepalive,omitempty"`
-	// An integer representing a port number between 0 and 65535, inclusive.
-	// This field is [referenceable](https://developer.konghq.com/gateway/entities/vault/#how-do-i-reference-secrets-stored-in-a-vault).
-	//
-	Port *string `json:"port,omitempty"`
-	// An integer representing a timeout in milliseconds. Must be between 0 and 2^31-2.
-	ReadTimeout *int64 `json:"read_timeout,omitempty"`
-	// An integer representing a timeout in milliseconds. Must be between 0 and 2^31-2.
-	SendTimeout *int64 `json:"send_timeout,omitempty"`
-	// Configuration for Redis Sentinel.
-	Sentinel *AIGatewaySessionAffinityStorageSentinelOutput `json:"sentinel,omitempty"`
-	// A string representing an SNI (server name indication) value for TLS.
-	// This field is [referenceable](https://developer.konghq.com/gateway/entities/vault/#how-do-i-reference-secrets-stored-in-a-vault).
-	//
-	ServerName *string `json:"server_name,omitempty"`
-	// If set to true, uses SSL to connect to Redis.
-	Ssl *bool `json:"ssl,omitempty"`
-	// If set to true, verifies the validity of the server SSL certificate. If setting this parameter, also configure `lua_ssl_trusted_certificate` in `kong.conf` to specify the CA (or server) certificate used by your Redis server. You may also need to configure `lua_ssl_verify_depth` accordingly.
-	SslVerify *bool `json:"ssl_verify,omitempty"`
-	// Username to use for Redis connections. If undefined, ACL authentication won't be performed. This requires Redis v6.0.0+. To be compatible with Redis v5.x.y, you can set it to `default`.
-	// This field is [referenceable](https://developer.konghq.com/gateway/entities/vault/#how-do-i-reference-secrets-stored-in-a-vault).
-	//
-	Username *string `json:"username,omitempty"`
-	// Auth related config for connecting to a Cloud Provider's Redis instance.
-	CloudAuthentication *AIGatewayRedisCloudAuthenticationOutput `json:"cloud_authentication,omitempty"`
+	AIGatewaySessionAffinityStorageLocal       *AIGatewaySessionAffinityStorageLocal       `queryParam:"inline" union:"member"`
+	AIGatewaySessionAffinityStorageRedisOutput *AIGatewaySessionAffinityStorageRedisOutput `queryParam:"inline" union:"member"`
+
+	Type AIGatewaySessionAffinityStorageOutputType
 }
 
-func (a AIGatewaySessionAffinityStorageOutput) MarshalJSON() ([]byte, error) {
-	jsonBytes, err := utils.MarshalJSON(a, "", false)
-	if err != nil {
-		return nil, err
+func CreateAIGatewaySessionAffinityStorageOutputLocal(local AIGatewaySessionAffinityStorageLocal) AIGatewaySessionAffinityStorageOutput {
+	typ := AIGatewaySessionAffinityStorageOutputTypeLocal
+
+	return AIGatewaySessionAffinityStorageOutput{
+		AIGatewaySessionAffinityStorageLocal: &local,
+		Type:                                 typ,
 	}
-	out, err := utils.RunJQBytes(jsonBytes, "if has(\"port\") then if (.port | type) == \"string\" and (.port | test(\"^[0-9]+$\")) then .port |= tonumber else . end else . end")
-	if err != nil {
-		return nil, err
-	}
-	return out, nil
 }
 
-func (a *AIGatewaySessionAffinityStorageOutput) UnmarshalJSON(data []byte) error {
-	if out, err := utils.RunJQBytes(data, "if has(\"port\") then .port |= if type == \"number\" then tostring else . end else . end"); err != nil {
-		return err
-	} else {
-		data = out
+func CreateAIGatewaySessionAffinityStorageOutputRedis(redis AIGatewaySessionAffinityStorageRedisOutput) AIGatewaySessionAffinityStorageOutput {
+	typ := AIGatewaySessionAffinityStorageOutputTypeRedis
+
+	return AIGatewaySessionAffinityStorageOutput{
+		AIGatewaySessionAffinityStorageRedisOutput: &redis,
+		Type: typ,
 	}
-	if err := utils.UnmarshalJSON(data, &a, "", false, []string{"type"}); err != nil {
-		return err
-	}
-	return nil
 }
 
-func (a *AIGatewaySessionAffinityStorageOutput) GetType() AIGatewaySessionAffinityStorageType {
-	if a == nil {
-		return AIGatewaySessionAffinityStorageType("")
-	}
-	return a.Type
-}
+func (u *AIGatewaySessionAffinityStorageOutput) UnmarshalJSON(data []byte) (err error) {
+	previous := *u
+	*u = AIGatewaySessionAffinityStorageOutput{}
+	defer func() {
+		if err != nil {
+			*u = previous
+		}
+	}()
 
-func (a *AIGatewaySessionAffinityStorageOutput) GetCluster() *AIGatewaySessionAffinityStorageCluster {
-	if a == nil {
+	type discriminator struct {
+		Type string `json:"type"`
+	}
+
+	dis := new(discriminator)
+	if err := json.Unmarshal(data, &dis); err != nil {
+		return fmt.Errorf("could not unmarshal discriminator: %w", err)
+	}
+
+	switch dis.Type {
+	case "local":
+		aiGatewaySessionAffinityStorageLocal := new(AIGatewaySessionAffinityStorageLocal)
+		if err := utils.UnmarshalJSON(data, &aiGatewaySessionAffinityStorageLocal, "", true, nil); err != nil {
+			return fmt.Errorf("could not unmarshal `%s` into expected (Type == local) type AIGatewaySessionAffinityStorageLocal within AIGatewaySessionAffinityStorageOutput: %w", string(data), err)
+		}
+
+		u.AIGatewaySessionAffinityStorageLocal = aiGatewaySessionAffinityStorageLocal
+		u.Type = AIGatewaySessionAffinityStorageOutputTypeLocal
+		return nil
+	case "redis":
+		aiGatewaySessionAffinityStorageRedisOutput := new(AIGatewaySessionAffinityStorageRedisOutput)
+		if err := utils.UnmarshalJSON(data, &aiGatewaySessionAffinityStorageRedisOutput, "", true, nil); err != nil {
+			return fmt.Errorf("could not unmarshal `%s` into expected (Type == redis) type AIGatewaySessionAffinityStorageRedisOutput within AIGatewaySessionAffinityStorageOutput: %w", string(data), err)
+		}
+
+		u.AIGatewaySessionAffinityStorageRedisOutput = aiGatewaySessionAffinityStorageRedisOutput
+		u.Type = AIGatewaySessionAffinityStorageOutputTypeRedis
 		return nil
 	}
-	return a.Cluster
+
+	return fmt.Errorf("could not unmarshal `%s` into any supported union types for AIGatewaySessionAffinityStorageOutput", string(data))
 }
 
-func (a *AIGatewaySessionAffinityStorageOutput) GetConnectTimeout() *int64 {
-	if a == nil {
-		return nil
+func (u AIGatewaySessionAffinityStorageOutput) MarshalJSON() ([]byte, error) {
+	if u.AIGatewaySessionAffinityStorageLocal != nil {
+		return utils.MarshalJSON(u.AIGatewaySessionAffinityStorageLocal, "", true)
 	}
-	return a.ConnectTimeout
-}
 
-func (a *AIGatewaySessionAffinityStorageOutput) GetConnectionIsProxied() *bool {
-	if a == nil {
-		return nil
+	if u.AIGatewaySessionAffinityStorageRedisOutput != nil {
+		return utils.MarshalJSON(u.AIGatewaySessionAffinityStorageRedisOutput, "", true)
 	}
-	return a.ConnectionIsProxied
-}
 
-func (a *AIGatewaySessionAffinityStorageOutput) GetDatabase() *int64 {
-	if a == nil {
-		return nil
-	}
-	return a.Database
-}
-
-func (a *AIGatewaySessionAffinityStorageOutput) GetHost() *string {
-	if a == nil {
-		return nil
-	}
-	return a.Host
-}
-
-func (a *AIGatewaySessionAffinityStorageOutput) GetKeepalive() *AIGatewaySessionAffinityStorageKeepalive {
-	if a == nil {
-		return nil
-	}
-	return a.Keepalive
-}
-
-func (a *AIGatewaySessionAffinityStorageOutput) GetPort() *string {
-	if a == nil {
-		return nil
-	}
-	return a.Port
-}
-
-func (a *AIGatewaySessionAffinityStorageOutput) GetReadTimeout() *int64 {
-	if a == nil {
-		return nil
-	}
-	return a.ReadTimeout
-}
-
-func (a *AIGatewaySessionAffinityStorageOutput) GetSendTimeout() *int64 {
-	if a == nil {
-		return nil
-	}
-	return a.SendTimeout
-}
-
-func (a *AIGatewaySessionAffinityStorageOutput) GetSentinel() *AIGatewaySessionAffinityStorageSentinelOutput {
-	if a == nil {
-		return nil
-	}
-	return a.Sentinel
-}
-
-func (a *AIGatewaySessionAffinityStorageOutput) GetServerName() *string {
-	if a == nil {
-		return nil
-	}
-	return a.ServerName
-}
-
-func (a *AIGatewaySessionAffinityStorageOutput) GetSsl() *bool {
-	if a == nil {
-		return nil
-	}
-	return a.Ssl
-}
-
-func (a *AIGatewaySessionAffinityStorageOutput) GetSslVerify() *bool {
-	if a == nil {
-		return nil
-	}
-	return a.SslVerify
-}
-
-func (a *AIGatewaySessionAffinityStorageOutput) GetUsername() *string {
-	if a == nil {
-		return nil
-	}
-	return a.Username
-}
-
-func (a *AIGatewaySessionAffinityStorageOutput) GetCloudAuthentication() *AIGatewayRedisCloudAuthenticationOutput {
-	if a == nil {
-		return nil
-	}
-	return a.CloudAuthentication
-}
-
-func (a *AIGatewaySessionAffinityStorageOutput) GetCloudAuthenticationAws() *AIGatewayRedisAWSAuthenticationOutput {
-	if v := a.GetCloudAuthentication(); v != nil {
-		return v.AIGatewayRedisAWSAuthenticationOutput
-	}
-	return nil
-}
-
-func (a *AIGatewaySessionAffinityStorageOutput) GetCloudAuthenticationAzure() *AIGatewayRedisAzureAuthenticationOutput {
-	if v := a.GetCloudAuthentication(); v != nil {
-		return v.AIGatewayRedisAzureAuthenticationOutput
-	}
-	return nil
-}
-
-func (a *AIGatewaySessionAffinityStorageOutput) GetCloudAuthenticationGcp() *AIGatewayRedisGCPAuthenticationOutput {
-	if v := a.GetCloudAuthentication(); v != nil {
-		return v.AIGatewayRedisGCPAuthenticationOutput
-	}
-	return nil
-}
-
-// AIGatewaySessionAffinityStorageSentinel - Configuration for Redis Sentinel.
-type AIGatewaySessionAffinityStorageSentinel struct {
-	// Sentinel master to use for Redis connections. Defining this value implies using Redis Sentinel.
-	Master *string `json:"master,omitempty"`
-	// Sentinel node addresses to use for Redis connections when the `redis` strategy is defined. Defining this field implies using a Redis Sentinel. The minimum length of the array is 1 element.
-	Nodes []AIGatewaySessionAffinityStorageSentinelNodes `json:"nodes,omitempty"`
-	// Sentinel password to authenticate with a Redis Sentinel instance. If undefined, no AUTH commands are sent to Redis Sentinels.
-	// This field is [referenceable](https://developer.konghq.com/gateway/entities/vault/#how-do-i-reference-secrets-stored-in-a-vault).
-	//
-	Password *string `json:"password,omitempty"`
-	// Sentinel role to use for Redis connections when the `redis` strategy is defined. Defining this value implies using Redis Sentinel.
-	Role *AIGatewaySessionAffinityStorageRole `json:"role,omitempty"`
-	// Sentinel username to authenticate with a Redis Sentinel instance. If undefined, ACL authentication won't be performed. This requires Redis v6.2.0+.
-	// This field is [referenceable](https://developer.konghq.com/gateway/entities/vault/#how-do-i-reference-secrets-stored-in-a-vault).
-	//
-	Username *string `json:"username,omitempty"`
-}
-
-func (a AIGatewaySessionAffinityStorageSentinel) MarshalJSON() ([]byte, error) {
-	return utils.MarshalJSON(a, "", false)
-}
-
-func (a *AIGatewaySessionAffinityStorageSentinel) UnmarshalJSON(data []byte) error {
-	if err := utils.UnmarshalJSON(data, &a, "", false, nil); err != nil {
-		return err
-	}
-	return nil
-}
-
-func (a *AIGatewaySessionAffinityStorageSentinel) GetMaster() *string {
-	if a == nil {
-		return nil
-	}
-	return a.Master
-}
-
-func (a *AIGatewaySessionAffinityStorageSentinel) GetNodes() []AIGatewaySessionAffinityStorageSentinelNodes {
-	if a == nil {
-		return nil
-	}
-	return a.Nodes
-}
-
-func (a *AIGatewaySessionAffinityStorageSentinel) GetPassword() *string {
-	if a == nil {
-		return nil
-	}
-	return a.Password
-}
-
-func (a *AIGatewaySessionAffinityStorageSentinel) GetRole() *AIGatewaySessionAffinityStorageRole {
-	if a == nil {
-		return nil
-	}
-	return a.Role
-}
-
-func (a *AIGatewaySessionAffinityStorageSentinel) GetUsername() *string {
-	if a == nil {
-		return nil
-	}
-	return a.Username
-}
-
-// AIGatewaySessionAffinityStorage - Where session affinity state is stored.
-type AIGatewaySessionAffinityStorage struct {
-	Type AIGatewaySessionAffinityStorageType `json:"type"`
-	// Cluster configuration for the Redis connection.
-	Cluster *AIGatewaySessionAffinityStorageCluster `json:"cluster,omitempty"`
-	// An integer representing a timeout in milliseconds. Must be between 0 and 2^31-2.
-	ConnectTimeout *int64 `json:"connect_timeout,omitempty"`
-	// If the connection to Redis is proxied (e.g. Envoy), set it `true`. Set the `host` and `port` to point to the proxy address.
-	ConnectionIsProxied *bool `json:"connection_is_proxied,omitempty"`
-	// Database to use for the Redis connection when using the `redis` strategy
-	Database *int64 `json:"database,omitempty"`
-	// A string representing a host name, such as example.com.
-	// This field is [referenceable](https://developer.konghq.com/gateway/entities/vault/#how-do-i-reference-secrets-stored-in-a-vault).
-	//
-	Host *string `json:"host,omitempty"`
-	// Keepalive configuration for the Redis connection.
-	Keepalive *AIGatewaySessionAffinityStorageKeepalive `json:"keepalive,omitempty"`
-	// Password to use for Redis connections. If undefined, no AUTH commands are sent to Redis.
-	// This field is [referenceable](https://developer.konghq.com/gateway/entities/vault/#how-do-i-reference-secrets-stored-in-a-vault).
-	//
-	Password *string `json:"password,omitempty"`
-	// An integer representing a port number between 0 and 65535, inclusive.
-	// This field is [referenceable](https://developer.konghq.com/gateway/entities/vault/#how-do-i-reference-secrets-stored-in-a-vault).
-	//
-	Port *string `json:"port,omitempty"`
-	// An integer representing a timeout in milliseconds. Must be between 0 and 2^31-2.
-	ReadTimeout *int64 `json:"read_timeout,omitempty"`
-	// An integer representing a timeout in milliseconds. Must be between 0 and 2^31-2.
-	SendTimeout *int64 `json:"send_timeout,omitempty"`
-	// Configuration for Redis Sentinel.
-	Sentinel *AIGatewaySessionAffinityStorageSentinel `json:"sentinel,omitempty"`
-	// A string representing an SNI (server name indication) value for TLS.
-	// This field is [referenceable](https://developer.konghq.com/gateway/entities/vault/#how-do-i-reference-secrets-stored-in-a-vault).
-	//
-	ServerName *string `json:"server_name,omitempty"`
-	// If set to true, uses SSL to connect to Redis.
-	Ssl *bool `json:"ssl,omitempty"`
-	// If set to true, verifies the validity of the server SSL certificate. If setting this parameter, also configure `lua_ssl_trusted_certificate` in `kong.conf` to specify the CA (or server) certificate used by your Redis server. You may also need to configure `lua_ssl_verify_depth` accordingly.
-	SslVerify *bool `json:"ssl_verify,omitempty"`
-	// Username to use for Redis connections. If undefined, ACL authentication won't be performed. This requires Redis v6.0.0+. To be compatible with Redis v5.x.y, you can set it to `default`.
-	// This field is [referenceable](https://developer.konghq.com/gateway/entities/vault/#how-do-i-reference-secrets-stored-in-a-vault).
-	//
-	Username *string `json:"username,omitempty"`
-	// Auth related config for connecting to a Cloud Provider's Redis instance.
-	CloudAuthentication *AIGatewayRedisCloudAuthentication `json:"cloud_authentication,omitempty"`
-}
-
-func (a AIGatewaySessionAffinityStorage) MarshalJSON() ([]byte, error) {
-	jsonBytes, err := utils.MarshalJSON(a, "", false)
-	if err != nil {
-		return nil, err
-	}
-	out, err := utils.RunJQBytes(jsonBytes, "if has(\"port\") then if (.port | type) == \"string\" and (.port | test(\"^[0-9]+$\")) then .port |= tonumber else . end else . end")
-	if err != nil {
-		return nil, err
-	}
-	return out, nil
-}
-
-func (a *AIGatewaySessionAffinityStorage) UnmarshalJSON(data []byte) error {
-	if out, err := utils.RunJQBytes(data, "if has(\"port\") then .port |= if type == \"number\" then tostring else . end else . end"); err != nil {
-		return err
-	} else {
-		data = out
-	}
-	if err := utils.UnmarshalJSON(data, &a, "", false, []string{"type"}); err != nil {
-		return err
-	}
-	return nil
-}
-
-func (a *AIGatewaySessionAffinityStorage) GetType() AIGatewaySessionAffinityStorageType {
-	if a == nil {
-		return AIGatewaySessionAffinityStorageType("")
-	}
-	return a.Type
-}
-
-func (a *AIGatewaySessionAffinityStorage) GetCluster() *AIGatewaySessionAffinityStorageCluster {
-	if a == nil {
-		return nil
-	}
-	return a.Cluster
-}
-
-func (a *AIGatewaySessionAffinityStorage) GetConnectTimeout() *int64 {
-	if a == nil {
-		return nil
-	}
-	return a.ConnectTimeout
-}
-
-func (a *AIGatewaySessionAffinityStorage) GetConnectionIsProxied() *bool {
-	if a == nil {
-		return nil
-	}
-	return a.ConnectionIsProxied
-}
-
-func (a *AIGatewaySessionAffinityStorage) GetDatabase() *int64 {
-	if a == nil {
-		return nil
-	}
-	return a.Database
-}
-
-func (a *AIGatewaySessionAffinityStorage) GetHost() *string {
-	if a == nil {
-		return nil
-	}
-	return a.Host
-}
-
-func (a *AIGatewaySessionAffinityStorage) GetKeepalive() *AIGatewaySessionAffinityStorageKeepalive {
-	if a == nil {
-		return nil
-	}
-	return a.Keepalive
-}
-
-func (a *AIGatewaySessionAffinityStorage) GetPassword() *string {
-	if a == nil {
-		return nil
-	}
-	return a.Password
-}
-
-func (a *AIGatewaySessionAffinityStorage) GetPort() *string {
-	if a == nil {
-		return nil
-	}
-	return a.Port
-}
-
-func (a *AIGatewaySessionAffinityStorage) GetReadTimeout() *int64 {
-	if a == nil {
-		return nil
-	}
-	return a.ReadTimeout
-}
-
-func (a *AIGatewaySessionAffinityStorage) GetSendTimeout() *int64 {
-	if a == nil {
-		return nil
-	}
-	return a.SendTimeout
-}
-
-func (a *AIGatewaySessionAffinityStorage) GetSentinel() *AIGatewaySessionAffinityStorageSentinel {
-	if a == nil {
-		return nil
-	}
-	return a.Sentinel
-}
-
-func (a *AIGatewaySessionAffinityStorage) GetServerName() *string {
-	if a == nil {
-		return nil
-	}
-	return a.ServerName
-}
-
-func (a *AIGatewaySessionAffinityStorage) GetSsl() *bool {
-	if a == nil {
-		return nil
-	}
-	return a.Ssl
-}
-
-func (a *AIGatewaySessionAffinityStorage) GetSslVerify() *bool {
-	if a == nil {
-		return nil
-	}
-	return a.SslVerify
-}
-
-func (a *AIGatewaySessionAffinityStorage) GetUsername() *string {
-	if a == nil {
-		return nil
-	}
-	return a.Username
-}
-
-func (a *AIGatewaySessionAffinityStorage) GetCloudAuthentication() *AIGatewayRedisCloudAuthentication {
-	if a == nil {
-		return nil
-	}
-	return a.CloudAuthentication
-}
-
-func (a *AIGatewaySessionAffinityStorage) GetCloudAuthenticationAws() *AIGatewayRedisAWSAuthentication {
-	if v := a.GetCloudAuthentication(); v != nil {
-		return v.AIGatewayRedisAWSAuthentication
-	}
-	return nil
-}
-
-func (a *AIGatewaySessionAffinityStorage) GetCloudAuthenticationAzure() *AIGatewayRedisAzureAuthentication {
-	if v := a.GetCloudAuthentication(); v != nil {
-		return v.AIGatewayRedisAzureAuthentication
-	}
-	return nil
-}
-
-func (a *AIGatewaySessionAffinityStorage) GetCloudAuthenticationGcp() *AIGatewayRedisGCPAuthentication {
-	if v := a.GetCloudAuthentication(); v != nil {
-		return v.AIGatewayRedisGCPAuthentication
-	}
-	return nil
+	return nil, errors.New("could not marshal union type AIGatewaySessionAffinityStorageOutput: all fields are null")
 }

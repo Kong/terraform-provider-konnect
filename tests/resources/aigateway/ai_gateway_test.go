@@ -385,33 +385,6 @@ func TestAIGateway(t *testing.T) {
 			})
 		})
 
-		t.Run("intelligent", func(t *testing.T) {
-			resource.Test(t, resource.TestCase{
-				ProtoV6ProviderFactories: providerFactory,
-				Steps: []resource.TestStep{
-					{
-						Config:          providerConfigUs,
-						ConfigDirectory: config.TestNameDirectory(),
-						Check: resource.ComposeAggregateTestCheckFunc(
-							resource.TestCheckResourceAttr("konnect_ai_gateway_model.my_aigatewaymodel", "api.name", "tf-test-intelligent-model"),
-							resource.TestCheckResourceAttr("konnect_ai_gateway_model.my_aigatewaymodel", "api.config.balancer.intelligent.classifier.custom.name", "jev-latest"),
-							resource.TestCheckResourceAttr("konnect_ai_gateway_model.my_aigatewaymodel", "api.config.balancer.intelligent.version", "v1"),
-							resource.TestCheckResourceAttrSet("konnect_ai_gateway_model.my_aigatewaymodel", "api.config.balancer.intelligent.cost_quality_tradeoff.balanced.%"),
-						),
-					},
-					{
-						// Change the tradeoff to quality and update api.display_name
-						Config:          providerConfigUs,
-						ConfigDirectory: config.TestStepDirectory(),
-						Check: resource.ComposeAggregateTestCheckFunc(
-							resource.TestCheckResourceAttr("konnect_ai_gateway_model.my_aigatewaymodel", "api.display_name", "My Test Intelligent model Updated"),
-							resource.TestCheckNoResourceAttr("konnect_ai_gateway_model.my_aigatewaymodel", "api.config.balancer.intelligent.cost_quality_tradeoff.balanced"),
-						),
-					},
-				},
-			})
-		})
-
 		t.Run("azure", func(t *testing.T) {
 			resource.Test(t, resource.TestCase{
 				ProtoV6ProviderFactories: providerFactory,

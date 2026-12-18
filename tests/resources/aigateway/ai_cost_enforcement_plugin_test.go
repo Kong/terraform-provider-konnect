@@ -16,7 +16,7 @@ const (
 		resource "konnect_ai_gateway" "test_enforcement_gateway" {
 			display_name         = "TF Test AIGW - cost enforcement"
 			name                 = "tf-test-aigw-cost-enforcement"
-			min_runtime_version  = "2.3"
+			min_runtime_version  = "2.4"
 			runtime_auto_upgrade = false
 		}
 	`

@@ -42,61 +42,65 @@ resource "konnect_ai_gateway_model" "my_aigatewaymodel" {
     ]
     config = {
       balancer = {
-        priority = {
+        lowest_latency = {
           connect_timeout = 60000
           fail_timeout    = 10000
           failover_criteria = [
-            "http_503"
+            "http_408"
           ]
-          max_fails    = 0
-          read_timeout = 60000
-          retries      = 5
+          latency_strategy = "tpot"
+          max_fails        = 0
+          read_timeout     = 60000
+          retries          = 5
           session_affinity = {
             enabled = true
             storage = {
-              cloud_authentication = {
-                gcp = {
-                  service_account_json = "...my_service_account_json..."
+              redis = {
+                cloud_authentication = {
+                  azure = {
+                    client_id     = "...my_client_id..."
+                    client_secret = "...my_client_secret..."
+                    tenant_id     = "...my_tenant_id..."
+                  }
                 }
+                cluster = {
+                  max_redirections = 5
+                  nodes = [
+                    {
+                      ip   = "127.0.0.1"
+                      port = 6379
+                    }
+                  ]
+                }
+                connect_timeout       = 2000
+                connection_is_proxied = false
+                database              = 0
+                host                  = "127.0.0.1"
+                keepalive = {
+                  backlog   = 900465895
+                  pool_size = 256
+                }
+                password     = "...my_password..."
+                port         = 6379
+                read_timeout = 2000
+                send_timeout = 2000
+                sentinel = {
+                  master = "...my_master..."
+                  nodes = [
+                    {
+                      host = "127.0.0.1"
+                      port = 6379
+                    }
+                  ]
+                  password = "...my_password..."
+                  role     = "master"
+                  username = "...my_username..."
+                }
+                server_name = "...my_server_name..."
+                ssl         = true
+                ssl_verify  = true
+                username    = "...my_username..."
               }
-              cluster = {
-                max_redirections = 5
-                nodes = [
-                  {
-                    ip   = "127.0.0.1"
-                    port = 6379
-                  }
-                ]
-              }
-              connect_timeout       = 900769671
-              connection_is_proxied = true
-              database              = 1365305139
-              host                  = "...my_host..."
-              keepalive = {
-                backlog   = 1443857497
-                pool_size = 256
-              }
-              password     = "...my_password..."
-              port         = 6379
-              read_timeout = 703536487
-              send_timeout = 857953334
-              sentinel = {
-                master = "...my_master..."
-                nodes = [
-                  {
-                    host = "127.0.0.1"
-                    port = 6379
-                  }
-                ]
-                password = "...my_password..."
-                role     = "any"
-                username = "...my_username..."
-              }
-              server_name = "...my_server_name..."
-              ssl         = true
-              ssl_verify  = false
-              type        = "local"
-              username    = "...my_username..."
             }
             ttl = 21600
           }
@@ -274,11 +278,21 @@ resource "konnect_ai_gateway_model" "my_aigatewaymodel" {
     ]
     config = {
       balancer = {
-        priority = {
+        semantic = {
           connect_timeout = 60000
-          fail_timeout    = 10000
+          embeddings = {
+            allow_auth_override = false
+            config = {
+              ollama = {
+                upstream_url = "...my_upstream_url..."
+              }
+            }
+            name     = "...my_name..."
+            provider = "azure-ai-se"
+          }
+          fail_timeout = 10000
           failover_criteria = [
-            "http_408"
+            "http_429"
           ]
           max_fails    = 0
           read_timeout = 60000
@@ -286,59 +300,75 @@ resource "konnect_ai_gateway_model" "my_aigatewaymodel" {
           session_affinity = {
             enabled = true
             storage = {
-              cloud_authentication = {
-                aws = {
-                  access_key_id     = "...my_access_key_id..."
-                  assume_role_arn   = "...my_assume_role_arn..."
-                  cache_name        = "...my_cache_name..."
-                  is_serverless     = true
-                  region            = "...my_region..."
-                  role_session_name = "...my_role_session_name..."
-                  secret_access_key = "...my_secret_access_key..."
+              redis = {
+                cloud_authentication = {
+                  gcp = {
+                    service_account_json = "...my_service_account_json..."
+                  }
                 }
+                cluster = {
+                  max_redirections = 5
+                  nodes = [
+                    {
+                      ip   = "127.0.0.1"
+                      port = 6379
+                    }
+                  ]
+                }
+                connect_timeout       = 2000
+                connection_is_proxied = false
+                database              = 0
+                host                  = "127.0.0.1"
+                keepalive = {
+                  backlog   = 1471486781
+                  pool_size = 256
+                }
+                password     = "...my_password..."
+                port         = 6379
+                read_timeout = 2000
+                send_timeout = 2000
+                sentinel = {
+                  master = "...my_master..."
+                  nodes = [
+                    {
+                      host = "127.0.0.1"
+                      port = 6379
+                    }
+                  ]
+                  password = "...my_password..."
+                  role     = "master"
+                  username = "...my_username..."
+                }
+                server_name = "...my_server_name..."
+                ssl         = true
+                ssl_verify  = true
+                username    = "...my_username..."
               }
-              cluster = {
-                max_redirections = 5
-                nodes = [
-                  {
-                    ip   = "127.0.0.1"
-                    port = 6379
-                  }
-                ]
-              }
-              connect_timeout       = 570293763
-              connection_is_proxied = true
-              database              = 1835463337
-              host                  = "...my_host..."
-              keepalive = {
-                backlog   = 327097484
-                pool_size = 256
-              }
-              password     = "...my_password..."
-              port         = 6379
-              read_timeout = 142419875
-              send_timeout = 589653418
-              sentinel = {
-                master = "...my_master..."
-                nodes = [
-                  {
-                    host = "127.0.0.1"
-                    port = 6379
-                  }
-                ]
-                password = "...my_password..."
-                role     = "any"
-                username = "...my_username..."
-              }
-              server_name = "...my_server_name..."
-              ssl         = false
-              ssl_verify  = false
-              type        = "local"
-              username    = "...my_username..."
             }
             ttl = 21600
           }
-          slots         = 10000
+          slots = 10000
+          vectordb = {
+            pgvector = {
+              database        = "kong-pgvector"
+              dimensions      = 6
+              distance_metric = "euclidean"
+              host            = "127.0.0.1"
+              password        = "...my_password..."
+              port            = 5432
+              ssl = {
+                cert     = "...my_cert..."
+                cert_key = "...my_cert_key..."
+                enabled  = true
+                required = true
+                verify   = true
+                version  = "tlsv1_2"
+              }
+              threshold = 3.66
+              timeout   = 5000
+              user      = "postgres"
+            }
+          }
           write_timeout = 60000
         }
       }
@@ -551,12 +581,6 @@ If the targets use more than one provider, the gateway uses the highest of these
 Optional:
 
 - `consistent_hashing` (Attributes) (see [below for nested schema](#nestedatt--api--config--balancer--consistent_hashing))
-- `intelligent` (Attributes) On the first request of a conversation, asks a classifier model what kind of work it is, then
-selects a target by the cost and quality tradeoff. Later requests in the conversation go to the
-same target through session affinity, which is always on for this algorithm: `ttl` and `storage`
-can be set, and `session_affinity.enabled: false` is rejected.
-
-**Requires a minimum runtime version of `2.4`**. (see [below for nested schema](#nestedatt--api--config--balancer--intelligent))
 - `least_connections` (Attributes) (see [below for nested schema](#nestedatt--api--config--balancer--least_connections))
 - `lowest_latency` (Attributes) (see [below for nested schema](#nestedatt--api--config--balancer--lowest_latency))
 - `lowest_usage` (Attributes) (see [below for nested schema](#nestedatt--api--config--balancer--lowest_usage))
@@ -578,258 +602,6 @@ Optional:
 - `retries` (Number) The number of retries to execute upon failure to proxy. Default: 5
 - `slots` (Number) The number of slots in the load balancer algorithm. Default: 10000
 - `write_timeout` (Number) Default: 60000
-
-
-<a id="nestedatt--api--config--balancer--intelligent"></a>
-### Nested Schema for `api.config.balancer.intelligent`
-
-Optional:
-
-- `classifier` (Attributes) The classifier model the intelligent balancer asks what kind of work a conversation is, before it
-selects a target. If the classifier does not answer in time or its answer cannot be used, the
-balancer selects a target for general work.
-
-**Requires a minimum runtime version of `2.4`**.
-Not Null (see [below for nested schema](#nestedatt--api--config--balancer--intelligent--classifier))
-- `connect_timeout` (Number) Default: 60000
-- `cost_quality_tradeoff` (Attributes) How the balancer weighs cost versus quality when selecting a target. (see [below for nested schema](#nestedatt--api--config--balancer--intelligent--cost_quality_tradeoff))
-- `fail_timeout` (Number) The period of time (in milliseconds) the target will be considered unavailable after the number of unsuccessful attempts reaches `max_fails`. Default: 10000
-- `failover_criteria` (List of String) Specifies in which cases an upstream response should be failover to the next target. Each option in the array is equivalent to the function of https://nginx.org/en/docs/http/ngx_http_proxy_module.html#proxy_next_upstream. Default: ["error","timeout"]
-- `max_fails` (Number) Number of unsuccessful attempts to communicate with a target that should occur in the duration defined by `fail_timeout` before the target is considered unavailable. The zero value disables the circuit breaker. What is considered an unsuccessful attempt is defined by `failover_criteria`. Note the cases of `error`, `timeout` and `invalid_header` are always considered unsuccessful attempts, while the cases of `http_403` and `http_404` are never considered unsuccessful attempts. Default: 0
-- `read_timeout` (Number) Default: 60000
-- `retries` (Number) The number of retries to execute upon failure to proxy. Default: 5
-- `session_affinity` (Attributes) Sends later requests in a conversation to the target that served the earlier turn, if that
-target can still take the request. This improves reuse of the provider's prompt cache.
-Requests are matched by conversation content and provider response IDs, not by a session
-header. Requests with the same conversation content can go to the same target. If the
-preferred target is not available, the balancer algorithm picks the target. (see [below for nested schema](#nestedatt--api--config--balancer--intelligent--session_affinity))
-- `slots` (Number) The number of slots in the load balancer algorithm. Default: 10000
-- `version` (String) The version of the intelligent balancing algorithm. Default: "v1"; must be "v1"
-- `write_timeout` (Number) Default: 60000
-
-<a id="nestedatt--api--config--balancer--intelligent--classifier"></a>
-### Nested Schema for `api.config.balancer.intelligent.classifier`
-
-Optional:
-
-- `custom` (Attributes) A classifier service configured by hand, by its address, model name and credentials.
-
-**Requires a minimum runtime version of `2.4`**. (see [below for nested schema](#nestedatt--api--config--balancer--intelligent--classifier--custom))
-
-<a id="nestedatt--api--config--balancer--intelligent--classifier--custom"></a>
-### Nested Schema for `api.config.balancer.intelligent.classifier.custom`
-
-Optional:
-
-- `auth` (Attributes) The credentials sent to the classifier service with each request.
-
-**Requires a minimum runtime version of `2.4`**. (see [below for nested schema](#nestedatt--api--config--balancer--intelligent--classifier--custom--auth))
-- `context_window` (Number) The number of tokens the classifier model can read, from the model provider's documentation.
-The request text sent to the classifier is cut to fit.
-Not Null
-- `format` (String) The endpoint path appended to `url`: the path of the System One decisions API. Some hosts serve
-it at another path.
-Default: "/v1/systemone"
-- `name` (String) The name of the classifier model, sent in each request. Not Null
-- `timeout` (Number) The time in milliseconds to wait for the classifier's answer. Default: 5000
-- `url` (String) The classifier service's base URL. The `format` path is appended to it. It has no query string,
-fragment or user info.
-Not Null
-
-<a id="nestedatt--api--config--balancer--intelligent--classifier--custom--auth"></a>
-### Nested Schema for `api.config.balancer.intelligent.classifier.custom.auth`
-
-Optional:
-
-- `basic` (Attributes) Sends one header, such as an API key, with each request to the classifier service.
-
-**Requires a minimum runtime version of `2.4`**. (see [below for nested schema](#nestedatt--api--config--balancer--intelligent--classifier--custom--auth--basic))
-
-<a id="nestedatt--api--config--balancer--intelligent--classifier--custom--auth--basic"></a>
-### Nested Schema for `api.config.balancer.intelligent.classifier.custom.auth.basic`
-
-Optional:
-
-- `headers` (Attributes List) The header sent with each request to the classifier service. (see [below for nested schema](#nestedatt--api--config--balancer--intelligent--classifier--custom--auth--basic--headers))
-
-<a id="nestedatt--api--config--balancer--intelligent--classifier--custom--auth--basic--headers"></a>
-### Nested Schema for `api.config.balancer.intelligent.classifier.custom.auth.basic.headers`
-
-Optional:
-
-- `name` (String) The name of the header used for authentication.
-This field is [referenceable](https://developer.konghq.com/gateway/entities/vault/#how-do-i-reference-secrets-stored-in-a-vault).
-Not Null
-- `value` (String) The value of the header, for example `Bearer key...`.
-This field is [referenceable](https://developer.konghq.com/gateway/entities/vault/#how-do-i-reference-secrets-stored-in-a-vault).
-
-
-
-
-
-
-<a id="nestedatt--api--config--balancer--intelligent--cost_quality_tradeoff"></a>
-### Nested Schema for `api.config.balancer.intelligent.cost_quality_tradeoff`
-
-Optional:
-
-- `balanced` (Attributes) Weighs both cost and quality. (see [below for nested schema](#nestedatt--api--config--balancer--intelligent--cost_quality_tradeoff--balanced))
-- `cost` (Attributes) Favors the cheapest available target. (see [below for nested schema](#nestedatt--api--config--balancer--intelligent--cost_quality_tradeoff--cost))
-- `quality` (Attributes) Favors the highest-quality target. (see [below for nested schema](#nestedatt--api--config--balancer--intelligent--cost_quality_tradeoff--quality))
-
-<a id="nestedatt--api--config--balancer--intelligent--cost_quality_tradeoff--balanced"></a>
-### Nested Schema for `api.config.balancer.intelligent.cost_quality_tradeoff.balanced`
-
-
-<a id="nestedatt--api--config--balancer--intelligent--cost_quality_tradeoff--cost"></a>
-### Nested Schema for `api.config.balancer.intelligent.cost_quality_tradeoff.cost`
-
-
-<a id="nestedatt--api--config--balancer--intelligent--cost_quality_tradeoff--quality"></a>
-### Nested Schema for `api.config.balancer.intelligent.cost_quality_tradeoff.quality`
-
-
-
-<a id="nestedatt--api--config--balancer--intelligent--session_affinity"></a>
-### Nested Schema for `api.config.balancer.intelligent.session_affinity`
-
-Optional:
-
-- `enabled` (Boolean) Whether session affinity is enabled. Default: true
-- `storage` (Attributes) Where session affinity state is stored. (see [below for nested schema](#nestedatt--api--config--balancer--intelligent--session_affinity--storage))
-- `ttl` (Number) The time in seconds that a conversation's preferred target is kept. Default: 21600
-
-<a id="nestedatt--api--config--balancer--intelligent--session_affinity--storage"></a>
-### Nested Schema for `api.config.balancer.intelligent.session_affinity.storage`
-
-Optional:
-
-- `cloud_authentication` (Attributes) Auth related config for connecting to a Cloud Provider's Redis instance. (see [below for nested schema](#nestedatt--api--config--balancer--intelligent--session_affinity--storage--cloud_authentication))
-- `cluster` (Attributes) Cluster configuration for the Redis connection. (see [below for nested schema](#nestedatt--api--config--balancer--intelligent--session_affinity--storage--cluster))
-- `connect_timeout` (Number) An integer representing a timeout in milliseconds. Must be between 0 and 2^31-2.
-- `connection_is_proxied` (Boolean) If the connection to Redis is proxied (e.g. Envoy), set it `true`. Set the `host` and `port` to point to the proxy address.
-- `database` (Number) Database to use for the Redis connection when using the `redis` strategy
-- `host` (String) A string representing a host name, such as example.com.
-This field is [referenceable](https://developer.konghq.com/gateway/entities/vault/#how-do-i-reference-secrets-stored-in-a-vault).
-- `keepalive` (Attributes) Keepalive configuration for the Redis connection. (see [below for nested schema](#nestedatt--api--config--balancer--intelligent--session_affinity--storage--keepalive))
-- `password` (String, Sensitive) Password to use for Redis connections. If undefined, no AUTH commands are sent to Redis.
-This field is [referenceable](https://developer.konghq.com/gateway/entities/vault/#how-do-i-reference-secrets-stored-in-a-vault).
-- `port` (String) An integer representing a port number between 0 and 65535, inclusive.
-This field is [referenceable](https://developer.konghq.com/gateway/entities/vault/#how-do-i-reference-secrets-stored-in-a-vault).
-- `read_timeout` (Number) An integer representing a timeout in milliseconds. Must be between 0 and 2^31-2.
-- `send_timeout` (Number) An integer representing a timeout in milliseconds. Must be between 0 and 2^31-2.
-- `sentinel` (Attributes) Configuration for Redis Sentinel. (see [below for nested schema](#nestedatt--api--config--balancer--intelligent--session_affinity--storage--sentinel))
-- `server_name` (String) A string representing an SNI (server name indication) value for TLS.
-This field is [referenceable](https://developer.konghq.com/gateway/entities/vault/#how-do-i-reference-secrets-stored-in-a-vault).
-- `ssl` (Boolean) If set to true, uses SSL to connect to Redis.
-- `ssl_verify` (Boolean) If set to true, verifies the validity of the server SSL certificate. If setting this parameter, also configure `lua_ssl_trusted_certificate` in `kong.conf` to specify the CA (or server) certificate used by your Redis server. You may also need to configure `lua_ssl_verify_depth` accordingly.
-- `type` (String) possible known values include one of ["local", "redis"]; Not Null; Requires replacement if changed.
-- `username` (String) Username to use for Redis connections. If undefined, ACL authentication won't be performed. This requires Redis v6.0.0+. To be compatible with Redis v5.x.y, you can set it to `default`.
-This field is [referenceable](https://developer.konghq.com/gateway/entities/vault/#how-do-i-reference-secrets-stored-in-a-vault).
-
-<a id="nestedatt--api--config--balancer--intelligent--session_affinity--storage--cloud_authentication"></a>
-### Nested Schema for `api.config.balancer.intelligent.session_affinity.storage.cloud_authentication`
-
-Optional:
-
-- `aws` (Attributes) AWS specific configs for connecting to a Cloud Provider's redis instance. (see [below for nested schema](#nestedatt--api--config--balancer--intelligent--session_affinity--storage--cloud_authentication--aws))
-- `azure` (Attributes) Azure specific configs for connecting to a Cloud Provider's redis instance. (see [below for nested schema](#nestedatt--api--config--balancer--intelligent--session_affinity--storage--cloud_authentication--azure))
-- `gcp` (Attributes) GCP specific configs for connecting to a Cloud Provider's redis instance. (see [below for nested schema](#nestedatt--api--config--balancer--intelligent--session_affinity--storage--cloud_authentication--gcp))
-
-<a id="nestedatt--api--config--balancer--intelligent--session_affinity--storage--cloud_authentication--aws"></a>
-### Nested Schema for `api.config.balancer.intelligent.session_affinity.storage.cloud_authentication.aws`
-
-Optional:
-
-- `access_key_id` (String) AWS Access Key ID to be used for authentication.
-This field is [referenceable](https://developer.konghq.com/gateway/entities/vault/#how-do-i-reference-secrets-stored-in-a-vault).
-- `assume_role_arn` (String) The ARN of the IAM role to assume for generating ElastiCache IAM authentication tokens.
-This field is [referenceable](https://developer.konghq.com/gateway/entities/vault/#how-do-i-reference-secrets-stored-in-a-vault).
-- `cache_name` (String) The name of the AWS Elasticache cluster.
-This field is [referenceable](https://developer.konghq.com/gateway/entities/vault/#how-do-i-reference-secrets-stored-in-a-vault).
-- `is_serverless` (Boolean) This flag specifies whether the cluster is serverless. Default: true
-- `region` (String) The region of the AWS ElastiCache cluster.
-This field is [referenceable](https://developer.konghq.com/gateway/entities/vault/#how-do-i-reference-secrets-stored-in-a-vault).
-- `role_session_name` (String) The session name for the temporary credentials when assuming the IAM role.
-This field is [referenceable](https://developer.konghq.com/gateway/entities/vault/#how-do-i-reference-secrets-stored-in-a-vault).
-- `secret_access_key` (String) AWS Secret Access Key.
-This field is [referenceable](https://developer.konghq.com/gateway/entities/vault/#how-do-i-reference-secrets-stored-in-a-vault).
-
-
-<a id="nestedatt--api--config--balancer--intelligent--session_affinity--storage--cloud_authentication--azure"></a>
-### Nested Schema for `api.config.balancer.intelligent.session_affinity.storage.cloud_authentication.azure`
-
-Optional:
-
-- `client_id` (String) Azure Client ID.
-This field is [referenceable](https://developer.konghq.com/gateway/entities/vault/#how-do-i-reference-secrets-stored-in-a-vault).
-- `client_secret` (String) Azure Client Secret.
-This field is [referenceable](https://developer.konghq.com/gateway/entities/vault/#how-do-i-reference-secrets-stored-in-a-vault).
-- `tenant_id` (String) Azure Tenant ID.
-This field is [referenceable](https://developer.konghq.com/gateway/entities/vault/#how-do-i-reference-secrets-stored-in-a-vault).
-
-
-<a id="nestedatt--api--config--balancer--intelligent--session_affinity--storage--cloud_authentication--gcp"></a>
-### Nested Schema for `api.config.balancer.intelligent.session_affinity.storage.cloud_authentication.gcp`
-
-Optional:
-
-- `service_account_json` (String) GCP Service Account JSON.
-This field is [referenceable](https://developer.konghq.com/gateway/entities/vault/#how-do-i-reference-secrets-stored-in-a-vault).
-
-
-
-<a id="nestedatt--api--config--balancer--intelligent--session_affinity--storage--cluster"></a>
-### Nested Schema for `api.config.balancer.intelligent.session_affinity.storage.cluster`
-
-Optional:
-
-- `max_redirections` (Number) Maximum retry attempts for redirection. Default: 5
-- `nodes` (Attributes List) Cluster addresses to use for Redis connections when the `redis` strategy is defined. Defining this field implies using a Redis Cluster. The minimum length of the array is 1 element. (see [below for nested schema](#nestedatt--api--config--balancer--intelligent--session_affinity--storage--cluster--nodes))
-
-<a id="nestedatt--api--config--balancer--intelligent--session_affinity--storage--cluster--nodes"></a>
-### Nested Schema for `api.config.balancer.intelligent.session_affinity.storage.cluster.nodes`
-
-Optional:
-
-- `ip` (String) A string representing a host name, such as example.com. Default: "127.0.0.1"
-- `port` (Number) An integer representing a port number between 0 and 65535, inclusive. Default: 6379
-
-
-
-<a id="nestedatt--api--config--balancer--intelligent--session_affinity--storage--keepalive"></a>
-### Nested Schema for `api.config.balancer.intelligent.session_affinity.storage.keepalive`
-
-Optional:
-
-- `backlog` (Number) Limits the total number of opened connections for a pool. If the connection pool is full, connection queues above the limit go into the backlog queue. If the backlog queue is full, subsequent connect operations fail and return `nil`. Queued operations (subject to set timeouts) resume once the number of connections in the pool is less than `pool_size`. If latency is high or throughput is low, try increasing this value. Empirically, this value is larger than `pool_size`.
-- `pool_size` (Number) The size limit for every cosocket connection pool associated with every remote server, per worker process. If neither `pool_size` nor `backlog` is specified, no pool is created. If `pool_size` isn't specified but `backlog` is specified, then the pool uses the default value. Try to increase (e.g. 512) this value if latency is high or throughput is low. Default: 256
-
-
-<a id="nestedatt--api--config--balancer--intelligent--session_affinity--storage--sentinel"></a>
-### Nested Schema for `api.config.balancer.intelligent.session_affinity.storage.sentinel`
-
-Optional:
-
-- `master` (String) Sentinel master to use for Redis connections. Defining this value implies using Redis Sentinel.
-- `nodes` (Attributes List) Sentinel node addresses to use for Redis connections when the `redis` strategy is defined. Defining this field implies using a Redis Sentinel. The minimum length of the array is 1 element. (see [below for nested schema](#nestedatt--api--config--balancer--intelligent--session_affinity--storage--sentinel--nodes))
-- `password` (String, Sensitive) Sentinel password to authenticate with a Redis Sentinel instance. If undefined, no AUTH commands are sent to Redis Sentinels.
-This field is [referenceable](https://developer.konghq.com/gateway/entities/vault/#how-do-i-reference-secrets-stored-in-a-vault).
-- `role` (String) Sentinel role to use for Redis connections when the `redis` strategy is defined. Defining this value implies using Redis Sentinel. possible known values include one of ["any", "master", "slave"]
-- `username` (String) Sentinel username to authenticate with a Redis Sentinel instance. If undefined, ACL authentication won't be performed. This requires Redis v6.2.0+.
-This field is [referenceable](https://developer.konghq.com/gateway/entities/vault/#how-do-i-reference-secrets-stored-in-a-vault).
-
-<a id="nestedatt--api--config--balancer--intelligent--session_affinity--storage--sentinel--nodes"></a>
-### Nested Schema for `api.config.balancer.intelligent.session_affinity.storage.sentinel.nodes`
-
-Optional:
-
-- `host` (String) A string representing a host name, such as example.com. Default: "127.0.0.1"
-- `port` (Number) An integer representing a port number between 0 and 65535, inclusive. Default: 6379
-
-
-
-
 
 
 <a id="nestedatt--api--config--balancer--least_connections"></a>
@@ -865,40 +637,57 @@ Optional:
 
 Optional:
 
-- `cloud_authentication` (Attributes) Auth related config for connecting to a Cloud Provider's Redis instance. (see [below for nested schema](#nestedatt--api--config--balancer--least_connections--session_affinity--storage--cloud_authentication))
-- `cluster` (Attributes) Cluster configuration for the Redis connection. (see [below for nested schema](#nestedatt--api--config--balancer--least_connections--session_affinity--storage--cluster))
-- `connect_timeout` (Number) An integer representing a timeout in milliseconds. Must be between 0 and 2^31-2.
-- `connection_is_proxied` (Boolean) If the connection to Redis is proxied (e.g. Envoy), set it `true`. Set the `host` and `port` to point to the proxy address.
-- `database` (Number) Database to use for the Redis connection when using the `redis` strategy
+- `local` (Attributes) Stores session affinity state in the memory of each data plane node. A request that
+reaches a different node does not find the earlier target, so the balancer algorithm
+picks the target. (see [below for nested schema](#nestedatt--api--config--balancer--least_connections--session_affinity--storage--local))
+- `redis` (Attributes) Stores session affinity state in Redis, so that all data plane nodes share it.
+Set the inline connection details or reference a Datastore with purpose `session-affinity`.
+The Datastore overrides the inline details and must have type `redis-ee`. (see [below for nested schema](#nestedatt--api--config--balancer--least_connections--session_affinity--storage--redis))
+
+<a id="nestedatt--api--config--balancer--least_connections--session_affinity--storage--local"></a>
+### Nested Schema for `api.config.balancer.least_connections.session_affinity.storage.local`
+
+
+<a id="nestedatt--api--config--balancer--least_connections--session_affinity--storage--redis"></a>
+### Nested Schema for `api.config.balancer.least_connections.session_affinity.storage.redis`
+
+Optional:
+
+- `cloud_authentication` (Attributes) Auth related config for connecting to a Cloud Provider's Redis instance. (see [below for nested schema](#nestedatt--api--config--balancer--least_connections--session_affinity--storage--redis--cloud_authentication))
+- `cluster` (Attributes) Cluster configuration for the Redis connection. (see [below for nested schema](#nestedatt--api--config--balancer--least_connections--session_affinity--storage--redis--cluster))
+- `connect_timeout` (Number) An integer representing a timeout in milliseconds. Must be between 0 and 2^31-2. Default: 2000
+- `connection_is_proxied` (Boolean) If the connection to Redis is proxied (e.g. Envoy), set it `true`. Set the `host` and `port` to point to the proxy address. Default: false
+- `database` (Number) Database to use for the Redis connection when using the `redis` strategy. Default: 0
 - `host` (String) A string representing a host name, such as example.com.
 This field is [referenceable](https://developer.konghq.com/gateway/entities/vault/#how-do-i-reference-secrets-stored-in-a-vault).
-- `keepalive` (Attributes) Keepalive configuration for the Redis connection. (see [below for nested schema](#nestedatt--api--config--balancer--least_connections--session_affinity--storage--keepalive))
+Default: "127.0.0.1"
+- `keepalive` (Attributes) Keepalive configuration for the Redis connection. (see [below for nested schema](#nestedatt--api--config--balancer--least_connections--session_affinity--storage--redis--keepalive))
 - `password` (String, Sensitive) Password to use for Redis connections. If undefined, no AUTH commands are sent to Redis.
 This field is [referenceable](https://developer.konghq.com/gateway/entities/vault/#how-do-i-reference-secrets-stored-in-a-vault).
 - `port` (String) An integer representing a port number between 0 and 65535, inclusive.
 This field is [referenceable](https://developer.konghq.com/gateway/entities/vault/#how-do-i-reference-secrets-stored-in-a-vault).
-- `read_timeout` (Number) An integer representing a timeout in milliseconds. Must be between 0 and 2^31-2.
-- `send_timeout` (Number) An integer representing a timeout in milliseconds. Must be between 0 and 2^31-2.
-- `sentinel` (Attributes) Configuration for Redis Sentinel. (see [below for nested schema](#nestedatt--api--config--balancer--least_connections--session_affinity--storage--sentinel))
+Default: "6379"
+- `read_timeout` (Number) An integer representing a timeout in milliseconds. Must be between 0 and 2^31-2. Default: 2000
+- `send_timeout` (Number) An integer representing a timeout in milliseconds. Must be between 0 and 2^31-2. Default: 2000
+- `sentinel` (Attributes) Configuration for Redis Sentinel. (see [below for nested schema](#nestedatt--api--config--balancer--least_connections--session_affinity--storage--redis--sentinel))
 - `server_name` (String) A string representing an SNI (server name indication) value for TLS.
 This field is [referenceable](https://developer.konghq.com/gateway/entities/vault/#how-do-i-reference-secrets-stored-in-a-vault).
-- `ssl` (Boolean) If set to true, uses SSL to connect to Redis.
-- `ssl_verify` (Boolean) If set to true, verifies the validity of the server SSL certificate. If setting this parameter, also configure `lua_ssl_trusted_certificate` in `kong.conf` to specify the CA (or server) certificate used by your Redis server. You may also need to configure `lua_ssl_verify_depth` accordingly.
-- `type` (String) possible known values include one of ["local", "redis"]; Not Null; Requires replacement if changed.
+- `ssl` (Boolean) If set to true, uses SSL to connect to Redis. Default: true
+- `ssl_verify` (Boolean) If set to true, verifies the validity of the server SSL certificate. If setting this parameter, also configure `lua_ssl_trusted_certificate` in `kong.conf` to specify the CA (or server) certificate used by your Redis server. You may also need to configure `lua_ssl_verify_depth` accordingly. Default: true
 - `username` (String) Username to use for Redis connections. If undefined, ACL authentication won't be performed. This requires Redis v6.0.0+. To be compatible with Redis v5.x.y, you can set it to `default`.
 This field is [referenceable](https://developer.konghq.com/gateway/entities/vault/#how-do-i-reference-secrets-stored-in-a-vault).
 
-<a id="nestedatt--api--config--balancer--least_connections--session_affinity--storage--cloud_authentication"></a>
-### Nested Schema for `api.config.balancer.least_connections.session_affinity.storage.cloud_authentication`
+<a id="nestedatt--api--config--balancer--least_connections--session_affinity--storage--redis--cloud_authentication"></a>
+### Nested Schema for `api.config.balancer.least_connections.session_affinity.storage.redis.cloud_authentication`
 
 Optional:
 
-- `aws` (Attributes) AWS specific configs for connecting to a Cloud Provider's redis instance. (see [below for nested schema](#nestedatt--api--config--balancer--least_connections--session_affinity--storage--cloud_authentication--aws))
-- `azure` (Attributes) Azure specific configs for connecting to a Cloud Provider's redis instance. (see [below for nested schema](#nestedatt--api--config--balancer--least_connections--session_affinity--storage--cloud_authentication--azure))
-- `gcp` (Attributes) GCP specific configs for connecting to a Cloud Provider's redis instance. (see [below for nested schema](#nestedatt--api--config--balancer--least_connections--session_affinity--storage--cloud_authentication--gcp))
+- `aws` (Attributes) AWS specific configs for connecting to a Cloud Provider's redis instance. (see [below for nested schema](#nestedatt--api--config--balancer--least_connections--session_affinity--storage--redis--cloud_authentication--aws))
+- `azure` (Attributes) Azure specific configs for connecting to a Cloud Provider's redis instance. (see [below for nested schema](#nestedatt--api--config--balancer--least_connections--session_affinity--storage--redis--cloud_authentication--azure))
+- `gcp` (Attributes) GCP specific configs for connecting to a Cloud Provider's redis instance. (see [below for nested schema](#nestedatt--api--config--balancer--least_connections--session_affinity--storage--redis--cloud_authentication--gcp))
 
-<a id="nestedatt--api--config--balancer--least_connections--session_affinity--storage--cloud_authentication--aws"></a>
-### Nested Schema for `api.config.balancer.least_connections.session_affinity.storage.cloud_authentication.aws`
+<a id="nestedatt--api--config--balancer--least_connections--session_affinity--storage--redis--cloud_authentication--aws"></a>
+### Nested Schema for `api.config.balancer.least_connections.session_affinity.storage.redis.cloud_authentication.aws`
 
 Optional:
 
@@ -917,8 +706,8 @@ This field is [referenceable](https://developer.konghq.com/gateway/entities/vaul
 This field is [referenceable](https://developer.konghq.com/gateway/entities/vault/#how-do-i-reference-secrets-stored-in-a-vault).
 
 
-<a id="nestedatt--api--config--balancer--least_connections--session_affinity--storage--cloud_authentication--azure"></a>
-### Nested Schema for `api.config.balancer.least_connections.session_affinity.storage.cloud_authentication.azure`
+<a id="nestedatt--api--config--balancer--least_connections--session_affinity--storage--redis--cloud_authentication--azure"></a>
+### Nested Schema for `api.config.balancer.least_connections.session_affinity.storage.redis.cloud_authentication.azure`
 
 Optional:
 
@@ -930,8 +719,8 @@ This field is [referenceable](https://developer.konghq.com/gateway/entities/vaul
 This field is [referenceable](https://developer.konghq.com/gateway/entities/vault/#how-do-i-reference-secrets-stored-in-a-vault).
 
 
-<a id="nestedatt--api--config--balancer--least_connections--session_affinity--storage--cloud_authentication--gcp"></a>
-### Nested Schema for `api.config.balancer.least_connections.session_affinity.storage.cloud_authentication.gcp`
+<a id="nestedatt--api--config--balancer--least_connections--session_affinity--storage--redis--cloud_authentication--gcp"></a>
+### Nested Schema for `api.config.balancer.least_connections.session_affinity.storage.redis.cloud_authentication.gcp`
 
 Optional:
 
@@ -940,16 +729,16 @@ This field is [referenceable](https://developer.konghq.com/gateway/entities/vaul
 
 
 
-<a id="nestedatt--api--config--balancer--least_connections--session_affinity--storage--cluster"></a>
-### Nested Schema for `api.config.balancer.least_connections.session_affinity.storage.cluster`
+<a id="nestedatt--api--config--balancer--least_connections--session_affinity--storage--redis--cluster"></a>
+### Nested Schema for `api.config.balancer.least_connections.session_affinity.storage.redis.cluster`
 
 Optional:
 
 - `max_redirections` (Number) Maximum retry attempts for redirection. Default: 5
-- `nodes` (Attributes List) Cluster addresses to use for Redis connections when the `redis` strategy is defined. Defining this field implies using a Redis Cluster. The minimum length of the array is 1 element. (see [below for nested schema](#nestedatt--api--config--balancer--least_connections--session_affinity--storage--cluster--nodes))
+- `nodes` (Attributes List) Cluster addresses to use for Redis connections when the `redis` strategy is defined. Defining this field implies using a Redis Cluster. The minimum length of the array is 1 element. (see [below for nested schema](#nestedatt--api--config--balancer--least_connections--session_affinity--storage--redis--cluster--nodes))
 
-<a id="nestedatt--api--config--balancer--least_connections--session_affinity--storage--cluster--nodes"></a>
-### Nested Schema for `api.config.balancer.least_connections.session_affinity.storage.cluster.nodes`
+<a id="nestedatt--api--config--balancer--least_connections--session_affinity--storage--redis--cluster--nodes"></a>
+### Nested Schema for `api.config.balancer.least_connections.session_affinity.storage.redis.cluster.nodes`
 
 Optional:
 
@@ -958,8 +747,8 @@ Optional:
 
 
 
-<a id="nestedatt--api--config--balancer--least_connections--session_affinity--storage--keepalive"></a>
-### Nested Schema for `api.config.balancer.least_connections.session_affinity.storage.keepalive`
+<a id="nestedatt--api--config--balancer--least_connections--session_affinity--storage--redis--keepalive"></a>
+### Nested Schema for `api.config.balancer.least_connections.session_affinity.storage.redis.keepalive`
 
 Optional:
 
@@ -967,26 +756,27 @@ Optional:
 - `pool_size` (Number) The size limit for every cosocket connection pool associated with every remote server, per worker process. If neither `pool_size` nor `backlog` is specified, no pool is created. If `pool_size` isn't specified but `backlog` is specified, then the pool uses the default value. Try to increase (e.g. 512) this value if latency is high or throughput is low. Default: 256
 
 
-<a id="nestedatt--api--config--balancer--least_connections--session_affinity--storage--sentinel"></a>
-### Nested Schema for `api.config.balancer.least_connections.session_affinity.storage.sentinel`
+<a id="nestedatt--api--config--balancer--least_connections--session_affinity--storage--redis--sentinel"></a>
+### Nested Schema for `api.config.balancer.least_connections.session_affinity.storage.redis.sentinel`
 
 Optional:
 
 - `master` (String) Sentinel master to use for Redis connections. Defining this value implies using Redis Sentinel.
-- `nodes` (Attributes List) Sentinel node addresses to use for Redis connections when the `redis` strategy is defined. Defining this field implies using a Redis Sentinel. The minimum length of the array is 1 element. (see [below for nested schema](#nestedatt--api--config--balancer--least_connections--session_affinity--storage--sentinel--nodes))
+- `nodes` (Attributes List) Sentinel node addresses to use for Redis connections when the `redis` strategy is defined. Defining this field implies using a Redis Sentinel. The minimum length of the array is 1 element. (see [below for nested schema](#nestedatt--api--config--balancer--least_connections--session_affinity--storage--redis--sentinel--nodes))
 - `password` (String, Sensitive) Sentinel password to authenticate with a Redis Sentinel instance. If undefined, no AUTH commands are sent to Redis Sentinels.
 This field is [referenceable](https://developer.konghq.com/gateway/entities/vault/#how-do-i-reference-secrets-stored-in-a-vault).
 - `role` (String) Sentinel role to use for Redis connections when the `redis` strategy is defined. Defining this value implies using Redis Sentinel. possible known values include one of ["any", "master", "slave"]
 - `username` (String) Sentinel username to authenticate with a Redis Sentinel instance. If undefined, ACL authentication won't be performed. This requires Redis v6.2.0+.
 This field is [referenceable](https://developer.konghq.com/gateway/entities/vault/#how-do-i-reference-secrets-stored-in-a-vault).
 
-<a id="nestedatt--api--config--balancer--least_connections--session_affinity--storage--sentinel--nodes"></a>
-### Nested Schema for `api.config.balancer.least_connections.session_affinity.storage.sentinel.nodes`
+<a id="nestedatt--api--config--balancer--least_connections--session_affinity--storage--redis--sentinel--nodes"></a>
+### Nested Schema for `api.config.balancer.least_connections.session_affinity.storage.redis.sentinel.nodes`
 
 Optional:
 
 - `host` (String) A string representing a host name, such as example.com. Default: "127.0.0.1"
 - `port` (Number) An integer representing a port number between 0 and 65535, inclusive. Default: 6379
+
 
 
 
@@ -1027,40 +817,57 @@ Optional:
 
 Optional:
 
-- `cloud_authentication` (Attributes) Auth related config for connecting to a Cloud Provider's Redis instance. (see [below for nested schema](#nestedatt--api--config--balancer--lowest_latency--session_affinity--storage--cloud_authentication))
-- `cluster` (Attributes) Cluster configuration for the Redis connection. (see [below for nested schema](#nestedatt--api--config--balancer--lowest_latency--session_affinity--storage--cluster))
-- `connect_timeout` (Number) An integer representing a timeout in milliseconds. Must be between 0 and 2^31-2.
-- `connection_is_proxied` (Boolean) If the connection to Redis is proxied (e.g. Envoy), set it `true`. Set the `host` and `port` to point to the proxy address.
-- `database` (Number) Database to use for the Redis connection when using the `redis` strategy
+- `local` (Attributes) Stores session affinity state in the memory of each data plane node. A request that
+reaches a different node does not find the earlier target, so the balancer algorithm
+picks the target. (see [below for nested schema](#nestedatt--api--config--balancer--lowest_latency--session_affinity--storage--local))
+- `redis` (Attributes) Stores session affinity state in Redis, so that all data plane nodes share it.
+Set the inline connection details or reference a Datastore with purpose `session-affinity`.
+The Datastore overrides the inline details and must have type `redis-ee`. (see [below for nested schema](#nestedatt--api--config--balancer--lowest_latency--session_affinity--storage--redis))
+
+<a id="nestedatt--api--config--balancer--lowest_latency--session_affinity--storage--local"></a>
+### Nested Schema for `api.config.balancer.lowest_latency.session_affinity.storage.local`
+
+
+<a id="nestedatt--api--config--balancer--lowest_latency--session_affinity--storage--redis"></a>
+### Nested Schema for `api.config.balancer.lowest_latency.session_affinity.storage.redis`
+
+Optional:
+
+- `cloud_authentication` (Attributes) Auth related config for connecting to a Cloud Provider's Redis instance. (see [below for nested schema](#nestedatt--api--config--balancer--lowest_latency--session_affinity--storage--redis--cloud_authentication))
+- `cluster` (Attributes) Cluster configuration for the Redis connection. (see [below for nested schema](#nestedatt--api--config--balancer--lowest_latency--session_affinity--storage--redis--cluster))
+- `connect_timeout` (Number) An integer representing a timeout in milliseconds. Must be between 0 and 2^31-2. Default: 2000
+- `connection_is_proxied` (Boolean) If the connection to Redis is proxied (e.g. Envoy), set it `true`. Set the `host` and `port` to point to the proxy address. Default: false
+- `database` (Number) Database to use for the Redis connection when using the `redis` strategy. Default: 0
 - `host` (String) A string representing a host name, such as example.com.
 This field is [referenceable](https://developer.konghq.com/gateway/entities/vault/#how-do-i-reference-secrets-stored-in-a-vault).
-- `keepalive` (Attributes) Keepalive configuration for the Redis connection. (see [below for nested schema](#nestedatt--api--config--balancer--lowest_latency--session_affinity--storage--keepalive))
+Default: "127.0.0.1"
+- `keepalive` (Attributes) Keepalive configuration for the Redis connection. (see [below for nested schema](#nestedatt--api--config--balancer--lowest_latency--session_affinity--storage--redis--keepalive))
 - `password` (String, Sensitive) Password to use for Redis connections. If undefined, no AUTH commands are sent to Redis.
 This field is [referenceable](https://developer.konghq.com/gateway/entities/vault/#how-do-i-reference-secrets-stored-in-a-vault).
 - `port` (String) An integer representing a port number between 0 and 65535, inclusive.
 This field is [referenceable](https://developer.konghq.com/gateway/entities/vault/#how-do-i-reference-secrets-stored-in-a-vault).
-- `read_timeout` (Number) An integer representing a timeout in milliseconds. Must be between 0 and 2^31-2.
-- `send_timeout` (Number) An integer representing a timeout in milliseconds. Must be between 0 and 2^31-2.
-- `sentinel` (Attributes) Configuration for Redis Sentinel. (see [below for nested schema](#nestedatt--api--config--balancer--lowest_latency--session_affinity--storage--sentinel))
+Default: "6379"
+- `read_timeout` (Number) An integer representing a timeout in milliseconds. Must be between 0 and 2^31-2. Default: 2000
+- `send_timeout` (Number) An integer representing a timeout in milliseconds. Must be between 0 and 2^31-2. Default: 2000
+- `sentinel` (Attributes) Configuration for Redis Sentinel. (see [below for nested schema](#nestedatt--api--config--balancer--lowest_latency--session_affinity--storage--redis--sentinel))
 - `server_name` (String) A string representing an SNI (server name indication) value for TLS.
 This field is [referenceable](https://developer.konghq.com/gateway/entities/vault/#how-do-i-reference-secrets-stored-in-a-vault).
-- `ssl` (Boolean) If set to true, uses SSL to connect to Redis.
-- `ssl_verify` (Boolean) If set to true, verifies the validity of the server SSL certificate. If setting this parameter, also configure `lua_ssl_trusted_certificate` in `kong.conf` to specify the CA (or server) certificate used by your Redis server. You may also need to configure `lua_ssl_verify_depth` accordingly.
-- `type` (String) possible known values include one of ["local", "redis"]; Not Null; Requires replacement if changed.
+- `ssl` (Boolean) If set to true, uses SSL to connect to Redis. Default: true
+- `ssl_verify` (Boolean) If set to true, verifies the validity of the server SSL certificate. If setting this parameter, also configure `lua_ssl_trusted_certificate` in `kong.conf` to specify the CA (or server) certificate used by your Redis server. You may also need to configure `lua_ssl_verify_depth` accordingly. Default: true
 - `username` (String) Username to use for Redis connections. If undefined, ACL authentication won't be performed. This requires Redis v6.0.0+. To be compatible with Redis v5.x.y, you can set it to `default`.
 This field is [referenceable](https://developer.konghq.com/gateway/entities/vault/#how-do-i-reference-secrets-stored-in-a-vault).
 
-<a id="nestedatt--api--config--balancer--lowest_latency--session_affinity--storage--cloud_authentication"></a>
-### Nested Schema for `api.config.balancer.lowest_latency.session_affinity.storage.cloud_authentication`
+<a id="nestedatt--api--config--balancer--lowest_latency--session_affinity--storage--redis--cloud_authentication"></a>
+### Nested Schema for `api.config.balancer.lowest_latency.session_affinity.storage.redis.cloud_authentication`
 
 Optional:
 
-- `aws` (Attributes) AWS specific configs for connecting to a Cloud Provider's redis instance. (see [below for nested schema](#nestedatt--api--config--balancer--lowest_latency--session_affinity--storage--cloud_authentication--aws))
-- `azure` (Attributes) Azure specific configs for connecting to a Cloud Provider's redis instance. (see [below for nested schema](#nestedatt--api--config--balancer--lowest_latency--session_affinity--storage--cloud_authentication--azure))
-- `gcp` (Attributes) GCP specific configs for connecting to a Cloud Provider's redis instance. (see [below for nested schema](#nestedatt--api--config--balancer--lowest_latency--session_affinity--storage--cloud_authentication--gcp))
+- `aws` (Attributes) AWS specific configs for connecting to a Cloud Provider's redis instance. (see [below for nested schema](#nestedatt--api--config--balancer--lowest_latency--session_affinity--storage--redis--cloud_authentication--aws))
+- `azure` (Attributes) Azure specific configs for connecting to a Cloud Provider's redis instance. (see [below for nested schema](#nestedatt--api--config--balancer--lowest_latency--session_affinity--storage--redis--cloud_authentication--azure))
+- `gcp` (Attributes) GCP specific configs for connecting to a Cloud Provider's redis instance. (see [below for nested schema](#nestedatt--api--config--balancer--lowest_latency--session_affinity--storage--redis--cloud_authentication--gcp))
 
-<a id="nestedatt--api--config--balancer--lowest_latency--session_affinity--storage--cloud_authentication--aws"></a>
-### Nested Schema for `api.config.balancer.lowest_latency.session_affinity.storage.cloud_authentication.aws`
+<a id="nestedatt--api--config--balancer--lowest_latency--session_affinity--storage--redis--cloud_authentication--aws"></a>
+### Nested Schema for `api.config.balancer.lowest_latency.session_affinity.storage.redis.cloud_authentication.aws`
 
 Optional:
 
@@ -1079,8 +886,8 @@ This field is [referenceable](https://developer.konghq.com/gateway/entities/vaul
 This field is [referenceable](https://developer.konghq.com/gateway/entities/vault/#how-do-i-reference-secrets-stored-in-a-vault).
 
 
-<a id="nestedatt--api--config--balancer--lowest_latency--session_affinity--storage--cloud_authentication--azure"></a>
-### Nested Schema for `api.config.balancer.lowest_latency.session_affinity.storage.cloud_authentication.azure`
+<a id="nestedatt--api--config--balancer--lowest_latency--session_affinity--storage--redis--cloud_authentication--azure"></a>
+### Nested Schema for `api.config.balancer.lowest_latency.session_affinity.storage.redis.cloud_authentication.azure`
 
 Optional:
 
@@ -1092,8 +899,8 @@ This field is [referenceable](https://developer.konghq.com/gateway/entities/vaul
 This field is [referenceable](https://developer.konghq.com/gateway/entities/vault/#how-do-i-reference-secrets-stored-in-a-vault).
 
 
-<a id="nestedatt--api--config--balancer--lowest_latency--session_affinity--storage--cloud_authentication--gcp"></a>
-### Nested Schema for `api.config.balancer.lowest_latency.session_affinity.storage.cloud_authentication.gcp`
+<a id="nestedatt--api--config--balancer--lowest_latency--session_affinity--storage--redis--cloud_authentication--gcp"></a>
+### Nested Schema for `api.config.balancer.lowest_latency.session_affinity.storage.redis.cloud_authentication.gcp`
 
 Optional:
 
@@ -1102,16 +909,16 @@ This field is [referenceable](https://developer.konghq.com/gateway/entities/vaul
 
 
 
-<a id="nestedatt--api--config--balancer--lowest_latency--session_affinity--storage--cluster"></a>
-### Nested Schema for `api.config.balancer.lowest_latency.session_affinity.storage.cluster`
+<a id="nestedatt--api--config--balancer--lowest_latency--session_affinity--storage--redis--cluster"></a>
+### Nested Schema for `api.config.balancer.lowest_latency.session_affinity.storage.redis.cluster`
 
 Optional:
 
 - `max_redirections` (Number) Maximum retry attempts for redirection. Default: 5
-- `nodes` (Attributes List) Cluster addresses to use for Redis connections when the `redis` strategy is defined. Defining this field implies using a Redis Cluster. The minimum length of the array is 1 element. (see [below for nested schema](#nestedatt--api--config--balancer--lowest_latency--session_affinity--storage--cluster--nodes))
+- `nodes` (Attributes List) Cluster addresses to use for Redis connections when the `redis` strategy is defined. Defining this field implies using a Redis Cluster. The minimum length of the array is 1 element. (see [below for nested schema](#nestedatt--api--config--balancer--lowest_latency--session_affinity--storage--redis--cluster--nodes))
 
-<a id="nestedatt--api--config--balancer--lowest_latency--session_affinity--storage--cluster--nodes"></a>
-### Nested Schema for `api.config.balancer.lowest_latency.session_affinity.storage.cluster.nodes`
+<a id="nestedatt--api--config--balancer--lowest_latency--session_affinity--storage--redis--cluster--nodes"></a>
+### Nested Schema for `api.config.balancer.lowest_latency.session_affinity.storage.redis.cluster.nodes`
 
 Optional:
 
@@ -1120,8 +927,8 @@ Optional:
 
 
 
-<a id="nestedatt--api--config--balancer--lowest_latency--session_affinity--storage--keepalive"></a>
-### Nested Schema for `api.config.balancer.lowest_latency.session_affinity.storage.keepalive`
+<a id="nestedatt--api--config--balancer--lowest_latency--session_affinity--storage--redis--keepalive"></a>
+### Nested Schema for `api.config.balancer.lowest_latency.session_affinity.storage.redis.keepalive`
 
 Optional:
 
@@ -1129,26 +936,27 @@ Optional:
 - `pool_size` (Number) The size limit for every cosocket connection pool associated with every remote server, per worker process. If neither `pool_size` nor `backlog` is specified, no pool is created. If `pool_size` isn't specified but `backlog` is specified, then the pool uses the default value. Try to increase (e.g. 512) this value if latency is high or throughput is low. Default: 256
 
 
-<a id="nestedatt--api--config--balancer--lowest_latency--session_affinity--storage--sentinel"></a>
-### Nested Schema for `api.config.balancer.lowest_latency.session_affinity.storage.sentinel`
+<a id="nestedatt--api--config--balancer--lowest_latency--session_affinity--storage--redis--sentinel"></a>
+### Nested Schema for `api.config.balancer.lowest_latency.session_affinity.storage.redis.sentinel`
 
 Optional:
 
 - `master` (String) Sentinel master to use for Redis connections. Defining this value implies using Redis Sentinel.
-- `nodes` (Attributes List) Sentinel node addresses to use for Redis connections when the `redis` strategy is defined. Defining this field implies using a Redis Sentinel. The minimum length of the array is 1 element. (see [below for nested schema](#nestedatt--api--config--balancer--lowest_latency--session_affinity--storage--sentinel--nodes))
+- `nodes` (Attributes List) Sentinel node addresses to use for Redis connections when the `redis` strategy is defined. Defining this field implies using a Redis Sentinel. The minimum length of the array is 1 element. (see [below for nested schema](#nestedatt--api--config--balancer--lowest_latency--session_affinity--storage--redis--sentinel--nodes))
 - `password` (String, Sensitive) Sentinel password to authenticate with a Redis Sentinel instance. If undefined, no AUTH commands are sent to Redis Sentinels.
 This field is [referenceable](https://developer.konghq.com/gateway/entities/vault/#how-do-i-reference-secrets-stored-in-a-vault).
 - `role` (String) Sentinel role to use for Redis connections when the `redis` strategy is defined. Defining this value implies using Redis Sentinel. possible known values include one of ["any", "master", "slave"]
 - `username` (String) Sentinel username to authenticate with a Redis Sentinel instance. If undefined, ACL authentication won't be performed. This requires Redis v6.2.0+.
 This field is [referenceable](https://developer.konghq.com/gateway/entities/vault/#how-do-i-reference-secrets-stored-in-a-vault).
 
-<a id="nestedatt--api--config--balancer--lowest_latency--session_affinity--storage--sentinel--nodes"></a>
-### Nested Schema for `api.config.balancer.lowest_latency.session_affinity.storage.sentinel.nodes`
+<a id="nestedatt--api--config--balancer--lowest_latency--session_affinity--storage--redis--sentinel--nodes"></a>
+### Nested Schema for `api.config.balancer.lowest_latency.session_affinity.storage.redis.sentinel.nodes`
 
 Optional:
 
 - `host` (String) A string representing a host name, such as example.com. Default: "127.0.0.1"
 - `port` (Number) An integer representing a port number between 0 and 65535, inclusive. Default: 6379
+
 
 
 
@@ -1189,40 +997,57 @@ Optional:
 
 Optional:
 
-- `cloud_authentication` (Attributes) Auth related config for connecting to a Cloud Provider's Redis instance. (see [below for nested schema](#nestedatt--api--config--balancer--lowest_usage--session_affinity--storage--cloud_authentication))
-- `cluster` (Attributes) Cluster configuration for the Redis connection. (see [below for nested schema](#nestedatt--api--config--balancer--lowest_usage--session_affinity--storage--cluster))
-- `connect_timeout` (Number) An integer representing a timeout in milliseconds. Must be between 0 and 2^31-2.
-- `connection_is_proxied` (Boolean) If the connection to Redis is proxied (e.g. Envoy), set it `true`. Set the `host` and `port` to point to the proxy address.
-- `database` (Number) Database to use for the Redis connection when using the `redis` strategy
+- `local` (Attributes) Stores session affinity state in the memory of each data plane node. A request that
+reaches a different node does not find the earlier target, so the balancer algorithm
+picks the target. (see [below for nested schema](#nestedatt--api--config--balancer--lowest_usage--session_affinity--storage--local))
+- `redis` (Attributes) Stores session affinity state in Redis, so that all data plane nodes share it.
+Set the inline connection details or reference a Datastore with purpose `session-affinity`.
+The Datastore overrides the inline details and must have type `redis-ee`. (see [below for nested schema](#nestedatt--api--config--balancer--lowest_usage--session_affinity--storage--redis))
+
+<a id="nestedatt--api--config--balancer--lowest_usage--session_affinity--storage--local"></a>
+### Nested Schema for `api.config.balancer.lowest_usage.session_affinity.storage.local`
+
+
+<a id="nestedatt--api--config--balancer--lowest_usage--session_affinity--storage--redis"></a>
+### Nested Schema for `api.config.balancer.lowest_usage.session_affinity.storage.redis`
+
+Optional:
+
+- `cloud_authentication` (Attributes) Auth related config for connecting to a Cloud Provider's Redis instance. (see [below for nested schema](#nestedatt--api--config--balancer--lowest_usage--session_affinity--storage--redis--cloud_authentication))
+- `cluster` (Attributes) Cluster configuration for the Redis connection. (see [below for nested schema](#nestedatt--api--config--balancer--lowest_usage--session_affinity--storage--redis--cluster))
+- `connect_timeout` (Number) An integer representing a timeout in milliseconds. Must be between 0 and 2^31-2. Default: 2000
+- `connection_is_proxied` (Boolean) If the connection to Redis is proxied (e.g. Envoy), set it `true`. Set the `host` and `port` to point to the proxy address. Default: false
+- `database` (Number) Database to use for the Redis connection when using the `redis` strategy. Default: 0
 - `host` (String) A string representing a host name, such as example.com.
 This field is [referenceable](https://developer.konghq.com/gateway/entities/vault/#how-do-i-reference-secrets-stored-in-a-vault).
-- `keepalive` (Attributes) Keepalive configuration for the Redis connection. (see [below for nested schema](#nestedatt--api--config--balancer--lowest_usage--session_affinity--storage--keepalive))
+Default: "127.0.0.1"
+- `keepalive` (Attributes) Keepalive configuration for the Redis connection. (see [below for nested schema](#nestedatt--api--config--balancer--lowest_usage--session_affinity--storage--redis--keepalive))
 - `password` (String, Sensitive) Password to use for Redis connections. If undefined, no AUTH commands are sent to Redis.
 This field is [referenceable](https://developer.konghq.com/gateway/entities/vault/#how-do-i-reference-secrets-stored-in-a-vault).
 - `port` (String) An integer representing a port number between 0 and 65535, inclusive.
 This field is [referenceable](https://developer.konghq.com/gateway/entities/vault/#how-do-i-reference-secrets-stored-in-a-vault).
-- `read_timeout` (Number) An integer representing a timeout in milliseconds. Must be between 0 and 2^31-2.
-- `send_timeout` (Number) An integer representing a timeout in milliseconds. Must be between 0 and 2^31-2.
-- `sentinel` (Attributes) Configuration for Redis Sentinel. (see [below for nested schema](#nestedatt--api--config--balancer--lowest_usage--session_affinity--storage--sentinel))
+Default: "6379"
+- `read_timeout` (Number) An integer representing a timeout in milliseconds. Must be between 0 and 2^31-2. Default: 2000
+- `send_timeout` (Number) An integer representing a timeout in milliseconds. Must be between 0 and 2^31-2. Default: 2000
+- `sentinel` (Attributes) Configuration for Redis Sentinel. (see [below for nested schema](#nestedatt--api--config--balancer--lowest_usage--session_affinity--storage--redis--sentinel))
 - `server_name` (String) A string representing an SNI (server name indication) value for TLS.
 This field is [referenceable](https://developer.konghq.com/gateway/entities/vault/#how-do-i-reference-secrets-stored-in-a-vault).
-- `ssl` (Boolean) If set to true, uses SSL to connect to Redis.
-- `ssl_verify` (Boolean) If set to true, verifies the validity of the server SSL certificate. If setting this parameter, also configure `lua_ssl_trusted_certificate` in `kong.conf` to specify the CA (or server) certificate used by your Redis server. You may also need to configure `lua_ssl_verify_depth` accordingly.
-- `type` (String) possible known values include one of ["local", "redis"]; Not Null; Requires replacement if changed.
+- `ssl` (Boolean) If set to true, uses SSL to connect to Redis. Default: true
+- `ssl_verify` (Boolean) If set to true, verifies the validity of the server SSL certificate. If setting this parameter, also configure `lua_ssl_trusted_certificate` in `kong.conf` to specify the CA (or server) certificate used by your Redis server. You may also need to configure `lua_ssl_verify_depth` accordingly. Default: true
 - `username` (String) Username to use for Redis connections. If undefined, ACL authentication won't be performed. This requires Redis v6.0.0+. To be compatible with Redis v5.x.y, you can set it to `default`.
 This field is [referenceable](https://developer.konghq.com/gateway/entities/vault/#how-do-i-reference-secrets-stored-in-a-vault).
 
-<a id="nestedatt--api--config--balancer--lowest_usage--session_affinity--storage--cloud_authentication"></a>
-### Nested Schema for `api.config.balancer.lowest_usage.session_affinity.storage.cloud_authentication`
+<a id="nestedatt--api--config--balancer--lowest_usage--session_affinity--storage--redis--cloud_authentication"></a>
+### Nested Schema for `api.config.balancer.lowest_usage.session_affinity.storage.redis.cloud_authentication`
 
 Optional:
 
-- `aws` (Attributes) AWS specific configs for connecting to a Cloud Provider's redis instance. (see [below for nested schema](#nestedatt--api--config--balancer--lowest_usage--session_affinity--storage--cloud_authentication--aws))
-- `azure` (Attributes) Azure specific configs for connecting to a Cloud Provider's redis instance. (see [below for nested schema](#nestedatt--api--config--balancer--lowest_usage--session_affinity--storage--cloud_authentication--azure))
-- `gcp` (Attributes) GCP specific configs for connecting to a Cloud Provider's redis instance. (see [below for nested schema](#nestedatt--api--config--balancer--lowest_usage--session_affinity--storage--cloud_authentication--gcp))
+- `aws` (Attributes) AWS specific configs for connecting to a Cloud Provider's redis instance. (see [below for nested schema](#nestedatt--api--config--balancer--lowest_usage--session_affinity--storage--redis--cloud_authentication--aws))
+- `azure` (Attributes) Azure specific configs for connecting to a Cloud Provider's redis instance. (see [below for nested schema](#nestedatt--api--config--balancer--lowest_usage--session_affinity--storage--redis--cloud_authentication--azure))
+- `gcp` (Attributes) GCP specific configs for connecting to a Cloud Provider's redis instance. (see [below for nested schema](#nestedatt--api--config--balancer--lowest_usage--session_affinity--storage--redis--cloud_authentication--gcp))
 
-<a id="nestedatt--api--config--balancer--lowest_usage--session_affinity--storage--cloud_authentication--aws"></a>
-### Nested Schema for `api.config.balancer.lowest_usage.session_affinity.storage.cloud_authentication.aws`
+<a id="nestedatt--api--config--balancer--lowest_usage--session_affinity--storage--redis--cloud_authentication--aws"></a>
+### Nested Schema for `api.config.balancer.lowest_usage.session_affinity.storage.redis.cloud_authentication.aws`
 
 Optional:
 
@@ -1241,8 +1066,8 @@ This field is [referenceable](https://developer.konghq.com/gateway/entities/vaul
 This field is [referenceable](https://developer.konghq.com/gateway/entities/vault/#how-do-i-reference-secrets-stored-in-a-vault).
 
 
-<a id="nestedatt--api--config--balancer--lowest_usage--session_affinity--storage--cloud_authentication--azure"></a>
-### Nested Schema for `api.config.balancer.lowest_usage.session_affinity.storage.cloud_authentication.azure`
+<a id="nestedatt--api--config--balancer--lowest_usage--session_affinity--storage--redis--cloud_authentication--azure"></a>
+### Nested Schema for `api.config.balancer.lowest_usage.session_affinity.storage.redis.cloud_authentication.azure`
 
 Optional:
 
@@ -1254,8 +1079,8 @@ This field is [referenceable](https://developer.konghq.com/gateway/entities/vaul
 This field is [referenceable](https://developer.konghq.com/gateway/entities/vault/#how-do-i-reference-secrets-stored-in-a-vault).
 
 
-<a id="nestedatt--api--config--balancer--lowest_usage--session_affinity--storage--cloud_authentication--gcp"></a>
-### Nested Schema for `api.config.balancer.lowest_usage.session_affinity.storage.cloud_authentication.gcp`
+<a id="nestedatt--api--config--balancer--lowest_usage--session_affinity--storage--redis--cloud_authentication--gcp"></a>
+### Nested Schema for `api.config.balancer.lowest_usage.session_affinity.storage.redis.cloud_authentication.gcp`
 
 Optional:
 
@@ -1264,16 +1089,16 @@ This field is [referenceable](https://developer.konghq.com/gateway/entities/vaul
 
 
 
-<a id="nestedatt--api--config--balancer--lowest_usage--session_affinity--storage--cluster"></a>
-### Nested Schema for `api.config.balancer.lowest_usage.session_affinity.storage.cluster`
+<a id="nestedatt--api--config--balancer--lowest_usage--session_affinity--storage--redis--cluster"></a>
+### Nested Schema for `api.config.balancer.lowest_usage.session_affinity.storage.redis.cluster`
 
 Optional:
 
 - `max_redirections` (Number) Maximum retry attempts for redirection. Default: 5
-- `nodes` (Attributes List) Cluster addresses to use for Redis connections when the `redis` strategy is defined. Defining this field implies using a Redis Cluster. The minimum length of the array is 1 element. (see [below for nested schema](#nestedatt--api--config--balancer--lowest_usage--session_affinity--storage--cluster--nodes))
+- `nodes` (Attributes List) Cluster addresses to use for Redis connections when the `redis` strategy is defined. Defining this field implies using a Redis Cluster. The minimum length of the array is 1 element. (see [below for nested schema](#nestedatt--api--config--balancer--lowest_usage--session_affinity--storage--redis--cluster--nodes))
 
-<a id="nestedatt--api--config--balancer--lowest_usage--session_affinity--storage--cluster--nodes"></a>
-### Nested Schema for `api.config.balancer.lowest_usage.session_affinity.storage.cluster.nodes`
+<a id="nestedatt--api--config--balancer--lowest_usage--session_affinity--storage--redis--cluster--nodes"></a>
+### Nested Schema for `api.config.balancer.lowest_usage.session_affinity.storage.redis.cluster.nodes`
 
 Optional:
 
@@ -1282,8 +1107,8 @@ Optional:
 
 
 
-<a id="nestedatt--api--config--balancer--lowest_usage--session_affinity--storage--keepalive"></a>
-### Nested Schema for `api.config.balancer.lowest_usage.session_affinity.storage.keepalive`
+<a id="nestedatt--api--config--balancer--lowest_usage--session_affinity--storage--redis--keepalive"></a>
+### Nested Schema for `api.config.balancer.lowest_usage.session_affinity.storage.redis.keepalive`
 
 Optional:
 
@@ -1291,26 +1116,27 @@ Optional:
 - `pool_size` (Number) The size limit for every cosocket connection pool associated with every remote server, per worker process. If neither `pool_size` nor `backlog` is specified, no pool is created. If `pool_size` isn't specified but `backlog` is specified, then the pool uses the default value. Try to increase (e.g. 512) this value if latency is high or throughput is low. Default: 256
 
 
-<a id="nestedatt--api--config--balancer--lowest_usage--session_affinity--storage--sentinel"></a>
-### Nested Schema for `api.config.balancer.lowest_usage.session_affinity.storage.sentinel`
+<a id="nestedatt--api--config--balancer--lowest_usage--session_affinity--storage--redis--sentinel"></a>
+### Nested Schema for `api.config.balancer.lowest_usage.session_affinity.storage.redis.sentinel`
 
 Optional:
 
 - `master` (String) Sentinel master to use for Redis connections. Defining this value implies using Redis Sentinel.
-- `nodes` (Attributes List) Sentinel node addresses to use for Redis connections when the `redis` strategy is defined. Defining this field implies using a Redis Sentinel. The minimum length of the array is 1 element. (see [below for nested schema](#nestedatt--api--config--balancer--lowest_usage--session_affinity--storage--sentinel--nodes))
+- `nodes` (Attributes List) Sentinel node addresses to use for Redis connections when the `redis` strategy is defined. Defining this field implies using a Redis Sentinel. The minimum length of the array is 1 element. (see [below for nested schema](#nestedatt--api--config--balancer--lowest_usage--session_affinity--storage--redis--sentinel--nodes))
 - `password` (String, Sensitive) Sentinel password to authenticate with a Redis Sentinel instance. If undefined, no AUTH commands are sent to Redis Sentinels.
 This field is [referenceable](https://developer.konghq.com/gateway/entities/vault/#how-do-i-reference-secrets-stored-in-a-vault).
 - `role` (String) Sentinel role to use for Redis connections when the `redis` strategy is defined. Defining this value implies using Redis Sentinel. possible known values include one of ["any", "master", "slave"]
 - `username` (String) Sentinel username to authenticate with a Redis Sentinel instance. If undefined, ACL authentication won't be performed. This requires Redis v6.2.0+.
 This field is [referenceable](https://developer.konghq.com/gateway/entities/vault/#how-do-i-reference-secrets-stored-in-a-vault).
 
-<a id="nestedatt--api--config--balancer--lowest_usage--session_affinity--storage--sentinel--nodes"></a>
-### Nested Schema for `api.config.balancer.lowest_usage.session_affinity.storage.sentinel.nodes`
+<a id="nestedatt--api--config--balancer--lowest_usage--session_affinity--storage--redis--sentinel--nodes"></a>
+### Nested Schema for `api.config.balancer.lowest_usage.session_affinity.storage.redis.sentinel.nodes`
 
 Optional:
 
 - `host` (String) A string representing a host name, such as example.com. Default: "127.0.0.1"
 - `port` (Number) An integer representing a port number between 0 and 65535, inclusive. Default: 6379
+
 
 
 
@@ -1350,40 +1176,57 @@ Optional:
 
 Optional:
 
-- `cloud_authentication` (Attributes) Auth related config for connecting to a Cloud Provider's Redis instance. (see [below for nested schema](#nestedatt--api--config--balancer--priority--session_affinity--storage--cloud_authentication))
-- `cluster` (Attributes) Cluster configuration for the Redis connection. (see [below for nested schema](#nestedatt--api--config--balancer--priority--session_affinity--storage--cluster))
-- `connect_timeout` (Number) An integer representing a timeout in milliseconds. Must be between 0 and 2^31-2.
-- `connection_is_proxied` (Boolean) If the connection to Redis is proxied (e.g. Envoy), set it `true`. Set the `host` and `port` to point to the proxy address.
-- `database` (Number) Database to use for the Redis connection when using the `redis` strategy
+- `local` (Attributes) Stores session affinity state in the memory of each data plane node. A request that
+reaches a different node does not find the earlier target, so the balancer algorithm
+picks the target. (see [below for nested schema](#nestedatt--api--config--balancer--priority--session_affinity--storage--local))
+- `redis` (Attributes) Stores session affinity state in Redis, so that all data plane nodes share it.
+Set the inline connection details or reference a Datastore with purpose `session-affinity`.
+The Datastore overrides the inline details and must have type `redis-ee`. (see [below for nested schema](#nestedatt--api--config--balancer--priority--session_affinity--storage--redis))
+
+<a id="nestedatt--api--config--balancer--priority--session_affinity--storage--local"></a>
+### Nested Schema for `api.config.balancer.priority.session_affinity.storage.local`
+
+
+<a id="nestedatt--api--config--balancer--priority--session_affinity--storage--redis"></a>
+### Nested Schema for `api.config.balancer.priority.session_affinity.storage.redis`
+
+Optional:
+
+- `cloud_authentication` (Attributes) Auth related config for connecting to a Cloud Provider's Redis instance. (see [below for nested schema](#nestedatt--api--config--balancer--priority--session_affinity--storage--redis--cloud_authentication))
+- `cluster` (Attributes) Cluster configuration for the Redis connection. (see [below for nested schema](#nestedatt--api--config--balancer--priority--session_affinity--storage--redis--cluster))
+- `connect_timeout` (Number) An integer representing a timeout in milliseconds. Must be between 0 and 2^31-2. Default: 2000
+- `connection_is_proxied` (Boolean) If the connection to Redis is proxied (e.g. Envoy), set it `true`. Set the `host` and `port` to point to the proxy address. Default: false
+- `database` (Number) Database to use for the Redis connection when using the `redis` strategy. Default: 0
 - `host` (String) A string representing a host name, such as example.com.
 This field is [referenceable](https://developer.konghq.com/gateway/entities/vault/#how-do-i-reference-secrets-stored-in-a-vault).
-- `keepalive` (Attributes) Keepalive configuration for the Redis connection. (see [below for nested schema](#nestedatt--api--config--balancer--priority--session_affinity--storage--keepalive))
+Default: "127.0.0.1"
+- `keepalive` (Attributes) Keepalive configuration for the Redis connection. (see [below for nested schema](#nestedatt--api--config--balancer--priority--session_affinity--storage--redis--keepalive))
 - `password` (String, Sensitive) Password to use for Redis connections. If undefined, no AUTH commands are sent to Redis.
 This field is [referenceable](https://developer.konghq.com/gateway/entities/vault/#how-do-i-reference-secrets-stored-in-a-vault).
 - `port` (String) An integer representing a port number between 0 and 65535, inclusive.
 This field is [referenceable](https://developer.konghq.com/gateway/entities/vault/#how-do-i-reference-secrets-stored-in-a-vault).
-- `read_timeout` (Number) An integer representing a timeout in milliseconds. Must be between 0 and 2^31-2.
-- `send_timeout` (Number) An integer representing a timeout in milliseconds. Must be between 0 and 2^31-2.
-- `sentinel` (Attributes) Configuration for Redis Sentinel. (see [below for nested schema](#nestedatt--api--config--balancer--priority--session_affinity--storage--sentinel))
+Default: "6379"
+- `read_timeout` (Number) An integer representing a timeout in milliseconds. Must be between 0 and 2^31-2. Default: 2000
+- `send_timeout` (Number) An integer representing a timeout in milliseconds. Must be between 0 and 2^31-2. Default: 2000
+- `sentinel` (Attributes) Configuration for Redis Sentinel. (see [below for nested schema](#nestedatt--api--config--balancer--priority--session_affinity--storage--redis--sentinel))
 - `server_name` (String) A string representing an SNI (server name indication) value for TLS.
 This field is [referenceable](https://developer.konghq.com/gateway/entities/vault/#how-do-i-reference-secrets-stored-in-a-vault).
-- `ssl` (Boolean) If set to true, uses SSL to connect to Redis.
-- `ssl_verify` (Boolean) If set to true, verifies the validity of the server SSL certificate. If setting this parameter, also configure `lua_ssl_trusted_certificate` in `kong.conf` to specify the CA (or server) certificate used by your Redis server. You may also need to configure `lua_ssl_verify_depth` accordingly.
-- `type` (String) possible known values include one of ["local", "redis"]; Not Null; Requires replacement if changed.
+- `ssl` (Boolean) If set to true, uses SSL to connect to Redis. Default: true
+- `ssl_verify` (Boolean) If set to true, verifies the validity of the server SSL certificate. If setting this parameter, also configure `lua_ssl_trusted_certificate` in `kong.conf` to specify the CA (or server) certificate used by your Redis server. You may also need to configure `lua_ssl_verify_depth` accordingly. Default: true
 - `username` (String) Username to use for Redis connections. If undefined, ACL authentication won't be performed. This requires Redis v6.0.0+. To be compatible with Redis v5.x.y, you can set it to `default`.
 This field is [referenceable](https://developer.konghq.com/gateway/entities/vault/#how-do-i-reference-secrets-stored-in-a-vault).
 
-<a id="nestedatt--api--config--balancer--priority--session_affinity--storage--cloud_authentication"></a>
-### Nested Schema for `api.config.balancer.priority.session_affinity.storage.cloud_authentication`
+<a id="nestedatt--api--config--balancer--priority--session_affinity--storage--redis--cloud_authentication"></a>
+### Nested Schema for `api.config.balancer.priority.session_affinity.storage.redis.cloud_authentication`
 
 Optional:
 
-- `aws` (Attributes) AWS specific configs for connecting to a Cloud Provider's redis instance. (see [below for nested schema](#nestedatt--api--config--balancer--priority--session_affinity--storage--cloud_authentication--aws))
-- `azure` (Attributes) Azure specific configs for connecting to a Cloud Provider's redis instance. (see [below for nested schema](#nestedatt--api--config--balancer--priority--session_affinity--storage--cloud_authentication--azure))
-- `gcp` (Attributes) GCP specific configs for connecting to a Cloud Provider's redis instance. (see [below for nested schema](#nestedatt--api--config--balancer--priority--session_affinity--storage--cloud_authentication--gcp))
+- `aws` (Attributes) AWS specific configs for connecting to a Cloud Provider's redis instance. (see [below for nested schema](#nestedatt--api--config--balancer--priority--session_affinity--storage--redis--cloud_authentication--aws))
+- `azure` (Attributes) Azure specific configs for connecting to a Cloud Provider's redis instance. (see [below for nested schema](#nestedatt--api--config--balancer--priority--session_affinity--storage--redis--cloud_authentication--azure))
+- `gcp` (Attributes) GCP specific configs for connecting to a Cloud Provider's redis instance. (see [below for nested schema](#nestedatt--api--config--balancer--priority--session_affinity--storage--redis--cloud_authentication--gcp))
 
-<a id="nestedatt--api--config--balancer--priority--session_affinity--storage--cloud_authentication--aws"></a>
-### Nested Schema for `api.config.balancer.priority.session_affinity.storage.cloud_authentication.aws`
+<a id="nestedatt--api--config--balancer--priority--session_affinity--storage--redis--cloud_authentication--aws"></a>
+### Nested Schema for `api.config.balancer.priority.session_affinity.storage.redis.cloud_authentication.aws`
 
 Optional:
 
@@ -1402,8 +1245,8 @@ This field is [referenceable](https://developer.konghq.com/gateway/entities/vaul
 This field is [referenceable](https://developer.konghq.com/gateway/entities/vault/#how-do-i-reference-secrets-stored-in-a-vault).
 
 
-<a id="nestedatt--api--config--balancer--priority--session_affinity--storage--cloud_authentication--azure"></a>
-### Nested Schema for `api.config.balancer.priority.session_affinity.storage.cloud_authentication.azure`
+<a id="nestedatt--api--config--balancer--priority--session_affinity--storage--redis--cloud_authentication--azure"></a>
+### Nested Schema for `api.config.balancer.priority.session_affinity.storage.redis.cloud_authentication.azure`
 
 Optional:
 
@@ -1415,8 +1258,8 @@ This field is [referenceable](https://developer.konghq.com/gateway/entities/vaul
 This field is [referenceable](https://developer.konghq.com/gateway/entities/vault/#how-do-i-reference-secrets-stored-in-a-vault).
 
 
-<a id="nestedatt--api--config--balancer--priority--session_affinity--storage--cloud_authentication--gcp"></a>
-### Nested Schema for `api.config.balancer.priority.session_affinity.storage.cloud_authentication.gcp`
+<a id="nestedatt--api--config--balancer--priority--session_affinity--storage--redis--cloud_authentication--gcp"></a>
+### Nested Schema for `api.config.balancer.priority.session_affinity.storage.redis.cloud_authentication.gcp`
 
 Optional:
 
@@ -1425,16 +1268,16 @@ This field is [referenceable](https://developer.konghq.com/gateway/entities/vaul
 
 
 
-<a id="nestedatt--api--config--balancer--priority--session_affinity--storage--cluster"></a>
-### Nested Schema for `api.config.balancer.priority.session_affinity.storage.cluster`
+<a id="nestedatt--api--config--balancer--priority--session_affinity--storage--redis--cluster"></a>
+### Nested Schema for `api.config.balancer.priority.session_affinity.storage.redis.cluster`
 
 Optional:
 
 - `max_redirections` (Number) Maximum retry attempts for redirection. Default: 5
-- `nodes` (Attributes List) Cluster addresses to use for Redis connections when the `redis` strategy is defined. Defining this field implies using a Redis Cluster. The minimum length of the array is 1 element. (see [below for nested schema](#nestedatt--api--config--balancer--priority--session_affinity--storage--cluster--nodes))
+- `nodes` (Attributes List) Cluster addresses to use for Redis connections when the `redis` strategy is defined. Defining this field implies using a Redis Cluster. The minimum length of the array is 1 element. (see [below for nested schema](#nestedatt--api--config--balancer--priority--session_affinity--storage--redis--cluster--nodes))
 
-<a id="nestedatt--api--config--balancer--priority--session_affinity--storage--cluster--nodes"></a>
-### Nested Schema for `api.config.balancer.priority.session_affinity.storage.cluster.nodes`
+<a id="nestedatt--api--config--balancer--priority--session_affinity--storage--redis--cluster--nodes"></a>
+### Nested Schema for `api.config.balancer.priority.session_affinity.storage.redis.cluster.nodes`
 
 Optional:
 
@@ -1443,8 +1286,8 @@ Optional:
 
 
 
-<a id="nestedatt--api--config--balancer--priority--session_affinity--storage--keepalive"></a>
-### Nested Schema for `api.config.balancer.priority.session_affinity.storage.keepalive`
+<a id="nestedatt--api--config--balancer--priority--session_affinity--storage--redis--keepalive"></a>
+### Nested Schema for `api.config.balancer.priority.session_affinity.storage.redis.keepalive`
 
 Optional:
 
@@ -1452,26 +1295,27 @@ Optional:
 - `pool_size` (Number) The size limit for every cosocket connection pool associated with every remote server, per worker process. If neither `pool_size` nor `backlog` is specified, no pool is created. If `pool_size` isn't specified but `backlog` is specified, then the pool uses the default value. Try to increase (e.g. 512) this value if latency is high or throughput is low. Default: 256
 
 
-<a id="nestedatt--api--config--balancer--priority--session_affinity--storage--sentinel"></a>
-### Nested Schema for `api.config.balancer.priority.session_affinity.storage.sentinel`
+<a id="nestedatt--api--config--balancer--priority--session_affinity--storage--redis--sentinel"></a>
+### Nested Schema for `api.config.balancer.priority.session_affinity.storage.redis.sentinel`
 
 Optional:
 
 - `master` (String) Sentinel master to use for Redis connections. Defining this value implies using Redis Sentinel.
-- `nodes` (Attributes List) Sentinel node addresses to use for Redis connections when the `redis` strategy is defined. Defining this field implies using a Redis Sentinel. The minimum length of the array is 1 element. (see [below for nested schema](#nestedatt--api--config--balancer--priority--session_affinity--storage--sentinel--nodes))
+- `nodes` (Attributes List) Sentinel node addresses to use for Redis connections when the `redis` strategy is defined. Defining this field implies using a Redis Sentinel. The minimum length of the array is 1 element. (see [below for nested schema](#nestedatt--api--config--balancer--priority--session_affinity--storage--redis--sentinel--nodes))
 - `password` (String, Sensitive) Sentinel password to authenticate with a Redis Sentinel instance. If undefined, no AUTH commands are sent to Redis Sentinels.
 This field is [referenceable](https://developer.konghq.com/gateway/entities/vault/#how-do-i-reference-secrets-stored-in-a-vault).
 - `role` (String) Sentinel role to use for Redis connections when the `redis` strategy is defined. Defining this value implies using Redis Sentinel. possible known values include one of ["any", "master", "slave"]
 - `username` (String) Sentinel username to authenticate with a Redis Sentinel instance. If undefined, ACL authentication won't be performed. This requires Redis v6.2.0+.
 This field is [referenceable](https://developer.konghq.com/gateway/entities/vault/#how-do-i-reference-secrets-stored-in-a-vault).
 
-<a id="nestedatt--api--config--balancer--priority--session_affinity--storage--sentinel--nodes"></a>
-### Nested Schema for `api.config.balancer.priority.session_affinity.storage.sentinel.nodes`
+<a id="nestedatt--api--config--balancer--priority--session_affinity--storage--redis--sentinel--nodes"></a>
+### Nested Schema for `api.config.balancer.priority.session_affinity.storage.redis.sentinel.nodes`
 
 Optional:
 
 - `host` (String) A string representing a host name, such as example.com. Default: "127.0.0.1"
 - `port` (Number) An integer representing a port number between 0 and 65535, inclusive. Default: 6379
+
 
 
 
@@ -1511,40 +1355,57 @@ Optional:
 
 Optional:
 
-- `cloud_authentication` (Attributes) Auth related config for connecting to a Cloud Provider's Redis instance. (see [below for nested schema](#nestedatt--api--config--balancer--round_robin--session_affinity--storage--cloud_authentication))
-- `cluster` (Attributes) Cluster configuration for the Redis connection. (see [below for nested schema](#nestedatt--api--config--balancer--round_robin--session_affinity--storage--cluster))
-- `connect_timeout` (Number) An integer representing a timeout in milliseconds. Must be between 0 and 2^31-2.
-- `connection_is_proxied` (Boolean) If the connection to Redis is proxied (e.g. Envoy), set it `true`. Set the `host` and `port` to point to the proxy address.
-- `database` (Number) Database to use for the Redis connection when using the `redis` strategy
+- `local` (Attributes) Stores session affinity state in the memory of each data plane node. A request that
+reaches a different node does not find the earlier target, so the balancer algorithm
+picks the target. (see [below for nested schema](#nestedatt--api--config--balancer--round_robin--session_affinity--storage--local))
+- `redis` (Attributes) Stores session affinity state in Redis, so that all data plane nodes share it.
+Set the inline connection details or reference a Datastore with purpose `session-affinity`.
+The Datastore overrides the inline details and must have type `redis-ee`. (see [below for nested schema](#nestedatt--api--config--balancer--round_robin--session_affinity--storage--redis))
+
+<a id="nestedatt--api--config--balancer--round_robin--session_affinity--storage--local"></a>
+### Nested Schema for `api.config.balancer.round_robin.session_affinity.storage.local`
+
+
+<a id="nestedatt--api--config--balancer--round_robin--session_affinity--storage--redis"></a>
+### Nested Schema for `api.config.balancer.round_robin.session_affinity.storage.redis`
+
+Optional:
+
+- `cloud_authentication` (Attributes) Auth related config for connecting to a Cloud Provider's Redis instance. (see [below for nested schema](#nestedatt--api--config--balancer--round_robin--session_affinity--storage--redis--cloud_authentication))
+- `cluster` (Attributes) Cluster configuration for the Redis connection. (see [below for nested schema](#nestedatt--api--config--balancer--round_robin--session_affinity--storage--redis--cluster))
+- `connect_timeout` (Number) An integer representing a timeout in milliseconds. Must be between 0 and 2^31-2. Default: 2000
+- `connection_is_proxied` (Boolean) If the connection to Redis is proxied (e.g. Envoy), set it `true`. Set the `host` and `port` to point to the proxy address. Default: false
+- `database` (Number) Database to use for the Redis connection when using the `redis` strategy. Default: 0
 - `host` (String) A string representing a host name, such as example.com.
 This field is [referenceable](https://developer.konghq.com/gateway/entities/vault/#how-do-i-reference-secrets-stored-in-a-vault).
-- `keepalive` (Attributes) Keepalive configuration for the Redis connection. (see [below for nested schema](#nestedatt--api--config--balancer--round_robin--session_affinity--storage--keepalive))
+Default: "127.0.0.1"
+- `keepalive` (Attributes) Keepalive configuration for the Redis connection. (see [below for nested schema](#nestedatt--api--config--balancer--round_robin--session_affinity--storage--redis--keepalive))
 - `password` (String, Sensitive) Password to use for Redis connections. If undefined, no AUTH commands are sent to Redis.
 This field is [referenceable](https://developer.konghq.com/gateway/entities/vault/#how-do-i-reference-secrets-stored-in-a-vault).
 - `port` (String) An integer representing a port number between 0 and 65535, inclusive.
 This field is [referenceable](https://developer.konghq.com/gateway/entities/vault/#how-do-i-reference-secrets-stored-in-a-vault).
-- `read_timeout` (Number) An integer representing a timeout in milliseconds. Must be between 0 and 2^31-2.
-- `send_timeout` (Number) An integer representing a timeout in milliseconds. Must be between 0 and 2^31-2.
-- `sentinel` (Attributes) Configuration for Redis Sentinel. (see [below for nested schema](#nestedatt--api--config--balancer--round_robin--session_affinity--storage--sentinel))
+Default: "6379"
+- `read_timeout` (Number) An integer representing a timeout in milliseconds. Must be between 0 and 2^31-2. Default: 2000
+- `send_timeout` (Number) An integer representing a timeout in milliseconds. Must be between 0 and 2^31-2. Default: 2000
+- `sentinel` (Attributes) Configuration for Redis Sentinel. (see [below for nested schema](#nestedatt--api--config--balancer--round_robin--session_affinity--storage--redis--sentinel))
 - `server_name` (String) A string representing an SNI (server name indication) value for TLS.
 This field is [referenceable](https://developer.konghq.com/gateway/entities/vault/#how-do-i-reference-secrets-stored-in-a-vault).
-- `ssl` (Boolean) If set to true, uses SSL to connect to Redis.
-- `ssl_verify` (Boolean) If set to true, verifies the validity of the server SSL certificate. If setting this parameter, also configure `lua_ssl_trusted_certificate` in `kong.conf` to specify the CA (or server) certificate used by your Redis server. You may also need to configure `lua_ssl_verify_depth` accordingly.
-- `type` (String) possible known values include one of ["local", "redis"]; Not Null; Requires replacement if changed.
+- `ssl` (Boolean) If set to true, uses SSL to connect to Redis. Default: true
+- `ssl_verify` (Boolean) If set to true, verifies the validity of the server SSL certificate. If setting this parameter, also configure `lua_ssl_trusted_certificate` in `kong.conf` to specify the CA (or server) certificate used by your Redis server. You may also need to configure `lua_ssl_verify_depth` accordingly. Default: true
 - `username` (String) Username to use for Redis connections. If undefined, ACL authentication won't be performed. This requires Redis v6.0.0+. To be compatible with Redis v5.x.y, you can set it to `default`.
 This field is [referenceable](https://developer.konghq.com/gateway/entities/vault/#how-do-i-reference-secrets-stored-in-a-vault).
 
-<a id="nestedatt--api--config--balancer--round_robin--session_affinity--storage--cloud_authentication"></a>
-### Nested Schema for `api.config.balancer.round_robin.session_affinity.storage.cloud_authentication`
+<a id="nestedatt--api--config--balancer--round_robin--session_affinity--storage--redis--cloud_authentication"></a>
+### Nested Schema for `api.config.balancer.round_robin.session_affinity.storage.redis.cloud_authentication`
 
 Optional:
 
-- `aws` (Attributes) AWS specific configs for connecting to a Cloud Provider's redis instance. (see [below for nested schema](#nestedatt--api--config--balancer--round_robin--session_affinity--storage--cloud_authentication--aws))
-- `azure` (Attributes) Azure specific configs for connecting to a Cloud Provider's redis instance. (see [below for nested schema](#nestedatt--api--config--balancer--round_robin--session_affinity--storage--cloud_authentication--azure))
-- `gcp` (Attributes) GCP specific configs for connecting to a Cloud Provider's redis instance. (see [below for nested schema](#nestedatt--api--config--balancer--round_robin--session_affinity--storage--cloud_authentication--gcp))
+- `aws` (Attributes) AWS specific configs for connecting to a Cloud Provider's redis instance. (see [below for nested schema](#nestedatt--api--config--balancer--round_robin--session_affinity--storage--redis--cloud_authentication--aws))
+- `azure` (Attributes) Azure specific configs for connecting to a Cloud Provider's redis instance. (see [below for nested schema](#nestedatt--api--config--balancer--round_robin--session_affinity--storage--redis--cloud_authentication--azure))
+- `gcp` (Attributes) GCP specific configs for connecting to a Cloud Provider's redis instance. (see [below for nested schema](#nestedatt--api--config--balancer--round_robin--session_affinity--storage--redis--cloud_authentication--gcp))
 
-<a id="nestedatt--api--config--balancer--round_robin--session_affinity--storage--cloud_authentication--aws"></a>
-### Nested Schema for `api.config.balancer.round_robin.session_affinity.storage.cloud_authentication.aws`
+<a id="nestedatt--api--config--balancer--round_robin--session_affinity--storage--redis--cloud_authentication--aws"></a>
+### Nested Schema for `api.config.balancer.round_robin.session_affinity.storage.redis.cloud_authentication.aws`
 
 Optional:
 
@@ -1563,8 +1424,8 @@ This field is [referenceable](https://developer.konghq.com/gateway/entities/vaul
 This field is [referenceable](https://developer.konghq.com/gateway/entities/vault/#how-do-i-reference-secrets-stored-in-a-vault).
 
 
-<a id="nestedatt--api--config--balancer--round_robin--session_affinity--storage--cloud_authentication--azure"></a>
-### Nested Schema for `api.config.balancer.round_robin.session_affinity.storage.cloud_authentication.azure`
+<a id="nestedatt--api--config--balancer--round_robin--session_affinity--storage--redis--cloud_authentication--azure"></a>
+### Nested Schema for `api.config.balancer.round_robin.session_affinity.storage.redis.cloud_authentication.azure`
 
 Optional:
 
@@ -1576,8 +1437,8 @@ This field is [referenceable](https://developer.konghq.com/gateway/entities/vaul
 This field is [referenceable](https://developer.konghq.com/gateway/entities/vault/#how-do-i-reference-secrets-stored-in-a-vault).
 
 
-<a id="nestedatt--api--config--balancer--round_robin--session_affinity--storage--cloud_authentication--gcp"></a>
-### Nested Schema for `api.config.balancer.round_robin.session_affinity.storage.cloud_authentication.gcp`
+<a id="nestedatt--api--config--balancer--round_robin--session_affinity--storage--redis--cloud_authentication--gcp"></a>
+### Nested Schema for `api.config.balancer.round_robin.session_affinity.storage.redis.cloud_authentication.gcp`
 
 Optional:
 
@@ -1586,16 +1447,16 @@ This field is [referenceable](https://developer.konghq.com/gateway/entities/vaul
 
 
 
-<a id="nestedatt--api--config--balancer--round_robin--session_affinity--storage--cluster"></a>
-### Nested Schema for `api.config.balancer.round_robin.session_affinity.storage.cluster`
+<a id="nestedatt--api--config--balancer--round_robin--session_affinity--storage--redis--cluster"></a>
+### Nested Schema for `api.config.balancer.round_robin.session_affinity.storage.redis.cluster`
 
 Optional:
 
 - `max_redirections` (Number) Maximum retry attempts for redirection. Default: 5
-- `nodes` (Attributes List) Cluster addresses to use for Redis connections when the `redis` strategy is defined. Defining this field implies using a Redis Cluster. The minimum length of the array is 1 element. (see [below for nested schema](#nestedatt--api--config--balancer--round_robin--session_affinity--storage--cluster--nodes))
+- `nodes` (Attributes List) Cluster addresses to use for Redis connections when the `redis` strategy is defined. Defining this field implies using a Redis Cluster. The minimum length of the array is 1 element. (see [below for nested schema](#nestedatt--api--config--balancer--round_robin--session_affinity--storage--redis--cluster--nodes))
 
-<a id="nestedatt--api--config--balancer--round_robin--session_affinity--storage--cluster--nodes"></a>
-### Nested Schema for `api.config.balancer.round_robin.session_affinity.storage.cluster.nodes`
+<a id="nestedatt--api--config--balancer--round_robin--session_affinity--storage--redis--cluster--nodes"></a>
+### Nested Schema for `api.config.balancer.round_robin.session_affinity.storage.redis.cluster.nodes`
 
 Optional:
 
@@ -1604,8 +1465,8 @@ Optional:
 
 
 
-<a id="nestedatt--api--config--balancer--round_robin--session_affinity--storage--keepalive"></a>
-### Nested Schema for `api.config.balancer.round_robin.session_affinity.storage.keepalive`
+<a id="nestedatt--api--config--balancer--round_robin--session_affinity--storage--redis--keepalive"></a>
+### Nested Schema for `api.config.balancer.round_robin.session_affinity.storage.redis.keepalive`
 
 Optional:
 
@@ -1613,26 +1474,27 @@ Optional:
 - `pool_size` (Number) The size limit for every cosocket connection pool associated with every remote server, per worker process. If neither `pool_size` nor `backlog` is specified, no pool is created. If `pool_size` isn't specified but `backlog` is specified, then the pool uses the default value. Try to increase (e.g. 512) this value if latency is high or throughput is low. Default: 256
 
 
-<a id="nestedatt--api--config--balancer--round_robin--session_affinity--storage--sentinel"></a>
-### Nested Schema for `api.config.balancer.round_robin.session_affinity.storage.sentinel`
+<a id="nestedatt--api--config--balancer--round_robin--session_affinity--storage--redis--sentinel"></a>
+### Nested Schema for `api.config.balancer.round_robin.session_affinity.storage.redis.sentinel`
 
 Optional:
 
 - `master` (String) Sentinel master to use for Redis connections. Defining this value implies using Redis Sentinel.
-- `nodes` (Attributes List) Sentinel node addresses to use for Redis connections when the `redis` strategy is defined. Defining this field implies using a Redis Sentinel. The minimum length of the array is 1 element. (see [below for nested schema](#nestedatt--api--config--balancer--round_robin--session_affinity--storage--sentinel--nodes))
+- `nodes` (Attributes List) Sentinel node addresses to use for Redis connections when the `redis` strategy is defined. Defining this field implies using a Redis Sentinel. The minimum length of the array is 1 element. (see [below for nested schema](#nestedatt--api--config--balancer--round_robin--session_affinity--storage--redis--sentinel--nodes))
 - `password` (String, Sensitive) Sentinel password to authenticate with a Redis Sentinel instance. If undefined, no AUTH commands are sent to Redis Sentinels.
 This field is [referenceable](https://developer.konghq.com/gateway/entities/vault/#how-do-i-reference-secrets-stored-in-a-vault).
 - `role` (String) Sentinel role to use for Redis connections when the `redis` strategy is defined. Defining this value implies using Redis Sentinel. possible known values include one of ["any", "master", "slave"]
 - `username` (String) Sentinel username to authenticate with a Redis Sentinel instance. If undefined, ACL authentication won't be performed. This requires Redis v6.2.0+.
 This field is [referenceable](https://developer.konghq.com/gateway/entities/vault/#how-do-i-reference-secrets-stored-in-a-vault).
 
-<a id="nestedatt--api--config--balancer--round_robin--session_affinity--storage--sentinel--nodes"></a>
-### Nested Schema for `api.config.balancer.round_robin.session_affinity.storage.sentinel.nodes`
+<a id="nestedatt--api--config--balancer--round_robin--session_affinity--storage--redis--sentinel--nodes"></a>
+### Nested Schema for `api.config.balancer.round_robin.session_affinity.storage.redis.sentinel.nodes`
 
 Optional:
 
 - `host` (String) A string representing a host name, such as example.com. Default: "127.0.0.1"
 - `port` (Number) An integer representing a port number between 0 and 65535, inclusive. Default: 6379
+
 
 
 
@@ -1788,40 +1650,57 @@ Optional:
 
 Optional:
 
-- `cloud_authentication` (Attributes) Auth related config for connecting to a Cloud Provider's Redis instance. (see [below for nested schema](#nestedatt--api--config--balancer--semantic--session_affinity--storage--cloud_authentication))
-- `cluster` (Attributes) Cluster configuration for the Redis connection. (see [below for nested schema](#nestedatt--api--config--balancer--semantic--session_affinity--storage--cluster))
-- `connect_timeout` (Number) An integer representing a timeout in milliseconds. Must be between 0 and 2^31-2.
-- `connection_is_proxied` (Boolean) If the connection to Redis is proxied (e.g. Envoy), set it `true`. Set the `host` and `port` to point to the proxy address.
-- `database` (Number) Database to use for the Redis connection when using the `redis` strategy
+- `local` (Attributes) Stores session affinity state in the memory of each data plane node. A request that
+reaches a different node does not find the earlier target, so the balancer algorithm
+picks the target. (see [below for nested schema](#nestedatt--api--config--balancer--semantic--session_affinity--storage--local))
+- `redis` (Attributes) Stores session affinity state in Redis, so that all data plane nodes share it.
+Set the inline connection details or reference a Datastore with purpose `session-affinity`.
+The Datastore overrides the inline details and must have type `redis-ee`. (see [below for nested schema](#nestedatt--api--config--balancer--semantic--session_affinity--storage--redis))
+
+<a id="nestedatt--api--config--balancer--semantic--session_affinity--storage--local"></a>
+### Nested Schema for `api.config.balancer.semantic.session_affinity.storage.local`
+
+
+<a id="nestedatt--api--config--balancer--semantic--session_affinity--storage--redis"></a>
+### Nested Schema for `api.config.balancer.semantic.session_affinity.storage.redis`
+
+Optional:
+
+- `cloud_authentication` (Attributes) Auth related config for connecting to a Cloud Provider's Redis instance. (see [below for nested schema](#nestedatt--api--config--balancer--semantic--session_affinity--storage--redis--cloud_authentication))
+- `cluster` (Attributes) Cluster configuration for the Redis connection. (see [below for nested schema](#nestedatt--api--config--balancer--semantic--session_affinity--storage--redis--cluster))
+- `connect_timeout` (Number) An integer representing a timeout in milliseconds. Must be between 0 and 2^31-2. Default: 2000
+- `connection_is_proxied` (Boolean) If the connection to Redis is proxied (e.g. Envoy), set it `true`. Set the `host` and `port` to point to the proxy address. Default: false
+- `database` (Number) Database to use for the Redis connection when using the `redis` strategy. Default: 0
 - `host` (String) A string representing a host name, such as example.com.
 This field is [referenceable](https://developer.konghq.com/gateway/entities/vault/#how-do-i-reference-secrets-stored-in-a-vault).
-- `keepalive` (Attributes) Keepalive configuration for the Redis connection. (see [below for nested schema](#nestedatt--api--config--balancer--semantic--session_affinity--storage--keepalive))
+Default: "127.0.0.1"
+- `keepalive` (Attributes) Keepalive configuration for the Redis connection. (see [below for nested schema](#nestedatt--api--config--balancer--semantic--session_affinity--storage--redis--keepalive))
 - `password` (String, Sensitive) Password to use for Redis connections. If undefined, no AUTH commands are sent to Redis.
 This field is [referenceable](https://developer.konghq.com/gateway/entities/vault/#how-do-i-reference-secrets-stored-in-a-vault).
 - `port` (String) An integer representing a port number between 0 and 65535, inclusive.
 This field is [referenceable](https://developer.konghq.com/gateway/entities/vault/#how-do-i-reference-secrets-stored-in-a-vault).
-- `read_timeout` (Number) An integer representing a timeout in milliseconds. Must be between 0 and 2^31-2.
-- `send_timeout` (Number) An integer representing a timeout in milliseconds. Must be between 0 and 2^31-2.
-- `sentinel` (Attributes) Configuration for Redis Sentinel. (see [below for nested schema](#nestedatt--api--config--balancer--semantic--session_affinity--storage--sentinel))
+Default: "6379"
+- `read_timeout` (Number) An integer representing a timeout in milliseconds. Must be between 0 and 2^31-2. Default: 2000
+- `send_timeout` (Number) An integer representing a timeout in milliseconds. Must be between 0 and 2^31-2. Default: 2000
+- `sentinel` (Attributes) Configuration for Redis Sentinel. (see [below for nested schema](#nestedatt--api--config--balancer--semantic--session_affinity--storage--redis--sentinel))
 - `server_name` (String) A string representing an SNI (server name indication) value for TLS.
 This field is [referenceable](https://developer.konghq.com/gateway/entities/vault/#how-do-i-reference-secrets-stored-in-a-vault).
-- `ssl` (Boolean) If set to true, uses SSL to connect to Redis.
-- `ssl_verify` (Boolean) If set to true, verifies the validity of the server SSL certificate. If setting this parameter, also configure `lua_ssl_trusted_certificate` in `kong.conf` to specify the CA (or server) certificate used by your Redis server. You may also need to configure `lua_ssl_verify_depth` accordingly.
-- `type` (String) possible known values include one of ["local", "redis"]; Not Null; Requires replacement if changed.
+- `ssl` (Boolean) If set to true, uses SSL to connect to Redis. Default: true
+- `ssl_verify` (Boolean) If set to true, verifies the validity of the server SSL certificate. If setting this parameter, also configure `lua_ssl_trusted_certificate` in `kong.conf` to specify the CA (or server) certificate used by your Redis server. You may also need to configure `lua_ssl_verify_depth` accordingly. Default: true
 - `username` (String) Username to use for Redis connections. If undefined, ACL authentication won't be performed. This requires Redis v6.0.0+. To be compatible with Redis v5.x.y, you can set it to `default`.
 This field is [referenceable](https://developer.konghq.com/gateway/entities/vault/#how-do-i-reference-secrets-stored-in-a-vault).
 
-<a id="nestedatt--api--config--balancer--semantic--session_affinity--storage--cloud_authentication"></a>
-### Nested Schema for `api.config.balancer.semantic.session_affinity.storage.cloud_authentication`
+<a id="nestedatt--api--config--balancer--semantic--session_affinity--storage--redis--cloud_authentication"></a>
+### Nested Schema for `api.config.balancer.semantic.session_affinity.storage.redis.cloud_authentication`
 
 Optional:
 
-- `aws` (Attributes) AWS specific configs for connecting to a Cloud Provider's redis instance. (see [below for nested schema](#nestedatt--api--config--balancer--semantic--session_affinity--storage--cloud_authentication--aws))
-- `azure` (Attributes) Azure specific configs for connecting to a Cloud Provider's redis instance. (see [below for nested schema](#nestedatt--api--config--balancer--semantic--session_affinity--storage--cloud_authentication--azure))
-- `gcp` (Attributes) GCP specific configs for connecting to a Cloud Provider's redis instance. (see [below for nested schema](#nestedatt--api--config--balancer--semantic--session_affinity--storage--cloud_authentication--gcp))
+- `aws` (Attributes) AWS specific configs for connecting to a Cloud Provider's redis instance. (see [below for nested schema](#nestedatt--api--config--balancer--semantic--session_affinity--storage--redis--cloud_authentication--aws))
+- `azure` (Attributes) Azure specific configs for connecting to a Cloud Provider's redis instance. (see [below for nested schema](#nestedatt--api--config--balancer--semantic--session_affinity--storage--redis--cloud_authentication--azure))
+- `gcp` (Attributes) GCP specific configs for connecting to a Cloud Provider's redis instance. (see [below for nested schema](#nestedatt--api--config--balancer--semantic--session_affinity--storage--redis--cloud_authentication--gcp))
 
-<a id="nestedatt--api--config--balancer--semantic--session_affinity--storage--cloud_authentication--aws"></a>
-### Nested Schema for `api.config.balancer.semantic.session_affinity.storage.cloud_authentication.aws`
+<a id="nestedatt--api--config--balancer--semantic--session_affinity--storage--redis--cloud_authentication--aws"></a>
+### Nested Schema for `api.config.balancer.semantic.session_affinity.storage.redis.cloud_authentication.aws`
 
 Optional:
 
@@ -1840,8 +1719,8 @@ This field is [referenceable](https://developer.konghq.com/gateway/entities/vaul
 This field is [referenceable](https://developer.konghq.com/gateway/entities/vault/#how-do-i-reference-secrets-stored-in-a-vault).
 
 
-<a id="nestedatt--api--config--balancer--semantic--session_affinity--storage--cloud_authentication--azure"></a>
-### Nested Schema for `api.config.balancer.semantic.session_affinity.storage.cloud_authentication.azure`
+<a id="nestedatt--api--config--balancer--semantic--session_affinity--storage--redis--cloud_authentication--azure"></a>
+### Nested Schema for `api.config.balancer.semantic.session_affinity.storage.redis.cloud_authentication.azure`
 
 Optional:
 
@@ -1853,8 +1732,8 @@ This field is [referenceable](https://developer.konghq.com/gateway/entities/vaul
 This field is [referenceable](https://developer.konghq.com/gateway/entities/vault/#how-do-i-reference-secrets-stored-in-a-vault).
 
 
-<a id="nestedatt--api--config--balancer--semantic--session_affinity--storage--cloud_authentication--gcp"></a>
-### Nested Schema for `api.config.balancer.semantic.session_affinity.storage.cloud_authentication.gcp`
+<a id="nestedatt--api--config--balancer--semantic--session_affinity--storage--redis--cloud_authentication--gcp"></a>
+### Nested Schema for `api.config.balancer.semantic.session_affinity.storage.redis.cloud_authentication.gcp`
 
 Optional:
 
@@ -1863,16 +1742,16 @@ This field is [referenceable](https://developer.konghq.com/gateway/entities/vaul
 
 
 
-<a id="nestedatt--api--config--balancer--semantic--session_affinity--storage--cluster"></a>
-### Nested Schema for `api.config.balancer.semantic.session_affinity.storage.cluster`
+<a id="nestedatt--api--config--balancer--semantic--session_affinity--storage--redis--cluster"></a>
+### Nested Schema for `api.config.balancer.semantic.session_affinity.storage.redis.cluster`
 
 Optional:
 
 - `max_redirections` (Number) Maximum retry attempts for redirection. Default: 5
-- `nodes` (Attributes List) Cluster addresses to use for Redis connections when the `redis` strategy is defined. Defining this field implies using a Redis Cluster. The minimum length of the array is 1 element. (see [below for nested schema](#nestedatt--api--config--balancer--semantic--session_affinity--storage--cluster--nodes))
+- `nodes` (Attributes List) Cluster addresses to use for Redis connections when the `redis` strategy is defined. Defining this field implies using a Redis Cluster. The minimum length of the array is 1 element. (see [below for nested schema](#nestedatt--api--config--balancer--semantic--session_affinity--storage--redis--cluster--nodes))
 
-<a id="nestedatt--api--config--balancer--semantic--session_affinity--storage--cluster--nodes"></a>
-### Nested Schema for `api.config.balancer.semantic.session_affinity.storage.cluster.nodes`
+<a id="nestedatt--api--config--balancer--semantic--session_affinity--storage--redis--cluster--nodes"></a>
+### Nested Schema for `api.config.balancer.semantic.session_affinity.storage.redis.cluster.nodes`
 
 Optional:
 
@@ -1881,8 +1760,8 @@ Optional:
 
 
 
-<a id="nestedatt--api--config--balancer--semantic--session_affinity--storage--keepalive"></a>
-### Nested Schema for `api.config.balancer.semantic.session_affinity.storage.keepalive`
+<a id="nestedatt--api--config--balancer--semantic--session_affinity--storage--redis--keepalive"></a>
+### Nested Schema for `api.config.balancer.semantic.session_affinity.storage.redis.keepalive`
 
 Optional:
 
@@ -1890,26 +1769,27 @@ Optional:
 - `pool_size` (Number) The size limit for every cosocket connection pool associated with every remote server, per worker process. If neither `pool_size` nor `backlog` is specified, no pool is created. If `pool_size` isn't specified but `backlog` is specified, then the pool uses the default value. Try to increase (e.g. 512) this value if latency is high or throughput is low. Default: 256
 
 
-<a id="nestedatt--api--config--balancer--semantic--session_affinity--storage--sentinel"></a>
-### Nested Schema for `api.config.balancer.semantic.session_affinity.storage.sentinel`
+<a id="nestedatt--api--config--balancer--semantic--session_affinity--storage--redis--sentinel"></a>
+### Nested Schema for `api.config.balancer.semantic.session_affinity.storage.redis.sentinel`
 
 Optional:
 
 - `master` (String) Sentinel master to use for Redis connections. Defining this value implies using Redis Sentinel.
-- `nodes` (Attributes List) Sentinel node addresses to use for Redis connections when the `redis` strategy is defined. Defining this field implies using a Redis Sentinel. The minimum length of the array is 1 element. (see [below for nested schema](#nestedatt--api--config--balancer--semantic--session_affinity--storage--sentinel--nodes))
+- `nodes` (Attributes List) Sentinel node addresses to use for Redis connections when the `redis` strategy is defined. Defining this field implies using a Redis Sentinel. The minimum length of the array is 1 element. (see [below for nested schema](#nestedatt--api--config--balancer--semantic--session_affinity--storage--redis--sentinel--nodes))
 - `password` (String, Sensitive) Sentinel password to authenticate with a Redis Sentinel instance. If undefined, no AUTH commands are sent to Redis Sentinels.
 This field is [referenceable](https://developer.konghq.com/gateway/entities/vault/#how-do-i-reference-secrets-stored-in-a-vault).
 - `role` (String) Sentinel role to use for Redis connections when the `redis` strategy is defined. Defining this value implies using Redis Sentinel. possible known values include one of ["any", "master", "slave"]
 - `username` (String) Sentinel username to authenticate with a Redis Sentinel instance. If undefined, ACL authentication won't be performed. This requires Redis v6.2.0+.
 This field is [referenceable](https://developer.konghq.com/gateway/entities/vault/#how-do-i-reference-secrets-stored-in-a-vault).
 
-<a id="nestedatt--api--config--balancer--semantic--session_affinity--storage--sentinel--nodes"></a>
-### Nested Schema for `api.config.balancer.semantic.session_affinity.storage.sentinel.nodes`
+<a id="nestedatt--api--config--balancer--semantic--session_affinity--storage--redis--sentinel--nodes"></a>
+### Nested Schema for `api.config.balancer.semantic.session_affinity.storage.redis.sentinel.nodes`
 
 Optional:
 
 - `host` (String) A string representing a host name, such as example.com. Default: "127.0.0.1"
 - `port` (Number) An integer representing a port number between 0 and 65535, inclusive. Default: 6379
+
 
 
 
@@ -4471,12 +4351,6 @@ If the targets use more than one provider, the gateway uses the highest of these
 Optional:
 
 - `consistent_hashing` (Attributes) (see [below for nested schema](#nestedatt--model--config--balancer--consistent_hashing))
-- `intelligent` (Attributes) On the first request of a conversation, asks a classifier model what kind of work it is, then
-selects a target by the cost and quality tradeoff. Later requests in the conversation go to the
-same target through session affinity, which is always on for this algorithm: `ttl` and `storage`
-can be set, and `session_affinity.enabled: false` is rejected.
-
-**Requires a minimum runtime version of `2.4`**. (see [below for nested schema](#nestedatt--model--config--balancer--intelligent))
 - `least_connections` (Attributes) (see [below for nested schema](#nestedatt--model--config--balancer--least_connections))
 - `lowest_latency` (Attributes) (see [below for nested schema](#nestedatt--model--config--balancer--lowest_latency))
 - `lowest_usage` (Attributes) (see [below for nested schema](#nestedatt--model--config--balancer--lowest_usage))
@@ -4498,258 +4372,6 @@ Optional:
 - `retries` (Number) The number of retries to execute upon failure to proxy. Default: 5
 - `slots` (Number) The number of slots in the load balancer algorithm. Default: 10000
 - `write_timeout` (Number) Default: 60000
-
-
-<a id="nestedatt--model--config--balancer--intelligent"></a>
-### Nested Schema for `model.config.balancer.intelligent`
-
-Optional:
-
-- `classifier` (Attributes) The classifier model the intelligent balancer asks what kind of work a conversation is, before it
-selects a target. If the classifier does not answer in time or its answer cannot be used, the
-balancer selects a target for general work.
-
-**Requires a minimum runtime version of `2.4`**.
-Not Null (see [below for nested schema](#nestedatt--model--config--balancer--intelligent--classifier))
-- `connect_timeout` (Number) Default: 60000
-- `cost_quality_tradeoff` (Attributes) How the balancer weighs cost versus quality when selecting a target. (see [below for nested schema](#nestedatt--model--config--balancer--intelligent--cost_quality_tradeoff))
-- `fail_timeout` (Number) The period of time (in milliseconds) the target will be considered unavailable after the number of unsuccessful attempts reaches `max_fails`. Default: 10000
-- `failover_criteria` (List of String) Specifies in which cases an upstream response should be failover to the next target. Each option in the array is equivalent to the function of https://nginx.org/en/docs/http/ngx_http_proxy_module.html#proxy_next_upstream. Default: ["error","timeout"]
-- `max_fails` (Number) Number of unsuccessful attempts to communicate with a target that should occur in the duration defined by `fail_timeout` before the target is considered unavailable. The zero value disables the circuit breaker. What is considered an unsuccessful attempt is defined by `failover_criteria`. Note the cases of `error`, `timeout` and `invalid_header` are always considered unsuccessful attempts, while the cases of `http_403` and `http_404` are never considered unsuccessful attempts. Default: 0
-- `read_timeout` (Number) Default: 60000
-- `retries` (Number) The number of retries to execute upon failure to proxy. Default: 5
-- `session_affinity` (Attributes) Sends later requests in a conversation to the target that served the earlier turn, if that
-target can still take the request. This improves reuse of the provider's prompt cache.
-Requests are matched by conversation content and provider response IDs, not by a session
-header. Requests with the same conversation content can go to the same target. If the
-preferred target is not available, the balancer algorithm picks the target. (see [below for nested schema](#nestedatt--model--config--balancer--intelligent--session_affinity))
-- `slots` (Number) The number of slots in the load balancer algorithm. Default: 10000
-- `version` (String) The version of the intelligent balancing algorithm. Default: "v1"; must be "v1"
-- `write_timeout` (Number) Default: 60000
-
-<a id="nestedatt--model--config--balancer--intelligent--classifier"></a>
-### Nested Schema for `model.config.balancer.intelligent.classifier`
-
-Optional:
-
-- `custom` (Attributes) A classifier service configured by hand, by its address, model name and credentials.
-
-**Requires a minimum runtime version of `2.4`**. (see [below for nested schema](#nestedatt--model--config--balancer--intelligent--classifier--custom))
-
-<a id="nestedatt--model--config--balancer--intelligent--classifier--custom"></a>
-### Nested Schema for `model.config.balancer.intelligent.classifier.custom`
-
-Optional:
-
-- `auth` (Attributes) The credentials sent to the classifier service with each request.
-
-**Requires a minimum runtime version of `2.4`**. (see [below for nested schema](#nestedatt--model--config--balancer--intelligent--classifier--custom--auth))
-- `context_window` (Number) The number of tokens the classifier model can read, from the model provider's documentation.
-The request text sent to the classifier is cut to fit.
-Not Null
-- `format` (String) The endpoint path appended to `url`: the path of the System One decisions API. Some hosts serve
-it at another path.
-Default: "/v1/systemone"
-- `name` (String) The name of the classifier model, sent in each request. Not Null
-- `timeout` (Number) The time in milliseconds to wait for the classifier's answer. Default: 5000
-- `url` (String) The classifier service's base URL. The `format` path is appended to it. It has no query string,
-fragment or user info.
-Not Null
-
-<a id="nestedatt--model--config--balancer--intelligent--classifier--custom--auth"></a>
-### Nested Schema for `model.config.balancer.intelligent.classifier.custom.auth`
-
-Optional:
-
-- `basic` (Attributes) Sends one header, such as an API key, with each request to the classifier service.
-
-**Requires a minimum runtime version of `2.4`**. (see [below for nested schema](#nestedatt--model--config--balancer--intelligent--classifier--custom--auth--basic))
-
-<a id="nestedatt--model--config--balancer--intelligent--classifier--custom--auth--basic"></a>
-### Nested Schema for `model.config.balancer.intelligent.classifier.custom.auth.basic`
-
-Optional:
-
-- `headers` (Attributes List) The header sent with each request to the classifier service. (see [below for nested schema](#nestedatt--model--config--balancer--intelligent--classifier--custom--auth--basic--headers))
-
-<a id="nestedatt--model--config--balancer--intelligent--classifier--custom--auth--basic--headers"></a>
-### Nested Schema for `model.config.balancer.intelligent.classifier.custom.auth.basic.headers`
-
-Optional:
-
-- `name` (String) The name of the header used for authentication.
-This field is [referenceable](https://developer.konghq.com/gateway/entities/vault/#how-do-i-reference-secrets-stored-in-a-vault).
-Not Null
-- `value` (String) The value of the header, for example `Bearer key...`.
-This field is [referenceable](https://developer.konghq.com/gateway/entities/vault/#how-do-i-reference-secrets-stored-in-a-vault).
-
-
-
-
-
-
-<a id="nestedatt--model--config--balancer--intelligent--cost_quality_tradeoff"></a>
-### Nested Schema for `model.config.balancer.intelligent.cost_quality_tradeoff`
-
-Optional:
-
-- `balanced` (Attributes) Weighs both cost and quality. (see [below for nested schema](#nestedatt--model--config--balancer--intelligent--cost_quality_tradeoff--balanced))
-- `cost` (Attributes) Favors the cheapest available target. (see [below for nested schema](#nestedatt--model--config--balancer--intelligent--cost_quality_tradeoff--cost))
-- `quality` (Attributes) Favors the highest-quality target. (see [below for nested schema](#nestedatt--model--config--balancer--intelligent--cost_quality_tradeoff--quality))
-
-<a id="nestedatt--model--config--balancer--intelligent--cost_quality_tradeoff--balanced"></a>
-### Nested Schema for `model.config.balancer.intelligent.cost_quality_tradeoff.balanced`
-
-
-<a id="nestedatt--model--config--balancer--intelligent--cost_quality_tradeoff--cost"></a>
-### Nested Schema for `model.config.balancer.intelligent.cost_quality_tradeoff.cost`
-
-
-<a id="nestedatt--model--config--balancer--intelligent--cost_quality_tradeoff--quality"></a>
-### Nested Schema for `model.config.balancer.intelligent.cost_quality_tradeoff.quality`
-
-
-
-<a id="nestedatt--model--config--balancer--intelligent--session_affinity"></a>
-### Nested Schema for `model.config.balancer.intelligent.session_affinity`
-
-Optional:
-
-- `enabled` (Boolean) Whether session affinity is enabled. Default: true
-- `storage` (Attributes) Where session affinity state is stored. (see [below for nested schema](#nestedatt--model--config--balancer--intelligent--session_affinity--storage))
-- `ttl` (Number) The time in seconds that a conversation's preferred target is kept. Default: 21600
-
-<a id="nestedatt--model--config--balancer--intelligent--session_affinity--storage"></a>
-### Nested Schema for `model.config.balancer.intelligent.session_affinity.storage`
-
-Optional:
-
-- `cloud_authentication` (Attributes) Auth related config for connecting to a Cloud Provider's Redis instance. (see [below for nested schema](#nestedatt--model--config--balancer--intelligent--session_affinity--storage--cloud_authentication))
-- `cluster` (Attributes) Cluster configuration for the Redis connection. (see [below for nested schema](#nestedatt--model--config--balancer--intelligent--session_affinity--storage--cluster))
-- `connect_timeout` (Number) An integer representing a timeout in milliseconds. Must be between 0 and 2^31-2.
-- `connection_is_proxied` (Boolean) If the connection to Redis is proxied (e.g. Envoy), set it `true`. Set the `host` and `port` to point to the proxy address.
-- `database` (Number) Database to use for the Redis connection when using the `redis` strategy
-- `host` (String) A string representing a host name, such as example.com.
-This field is [referenceable](https://developer.konghq.com/gateway/entities/vault/#how-do-i-reference-secrets-stored-in-a-vault).
-- `keepalive` (Attributes) Keepalive configuration for the Redis connection. (see [below for nested schema](#nestedatt--model--config--balancer--intelligent--session_affinity--storage--keepalive))
-- `password` (String, Sensitive) Password to use for Redis connections. If undefined, no AUTH commands are sent to Redis.
-This field is [referenceable](https://developer.konghq.com/gateway/entities/vault/#how-do-i-reference-secrets-stored-in-a-vault).
-- `port` (String) An integer representing a port number between 0 and 65535, inclusive.
-This field is [referenceable](https://developer.konghq.com/gateway/entities/vault/#how-do-i-reference-secrets-stored-in-a-vault).
-- `read_timeout` (Number) An integer representing a timeout in milliseconds. Must be between 0 and 2^31-2.
-- `send_timeout` (Number) An integer representing a timeout in milliseconds. Must be between 0 and 2^31-2.
-- `sentinel` (Attributes) Configuration for Redis Sentinel. (see [below for nested schema](#nestedatt--model--config--balancer--intelligent--session_affinity--storage--sentinel))
-- `server_name` (String) A string representing an SNI (server name indication) value for TLS.
-This field is [referenceable](https://developer.konghq.com/gateway/entities/vault/#how-do-i-reference-secrets-stored-in-a-vault).
-- `ssl` (Boolean) If set to true, uses SSL to connect to Redis.
-- `ssl_verify` (Boolean) If set to true, verifies the validity of the server SSL certificate. If setting this parameter, also configure `lua_ssl_trusted_certificate` in `kong.conf` to specify the CA (or server) certificate used by your Redis server. You may also need to configure `lua_ssl_verify_depth` accordingly.
-- `type` (String) possible known values include one of ["local", "redis"]; Not Null; Requires replacement if changed.
-- `username` (String) Username to use for Redis connections. If undefined, ACL authentication won't be performed. This requires Redis v6.0.0+. To be compatible with Redis v5.x.y, you can set it to `default`.
-This field is [referenceable](https://developer.konghq.com/gateway/entities/vault/#how-do-i-reference-secrets-stored-in-a-vault).
-
-<a id="nestedatt--model--config--balancer--intelligent--session_affinity--storage--cloud_authentication"></a>
-### Nested Schema for `model.config.balancer.intelligent.session_affinity.storage.cloud_authentication`
-
-Optional:
-
-- `aws` (Attributes) AWS specific configs for connecting to a Cloud Provider's redis instance. (see [below for nested schema](#nestedatt--model--config--balancer--intelligent--session_affinity--storage--cloud_authentication--aws))
-- `azure` (Attributes) Azure specific configs for connecting to a Cloud Provider's redis instance. (see [below for nested schema](#nestedatt--model--config--balancer--intelligent--session_affinity--storage--cloud_authentication--azure))
-- `gcp` (Attributes) GCP specific configs for connecting to a Cloud Provider's redis instance. (see [below for nested schema](#nestedatt--model--config--balancer--intelligent--session_affinity--storage--cloud_authentication--gcp))
-
-<a id="nestedatt--model--config--balancer--intelligent--session_affinity--storage--cloud_authentication--aws"></a>
-### Nested Schema for `model.config.balancer.intelligent.session_affinity.storage.cloud_authentication.aws`
-
-Optional:
-
-- `access_key_id` (String) AWS Access Key ID to be used for authentication.
-This field is [referenceable](https://developer.konghq.com/gateway/entities/vault/#how-do-i-reference-secrets-stored-in-a-vault).
-- `assume_role_arn` (String) The ARN of the IAM role to assume for generating ElastiCache IAM authentication tokens.
-This field is [referenceable](https://developer.konghq.com/gateway/entities/vault/#how-do-i-reference-secrets-stored-in-a-vault).
-- `cache_name` (String) The name of the AWS Elasticache cluster.
-This field is [referenceable](https://developer.konghq.com/gateway/entities/vault/#how-do-i-reference-secrets-stored-in-a-vault).
-- `is_serverless` (Boolean) This flag specifies whether the cluster is serverless. Default: true
-- `region` (String) The region of the AWS ElastiCache cluster.
-This field is [referenceable](https://developer.konghq.com/gateway/entities/vault/#how-do-i-reference-secrets-stored-in-a-vault).
-- `role_session_name` (String) The session name for the temporary credentials when assuming the IAM role.
-This field is [referenceable](https://developer.konghq.com/gateway/entities/vault/#how-do-i-reference-secrets-stored-in-a-vault).
-- `secret_access_key` (String) AWS Secret Access Key.
-This field is [referenceable](https://developer.konghq.com/gateway/entities/vault/#how-do-i-reference-secrets-stored-in-a-vault).
-
-
-<a id="nestedatt--model--config--balancer--intelligent--session_affinity--storage--cloud_authentication--azure"></a>
-### Nested Schema for `model.config.balancer.intelligent.session_affinity.storage.cloud_authentication.azure`
-
-Optional:
-
-- `client_id` (String) Azure Client ID.
-This field is [referenceable](https://developer.konghq.com/gateway/entities/vault/#how-do-i-reference-secrets-stored-in-a-vault).
-- `client_secret` (String) Azure Client Secret.
-This field is [referenceable](https://developer.konghq.com/gateway/entities/vault/#how-do-i-reference-secrets-stored-in-a-vault).
-- `tenant_id` (String) Azure Tenant ID.
-This field is [referenceable](https://developer.konghq.com/gateway/entities/vault/#how-do-i-reference-secrets-stored-in-a-vault).
-
-
-<a id="nestedatt--model--config--balancer--intelligent--session_affinity--storage--cloud_authentication--gcp"></a>
-### Nested Schema for `model.config.balancer.intelligent.session_affinity.storage.cloud_authentication.gcp`
-
-Optional:
-
-- `service_account_json` (String) GCP Service Account JSON.
-This field is [referenceable](https://developer.konghq.com/gateway/entities/vault/#how-do-i-reference-secrets-stored-in-a-vault).
-
-
-
-<a id="nestedatt--model--config--balancer--intelligent--session_affinity--storage--cluster"></a>
-### Nested Schema for `model.config.balancer.intelligent.session_affinity.storage.cluster`
-
-Optional:
-
-- `max_redirections` (Number) Maximum retry attempts for redirection. Default: 5
-- `nodes` (Attributes List) Cluster addresses to use for Redis connections when the `redis` strategy is defined. Defining this field implies using a Redis Cluster. The minimum length of the array is 1 element. (see [below for nested schema](#nestedatt--model--config--balancer--intelligent--session_affinity--storage--cluster--nodes))
-
-<a id="nestedatt--model--config--balancer--intelligent--session_affinity--storage--cluster--nodes"></a>
-### Nested Schema for `model.config.balancer.intelligent.session_affinity.storage.cluster.nodes`
-
-Optional:
-
-- `ip` (String) A string representing a host name, such as example.com. Default: "127.0.0.1"
-- `port` (Number) An integer representing a port number between 0 and 65535, inclusive. Default: 6379
-
-
-
-<a id="nestedatt--model--config--balancer--intelligent--session_affinity--storage--keepalive"></a>
-### Nested Schema for `model.config.balancer.intelligent.session_affinity.storage.keepalive`
-
-Optional:
-
-- `backlog` (Number) Limits the total number of opened connections for a pool. If the connection pool is full, connection queues above the limit go into the backlog queue. If the backlog queue is full, subsequent connect operations fail and return `nil`. Queued operations (subject to set timeouts) resume once the number of connections in the pool is less than `pool_size`. If latency is high or throughput is low, try increasing this value. Empirically, this value is larger than `pool_size`.
-- `pool_size` (Number) The size limit for every cosocket connection pool associated with every remote server, per worker process. If neither `pool_size` nor `backlog` is specified, no pool is created. If `pool_size` isn't specified but `backlog` is specified, then the pool uses the default value. Try to increase (e.g. 512) this value if latency is high or throughput is low. Default: 256
-
-
-<a id="nestedatt--model--config--balancer--intelligent--session_affinity--storage--sentinel"></a>
-### Nested Schema for `model.config.balancer.intelligent.session_affinity.storage.sentinel`
-
-Optional:
-
-- `master` (String) Sentinel master to use for Redis connections. Defining this value implies using Redis Sentinel.
-- `nodes` (Attributes List) Sentinel node addresses to use for Redis connections when the `redis` strategy is defined. Defining this field implies using a Redis Sentinel. The minimum length of the array is 1 element. (see [below for nested schema](#nestedatt--model--config--balancer--intelligent--session_affinity--storage--sentinel--nodes))
-- `password` (String, Sensitive) Sentinel password to authenticate with a Redis Sentinel instance. If undefined, no AUTH commands are sent to Redis Sentinels.
-This field is [referenceable](https://developer.konghq.com/gateway/entities/vault/#how-do-i-reference-secrets-stored-in-a-vault).
-- `role` (String) Sentinel role to use for Redis connections when the `redis` strategy is defined. Defining this value implies using Redis Sentinel. possible known values include one of ["any", "master", "slave"]
-- `username` (String) Sentinel username to authenticate with a Redis Sentinel instance. If undefined, ACL authentication won't be performed. This requires Redis v6.2.0+.
-This field is [referenceable](https://developer.konghq.com/gateway/entities/vault/#how-do-i-reference-secrets-stored-in-a-vault).
-
-<a id="nestedatt--model--config--balancer--intelligent--session_affinity--storage--sentinel--nodes"></a>
-### Nested Schema for `model.config.balancer.intelligent.session_affinity.storage.sentinel.nodes`
-
-Optional:
-
-- `host` (String) A string representing a host name, such as example.com. Default: "127.0.0.1"
-- `port` (Number) An integer representing a port number between 0 and 65535, inclusive. Default: 6379
-
-
-
-
 
 
 <a id="nestedatt--model--config--balancer--least_connections"></a>
@@ -4785,40 +4407,57 @@ Optional:
 
 Optional:
 
-- `cloud_authentication` (Attributes) Auth related config for connecting to a Cloud Provider's Redis instance. (see [below for nested schema](#nestedatt--model--config--balancer--least_connections--session_affinity--storage--cloud_authentication))
-- `cluster` (Attributes) Cluster configuration for the Redis connection. (see [below for nested schema](#nestedatt--model--config--balancer--least_connections--session_affinity--storage--cluster))
-- `connect_timeout` (Number) An integer representing a timeout in milliseconds. Must be between 0 and 2^31-2.
-- `connection_is_proxied` (Boolean) If the connection to Redis is proxied (e.g. Envoy), set it `true`. Set the `host` and `port` to point to the proxy address.
-- `database` (Number) Database to use for the Redis connection when using the `redis` strategy
+- `local` (Attributes) Stores session affinity state in the memory of each data plane node. A request that
+reaches a different node does not find the earlier target, so the balancer algorithm
+picks the target. (see [below for nested schema](#nestedatt--model--config--balancer--least_connections--session_affinity--storage--local))
+- `redis` (Attributes) Stores session affinity state in Redis, so that all data plane nodes share it.
+Set the inline connection details or reference a Datastore with purpose `session-affinity`.
+The Datastore overrides the inline details and must have type `redis-ee`. (see [below for nested schema](#nestedatt--model--config--balancer--least_connections--session_affinity--storage--redis))
+
+<a id="nestedatt--model--config--balancer--least_connections--session_affinity--storage--local"></a>
+### Nested Schema for `model.config.balancer.least_connections.session_affinity.storage.local`
+
+
+<a id="nestedatt--model--config--balancer--least_connections--session_affinity--storage--redis"></a>
+### Nested Schema for `model.config.balancer.least_connections.session_affinity.storage.redis`
+
+Optional:
+
+- `cloud_authentication` (Attributes) Auth related config for connecting to a Cloud Provider's Redis instance. (see [below for nested schema](#nestedatt--model--config--balancer--least_connections--session_affinity--storage--redis--cloud_authentication))
+- `cluster` (Attributes) Cluster configuration for the Redis connection. (see [below for nested schema](#nestedatt--model--config--balancer--least_connections--session_affinity--storage--redis--cluster))
+- `connect_timeout` (Number) An integer representing a timeout in milliseconds. Must be between 0 and 2^31-2. Default: 2000
+- `connection_is_proxied` (Boolean) If the connection to Redis is proxied (e.g. Envoy), set it `true`. Set the `host` and `port` to point to the proxy address. Default: false
+- `database` (Number) Database to use for the Redis connection when using the `redis` strategy. Default: 0
 - `host` (String) A string representing a host name, such as example.com.
 This field is [referenceable](https://developer.konghq.com/gateway/entities/vault/#how-do-i-reference-secrets-stored-in-a-vault).
-- `keepalive` (Attributes) Keepalive configuration for the Redis connection. (see [below for nested schema](#nestedatt--model--config--balancer--least_connections--session_affinity--storage--keepalive))
+Default: "127.0.0.1"
+- `keepalive` (Attributes) Keepalive configuration for the Redis connection. (see [below for nested schema](#nestedatt--model--config--balancer--least_connections--session_affinity--storage--redis--keepalive))
 - `password` (String, Sensitive) Password to use for Redis connections. If undefined, no AUTH commands are sent to Redis.
 This field is [referenceable](https://developer.konghq.com/gateway/entities/vault/#how-do-i-reference-secrets-stored-in-a-vault).
 - `port` (String) An integer representing a port number between 0 and 65535, inclusive.
 This field is [referenceable](https://developer.konghq.com/gateway/entities/vault/#how-do-i-reference-secrets-stored-in-a-vault).
-- `read_timeout` (Number) An integer representing a timeout in milliseconds. Must be between 0 and 2^31-2.
-- `send_timeout` (Number) An integer representing a timeout in milliseconds. Must be between 0 and 2^31-2.
-- `sentinel` (Attributes) Configuration for Redis Sentinel. (see [below for nested schema](#nestedatt--model--config--balancer--least_connections--session_affinity--storage--sentinel))
+Default: "6379"
+- `read_timeout` (Number) An integer representing a timeout in milliseconds. Must be between 0 and 2^31-2. Default: 2000
+- `send_timeout` (Number) An integer representing a timeout in milliseconds. Must be between 0 and 2^31-2. Default: 2000
+- `sentinel` (Attributes) Configuration for Redis Sentinel. (see [below for nested schema](#nestedatt--model--config--balancer--least_connections--session_affinity--storage--redis--sentinel))
 - `server_name` (String) A string representing an SNI (server name indication) value for TLS.
 This field is [referenceable](https://developer.konghq.com/gateway/entities/vault/#how-do-i-reference-secrets-stored-in-a-vault).
-- `ssl` (Boolean) If set to true, uses SSL to connect to Redis.
-- `ssl_verify` (Boolean) If set to true, verifies the validity of the server SSL certificate. If setting this parameter, also configure `lua_ssl_trusted_certificate` in `kong.conf` to specify the CA (or server) certificate used by your Redis server. You may also need to configure `lua_ssl_verify_depth` accordingly.
-- `type` (String) possible known values include one of ["local", "redis"]; Not Null; Requires replacement if changed.
+- `ssl` (Boolean) If set to true, uses SSL to connect to Redis. Default: true
+- `ssl_verify` (Boolean) If set to true, verifies the validity of the server SSL certificate. If setting this parameter, also configure `lua_ssl_trusted_certificate` in `kong.conf` to specify the CA (or server) certificate used by your Redis server. You may also need to configure `lua_ssl_verify_depth` accordingly. Default: true
 - `username` (String) Username to use for Redis connections. If undefined, ACL authentication won't be performed. This requires Redis v6.0.0+. To be compatible with Redis v5.x.y, you can set it to `default`.
 This field is [referenceable](https://developer.konghq.com/gateway/entities/vault/#how-do-i-reference-secrets-stored-in-a-vault).
 
-<a id="nestedatt--model--config--balancer--least_connections--session_affinity--storage--cloud_authentication"></a>
-### Nested Schema for `model.config.balancer.least_connections.session_affinity.storage.cloud_authentication`
+<a id="nestedatt--model--config--balancer--least_connections--session_affinity--storage--redis--cloud_authentication"></a>
+### Nested Schema for `model.config.balancer.least_connections.session_affinity.storage.redis.cloud_authentication`
 
 Optional:
 
-- `aws` (Attributes) AWS specific configs for connecting to a Cloud Provider's redis instance. (see [below for nested schema](#nestedatt--model--config--balancer--least_connections--session_affinity--storage--cloud_authentication--aws))
-- `azure` (Attributes) Azure specific configs for connecting to a Cloud Provider's redis instance. (see [below for nested schema](#nestedatt--model--config--balancer--least_connections--session_affinity--storage--cloud_authentication--azure))
-- `gcp` (Attributes) GCP specific configs for connecting to a Cloud Provider's redis instance. (see [below for nested schema](#nestedatt--model--config--balancer--least_connections--session_affinity--storage--cloud_authentication--gcp))
+- `aws` (Attributes) AWS specific configs for connecting to a Cloud Provider's redis instance. (see [below for nested schema](#nestedatt--model--config--balancer--least_connections--session_affinity--storage--redis--cloud_authentication--aws))
+- `azure` (Attributes) Azure specific configs for connecting to a Cloud Provider's redis instance. (see [below for nested schema](#nestedatt--model--config--balancer--least_connections--session_affinity--storage--redis--cloud_authentication--azure))
+- `gcp` (Attributes) GCP specific configs for connecting to a Cloud Provider's redis instance. (see [below for nested schema](#nestedatt--model--config--balancer--least_connections--session_affinity--storage--redis--cloud_authentication--gcp))
 
-<a id="nestedatt--model--config--balancer--least_connections--session_affinity--storage--cloud_authentication--aws"></a>
-### Nested Schema for `model.config.balancer.least_connections.session_affinity.storage.cloud_authentication.aws`
+<a id="nestedatt--model--config--balancer--least_connections--session_affinity--storage--redis--cloud_authentication--aws"></a>
+### Nested Schema for `model.config.balancer.least_connections.session_affinity.storage.redis.cloud_authentication.aws`
 
 Optional:
 
@@ -4837,8 +4476,8 @@ This field is [referenceable](https://developer.konghq.com/gateway/entities/vaul
 This field is [referenceable](https://developer.konghq.com/gateway/entities/vault/#how-do-i-reference-secrets-stored-in-a-vault).
 
 
-<a id="nestedatt--model--config--balancer--least_connections--session_affinity--storage--cloud_authentication--azure"></a>
-### Nested Schema for `model.config.balancer.least_connections.session_affinity.storage.cloud_authentication.azure`
+<a id="nestedatt--model--config--balancer--least_connections--session_affinity--storage--redis--cloud_authentication--azure"></a>
+### Nested Schema for `model.config.balancer.least_connections.session_affinity.storage.redis.cloud_authentication.azure`
 
 Optional:
 
@@ -4850,8 +4489,8 @@ This field is [referenceable](https://developer.konghq.com/gateway/entities/vaul
 This field is [referenceable](https://developer.konghq.com/gateway/entities/vault/#how-do-i-reference-secrets-stored-in-a-vault).
 
 
-<a id="nestedatt--model--config--balancer--least_connections--session_affinity--storage--cloud_authentication--gcp"></a>
-### Nested Schema for `model.config.balancer.least_connections.session_affinity.storage.cloud_authentication.gcp`
+<a id="nestedatt--model--config--balancer--least_connections--session_affinity--storage--redis--cloud_authentication--gcp"></a>
+### Nested Schema for `model.config.balancer.least_connections.session_affinity.storage.redis.cloud_authentication.gcp`
 
 Optional:
 
@@ -4860,16 +4499,16 @@ This field is [referenceable](https://developer.konghq.com/gateway/entities/vaul
 
 
 
-<a id="nestedatt--model--config--balancer--least_connections--session_affinity--storage--cluster"></a>
-### Nested Schema for `model.config.balancer.least_connections.session_affinity.storage.cluster`
+<a id="nestedatt--model--config--balancer--least_connections--session_affinity--storage--redis--cluster"></a>
+### Nested Schema for `model.config.balancer.least_connections.session_affinity.storage.redis.cluster`
 
 Optional:
 
 - `max_redirections` (Number) Maximum retry attempts for redirection. Default: 5
-- `nodes` (Attributes List) Cluster addresses to use for Redis connections when the `redis` strategy is defined. Defining this field implies using a Redis Cluster. The minimum length of the array is 1 element. (see [below for nested schema](#nestedatt--model--config--balancer--least_connections--session_affinity--storage--cluster--nodes))
+- `nodes` (Attributes List) Cluster addresses to use for Redis connections when the `redis` strategy is defined. Defining this field implies using a Redis Cluster. The minimum length of the array is 1 element. (see [below for nested schema](#nestedatt--model--config--balancer--least_connections--session_affinity--storage--redis--cluster--nodes))
 
-<a id="nestedatt--model--config--balancer--least_connections--session_affinity--storage--cluster--nodes"></a>
-### Nested Schema for `model.config.balancer.least_connections.session_affinity.storage.cluster.nodes`
+<a id="nestedatt--model--config--balancer--least_connections--session_affinity--storage--redis--cluster--nodes"></a>
+### Nested Schema for `model.config.balancer.least_connections.session_affinity.storage.redis.cluster.nodes`
 
 Optional:
 
@@ -4878,8 +4517,8 @@ Optional:
 
 
 
-<a id="nestedatt--model--config--balancer--least_connections--session_affinity--storage--keepalive"></a>
-### Nested Schema for `model.config.balancer.least_connections.session_affinity.storage.keepalive`
+<a id="nestedatt--model--config--balancer--least_connections--session_affinity--storage--redis--keepalive"></a>
+### Nested Schema for `model.config.balancer.least_connections.session_affinity.storage.redis.keepalive`
 
 Optional:
 
@@ -4887,26 +4526,27 @@ Optional:
 - `pool_size` (Number) The size limit for every cosocket connection pool associated with every remote server, per worker process. If neither `pool_size` nor `backlog` is specified, no pool is created. If `pool_size` isn't specified but `backlog` is specified, then the pool uses the default value. Try to increase (e.g. 512) this value if latency is high or throughput is low. Default: 256
 
 
-<a id="nestedatt--model--config--balancer--least_connections--session_affinity--storage--sentinel"></a>
-### Nested Schema for `model.config.balancer.least_connections.session_affinity.storage.sentinel`
+<a id="nestedatt--model--config--balancer--least_connections--session_affinity--storage--redis--sentinel"></a>
+### Nested Schema for `model.config.balancer.least_connections.session_affinity.storage.redis.sentinel`
 
 Optional:
 
 - `master` (String) Sentinel master to use for Redis connections. Defining this value implies using Redis Sentinel.
-- `nodes` (Attributes List) Sentinel node addresses to use for Redis connections when the `redis` strategy is defined. Defining this field implies using a Redis Sentinel. The minimum length of the array is 1 element. (see [below for nested schema](#nestedatt--model--config--balancer--least_connections--session_affinity--storage--sentinel--nodes))
+- `nodes` (Attributes List) Sentinel node addresses to use for Redis connections when the `redis` strategy is defined. Defining this field implies using a Redis Sentinel. The minimum length of the array is 1 element. (see [below for nested schema](#nestedatt--model--config--balancer--least_connections--session_affinity--storage--redis--sentinel--nodes))
 - `password` (String, Sensitive) Sentinel password to authenticate with a Redis Sentinel instance. If undefined, no AUTH commands are sent to Redis Sentinels.
 This field is [referenceable](https://developer.konghq.com/gateway/entities/vault/#how-do-i-reference-secrets-stored-in-a-vault).
 - `role` (String) Sentinel role to use for Redis connections when the `redis` strategy is defined. Defining this value implies using Redis Sentinel. possible known values include one of ["any", "master", "slave"]
 - `username` (String) Sentinel username to authenticate with a Redis Sentinel instance. If undefined, ACL authentication won't be performed. This requires Redis v6.2.0+.
 This field is [referenceable](https://developer.konghq.com/gateway/entities/vault/#how-do-i-reference-secrets-stored-in-a-vault).
 
-<a id="nestedatt--model--config--balancer--least_connections--session_affinity--storage--sentinel--nodes"></a>
-### Nested Schema for `model.config.balancer.least_connections.session_affinity.storage.sentinel.nodes`
+<a id="nestedatt--model--config--balancer--least_connections--session_affinity--storage--redis--sentinel--nodes"></a>
+### Nested Schema for `model.config.balancer.least_connections.session_affinity.storage.redis.sentinel.nodes`
 
 Optional:
 
 - `host` (String) A string representing a host name, such as example.com. Default: "127.0.0.1"
 - `port` (Number) An integer representing a port number between 0 and 65535, inclusive. Default: 6379
+
 
 
 
@@ -4947,40 +4587,57 @@ Optional:
 
 Optional:
 
-- `cloud_authentication` (Attributes) Auth related config for connecting to a Cloud Provider's Redis instance. (see [below for nested schema](#nestedatt--model--config--balancer--lowest_latency--session_affinity--storage--cloud_authentication))
-- `cluster` (Attributes) Cluster configuration for the Redis connection. (see [below for nested schema](#nestedatt--model--config--balancer--lowest_latency--session_affinity--storage--cluster))
-- `connect_timeout` (Number) An integer representing a timeout in milliseconds. Must be between 0 and 2^31-2.
-- `connection_is_proxied` (Boolean) If the connection to Redis is proxied (e.g. Envoy), set it `true`. Set the `host` and `port` to point to the proxy address.
-- `database` (Number) Database to use for the Redis connection when using the `redis` strategy
+- `local` (Attributes) Stores session affinity state in the memory of each data plane node. A request that
+reaches a different node does not find the earlier target, so the balancer algorithm
+picks the target. (see [below for nested schema](#nestedatt--model--config--balancer--lowest_latency--session_affinity--storage--local))
+- `redis` (Attributes) Stores session affinity state in Redis, so that all data plane nodes share it.
+Set the inline connection details or reference a Datastore with purpose `session-affinity`.
+The Datastore overrides the inline details and must have type `redis-ee`. (see [below for nested schema](#nestedatt--model--config--balancer--lowest_latency--session_affinity--storage--redis))
+
+<a id="nestedatt--model--config--balancer--lowest_latency--session_affinity--storage--local"></a>
+### Nested Schema for `model.config.balancer.lowest_latency.session_affinity.storage.local`
+
+
+<a id="nestedatt--model--config--balancer--lowest_latency--session_affinity--storage--redis"></a>
+### Nested Schema for `model.config.balancer.lowest_latency.session_affinity.storage.redis`
+
+Optional:
+
+- `cloud_authentication` (Attributes) Auth related config for connecting to a Cloud Provider's Redis instance. (see [below for nested schema](#nestedatt--model--config--balancer--lowest_latency--session_affinity--storage--redis--cloud_authentication))
+- `cluster` (Attributes) Cluster configuration for the Redis connection. (see [below for nested schema](#nestedatt--model--config--balancer--lowest_latency--session_affinity--storage--redis--cluster))
+- `connect_timeout` (Number) An integer representing a timeout in milliseconds. Must be between 0 and 2^31-2. Default: 2000
+- `connection_is_proxied` (Boolean) If the connection to Redis is proxied (e.g. Envoy), set it `true`. Set the `host` and `port` to point to the proxy address. Default: false
+- `database` (Number) Database to use for the Redis connection when using the `redis` strategy. Default: 0
 - `host` (String) A string representing a host name, such as example.com.
 This field is [referenceable](https://developer.konghq.com/gateway/entities/vault/#how-do-i-reference-secrets-stored-in-a-vault).
-- `keepalive` (Attributes) Keepalive configuration for the Redis connection. (see [below for nested schema](#nestedatt--model--config--balancer--lowest_latency--session_affinity--storage--keepalive))
+Default: "127.0.0.1"
+- `keepalive` (Attributes) Keepalive configuration for the Redis connection. (see [below for nested schema](#nestedatt--model--config--balancer--lowest_latency--session_affinity--storage--redis--keepalive))
 - `password` (String, Sensitive) Password to use for Redis connections. If undefined, no AUTH commands are sent to Redis.
 This field is [referenceable](https://developer.konghq.com/gateway/entities/vault/#how-do-i-reference-secrets-stored-in-a-vault).
 - `port` (String) An integer representing a port number between 0 and 65535, inclusive.
 This field is [referenceable](https://developer.konghq.com/gateway/entities/vault/#how-do-i-reference-secrets-stored-in-a-vault).
-- `read_timeout` (Number) An integer representing a timeout in milliseconds. Must be between 0 and 2^31-2.
-- `send_timeout` (Number) An integer representing a timeout in milliseconds. Must be between 0 and 2^31-2.
-- `sentinel` (Attributes) Configuration for Redis Sentinel. (see [below for nested schema](#nestedatt--model--config--balancer--lowest_latency--session_affinity--storage--sentinel))
+Default: "6379"
+- `read_timeout` (Number) An integer representing a timeout in milliseconds. Must be between 0 and 2^31-2. Default: 2000
+- `send_timeout` (Number) An integer representing a timeout in milliseconds. Must be between 0 and 2^31-2. Default: 2000
+- `sentinel` (Attributes) Configuration for Redis Sentinel. (see [below for nested schema](#nestedatt--model--config--balancer--lowest_latency--session_affinity--storage--redis--sentinel))
 - `server_name` (String) A string representing an SNI (server name indication) value for TLS.
 This field is [referenceable](https://developer.konghq.com/gateway/entities/vault/#how-do-i-reference-secrets-stored-in-a-vault).
-- `ssl` (Boolean) If set to true, uses SSL to connect to Redis.
-- `ssl_verify` (Boolean) If set to true, verifies the validity of the server SSL certificate. If setting this parameter, also configure `lua_ssl_trusted_certificate` in `kong.conf` to specify the CA (or server) certificate used by your Redis server. You may also need to configure `lua_ssl_verify_depth` accordingly.
-- `type` (String) possible known values include one of ["local", "redis"]; Not Null; Requires replacement if changed.
+- `ssl` (Boolean) If set to true, uses SSL to connect to Redis. Default: true
+- `ssl_verify` (Boolean) If set to true, verifies the validity of the server SSL certificate. If setting this parameter, also configure `lua_ssl_trusted_certificate` in `kong.conf` to specify the CA (or server) certificate used by your Redis server. You may also need to configure `lua_ssl_verify_depth` accordingly. Default: true
 - `username` (String) Username to use for Redis connections. If undefined, ACL authentication won't be performed. This requires Redis v6.0.0+. To be compatible with Redis v5.x.y, you can set it to `default`.
 This field is [referenceable](https://developer.konghq.com/gateway/entities/vault/#how-do-i-reference-secrets-stored-in-a-vault).
 
-<a id="nestedatt--model--config--balancer--lowest_latency--session_affinity--storage--cloud_authentication"></a>
-### Nested Schema for `model.config.balancer.lowest_latency.session_affinity.storage.cloud_authentication`
+<a id="nestedatt--model--config--balancer--lowest_latency--session_affinity--storage--redis--cloud_authentication"></a>
+### Nested Schema for `model.config.balancer.lowest_latency.session_affinity.storage.redis.cloud_authentication`
 
 Optional:
 
-- `aws` (Attributes) AWS specific configs for connecting to a Cloud Provider's redis instance. (see [below for nested schema](#nestedatt--model--config--balancer--lowest_latency--session_affinity--storage--cloud_authentication--aws))
-- `azure` (Attributes) Azure specific configs for connecting to a Cloud Provider's redis instance. (see [below for nested schema](#nestedatt--model--config--balancer--lowest_latency--session_affinity--storage--cloud_authentication--azure))
-- `gcp` (Attributes) GCP specific configs for connecting to a Cloud Provider's redis instance. (see [below for nested schema](#nestedatt--model--config--balancer--lowest_latency--session_affinity--storage--cloud_authentication--gcp))
+- `aws` (Attributes) AWS specific configs for connecting to a Cloud Provider's redis instance. (see [below for nested schema](#nestedatt--model--config--balancer--lowest_latency--session_affinity--storage--redis--cloud_authentication--aws))
+- `azure` (Attributes) Azure specific configs for connecting to a Cloud Provider's redis instance. (see [below for nested schema](#nestedatt--model--config--balancer--lowest_latency--session_affinity--storage--redis--cloud_authentication--azure))
+- `gcp` (Attributes) GCP specific configs for connecting to a Cloud Provider's redis instance. (see [below for nested schema](#nestedatt--model--config--balancer--lowest_latency--session_affinity--storage--redis--cloud_authentication--gcp))
 
-<a id="nestedatt--model--config--balancer--lowest_latency--session_affinity--storage--cloud_authentication--aws"></a>
-### Nested Schema for `model.config.balancer.lowest_latency.session_affinity.storage.cloud_authentication.aws`
+<a id="nestedatt--model--config--balancer--lowest_latency--session_affinity--storage--redis--cloud_authentication--aws"></a>
+### Nested Schema for `model.config.balancer.lowest_latency.session_affinity.storage.redis.cloud_authentication.aws`
 
 Optional:
 
@@ -4999,8 +4656,8 @@ This field is [referenceable](https://developer.konghq.com/gateway/entities/vaul
 This field is [referenceable](https://developer.konghq.com/gateway/entities/vault/#how-do-i-reference-secrets-stored-in-a-vault).
 
 
-<a id="nestedatt--model--config--balancer--lowest_latency--session_affinity--storage--cloud_authentication--azure"></a>
-### Nested Schema for `model.config.balancer.lowest_latency.session_affinity.storage.cloud_authentication.azure`
+<a id="nestedatt--model--config--balancer--lowest_latency--session_affinity--storage--redis--cloud_authentication--azure"></a>
+### Nested Schema for `model.config.balancer.lowest_latency.session_affinity.storage.redis.cloud_authentication.azure`
 
 Optional:
 
@@ -5012,8 +4669,8 @@ This field is [referenceable](https://developer.konghq.com/gateway/entities/vaul
 This field is [referenceable](https://developer.konghq.com/gateway/entities/vault/#how-do-i-reference-secrets-stored-in-a-vault).
 
 
-<a id="nestedatt--model--config--balancer--lowest_latency--session_affinity--storage--cloud_authentication--gcp"></a>
-### Nested Schema for `model.config.balancer.lowest_latency.session_affinity.storage.cloud_authentication.gcp`
+<a id="nestedatt--model--config--balancer--lowest_latency--session_affinity--storage--redis--cloud_authentication--gcp"></a>
+### Nested Schema for `model.config.balancer.lowest_latency.session_affinity.storage.redis.cloud_authentication.gcp`
 
 Optional:
 
@@ -5022,16 +4679,16 @@ This field is [referenceable](https://developer.konghq.com/gateway/entities/vaul
 
 
 
-<a id="nestedatt--model--config--balancer--lowest_latency--session_affinity--storage--cluster"></a>
-### Nested Schema for `model.config.balancer.lowest_latency.session_affinity.storage.cluster`
+<a id="nestedatt--model--config--balancer--lowest_latency--session_affinity--storage--redis--cluster"></a>
+### Nested Schema for `model.config.balancer.lowest_latency.session_affinity.storage.redis.cluster`
 
 Optional:
 
 - `max_redirections` (Number) Maximum retry attempts for redirection. Default: 5
-- `nodes` (Attributes List) Cluster addresses to use for Redis connections when the `redis` strategy is defined. Defining this field implies using a Redis Cluster. The minimum length of the array is 1 element. (see [below for nested schema](#nestedatt--model--config--balancer--lowest_latency--session_affinity--storage--cluster--nodes))
+- `nodes` (Attributes List) Cluster addresses to use for Redis connections when the `redis` strategy is defined. Defining this field implies using a Redis Cluster. The minimum length of the array is 1 element. (see [below for nested schema](#nestedatt--model--config--balancer--lowest_latency--session_affinity--storage--redis--cluster--nodes))
 
-<a id="nestedatt--model--config--balancer--lowest_latency--session_affinity--storage--cluster--nodes"></a>
-### Nested Schema for `model.config.balancer.lowest_latency.session_affinity.storage.cluster.nodes`
+<a id="nestedatt--model--config--balancer--lowest_latency--session_affinity--storage--redis--cluster--nodes"></a>
+### Nested Schema for `model.config.balancer.lowest_latency.session_affinity.storage.redis.cluster.nodes`
 
 Optional:
 
@@ -5040,8 +4697,8 @@ Optional:
 
 
 
-<a id="nestedatt--model--config--balancer--lowest_latency--session_affinity--storage--keepalive"></a>
-### Nested Schema for `model.config.balancer.lowest_latency.session_affinity.storage.keepalive`
+<a id="nestedatt--model--config--balancer--lowest_latency--session_affinity--storage--redis--keepalive"></a>
+### Nested Schema for `model.config.balancer.lowest_latency.session_affinity.storage.redis.keepalive`
 
 Optional:
 
@@ -5049,26 +4706,27 @@ Optional:
 - `pool_size` (Number) The size limit for every cosocket connection pool associated with every remote server, per worker process. If neither `pool_size` nor `backlog` is specified, no pool is created. If `pool_size` isn't specified but `backlog` is specified, then the pool uses the default value. Try to increase (e.g. 512) this value if latency is high or throughput is low. Default: 256
 
 
-<a id="nestedatt--model--config--balancer--lowest_latency--session_affinity--storage--sentinel"></a>
-### Nested Schema for `model.config.balancer.lowest_latency.session_affinity.storage.sentinel`
+<a id="nestedatt--model--config--balancer--lowest_latency--session_affinity--storage--redis--sentinel"></a>
+### Nested Schema for `model.config.balancer.lowest_latency.session_affinity.storage.redis.sentinel`
 
 Optional:
 
 - `master` (String) Sentinel master to use for Redis connections. Defining this value implies using Redis Sentinel.
-- `nodes` (Attributes List) Sentinel node addresses to use for Redis connections when the `redis` strategy is defined. Defining this field implies using a Redis Sentinel. The minimum length of the array is 1 element. (see [below for nested schema](#nestedatt--model--config--balancer--lowest_latency--session_affinity--storage--sentinel--nodes))
+- `nodes` (Attributes List) Sentinel node addresses to use for Redis connections when the `redis` strategy is defined. Defining this field implies using a Redis Sentinel. The minimum length of the array is 1 element. (see [below for nested schema](#nestedatt--model--config--balancer--lowest_latency--session_affinity--storage--redis--sentinel--nodes))
 - `password` (String, Sensitive) Sentinel password to authenticate with a Redis Sentinel instance. If undefined, no AUTH commands are sent to Redis Sentinels.
 This field is [referenceable](https://developer.konghq.com/gateway/entities/vault/#how-do-i-reference-secrets-stored-in-a-vault).
 - `role` (String) Sentinel role to use for Redis connections when the `redis` strategy is defined. Defining this value implies using Redis Sentinel. possible known values include one of ["any", "master", "slave"]
 - `username` (String) Sentinel username to authenticate with a Redis Sentinel instance. If undefined, ACL authentication won't be performed. This requires Redis v6.2.0+.
 This field is [referenceable](https://developer.konghq.com/gateway/entities/vault/#how-do-i-reference-secrets-stored-in-a-vault).
 
-<a id="nestedatt--model--config--balancer--lowest_latency--session_affinity--storage--sentinel--nodes"></a>
-### Nested Schema for `model.config.balancer.lowest_latency.session_affinity.storage.sentinel.nodes`
+<a id="nestedatt--model--config--balancer--lowest_latency--session_affinity--storage--redis--sentinel--nodes"></a>
+### Nested Schema for `model.config.balancer.lowest_latency.session_affinity.storage.redis.sentinel.nodes`
 
 Optional:
 
 - `host` (String) A string representing a host name, such as example.com. Default: "127.0.0.1"
 - `port` (Number) An integer representing a port number between 0 and 65535, inclusive. Default: 6379
+
 
 
 
@@ -5109,40 +4767,57 @@ Optional:
 
 Optional:
 
-- `cloud_authentication` (Attributes) Auth related config for connecting to a Cloud Provider's Redis instance. (see [below for nested schema](#nestedatt--model--config--balancer--lowest_usage--session_affinity--storage--cloud_authentication))
-- `cluster` (Attributes) Cluster configuration for the Redis connection. (see [below for nested schema](#nestedatt--model--config--balancer--lowest_usage--session_affinity--storage--cluster))
-- `connect_timeout` (Number) An integer representing a timeout in milliseconds. Must be between 0 and 2^31-2.
-- `connection_is_proxied` (Boolean) If the connection to Redis is proxied (e.g. Envoy), set it `true`. Set the `host` and `port` to point to the proxy address.
-- `database` (Number) Database to use for the Redis connection when using the `redis` strategy
+- `local` (Attributes) Stores session affinity state in the memory of each data plane node. A request that
+reaches a different node does not find the earlier target, so the balancer algorithm
+picks the target. (see [below for nested schema](#nestedatt--model--config--balancer--lowest_usage--session_affinity--storage--local))
+- `redis` (Attributes) Stores session affinity state in Redis, so that all data plane nodes share it.
+Set the inline connection details or reference a Datastore with purpose `session-affinity`.
+The Datastore overrides the inline details and must have type `redis-ee`. (see [below for nested schema](#nestedatt--model--config--balancer--lowest_usage--session_affinity--storage--redis))
+
+<a id="nestedatt--model--config--balancer--lowest_usage--session_affinity--storage--local"></a>
+### Nested Schema for `model.config.balancer.lowest_usage.session_affinity.storage.local`
+
+
+<a id="nestedatt--model--config--balancer--lowest_usage--session_affinity--storage--redis"></a>
+### Nested Schema for `model.config.balancer.lowest_usage.session_affinity.storage.redis`
+
+Optional:
+
+- `cloud_authentication` (Attributes) Auth related config for connecting to a Cloud Provider's Redis instance. (see [below for nested schema](#nestedatt--model--config--balancer--lowest_usage--session_affinity--storage--redis--cloud_authentication))
+- `cluster` (Attributes) Cluster configuration for the Redis connection. (see [below for nested schema](#nestedatt--model--config--balancer--lowest_usage--session_affinity--storage--redis--cluster))
+- `connect_timeout` (Number) An integer representing a timeout in milliseconds. Must be between 0 and 2^31-2. Default: 2000
+- `connection_is_proxied` (Boolean) If the connection to Redis is proxied (e.g. Envoy), set it `true`. Set the `host` and `port` to point to the proxy address. Default: false
+- `database` (Number) Database to use for the Redis connection when using the `redis` strategy. Default: 0
 - `host` (String) A string representing a host name, such as example.com.
 This field is [referenceable](https://developer.konghq.com/gateway/entities/vault/#how-do-i-reference-secrets-stored-in-a-vault).
-- `keepalive` (Attributes) Keepalive configuration for the Redis connection. (see [below for nested schema](#nestedatt--model--config--balancer--lowest_usage--session_affinity--storage--keepalive))
+Default: "127.0.0.1"
+- `keepalive` (Attributes) Keepalive configuration for the Redis connection. (see [below for nested schema](#nestedatt--model--config--balancer--lowest_usage--session_affinity--storage--redis--keepalive))
 - `password` (String, Sensitive) Password to use for Redis connections. If undefined, no AUTH commands are sent to Redis.
 This field is [referenceable](https://developer.konghq.com/gateway/entities/vault/#how-do-i-reference-secrets-stored-in-a-vault).
 - `port` (String) An integer representing a port number between 0 and 65535, inclusive.
 This field is [referenceable](https://developer.konghq.com/gateway/entities/vault/#how-do-i-reference-secrets-stored-in-a-vault).
-- `read_timeout` (Number) An integer representing a timeout in milliseconds. Must be between 0 and 2^31-2.
-- `send_timeout` (Number) An integer representing a timeout in milliseconds. Must be between 0 and 2^31-2.
-- `sentinel` (Attributes) Configuration for Redis Sentinel. (see [below for nested schema](#nestedatt--model--config--balancer--lowest_usage--session_affinity--storage--sentinel))
+Default: "6379"
+- `read_timeout` (Number) An integer representing a timeout in milliseconds. Must be between 0 and 2^31-2. Default: 2000
+- `send_timeout` (Number) An integer representing a timeout in milliseconds. Must be between 0 and 2^31-2. Default: 2000
+- `sentinel` (Attributes) Configuration for Redis Sentinel. (see [below for nested schema](#nestedatt--model--config--balancer--lowest_usage--session_affinity--storage--redis--sentinel))
 - `server_name` (String) A string representing an SNI (server name indication) value for TLS.
 This field is [referenceable](https://developer.konghq.com/gateway/entities/vault/#how-do-i-reference-secrets-stored-in-a-vault).
-- `ssl` (Boolean) If set to true, uses SSL to connect to Redis.
-- `ssl_verify` (Boolean) If set to true, verifies the validity of the server SSL certificate. If setting this parameter, also configure `lua_ssl_trusted_certificate` in `kong.conf` to specify the CA (or server) certificate used by your Redis server. You may also need to configure `lua_ssl_verify_depth` accordingly.
-- `type` (String) possible known values include one of ["local", "redis"]; Not Null; Requires replacement if changed.
+- `ssl` (Boolean) If set to true, uses SSL to connect to Redis. Default: true
+- `ssl_verify` (Boolean) If set to true, verifies the validity of the server SSL certificate. If setting this parameter, also configure `lua_ssl_trusted_certificate` in `kong.conf` to specify the CA (or server) certificate used by your Redis server. You may also need to configure `lua_ssl_verify_depth` accordingly. Default: true
 - `username` (String) Username to use for Redis connections. If undefined, ACL authentication won't be performed. This requires Redis v6.0.0+. To be compatible with Redis v5.x.y, you can set it to `default`.
 This field is [referenceable](https://developer.konghq.com/gateway/entities/vault/#how-do-i-reference-secrets-stored-in-a-vault).
 
-<a id="nestedatt--model--config--balancer--lowest_usage--session_affinity--storage--cloud_authentication"></a>
-### Nested Schema for `model.config.balancer.lowest_usage.session_affinity.storage.cloud_authentication`
+<a id="nestedatt--model--config--balancer--lowest_usage--session_affinity--storage--redis--cloud_authentication"></a>
+### Nested Schema for `model.config.balancer.lowest_usage.session_affinity.storage.redis.cloud_authentication`
 
 Optional:
 
-- `aws` (Attributes) AWS specific configs for connecting to a Cloud Provider's redis instance. (see [below for nested schema](#nestedatt--model--config--balancer--lowest_usage--session_affinity--storage--cloud_authentication--aws))
-- `azure` (Attributes) Azure specific configs for connecting to a Cloud Provider's redis instance. (see [below for nested schema](#nestedatt--model--config--balancer--lowest_usage--session_affinity--storage--cloud_authentication--azure))
-- `gcp` (Attributes) GCP specific configs for connecting to a Cloud Provider's redis instance. (see [below for nested schema](#nestedatt--model--config--balancer--lowest_usage--session_affinity--storage--cloud_authentication--gcp))
+- `aws` (Attributes) AWS specific configs for connecting to a Cloud Provider's redis instance. (see [below for nested schema](#nestedatt--model--config--balancer--lowest_usage--session_affinity--storage--redis--cloud_authentication--aws))
+- `azure` (Attributes) Azure specific configs for connecting to a Cloud Provider's redis instance. (see [below for nested schema](#nestedatt--model--config--balancer--lowest_usage--session_affinity--storage--redis--cloud_authentication--azure))
+- `gcp` (Attributes) GCP specific configs for connecting to a Cloud Provider's redis instance. (see [below for nested schema](#nestedatt--model--config--balancer--lowest_usage--session_affinity--storage--redis--cloud_authentication--gcp))
 
-<a id="nestedatt--model--config--balancer--lowest_usage--session_affinity--storage--cloud_authentication--aws"></a>
-### Nested Schema for `model.config.balancer.lowest_usage.session_affinity.storage.cloud_authentication.aws`
+<a id="nestedatt--model--config--balancer--lowest_usage--session_affinity--storage--redis--cloud_authentication--aws"></a>
+### Nested Schema for `model.config.balancer.lowest_usage.session_affinity.storage.redis.cloud_authentication.aws`
 
 Optional:
 
@@ -5161,8 +4836,8 @@ This field is [referenceable](https://developer.konghq.com/gateway/entities/vaul
 This field is [referenceable](https://developer.konghq.com/gateway/entities/vault/#how-do-i-reference-secrets-stored-in-a-vault).
 
 
-<a id="nestedatt--model--config--balancer--lowest_usage--session_affinity--storage--cloud_authentication--azure"></a>
-### Nested Schema for `model.config.balancer.lowest_usage.session_affinity.storage.cloud_authentication.azure`
+<a id="nestedatt--model--config--balancer--lowest_usage--session_affinity--storage--redis--cloud_authentication--azure"></a>
+### Nested Schema for `model.config.balancer.lowest_usage.session_affinity.storage.redis.cloud_authentication.azure`
 
 Optional:
 
@@ -5174,8 +4849,8 @@ This field is [referenceable](https://developer.konghq.com/gateway/entities/vaul
 This field is [referenceable](https://developer.konghq.com/gateway/entities/vault/#how-do-i-reference-secrets-stored-in-a-vault).
 
 
-<a id="nestedatt--model--config--balancer--lowest_usage--session_affinity--storage--cloud_authentication--gcp"></a>
-### Nested Schema for `model.config.balancer.lowest_usage.session_affinity.storage.cloud_authentication.gcp`
+<a id="nestedatt--model--config--balancer--lowest_usage--session_affinity--storage--redis--cloud_authentication--gcp"></a>
+### Nested Schema for `model.config.balancer.lowest_usage.session_affinity.storage.redis.cloud_authentication.gcp`
 
 Optional:
 
@@ -5184,16 +4859,16 @@ This field is [referenceable](https://developer.konghq.com/gateway/entities/vaul
 
 
 
-<a id="nestedatt--model--config--balancer--lowest_usage--session_affinity--storage--cluster"></a>
-### Nested Schema for `model.config.balancer.lowest_usage.session_affinity.storage.cluster`
+<a id="nestedatt--model--config--balancer--lowest_usage--session_affinity--storage--redis--cluster"></a>
+### Nested Schema for `model.config.balancer.lowest_usage.session_affinity.storage.redis.cluster`
 
 Optional:
 
 - `max_redirections` (Number) Maximum retry attempts for redirection. Default: 5
-- `nodes` (Attributes List) Cluster addresses to use for Redis connections when the `redis` strategy is defined. Defining this field implies using a Redis Cluster. The minimum length of the array is 1 element. (see [below for nested schema](#nestedatt--model--config--balancer--lowest_usage--session_affinity--storage--cluster--nodes))
+- `nodes` (Attributes List) Cluster addresses to use for Redis connections when the `redis` strategy is defined. Defining this field implies using a Redis Cluster. The minimum length of the array is 1 element. (see [below for nested schema](#nestedatt--model--config--balancer--lowest_usage--session_affinity--storage--redis--cluster--nodes))
 
-<a id="nestedatt--model--config--balancer--lowest_usage--session_affinity--storage--cluster--nodes"></a>
-### Nested Schema for `model.config.balancer.lowest_usage.session_affinity.storage.cluster.nodes`
+<a id="nestedatt--model--config--balancer--lowest_usage--session_affinity--storage--redis--cluster--nodes"></a>
+### Nested Schema for `model.config.balancer.lowest_usage.session_affinity.storage.redis.cluster.nodes`
 
 Optional:
 
@@ -5202,8 +4877,8 @@ Optional:
 
 
 
-<a id="nestedatt--model--config--balancer--lowest_usage--session_affinity--storage--keepalive"></a>
-### Nested Schema for `model.config.balancer.lowest_usage.session_affinity.storage.keepalive`
+<a id="nestedatt--model--config--balancer--lowest_usage--session_affinity--storage--redis--keepalive"></a>
+### Nested Schema for `model.config.balancer.lowest_usage.session_affinity.storage.redis.keepalive`
 
 Optional:
 
@@ -5211,26 +4886,27 @@ Optional:
 - `pool_size` (Number) The size limit for every cosocket connection pool associated with every remote server, per worker process. If neither `pool_size` nor `backlog` is specified, no pool is created. If `pool_size` isn't specified but `backlog` is specified, then the pool uses the default value. Try to increase (e.g. 512) this value if latency is high or throughput is low. Default: 256
 
 
-<a id="nestedatt--model--config--balancer--lowest_usage--session_affinity--storage--sentinel"></a>
-### Nested Schema for `model.config.balancer.lowest_usage.session_affinity.storage.sentinel`
+<a id="nestedatt--model--config--balancer--lowest_usage--session_affinity--storage--redis--sentinel"></a>
+### Nested Schema for `model.config.balancer.lowest_usage.session_affinity.storage.redis.sentinel`
 
 Optional:
 
 - `master` (String) Sentinel master to use for Redis connections. Defining this value implies using Redis Sentinel.
-- `nodes` (Attributes List) Sentinel node addresses to use for Redis connections when the `redis` strategy is defined. Defining this field implies using a Redis Sentinel. The minimum length of the array is 1 element. (see [below for nested schema](#nestedatt--model--config--balancer--lowest_usage--session_affinity--storage--sentinel--nodes))
+- `nodes` (Attributes List) Sentinel node addresses to use for Redis connections when the `redis` strategy is defined. Defining this field implies using a Redis Sentinel. The minimum length of the array is 1 element. (see [below for nested schema](#nestedatt--model--config--balancer--lowest_usage--session_affinity--storage--redis--sentinel--nodes))
 - `password` (String, Sensitive) Sentinel password to authenticate with a Redis Sentinel instance. If undefined, no AUTH commands are sent to Redis Sentinels.
 This field is [referenceable](https://developer.konghq.com/gateway/entities/vault/#how-do-i-reference-secrets-stored-in-a-vault).
 - `role` (String) Sentinel role to use for Redis connections when the `redis` strategy is defined. Defining this value implies using Redis Sentinel. possible known values include one of ["any", "master", "slave"]
 - `username` (String) Sentinel username to authenticate with a Redis Sentinel instance. If undefined, ACL authentication won't be performed. This requires Redis v6.2.0+.
 This field is [referenceable](https://developer.konghq.com/gateway/entities/vault/#how-do-i-reference-secrets-stored-in-a-vault).
 
-<a id="nestedatt--model--config--balancer--lowest_usage--session_affinity--storage--sentinel--nodes"></a>
-### Nested Schema for `model.config.balancer.lowest_usage.session_affinity.storage.sentinel.nodes`
+<a id="nestedatt--model--config--balancer--lowest_usage--session_affinity--storage--redis--sentinel--nodes"></a>
+### Nested Schema for `model.config.balancer.lowest_usage.session_affinity.storage.redis.sentinel.nodes`
 
 Optional:
 
 - `host` (String) A string representing a host name, such as example.com. Default: "127.0.0.1"
 - `port` (Number) An integer representing a port number between 0 and 65535, inclusive. Default: 6379
+
 
 
 
@@ -5270,40 +4946,57 @@ Optional:
 
 Optional:
 
-- `cloud_authentication` (Attributes) Auth related config for connecting to a Cloud Provider's Redis instance. (see [below for nested schema](#nestedatt--model--config--balancer--priority--session_affinity--storage--cloud_authentication))
-- `cluster` (Attributes) Cluster configuration for the Redis connection. (see [below for nested schema](#nestedatt--model--config--balancer--priority--session_affinity--storage--cluster))
-- `connect_timeout` (Number) An integer representing a timeout in milliseconds. Must be between 0 and 2^31-2.
-- `connection_is_proxied` (Boolean) If the connection to Redis is proxied (e.g. Envoy), set it `true`. Set the `host` and `port` to point to the proxy address.
-- `database` (Number) Database to use for the Redis connection when using the `redis` strategy
+- `local` (Attributes) Stores session affinity state in the memory of each data plane node. A request that
+reaches a different node does not find the earlier target, so the balancer algorithm
+picks the target. (see [below for nested schema](#nestedatt--model--config--balancer--priority--session_affinity--storage--local))
+- `redis` (Attributes) Stores session affinity state in Redis, so that all data plane nodes share it.
+Set the inline connection details or reference a Datastore with purpose `session-affinity`.
+The Datastore overrides the inline details and must have type `redis-ee`. (see [below for nested schema](#nestedatt--model--config--balancer--priority--session_affinity--storage--redis))
+
+<a id="nestedatt--model--config--balancer--priority--session_affinity--storage--local"></a>
+### Nested Schema for `model.config.balancer.priority.session_affinity.storage.local`
+
+
+<a id="nestedatt--model--config--balancer--priority--session_affinity--storage--redis"></a>
+### Nested Schema for `model.config.balancer.priority.session_affinity.storage.redis`
+
+Optional:
+
+- `cloud_authentication` (Attributes) Auth related config for connecting to a Cloud Provider's Redis instance. (see [below for nested schema](#nestedatt--model--config--balancer--priority--session_affinity--storage--redis--cloud_authentication))
+- `cluster` (Attributes) Cluster configuration for the Redis connection. (see [below for nested schema](#nestedatt--model--config--balancer--priority--session_affinity--storage--redis--cluster))
+- `connect_timeout` (Number) An integer representing a timeout in milliseconds. Must be between 0 and 2^31-2. Default: 2000
+- `connection_is_proxied` (Boolean) If the connection to Redis is proxied (e.g. Envoy), set it `true`. Set the `host` and `port` to point to the proxy address. Default: false
+- `database` (Number) Database to use for the Redis connection when using the `redis` strategy. Default: 0
 - `host` (String) A string representing a host name, such as example.com.
 This field is [referenceable](https://developer.konghq.com/gateway/entities/vault/#how-do-i-reference-secrets-stored-in-a-vault).
-- `keepalive` (Attributes) Keepalive configuration for the Redis connection. (see [below for nested schema](#nestedatt--model--config--balancer--priority--session_affinity--storage--keepalive))
+Default: "127.0.0.1"
+- `keepalive` (Attributes) Keepalive configuration for the Redis connection. (see [below for nested schema](#nestedatt--model--config--balancer--priority--session_affinity--storage--redis--keepalive))
 - `password` (String, Sensitive) Password to use for Redis connections. If undefined, no AUTH commands are sent to Redis.
 This field is [referenceable](https://developer.konghq.com/gateway/entities/vault/#how-do-i-reference-secrets-stored-in-a-vault).
 - `port` (String) An integer representing a port number between 0 and 65535, inclusive.
 This field is [referenceable](https://developer.konghq.com/gateway/entities/vault/#how-do-i-reference-secrets-stored-in-a-vault).
-- `read_timeout` (Number) An integer representing a timeout in milliseconds. Must be between 0 and 2^31-2.
-- `send_timeout` (Number) An integer representing a timeout in milliseconds. Must be between 0 and 2^31-2.
-- `sentinel` (Attributes) Configuration for Redis Sentinel. (see [below for nested schema](#nestedatt--model--config--balancer--priority--session_affinity--storage--sentinel))
+Default: "6379"
+- `read_timeout` (Number) An integer representing a timeout in milliseconds. Must be between 0 and 2^31-2. Default: 2000
+- `send_timeout` (Number) An integer representing a timeout in milliseconds. Must be between 0 and 2^31-2. Default: 2000
+- `sentinel` (Attributes) Configuration for Redis Sentinel. (see [below for nested schema](#nestedatt--model--config--balancer--priority--session_affinity--storage--redis--sentinel))
 - `server_name` (String) A string representing an SNI (server name indication) value for TLS.
 This field is [referenceable](https://developer.konghq.com/gateway/entities/vault/#how-do-i-reference-secrets-stored-in-a-vault).
-- `ssl` (Boolean) If set to true, uses SSL to connect to Redis.
-- `ssl_verify` (Boolean) If set to true, verifies the validity of the server SSL certificate. If setting this parameter, also configure `lua_ssl_trusted_certificate` in `kong.conf` to specify the CA (or server) certificate used by your Redis server. You may also need to configure `lua_ssl_verify_depth` accordingly.
-- `type` (String) possible known values include one of ["local", "redis"]; Not Null; Requires replacement if changed.
+- `ssl` (Boolean) If set to true, uses SSL to connect to Redis. Default: true
+- `ssl_verify` (Boolean) If set to true, verifies the validity of the server SSL certificate. If setting this parameter, also configure `lua_ssl_trusted_certificate` in `kong.conf` to specify the CA (or server) certificate used by your Redis server. You may also need to configure `lua_ssl_verify_depth` accordingly. Default: true
 - `username` (String) Username to use for Redis connections. If undefined, ACL authentication won't be performed. This requires Redis v6.0.0+. To be compatible with Redis v5.x.y, you can set it to `default`.
 This field is [referenceable](https://developer.konghq.com/gateway/entities/vault/#how-do-i-reference-secrets-stored-in-a-vault).
 
-<a id="nestedatt--model--config--balancer--priority--session_affinity--storage--cloud_authentication"></a>
-### Nested Schema for `model.config.balancer.priority.session_affinity.storage.cloud_authentication`
+<a id="nestedatt--model--config--balancer--priority--session_affinity--storage--redis--cloud_authentication"></a>
+### Nested Schema for `model.config.balancer.priority.session_affinity.storage.redis.cloud_authentication`
 
 Optional:
 
-- `aws` (Attributes) AWS specific configs for connecting to a Cloud Provider's redis instance. (see [below for nested schema](#nestedatt--model--config--balancer--priority--session_affinity--storage--cloud_authentication--aws))
-- `azure` (Attributes) Azure specific configs for connecting to a Cloud Provider's redis instance. (see [below for nested schema](#nestedatt--model--config--balancer--priority--session_affinity--storage--cloud_authentication--azure))
-- `gcp` (Attributes) GCP specific configs for connecting to a Cloud Provider's redis instance. (see [below for nested schema](#nestedatt--model--config--balancer--priority--session_affinity--storage--cloud_authentication--gcp))
+- `aws` (Attributes) AWS specific configs for connecting to a Cloud Provider's redis instance. (see [below for nested schema](#nestedatt--model--config--balancer--priority--session_affinity--storage--redis--cloud_authentication--aws))
+- `azure` (Attributes) Azure specific configs for connecting to a Cloud Provider's redis instance. (see [below for nested schema](#nestedatt--model--config--balancer--priority--session_affinity--storage--redis--cloud_authentication--azure))
+- `gcp` (Attributes) GCP specific configs for connecting to a Cloud Provider's redis instance. (see [below for nested schema](#nestedatt--model--config--balancer--priority--session_affinity--storage--redis--cloud_authentication--gcp))
 
-<a id="nestedatt--model--config--balancer--priority--session_affinity--storage--cloud_authentication--aws"></a>
-### Nested Schema for `model.config.balancer.priority.session_affinity.storage.cloud_authentication.aws`
+<a id="nestedatt--model--config--balancer--priority--session_affinity--storage--redis--cloud_authentication--aws"></a>
+### Nested Schema for `model.config.balancer.priority.session_affinity.storage.redis.cloud_authentication.aws`
 
 Optional:
 
@@ -5322,8 +5015,8 @@ This field is [referenceable](https://developer.konghq.com/gateway/entities/vaul
 This field is [referenceable](https://developer.konghq.com/gateway/entities/vault/#how-do-i-reference-secrets-stored-in-a-vault).
 
 
-<a id="nestedatt--model--config--balancer--priority--session_affinity--storage--cloud_authentication--azure"></a>
-### Nested Schema for `model.config.balancer.priority.session_affinity.storage.cloud_authentication.azure`
+<a id="nestedatt--model--config--balancer--priority--session_affinity--storage--redis--cloud_authentication--azure"></a>
+### Nested Schema for `model.config.balancer.priority.session_affinity.storage.redis.cloud_authentication.azure`
 
 Optional:
 
@@ -5335,8 +5028,8 @@ This field is [referenceable](https://developer.konghq.com/gateway/entities/vaul
 This field is [referenceable](https://developer.konghq.com/gateway/entities/vault/#how-do-i-reference-secrets-stored-in-a-vault).
 
 
-<a id="nestedatt--model--config--balancer--priority--session_affinity--storage--cloud_authentication--gcp"></a>
-### Nested Schema for `model.config.balancer.priority.session_affinity.storage.cloud_authentication.gcp`
+<a id="nestedatt--model--config--balancer--priority--session_affinity--storage--redis--cloud_authentication--gcp"></a>
+### Nested Schema for `model.config.balancer.priority.session_affinity.storage.redis.cloud_authentication.gcp`
 
 Optional:
 
@@ -5345,16 +5038,16 @@ This field is [referenceable](https://developer.konghq.com/gateway/entities/vaul
 
 
 
-<a id="nestedatt--model--config--balancer--priority--session_affinity--storage--cluster"></a>
-### Nested Schema for `model.config.balancer.priority.session_affinity.storage.cluster`
+<a id="nestedatt--model--config--balancer--priority--session_affinity--storage--redis--cluster"></a>
+### Nested Schema for `model.config.balancer.priority.session_affinity.storage.redis.cluster`
 
 Optional:
 
 - `max_redirections` (Number) Maximum retry attempts for redirection. Default: 5
-- `nodes` (Attributes List) Cluster addresses to use for Redis connections when the `redis` strategy is defined. Defining this field implies using a Redis Cluster. The minimum length of the array is 1 element. (see [below for nested schema](#nestedatt--model--config--balancer--priority--session_affinity--storage--cluster--nodes))
+- `nodes` (Attributes List) Cluster addresses to use for Redis connections when the `redis` strategy is defined. Defining this field implies using a Redis Cluster. The minimum length of the array is 1 element. (see [below for nested schema](#nestedatt--model--config--balancer--priority--session_affinity--storage--redis--cluster--nodes))
 
-<a id="nestedatt--model--config--balancer--priority--session_affinity--storage--cluster--nodes"></a>
-### Nested Schema for `model.config.balancer.priority.session_affinity.storage.cluster.nodes`
+<a id="nestedatt--model--config--balancer--priority--session_affinity--storage--redis--cluster--nodes"></a>
+### Nested Schema for `model.config.balancer.priority.session_affinity.storage.redis.cluster.nodes`
 
 Optional:
 
@@ -5363,8 +5056,8 @@ Optional:
 
 
 
-<a id="nestedatt--model--config--balancer--priority--session_affinity--storage--keepalive"></a>
-### Nested Schema for `model.config.balancer.priority.session_affinity.storage.keepalive`
+<a id="nestedatt--model--config--balancer--priority--session_affinity--storage--redis--keepalive"></a>
+### Nested Schema for `model.config.balancer.priority.session_affinity.storage.redis.keepalive`
 
 Optional:
 
@@ -5372,26 +5065,27 @@ Optional:
 - `pool_size` (Number) The size limit for every cosocket connection pool associated with every remote server, per worker process. If neither `pool_size` nor `backlog` is specified, no pool is created. If `pool_size` isn't specified but `backlog` is specified, then the pool uses the default value. Try to increase (e.g. 512) this value if latency is high or throughput is low. Default: 256
 
 
-<a id="nestedatt--model--config--balancer--priority--session_affinity--storage--sentinel"></a>
-### Nested Schema for `model.config.balancer.priority.session_affinity.storage.sentinel`
+<a id="nestedatt--model--config--balancer--priority--session_affinity--storage--redis--sentinel"></a>
+### Nested Schema for `model.config.balancer.priority.session_affinity.storage.redis.sentinel`
 
 Optional:
 
 - `master` (String) Sentinel master to use for Redis connections. Defining this value implies using Redis Sentinel.
-- `nodes` (Attributes List) Sentinel node addresses to use for Redis connections when the `redis` strategy is defined. Defining this field implies using a Redis Sentinel. The minimum length of the array is 1 element. (see [below for nested schema](#nestedatt--model--config--balancer--priority--session_affinity--storage--sentinel--nodes))
+- `nodes` (Attributes List) Sentinel node addresses to use for Redis connections when the `redis` strategy is defined. Defining this field implies using a Redis Sentinel. The minimum length of the array is 1 element. (see [below for nested schema](#nestedatt--model--config--balancer--priority--session_affinity--storage--redis--sentinel--nodes))
 - `password` (String, Sensitive) Sentinel password to authenticate with a Redis Sentinel instance. If undefined, no AUTH commands are sent to Redis Sentinels.
 This field is [referenceable](https://developer.konghq.com/gateway/entities/vault/#how-do-i-reference-secrets-stored-in-a-vault).
 - `role` (String) Sentinel role to use for Redis connections when the `redis` strategy is defined. Defining this value implies using Redis Sentinel. possible known values include one of ["any", "master", "slave"]
 - `username` (String) Sentinel username to authenticate with a Redis Sentinel instance. If undefined, ACL authentication won't be performed. This requires Redis v6.2.0+.
 This field is [referenceable](https://developer.konghq.com/gateway/entities/vault/#how-do-i-reference-secrets-stored-in-a-vault).
 
-<a id="nestedatt--model--config--balancer--priority--session_affinity--storage--sentinel--nodes"></a>
-### Nested Schema for `model.config.balancer.priority.session_affinity.storage.sentinel.nodes`
+<a id="nestedatt--model--config--balancer--priority--session_affinity--storage--redis--sentinel--nodes"></a>
+### Nested Schema for `model.config.balancer.priority.session_affinity.storage.redis.sentinel.nodes`
 
 Optional:
 
 - `host` (String) A string representing a host name, such as example.com. Default: "127.0.0.1"
 - `port` (Number) An integer representing a port number between 0 and 65535, inclusive. Default: 6379
+
 
 
 
@@ -5431,40 +5125,57 @@ Optional:
 
 Optional:
 
-- `cloud_authentication` (Attributes) Auth related config for connecting to a Cloud Provider's Redis instance. (see [below for nested schema](#nestedatt--model--config--balancer--round_robin--session_affinity--storage--cloud_authentication))
-- `cluster` (Attributes) Cluster configuration for the Redis connection. (see [below for nested schema](#nestedatt--model--config--balancer--round_robin--session_affinity--storage--cluster))
-- `connect_timeout` (Number) An integer representing a timeout in milliseconds. Must be between 0 and 2^31-2.
-- `connection_is_proxied` (Boolean) If the connection to Redis is proxied (e.g. Envoy), set it `true`. Set the `host` and `port` to point to the proxy address.
-- `database` (Number) Database to use for the Redis connection when using the `redis` strategy
+- `local` (Attributes) Stores session affinity state in the memory of each data plane node. A request that
+reaches a different node does not find the earlier target, so the balancer algorithm
+picks the target. (see [below for nested schema](#nestedatt--model--config--balancer--round_robin--session_affinity--storage--local))
+- `redis` (Attributes) Stores session affinity state in Redis, so that all data plane nodes share it.
+Set the inline connection details or reference a Datastore with purpose `session-affinity`.
+The Datastore overrides the inline details and must have type `redis-ee`. (see [below for nested schema](#nestedatt--model--config--balancer--round_robin--session_affinity--storage--redis))
+
+<a id="nestedatt--model--config--balancer--round_robin--session_affinity--storage--local"></a>
+### Nested Schema for `model.config.balancer.round_robin.session_affinity.storage.local`
+
+
+<a id="nestedatt--model--config--balancer--round_robin--session_affinity--storage--redis"></a>
+### Nested Schema for `model.config.balancer.round_robin.session_affinity.storage.redis`
+
+Optional:
+
+- `cloud_authentication` (Attributes) Auth related config for connecting to a Cloud Provider's Redis instance. (see [below for nested schema](#nestedatt--model--config--balancer--round_robin--session_affinity--storage--redis--cloud_authentication))
+- `cluster` (Attributes) Cluster configuration for the Redis connection. (see [below for nested schema](#nestedatt--model--config--balancer--round_robin--session_affinity--storage--redis--cluster))
+- `connect_timeout` (Number) An integer representing a timeout in milliseconds. Must be between 0 and 2^31-2. Default: 2000
+- `connection_is_proxied` (Boolean) If the connection to Redis is proxied (e.g. Envoy), set it `true`. Set the `host` and `port` to point to the proxy address. Default: false
+- `database` (Number) Database to use for the Redis connection when using the `redis` strategy. Default: 0
 - `host` (String) A string representing a host name, such as example.com.
 This field is [referenceable](https://developer.konghq.com/gateway/entities/vault/#how-do-i-reference-secrets-stored-in-a-vault).
-- `keepalive` (Attributes) Keepalive configuration for the Redis connection. (see [below for nested schema](#nestedatt--model--config--balancer--round_robin--session_affinity--storage--keepalive))
+Default: "127.0.0.1"
+- `keepalive` (Attributes) Keepalive configuration for the Redis connection. (see [below for nested schema](#nestedatt--model--config--balancer--round_robin--session_affinity--storage--redis--keepalive))
 - `password` (String, Sensitive) Password to use for Redis connections. If undefined, no AUTH commands are sent to Redis.
 This field is [referenceable](https://developer.konghq.com/gateway/entities/vault/#how-do-i-reference-secrets-stored-in-a-vault).
 - `port` (String) An integer representing a port number between 0 and 65535, inclusive.
 This field is [referenceable](https://developer.konghq.com/gateway/entities/vault/#how-do-i-reference-secrets-stored-in-a-vault).
-- `read_timeout` (Number) An integer representing a timeout in milliseconds. Must be between 0 and 2^31-2.
-- `send_timeout` (Number) An integer representing a timeout in milliseconds. Must be between 0 and 2^31-2.
-- `sentinel` (Attributes) Configuration for Redis Sentinel. (see [below for nested schema](#nestedatt--model--config--balancer--round_robin--session_affinity--storage--sentinel))
+Default: "6379"
+- `read_timeout` (Number) An integer representing a timeout in milliseconds. Must be between 0 and 2^31-2. Default: 2000
+- `send_timeout` (Number) An integer representing a timeout in milliseconds. Must be between 0 and 2^31-2. Default: 2000
+- `sentinel` (Attributes) Configuration for Redis Sentinel. (see [below for nested schema](#nestedatt--model--config--balancer--round_robin--session_affinity--storage--redis--sentinel))
 - `server_name` (String) A string representing an SNI (server name indication) value for TLS.
 This field is [referenceable](https://developer.konghq.com/gateway/entities/vault/#how-do-i-reference-secrets-stored-in-a-vault).
-- `ssl` (Boolean) If set to true, uses SSL to connect to Redis.
-- `ssl_verify` (Boolean) If set to true, verifies the validity of the server SSL certificate. If setting this parameter, also configure `lua_ssl_trusted_certificate` in `kong.conf` to specify the CA (or server) certificate used by your Redis server. You may also need to configure `lua_ssl_verify_depth` accordingly.
-- `type` (String) possible known values include one of ["local", "redis"]; Not Null; Requires replacement if changed.
+- `ssl` (Boolean) If set to true, uses SSL to connect to Redis. Default: true
+- `ssl_verify` (Boolean) If set to true, verifies the validity of the server SSL certificate. If setting this parameter, also configure `lua_ssl_trusted_certificate` in `kong.conf` to specify the CA (or server) certificate used by your Redis server. You may also need to configure `lua_ssl_verify_depth` accordingly. Default: true
 - `username` (String) Username to use for Redis connections. If undefined, ACL authentication won't be performed. This requires Redis v6.0.0+. To be compatible with Redis v5.x.y, you can set it to `default`.
 This field is [referenceable](https://developer.konghq.com/gateway/entities/vault/#how-do-i-reference-secrets-stored-in-a-vault).
 
-<a id="nestedatt--model--config--balancer--round_robin--session_affinity--storage--cloud_authentication"></a>
-### Nested Schema for `model.config.balancer.round_robin.session_affinity.storage.cloud_authentication`
+<a id="nestedatt--model--config--balancer--round_robin--session_affinity--storage--redis--cloud_authentication"></a>
+### Nested Schema for `model.config.balancer.round_robin.session_affinity.storage.redis.cloud_authentication`
 
 Optional:
 
-- `aws` (Attributes) AWS specific configs for connecting to a Cloud Provider's redis instance. (see [below for nested schema](#nestedatt--model--config--balancer--round_robin--session_affinity--storage--cloud_authentication--aws))
-- `azure` (Attributes) Azure specific configs for connecting to a Cloud Provider's redis instance. (see [below for nested schema](#nestedatt--model--config--balancer--round_robin--session_affinity--storage--cloud_authentication--azure))
-- `gcp` (Attributes) GCP specific configs for connecting to a Cloud Provider's redis instance. (see [below for nested schema](#nestedatt--model--config--balancer--round_robin--session_affinity--storage--cloud_authentication--gcp))
+- `aws` (Attributes) AWS specific configs for connecting to a Cloud Provider's redis instance. (see [below for nested schema](#nestedatt--model--config--balancer--round_robin--session_affinity--storage--redis--cloud_authentication--aws))
+- `azure` (Attributes) Azure specific configs for connecting to a Cloud Provider's redis instance. (see [below for nested schema](#nestedatt--model--config--balancer--round_robin--session_affinity--storage--redis--cloud_authentication--azure))
+- `gcp` (Attributes) GCP specific configs for connecting to a Cloud Provider's redis instance. (see [below for nested schema](#nestedatt--model--config--balancer--round_robin--session_affinity--storage--redis--cloud_authentication--gcp))
 
-<a id="nestedatt--model--config--balancer--round_robin--session_affinity--storage--cloud_authentication--aws"></a>
-### Nested Schema for `model.config.balancer.round_robin.session_affinity.storage.cloud_authentication.aws`
+<a id="nestedatt--model--config--balancer--round_robin--session_affinity--storage--redis--cloud_authentication--aws"></a>
+### Nested Schema for `model.config.balancer.round_robin.session_affinity.storage.redis.cloud_authentication.aws`
 
 Optional:
 
@@ -5483,8 +5194,8 @@ This field is [referenceable](https://developer.konghq.com/gateway/entities/vaul
 This field is [referenceable](https://developer.konghq.com/gateway/entities/vault/#how-do-i-reference-secrets-stored-in-a-vault).
 
 
-<a id="nestedatt--model--config--balancer--round_robin--session_affinity--storage--cloud_authentication--azure"></a>
-### Nested Schema for `model.config.balancer.round_robin.session_affinity.storage.cloud_authentication.azure`
+<a id="nestedatt--model--config--balancer--round_robin--session_affinity--storage--redis--cloud_authentication--azure"></a>
+### Nested Schema for `model.config.balancer.round_robin.session_affinity.storage.redis.cloud_authentication.azure`
 
 Optional:
 
@@ -5496,8 +5207,8 @@ This field is [referenceable](https://developer.konghq.com/gateway/entities/vaul
 This field is [referenceable](https://developer.konghq.com/gateway/entities/vault/#how-do-i-reference-secrets-stored-in-a-vault).
 
 
-<a id="nestedatt--model--config--balancer--round_robin--session_affinity--storage--cloud_authentication--gcp"></a>
-### Nested Schema for `model.config.balancer.round_robin.session_affinity.storage.cloud_authentication.gcp`
+<a id="nestedatt--model--config--balancer--round_robin--session_affinity--storage--redis--cloud_authentication--gcp"></a>
+### Nested Schema for `model.config.balancer.round_robin.session_affinity.storage.redis.cloud_authentication.gcp`
 
 Optional:
 
@@ -5506,16 +5217,16 @@ This field is [referenceable](https://developer.konghq.com/gateway/entities/vaul
 
 
 
-<a id="nestedatt--model--config--balancer--round_robin--session_affinity--storage--cluster"></a>
-### Nested Schema for `model.config.balancer.round_robin.session_affinity.storage.cluster`
+<a id="nestedatt--model--config--balancer--round_robin--session_affinity--storage--redis--cluster"></a>
+### Nested Schema for `model.config.balancer.round_robin.session_affinity.storage.redis.cluster`
 
 Optional:
 
 - `max_redirections` (Number) Maximum retry attempts for redirection. Default: 5
-- `nodes` (Attributes List) Cluster addresses to use for Redis connections when the `redis` strategy is defined. Defining this field implies using a Redis Cluster. The minimum length of the array is 1 element. (see [below for nested schema](#nestedatt--model--config--balancer--round_robin--session_affinity--storage--cluster--nodes))
+- `nodes` (Attributes List) Cluster addresses to use for Redis connections when the `redis` strategy is defined. Defining this field implies using a Redis Cluster. The minimum length of the array is 1 element. (see [below for nested schema](#nestedatt--model--config--balancer--round_robin--session_affinity--storage--redis--cluster--nodes))
 
-<a id="nestedatt--model--config--balancer--round_robin--session_affinity--storage--cluster--nodes"></a>
-### Nested Schema for `model.config.balancer.round_robin.session_affinity.storage.cluster.nodes`
+<a id="nestedatt--model--config--balancer--round_robin--session_affinity--storage--redis--cluster--nodes"></a>
+### Nested Schema for `model.config.balancer.round_robin.session_affinity.storage.redis.cluster.nodes`
 
 Optional:
 
@@ -5524,8 +5235,8 @@ Optional:
 
 
 
-<a id="nestedatt--model--config--balancer--round_robin--session_affinity--storage--keepalive"></a>
-### Nested Schema for `model.config.balancer.round_robin.session_affinity.storage.keepalive`
+<a id="nestedatt--model--config--balancer--round_robin--session_affinity--storage--redis--keepalive"></a>
+### Nested Schema for `model.config.balancer.round_robin.session_affinity.storage.redis.keepalive`
 
 Optional:
 
@@ -5533,26 +5244,27 @@ Optional:
 - `pool_size` (Number) The size limit for every cosocket connection pool associated with every remote server, per worker process. If neither `pool_size` nor `backlog` is specified, no pool is created. If `pool_size` isn't specified but `backlog` is specified, then the pool uses the default value. Try to increase (e.g. 512) this value if latency is high or throughput is low. Default: 256
 
 
-<a id="nestedatt--model--config--balancer--round_robin--session_affinity--storage--sentinel"></a>
-### Nested Schema for `model.config.balancer.round_robin.session_affinity.storage.sentinel`
+<a id="nestedatt--model--config--balancer--round_robin--session_affinity--storage--redis--sentinel"></a>
+### Nested Schema for `model.config.balancer.round_robin.session_affinity.storage.redis.sentinel`
 
 Optional:
 
 - `master` (String) Sentinel master to use for Redis connections. Defining this value implies using Redis Sentinel.
-- `nodes` (Attributes List) Sentinel node addresses to use for Redis connections when the `redis` strategy is defined. Defining this field implies using a Redis Sentinel. The minimum length of the array is 1 element. (see [below for nested schema](#nestedatt--model--config--balancer--round_robin--session_affinity--storage--sentinel--nodes))
+- `nodes` (Attributes List) Sentinel node addresses to use for Redis connections when the `redis` strategy is defined. Defining this field implies using a Redis Sentinel. The minimum length of the array is 1 element. (see [below for nested schema](#nestedatt--model--config--balancer--round_robin--session_affinity--storage--redis--sentinel--nodes))
 - `password` (String, Sensitive) Sentinel password to authenticate with a Redis Sentinel instance. If undefined, no AUTH commands are sent to Redis Sentinels.
 This field is [referenceable](https://developer.konghq.com/gateway/entities/vault/#how-do-i-reference-secrets-stored-in-a-vault).
 - `role` (String) Sentinel role to use for Redis connections when the `redis` strategy is defined. Defining this value implies using Redis Sentinel. possible known values include one of ["any", "master", "slave"]
 - `username` (String) Sentinel username to authenticate with a Redis Sentinel instance. If undefined, ACL authentication won't be performed. This requires Redis v6.2.0+.
 This field is [referenceable](https://developer.konghq.com/gateway/entities/vault/#how-do-i-reference-secrets-stored-in-a-vault).
 
-<a id="nestedatt--model--config--balancer--round_robin--session_affinity--storage--sentinel--nodes"></a>
-### Nested Schema for `model.config.balancer.round_robin.session_affinity.storage.sentinel.nodes`
+<a id="nestedatt--model--config--balancer--round_robin--session_affinity--storage--redis--sentinel--nodes"></a>
+### Nested Schema for `model.config.balancer.round_robin.session_affinity.storage.redis.sentinel.nodes`
 
 Optional:
 
 - `host` (String) A string representing a host name, such as example.com. Default: "127.0.0.1"
 - `port` (Number) An integer representing a port number between 0 and 65535, inclusive. Default: 6379
+
 
 
 
@@ -5708,40 +5420,57 @@ Optional:
 
 Optional:
 
-- `cloud_authentication` (Attributes) Auth related config for connecting to a Cloud Provider's Redis instance. (see [below for nested schema](#nestedatt--model--config--balancer--semantic--session_affinity--storage--cloud_authentication))
-- `cluster` (Attributes) Cluster configuration for the Redis connection. (see [below for nested schema](#nestedatt--model--config--balancer--semantic--session_affinity--storage--cluster))
-- `connect_timeout` (Number) An integer representing a timeout in milliseconds. Must be between 0 and 2^31-2.
-- `connection_is_proxied` (Boolean) If the connection to Redis is proxied (e.g. Envoy), set it `true`. Set the `host` and `port` to point to the proxy address.
-- `database` (Number) Database to use for the Redis connection when using the `redis` strategy
+- `local` (Attributes) Stores session affinity state in the memory of each data plane node. A request that
+reaches a different node does not find the earlier target, so the balancer algorithm
+picks the target. (see [below for nested schema](#nestedatt--model--config--balancer--semantic--session_affinity--storage--local))
+- `redis` (Attributes) Stores session affinity state in Redis, so that all data plane nodes share it.
+Set the inline connection details or reference a Datastore with purpose `session-affinity`.
+The Datastore overrides the inline details and must have type `redis-ee`. (see [below for nested schema](#nestedatt--model--config--balancer--semantic--session_affinity--storage--redis))
+
+<a id="nestedatt--model--config--balancer--semantic--session_affinity--storage--local"></a>
+### Nested Schema for `model.config.balancer.semantic.session_affinity.storage.local`
+
+
+<a id="nestedatt--model--config--balancer--semantic--session_affinity--storage--redis"></a>
+### Nested Schema for `model.config.balancer.semantic.session_affinity.storage.redis`
+
+Optional:
+
+- `cloud_authentication` (Attributes) Auth related config for connecting to a Cloud Provider's Redis instance. (see [below for nested schema](#nestedatt--model--config--balancer--semantic--session_affinity--storage--redis--cloud_authentication))
+- `cluster` (Attributes) Cluster configuration for the Redis connection. (see [below for nested schema](#nestedatt--model--config--balancer--semantic--session_affinity--storage--redis--cluster))
+- `connect_timeout` (Number) An integer representing a timeout in milliseconds. Must be between 0 and 2^31-2. Default: 2000
+- `connection_is_proxied` (Boolean) If the connection to Redis is proxied (e.g. Envoy), set it `true`. Set the `host` and `port` to point to the proxy address. Default: false
+- `database` (Number) Database to use for the Redis connection when using the `redis` strategy. Default: 0
 - `host` (String) A string representing a host name, such as example.com.
 This field is [referenceable](https://developer.konghq.com/gateway/entities/vault/#how-do-i-reference-secrets-stored-in-a-vault).
-- `keepalive` (Attributes) Keepalive configuration for the Redis connection. (see [below for nested schema](#nestedatt--model--config--balancer--semantic--session_affinity--storage--keepalive))
+Default: "127.0.0.1"
+- `keepalive` (Attributes) Keepalive configuration for the Redis connection. (see [below for nested schema](#nestedatt--model--config--balancer--semantic--session_affinity--storage--redis--keepalive))
 - `password` (String, Sensitive) Password to use for Redis connections. If undefined, no AUTH commands are sent to Redis.
 This field is [referenceable](https://developer.konghq.com/gateway/entities/vault/#how-do-i-reference-secrets-stored-in-a-vault).
 - `port` (String) An integer representing a port number between 0 and 65535, inclusive.
 This field is [referenceable](https://developer.konghq.com/gateway/entities/vault/#how-do-i-reference-secrets-stored-in-a-vault).
-- `read_timeout` (Number) An integer representing a timeout in milliseconds. Must be between 0 and 2^31-2.
-- `send_timeout` (Number) An integer representing a timeout in milliseconds. Must be between 0 and 2^31-2.
-- `sentinel` (Attributes) Configuration for Redis Sentinel. (see [below for nested schema](#nestedatt--model--config--balancer--semantic--session_affinity--storage--sentinel))
+Default: "6379"
+- `read_timeout` (Number) An integer representing a timeout in milliseconds. Must be between 0 and 2^31-2. Default: 2000
+- `send_timeout` (Number) An integer representing a timeout in milliseconds. Must be between 0 and 2^31-2. Default: 2000
+- `sentinel` (Attributes) Configuration for Redis Sentinel. (see [below for nested schema](#nestedatt--model--config--balancer--semantic--session_affinity--storage--redis--sentinel))
 - `server_name` (String) A string representing an SNI (server name indication) value for TLS.
 This field is [referenceable](https://developer.konghq.com/gateway/entities/vault/#how-do-i-reference-secrets-stored-in-a-vault).
-- `ssl` (Boolean) If set to true, uses SSL to connect to Redis.
-- `ssl_verify` (Boolean) If set to true, verifies the validity of the server SSL certificate. If setting this parameter, also configure `lua_ssl_trusted_certificate` in `kong.conf` to specify the CA (or server) certificate used by your Redis server. You may also need to configure `lua_ssl_verify_depth` accordingly.
-- `type` (String) possible known values include one of ["local", "redis"]; Not Null; Requires replacement if changed.
+- `ssl` (Boolean) If set to true, uses SSL to connect to Redis. Default: true
+- `ssl_verify` (Boolean) If set to true, verifies the validity of the server SSL certificate. If setting this parameter, also configure `lua_ssl_trusted_certificate` in `kong.conf` to specify the CA (or server) certificate used by your Redis server. You may also need to configure `lua_ssl_verify_depth` accordingly. Default: true
 - `username` (String) Username to use for Redis connections. If undefined, ACL authentication won't be performed. This requires Redis v6.0.0+. To be compatible with Redis v5.x.y, you can set it to `default`.
 This field is [referenceable](https://developer.konghq.com/gateway/entities/vault/#how-do-i-reference-secrets-stored-in-a-vault).
 
-<a id="nestedatt--model--config--balancer--semantic--session_affinity--storage--cloud_authentication"></a>
-### Nested Schema for `model.config.balancer.semantic.session_affinity.storage.cloud_authentication`
+<a id="nestedatt--model--config--balancer--semantic--session_affinity--storage--redis--cloud_authentication"></a>
+### Nested Schema for `model.config.balancer.semantic.session_affinity.storage.redis.cloud_authentication`
 
 Optional:
 
-- `aws` (Attributes) AWS specific configs for connecting to a Cloud Provider's redis instance. (see [below for nested schema](#nestedatt--model--config--balancer--semantic--session_affinity--storage--cloud_authentication--aws))
-- `azure` (Attributes) Azure specific configs for connecting to a Cloud Provider's redis instance. (see [below for nested schema](#nestedatt--model--config--balancer--semantic--session_affinity--storage--cloud_authentication--azure))
-- `gcp` (Attributes) GCP specific configs for connecting to a Cloud Provider's redis instance. (see [below for nested schema](#nestedatt--model--config--balancer--semantic--session_affinity--storage--cloud_authentication--gcp))
+- `aws` (Attributes) AWS specific configs for connecting to a Cloud Provider's redis instance. (see [below for nested schema](#nestedatt--model--config--balancer--semantic--session_affinity--storage--redis--cloud_authentication--aws))
+- `azure` (Attributes) Azure specific configs for connecting to a Cloud Provider's redis instance. (see [below for nested schema](#nestedatt--model--config--balancer--semantic--session_affinity--storage--redis--cloud_authentication--azure))
+- `gcp` (Attributes) GCP specific configs for connecting to a Cloud Provider's redis instance. (see [below for nested schema](#nestedatt--model--config--balancer--semantic--session_affinity--storage--redis--cloud_authentication--gcp))
 
-<a id="nestedatt--model--config--balancer--semantic--session_affinity--storage--cloud_authentication--aws"></a>
-### Nested Schema for `model.config.balancer.semantic.session_affinity.storage.cloud_authentication.aws`
+<a id="nestedatt--model--config--balancer--semantic--session_affinity--storage--redis--cloud_authentication--aws"></a>
+### Nested Schema for `model.config.balancer.semantic.session_affinity.storage.redis.cloud_authentication.aws`
 
 Optional:
 
@@ -5760,8 +5489,8 @@ This field is [referenceable](https://developer.konghq.com/gateway/entities/vaul
 This field is [referenceable](https://developer.konghq.com/gateway/entities/vault/#how-do-i-reference-secrets-stored-in-a-vault).
 
 
-<a id="nestedatt--model--config--balancer--semantic--session_affinity--storage--cloud_authentication--azure"></a>
-### Nested Schema for `model.config.balancer.semantic.session_affinity.storage.cloud_authentication.azure`
+<a id="nestedatt--model--config--balancer--semantic--session_affinity--storage--redis--cloud_authentication--azure"></a>
+### Nested Schema for `model.config.balancer.semantic.session_affinity.storage.redis.cloud_authentication.azure`
 
 Optional:
 
@@ -5773,8 +5502,8 @@ This field is [referenceable](https://developer.konghq.com/gateway/entities/vaul
 This field is [referenceable](https://developer.konghq.com/gateway/entities/vault/#how-do-i-reference-secrets-stored-in-a-vault).
 
 
-<a id="nestedatt--model--config--balancer--semantic--session_affinity--storage--cloud_authentication--gcp"></a>
-### Nested Schema for `model.config.balancer.semantic.session_affinity.storage.cloud_authentication.gcp`
+<a id="nestedatt--model--config--balancer--semantic--session_affinity--storage--redis--cloud_authentication--gcp"></a>
+### Nested Schema for `model.config.balancer.semantic.session_affinity.storage.redis.cloud_authentication.gcp`
 
 Optional:
 
@@ -5783,16 +5512,16 @@ This field is [referenceable](https://developer.konghq.com/gateway/entities/vaul
 
 
 
-<a id="nestedatt--model--config--balancer--semantic--session_affinity--storage--cluster"></a>
-### Nested Schema for `model.config.balancer.semantic.session_affinity.storage.cluster`
+<a id="nestedatt--model--config--balancer--semantic--session_affinity--storage--redis--cluster"></a>
+### Nested Schema for `model.config.balancer.semantic.session_affinity.storage.redis.cluster`
 
 Optional:
 
 - `max_redirections` (Number) Maximum retry attempts for redirection. Default: 5
-- `nodes` (Attributes List) Cluster addresses to use for Redis connections when the `redis` strategy is defined. Defining this field implies using a Redis Cluster. The minimum length of the array is 1 element. (see [below for nested schema](#nestedatt--model--config--balancer--semantic--session_affinity--storage--cluster--nodes))
+- `nodes` (Attributes List) Cluster addresses to use for Redis connections when the `redis` strategy is defined. Defining this field implies using a Redis Cluster. The minimum length of the array is 1 element. (see [below for nested schema](#nestedatt--model--config--balancer--semantic--session_affinity--storage--redis--cluster--nodes))
 
-<a id="nestedatt--model--config--balancer--semantic--session_affinity--storage--cluster--nodes"></a>
-### Nested Schema for `model.config.balancer.semantic.session_affinity.storage.cluster.nodes`
+<a id="nestedatt--model--config--balancer--semantic--session_affinity--storage--redis--cluster--nodes"></a>
+### Nested Schema for `model.config.balancer.semantic.session_affinity.storage.redis.cluster.nodes`
 
 Optional:
 
@@ -5801,8 +5530,8 @@ Optional:
 
 
 
-<a id="nestedatt--model--config--balancer--semantic--session_affinity--storage--keepalive"></a>
-### Nested Schema for `model.config.balancer.semantic.session_affinity.storage.keepalive`
+<a id="nestedatt--model--config--balancer--semantic--session_affinity--storage--redis--keepalive"></a>
+### Nested Schema for `model.config.balancer.semantic.session_affinity.storage.redis.keepalive`
 
 Optional:
 
@@ -5810,26 +5539,27 @@ Optional:
 - `pool_size` (Number) The size limit for every cosocket connection pool associated with every remote server, per worker process. If neither `pool_size` nor `backlog` is specified, no pool is created. If `pool_size` isn't specified but `backlog` is specified, then the pool uses the default value. Try to increase (e.g. 512) this value if latency is high or throughput is low. Default: 256
 
 
-<a id="nestedatt--model--config--balancer--semantic--session_affinity--storage--sentinel"></a>
-### Nested Schema for `model.config.balancer.semantic.session_affinity.storage.sentinel`
+<a id="nestedatt--model--config--balancer--semantic--session_affinity--storage--redis--sentinel"></a>
+### Nested Schema for `model.config.balancer.semantic.session_affinity.storage.redis.sentinel`
 
 Optional:
 
 - `master` (String) Sentinel master to use for Redis connections. Defining this value implies using Redis Sentinel.
-- `nodes` (Attributes List) Sentinel node addresses to use for Redis connections when the `redis` strategy is defined. Defining this field implies using a Redis Sentinel. The minimum length of the array is 1 element. (see [below for nested schema](#nestedatt--model--config--balancer--semantic--session_affinity--storage--sentinel--nodes))
+- `nodes` (Attributes List) Sentinel node addresses to use for Redis connections when the `redis` strategy is defined. Defining this field implies using a Redis Sentinel. The minimum length of the array is 1 element. (see [below for nested schema](#nestedatt--model--config--balancer--semantic--session_affinity--storage--redis--sentinel--nodes))
 - `password` (String, Sensitive) Sentinel password to authenticate with a Redis Sentinel instance. If undefined, no AUTH commands are sent to Redis Sentinels.
 This field is [referenceable](https://developer.konghq.com/gateway/entities/vault/#how-do-i-reference-secrets-stored-in-a-vault).
 - `role` (String) Sentinel role to use for Redis connections when the `redis` strategy is defined. Defining this value implies using Redis Sentinel. possible known values include one of ["any", "master", "slave"]
 - `username` (String) Sentinel username to authenticate with a Redis Sentinel instance. If undefined, ACL authentication won't be performed. This requires Redis v6.2.0+.
 This field is [referenceable](https://developer.konghq.com/gateway/entities/vault/#how-do-i-reference-secrets-stored-in-a-vault).
 
-<a id="nestedatt--model--config--balancer--semantic--session_affinity--storage--sentinel--nodes"></a>
-### Nested Schema for `model.config.balancer.semantic.session_affinity.storage.sentinel.nodes`
+<a id="nestedatt--model--config--balancer--semantic--session_affinity--storage--redis--sentinel--nodes"></a>
+### Nested Schema for `model.config.balancer.semantic.session_affinity.storage.redis.sentinel.nodes`
 
 Optional:
 
 - `host` (String) A string representing a host name, such as example.com. Default: "127.0.0.1"
 - `port` (Number) An integer representing a port number between 0 and 65535, inclusive. Default: 6379
+
 
 
 

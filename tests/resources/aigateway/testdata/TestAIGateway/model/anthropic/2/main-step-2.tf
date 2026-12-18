@@ -38,7 +38,7 @@ resource "konnect_ai_gateway_model" "my_aigatewaymodel" {
             enabled = true
             ttl     = 3600
             storage = {
-              type = "local"
+              local = {}
             }
           }
         }
