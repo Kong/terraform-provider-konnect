@@ -32,9 +32,6 @@ func newEnforcementPlugins(rootSDK *Konnect, sdkConfig config.SDKConfiguration, 
 }
 
 // GetCostEnforcementPlugin - Get an AI Gateway's enforcement plugin
-// **Pre-release Endpoint**
-// This endpoint is currently in beta and is subject to change.
-//
 // Returns the enforcement plugin installed on an AI Gateway: its version, the newest version, and whether the gateway holds the organization's current blocking rules. If blocking isn't turned on for the gateway, or the identifier isn't a valid ID, the request fails with `404`.
 func (s *EnforcementPlugins) GetCostEnforcementPlugin(ctx context.Context, request operations.GetCostEnforcementPluginRequest, opts ...operations.Option) (*operations.GetCostEnforcementPluginResponse, error) {
 	o := operations.Options{}
@@ -303,9 +300,6 @@ func (s *EnforcementPlugins) GetCostEnforcementPlugin(ctx context.Context, reque
 }
 
 // UpsertCostEnforcementPlugin - Turn on budget blocking for an AI Gateway
-// **Pre-release Endpoint**
-// This endpoint is currently in beta and is subject to change.
-//
 // Installs the latest enforcement plugin version on an AI Gateway, or reinstalls it, and returns the installation. While it is installed, the gateway answers `429` to the requests of callers whose enforced budgets have reached their limits. The request has no body.
 //
 // - The plugin becomes a streaming custom policy named `ai-cost-budget-blocker` and a global policy that turns it on. The request creates or updates both through the AI Gateway API with the caller's credentials. The caller therefore needs the AI Gateways Admin role on the gateway. Turning blocking on copies the organization's budget rules to the gateway, so the caller also needs permission to edit budgets, which the AI Cost Management Admin role carries.
@@ -606,9 +600,6 @@ func (s *EnforcementPlugins) UpsertCostEnforcementPlugin(ctx context.Context, re
 }
 
 // DeleteCostEnforcementPlugin - Turn off budget blocking for an AI Gateway
-// **Pre-release Endpoint**
-// This endpoint is currently in beta and is subject to change.
-//
 // Removes the enforcement plugin from an AI Gateway: the global policy that turns it on, the custom policy that holds it, and the installation. The gateway stops refusing requests because of budgets.
 //
 // The request removes the policies through the AI Gateway API with the caller's credentials. The caller therefore needs the AI Gateways Admin role on the gateway. A policy that is already gone counts as removed.

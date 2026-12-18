@@ -15,7 +15,6 @@ import (
 	"github.com/hashicorp/terraform-plugin-framework/resource/schema/boolplanmodifier"
 	"github.com/hashicorp/terraform-plugin-framework/resource/schema/int64default"
 	"github.com/hashicorp/terraform-plugin-framework/resource/schema/planmodifier"
-	"github.com/hashicorp/terraform-plugin-framework/resource/schema/stringplanmodifier"
 	"github.com/hashicorp/terraform-plugin-framework/schema/validator"
 	"github.com/hashicorp/terraform-plugin-framework/types"
 	"github.com/hashicorp/terraform-plugin-framework/types/basetypes"
@@ -153,11 +152,8 @@ func (r *IdentityVaultProviderResource) Schema(ctx context.Context, req resource
 				},
 			},
 			"registration_endpoint": schema.StringAttribute{
-				Optional: true,
-				PlanModifiers: []planmodifier.String{
-					stringplanmodifier.RequiresReplaceIfConfigured(),
-				},
-				Description: `Overrides the template DCR registration endpoint. Requires replacement if changed.`,
+				Optional:    true,
+				Description: `Overrides the template DCR registration endpoint.`,
 			},
 			"registration_endpoint_effective": schema.StringAttribute{
 				Computed:    true,

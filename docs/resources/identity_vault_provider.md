@@ -50,7 +50,7 @@ resource "konnect_identity_vault_provider" "my_identityvaultprovider" {
 - `dcr_enabled` (Boolean) When true, requests Dynamic Client Registration (RFC 7591) instead of a static client_id. Requires a resolvable registration_endpoint (provider override or template default) and that client_id is omitted. Each principal using this provider is registered its own upstream OAuth client lazily, on first use. Templates that ship their own registration endpoint (e.g. datadog) are DCR-based: dcr_enabled defaults to true when neither dcr_enabled nor client_id is supplied, and supplying a client_id selects a static client. Requires replacement if changed.
 - `pkce_enabled` (Boolean) Use PKCE (S256) on the authorization-code flow. Templates whose authorization server mandates PKCE (pkce_required, e.g. datadog) imply true when this field is omitted; setting it explicitly to false is rejected with 400.
 - `refresh_buffer_seconds` (Number) Default: 0
-- `registration_endpoint` (String) Overrides the template DCR registration endpoint. Requires replacement if changed.
+- `registration_endpoint` (String) Overrides the template DCR registration endpoint.
 - `scopes` (List of String) Requested OAuth scopes. Defaults to the full set of template default scopes when omitted. Each scope must be a valid RFC 6749 §3.3 scope-token.
 - `token_endpoint` (String) Overrides the template token endpoint.
 

@@ -40,7 +40,7 @@ resource "konnect_ai_cost_budget" "my_aicostbudget" {
 
 ### Optional
 
-- `exempt` (Attributes) The body of a request that creates or replaces an exemption. (see [below for nested schema](#nestedatt--exempt))
+- `exempt` (Attributes, Deprecated) The body of a request that creates or replaces a deprecated exemption. (see [below for nested schema](#nestedatt--exempt))
 - `limit` (Attributes) The body of a request that creates or replaces a limit budget. (see [below for nested schema](#nestedatt--limit))
 
 ### Read-Only
@@ -52,7 +52,7 @@ resource "konnect_ai_cost_budget" "my_aicostbudget" {
 - `id` (String) Contains a unique identifier used for this resource.
 - `name` (String) A human-readable name for the budget.
 - `posture` (String) What the budget does when spend reaches the limit. `enforcement` says whether `enforce` applies.
-- `priority` (Number) The budget's priority, from 1 (highest) to 100 (lowest). When an AI Gateway decides whether to block a request, only the matching budgets with the highest priority apply. A higher-priority limit or exemption therefore replaces lower-priority limits for the requests it covers. A client can filter and sort the budget list by priority.
+- `priority` (Number, Deprecated) A number from 1 to 100 that the service stores and returns. Blocking ignores it: every matching `enforce` limit applies, and a budget's overrides raise or lift its own limit. Deprecated: the field will be removed. A client can still filter and sort the budget list by it until then.
 - `updated_at` (String) An ISO-8601 timestamp representation of entity update date.
 
 <a id="nestedatt--exempt"></a>
@@ -66,15 +66,15 @@ Optional:
 
 1 to 255 characters.
 Not Null
-- `priority` (Number) The budget's priority, from 1 (highest) to 100 (lowest). When an AI Gateway decides whether to block a request, only the matching budgets with the highest priority apply. A higher-priority limit or exemption therefore replaces lower-priority limits for the requests it covers. A client can filter and sort the budget list by priority.
+- `priority` (Number, Deprecated) A number from 1 to 100 that the service stores and returns. Blocking ignores it: every matching `enforce` limit applies, and a budget's overrides raise or lift its own limit. Deprecated: the field will be removed.
 
-Defaults to `100`.
+Defaults to `100`. A person's own budget must keep `100`, and any other value fails with `400`.
 Default: 100
 - `scope` (Attributes) The usage the exemption covers.
 
 A replacement can change it.
 Not Null (see [below for nested schema](#nestedatt--exempt--scope))
-- `validity` (Attributes) The period the exemption covers, from `starts_at` until `ends_at`. Not Null (see [below for nested schema](#nestedatt--exempt--validity))
+- `validity` (Attributes, Deprecated) The period the exemption covers, from `starts_at` until `ends_at`. Blocking ignores it. Deprecated: it will be removed with exemptions. Not Null (see [below for nested schema](#nestedatt--exempt--validity))
 
 Read-Only:
 
@@ -125,17 +125,17 @@ The service converts an RFC 3339 timestamp to UTC and keeps a date-time's IANA t
 
 Read-Only:
 
-- `outranked_by` (Attributes) The higher-priority budget that outranks this one when `reason` is `outranked`, and `null` otherwise. (see [below for nested schema](#nestedatt--exempt--enforcement--outranked_by))
+- `outranked_by` (Attributes, Deprecated) Always `null`. No budget outranks another, because blocking ignores budget priority. Deprecated: the member will be removed with `priority`. (see [below for nested schema](#nestedatt--exempt--enforcement--outranked_by))
 - `reason` (String) Why a `not_enforced` budget blocks nothing, and `null` in every other state.
 
 - `no_gateway`: the organization has budget blocking turned on for no AI Gateway.
 - `scope_not_evaluable`: the budget's window is longer than 12 months, or a gateway can't tell for any request that the budget covers it. The fields in `unread_fields` cause the second case.
-- `outranked`: a higher-priority budget, named in `outranked_by`, could cover every caller, so this budget's rule could never apply.
+- `outranked`: no longer reported. Blocking ignores budget priority, so no budget outranks another. The value will be removed with `priority`.
 - `rule_limit`: the budget has reached its limit, but the size limits on the gateway's rules leave no room for its rule.
 - `delivery_failed`: at least one gateway with blocking on isn't receiving new rules. The last check or update of its rules failed, a data plane rejected them, or the gateway no longer has the enforcement plugin's policy. Requests through that gateway that the current rules would refuse pass, while the other gateways keep blocking. A gateway that still has its policy keeps the rules it loaded last. A block it received before the failure can still refuse requests until its window ends. A gateway without its policy blocks nothing until a client turns blocking on for it again. The gateway's enforcement plugin names the error.
 - `state` (String) Whether the budget can block requests.
 
-- `off`: the budget is `advisory`, or it is an exemption.
+- `off`: the budget is `advisory`, or it is a deprecated exemption.
 - `not_enforced`: the budget is set to `enforce`, but it doesn't block. `reason` says why.
 - `blocking`: the budget has reached its limit, or with `each`, at least one derived budget has reached its limit. The service tells the gateways to refuse the requests that limit covers.
 - `armed`: the budget is enforced and blocks no one yet. It starts blocking once spend reaches its limit.
@@ -200,16 +200,11 @@ Optional:
 Not Null
 - `posture` (String) What the budget does when spend reaches the limit. `advisory`, the default, lets spend continue past it. `enforce` refuses the requests the budget covers at the AI Gateways that have budget blocking turned on. The budget's `enforcement` says whether `enforce` applies.
 
-A request that sets `enforce` fails with `400`, unless one of these holds:
-
-- The organization has budget blocking turned on.
-- The request replaces a budget whose stored posture is already `enforce`.
-
 With `enforce`, the window must be at most 12 months.
 possible known values include one of ["advisory", "enforce"]; Default: "advisory"
-- `priority` (Number) The budget's priority, from 1 (highest) to 100 (lowest). When an AI Gateway decides whether to block a request, only the matching budgets with the highest priority apply. A higher-priority limit or exemption therefore replaces lower-priority limits for the requests it covers. A client can filter and sort the budget list by priority.
+- `priority` (Number, Deprecated) A number from 1 to 100 that the service stores and returns. Blocking ignores it: every matching `enforce` limit applies, and a budget's overrides raise or lift its own limit. Deprecated: the field will be removed.
 
-Defaults to `100`.
+Defaults to `100`. A person's own budget must keep `100`, and any other value fails with `400`.
 Default: 100
 - `scope` (Attributes) The usage the budget covers.
 
@@ -274,17 +269,17 @@ Not Null
 
 Read-Only:
 
-- `outranked_by` (Attributes) The higher-priority budget that outranks this one when `reason` is `outranked`, and `null` otherwise. (see [below for nested schema](#nestedatt--limit--enforcement--outranked_by))
+- `outranked_by` (Attributes, Deprecated) Always `null`. No budget outranks another, because blocking ignores budget priority. Deprecated: the member will be removed with `priority`. (see [below for nested schema](#nestedatt--limit--enforcement--outranked_by))
 - `reason` (String) Why a `not_enforced` budget blocks nothing, and `null` in every other state.
 
 - `no_gateway`: the organization has budget blocking turned on for no AI Gateway.
 - `scope_not_evaluable`: the budget's window is longer than 12 months, or a gateway can't tell for any request that the budget covers it. The fields in `unread_fields` cause the second case.
-- `outranked`: a higher-priority budget, named in `outranked_by`, could cover every caller, so this budget's rule could never apply.
+- `outranked`: no longer reported. Blocking ignores budget priority, so no budget outranks another. The value will be removed with `priority`.
 - `rule_limit`: the budget has reached its limit, but the size limits on the gateway's rules leave no room for its rule.
 - `delivery_failed`: at least one gateway with blocking on isn't receiving new rules. The last check or update of its rules failed, a data plane rejected them, or the gateway no longer has the enforcement plugin's policy. Requests through that gateway that the current rules would refuse pass, while the other gateways keep blocking. A gateway that still has its policy keeps the rules it loaded last. A block it received before the failure can still refuse requests until its window ends. A gateway without its policy blocks nothing until a client turns blocking on for it again. The gateway's enforcement plugin names the error.
 - `state` (String) Whether the budget can block requests.
 
-- `off`: the budget is `advisory`, or it is an exemption.
+- `off`: the budget is `advisory`, or it is a deprecated exemption.
 - `not_enforced`: the budget is set to `enforce`, but it doesn't block. `reason` says why.
 - `blocking`: the budget has reached its limit, or with `each`, at least one derived budget has reached its limit. The service tells the gateways to refuse the requests that limit covers.
 - `armed`: the budget is enforced and blocks no one yet. It starts blocking once spend reaches its limit.

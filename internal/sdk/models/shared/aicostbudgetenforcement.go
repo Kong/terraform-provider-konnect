@@ -10,7 +10,7 @@ import (
 
 // State - Whether the budget can block requests.
 //
-// - `off`: the budget is `advisory`, or it is an exemption.
+// - `off`: the budget is `advisory`, or it is a deprecated exemption.
 // - `not_enforced`: the budget is set to `enforce`, but it doesn't block. `reason` says why.
 // - `blocking`: the budget has reached its limit, or with `each`, at least one derived budget has reached its limit. The service tells the gateways to refuse the requests that limit covers.
 // - `armed`: the budget is enforced and blocks no one yet. It starts blocking once spend reaches its limit.
@@ -54,7 +54,7 @@ func (e *State) IsExact() bool {
 //
 // - `no_gateway`: the organization has budget blocking turned on for no AI Gateway.
 // - `scope_not_evaluable`: the budget's window is longer than 12 months, or a gateway can't tell for any request that the budget covers it. The fields in `unread_fields` cause the second case.
-// - `outranked`: a higher-priority budget, named in `outranked_by`, could cover every caller, so this budget's rule could never apply.
+// - `outranked`: no longer reported. Blocking ignores budget priority, so no budget outranks another. The value will be removed with `priority`.
 // - `rule_limit`: the budget has reached its limit, but the size limits on the gateway's rules leave no room for its rule.
 // - `delivery_failed`: at least one gateway with blocking on isn't receiving new rules. The last check or update of its rules failed, a data plane rejected them, or the gateway no longer has the enforcement plugin's policy. Requests through that gateway that the current rules would refuse pass, while the other gateways keep blocking. A gateway that still has its policy keeps the rules it loaded last. A block it received before the failure can still refuse requests until its window ends. A gateway without its policy blocks nothing until a client turns blocking on for it again. The gateway's enforcement plugin names the error.
 type Reason string
@@ -100,7 +100,9 @@ const (
 	OutrankedByTypeStr                   OutrankedByType = "str"
 )
 
-// OutrankedBy - The higher-priority budget that outranks this one when `reason` is `outranked`, and `null` otherwise.
+// OutrankedBy - Always `null`. No budget outranks another, because blocking ignores budget priority. Deprecated: the member will be removed with `priority`.
+//
+// Deprecated: This will be removed in a future release, please migrate away from it as soon as possible.
 type OutrankedBy struct {
 	AICostBudgetReference *AICostBudgetReference `queryParam:"inline" union:"member"`
 	Str                   *string                `queryParam:"inline" union:"member"`
@@ -290,7 +292,7 @@ func (u UnreadFields) MarshalJSON() ([]byte, error) {
 type AICostBudgetEnforcement struct {
 	// Whether the budget can block requests.
 	//
-	// - `off`: the budget is `advisory`, or it is an exemption.
+	// - `off`: the budget is `advisory`, or it is a deprecated exemption.
 	// - `not_enforced`: the budget is set to `enforce`, but it doesn't block. `reason` says why.
 	// - `blocking`: the budget has reached its limit, or with `each`, at least one derived budget has reached its limit. The service tells the gateways to refuse the requests that limit covers.
 	// - `armed`: the budget is enforced and blocks no one yet. It starts blocking once spend reaches its limit.
@@ -301,11 +303,13 @@ type AICostBudgetEnforcement struct {
 	//
 	// - `no_gateway`: the organization has budget blocking turned on for no AI Gateway.
 	// - `scope_not_evaluable`: the budget's window is longer than 12 months, or a gateway can't tell for any request that the budget covers it. The fields in `unread_fields` cause the second case.
-	// - `outranked`: a higher-priority budget, named in `outranked_by`, could cover every caller, so this budget's rule could never apply.
+	// - `outranked`: no longer reported. Blocking ignores budget priority, so no budget outranks another. The value will be removed with `priority`.
 	// - `rule_limit`: the budget has reached its limit, but the size limits on the gateway's rules leave no room for its rule.
 	// - `delivery_failed`: at least one gateway with blocking on isn't receiving new rules. The last check or update of its rules failed, a data plane rejected them, or the gateway no longer has the enforcement plugin's policy. Requests through that gateway that the current rules would refuse pass, while the other gateways keep blocking. A gateway that still has its policy keeps the rules it loaded last. A block it received before the failure can still refuse requests until its window ends. A gateway without its policy blocks nothing until a client turns blocking on for it again. The gateway's enforcement plugin names the error.
 	Reason *Reason `json:"reason"`
-	// The higher-priority budget that outranks this one when `reason` is `outranked`, and `null` otherwise.
+	// Always `null`. No budget outranks another, because blocking ignores budget priority. Deprecated: the member will be removed with `priority`.
+	//
+	// Deprecated: This will be removed in a future release, please migrate away from it as soon as possible.
 	OutrankedBy *OutrankedBy `json:"outranked_by"`
 	// For a `blocking` or `armed` budget with `each`, how many of the values that have reached its limit aren't blocked. The gateway's rules leave them out because of the rules' size limits. It is `0` when there are none, and `null` in the other states.
 	WithheldCount *int64 `json:"withheld_count"`

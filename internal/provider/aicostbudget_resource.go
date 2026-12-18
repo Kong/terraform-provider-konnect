@@ -123,7 +123,8 @@ func (r *AICostBudgetResource) Schema(ctx context.Context, req resource.SchemaRe
 										Computed: true,
 									},
 								},
-								Description: `The higher-priority budget that outranks this one when ` + "`" + `reason` + "`" + ` is ` + "`" + `outranked` + "`" + `, and ` + "`" + `null` + "`" + ` otherwise.`,
+								DeprecationMessage: `This will be removed in a future release, please migrate away from it as soon as possible`,
+								Description:        `Always ` + "`" + `null` + "`" + `. No budget outranks another, because blocking ignores budget priority. Deprecated: the member will be removed with ` + "`" + `priority` + "`" + `.`,
 							},
 							"reason": schema.StringAttribute{
 								Computed: true,
@@ -134,7 +135,7 @@ func (r *AICostBudgetResource) Schema(ctx context.Context, req resource.SchemaRe
 									`` + "\n" +
 									`- ` + "`" + `no_gateway` + "`" + `: the organization has budget blocking turned on for no AI Gateway.` + "\n" +
 									`- ` + "`" + `scope_not_evaluable` + "`" + `: the budget's window is longer than 12 months, or a gateway can't tell for any request that the budget covers it. The fields in ` + "`" + `unread_fields` + "`" + ` cause the second case.` + "\n" +
-									`- ` + "`" + `outranked` + "`" + `: a higher-priority budget, named in ` + "`" + `outranked_by` + "`" + `, could cover every caller, so this budget's rule could never apply.` + "\n" +
+									`- ` + "`" + `outranked` + "`" + `: no longer reported. Blocking ignores budget priority, so no budget outranks another. The value will be removed with ` + "`" + `priority` + "`" + `.` + "\n" +
 									`- ` + "`" + `rule_limit` + "`" + `: the budget has reached its limit, but the size limits on the gateway's rules leave no room for its rule.` + "\n" +
 									`- ` + "`" + `delivery_failed` + "`" + `: at least one gateway with blocking on isn't receiving new rules. The last check or update of its rules failed, a data plane rejected them, or the gateway no longer has the enforcement plugin's policy. Requests through that gateway that the current rules would refuse pass, while the other gateways keep blocking. A gateway that still has its policy keeps the rules it loaded last. A block it received before the failure can still refuse requests until its window ends. A gateway without its policy blocks nothing until a client turns blocking on for it again. The gateway's enforcement plugin names the error.`,
 							},
@@ -145,7 +146,7 @@ func (r *AICostBudgetResource) Schema(ctx context.Context, req resource.SchemaRe
 								},
 								MarkdownDescription: `Whether the budget can block requests.` + "\n" +
 									`` + "\n" +
-									`- ` + "`" + `off` + "`" + `: the budget is ` + "`" + `advisory` + "`" + `, or it is an exemption.` + "\n" +
+									`- ` + "`" + `off` + "`" + `: the budget is ` + "`" + `advisory` + "`" + `, or it is a deprecated exemption.` + "\n" +
 									`- ` + "`" + `not_enforced` + "`" + `: the budget is set to ` + "`" + `enforce` + "`" + `, but it doesn't block. ` + "`" + `reason` + "`" + ` says why.` + "\n" +
 									`- ` + "`" + `blocking` + "`" + `: the budget has reached its limit, or with ` + "`" + `each` + "`" + `, at least one derived budget has reached its limit. The service tells the gateways to refuse the requests that limit covers.` + "\n" +
 									`- ` + "`" + `armed` + "`" + `: the budget is enforced and blocks no one yet. It starts blocking once spend reaches its limit.` + "\n" +
@@ -233,12 +234,13 @@ func (r *AICostBudgetResource) Schema(ctx context.Context, req resource.SchemaRe
 						Description: `Always ` + "`" + `null` + "`" + `, because an exemption has no posture.`,
 					},
 					"priority": schema.Int64Attribute{
-						Computed: true,
-						Optional: true,
-						Default:  int64default.StaticInt64(100),
-						MarkdownDescription: `The budget's priority, from 1 (highest) to 100 (lowest). When an AI Gateway decides whether to block a request, only the matching budgets with the highest priority apply. A higher-priority limit or exemption therefore replaces lower-priority limits for the requests it covers. A client can filter and sort the budget list by priority.` + "\n" +
+						Computed:           true,
+						Optional:           true,
+						Default:            int64default.StaticInt64(100),
+						DeprecationMessage: `This will be removed in a future release, please migrate away from it as soon as possible`,
+						MarkdownDescription: `A number from 1 to 100 that the service stores and returns. Blocking ignores it: every matching ` + "`" + `enforce` + "`" + ` limit applies, and a budget's overrides raise or lift its own limit. Deprecated: the field will be removed.` + "\n" +
 							`` + "\n" +
-							`Defaults to ` + "`" + `100` + "`" + `.` + "\n" +
+							`Defaults to ` + "`" + `100` + "`" + `. A person's own budget must keep ` + "`" + `100` + "`" + `, and any other value fails with ` + "`" + `400` + "`" + `.` + "\n" +
 							`Default: 100`,
 						Validators: []validator.Int64{
 							int64validator.Between(1, 100),
@@ -312,13 +314,15 @@ func (r *AICostBudgetResource) Schema(ctx context.Context, req resource.SchemaRe
 									`The service converts an RFC 3339 timestamp to UTC and keeps a date-time's IANA time zone. Defaults to the budget's ` + "`" + `created_at` + "`" + `, also when a replacement omits it.`,
 							},
 						},
-						Description: `The period the exemption covers, from ` + "`" + `starts_at` + "`" + ` until ` + "`" + `ends_at` + "`" + `. Not Null`,
+						DeprecationMessage: `This will be removed in a future release, please migrate away from it as soon as possible`,
+						Description:        `The period the exemption covers, from ` + "`" + `starts_at` + "`" + ` until ` + "`" + `ends_at` + "`" + `. Blocking ignores it. Deprecated: it will be removed with exemptions. Not Null`,
 						Validators: []validator.Object{
 							speakeasy_objectvalidators.NotNull(),
 						},
 					},
 				},
-				Description: `The body of a request that creates or replaces an exemption.`,
+				DeprecationMessage: `This will be removed in a future release, please migrate away from it as soon as possible`,
+				Description:        `The body of a request that creates or replaces a deprecated exemption.`,
 				Validators: []validator.Object{
 					objectvalidator.ConflictsWith(path.Expressions{
 						path.MatchRelative().AtParent().AtName("limit"),
@@ -383,7 +387,8 @@ func (r *AICostBudgetResource) Schema(ctx context.Context, req resource.SchemaRe
 										Computed: true,
 									},
 								},
-								Description: `The higher-priority budget that outranks this one when ` + "`" + `reason` + "`" + ` is ` + "`" + `outranked` + "`" + `, and ` + "`" + `null` + "`" + ` otherwise.`,
+								DeprecationMessage: `This will be removed in a future release, please migrate away from it as soon as possible`,
+								Description:        `Always ` + "`" + `null` + "`" + `. No budget outranks another, because blocking ignores budget priority. Deprecated: the member will be removed with ` + "`" + `priority` + "`" + `.`,
 							},
 							"reason": schema.StringAttribute{
 								Computed: true,
@@ -394,7 +399,7 @@ func (r *AICostBudgetResource) Schema(ctx context.Context, req resource.SchemaRe
 									`` + "\n" +
 									`- ` + "`" + `no_gateway` + "`" + `: the organization has budget blocking turned on for no AI Gateway.` + "\n" +
 									`- ` + "`" + `scope_not_evaluable` + "`" + `: the budget's window is longer than 12 months, or a gateway can't tell for any request that the budget covers it. The fields in ` + "`" + `unread_fields` + "`" + ` cause the second case.` + "\n" +
-									`- ` + "`" + `outranked` + "`" + `: a higher-priority budget, named in ` + "`" + `outranked_by` + "`" + `, could cover every caller, so this budget's rule could never apply.` + "\n" +
+									`- ` + "`" + `outranked` + "`" + `: no longer reported. Blocking ignores budget priority, so no budget outranks another. The value will be removed with ` + "`" + `priority` + "`" + `.` + "\n" +
 									`- ` + "`" + `rule_limit` + "`" + `: the budget has reached its limit, but the size limits on the gateway's rules leave no room for its rule.` + "\n" +
 									`- ` + "`" + `delivery_failed` + "`" + `: at least one gateway with blocking on isn't receiving new rules. The last check or update of its rules failed, a data plane rejected them, or the gateway no longer has the enforcement plugin's policy. Requests through that gateway that the current rules would refuse pass, while the other gateways keep blocking. A gateway that still has its policy keeps the rules it loaded last. A block it received before the failure can still refuse requests until its window ends. A gateway without its policy blocks nothing until a client turns blocking on for it again. The gateway's enforcement plugin names the error.`,
 							},
@@ -405,7 +410,7 @@ func (r *AICostBudgetResource) Schema(ctx context.Context, req resource.SchemaRe
 								},
 								MarkdownDescription: `Whether the budget can block requests.` + "\n" +
 									`` + "\n" +
-									`- ` + "`" + `off` + "`" + `: the budget is ` + "`" + `advisory` + "`" + `, or it is an exemption.` + "\n" +
+									`- ` + "`" + `off` + "`" + `: the budget is ` + "`" + `advisory` + "`" + `, or it is a deprecated exemption.` + "\n" +
 									`- ` + "`" + `not_enforced` + "`" + `: the budget is set to ` + "`" + `enforce` + "`" + `, but it doesn't block. ` + "`" + `reason` + "`" + ` says why.` + "\n" +
 									`- ` + "`" + `blocking` + "`" + `: the budget has reached its limit, or with ` + "`" + `each` + "`" + `, at least one derived budget has reached its limit. The service tells the gateways to refuse the requests that limit covers.` + "\n" +
 									`- ` + "`" + `armed` + "`" + `: the budget is enforced and blocks no one yet. It starts blocking once spend reaches its limit.` + "\n" +
@@ -501,21 +506,17 @@ func (r *AICostBudgetResource) Schema(ctx context.Context, req resource.SchemaRe
 						Default:  stringdefault.StaticString(`advisory`),
 						MarkdownDescription: `What the budget does when spend reaches the limit. ` + "`" + `advisory` + "`" + `, the default, lets spend continue past it. ` + "`" + `enforce` + "`" + ` refuses the requests the budget covers at the AI Gateways that have budget blocking turned on. The budget's ` + "`" + `enforcement` + "`" + ` says whether ` + "`" + `enforce` + "`" + ` applies.` + "\n" +
 							`` + "\n" +
-							`A request that sets ` + "`" + `enforce` + "`" + ` fails with ` + "`" + `400` + "`" + `, unless one of these holds:` + "\n" +
-							`` + "\n" +
-							`- The organization has budget blocking turned on.` + "\n" +
-							`- The request replaces a budget whose stored posture is already ` + "`" + `enforce` + "`" + `.` + "\n" +
-							`` + "\n" +
 							`With ` + "`" + `enforce` + "`" + `, the window must be at most 12 months.` + "\n" +
 							`possible known values include one of ["advisory", "enforce"]; Default: "advisory"`,
 					},
 					"priority": schema.Int64Attribute{
-						Computed: true,
-						Optional: true,
-						Default:  int64default.StaticInt64(100),
-						MarkdownDescription: `The budget's priority, from 1 (highest) to 100 (lowest). When an AI Gateway decides whether to block a request, only the matching budgets with the highest priority apply. A higher-priority limit or exemption therefore replaces lower-priority limits for the requests it covers. A client can filter and sort the budget list by priority.` + "\n" +
+						Computed:           true,
+						Optional:           true,
+						Default:            int64default.StaticInt64(100),
+						DeprecationMessage: `This will be removed in a future release, please migrate away from it as soon as possible`,
+						MarkdownDescription: `A number from 1 to 100 that the service stores and returns. Blocking ignores it: every matching ` + "`" + `enforce` + "`" + ` limit applies, and a budget's overrides raise or lift its own limit. Deprecated: the field will be removed.` + "\n" +
 							`` + "\n" +
-							`Defaults to ` + "`" + `100` + "`" + `.` + "\n" +
+							`Defaults to ` + "`" + `100` + "`" + `. A person's own budget must keep ` + "`" + `100` + "`" + `, and any other value fails with ` + "`" + `400` + "`" + `.` + "\n" +
 							`Default: 100`,
 						Validators: []validator.Int64{
 							int64validator.Between(1, 100),
@@ -642,7 +643,8 @@ func (r *AICostBudgetResource) Schema(ctx context.Context, req resource.SchemaRe
 				PlanModifiers: []planmodifier.Int64{
 					speakeasy_int64planmodifier.UseHoistedValue([]speakeasy_planmodifierutils.HoistedSource{speakeasy_planmodifierutils.HoistedSource{AssociatedTypePath: path.Root("limit"), FieldPath: path.Root("limit").AtName("priority")}, speakeasy_planmodifierutils.HoistedSource{AssociatedTypePath: path.Root("exempt"), FieldPath: path.Root("exempt").AtName("priority")}}),
 				},
-				Description: `The budget's priority, from 1 (highest) to 100 (lowest). When an AI Gateway decides whether to block a request, only the matching budgets with the highest priority apply. A higher-priority limit or exemption therefore replaces lower-priority limits for the requests it covers. A client can filter and sort the budget list by priority.`,
+				DeprecationMessage: `This will be removed in a future release, please migrate away from it as soon as possible`,
+				Description:        `A number from 1 to 100 that the service stores and returns. Blocking ignores it: every matching ` + "`" + `enforce` + "`" + ` limit applies, and a budget's overrides raise or lift its own limit. Deprecated: the field will be removed. A client can still filter and sort the budget list by it until then.`,
 			},
 			"updated_at": schema.StringAttribute{
 				Computed: true,

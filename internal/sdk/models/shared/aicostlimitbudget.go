@@ -127,7 +127,9 @@ type AICostLimitBudget struct {
 	ManagedBy map[string]string `json:"managed_by,omitempty"`
 	// The usage the budget covers.
 	Scope AICostLimitBudgetScope `json:"scope"`
-	// The budget's priority, from 1 (highest) to 100 (lowest). When an AI Gateway decides whether to block a request, only the matching budgets with the highest priority apply. A higher-priority limit or exemption therefore replaces lower-priority limits for the requests it covers. A client can filter and sort the budget list by priority.
+	// A number from 1 to 100 that the service stores and returns. Blocking ignores it: every matching `enforce` limit applies, and a budget's overrides raise or lift its own limit. Deprecated: the field will be removed. A client can still filter and sort the budget list by it until then.
+	//
+	// Deprecated: This will be removed in a future release, please migrate away from it as soon as possible.
 	Priority int64 `json:"priority"`
 	// The `id` of the user or system account that created the budget. The service records it. A person with a budget of their own can replace and delete only the budgets they created.
 	//
@@ -145,6 +147,8 @@ type AICostLimitBudget struct {
 	// What the budget does when spend reaches the limit. `enforcement` says whether `enforce` applies.
 	Posture AICostLimitBudgetPosture `json:"posture"`
 	// Always `null`, because only an exemption has `validity`.
+	//
+	// Deprecated: This will be removed in a future release, please migrate away from it as soon as possible.
 	//lint:ignore U1000 accessed via reflection for JSON marshaling
 	validity *string `const:"null" json:"validity"`
 	// Whether the budget can block requests at the AI Gateways, and if it can't, why. The service computes it; a request can't set it.

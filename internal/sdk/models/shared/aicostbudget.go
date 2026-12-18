@@ -16,9 +16,9 @@ const (
 	AICostBudgetTypeExempt AICostBudgetType = "exempt"
 )
 
-// AICostBudget - A budget sets a spending limit, or declares an exemption from limits, for part of the organization's AI usage. `scope` selects the usage it covers.
+// AICostBudget - A budget sets a spending limit for part of the organization's AI usage. `scope` selects the usage it covers.
 //
-// `effect` tells the two kinds apart. A limit budget carries its settings in `limit`, `window`, and `posture`, and an exemption carries the period it covers in `validity`. The fields of the other kind are `null`.
+// `effect` tells a limit budget apart from a deprecated exemption. A limit budget carries its settings in `limit`, `window`, and `posture`, and an exemption carries the period it covers in `validity`. The fields of the other kind are `null`.
 type AICostBudget struct {
 	AICostLimitBudget  *AICostLimitBudget  `queryParam:"inline" union:"member"`
 	AICostExemptBudget *AICostExemptBudget `queryParam:"inline" union:"member"`

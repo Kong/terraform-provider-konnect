@@ -98,11 +98,6 @@ func (w *Window) GetAnchoredAt() string {
 
 // Posture - What the budget does when spend reaches the limit. `advisory`, the default, lets spend continue past it. `enforce` refuses the requests the budget covers at the AI Gateways that have budget blocking turned on. The budget's `enforcement` says whether `enforce` applies.
 //
-// A request that sets `enforce` fails with `400`, unless one of these holds:
-//
-// - The organization has budget blocking turned on.
-// - The request replaces a budget whose stored posture is already `enforce`.
-//
 // With `enforce`, the window must be at most 12 months.
 type Posture string
 
@@ -143,9 +138,11 @@ type AICostLimitBudgetInput struct {
 	Labels map[string]*string `json:"labels,omitempty"`
 	// Identifies the tool that manages this resource, such as `{"tool": "terraform-provider-konnect"}`. The service stores the value and never acts on it. An omitted value on replacement resets to `{}`.
 	ManagedBy map[string]string `json:"managed_by,omitempty"`
-	// The budget's priority, from 1 (highest) to 100 (lowest). When an AI Gateway decides whether to block a request, only the matching budgets with the highest priority apply. A higher-priority limit or exemption therefore replaces lower-priority limits for the requests it covers. A client can filter and sort the budget list by priority.
+	// A number from 1 to 100 that the service stores and returns. Blocking ignores it: every matching `enforce` limit applies, and a budget's overrides raise or lift its own limit. Deprecated: the field will be removed.
 	//
-	// Defaults to `100`.
+	// Defaults to `100`. A person's own budget must keep `100`, and any other value fails with `400`.
+	//
+	// Deprecated: This will be removed in a future release, please migrate away from it as soon as possible.
 	Priority *int64 `default:"100" json:"priority"`
 	// The usage the budget covers.
 	//
@@ -161,11 +158,6 @@ type AICostLimitBudgetInput struct {
 	// A replacement can change it, which can move the current window's start and end.
 	Window Window `json:"window"`
 	// What the budget does when spend reaches the limit. `advisory`, the default, lets spend continue past it. `enforce` refuses the requests the budget covers at the AI Gateways that have budget blocking turned on. The budget's `enforcement` says whether `enforce` applies.
-	//
-	// A request that sets `enforce` fails with `400`, unless one of these holds:
-	//
-	// - The organization has budget blocking turned on.
-	// - The request replaces a budget whose stored posture is already `enforce`.
 	//
 	// With `enforce`, the window must be at most 12 months.
 	Posture *Posture `default:"advisory" json:"posture"`

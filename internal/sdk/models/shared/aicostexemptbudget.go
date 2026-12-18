@@ -42,7 +42,9 @@ func (a *AICostExemptBudgetScope) GetEach() *string {
 	return a.Each
 }
 
-// AICostExemptBudgetValidity - The period the exemption covers, from `starts_at` until `ends_at`.
+// AICostExemptBudgetValidity - The period the exemption covers, from `starts_at` until `ends_at`. Blocking ignores it. Deprecated: it will be removed with exemptions.
+//
+// Deprecated: This will be removed in a future release, please migrate away from it as soon as possible.
 type AICostExemptBudgetValidity struct {
 	// When the exemption starts. An RFC 3339 timestamp in UTC, or a date-time with a UTC offset and an IANA time zone in brackets, such as `2026-08-16T00:00:00+02:00[Europe/Budapest]`.
 	//
@@ -77,7 +79,9 @@ func (a *AICostExemptBudgetValidity) GetEndsAt() string {
 	return a.EndsAt
 }
 
-// AICostExemptBudget - An exemption declares that the usage in its scope is exempt from limits for a limited time. It sets no limit. The service stores and lists exemptions, but they change no balance or notification.
+// AICostExemptBudget - An exemption names usage and a period. It sets no limit. The service stores and lists exemptions, but they change no block, balance, or notification. Deprecated: exemptions will be removed. An `unlimited` override with an end lifts one budget's limit for a period.
+//
+// Deprecated: This will be removed in a future release, please migrate away from it as soon as possible.
 type AICostExemptBudget struct {
 	// Contains a unique identifier used for this resource.
 	ID string `json:"id"`
@@ -89,7 +93,9 @@ type AICostExemptBudget struct {
 	ManagedBy map[string]string `json:"managed_by"`
 	// The usage the budget covers.
 	Scope AICostExemptBudgetScope `json:"scope"`
-	// The budget's priority, from 1 (highest) to 100 (lowest). When an AI Gateway decides whether to block a request, only the matching budgets with the highest priority apply. A higher-priority limit or exemption therefore replaces lower-priority limits for the requests it covers. A client can filter and sort the budget list by priority.
+	// A number from 1 to 100 that the service stores and returns. Blocking ignores it: every matching `enforce` limit applies, and a budget's overrides raise or lift its own limit. Deprecated: the field will be removed. A client can still filter and sort the budget list by it until then.
+	//
+	// Deprecated: This will be removed in a future release, please migrate away from it as soon as possible.
 	Priority int64 `json:"priority"`
 	// The `id` of the user or system account that created the budget. The service records it. A person with a budget of their own can replace and delete only the budgets they created.
 	//
@@ -110,7 +116,9 @@ type AICostExemptBudget struct {
 	window *string `const:"null" json:"window"`
 	// Always `null`, because an exemption has no posture.
 	Posture *string `default:"null" json:"posture"`
-	// The period the exemption covers, from `starts_at` until `ends_at`.
+	// The period the exemption covers, from `starts_at` until `ends_at`. Blocking ignores it. Deprecated: it will be removed with exemptions.
+	//
+	// Deprecated: This will be removed in a future release, please migrate away from it as soon as possible.
 	Validity AICostExemptBudgetValidity `json:"validity"`
 	// Whether the budget can block requests at the AI Gateways, and if it can't, why. The service computes it; a request can't set it.
 	Enforcement AICostBudgetEnforcement `json:"enforcement"`
