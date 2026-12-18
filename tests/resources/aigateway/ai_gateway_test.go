@@ -41,22 +41,28 @@ func TestAIGateway(t *testing.T) {
 					Config:          providerConfigUs,
 					ConfigDirectory: config.TestNameDirectory(),
 					Check: resource.ComposeAggregateTestCheckFunc(
+						resource.TestCheckResourceAttr("konnect_ai_gateway_settings.my_aigatewaysettings", "observability.access_logs.enabled", "true"),
+						resource.TestCheckResourceAttr("konnect_ai_gateway_settings.my_aigatewaysettings", "observability.payload_capture.sampling_rule", "consumer.username == 'support-bot'"),
 						resource.TestCheckResourceAttr("konnect_ai_gateway_settings.my_aigatewaysettings", "access_policy_engine.enabled", "true"),
 						resource.TestCheckResourceAttr("konnect_ai_gateway_settings.my_aigatewaysettings", "budget_status.exposed", "false"),
 					),
 				},
 				{
-					// Turn the access policy engine off
+					// Turn access logs and the access policy engine off
 					Config:          providerConfigUs,
 					ConfigDirectory: config.TestStepDirectory(),
 					Check: resource.ComposeAggregateTestCheckFunc(
+						resource.TestCheckResourceAttr("konnect_ai_gateway_settings.my_aigatewaysettings", "observability.access_logs.enabled", "false"),
 						resource.TestCheckResourceAttr("konnect_ai_gateway_settings.my_aigatewaysettings", "access_policy_engine.enabled", "false"),
 					),
 				},
 				{
+					// Remove access_logs from the config
 					Config:          providerConfigUs,
 					ConfigDirectory: config.TestStepDirectory(),
 					Check: resource.ComposeAggregateTestCheckFunc(
+						resource.TestCheckNoResourceAttr("konnect_ai_gateway_settings.my_aigatewaysettings", "observability.access_logs"),
+						resource.TestCheckResourceAttr("konnect_ai_gateway_settings.my_aigatewaysettings", "observability.payload_capture.enabled", "true"),
 						// An empty budget_status resets exposed to its default, false.
 						resource.TestCheckResourceAttr("konnect_ai_gateway_settings.my_aigatewaysettings", "budget_status.exposed", "false"),
 					),
