@@ -137,6 +137,19 @@ func (e GenaiCategory) ToPointer() *GenaiCategory {
 	return &e
 }
 
+// GenaiCategoryValues returns every known GenaiCategory value in schema order.
+func GenaiCategoryValues() []GenaiCategory {
+	return []GenaiCategory{
+		GenaiCategoryAudioSpeech,
+		GenaiCategoryAudioTranscription,
+		GenaiCategoryImageGeneration,
+		GenaiCategoryRealtimeGeneration,
+		GenaiCategoryTextEmbeddings,
+		GenaiCategoryTextGeneration,
+		GenaiCategoryVideoGeneration,
+	}
+}
+
 // IsExact returns true if the value matches a known enum value, false otherwise.
 func (e *GenaiCategory) IsExact() bool {
 	if e != nil {
@@ -162,6 +175,18 @@ const (
 
 func (e AiPromptGuardPluginLlmFormat) ToPointer() *AiPromptGuardPluginLlmFormat {
 	return &e
+}
+
+// AiPromptGuardPluginLlmFormatValues returns every known AiPromptGuardPluginLlmFormat value in schema order.
+func AiPromptGuardPluginLlmFormatValues() []AiPromptGuardPluginLlmFormat {
+	return []AiPromptGuardPluginLlmFormat{
+		AiPromptGuardPluginLlmFormatAnthropic,
+		AiPromptGuardPluginLlmFormatBedrock,
+		AiPromptGuardPluginLlmFormatCohere,
+		AiPromptGuardPluginLlmFormatGemini,
+		AiPromptGuardPluginLlmFormatHuggingface,
+		AiPromptGuardPluginLlmFormatOpenai,
+	}
 }
 
 // IsExact returns true if the value matches a known enum value, false otherwise.
@@ -309,6 +334,16 @@ const (
 
 func (e AiPromptGuardPluginProtocols) ToPointer() *AiPromptGuardPluginProtocols {
 	return &e
+}
+
+// AiPromptGuardPluginProtocolsValues returns every known AiPromptGuardPluginProtocols value in schema order.
+func AiPromptGuardPluginProtocolsValues() []AiPromptGuardPluginProtocols {
+	return []AiPromptGuardPluginProtocols{
+		AiPromptGuardPluginProtocolsGrpc,
+		AiPromptGuardPluginProtocolsGrpcs,
+		AiPromptGuardPluginProtocolsHTTP,
+		AiPromptGuardPluginProtocolsHTTPS,
+	}
 }
 
 // IsExact returns true if the value matches a known enum value, false otherwise.

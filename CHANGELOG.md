@@ -1,5 +1,35 @@
 # Changelog
 
+## 3.32.0
+> Released 2026/12/18
+
+# BREAKING CHANGES
+* NA
+
+# Features
+* Add support for AI Gateway 2.4
+    * Add support for bot detection settings and rules using the `konnect_bot_detector_settings` and `konnect_bot_detector_rule` resources
+    * Add support for AI cost attribution and enforcement plugins using the `konnect_ai_cost_attribution_plugin` and `konnect_ai_cost_enforcement_plugin` resources
+    * Add support for budget overrides using the `konnect_ai_cost_budget_override` resource, and budget blocking fields `posture` and `enforcement` in `konnect_ai_cost_budget`
+    * Add support for AI Gateway-wide settings using the `konnect_ai_gateway_settings` resource, including access policy engine, budget status and observability settings
+    * Add support for `session_affinity` and its local and Redis storage in `konnect_ai_gateway_model` balancing
+    * Add support for upstream load balancing with `targets`, `balancer`, `path` and `protocol` in `konnect_ai_gateway_agent` and `konnect_ai_gateway_mcp_server`
+    * Add support for `header_auth_schemes`, shared principal cache (`principals_cache`) and Token Vault datastores in `konnect_ai_gateway_auth_strategy`
+    * Add support for `listed` in `konnect_ai_gateway_model` targets, and per-modality `input_cost_list`, `output_cost_list`, `cache_read_cost_list` and per-TTL `cache_write_cost_list` additions
+* Add support for the Fireworks, Meta and Together AI model providers and Token Vault upstream credentials in `konnect_ai_gateway_model_provider`
+* Add support for the Konnect webhook notification channel using `konnect_webhook` in `konnect_ai_cost_notification_channel`
+* Add support for notification recipients using `recipients` in `konnect_ai_cost_budget_notification_rule`
+* Add support for the `konnect_identity_acl` resource to manage definition and raw CEDAR ACLs
+* Add support for `kind` in `konnect_identity_group`, `konnect_identity_group_membership` and `konnect_identity_principal`, and deprecate `type` in favour of `kind` and `entity_type`
+* Add support for `metadata` and `owner` in `konnect_identity_group_api_key`
+* Add support for Workspace and AI Gateway roles in `konnect_user_role`, `konnect_team_role` and `konnect_system_account_role`
+* Add support for `managed_by` in `konnect_cloud_gateway_configuration`, `konnect_cloud_gateway_custom_domain`, `konnect_cloud_gateway_network`, `konnect_cloud_gateway_private_dns`, `konnect_cloud_gateway_transit_gateway`, `konnect_identity_provider` and `konnect_system_account`
+* Deprecate `exempt`, `priority` and `validity` in `konnect_ai_cost_budget`, `identity_providers` and `llama2` in `konnect_ai_gateway_model`, and `allow_plaintext` in `konnect_event_gateway_listener_policy_tls_server`
+
+# Bug Fixes
+* Mark `password` as sensitive in `konnect_ai_gateway_model_provider` and `konnect_ai_gateway_mcp_server`
+* Update `konnect_identity_vault_provider` in place when `registration_endpoint` changes, instead of replacing the resource
+
 ## 3.31.0
 > Released 2026/12/02
 

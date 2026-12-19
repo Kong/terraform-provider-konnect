@@ -12,6 +12,7 @@ type IdentityProvider struct {
 	Enabled   types.Bool              `tfsdk:"enabled"`
 	ID        types.String            `tfsdk:"id"`
 	LoginPath types.String            `tfsdk:"login_path"`
+	ManagedBy map[string]types.String `tfsdk:"managed_by"`
 	Type      types.String            `tfsdk:"type"`
 	UpdatedAt types.String            `tfsdk:"updated_at"`
 }

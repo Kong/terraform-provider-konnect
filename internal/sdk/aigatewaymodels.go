@@ -83,6 +83,7 @@ func (s *AIGatewayModels) CreateAiGatewayModel(ctx context.Context, request oper
 		defer cancel()
 	}
 
+	ctx = utils.WithOperation(ctx, "create-ai-gateway-model")
 	req, err := http.NewRequestWithContext(ctx, "POST", opURL, bodyReader)
 	if err != nil {
 		return nil, fmt.Errorf("error creating request: %w", err)
@@ -710,6 +711,7 @@ func (s *AIGatewayModels) UpdateAiGatewayModel(ctx context.Context, request oper
 		defer cancel()
 	}
 
+	ctx = utils.WithOperation(ctx, "update-ai-gateway-model")
 	req, err := http.NewRequestWithContext(ctx, "PUT", opURL, bodyReader)
 	if err != nil {
 		return nil, fmt.Errorf("error creating request: %w", err)
@@ -935,6 +937,27 @@ func (s *AIGatewayModels) UpdateAiGatewayModel(ctx context.Context, request oper
 			}
 
 			res.NotFoundError = &out
+		default:
+			rawBody, err := utils.ConsumeRawBody(httpRes)
+			if err != nil {
+				return nil, err
+			}
+			return nil, errors.NewSDKError(fmt.Sprintf("unknown content-type received: %s", httpRes.Header.Get("Content-Type")), httpRes.StatusCode, string(rawBody), httpRes)
+		}
+	case httpRes.StatusCode == 409:
+		switch {
+		case utils.MatchContentType(httpRes.Header.Get("Content-Type"), `application/problem+json`):
+			rawBody, err := utils.ConsumeRawBody(httpRes)
+			if err != nil {
+				return nil, err
+			}
+
+			var out shared.ConflictError
+			if err := utils.UnmarshalJsonFromResponseBody(bytes.NewBuffer(rawBody), &out, ""); err != nil {
+				return nil, err
+			}
+
+			res.ConflictError = &out
 		default:
 			rawBody, err := utils.ConsumeRawBody(httpRes)
 			if err != nil {

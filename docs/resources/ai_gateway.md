@@ -62,11 +62,16 @@ Keys and values must not contain spaces or control characters.
 
 Data planes older than this version still connect for topology visibility.
 
+Can only be set when deployment_type is `hybrid`. For `managed` and `serverless` deployments, Konnect manages this value and it is read-only.
+
 When not specified, the latest generally available runtime version is used.
 
 When runtime_auto_upgrade is enabled (the default), this value is raised automatically to track the minimum runtime version reported across connected data planes, so any value set here may be superseded as the fleet upgrades.
 - `proxy_urls` (Attributes Set) Array of proxy URLs associated with reaching the data-planes connected to a control-plane. (see [below for nested schema](#nestedatt--proxy_urls))
-- `runtime_auto_upgrade` (Boolean) Whether the control plane should automatically raise min_runtime_version to match the DP fleet's minimum runtime version (the lowest AI Gateway runtime version reported across all connected data planes) as that value increases. Default: true
+- `runtime_auto_upgrade` (Boolean) Whether the control plane should automatically raise min_runtime_version to match the DP fleet's minimum runtime version (the lowest AI Gateway runtime version reported across all connected data planes) as that value increases.
+
+Can only be set when deployment_type is `hybrid`. For `managed` and `serverless` deployments, Konnect manages runtime upgrades and this value is read-only.
+Default: true
 
 ### Read-Only
 

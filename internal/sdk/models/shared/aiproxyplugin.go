@@ -132,6 +132,14 @@ func (e ParamLocation) ToPointer() *ParamLocation {
 	return &e
 }
 
+// ParamLocationValues returns every known ParamLocation value in schema order.
+func ParamLocationValues() []ParamLocation {
+	return []ParamLocation{
+		ParamLocationBody,
+		ParamLocationQuery,
+	}
+}
+
 // IsExact returns true if the value matches a known enum value, false otherwise.
 func (e *ParamLocation) IsExact() bool {
 	if e != nil {
@@ -317,6 +325,18 @@ func (e AiProxyPluginGenaiCategory) ToPointer() *AiProxyPluginGenaiCategory {
 	return &e
 }
 
+// AiProxyPluginGenaiCategoryValues returns every known AiProxyPluginGenaiCategory value in schema order.
+func AiProxyPluginGenaiCategoryValues() []AiProxyPluginGenaiCategory {
+	return []AiProxyPluginGenaiCategory{
+		AiProxyPluginGenaiCategoryAudioSpeech,
+		AiProxyPluginGenaiCategoryAudioTranscription,
+		AiProxyPluginGenaiCategoryImageGeneration,
+		AiProxyPluginGenaiCategoryTextEmbeddings,
+		AiProxyPluginGenaiCategoryTextGeneration,
+		AiProxyPluginGenaiCategoryVideoGeneration,
+	}
+}
+
 // IsExact returns true if the value matches a known enum value, false otherwise.
 func (e *AiProxyPluginGenaiCategory) IsExact() bool {
 	if e != nil {
@@ -342,6 +362,18 @@ const (
 
 func (e AiProxyPluginLlmFormat) ToPointer() *AiProxyPluginLlmFormat {
 	return &e
+}
+
+// AiProxyPluginLlmFormatValues returns every known AiProxyPluginLlmFormat value in schema order.
+func AiProxyPluginLlmFormatValues() []AiProxyPluginLlmFormat {
+	return []AiProxyPluginLlmFormat{
+		AiProxyPluginLlmFormatAnthropic,
+		AiProxyPluginLlmFormatBedrock,
+		AiProxyPluginLlmFormatCohere,
+		AiProxyPluginLlmFormatGemini,
+		AiProxyPluginLlmFormatHuggingface,
+		AiProxyPluginLlmFormatOpenai,
+	}
 }
 
 // IsExact returns true if the value matches a known enum value, false otherwise.
@@ -525,6 +557,17 @@ const (
 
 func (e AiProxyPluginEmbeddingInputType) ToPointer() *AiProxyPluginEmbeddingInputType {
 	return &e
+}
+
+// AiProxyPluginEmbeddingInputTypeValues returns every known AiProxyPluginEmbeddingInputType value in schema order.
+func AiProxyPluginEmbeddingInputTypeValues() []AiProxyPluginEmbeddingInputType {
+	return []AiProxyPluginEmbeddingInputType{
+		AiProxyPluginEmbeddingInputTypeClassification,
+		AiProxyPluginEmbeddingInputTypeClustering,
+		AiProxyPluginEmbeddingInputTypeImage,
+		AiProxyPluginEmbeddingInputTypeSearchDocument,
+		AiProxyPluginEmbeddingInputTypeSearchQuery,
+	}
 }
 
 // IsExact returns true if the value matches a known enum value, false otherwise.
@@ -751,6 +794,15 @@ func (e Llama2Format) ToPointer() *Llama2Format {
 	return &e
 }
 
+// Llama2FormatValues returns every known Llama2Format value in schema order.
+func Llama2FormatValues() []Llama2Format {
+	return []Llama2Format{
+		Llama2FormatOllama,
+		Llama2FormatOpenai,
+		Llama2FormatRaw,
+	}
+}
+
 // IsExact returns true if the value matches a known enum value, false otherwise.
 func (e *Llama2Format) IsExact() bool {
 	if e != nil {
@@ -772,6 +824,14 @@ const (
 
 func (e MistralFormat) ToPointer() *MistralFormat {
 	return &e
+}
+
+// MistralFormatValues returns every known MistralFormat value in schema order.
+func MistralFormatValues() []MistralFormat {
+	return []MistralFormat{
+		MistralFormatOllama,
+		MistralFormatOpenai,
+	}
 }
 
 // IsExact returns true if the value matches a known enum value, false otherwise.
@@ -1085,6 +1145,28 @@ func (e AiProxyPluginProvider) ToPointer() *AiProxyPluginProvider {
 	return &e
 }
 
+// AiProxyPluginProviderValues returns every known AiProxyPluginProvider value in schema order.
+func AiProxyPluginProviderValues() []AiProxyPluginProvider {
+	return []AiProxyPluginProvider{
+		AiProxyPluginProviderAnthropic,
+		AiProxyPluginProviderAzure,
+		AiProxyPluginProviderBedrock,
+		AiProxyPluginProviderCerebras,
+		AiProxyPluginProviderCohere,
+		AiProxyPluginProviderDashscope,
+		AiProxyPluginProviderDatabricks,
+		AiProxyPluginProviderDeepseek,
+		AiProxyPluginProviderGemini,
+		AiProxyPluginProviderHuggingface,
+		AiProxyPluginProviderLlama2,
+		AiProxyPluginProviderMistral,
+		AiProxyPluginProviderOllama,
+		AiProxyPluginProviderOpenai,
+		AiProxyPluginProviderVllm,
+		AiProxyPluginProviderXai,
+	}
+}
+
 // IsExact returns true if the value matches a known enum value, false otherwise.
 func (e *AiProxyPluginProvider) IsExact() bool {
 	if e != nil {
@@ -1159,6 +1241,15 @@ func (e AiProxyPluginResponseStreaming) ToPointer() *AiProxyPluginResponseStream
 	return &e
 }
 
+// AiProxyPluginResponseStreamingValues returns every known AiProxyPluginResponseStreaming value in schema order.
+func AiProxyPluginResponseStreamingValues() []AiProxyPluginResponseStreaming {
+	return []AiProxyPluginResponseStreaming{
+		AiProxyPluginResponseStreamingAllow,
+		AiProxyPluginResponseStreamingAlways,
+		AiProxyPluginResponseStreamingDeny,
+	}
+}
+
 // IsExact returns true if the value matches a known enum value, false otherwise.
 func (e *AiProxyPluginResponseStreaming) IsExact() bool {
 	if e != nil {
@@ -1193,6 +1284,27 @@ const (
 
 func (e RouteType) ToPointer() *RouteType {
 	return &e
+}
+
+// RouteTypeValues returns every known RouteType value in schema order.
+func RouteTypeValues() []RouteType {
+	return []RouteType{
+		RouteTypeAudioV1AudioSpeech,
+		RouteTypeAudioV1AudioTranscriptions,
+		RouteTypeAudioV1AudioTranslations,
+		RouteTypeImageV1ImagesEdits,
+		RouteTypeImageV1ImagesGenerations,
+		RouteTypeLlmV1Assistants,
+		RouteTypeLlmV1Batches,
+		RouteTypeLlmV1Chat,
+		RouteTypeLlmV1Completions,
+		RouteTypeLlmV1Embeddings,
+		RouteTypeLlmV1Files,
+		RouteTypeLlmV1Responses,
+		RouteTypePreserve,
+		RouteTypeRealtimeV1Realtime,
+		RouteTypeVideoV1VideosGenerations,
+	}
 }
 
 // IsExact returns true if the value matches a known enum value, false otherwise.
@@ -1357,6 +1469,18 @@ const (
 
 func (e AiProxyPluginProtocols) ToPointer() *AiProxyPluginProtocols {
 	return &e
+}
+
+// AiProxyPluginProtocolsValues returns every known AiProxyPluginProtocols value in schema order.
+func AiProxyPluginProtocolsValues() []AiProxyPluginProtocols {
+	return []AiProxyPluginProtocols{
+		AiProxyPluginProtocolsGrpc,
+		AiProxyPluginProtocolsGrpcs,
+		AiProxyPluginProtocolsHTTP,
+		AiProxyPluginProtocolsHTTPS,
+		AiProxyPluginProtocolsWs,
+		AiProxyPluginProtocolsWss,
+	}
 }
 
 // IsExact returns true if the value matches a known enum value, false otherwise.

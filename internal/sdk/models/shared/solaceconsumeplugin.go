@@ -134,6 +134,14 @@ func (e AckMode) ToPointer() *AckMode {
 	return &e
 }
 
+// AckModeValues returns every known AckMode value in schema order.
+func AckModeValues() []AckMode {
+	return []AckMode{
+		AckModeAuto,
+		AckModeClient,
+	}
+}
+
 // IsExact returns true if the value matches a known enum value, false otherwise.
 func (e *AckMode) IsExact() bool {
 	if e != nil {
@@ -154,6 +162,13 @@ const (
 
 func (e SolaceConsumePluginType) ToPointer() *SolaceConsumePluginType {
 	return &e
+}
+
+// SolaceConsumePluginTypeValues returns every known SolaceConsumePluginType value in schema order.
+func SolaceConsumePluginTypeValues() []SolaceConsumePluginType {
+	return []SolaceConsumePluginType{
+		SolaceConsumePluginTypeQueue,
+	}
 }
 func (e *SolaceConsumePluginType) UnmarshalJSON(data []byte) error {
 	var v string
@@ -301,6 +316,16 @@ func (e SolaceConsumePluginMode) ToPointer() *SolaceConsumePluginMode {
 	return &e
 }
 
+// SolaceConsumePluginModeValues returns every known SolaceConsumePluginMode value in schema order.
+func SolaceConsumePluginModeValues() []SolaceConsumePluginMode {
+	return []SolaceConsumePluginMode{
+		SolaceConsumePluginModeAuto,
+		SolaceConsumePluginModePolling,
+		SolaceConsumePluginModeServerSentEvents,
+		SolaceConsumePluginModeWebsocket,
+	}
+}
+
 // IsExact returns true if the value matches a known enum value, false otherwise.
 func (e *SolaceConsumePluginMode) IsExact() bool {
 	if e != nil {
@@ -417,6 +442,16 @@ const (
 
 func (e SolaceConsumePluginScheme) ToPointer() *SolaceConsumePluginScheme {
 	return &e
+}
+
+// SolaceConsumePluginSchemeValues returns every known SolaceConsumePluginScheme value in schema order.
+func SolaceConsumePluginSchemeValues() []SolaceConsumePluginScheme {
+	return []SolaceConsumePluginScheme{
+		SolaceConsumePluginSchemeBasic,
+		SolaceConsumePluginSchemeClientCredentials,
+		SolaceConsumePluginSchemeNone,
+		SolaceConsumePluginSchemeOauth2,
+	}
 }
 
 // IsExact returns true if the value matches a known enum value, false otherwise.
@@ -752,6 +787,16 @@ const (
 
 func (e SolaceConsumePluginProtocols) ToPointer() *SolaceConsumePluginProtocols {
 	return &e
+}
+
+// SolaceConsumePluginProtocolsValues returns every known SolaceConsumePluginProtocols value in schema order.
+func SolaceConsumePluginProtocolsValues() []SolaceConsumePluginProtocols {
+	return []SolaceConsumePluginProtocols{
+		SolaceConsumePluginProtocolsGrpc,
+		SolaceConsumePluginProtocolsGrpcs,
+		SolaceConsumePluginProtocolsHTTP,
+		SolaceConsumePluginProtocolsHTTPS,
+	}
 }
 
 // IsExact returns true if the value matches a known enum value, false otherwise.

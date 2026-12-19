@@ -3,6 +3,6 @@
 package types
 
 type EventGatewayKeySource struct {
-	Aws    *CreateAPIProductDocumentDTOMetadata `queryParam:"inline" tfsdk:"aws"`
-	Static *CreateAPIProductDocumentDTOMetadata `queryParam:"inline" tfsdk:"static"`
+	Aws    *AIGatewaySessionAffinityStorageLocal `queryParam:"inline" tfsdk:"aws"`
+	Static *AIGatewaySessionAffinityStorageLocal `queryParam:"inline" tfsdk:"static"`
 }

@@ -114,6 +114,15 @@ type UpdateIdentityProvider struct {
 	// The path used for initiating login requests with the identity provider.
 	LoginPath *string                       `json:"login_path,omitempty"`
 	Config    *UpdateIdentityProviderConfig `json:"config,omitempty"`
+	// Stores information about what manages this entity, such as the tool or system responsible for its lifecycle (for example, `terraform`).
+	//
+	// Set a key's value to `null` to remove it.
+	//
+	// Keys must be 1–63 characters long, start and end with an alphanumeric character, and may contain dashes (`-`), underscores (`_`), and dots (`.`).
+	// Values must be 1–127 characters long. Value can be null.
+	// Keys and values must not contain spaces or control characters.
+	//
+	ManagedBy map[string]*string `json:"managed_by,omitempty"`
 }
 
 func (u UpdateIdentityProvider) MarshalJSON() ([]byte, error) {
@@ -146,4 +155,11 @@ func (u *UpdateIdentityProvider) GetConfig() *UpdateIdentityProviderConfig {
 		return nil
 	}
 	return u.Config
+}
+
+func (u *UpdateIdentityProvider) GetManagedBy() map[string]*string {
+	if u == nil {
+		return nil
+	}
+	return u.ManagedBy
 }

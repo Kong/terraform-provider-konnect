@@ -17,6 +17,14 @@ func (e DomainVerificationMethod) ToPointer() *DomainVerificationMethod {
 	return &e
 }
 
+// DomainVerificationMethodValues returns every known DomainVerificationMethod value in schema order.
+func DomainVerificationMethodValues() []DomainVerificationMethod {
+	return []DomainVerificationMethod{
+		DomainVerificationMethodCustomCertificate,
+		DomainVerificationMethodHTTP,
+	}
+}
+
 // IsExact returns true if the value matches a known enum value, false otherwise.
 func (e *DomainVerificationMethod) IsExact() bool {
 	if e != nil {

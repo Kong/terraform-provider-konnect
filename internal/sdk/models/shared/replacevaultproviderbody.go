@@ -21,6 +21,11 @@ type ReplaceVaultProviderBody struct {
 	TokenEndpoint *string `json:"token_endpoint,omitempty"`
 	// Overrides the template authorization endpoint.
 	AuthorizationEndpoint *string `json:"authorization_endpoint,omitempty"`
+	// **Pre-release Feature**
+	// This feature is currently in beta and is subject to change.
+	//
+	// Overrides the template DCR registration endpoint. A replace that omits this field resets the override to the template default, unless the provider is DCR-registered and its template has no registration endpoint, in which case the stored override is kept.
+	RegistrationEndpoint *string `json:"registration_endpoint,omitempty"`
 	// Requested OAuth scopes. Defaults to the full set of template default scopes when omitted. Each scope must be a valid RFC 6749 §3.3 scope-token.
 	Scopes         []string `json:"scopes,omitempty"`
 	CredentialType *string  `default:"user" json:"credential_type"`
@@ -88,6 +93,13 @@ func (r *ReplaceVaultProviderBody) GetAuthorizationEndpoint() *string {
 		return nil
 	}
 	return r.AuthorizationEndpoint
+}
+
+func (r *ReplaceVaultProviderBody) GetRegistrationEndpoint() *string {
+	if r == nil {
+		return nil
+	}
+	return r.RegistrationEndpoint
 }
 
 func (r *ReplaceVaultProviderBody) GetScopes() []string {

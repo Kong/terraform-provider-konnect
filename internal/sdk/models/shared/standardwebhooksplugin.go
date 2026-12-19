@@ -188,6 +188,16 @@ func (e StandardWebhooksPluginProtocols) ToPointer() *StandardWebhooksPluginProt
 	return &e
 }
 
+// StandardWebhooksPluginProtocolsValues returns every known StandardWebhooksPluginProtocols value in schema order.
+func StandardWebhooksPluginProtocolsValues() []StandardWebhooksPluginProtocols {
+	return []StandardWebhooksPluginProtocols{
+		StandardWebhooksPluginProtocolsGrpc,
+		StandardWebhooksPluginProtocolsGrpcs,
+		StandardWebhooksPluginProtocolsHTTP,
+		StandardWebhooksPluginProtocolsHTTPS,
+	}
+}
+
 // IsExact returns true if the value matches a known enum value, false otherwise.
 func (e *StandardWebhooksPluginProtocols) IsExact() bool {
 	if e != nil {

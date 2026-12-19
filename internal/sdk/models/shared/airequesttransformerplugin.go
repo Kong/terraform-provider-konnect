@@ -132,6 +132,14 @@ func (e AiRequestTransformerPluginParamLocation) ToPointer() *AiRequestTransform
 	return &e
 }
 
+// AiRequestTransformerPluginParamLocationValues returns every known AiRequestTransformerPluginParamLocation value in schema order.
+func AiRequestTransformerPluginParamLocationValues() []AiRequestTransformerPluginParamLocation {
+	return []AiRequestTransformerPluginParamLocation{
+		AiRequestTransformerPluginParamLocationBody,
+		AiRequestTransformerPluginParamLocationQuery,
+	}
+}
+
 // IsExact returns true if the value matches a known enum value, false otherwise.
 func (e *AiRequestTransformerPluginParamLocation) IsExact() bool {
 	if e != nil {
@@ -473,6 +481,17 @@ func (e AiRequestTransformerPluginEmbeddingInputType) ToPointer() *AiRequestTran
 	return &e
 }
 
+// AiRequestTransformerPluginEmbeddingInputTypeValues returns every known AiRequestTransformerPluginEmbeddingInputType value in schema order.
+func AiRequestTransformerPluginEmbeddingInputTypeValues() []AiRequestTransformerPluginEmbeddingInputType {
+	return []AiRequestTransformerPluginEmbeddingInputType{
+		AiRequestTransformerPluginEmbeddingInputTypeClassification,
+		AiRequestTransformerPluginEmbeddingInputTypeClustering,
+		AiRequestTransformerPluginEmbeddingInputTypeImage,
+		AiRequestTransformerPluginEmbeddingInputTypeSearchDocument,
+		AiRequestTransformerPluginEmbeddingInputTypeSearchQuery,
+	}
+}
+
 // IsExact returns true if the value matches a known enum value, false otherwise.
 func (e *AiRequestTransformerPluginEmbeddingInputType) IsExact() bool {
 	if e != nil {
@@ -697,6 +716,15 @@ func (e AiRequestTransformerPluginLlama2Format) ToPointer() *AiRequestTransforme
 	return &e
 }
 
+// AiRequestTransformerPluginLlama2FormatValues returns every known AiRequestTransformerPluginLlama2Format value in schema order.
+func AiRequestTransformerPluginLlama2FormatValues() []AiRequestTransformerPluginLlama2Format {
+	return []AiRequestTransformerPluginLlama2Format{
+		AiRequestTransformerPluginLlama2FormatOllama,
+		AiRequestTransformerPluginLlama2FormatOpenai,
+		AiRequestTransformerPluginLlama2FormatRaw,
+	}
+}
+
 // IsExact returns true if the value matches a known enum value, false otherwise.
 func (e *AiRequestTransformerPluginLlama2Format) IsExact() bool {
 	if e != nil {
@@ -718,6 +746,14 @@ const (
 
 func (e AiRequestTransformerPluginMistralFormat) ToPointer() *AiRequestTransformerPluginMistralFormat {
 	return &e
+}
+
+// AiRequestTransformerPluginMistralFormatValues returns every known AiRequestTransformerPluginMistralFormat value in schema order.
+func AiRequestTransformerPluginMistralFormatValues() []AiRequestTransformerPluginMistralFormat {
+	return []AiRequestTransformerPluginMistralFormat{
+		AiRequestTransformerPluginMistralFormatOllama,
+		AiRequestTransformerPluginMistralFormatOpenai,
+	}
 }
 
 // IsExact returns true if the value matches a known enum value, false otherwise.
@@ -1031,6 +1067,28 @@ func (e AiRequestTransformerPluginProvider) ToPointer() *AiRequestTransformerPlu
 	return &e
 }
 
+// AiRequestTransformerPluginProviderValues returns every known AiRequestTransformerPluginProvider value in schema order.
+func AiRequestTransformerPluginProviderValues() []AiRequestTransformerPluginProvider {
+	return []AiRequestTransformerPluginProvider{
+		AiRequestTransformerPluginProviderAnthropic,
+		AiRequestTransformerPluginProviderAzure,
+		AiRequestTransformerPluginProviderBedrock,
+		AiRequestTransformerPluginProviderCerebras,
+		AiRequestTransformerPluginProviderCohere,
+		AiRequestTransformerPluginProviderDashscope,
+		AiRequestTransformerPluginProviderDatabricks,
+		AiRequestTransformerPluginProviderDeepseek,
+		AiRequestTransformerPluginProviderGemini,
+		AiRequestTransformerPluginProviderHuggingface,
+		AiRequestTransformerPluginProviderLlama2,
+		AiRequestTransformerPluginProviderMistral,
+		AiRequestTransformerPluginProviderOllama,
+		AiRequestTransformerPluginProviderOpenai,
+		AiRequestTransformerPluginProviderVllm,
+		AiRequestTransformerPluginProviderXai,
+	}
+}
+
 // IsExact returns true if the value matches a known enum value, false otherwise.
 func (e *AiRequestTransformerPluginProvider) IsExact() bool {
 	if e != nil {
@@ -1115,6 +1173,27 @@ const (
 
 func (e AiRequestTransformerPluginRouteType) ToPointer() *AiRequestTransformerPluginRouteType {
 	return &e
+}
+
+// AiRequestTransformerPluginRouteTypeValues returns every known AiRequestTransformerPluginRouteType value in schema order.
+func AiRequestTransformerPluginRouteTypeValues() []AiRequestTransformerPluginRouteType {
+	return []AiRequestTransformerPluginRouteType{
+		AiRequestTransformerPluginRouteTypeAudioV1AudioSpeech,
+		AiRequestTransformerPluginRouteTypeAudioV1AudioTranscriptions,
+		AiRequestTransformerPluginRouteTypeAudioV1AudioTranslations,
+		AiRequestTransformerPluginRouteTypeImageV1ImagesEdits,
+		AiRequestTransformerPluginRouteTypeImageV1ImagesGenerations,
+		AiRequestTransformerPluginRouteTypeLlmV1Assistants,
+		AiRequestTransformerPluginRouteTypeLlmV1Batches,
+		AiRequestTransformerPluginRouteTypeLlmV1Chat,
+		AiRequestTransformerPluginRouteTypeLlmV1Completions,
+		AiRequestTransformerPluginRouteTypeLlmV1Embeddings,
+		AiRequestTransformerPluginRouteTypeLlmV1Files,
+		AiRequestTransformerPluginRouteTypeLlmV1Responses,
+		AiRequestTransformerPluginRouteTypePreserve,
+		AiRequestTransformerPluginRouteTypeRealtimeV1Realtime,
+		AiRequestTransformerPluginRouteTypeVideoV1VideosGenerations,
+	}
 }
 
 // IsExact returns true if the value matches a known enum value, false otherwise.
@@ -1339,6 +1418,16 @@ const (
 
 func (e AiRequestTransformerPluginProtocols) ToPointer() *AiRequestTransformerPluginProtocols {
 	return &e
+}
+
+// AiRequestTransformerPluginProtocolsValues returns every known AiRequestTransformerPluginProtocols value in schema order.
+func AiRequestTransformerPluginProtocolsValues() []AiRequestTransformerPluginProtocols {
+	return []AiRequestTransformerPluginProtocols{
+		AiRequestTransformerPluginProtocolsGrpc,
+		AiRequestTransformerPluginProtocolsGrpcs,
+		AiRequestTransformerPluginProtocolsHTTP,
+		AiRequestTransformerPluginProtocolsHTTPS,
+	}
 }
 
 // IsExact returns true if the value matches a known enum value, false otherwise.

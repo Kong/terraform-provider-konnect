@@ -81,7 +81,9 @@ Required:
 
 Optional:
 
-- `allow_plaintext` (Boolean) If false, only TLS connections are allowed. If true, both TLS and plaintext connections are allowed. Default: false
+- `allow_plaintext` (Boolean, Deprecated) Deprecated. This property has no effect and will be removed in a future version.
+Setting it does not change which connections the listener accepts.
+Default: false
 - `client_authentication` (Attributes) Configures mutual TLS (mTLS) client certificate verification. When set, the gateway
 requests or requires clients to present a certificate during the TLS handshake.
 

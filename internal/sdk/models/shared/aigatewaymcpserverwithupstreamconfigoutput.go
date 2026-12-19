@@ -75,6 +75,14 @@ func (e AIGatewayMCPServerWithUpstreamConfigStrategy) ToPointer() *AIGatewayMCPS
 	return &e
 }
 
+// AIGatewayMCPServerWithUpstreamConfigStrategyValues returns every known AIGatewayMCPServerWithUpstreamConfigStrategy value in schema order.
+func AIGatewayMCPServerWithUpstreamConfigStrategyValues() []AIGatewayMCPServerWithUpstreamConfigStrategy {
+	return []AIGatewayMCPServerWithUpstreamConfigStrategy{
+		AIGatewayMCPServerWithUpstreamConfigStrategyClient,
+		AIGatewayMCPServerWithUpstreamConfigStrategyRedis,
+	}
+}
+
 // IsExact returns true if the value matches a known enum value, false otherwise.
 func (e *AIGatewayMCPServerWithUpstreamConfigStrategy) IsExact() bool {
 	if e != nil {
@@ -191,6 +199,109 @@ func (a *AIGatewayMCPServerWithUpstreamConfigServer) GetTimeout() *int64 {
 	return a.Timeout
 }
 
+type AIGatewayMCPServerWithUpstreamConfigAlgorithm string
+
+const (
+	AIGatewayMCPServerWithUpstreamConfigAlgorithmConsistentHashing AIGatewayMCPServerWithUpstreamConfigAlgorithm = "consistent-hashing"
+	AIGatewayMCPServerWithUpstreamConfigAlgorithmLeastConnections  AIGatewayMCPServerWithUpstreamConfigAlgorithm = "least-connections"
+	AIGatewayMCPServerWithUpstreamConfigAlgorithmLowestLatency     AIGatewayMCPServerWithUpstreamConfigAlgorithm = "lowest-latency"
+	AIGatewayMCPServerWithUpstreamConfigAlgorithmRoundRobin        AIGatewayMCPServerWithUpstreamConfigAlgorithm = "round-robin"
+)
+
+func (e AIGatewayMCPServerWithUpstreamConfigAlgorithm) ToPointer() *AIGatewayMCPServerWithUpstreamConfigAlgorithm {
+	return &e
+}
+
+// AIGatewayMCPServerWithUpstreamConfigAlgorithmValues returns every known AIGatewayMCPServerWithUpstreamConfigAlgorithm value in schema order.
+func AIGatewayMCPServerWithUpstreamConfigAlgorithmValues() []AIGatewayMCPServerWithUpstreamConfigAlgorithm {
+	return []AIGatewayMCPServerWithUpstreamConfigAlgorithm{
+		AIGatewayMCPServerWithUpstreamConfigAlgorithmConsistentHashing,
+		AIGatewayMCPServerWithUpstreamConfigAlgorithmLeastConnections,
+		AIGatewayMCPServerWithUpstreamConfigAlgorithmLowestLatency,
+		AIGatewayMCPServerWithUpstreamConfigAlgorithmRoundRobin,
+	}
+}
+
+// IsExact returns true if the value matches a known enum value, false otherwise.
+func (e *AIGatewayMCPServerWithUpstreamConfigAlgorithm) IsExact() bool {
+	if e != nil {
+		switch *e {
+		case "consistent-hashing", "least-connections", "lowest-latency", "round-robin":
+			return true
+		}
+	}
+	return false
+}
+
+// AIGatewayMCPServerWithUpstreamConfigBalancer - Load balancing configuration for `targets`. Only valid with `targets`.
+//
+// **Requires a minimum runtime version of `2.4`**.
+type AIGatewayMCPServerWithUpstreamConfigBalancer struct {
+	Algorithm AIGatewayMCPServerWithUpstreamConfigAlgorithm `json:"algorithm"`
+	// The request header whose value selects the target. Requests without the header all hash to the same target.
+	//
+	// Required if `algorithm` is `consistent-hashing`.
+	HashOnHeader *string `json:"hash_on_header,omitempty"`
+}
+
+func (a AIGatewayMCPServerWithUpstreamConfigBalancer) MarshalJSON() ([]byte, error) {
+	return utils.MarshalJSON(a, "", false)
+}
+
+func (a *AIGatewayMCPServerWithUpstreamConfigBalancer) UnmarshalJSON(data []byte) error {
+	if err := utils.UnmarshalJSON(data, &a, "", false, []string{"algorithm"}); err != nil {
+		return err
+	}
+	return nil
+}
+
+func (a *AIGatewayMCPServerWithUpstreamConfigBalancer) GetAlgorithm() AIGatewayMCPServerWithUpstreamConfigAlgorithm {
+	if a == nil {
+		return AIGatewayMCPServerWithUpstreamConfigAlgorithm("")
+	}
+	return a.Algorithm
+}
+
+func (a *AIGatewayMCPServerWithUpstreamConfigBalancer) GetHashOnHeader() *string {
+	if a == nil {
+		return nil
+	}
+	return a.HashOnHeader
+}
+
+// AIGatewayMCPServerWithUpstreamConfigProtocol - The protocol used to reach the `targets`. Only valid with `targets`. If unset, the gateway uses `https`.
+//
+// **Requires a minimum runtime version of `2.4`**.
+type AIGatewayMCPServerWithUpstreamConfigProtocol string
+
+const (
+	AIGatewayMCPServerWithUpstreamConfigProtocolHTTP  AIGatewayMCPServerWithUpstreamConfigProtocol = "http"
+	AIGatewayMCPServerWithUpstreamConfigProtocolHTTPS AIGatewayMCPServerWithUpstreamConfigProtocol = "https"
+)
+
+func (e AIGatewayMCPServerWithUpstreamConfigProtocol) ToPointer() *AIGatewayMCPServerWithUpstreamConfigProtocol {
+	return &e
+}
+
+// AIGatewayMCPServerWithUpstreamConfigProtocolValues returns every known AIGatewayMCPServerWithUpstreamConfigProtocol value in schema order.
+func AIGatewayMCPServerWithUpstreamConfigProtocolValues() []AIGatewayMCPServerWithUpstreamConfigProtocol {
+	return []AIGatewayMCPServerWithUpstreamConfigProtocol{
+		AIGatewayMCPServerWithUpstreamConfigProtocolHTTP,
+		AIGatewayMCPServerWithUpstreamConfigProtocolHTTPS,
+	}
+}
+
+// IsExact returns true if the value matches a known enum value, false otherwise.
+func (e *AIGatewayMCPServerWithUpstreamConfigProtocol) IsExact() bool {
+	if e != nil {
+		switch *e {
+		case "http", "https":
+			return true
+		}
+	}
+	return false
+}
+
 // AIGatewayMCPServerWithUpstreamConfigOutput - Routing, logging, and server configuration for the MCP Server.
 type AIGatewayMCPServerWithUpstreamConfigOutput struct {
 	// Route configuration for an MCP Server that terminates its own listener. At least one
@@ -207,7 +318,24 @@ type AIGatewayMCPServerWithUpstreamConfigOutput struct {
 	// Helper field to set protocol, host, port and path of the upstream service using a URL.
 	// This is the same as a Kong Gateway Service URL: ${scheme}://${host}:${port}/${path}
 	//
-	URL *string `default:"null" json:"url"`
+	URL *string `json:"url,omitempty"`
+	// List of targets the upstream load balances requests across.
+	// Replaces `url`: set exactly one of `url` or `targets`.
+	//
+	// **Requires a minimum runtime version of `2.4`**.
+	Targets []AIGatewayUpstreamTarget `json:"targets,omitempty"`
+	// Load balancing configuration for `targets`. Only valid with `targets`.
+	//
+	// **Requires a minimum runtime version of `2.4`**.
+	Balancer *AIGatewayMCPServerWithUpstreamConfigBalancer `json:"balancer,omitempty"`
+	// The protocol used to reach the `targets`. Only valid with `targets`. If unset, the gateway uses `https`.
+	//
+	// **Requires a minimum runtime version of `2.4`**.
+	Protocol *AIGatewayMCPServerWithUpstreamConfigProtocol `json:"protocol,omitempty"`
+	// The path prefix of requests sent to the `targets`. Only valid with `targets`.
+	//
+	// **Requires a minimum runtime version of `2.4`**.
+	Path *string `json:"path,omitempty"`
 	// Client certificates used for mutual TLS (mTLS) authentication with the upstream MCP server,
 	// referenced by name. Each entry must be the `name` of an existing AI Certificate on the same
 	// AI Gateway.
@@ -279,6 +407,34 @@ func (a *AIGatewayMCPServerWithUpstreamConfigOutput) GetURL() *string {
 		return nil
 	}
 	return a.URL
+}
+
+func (a *AIGatewayMCPServerWithUpstreamConfigOutput) GetTargets() []AIGatewayUpstreamTarget {
+	if a == nil {
+		return nil
+	}
+	return a.Targets
+}
+
+func (a *AIGatewayMCPServerWithUpstreamConfigOutput) GetBalancer() *AIGatewayMCPServerWithUpstreamConfigBalancer {
+	if a == nil {
+		return nil
+	}
+	return a.Balancer
+}
+
+func (a *AIGatewayMCPServerWithUpstreamConfigOutput) GetProtocol() *AIGatewayMCPServerWithUpstreamConfigProtocol {
+	if a == nil {
+		return nil
+	}
+	return a.Protocol
+}
+
+func (a *AIGatewayMCPServerWithUpstreamConfigOutput) GetPath() *string {
+	if a == nil {
+		return nil
+	}
+	return a.Path
 }
 
 func (a *AIGatewayMCPServerWithUpstreamConfigOutput) GetCertificates() []string {
@@ -430,7 +586,24 @@ type AIGatewayMCPServerWithUpstreamConfig struct {
 	// Helper field to set protocol, host, port and path of the upstream service using a URL.
 	// This is the same as a Kong Gateway Service URL: ${scheme}://${host}:${port}/${path}
 	//
-	URL *string `default:"null" json:"url"`
+	URL *string `json:"url,omitempty"`
+	// List of targets the upstream load balances requests across.
+	// Replaces `url`: set exactly one of `url` or `targets`.
+	//
+	// **Requires a minimum runtime version of `2.4`**.
+	Targets []AIGatewayUpstreamTarget `json:"targets,omitempty"`
+	// Load balancing configuration for `targets`. Only valid with `targets`.
+	//
+	// **Requires a minimum runtime version of `2.4`**.
+	Balancer *AIGatewayMCPServerWithUpstreamConfigBalancer `json:"balancer,omitempty"`
+	// The protocol used to reach the `targets`. Only valid with `targets`. If unset, the gateway uses `https`.
+	//
+	// **Requires a minimum runtime version of `2.4`**.
+	Protocol *AIGatewayMCPServerWithUpstreamConfigProtocol `json:"protocol,omitempty"`
+	// The path prefix of requests sent to the `targets`. Only valid with `targets`.
+	//
+	// **Requires a minimum runtime version of `2.4`**.
+	Path *string `json:"path,omitempty"`
 	// Client certificates used for mutual TLS (mTLS) authentication with the upstream MCP server,
 	// referenced by name. Each entry must be the `name` of an existing AI Certificate on the same
 	// AI Gateway.
@@ -502,6 +675,34 @@ func (a *AIGatewayMCPServerWithUpstreamConfig) GetURL() *string {
 		return nil
 	}
 	return a.URL
+}
+
+func (a *AIGatewayMCPServerWithUpstreamConfig) GetTargets() []AIGatewayUpstreamTarget {
+	if a == nil {
+		return nil
+	}
+	return a.Targets
+}
+
+func (a *AIGatewayMCPServerWithUpstreamConfig) GetBalancer() *AIGatewayMCPServerWithUpstreamConfigBalancer {
+	if a == nil {
+		return nil
+	}
+	return a.Balancer
+}
+
+func (a *AIGatewayMCPServerWithUpstreamConfig) GetProtocol() *AIGatewayMCPServerWithUpstreamConfigProtocol {
+	if a == nil {
+		return nil
+	}
+	return a.Protocol
+}
+
+func (a *AIGatewayMCPServerWithUpstreamConfig) GetPath() *string {
+	if a == nil {
+		return nil
+	}
+	return a.Path
 }
 
 func (a *AIGatewayMCPServerWithUpstreamConfig) GetCertificates() []string {

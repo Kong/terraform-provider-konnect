@@ -131,6 +131,14 @@ func (e LdapAuthAdvancedPluginConsumerBy) ToPointer() *LdapAuthAdvancedPluginCon
 	return &e
 }
 
+// LdapAuthAdvancedPluginConsumerByValues returns every known LdapAuthAdvancedPluginConsumerBy value in schema order.
+func LdapAuthAdvancedPluginConsumerByValues() []LdapAuthAdvancedPluginConsumerBy {
+	return []LdapAuthAdvancedPluginConsumerBy{
+		LdapAuthAdvancedPluginConsumerByCustomID,
+		LdapAuthAdvancedPluginConsumerByUsername,
+	}
+}
+
 // IsExact returns true if the value matches a known enum value, false otherwise.
 func (e *LdapAuthAdvancedPluginConsumerBy) IsExact() bool {
 	if e != nil {
@@ -376,6 +384,18 @@ const (
 
 func (e LdapAuthAdvancedPluginProtocols) ToPointer() *LdapAuthAdvancedPluginProtocols {
 	return &e
+}
+
+// LdapAuthAdvancedPluginProtocolsValues returns every known LdapAuthAdvancedPluginProtocols value in schema order.
+func LdapAuthAdvancedPluginProtocolsValues() []LdapAuthAdvancedPluginProtocols {
+	return []LdapAuthAdvancedPluginProtocols{
+		LdapAuthAdvancedPluginProtocolsGrpc,
+		LdapAuthAdvancedPluginProtocolsGrpcs,
+		LdapAuthAdvancedPluginProtocolsHTTP,
+		LdapAuthAdvancedPluginProtocolsHTTPS,
+		LdapAuthAdvancedPluginProtocolsWs,
+		LdapAuthAdvancedPluginProtocolsWss,
+	}
 }
 
 // IsExact returns true if the value matches a known enum value, false otherwise.

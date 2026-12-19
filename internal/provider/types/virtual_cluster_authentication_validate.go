@@ -7,6 +7,6 @@ import (
 )
 
 type VirtualClusterAuthenticationValidate struct {
-	Audiences []AIGatewayDatastoreRef `tfsdk:"audiences"`
-	Issuer    types.String            `tfsdk:"issuer"`
+	Audiences []AICostAttributionPluginPrefixMapping `tfsdk:"audiences"`
+	Issuer    types.String                           `tfsdk:"issuer"`
 }

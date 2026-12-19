@@ -23,7 +23,7 @@ func (r *EventGatewayVirtualClusterResourceModel) RefreshFromSharedVirtualCluste
 			var authentication tfTypes.VirtualClusterAuthenticationScheme
 
 			if authenticationItem.VirtualClusterAuthenticationAnonymous != nil {
-				authentication.Anonymous = &tfTypes.CreateAPIProductDocumentDTOMetadata{}
+				authentication.Anonymous = &tfTypes.AIGatewaySessionAffinityStorageLocal{}
 			}
 			if authenticationItem.VirtualClusterAuthenticationClientCertificate != nil {
 				authentication.ClientCertificate = &tfTypes.VirtualClusterAuthenticationClientCertificate{}
@@ -67,10 +67,10 @@ func (r *EventGatewayVirtualClusterResourceModel) RefreshFromSharedVirtualCluste
 				} else {
 					authentication.OauthBearer.Validate = &tfTypes.VirtualClusterAuthenticationValidate{}
 					if authenticationItem.VirtualClusterAuthenticationOauthBearer.Validate.Audiences != nil {
-						authentication.OauthBearer.Validate.Audiences = []tfTypes.AIGatewayDatastoreRef{}
+						authentication.OauthBearer.Validate.Audiences = []tfTypes.AICostAttributionPluginPrefixMapping{}
 
 						for _, audiencesItem := range authenticationItem.VirtualClusterAuthenticationOauthBearer.Validate.Audiences {
-							var audiences tfTypes.AIGatewayDatastoreRef
+							var audiences tfTypes.AICostAttributionPluginPrefixMapping
 
 							audiences.Name = types.StringValue(audiencesItem.Name)
 
@@ -545,7 +545,7 @@ func (r *EventGatewayVirtualClusterResourceModel) ToSharedCreateVirtualClusterRe
 	}
 	var namespace *shared.VirtualClusterNamespace
 	if r.Namespace != nil {
-		mode := shared.Mode(r.Namespace.Mode.ValueString())
+		mode := shared.VirtualClusterNamespaceMode(r.Namespace.Mode.ValueString())
 		var prefix string
 		prefix = r.Namespace.Prefix.ValueString()
 
@@ -928,7 +928,7 @@ func (r *EventGatewayVirtualClusterResourceModel) ToSharedUpdateVirtualClusterRe
 	}
 	var namespace *shared.VirtualClusterNamespace
 	if r.Namespace != nil {
-		mode := shared.Mode(r.Namespace.Mode.ValueString())
+		mode := shared.VirtualClusterNamespaceMode(r.Namespace.Mode.ValueString())
 		var prefix string
 		prefix = r.Namespace.Prefix.ValueString()
 

@@ -44,6 +44,7 @@ type IdentityPrincipalResourceModel struct {
 	DisplayName   types.String            `tfsdk:"display_name"`
 	Groups        []types.String          `tfsdk:"groups"`
 	ID            types.String            `tfsdk:"id"`
+	Kind          types.String            `tfsdk:"kind"`
 	Labels        map[string]types.String `tfsdk:"labels"`
 	ManagedBy     map[string]types.String `tfsdk:"managed_by"`
 	Metadata      jsontypes.Normalized    `tfsdk:"metadata"`
@@ -109,6 +110,13 @@ func (r *IdentityPrincipalResource) Schema(ctx context.Context, req resource.Sch
 				},
 				Description: `Contains a unique identifier used for this resource.`,
 			},
+			"kind": schema.StringAttribute{
+				Computed: true,
+				Optional: true,
+				MarkdownDescription: `Kind of the principal. When both ` + "`" + `kind` + "`" + ` and the deprecated ` + "`" + `type` + "`" + ` are omitted, the principal is a ` + "`" + `principal` + "`" + `.` + "\n" +
+					`Immutable after creation. ` + "`" + `kind` + "`" + ` and the deprecated ` + "`" + `type` + "`" + ` may both be supplied only if they are identical; otherwise the request is rejected with a 400.` + "\n" +
+					`possible known values include one of ["principal", "user", "agent"]`,
+			},
 			"labels": schema.MapAttribute{
 				Computed:    true,
 				Optional:    true,
@@ -141,11 +149,13 @@ func (r *IdentityPrincipalResource) Schema(ctx context.Context, req resource.Sch
 				Description: `Identifies the actor that provisioned this principal. Defaults to ` + "`" + `konnect_user` + "`" + ` for principals created directly by a user; other values identify a service that provisioned the principal on a user's behalf (for example, ` + "`" + `developer_portal` + "`" + ` or ` + "`" + `trusted_idp` + "`" + `).`,
 			},
 			"type": schema.StringAttribute{
-				Computed: true,
-				Optional: true,
-				MarkdownDescription: `Classifies the kind of principal. ` + "`" + `agent` + "`" + ` is a deployed AI agent,` + "\n" +
-					`` + "`" + `user` + "`" + ` is a human in the organization, and null means not classified.` + "\n" +
+				Computed:           true,
+				Optional:           true,
+				DeprecationMessage: `This will be removed in a future release, please migrate away from it as soon as possible`,
+				MarkdownDescription: `Deprecated: use ` + "`" + `kind` + "`" + `. Classifies the kind of principal. ` + "`" + `agent` + "`" + ` is a deployed AI agent,` + "\n" +
+					`` + "`" + `user` + "`" + ` is a human in the organization, and null means not classified (` + "`" + `kind` + "`" + ` ` + "`" + `principal` + "`" + `).` + "\n" +
 					`Immutable after creation: on update or replace, omit it or send the current value.` + "\n" +
+					`In a request, ` + "`" + `type` + "`" + ` and ` + "`" + `kind` + "`" + ` may both be supplied only if they are identical; otherwise the request is rejected with a 400.` + "\n" +
 					`possible known values include one of ["agent", "user"]`,
 			},
 			"updated_at": schema.StringAttribute{

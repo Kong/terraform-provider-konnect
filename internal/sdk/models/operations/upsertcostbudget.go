@@ -145,7 +145,7 @@ type UpsertCostBudgetResponse struct {
 	RawResponse *http.Response
 	// The budget after the replacement.
 	AICostBudget *shared.AICostBudget
-	// The request body is invalid. `invalid_parameters` names each invalid field. A change to `effect`, or a scoped caller's `scope` outside what it manages, counts as invalid.
+	// The request body is invalid. `invalid_parameters` names each invalid field. A changed `effect` counts as invalid, and so does a `scope` outside what a caller with partial access can manage.
 	BadRequestError *shared.BadRequestError
 	// The request has no valid access token. The token is missing, malformed, or expired, or it fails another check, and the response doesn't say which.
 	UnauthorizedError *shared.UnauthorizedError

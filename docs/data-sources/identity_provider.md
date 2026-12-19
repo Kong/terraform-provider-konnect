@@ -32,6 +32,11 @@ data "konnect_identity_provider" "my_identityprovider" {
 - `enabled` (Boolean) Indicates whether the identity provider is enabled.
 Only one identity provider can be active at a time, such as SAML or OIDC.
 - `login_path` (String) The path used for initiating login requests with the identity provider.
+- `managed_by` (Map of String) Stores information about what manages this entity, such as the tool or system responsible for its lifecycle (for example, `terraform`).
+
+Keys must be 1–63 characters long, start and end with an alphanumeric character, and may contain dashes (`-`), underscores (`_`), and dots (`.`).
+Values must be 1–127 characters long and must not be empty.
+Keys and values must not contain spaces or control characters.
 - `type` (String) Specifies the type of identity provider.
 - `updated_at` (String) An ISO-8601 timestamp representation of entity update date.
 

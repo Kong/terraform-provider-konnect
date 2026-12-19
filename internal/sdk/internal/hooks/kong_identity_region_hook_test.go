@@ -18,7 +18,11 @@ func TestKongIdentityDefaultRegionHook_BeforeRequest(t *testing.T) {
 	}{
 		{"global directories list goes to us", "global.api.konghq.com", "/v2/directories", "us.api.konghq.com"},
 		{"global nested identity path goes to us", "global.api.konghq.com", "/v2/directories/abc/principals/def", "us.api.konghq.com"},
+		{"global acl list goes to us", "global.api.konghq.com", "/v1/policies/acls", "us.api.konghq.com"},
+		{"global acl item goes to us", "global.api.konghq.com", "/v1/policies/acls/abc", "us.api.konghq.com"},
+		{"global other policies path is left alone", "global.api.konghq.com", "/v1/policies/acls-other", "global.api.konghq.com"},
 		{"eu is left alone", "eu.api.konghq.com", "/v2/directories/abc", "eu.api.konghq.com"},
+		{"eu acl is left alone", "eu.api.konghq.com", "/v1/policies/acls", "eu.api.konghq.com"},
 		{"au is left alone", "au.api.konghq.com", "/v2/directories", "au.api.konghq.com"},
 		{"us is left alone", "us.api.konghq.com", "/v2/directories", "us.api.konghq.com"},
 		{"global non-identity path is left alone", "global.api.konghq.com", "/v3/identity-providers", "global.api.konghq.com"},

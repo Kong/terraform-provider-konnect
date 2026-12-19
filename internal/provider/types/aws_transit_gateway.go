@@ -9,6 +9,7 @@ import (
 type AWSTransitGateway struct {
 	CidrBlocks                     []types.String                     `tfsdk:"cidr_blocks"`
 	DNSConfig                      []TransitGatewayDNSConfig          `tfsdk:"dns_config"`
+	ManagedBy                      map[string]types.String            `tfsdk:"managed_by"`
 	Name                           types.String                       `tfsdk:"name"`
 	TransitGatewayAttachmentConfig *AwsTransitGatewayAttachmentConfig `tfsdk:"transit_gateway_attachment_config"`
 }

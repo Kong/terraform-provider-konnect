@@ -138,6 +138,21 @@ func (e OpenidConnectPluginAuthMethods) ToPointer() *OpenidConnectPluginAuthMeth
 	return &e
 }
 
+// OpenidConnectPluginAuthMethodsValues returns every known OpenidConnectPluginAuthMethods value in schema order.
+func OpenidConnectPluginAuthMethodsValues() []OpenidConnectPluginAuthMethods {
+	return []OpenidConnectPluginAuthMethods{
+		OpenidConnectPluginAuthMethodsAuthorizationCode,
+		OpenidConnectPluginAuthMethodsBearer,
+		OpenidConnectPluginAuthMethodsClientCredentials,
+		OpenidConnectPluginAuthMethodsIntrospection,
+		OpenidConnectPluginAuthMethodsKongOauth2,
+		OpenidConnectPluginAuthMethodsPassword,
+		OpenidConnectPluginAuthMethodsRefreshToken,
+		OpenidConnectPluginAuthMethodsSession,
+		OpenidConnectPluginAuthMethodsUserinfo,
+	}
+}
+
 // IsExact returns true if the value matches a known enum value, false otherwise.
 func (e *OpenidConnectPluginAuthMethods) IsExact() bool {
 	if e != nil {
@@ -163,6 +178,16 @@ func (e OpenidConnectPluginAuthorizationCookieSameSite) ToPointer() *OpenidConne
 	return &e
 }
 
+// OpenidConnectPluginAuthorizationCookieSameSiteValues returns every known OpenidConnectPluginAuthorizationCookieSameSite value in schema order.
+func OpenidConnectPluginAuthorizationCookieSameSiteValues() []OpenidConnectPluginAuthorizationCookieSameSite {
+	return []OpenidConnectPluginAuthorizationCookieSameSite{
+		OpenidConnectPluginAuthorizationCookieSameSiteDefault,
+		OpenidConnectPluginAuthorizationCookieSameSiteLax,
+		OpenidConnectPluginAuthorizationCookieSameSiteNone,
+		OpenidConnectPluginAuthorizationCookieSameSiteStrict,
+	}
+}
+
 // IsExact returns true if the value matches a known enum value, false otherwise.
 func (e *OpenidConnectPluginAuthorizationCookieSameSite) IsExact() bool {
 	if e != nil {
@@ -185,6 +210,16 @@ const (
 
 func (e OpenidConnectPluginBearerTokenParamType) ToPointer() *OpenidConnectPluginBearerTokenParamType {
 	return &e
+}
+
+// OpenidConnectPluginBearerTokenParamTypeValues returns every known OpenidConnectPluginBearerTokenParamType value in schema order.
+func OpenidConnectPluginBearerTokenParamTypeValues() []OpenidConnectPluginBearerTokenParamType {
+	return []OpenidConnectPluginBearerTokenParamType{
+		OpenidConnectPluginBearerTokenParamTypeBody,
+		OpenidConnectPluginBearerTokenParamTypeCookie,
+		OpenidConnectPluginBearerTokenParamTypeHeader,
+		OpenidConnectPluginBearerTokenParamTypeQuery,
+	}
 }
 
 // IsExact returns true if the value matches a known enum value, false otherwise.
@@ -220,6 +255,25 @@ func (e OpenidConnectPluginClientAlg) ToPointer() *OpenidConnectPluginClientAlg 
 	return &e
 }
 
+// OpenidConnectPluginClientAlgValues returns every known OpenidConnectPluginClientAlg value in schema order.
+func OpenidConnectPluginClientAlgValues() []OpenidConnectPluginClientAlg {
+	return []OpenidConnectPluginClientAlg{
+		OpenidConnectPluginClientAlgEs256,
+		OpenidConnectPluginClientAlgEs384,
+		OpenidConnectPluginClientAlgEs512,
+		OpenidConnectPluginClientAlgEdDsa,
+		OpenidConnectPluginClientAlgHs256,
+		OpenidConnectPluginClientAlgHs384,
+		OpenidConnectPluginClientAlgHs512,
+		OpenidConnectPluginClientAlgPs256,
+		OpenidConnectPluginClientAlgPs384,
+		OpenidConnectPluginClientAlgPs512,
+		OpenidConnectPluginClientAlgRs256,
+		OpenidConnectPluginClientAlgRs384,
+		OpenidConnectPluginClientAlgRs512,
+	}
+}
+
 // IsExact returns true if the value matches a known enum value, false otherwise.
 func (e *OpenidConnectPluginClientAlg) IsExact() bool {
 	if e != nil {
@@ -247,6 +301,19 @@ func (e OpenidConnectPluginClientAuth) ToPointer() *OpenidConnectPluginClientAut
 	return &e
 }
 
+// OpenidConnectPluginClientAuthValues returns every known OpenidConnectPluginClientAuth value in schema order.
+func OpenidConnectPluginClientAuthValues() []OpenidConnectPluginClientAuth {
+	return []OpenidConnectPluginClientAuth{
+		OpenidConnectPluginClientAuthClientSecretBasic,
+		OpenidConnectPluginClientAuthClientSecretJwt,
+		OpenidConnectPluginClientAuthClientSecretPost,
+		OpenidConnectPluginClientAuthNone,
+		OpenidConnectPluginClientAuthPrivateKeyJwt,
+		OpenidConnectPluginClientAuthSelfSignedTLSClientAuth,
+		OpenidConnectPluginClientAuthTLSClientAuth,
+	}
+}
+
 // IsExact returns true if the value matches a known enum value, false otherwise.
 func (e *OpenidConnectPluginClientAuth) IsExact() bool {
 	if e != nil {
@@ -268,6 +335,15 @@ const (
 
 func (e OpenidConnectPluginClientCredentialsParamType) ToPointer() *OpenidConnectPluginClientCredentialsParamType {
 	return &e
+}
+
+// OpenidConnectPluginClientCredentialsParamTypeValues returns every known OpenidConnectPluginClientCredentialsParamType value in schema order.
+func OpenidConnectPluginClientCredentialsParamTypeValues() []OpenidConnectPluginClientCredentialsParamType {
+	return []OpenidConnectPluginClientCredentialsParamType{
+		OpenidConnectPluginClientCredentialsParamTypeBody,
+		OpenidConnectPluginClientCredentialsParamTypeHeader,
+		OpenidConnectPluginClientCredentialsParamTypeQuery,
+	}
 }
 
 // IsExact returns true if the value matches a known enum value, false otherwise.
@@ -506,6 +582,14 @@ func (e ClusterCacheItems) ToPointer() *ClusterCacheItems {
 	return &e
 }
 
+// ClusterCacheItemsValues returns every known ClusterCacheItems value in schema order.
+func ClusterCacheItemsValues() []ClusterCacheItems {
+	return []ClusterCacheItems{
+		ClusterCacheItemsIntrospection,
+		ClusterCacheItemsTokens,
+	}
+}
+
 // IsExact returns true if the value matches a known enum value, false otherwise.
 func (e *ClusterCacheItems) IsExact() bool {
 	if e != nil {
@@ -529,6 +613,16 @@ const (
 
 func (e OpenidConnectPluginAuthProvider) ToPointer() *OpenidConnectPluginAuthProvider {
 	return &e
+}
+
+// OpenidConnectPluginAuthProviderValues returns every known OpenidConnectPluginAuthProvider value in schema order.
+func OpenidConnectPluginAuthProviderValues() []OpenidConnectPluginAuthProvider {
+	return []OpenidConnectPluginAuthProvider{
+		OpenidConnectPluginAuthProviderAws,
+		OpenidConnectPluginAuthProviderAzure,
+		OpenidConnectPluginAuthProviderGcp,
+		OpenidConnectPluginAuthProviderOauth,
+	}
 }
 
 // IsExact returns true if the value matches a known enum value, false otherwise.
@@ -555,6 +649,15 @@ func (e OpenidConnectPluginAuthMethod) ToPointer() *OpenidConnectPluginAuthMetho
 	return &e
 }
 
+// OpenidConnectPluginAuthMethodValues returns every known OpenidConnectPluginAuthMethod value in schema order.
+func OpenidConnectPluginAuthMethodValues() []OpenidConnectPluginAuthMethod {
+	return []OpenidConnectPluginAuthMethod{
+		OpenidConnectPluginAuthMethodClientSecretBasic,
+		OpenidConnectPluginAuthMethodClientSecretJwt,
+		OpenidConnectPluginAuthMethodClientSecretPost,
+	}
+}
+
 // IsExact returns true if the value matches a known enum value, false otherwise.
 func (e *OpenidConnectPluginAuthMethod) IsExact() bool {
 	if e != nil {
@@ -578,6 +681,14 @@ func (e OpenidConnectPluginClientSecretJwtAlg) ToPointer() *OpenidConnectPluginC
 	return &e
 }
 
+// OpenidConnectPluginClientSecretJwtAlgValues returns every known OpenidConnectPluginClientSecretJwtAlg value in schema order.
+func OpenidConnectPluginClientSecretJwtAlgValues() []OpenidConnectPluginClientSecretJwtAlg {
+	return []OpenidConnectPluginClientSecretJwtAlg{
+		OpenidConnectPluginClientSecretJwtAlgHs256,
+		OpenidConnectPluginClientSecretJwtAlgHs512,
+	}
+}
+
 // IsExact returns true if the value matches a known enum value, false otherwise.
 func (e *OpenidConnectPluginClientSecretJwtAlg) IsExact() bool {
 	if e != nil {
@@ -599,6 +710,14 @@ const (
 
 func (e OpenidConnectPluginConfigClusterCacheRedisGrantType) ToPointer() *OpenidConnectPluginConfigClusterCacheRedisGrantType {
 	return &e
+}
+
+// OpenidConnectPluginConfigClusterCacheRedisGrantTypeValues returns every known OpenidConnectPluginConfigClusterCacheRedisGrantType value in schema order.
+func OpenidConnectPluginConfigClusterCacheRedisGrantTypeValues() []OpenidConnectPluginConfigClusterCacheRedisGrantType {
+	return []OpenidConnectPluginConfigClusterCacheRedisGrantType{
+		OpenidConnectPluginConfigClusterCacheRedisGrantTypeClientCredentials,
+		OpenidConnectPluginConfigClusterCacheRedisGrantTypePassword,
+	}
 }
 
 // IsExact returns true if the value matches a known enum value, false otherwise.
@@ -971,6 +1090,15 @@ func (e OpenidConnectPluginSentinelRole) ToPointer() *OpenidConnectPluginSentine
 	return &e
 }
 
+// OpenidConnectPluginSentinelRoleValues returns every known OpenidConnectPluginSentinelRole value in schema order.
+func OpenidConnectPluginSentinelRoleValues() []OpenidConnectPluginSentinelRole {
+	return []OpenidConnectPluginSentinelRole{
+		OpenidConnectPluginSentinelRoleAny,
+		OpenidConnectPluginSentinelRoleMaster,
+		OpenidConnectPluginSentinelRoleSlave,
+	}
+}
+
 // IsExact returns true if the value matches a known enum value, false otherwise.
 func (e *OpenidConnectPluginSentinelRole) IsExact() bool {
 	if e != nil {
@@ -1219,6 +1347,14 @@ func (e OpenidConnectPluginClusterCacheStrategy) ToPointer() *OpenidConnectPlugi
 	return &e
 }
 
+// OpenidConnectPluginClusterCacheStrategyValues returns every known OpenidConnectPluginClusterCacheStrategy value in schema order.
+func OpenidConnectPluginClusterCacheStrategyValues() []OpenidConnectPluginClusterCacheStrategy {
+	return []OpenidConnectPluginClusterCacheStrategy{
+		OpenidConnectPluginClusterCacheStrategyOff,
+		OpenidConnectPluginClusterCacheStrategyRedis,
+	}
+}
+
 // IsExact returns true if the value matches a known enum value, false otherwise.
 func (e *OpenidConnectPluginClusterCacheStrategy) IsExact() bool {
 	if e != nil {
@@ -1240,6 +1376,15 @@ const (
 
 func (e OpenidConnectPluginConsumerBy) ToPointer() *OpenidConnectPluginConsumerBy {
 	return &e
+}
+
+// OpenidConnectPluginConsumerByValues returns every known OpenidConnectPluginConsumerBy value in schema order.
+func OpenidConnectPluginConsumerByValues() []OpenidConnectPluginConsumerBy {
+	return []OpenidConnectPluginConsumerBy{
+		OpenidConnectPluginConsumerByCustomID,
+		OpenidConnectPluginConsumerByID,
+		OpenidConnectPluginConsumerByUsername,
+	}
 }
 
 // IsExact returns true if the value matches a known enum value, false otherwise.
@@ -1269,6 +1414,21 @@ const (
 
 func (e OpenidConnectPluginDisableSession) ToPointer() *OpenidConnectPluginDisableSession {
 	return &e
+}
+
+// OpenidConnectPluginDisableSessionValues returns every known OpenidConnectPluginDisableSession value in schema order.
+func OpenidConnectPluginDisableSessionValues() []OpenidConnectPluginDisableSession {
+	return []OpenidConnectPluginDisableSession{
+		OpenidConnectPluginDisableSessionAuthorizationCode,
+		OpenidConnectPluginDisableSessionBearer,
+		OpenidConnectPluginDisableSessionClientCredentials,
+		OpenidConnectPluginDisableSessionIntrospection,
+		OpenidConnectPluginDisableSessionKongOauth2,
+		OpenidConnectPluginDisableSessionPassword,
+		OpenidConnectPluginDisableSessionRefreshToken,
+		OpenidConnectPluginDisableSessionSession,
+		OpenidConnectPluginDisableSessionUserinfo,
+	}
 }
 
 // IsExact returns true if the value matches a known enum value, false otherwise.
@@ -1326,6 +1486,15 @@ func (e OpenidConnectPluginIDTokenParamType) ToPointer() *OpenidConnectPluginIDT
 	return &e
 }
 
+// OpenidConnectPluginIDTokenParamTypeValues returns every known OpenidConnectPluginIDTokenParamType value in schema order.
+func OpenidConnectPluginIDTokenParamTypeValues() []OpenidConnectPluginIDTokenParamType {
+	return []OpenidConnectPluginIDTokenParamType{
+		OpenidConnectPluginIDTokenParamTypeBody,
+		OpenidConnectPluginIDTokenParamTypeHeader,
+		OpenidConnectPluginIDTokenParamTypeQuery,
+	}
+}
+
 // IsExact returns true if the value matches a known enum value, false otherwise.
 func (e *OpenidConnectPluginIDTokenParamType) IsExact() bool {
 	if e != nil {
@@ -1353,6 +1522,19 @@ func (e OpenidConnectPluginIgnoreSignature) ToPointer() *OpenidConnectPluginIgno
 	return &e
 }
 
+// OpenidConnectPluginIgnoreSignatureValues returns every known OpenidConnectPluginIgnoreSignature value in schema order.
+func OpenidConnectPluginIgnoreSignatureValues() []OpenidConnectPluginIgnoreSignature {
+	return []OpenidConnectPluginIgnoreSignature{
+		OpenidConnectPluginIgnoreSignatureAuthorizationCode,
+		OpenidConnectPluginIgnoreSignatureClientCredentials,
+		OpenidConnectPluginIgnoreSignatureIntrospection,
+		OpenidConnectPluginIgnoreSignaturePassword,
+		OpenidConnectPluginIgnoreSignatureRefreshToken,
+		OpenidConnectPluginIgnoreSignatureSession,
+		OpenidConnectPluginIgnoreSignatureUserinfo,
+	}
+}
+
 // IsExact returns true if the value matches a known enum value, false otherwise.
 func (e *OpenidConnectPluginIgnoreSignature) IsExact() bool {
 	if e != nil {
@@ -1375,6 +1557,15 @@ const (
 
 func (e OpenidConnectPluginIntrospectionAccept) ToPointer() *OpenidConnectPluginIntrospectionAccept {
 	return &e
+}
+
+// OpenidConnectPluginIntrospectionAcceptValues returns every known OpenidConnectPluginIntrospectionAccept value in schema order.
+func OpenidConnectPluginIntrospectionAcceptValues() []OpenidConnectPluginIntrospectionAccept {
+	return []OpenidConnectPluginIntrospectionAccept{
+		OpenidConnectPluginIntrospectionAcceptApplicationJSON,
+		OpenidConnectPluginIntrospectionAcceptApplicationJwt,
+		OpenidConnectPluginIntrospectionAcceptApplicationTokenIntrospectionPlusJwt,
+	}
 }
 
 // IsExact returns true if the value matches a known enum value, false otherwise.
@@ -1405,6 +1596,19 @@ func (e OpenidConnectPluginIntrospectionEndpointAuthMethod) ToPointer() *OpenidC
 	return &e
 }
 
+// OpenidConnectPluginIntrospectionEndpointAuthMethodValues returns every known OpenidConnectPluginIntrospectionEndpointAuthMethod value in schema order.
+func OpenidConnectPluginIntrospectionEndpointAuthMethodValues() []OpenidConnectPluginIntrospectionEndpointAuthMethod {
+	return []OpenidConnectPluginIntrospectionEndpointAuthMethod{
+		OpenidConnectPluginIntrospectionEndpointAuthMethodClientSecretBasic,
+		OpenidConnectPluginIntrospectionEndpointAuthMethodClientSecretJwt,
+		OpenidConnectPluginIntrospectionEndpointAuthMethodClientSecretPost,
+		OpenidConnectPluginIntrospectionEndpointAuthMethodNone,
+		OpenidConnectPluginIntrospectionEndpointAuthMethodPrivateKeyJwt,
+		OpenidConnectPluginIntrospectionEndpointAuthMethodSelfSignedTLSClientAuth,
+		OpenidConnectPluginIntrospectionEndpointAuthMethodTLSClientAuth,
+	}
+}
+
 // IsExact returns true if the value matches a known enum value, false otherwise.
 func (e *OpenidConnectPluginIntrospectionEndpointAuthMethod) IsExact() bool {
 	if e != nil {
@@ -1427,6 +1631,15 @@ const (
 
 func (e OpenidConnectPluginLoginAction) ToPointer() *OpenidConnectPluginLoginAction {
 	return &e
+}
+
+// OpenidConnectPluginLoginActionValues returns every known OpenidConnectPluginLoginAction value in schema order.
+func OpenidConnectPluginLoginActionValues() []OpenidConnectPluginLoginAction {
+	return []OpenidConnectPluginLoginAction{
+		OpenidConnectPluginLoginActionRedirect,
+		OpenidConnectPluginLoginActionResponse,
+		OpenidConnectPluginLoginActionUpstream,
+	}
 }
 
 // IsExact returns true if the value matches a known enum value, false otherwise.
@@ -1458,6 +1671,21 @@ func (e OpenidConnectPluginLoginMethods) ToPointer() *OpenidConnectPluginLoginMe
 	return &e
 }
 
+// OpenidConnectPluginLoginMethodsValues returns every known OpenidConnectPluginLoginMethods value in schema order.
+func OpenidConnectPluginLoginMethodsValues() []OpenidConnectPluginLoginMethods {
+	return []OpenidConnectPluginLoginMethods{
+		OpenidConnectPluginLoginMethodsAuthorizationCode,
+		OpenidConnectPluginLoginMethodsBearer,
+		OpenidConnectPluginLoginMethodsClientCredentials,
+		OpenidConnectPluginLoginMethodsIntrospection,
+		OpenidConnectPluginLoginMethodsKongOauth2,
+		OpenidConnectPluginLoginMethodsPassword,
+		OpenidConnectPluginLoginMethodsRefreshToken,
+		OpenidConnectPluginLoginMethodsSession,
+		OpenidConnectPluginLoginMethodsUserinfo,
+	}
+}
+
 // IsExact returns true if the value matches a known enum value, false otherwise.
 func (e *OpenidConnectPluginLoginMethods) IsExact() bool {
 	if e != nil {
@@ -1479,6 +1707,14 @@ const (
 
 func (e OpenidConnectPluginLoginRedirectMode) ToPointer() *OpenidConnectPluginLoginRedirectMode {
 	return &e
+}
+
+// OpenidConnectPluginLoginRedirectModeValues returns every known OpenidConnectPluginLoginRedirectMode value in schema order.
+func OpenidConnectPluginLoginRedirectModeValues() []OpenidConnectPluginLoginRedirectMode {
+	return []OpenidConnectPluginLoginRedirectMode{
+		OpenidConnectPluginLoginRedirectModeFragment,
+		OpenidConnectPluginLoginRedirectModeQuery,
+	}
 }
 
 // IsExact returns true if the value matches a known enum value, false otherwise.
@@ -1506,6 +1742,17 @@ func (e OpenidConnectPluginLoginTokens) ToPointer() *OpenidConnectPluginLoginTok
 	return &e
 }
 
+// OpenidConnectPluginLoginTokensValues returns every known OpenidConnectPluginLoginTokens value in schema order.
+func OpenidConnectPluginLoginTokensValues() []OpenidConnectPluginLoginTokens {
+	return []OpenidConnectPluginLoginTokens{
+		OpenidConnectPluginLoginTokensAccessToken,
+		OpenidConnectPluginLoginTokensIDToken,
+		OpenidConnectPluginLoginTokensIntrospection,
+		OpenidConnectPluginLoginTokensRefreshToken,
+		OpenidConnectPluginLoginTokensTokens,
+	}
+}
+
 // IsExact returns true if the value matches a known enum value, false otherwise.
 func (e *OpenidConnectPluginLoginTokens) IsExact() bool {
 	if e != nil {
@@ -1529,6 +1776,15 @@ func (e OpenidConnectPluginLogoutMethods) ToPointer() *OpenidConnectPluginLogout
 	return &e
 }
 
+// OpenidConnectPluginLogoutMethodsValues returns every known OpenidConnectPluginLogoutMethods value in schema order.
+func OpenidConnectPluginLogoutMethodsValues() []OpenidConnectPluginLogoutMethods {
+	return []OpenidConnectPluginLogoutMethods{
+		OpenidConnectPluginLogoutMethodsDelete,
+		OpenidConnectPluginLogoutMethodsGet,
+		OpenidConnectPluginLogoutMethodsPost,
+	}
+}
+
 // IsExact returns true if the value matches a known enum value, false otherwise.
 func (e *OpenidConnectPluginLogoutMethods) IsExact() bool {
 	if e != nil {
@@ -1550,6 +1806,15 @@ const (
 
 func (e OpenidConnectPluginPasswordParamType) ToPointer() *OpenidConnectPluginPasswordParamType {
 	return &e
+}
+
+// OpenidConnectPluginPasswordParamTypeValues returns every known OpenidConnectPluginPasswordParamType value in schema order.
+func OpenidConnectPluginPasswordParamTypeValues() []OpenidConnectPluginPasswordParamType {
+	return []OpenidConnectPluginPasswordParamType{
+		OpenidConnectPluginPasswordParamTypeBody,
+		OpenidConnectPluginPasswordParamTypeHeader,
+		OpenidConnectPluginPasswordParamTypeQuery,
+	}
 }
 
 // IsExact returns true if the value matches a known enum value, false otherwise.
@@ -1654,6 +1919,15 @@ func (e OpenidConnectPluginProofOfPossessionDpop) ToPointer() *OpenidConnectPlug
 	return &e
 }
 
+// OpenidConnectPluginProofOfPossessionDpopValues returns every known OpenidConnectPluginProofOfPossessionDpop value in schema order.
+func OpenidConnectPluginProofOfPossessionDpopValues() []OpenidConnectPluginProofOfPossessionDpop {
+	return []OpenidConnectPluginProofOfPossessionDpop{
+		OpenidConnectPluginProofOfPossessionDpopOff,
+		OpenidConnectPluginProofOfPossessionDpopOptional,
+		OpenidConnectPluginProofOfPossessionDpopStrict,
+	}
+}
+
 // IsExact returns true if the value matches a known enum value, false otherwise.
 func (e *OpenidConnectPluginProofOfPossessionDpop) IsExact() bool {
 	if e != nil {
@@ -1676,6 +1950,15 @@ const (
 
 func (e OpenidConnectPluginProofOfPossessionMtls) ToPointer() *OpenidConnectPluginProofOfPossessionMtls {
 	return &e
+}
+
+// OpenidConnectPluginProofOfPossessionMtlsValues returns every known OpenidConnectPluginProofOfPossessionMtls value in schema order.
+func OpenidConnectPluginProofOfPossessionMtlsValues() []OpenidConnectPluginProofOfPossessionMtls {
+	return []OpenidConnectPluginProofOfPossessionMtls{
+		OpenidConnectPluginProofOfPossessionMtlsOff,
+		OpenidConnectPluginProofOfPossessionMtlsOptional,
+		OpenidConnectPluginProofOfPossessionMtlsStrict,
+	}
 }
 
 // IsExact returns true if the value matches a known enum value, false otherwise.
@@ -1701,6 +1984,14 @@ func (e OpenidConnectPluginCertificateHeaderFormat) ToPointer() *OpenidConnectPl
 	return &e
 }
 
+// OpenidConnectPluginCertificateHeaderFormatValues returns every known OpenidConnectPluginCertificateHeaderFormat value in schema order.
+func OpenidConnectPluginCertificateHeaderFormatValues() []OpenidConnectPluginCertificateHeaderFormat {
+	return []OpenidConnectPluginCertificateHeaderFormat{
+		OpenidConnectPluginCertificateHeaderFormatBase64Encoded,
+		OpenidConnectPluginCertificateHeaderFormatURLEncoded,
+	}
+}
+
 // IsExact returns true if the value matches a known enum value, false otherwise.
 func (e *OpenidConnectPluginCertificateHeaderFormat) IsExact() bool {
 	if e != nil {
@@ -1723,6 +2014,15 @@ const (
 
 func (e OpenidConnectPluginRevocationCheckMode) ToPointer() *OpenidConnectPluginRevocationCheckMode {
 	return &e
+}
+
+// OpenidConnectPluginRevocationCheckModeValues returns every known OpenidConnectPluginRevocationCheckMode value in schema order.
+func OpenidConnectPluginRevocationCheckModeValues() []OpenidConnectPluginRevocationCheckMode {
+	return []OpenidConnectPluginRevocationCheckMode{
+		OpenidConnectPluginRevocationCheckModeIgnoreCaError,
+		OpenidConnectPluginRevocationCheckModeSkip,
+		OpenidConnectPluginRevocationCheckModeStrict,
+	}
 }
 
 // IsExact returns true if the value matches a known enum value, false otherwise.
@@ -1936,6 +2236,19 @@ func (e OpenidConnectPluginPushedAuthorizationRequestEndpointAuthMethod) ToPoint
 	return &e
 }
 
+// OpenidConnectPluginPushedAuthorizationRequestEndpointAuthMethodValues returns every known OpenidConnectPluginPushedAuthorizationRequestEndpointAuthMethod value in schema order.
+func OpenidConnectPluginPushedAuthorizationRequestEndpointAuthMethodValues() []OpenidConnectPluginPushedAuthorizationRequestEndpointAuthMethod {
+	return []OpenidConnectPluginPushedAuthorizationRequestEndpointAuthMethod{
+		OpenidConnectPluginPushedAuthorizationRequestEndpointAuthMethodClientSecretBasic,
+		OpenidConnectPluginPushedAuthorizationRequestEndpointAuthMethodClientSecretJwt,
+		OpenidConnectPluginPushedAuthorizationRequestEndpointAuthMethodClientSecretPost,
+		OpenidConnectPluginPushedAuthorizationRequestEndpointAuthMethodNone,
+		OpenidConnectPluginPushedAuthorizationRequestEndpointAuthMethodPrivateKeyJwt,
+		OpenidConnectPluginPushedAuthorizationRequestEndpointAuthMethodSelfSignedTLSClientAuth,
+		OpenidConnectPluginPushedAuthorizationRequestEndpointAuthMethodTLSClientAuth,
+	}
+}
+
 // IsExact returns true if the value matches a known enum value, false otherwise.
 func (e *OpenidConnectPluginPushedAuthorizationRequestEndpointAuthMethod) IsExact() bool {
 	if e != nil {
@@ -1959,6 +2272,16 @@ const (
 
 func (e OpenidConnectPluginConfigAuthProvider) ToPointer() *OpenidConnectPluginConfigAuthProvider {
 	return &e
+}
+
+// OpenidConnectPluginConfigAuthProviderValues returns every known OpenidConnectPluginConfigAuthProvider value in schema order.
+func OpenidConnectPluginConfigAuthProviderValues() []OpenidConnectPluginConfigAuthProvider {
+	return []OpenidConnectPluginConfigAuthProvider{
+		OpenidConnectPluginConfigAuthProviderAws,
+		OpenidConnectPluginConfigAuthProviderAzure,
+		OpenidConnectPluginConfigAuthProviderGcp,
+		OpenidConnectPluginConfigAuthProviderOauth,
+	}
 }
 
 // IsExact returns true if the value matches a known enum value, false otherwise.
@@ -1985,6 +2308,15 @@ func (e OpenidConnectPluginConfigAuthMethod) ToPointer() *OpenidConnectPluginCon
 	return &e
 }
 
+// OpenidConnectPluginConfigAuthMethodValues returns every known OpenidConnectPluginConfigAuthMethod value in schema order.
+func OpenidConnectPluginConfigAuthMethodValues() []OpenidConnectPluginConfigAuthMethod {
+	return []OpenidConnectPluginConfigAuthMethod{
+		OpenidConnectPluginConfigAuthMethodClientSecretBasic,
+		OpenidConnectPluginConfigAuthMethodClientSecretJwt,
+		OpenidConnectPluginConfigAuthMethodClientSecretPost,
+	}
+}
+
 // IsExact returns true if the value matches a known enum value, false otherwise.
 func (e *OpenidConnectPluginConfigAuthMethod) IsExact() bool {
 	if e != nil {
@@ -2008,6 +2340,14 @@ func (e OpenidConnectPluginConfigClientSecretJwtAlg) ToPointer() *OpenidConnectP
 	return &e
 }
 
+// OpenidConnectPluginConfigClientSecretJwtAlgValues returns every known OpenidConnectPluginConfigClientSecretJwtAlg value in schema order.
+func OpenidConnectPluginConfigClientSecretJwtAlgValues() []OpenidConnectPluginConfigClientSecretJwtAlg {
+	return []OpenidConnectPluginConfigClientSecretJwtAlg{
+		OpenidConnectPluginConfigClientSecretJwtAlgHs256,
+		OpenidConnectPluginConfigClientSecretJwtAlgHs512,
+	}
+}
+
 // IsExact returns true if the value matches a known enum value, false otherwise.
 func (e *OpenidConnectPluginConfigClientSecretJwtAlg) IsExact() bool {
 	if e != nil {
@@ -2029,6 +2369,14 @@ const (
 
 func (e OpenidConnectPluginConfigGrantType) ToPointer() *OpenidConnectPluginConfigGrantType {
 	return &e
+}
+
+// OpenidConnectPluginConfigGrantTypeValues returns every known OpenidConnectPluginConfigGrantType value in schema order.
+func OpenidConnectPluginConfigGrantTypeValues() []OpenidConnectPluginConfigGrantType {
+	return []OpenidConnectPluginConfigGrantType{
+		OpenidConnectPluginConfigGrantTypeClientCredentials,
+		OpenidConnectPluginConfigGrantTypePassword,
+	}
 }
 
 // IsExact returns true if the value matches a known enum value, false otherwise.
@@ -2401,6 +2749,15 @@ func (e OpenidConnectPluginConfigSentinelRole) ToPointer() *OpenidConnectPluginC
 	return &e
 }
 
+// OpenidConnectPluginConfigSentinelRoleValues returns every known OpenidConnectPluginConfigSentinelRole value in schema order.
+func OpenidConnectPluginConfigSentinelRoleValues() []OpenidConnectPluginConfigSentinelRole {
+	return []OpenidConnectPluginConfigSentinelRole{
+		OpenidConnectPluginConfigSentinelRoleAny,
+		OpenidConnectPluginConfigSentinelRoleMaster,
+		OpenidConnectPluginConfigSentinelRoleSlave,
+	}
+}
+
 // IsExact returns true if the value matches a known enum value, false otherwise.
 func (e *OpenidConnectPluginConfigSentinelRole) IsExact() bool {
 	if e != nil {
@@ -2667,6 +3024,15 @@ func (e OpenidConnectPluginRefreshTokenParamType) ToPointer() *OpenidConnectPlug
 	return &e
 }
 
+// OpenidConnectPluginRefreshTokenParamTypeValues returns every known OpenidConnectPluginRefreshTokenParamType value in schema order.
+func OpenidConnectPluginRefreshTokenParamTypeValues() []OpenidConnectPluginRefreshTokenParamType {
+	return []OpenidConnectPluginRefreshTokenParamType{
+		OpenidConnectPluginRefreshTokenParamTypeBody,
+		OpenidConnectPluginRefreshTokenParamTypeHeader,
+		OpenidConnectPluginRefreshTokenParamTypeQuery,
+	}
+}
+
 // IsExact returns true if the value matches a known enum value, false otherwise.
 func (e *OpenidConnectPluginRefreshTokenParamType) IsExact() bool {
 	if e != nil {
@@ -2693,6 +3059,19 @@ const (
 
 func (e OpenidConnectPluginResponseMode) ToPointer() *OpenidConnectPluginResponseMode {
 	return &e
+}
+
+// OpenidConnectPluginResponseModeValues returns every known OpenidConnectPluginResponseMode value in schema order.
+func OpenidConnectPluginResponseModeValues() []OpenidConnectPluginResponseMode {
+	return []OpenidConnectPluginResponseMode{
+		OpenidConnectPluginResponseModeFormPost,
+		OpenidConnectPluginResponseModeFormPostJwt,
+		OpenidConnectPluginResponseModeFragment,
+		OpenidConnectPluginResponseModeFragmentJwt,
+		OpenidConnectPluginResponseModeJwt,
+		OpenidConnectPluginResponseModeQuery,
+		OpenidConnectPluginResponseModeQueryJwt,
+	}
 }
 
 // IsExact returns true if the value matches a known enum value, false otherwise.
@@ -2723,6 +3102,19 @@ func (e OpenidConnectPluginRevocationEndpointAuthMethod) ToPointer() *OpenidConn
 	return &e
 }
 
+// OpenidConnectPluginRevocationEndpointAuthMethodValues returns every known OpenidConnectPluginRevocationEndpointAuthMethod value in schema order.
+func OpenidConnectPluginRevocationEndpointAuthMethodValues() []OpenidConnectPluginRevocationEndpointAuthMethod {
+	return []OpenidConnectPluginRevocationEndpointAuthMethod{
+		OpenidConnectPluginRevocationEndpointAuthMethodClientSecretBasic,
+		OpenidConnectPluginRevocationEndpointAuthMethodClientSecretJwt,
+		OpenidConnectPluginRevocationEndpointAuthMethodClientSecretPost,
+		OpenidConnectPluginRevocationEndpointAuthMethodNone,
+		OpenidConnectPluginRevocationEndpointAuthMethodPrivateKeyJwt,
+		OpenidConnectPluginRevocationEndpointAuthMethodSelfSignedTLSClientAuth,
+		OpenidConnectPluginRevocationEndpointAuthMethodTLSClientAuth,
+	}
+}
+
 // IsExact returns true if the value matches a known enum value, false otherwise.
 func (e *OpenidConnectPluginRevocationEndpointAuthMethod) IsExact() bool {
 	if e != nil {
@@ -2744,6 +3136,15 @@ const (
 
 func (e OpenidConnectPluginSessionBind) ToPointer() *OpenidConnectPluginSessionBind {
 	return &e
+}
+
+// OpenidConnectPluginSessionBindValues returns every known OpenidConnectPluginSessionBind value in schema order.
+func OpenidConnectPluginSessionBindValues() []OpenidConnectPluginSessionBind {
+	return []OpenidConnectPluginSessionBind{
+		OpenidConnectPluginSessionBindIP,
+		OpenidConnectPluginSessionBindScheme,
+		OpenidConnectPluginSessionBindUserAgent,
+	}
 }
 
 // IsExact returns true if the value matches a known enum value, false otherwise.
@@ -2769,6 +3170,16 @@ const (
 
 func (e OpenidConnectPluginSessionCookieSameSite) ToPointer() *OpenidConnectPluginSessionCookieSameSite {
 	return &e
+}
+
+// OpenidConnectPluginSessionCookieSameSiteValues returns every known OpenidConnectPluginSessionCookieSameSite value in schema order.
+func OpenidConnectPluginSessionCookieSameSiteValues() []OpenidConnectPluginSessionCookieSameSite {
+	return []OpenidConnectPluginSessionCookieSameSite{
+		OpenidConnectPluginSessionCookieSameSiteDefault,
+		OpenidConnectPluginSessionCookieSameSiteLax,
+		OpenidConnectPluginSessionCookieSameSiteNone,
+		OpenidConnectPluginSessionCookieSameSiteStrict,
+	}
 }
 
 // IsExact returns true if the value matches a known enum value, false otherwise.
@@ -2798,6 +3209,19 @@ func (e OpenidConnectPluginSessionRequestHeaders) ToPointer() *OpenidConnectPlug
 	return &e
 }
 
+// OpenidConnectPluginSessionRequestHeadersValues returns every known OpenidConnectPluginSessionRequestHeaders value in schema order.
+func OpenidConnectPluginSessionRequestHeadersValues() []OpenidConnectPluginSessionRequestHeaders {
+	return []OpenidConnectPluginSessionRequestHeaders{
+		OpenidConnectPluginSessionRequestHeadersAbsoluteTimeout,
+		OpenidConnectPluginSessionRequestHeadersAudience,
+		OpenidConnectPluginSessionRequestHeadersID,
+		OpenidConnectPluginSessionRequestHeadersIdlingTimeout,
+		OpenidConnectPluginSessionRequestHeadersRollingTimeout,
+		OpenidConnectPluginSessionRequestHeadersSubject,
+		OpenidConnectPluginSessionRequestHeadersTimeout,
+	}
+}
+
 // IsExact returns true if the value matches a known enum value, false otherwise.
 func (e *OpenidConnectPluginSessionRequestHeaders) IsExact() bool {
 	if e != nil {
@@ -2825,6 +3249,19 @@ func (e OpenidConnectPluginSessionResponseHeaders) ToPointer() *OpenidConnectPlu
 	return &e
 }
 
+// OpenidConnectPluginSessionResponseHeadersValues returns every known OpenidConnectPluginSessionResponseHeaders value in schema order.
+func OpenidConnectPluginSessionResponseHeadersValues() []OpenidConnectPluginSessionResponseHeaders {
+	return []OpenidConnectPluginSessionResponseHeaders{
+		OpenidConnectPluginSessionResponseHeadersAbsoluteTimeout,
+		OpenidConnectPluginSessionResponseHeadersAudience,
+		OpenidConnectPluginSessionResponseHeadersID,
+		OpenidConnectPluginSessionResponseHeadersIdlingTimeout,
+		OpenidConnectPluginSessionResponseHeadersRollingTimeout,
+		OpenidConnectPluginSessionResponseHeadersSubject,
+		OpenidConnectPluginSessionResponseHeadersTimeout,
+	}
+}
+
 // IsExact returns true if the value matches a known enum value, false otherwise.
 func (e *OpenidConnectPluginSessionResponseHeaders) IsExact() bool {
 	if e != nil {
@@ -2848,6 +3285,16 @@ const (
 
 func (e OpenidConnectPluginSessionStorage) ToPointer() *OpenidConnectPluginSessionStorage {
 	return &e
+}
+
+// OpenidConnectPluginSessionStorageValues returns every known OpenidConnectPluginSessionStorage value in schema order.
+func OpenidConnectPluginSessionStorageValues() []OpenidConnectPluginSessionStorage {
+	return []OpenidConnectPluginSessionStorage{
+		OpenidConnectPluginSessionStorageCookie,
+		OpenidConnectPluginSessionStorageMemcache,
+		OpenidConnectPluginSessionStorageMemcached,
+		OpenidConnectPluginSessionStorageRedis,
+	}
 }
 
 // IsExact returns true if the value matches a known enum value, false otherwise.
@@ -2876,6 +3323,19 @@ const (
 
 func (e OpenidConnectPluginTokenEndpointAuthMethod) ToPointer() *OpenidConnectPluginTokenEndpointAuthMethod {
 	return &e
+}
+
+// OpenidConnectPluginTokenEndpointAuthMethodValues returns every known OpenidConnectPluginTokenEndpointAuthMethod value in schema order.
+func OpenidConnectPluginTokenEndpointAuthMethodValues() []OpenidConnectPluginTokenEndpointAuthMethod {
+	return []OpenidConnectPluginTokenEndpointAuthMethod{
+		OpenidConnectPluginTokenEndpointAuthMethodClientSecretBasic,
+		OpenidConnectPluginTokenEndpointAuthMethodClientSecretJwt,
+		OpenidConnectPluginTokenEndpointAuthMethodClientSecretPost,
+		OpenidConnectPluginTokenEndpointAuthMethodNone,
+		OpenidConnectPluginTokenEndpointAuthMethodPrivateKeyJwt,
+		OpenidConnectPluginTokenEndpointAuthMethodSelfSignedTLSClientAuth,
+		OpenidConnectPluginTokenEndpointAuthMethodTLSClientAuth,
+	}
 }
 
 // IsExact returns true if the value matches a known enum value, false otherwise.
@@ -2934,6 +3394,14 @@ func (e OpenidConnectPluginGrantType) ToPointer() *OpenidConnectPluginGrantType 
 	return &e
 }
 
+// OpenidConnectPluginGrantTypeValues returns every known OpenidConnectPluginGrantType value in schema order.
+func OpenidConnectPluginGrantTypeValues() []OpenidConnectPluginGrantType {
+	return []OpenidConnectPluginGrantType{
+		OpenidConnectPluginGrantTypeJwtBearer,
+		OpenidConnectPluginGrantTypeTokenExchange,
+	}
+}
+
 // IsExact returns true if the value matches a known enum value, false otherwise.
 func (e *OpenidConnectPluginGrantType) IsExact() bool {
 	if e != nil {
@@ -2955,6 +3423,14 @@ const (
 
 func (e OpenidConnectPluginMapIdentitiesFrom) ToPointer() *OpenidConnectPluginMapIdentitiesFrom {
 	return &e
+}
+
+// OpenidConnectPluginMapIdentitiesFromValues returns every known OpenidConnectPluginMapIdentitiesFrom value in schema order.
+func OpenidConnectPluginMapIdentitiesFromValues() []OpenidConnectPluginMapIdentitiesFrom {
+	return []OpenidConnectPluginMapIdentitiesFrom{
+		OpenidConnectPluginMapIdentitiesFromExchangedTokens,
+		OpenidConnectPluginMapIdentitiesFromSubjectToken,
+	}
 }
 
 // IsExact returns true if the value matches a known enum value, false otherwise.
@@ -2980,6 +3456,14 @@ func (e OpenidConnectPluginProvider) ToPointer() *OpenidConnectPluginProvider {
 	return &e
 }
 
+// OpenidConnectPluginProviderValues returns every known OpenidConnectPluginProvider value in schema order.
+func OpenidConnectPluginProviderValues() []OpenidConnectPluginProvider {
+	return []OpenidConnectPluginProvider{
+		OpenidConnectPluginProviderMicrosoft,
+		OpenidConnectPluginProviderStandard,
+	}
+}
+
 // IsExact returns true if the value matches a known enum value, false otherwise.
 func (e *OpenidConnectPluginProvider) IsExact() bool {
 	if e != nil {
@@ -3002,6 +3486,15 @@ const (
 
 func (e OpenidConnectPluginSource) ToPointer() *OpenidConnectPluginSource {
 	return &e
+}
+
+// OpenidConnectPluginSourceValues returns every known OpenidConnectPluginSource value in schema order.
+func OpenidConnectPluginSourceValues() []OpenidConnectPluginSource {
+	return []OpenidConnectPluginSource{
+		OpenidConnectPluginSourceConfig,
+		OpenidConnectPluginSourceHeader,
+		OpenidConnectPluginSourceNone,
+	}
 }
 
 // IsExact returns true if the value matches a known enum value, false otherwise.
@@ -3363,6 +3856,16 @@ func (e OpenidConnectPluginTokenHeadersGrants) ToPointer() *OpenidConnectPluginT
 	return &e
 }
 
+// OpenidConnectPluginTokenHeadersGrantsValues returns every known OpenidConnectPluginTokenHeadersGrants value in schema order.
+func OpenidConnectPluginTokenHeadersGrantsValues() []OpenidConnectPluginTokenHeadersGrants {
+	return []OpenidConnectPluginTokenHeadersGrants{
+		OpenidConnectPluginTokenHeadersGrantsAuthorizationCode,
+		OpenidConnectPluginTokenHeadersGrantsClientCredentials,
+		OpenidConnectPluginTokenHeadersGrantsPassword,
+		OpenidConnectPluginTokenHeadersGrantsRefreshToken,
+	}
+}
+
 // IsExact returns true if the value matches a known enum value, false otherwise.
 func (e *OpenidConnectPluginTokenHeadersGrants) IsExact() bool {
 	if e != nil {
@@ -3416,6 +3919,14 @@ const (
 
 func (e OpenidConnectPluginUserinfoAccept) ToPointer() *OpenidConnectPluginUserinfoAccept {
 	return &e
+}
+
+// OpenidConnectPluginUserinfoAcceptValues returns every known OpenidConnectPluginUserinfoAccept value in schema order.
+func OpenidConnectPluginUserinfoAcceptValues() []OpenidConnectPluginUserinfoAccept {
+	return []OpenidConnectPluginUserinfoAccept{
+		OpenidConnectPluginUserinfoAcceptApplicationJSON,
+		OpenidConnectPluginUserinfoAcceptApplicationJwt,
+	}
 }
 
 // IsExact returns true if the value matches a known enum value, false otherwise.
@@ -5580,6 +6091,18 @@ const (
 
 func (e OpenidConnectPluginProtocols) ToPointer() *OpenidConnectPluginProtocols {
 	return &e
+}
+
+// OpenidConnectPluginProtocolsValues returns every known OpenidConnectPluginProtocols value in schema order.
+func OpenidConnectPluginProtocolsValues() []OpenidConnectPluginProtocols {
+	return []OpenidConnectPluginProtocols{
+		OpenidConnectPluginProtocolsGrpc,
+		OpenidConnectPluginProtocolsGrpcs,
+		OpenidConnectPluginProtocolsHTTP,
+		OpenidConnectPluginProtocolsHTTPS,
+		OpenidConnectPluginProtocolsWs,
+		OpenidConnectPluginProtocolsWss,
+	}
 }
 
 // IsExact returns true if the value matches a known enum value, false otherwise.

@@ -4,6 +4,8 @@ package provider
 
 import (
 	"context"
+	"encoding/json"
+	"github.com/hashicorp/terraform-plugin-framework-jsontypes/jsontypes"
 	"github.com/hashicorp/terraform-plugin-framework/diag"
 	"github.com/hashicorp/terraform-plugin-framework/types"
 	"github.com/kong/terraform-provider-konnect/v3/internal/provider/typeconvert"
@@ -25,6 +27,12 @@ func (r *IdentityPrincipalAPIKeyResourceModel) RefreshFromSharedKongPrincipalKey
 				r.ManagedBy[key] = types.StringValue(value)
 			}
 		}
+		if resp.Metadata == nil {
+			r.Metadata = jsontypes.NewNormalizedNull()
+		} else {
+			metadataResult, _ := json.Marshal(resp.Metadata)
+			r.Metadata = jsontypes.NewNormalizedValue(string(metadataResult))
+		}
 		r.Name = types.StringPointerValue(resp.Name)
 		r.UpdatedAt = types.StringValue(typeconvert.TimeToString(resp.UpdatedAt))
 	}
@@ -44,6 +52,12 @@ func (r *IdentityPrincipalAPIKeyResourceModel) RefreshFromSharedKongPrincipalKey
 			for key, value := range resp.ManagedBy {
 				r.ManagedBy[key] = types.StringValue(value)
 			}
+		}
+		if resp.Metadata == nil {
+			r.Metadata = jsontypes.NewNormalizedNull()
+		} else {
+			metadataResult, _ := json.Marshal(resp.Metadata)
+			r.Metadata = jsontypes.NewNormalizedValue(string(metadataResult))
 		}
 		r.Name = types.StringPointerValue(resp.Name)
 		r.Secret = types.StringValue(resp.Secret)
@@ -178,12 +192,17 @@ func (r *IdentityPrincipalAPIKeyResourceModel) ToSharedCreatePrincipalKeyBody(ct
 
 		managedBy[managedByKey] = managedByInst
 	}
+	var metadata interface{}
+	if !r.Metadata.IsUnknown() && !r.Metadata.IsNull() {
+		_ = json.Unmarshal([]byte(r.Metadata.ValueString()), &metadata)
+	}
 	out := shared.CreatePrincipalKeyBody{
 		Type:      typeVar,
 		Name:      name,
 		Secret:    secret,
 		ExpiresAt: expiresAt,
 		ManagedBy: managedBy,
+		Metadata:  metadata,
 	}
 
 	return &out, diags
@@ -204,6 +223,10 @@ func (r *IdentityPrincipalAPIKeyResourceModel) ToSharedUpdatePrincipalKeyBody(ct
 	} else {
 		expiresAt = nil
 	}
+	var metadata interface{}
+	if !r.Metadata.IsUnknown() && !r.Metadata.IsNull() {
+		_ = json.Unmarshal([]byte(r.Metadata.ValueString()), &metadata)
+	}
 	managedBy := make(map[string]*string)
 	for managedByKey := range r.ManagedBy {
 		managedByInst := new(string)
@@ -217,6 +240,7 @@ func (r *IdentityPrincipalAPIKeyResourceModel) ToSharedUpdatePrincipalKeyBody(ct
 	out := shared.UpdatePrincipalKeyBody{
 		Name:      name,
 		ExpiresAt: expiresAt,
+		Metadata:  metadata,
 		ManagedBy: managedBy,
 	}
 

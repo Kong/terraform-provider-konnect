@@ -50,6 +50,7 @@ type CloudGatewayConfigurationResourceModel struct {
 	EntityVersion   types.Float64                         `tfsdk:"entity_version"`
 	ID              types.String                          `tfsdk:"id"`
 	Kind            types.String                          `tfsdk:"kind"`
+	ManagedBy       map[string]types.String               `tfsdk:"managed_by"`
 	Type            types.String                          `tfsdk:"type"`
 	UpdatedAt       types.String                          `tfsdk:"updated_at"`
 	Version         types.String                          `tfsdk:"version"`
@@ -309,6 +310,16 @@ func (r *CloudGatewayConfigurationResource) Schema(ctx context.Context, req reso
 					`Kind of the Cloud Gateway deployment. If serverless.v1 is specified, the following fields` + "\n" +
 					`should be omitted (will be ignored if provided): autoscale, cloud_gateway_network_id, version.` + "\n" +
 					`possible known values include one of ["dedicated.v0", "serverless.v1"]; Default: "dedicated.v0"`,
+			},
+			"managed_by": schema.MapAttribute{
+				Computed:    true,
+				Optional:    true,
+				ElementType: types.StringType,
+				MarkdownDescription: `Stores information about what manages this entity, such as the tool or system responsible for its lifecycle (for example, ` + "`" + `terraform` + "`" + `).` + "\n" +
+					`` + "\n" +
+					`Keys must be 1–63 characters long, start and end with an alphanumeric character, and may contain dashes (` + "`" + `-` + "`" + `), underscores (` + "`" + `_` + "`" + `), and dots (` + "`" + `.` + "`" + `).` + "\n" +
+					`Values must be 1–127 characters long and must not be empty.` + "\n" +
+					`Keys and values must not contain spaces or control characters.`,
 			},
 			"type": schema.StringAttribute{
 				Computed: true,

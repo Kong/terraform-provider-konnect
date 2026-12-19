@@ -159,6 +159,17 @@ func (e RequestMethod) ToPointer() *RequestMethod {
 	return &e
 }
 
+// RequestMethodValues returns every known RequestMethod value in schema order.
+func RequestMethodValues() []RequestMethod {
+	return []RequestMethod{
+		RequestMethodGet,
+		RequestMethodHead,
+		RequestMethodPatch,
+		RequestMethodPost,
+		RequestMethodPut,
+	}
+}
+
 // IsExact returns true if the value matches a known enum value, false otherwise.
 func (e *RequestMethod) IsExact() bool {
 	if e != nil {
@@ -218,6 +229,13 @@ const (
 
 func (e ProxyCachePluginStrategy) ToPointer() *ProxyCachePluginStrategy {
 	return &e
+}
+
+// ProxyCachePluginStrategyValues returns every known ProxyCachePluginStrategy value in schema order.
+func ProxyCachePluginStrategyValues() []ProxyCachePluginStrategy {
+	return []ProxyCachePluginStrategy{
+		ProxyCachePluginStrategyMemory,
+	}
 }
 func (e *ProxyCachePluginStrategy) UnmarshalJSON(data []byte) error {
 	var v string
@@ -426,6 +444,22 @@ const (
 
 func (e ProxyCachePluginProtocols) ToPointer() *ProxyCachePluginProtocols {
 	return &e
+}
+
+// ProxyCachePluginProtocolsValues returns every known ProxyCachePluginProtocols value in schema order.
+func ProxyCachePluginProtocolsValues() []ProxyCachePluginProtocols {
+	return []ProxyCachePluginProtocols{
+		ProxyCachePluginProtocolsGrpc,
+		ProxyCachePluginProtocolsGrpcs,
+		ProxyCachePluginProtocolsHTTP,
+		ProxyCachePluginProtocolsHTTPS,
+		ProxyCachePluginProtocolsTCP,
+		ProxyCachePluginProtocolsTLS,
+		ProxyCachePluginProtocolsTLSPassthrough,
+		ProxyCachePluginProtocolsUDP,
+		ProxyCachePluginProtocolsWs,
+		ProxyCachePluginProtocolsWss,
+	}
 }
 
 // IsExact returns true if the value matches a known enum value, false otherwise.

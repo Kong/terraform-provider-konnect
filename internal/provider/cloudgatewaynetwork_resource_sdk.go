@@ -27,6 +27,12 @@ func (r *CloudGatewayNetworkResourceModel) RefreshFromSharedNetwork(ctx context.
 		r.Default = types.BoolValue(resp.Default)
 		r.EntityVersion = types.Int64Value(resp.EntityVersion)
 		r.ID = types.StringValue(resp.ID)
+		if len(resp.ManagedBy) > 0 {
+			r.ManagedBy = make(map[string]types.String, len(resp.ManagedBy))
+			for key, value := range resp.ManagedBy {
+				r.ManagedBy[key] = types.StringValue(value)
+			}
+		}
 		r.Name = types.StringValue(resp.Name)
 		r.ProviderMetadata = &tfTypes.NetworkProviderMetadata{}
 		r.ProviderMetadata.SubnetIds = make([]types.String, 0, len(resp.ProviderMetadata.SubnetIds))
@@ -108,12 +114,20 @@ func (r *CloudGatewayNetworkResourceModel) ToSharedCreateNetworkRequest(ctx cont
 	var cidrBlock string
 	cidrBlock = r.CidrBlock.ValueString()
 
+	managedBy := make(map[string]string)
+	for managedByKey := range r.ManagedBy {
+		var managedByInst string
+		managedByInst = r.ManagedBy[managedByKey].ValueString()
+
+		managedBy[managedByKey] = managedByInst
+	}
 	out := shared.CreateNetworkRequest{
 		Name:                          name,
 		CloudGatewayProviderAccountID: cloudGatewayProviderAccountID,
 		Region:                        region,
 		AvailabilityZones:             availabilityZones,
 		CidrBlock:                     cidrBlock,
+		ManagedBy:                     managedBy,
 	}
 
 	return &out, diags
@@ -128,8 +142,19 @@ func (r *CloudGatewayNetworkResourceModel) ToSharedPatchNetworkRequest(ctx conte
 	} else {
 		name = nil
 	}
+	managedBy := make(map[string]*string)
+	for managedByKey := range r.ManagedBy {
+		managedByInst := new(string)
+		if !r.ManagedBy[managedByKey].IsUnknown() && !r.ManagedBy[managedByKey].IsNull() {
+			*managedByInst = r.ManagedBy[managedByKey].ValueString()
+		} else {
+			managedByInst = nil
+		}
+		managedBy[managedByKey] = managedByInst
+	}
 	out := shared.PatchNetworkRequest{
-		Name: name,
+		Name:      name,
+		ManagedBy: managedBy,
 	}
 
 	return &out, diags

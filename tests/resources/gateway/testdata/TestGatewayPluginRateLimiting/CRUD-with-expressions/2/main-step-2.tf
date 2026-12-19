@@ -8,8 +8,11 @@ resource "konnect_gateway_plugin_rate_limiting" "my_rate_limiting_expressions" {
   enabled = true
 
   config = {
-    policy = "local"
-    hour   = 1000
+    # The gateway requires a literal config.<field> for each expressions.<field> that is set.
+    custom_key = "my-custom-key"
+    policy     = "local"
+    hour       = 1000
+    day        = 2000
   }
 
   expressions = {

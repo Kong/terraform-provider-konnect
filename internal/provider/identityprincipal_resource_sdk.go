@@ -26,6 +26,7 @@ func (r *IdentityPrincipalResourceModel) RefreshFromSharedKongPrincipal(ctx cont
 			r.Groups = append(r.Groups, types.StringValue(v))
 		}
 		r.ID = types.StringValue(resp.ID)
+		r.Kind = types.StringValue(string(resp.Kind))
 		if len(resp.Labels) > 0 {
 			r.Labels = make(map[string]types.String, len(resp.Labels))
 			for key, value := range resp.Labels {
@@ -153,6 +154,12 @@ func (r *IdentityPrincipalResourceModel) ToSharedCreatePrincipalBody(ctx context
 	} else {
 		typeVar = nil
 	}
+	kind := new(shared.CreatePrincipalBodyKind)
+	if !r.Kind.IsUnknown() && !r.Kind.IsNull() {
+		*kind = shared.CreatePrincipalBodyKind(r.Kind.ValueString())
+	} else {
+		kind = nil
+	}
 	var metadata interface{}
 	if !r.Metadata.IsUnknown() && !r.Metadata.IsNull() {
 		_ = json.Unmarshal([]byte(r.Metadata.ValueString()), &metadata)
@@ -184,6 +191,7 @@ func (r *IdentityPrincipalResourceModel) ToSharedCreatePrincipalBody(ctx context
 		DisplayName: displayName,
 		Description: description,
 		Type:        typeVar,
+		Kind:        kind,
 		Metadata:    metadata,
 		Labels:      labels,
 		ManagedBy:   managedBy,
@@ -213,6 +221,12 @@ func (r *IdentityPrincipalResourceModel) ToSharedReplacePrincipalBody(ctx contex
 		*typeVar = shared.KongPrincipalType(r.Type.ValueString())
 	} else {
 		typeVar = nil
+	}
+	kind := new(shared.ReplacePrincipalBodyKind)
+	if !r.Kind.IsUnknown() && !r.Kind.IsNull() {
+		*kind = shared.ReplacePrincipalBodyKind(r.Kind.ValueString())
+	} else {
+		kind = nil
 	}
 	var metadata interface{}
 	if !r.Metadata.IsUnknown() && !r.Metadata.IsNull() {
@@ -245,6 +259,7 @@ func (r *IdentityPrincipalResourceModel) ToSharedReplacePrincipalBody(ctx contex
 		DisplayName: displayName,
 		Description: description,
 		Type:        typeVar,
+		Kind:        kind,
 		Metadata:    metadata,
 		Labels:      labels,
 		ManagedBy:   managedBy,

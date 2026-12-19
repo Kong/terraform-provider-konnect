@@ -18,7 +18,10 @@ resource "konnect_cloud_gateway_custom_domain" "my_cloudgatewaycustomdomain" {
   control_plane_id  = "0949471e-b759-45ba-87ab-ee63fb781388"
   domain            = "example.com"
   kind              = "dedicated.v0"
-  type              = "api"
+  managed_by = {
+    key = "value"
+  }
+  type = "api"
 }
 ```
 
@@ -46,6 +49,12 @@ This feature is currently in beta and is subject to change.
 
 Kind of the custom domain based on Cloud Gateway deployment.
 possible known values include one of ["dedicated.v0", "serverless.v1"]; Default: "dedicated.v0"; Requires replacement if changed.
+- `managed_by` (Map of String) Stores information about what manages this entity, such as the tool or system responsible for its lifecycle (for example, `terraform`).
+
+Keys must be 1–63 characters long, start and end with an alphanumeric character, and may contain dashes (`-`), underscores (`_`), and dots (`.`).
+Values must be 1–127 characters long and must not be empty.
+Keys and values must not contain spaces or control characters.
+Requires replacement if changed.
 - `type` (String) **Pre-release Feature**
 This feature is currently in beta and is subject to change.
 

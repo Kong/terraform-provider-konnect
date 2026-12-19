@@ -1,6 +1,9 @@
 resource "konnect_ai_gateway" "my_aigateway" {
   display_name = "TF Test AIGW - model-anthropic"
   name         = "tf-test-aigw-model-anthropic"
+  # session_affinity needs runtime 2.4
+  min_runtime_version  = "2.4"
+  runtime_auto_upgrade = false
 }
 
 resource "konnect_ai_gateway_model_provider" "my_aigatewaymodelprovider_anthropic" {
@@ -29,6 +32,17 @@ resource "konnect_ai_gateway_model" "my_aigatewaymodel" {
       "batches"
     ]
     config = {
+      balancer = {
+        round_robin = {
+          session_affinity = {
+            enabled = true
+            ttl     = 3600
+            storage = {
+              local = {}
+            }
+          }
+        }
+      }
       route = {
         hosts = []
         paths = [
@@ -36,7 +50,7 @@ resource "konnect_ai_gateway_model" "my_aigatewaymodel" {
         ]
         https_redirect_status_code = 426
         preserve_host              = false
-        regex_priority              = 0
+        regex_priority             = 0
         request_buffering          = true
         response_buffering         = true
         strip_path                 = true

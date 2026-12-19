@@ -18,6 +18,13 @@ const (
 func (e HTTPDestinationUpdatePayloadType) ToPointer() *HTTPDestinationUpdatePayloadType {
 	return &e
 }
+
+// HTTPDestinationUpdatePayloadTypeValues returns every known HTTPDestinationUpdatePayloadType value in schema order.
+func HTTPDestinationUpdatePayloadTypeValues() []HTTPDestinationUpdatePayloadType {
+	return []HTTPDestinationUpdatePayloadType{
+		HTTPDestinationUpdatePayloadTypeHTTP,
+	}
+}
 func (e *HTTPDestinationUpdatePayloadType) UnmarshalJSON(data []byte) error {
 	var v string
 	if err := json.Unmarshal(data, &v); err != nil {
@@ -32,20 +39,28 @@ func (e *HTTPDestinationUpdatePayloadType) UnmarshalJSON(data []byte) error {
 	}
 }
 
-// State - Set to enabled to allow notifications to be sent, or disabled to pause them. Setting a destination that was automatically disabled back to enabled restarts delivery attempts.
-type State string
+// HTTPDestinationUpdatePayloadState - Set to enabled to allow notifications to be sent, or disabled to pause them. Setting a destination that was automatically disabled back to enabled restarts delivery attempts.
+type HTTPDestinationUpdatePayloadState string
 
 const (
-	StateEnabled  State = "enabled"
-	StateDisabled State = "disabled"
+	HTTPDestinationUpdatePayloadStateEnabled  HTTPDestinationUpdatePayloadState = "enabled"
+	HTTPDestinationUpdatePayloadStateDisabled HTTPDestinationUpdatePayloadState = "disabled"
 )
 
-func (e State) ToPointer() *State {
+func (e HTTPDestinationUpdatePayloadState) ToPointer() *HTTPDestinationUpdatePayloadState {
 	return &e
 }
 
+// HTTPDestinationUpdatePayloadStateValues returns every known HTTPDestinationUpdatePayloadState value in schema order.
+func HTTPDestinationUpdatePayloadStateValues() []HTTPDestinationUpdatePayloadState {
+	return []HTTPDestinationUpdatePayloadState{
+		HTTPDestinationUpdatePayloadStateEnabled,
+		HTTPDestinationUpdatePayloadStateDisabled,
+	}
+}
+
 // IsExact returns true if the value matches a known enum value, false otherwise.
-func (e *State) IsExact() bool {
+func (e *HTTPDestinationUpdatePayloadState) IsExact() bool {
 	if e != nil {
 		switch *e {
 		case "enabled", "disabled":
@@ -65,7 +80,7 @@ type HTTPDestinationUpdatePayload struct {
 	// Custom headers to add or change. Headers that you do not include keep their current values. Set a header to `null` to remove it. An empty object changes nothing.
 	CustomHeaders map[string]*string `json:"custom_headers,omitempty"`
 	// Set to enabled to allow notifications to be sent, or disabled to pause them. Setting a destination that was automatically disabled back to enabled restarts delivery attempts.
-	State *State `json:"state,omitempty"`
+	State *HTTPDestinationUpdatePayloadState `json:"state,omitempty"`
 }
 
 func (h HTTPDestinationUpdatePayload) MarshalJSON() ([]byte, error) {
@@ -107,7 +122,7 @@ func (h *HTTPDestinationUpdatePayload) GetCustomHeaders() map[string]*string {
 	return h.CustomHeaders
 }
 
-func (h *HTTPDestinationUpdatePayload) GetState() *State {
+func (h *HTTPDestinationUpdatePayload) GetState() *HTTPDestinationUpdatePayloadState {
 	if h == nil {
 		return nil
 	}

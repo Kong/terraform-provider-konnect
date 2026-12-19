@@ -19,6 +19,14 @@ func (e VaultProviderCredentialStatus) ToPointer() *VaultProviderCredentialStatu
 	return &e
 }
 
+// VaultProviderCredentialStatusValues returns every known VaultProviderCredentialStatus value in schema order.
+func VaultProviderCredentialStatusValues() []VaultProviderCredentialStatus {
+	return []VaultProviderCredentialStatus{
+		VaultProviderCredentialStatusPending,
+		VaultProviderCredentialStatusActive,
+	}
+}
+
 // IsExact returns true if the value matches a known enum value, false otherwise.
 func (e *VaultProviderCredentialStatus) IsExact() bool {
 	if e != nil {

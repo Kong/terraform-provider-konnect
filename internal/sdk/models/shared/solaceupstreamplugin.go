@@ -132,6 +132,14 @@ func (e SolaceUpstreamPluginDeliveryMode) ToPointer() *SolaceUpstreamPluginDeliv
 	return &e
 }
 
+// SolaceUpstreamPluginDeliveryModeValues returns every known SolaceUpstreamPluginDeliveryMode value in schema order.
+func SolaceUpstreamPluginDeliveryModeValues() []SolaceUpstreamPluginDeliveryMode {
+	return []SolaceUpstreamPluginDeliveryMode{
+		SolaceUpstreamPluginDeliveryModeDirect,
+		SolaceUpstreamPluginDeliveryModePersistent,
+	}
+}
+
 // IsExact returns true if the value matches a known enum value, false otherwise.
 func (e *SolaceUpstreamPluginDeliveryMode) IsExact() bool {
 	if e != nil {
@@ -153,6 +161,14 @@ const (
 
 func (e SolaceUpstreamPluginType) ToPointer() *SolaceUpstreamPluginType {
 	return &e
+}
+
+// SolaceUpstreamPluginTypeValues returns every known SolaceUpstreamPluginType value in schema order.
+func SolaceUpstreamPluginTypeValues() []SolaceUpstreamPluginType {
+	return []SolaceUpstreamPluginType{
+		SolaceUpstreamPluginTypeQueue,
+		SolaceUpstreamPluginTypeTopic,
+	}
 }
 
 // IsExact returns true if the value matches a known enum value, false otherwise.
@@ -542,6 +558,16 @@ func (e SolaceUpstreamPluginScheme) ToPointer() *SolaceUpstreamPluginScheme {
 	return &e
 }
 
+// SolaceUpstreamPluginSchemeValues returns every known SolaceUpstreamPluginScheme value in schema order.
+func SolaceUpstreamPluginSchemeValues() []SolaceUpstreamPluginScheme {
+	return []SolaceUpstreamPluginScheme{
+		SolaceUpstreamPluginSchemeBasic,
+		SolaceUpstreamPluginSchemeClientCredentials,
+		SolaceUpstreamPluginSchemeNone,
+		SolaceUpstreamPluginSchemeOauth2,
+	}
+}
+
 // IsExact returns true if the value matches a known enum value, false otherwise.
 func (e *SolaceUpstreamPluginScheme) IsExact() bool {
 	if e != nil {
@@ -806,6 +832,16 @@ const (
 
 func (e SolaceUpstreamPluginProtocols) ToPointer() *SolaceUpstreamPluginProtocols {
 	return &e
+}
+
+// SolaceUpstreamPluginProtocolsValues returns every known SolaceUpstreamPluginProtocols value in schema order.
+func SolaceUpstreamPluginProtocolsValues() []SolaceUpstreamPluginProtocols {
+	return []SolaceUpstreamPluginProtocols{
+		SolaceUpstreamPluginProtocolsGrpc,
+		SolaceUpstreamPluginProtocolsGrpcs,
+		SolaceUpstreamPluginProtocolsHTTP,
+		SolaceUpstreamPluginProtocolsHTTPS,
+	}
 }
 
 // IsExact returns true if the value matches a known enum value, false otherwise.

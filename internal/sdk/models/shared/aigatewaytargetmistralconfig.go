@@ -18,6 +18,14 @@ func (e AIGatewayTargetMistralConfigFormat) ToPointer() *AIGatewayTargetMistralC
 	return &e
 }
 
+// AIGatewayTargetMistralConfigFormatValues returns every known AIGatewayTargetMistralConfigFormat value in schema order.
+func AIGatewayTargetMistralConfigFormatValues() []AIGatewayTargetMistralConfigFormat {
+	return []AIGatewayTargetMistralConfigFormat{
+		AIGatewayTargetMistralConfigFormatOllama,
+		AIGatewayTargetMistralConfigFormatOpenai,
+	}
+}
+
 // IsExact returns true if the value matches a known enum value, false otherwise.
 func (e *AIGatewayTargetMistralConfigFormat) IsExact() bool {
 	if e != nil {
@@ -69,10 +77,14 @@ type AIGatewayTargetMistralConfig struct {
 	TopP *float64 `json:"top_p,omitempty"`
 	// The upstream URL for the model endpoint.
 	UpstreamURL *string `json:"upstream_url,omitempty"`
+	// Base URL used instead of the provider's default upstream endpoint, for regional or private endpoints. It overrides only the scheme, host, and base path; the gateway appends the path of each capability the target serves, so a single target can serve several capabilities from the same base. Mutually exclusive with `upstream_url`, which replaces the full URL. Providers without a default upstream URL ignore it.
+	//
+	// **Requires a minimum runtime version of `2.4`**.
+	UpstreamBaseURL *string `json:"upstream_base_url,omitempty"`
 	//lint:ignore U1000 accessed via reflection for JSON marshaling
 	type_ string `const:"mistral" json:"type"`
 	// The request format to use when communicating with the Mistral model.
-	Format AIGatewayTargetMistralConfigFormat `json:"format"`
+	Format *AIGatewayTargetMistralConfigFormat `default:"openai" json:"format"`
 }
 
 func (a AIGatewayTargetMistralConfig) MarshalJSON() ([]byte, error) {
@@ -80,7 +92,7 @@ func (a AIGatewayTargetMistralConfig) MarshalJSON() ([]byte, error) {
 }
 
 func (a *AIGatewayTargetMistralConfig) UnmarshalJSON(data []byte) error {
-	if err := utils.UnmarshalJSON(data, &a, "", false, []string{"type", "format"}); err != nil {
+	if err := utils.UnmarshalJSON(data, &a, "", false, []string{"type"}); err != nil {
 		return err
 	}
 	return nil
@@ -198,13 +210,20 @@ func (a *AIGatewayTargetMistralConfig) GetUpstreamURL() *string {
 	return a.UpstreamURL
 }
 
+func (a *AIGatewayTargetMistralConfig) GetUpstreamBaseURL() *string {
+	if a == nil {
+		return nil
+	}
+	return a.UpstreamBaseURL
+}
+
 func (a *AIGatewayTargetMistralConfig) GetType() string {
 	return "mistral"
 }
 
-func (a *AIGatewayTargetMistralConfig) GetFormat() AIGatewayTargetMistralConfigFormat {
+func (a *AIGatewayTargetMistralConfig) GetFormat() *AIGatewayTargetMistralConfigFormat {
 	if a == nil {
-		return AIGatewayTargetMistralConfigFormat("")
+		return nil
 	}
 	return a.Format
 }

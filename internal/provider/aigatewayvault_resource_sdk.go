@@ -1150,9 +1150,9 @@ func (r *AIGatewayVaultResourceModel) ToSharedCreateAIGatewayVaultRequest(ctx co
 			} else {
 				kv = nil
 			}
-			protocol := new(shared.Protocol)
+			protocol := new(shared.HashiCorpVaultTokenConfigProtocol)
 			if !r.Hcv.Config.Token.Protocol.IsUnknown() && !r.Hcv.Config.Token.Protocol.IsNull() {
-				*protocol = shared.Protocol(r.Hcv.Config.Token.Protocol.ValueString())
+				*protocol = shared.HashiCorpVaultTokenConfigProtocol(r.Hcv.Config.Token.Protocol.ValueString())
 			} else {
 				protocol = nil
 			}
@@ -2677,9 +2677,9 @@ func (r *AIGatewayVaultResourceModel) ToSharedUpdateAIGatewayVaultRequest(ctx co
 			} else {
 				kv = nil
 			}
-			protocol := new(shared.Protocol)
+			protocol := new(shared.HashiCorpVaultTokenConfigProtocol)
 			if !r.Hcv.Config.Token.Protocol.IsUnknown() && !r.Hcv.Config.Token.Protocol.IsNull() {
-				*protocol = shared.Protocol(r.Hcv.Config.Token.Protocol.ValueString())
+				*protocol = shared.HashiCorpVaultTokenConfigProtocol(r.Hcv.Config.Token.Protocol.ValueString())
 			} else {
 				protocol = nil
 			}

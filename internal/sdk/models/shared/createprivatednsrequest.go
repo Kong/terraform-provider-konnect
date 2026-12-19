@@ -185,7 +185,14 @@ func (u PrivateDNSAttachmentConfig) MarshalJSON() ([]byte, error) {
 // CreatePrivateDNSRequest - Request schema for creating a Private DNS.
 type CreatePrivateDNSRequest struct {
 	// Human-readable name of the Private DNS.
-	Name                       *string                     `json:"name,omitempty"`
+	Name *string `json:"name,omitempty"`
+	// Stores information about what manages this entity, such as the tool or system responsible for its lifecycle (for example, `terraform`).
+	//
+	// Keys must be 1–63 characters long, start and end with an alphanumeric character, and may contain dashes (`-`), underscores (`_`), and dots (`.`).
+	// Values must be 1–127 characters long and must not be empty.
+	// Keys and values must not contain spaces or control characters.
+	//
+	ManagedBy                  map[string]string           `json:"managed_by,omitempty"`
 	PrivateDNSAttachmentConfig *PrivateDNSAttachmentConfig `json:"private_dns_attachment_config,omitempty"`
 }
 
@@ -205,6 +212,13 @@ func (c *CreatePrivateDNSRequest) GetName() *string {
 		return nil
 	}
 	return c.Name
+}
+
+func (c *CreatePrivateDNSRequest) GetManagedBy() map[string]string {
+	if c == nil {
+		return nil
+	}
+	return c.ManagedBy
 }
 
 func (c *CreatePrivateDNSRequest) GetPrivateDNSAttachmentConfig() *PrivateDNSAttachmentConfig {

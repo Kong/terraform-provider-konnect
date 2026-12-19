@@ -17,6 +17,13 @@ const (
 func (e AWSVPCPeeringGatewayAttachmentConfigForResponseAWSVPCPeeringAttachmentConfig) ToPointer() *AWSVPCPeeringGatewayAttachmentConfigForResponseAWSVPCPeeringAttachmentConfig {
 	return &e
 }
+
+// AWSVPCPeeringGatewayAttachmentConfigForResponseAWSVPCPeeringAttachmentConfigValues returns every known AWSVPCPeeringGatewayAttachmentConfigForResponseAWSVPCPeeringAttachmentConfig value in schema order.
+func AWSVPCPeeringGatewayAttachmentConfigForResponseAWSVPCPeeringAttachmentConfigValues() []AWSVPCPeeringGatewayAttachmentConfigForResponseAWSVPCPeeringAttachmentConfig {
+	return []AWSVPCPeeringGatewayAttachmentConfigForResponseAWSVPCPeeringAttachmentConfig{
+		AWSVPCPeeringGatewayAttachmentConfigForResponseAWSVPCPeeringAttachmentConfigAwsVpcPeeringAttachment,
+	}
+}
 func (e *AWSVPCPeeringGatewayAttachmentConfigForResponseAWSVPCPeeringAttachmentConfig) UnmarshalJSON(data []byte) error {
 	var v string
 	if err := json.Unmarshal(data, &v); err != nil {

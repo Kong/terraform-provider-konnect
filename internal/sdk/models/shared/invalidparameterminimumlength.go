@@ -6,25 +6,38 @@ import (
 	"github.com/kong/terraform-provider-konnect/v3/internal/sdk/internal/utils"
 )
 
-// Rule - invalid parameters rules
-type Rule string
+// InvalidParameterMinimumLengthRule - invalid parameters rules
+type InvalidParameterMinimumLengthRule string
 
 const (
-	RuleMinLength    Rule = "min_length"
-	RuleMinDigits    Rule = "min_digits"
-	RuleMinLowercase Rule = "min_lowercase"
-	RuleMinUppercase Rule = "min_uppercase"
-	RuleMinSymbols   Rule = "min_symbols"
-	RuleMinItems     Rule = "min_items"
-	RuleMin          Rule = "min"
+	InvalidParameterMinimumLengthRuleMinLength    InvalidParameterMinimumLengthRule = "min_length"
+	InvalidParameterMinimumLengthRuleMinDigits    InvalidParameterMinimumLengthRule = "min_digits"
+	InvalidParameterMinimumLengthRuleMinLowercase InvalidParameterMinimumLengthRule = "min_lowercase"
+	InvalidParameterMinimumLengthRuleMinUppercase InvalidParameterMinimumLengthRule = "min_uppercase"
+	InvalidParameterMinimumLengthRuleMinSymbols   InvalidParameterMinimumLengthRule = "min_symbols"
+	InvalidParameterMinimumLengthRuleMinItems     InvalidParameterMinimumLengthRule = "min_items"
+	InvalidParameterMinimumLengthRuleMin          InvalidParameterMinimumLengthRule = "min"
 )
 
-func (e Rule) ToPointer() *Rule {
+func (e InvalidParameterMinimumLengthRule) ToPointer() *InvalidParameterMinimumLengthRule {
 	return &e
 }
 
+// InvalidParameterMinimumLengthRuleValues returns every known InvalidParameterMinimumLengthRule value in schema order.
+func InvalidParameterMinimumLengthRuleValues() []InvalidParameterMinimumLengthRule {
+	return []InvalidParameterMinimumLengthRule{
+		InvalidParameterMinimumLengthRuleMinLength,
+		InvalidParameterMinimumLengthRuleMinDigits,
+		InvalidParameterMinimumLengthRuleMinLowercase,
+		InvalidParameterMinimumLengthRuleMinUppercase,
+		InvalidParameterMinimumLengthRuleMinSymbols,
+		InvalidParameterMinimumLengthRuleMinItems,
+		InvalidParameterMinimumLengthRuleMin,
+	}
+}
+
 // IsExact returns true if the value matches a known enum value, false otherwise.
-func (e *Rule) IsExact() bool {
+func (e *InvalidParameterMinimumLengthRule) IsExact() bool {
 	if e != nil {
 		switch *e {
 		case "min_length", "min_digits", "min_lowercase", "min_uppercase", "min_symbols", "min_items", "min":
@@ -37,10 +50,10 @@ func (e *Rule) IsExact() bool {
 type InvalidParameterMinimumLength struct {
 	Field string `json:"field"`
 	// invalid parameters rules
-	Rule    Rule    `json:"rule"`
-	Minimum int64   `json:"minimum"`
-	Source  *string `default:"null" json:"source"`
-	Reason  string  `json:"reason"`
+	Rule    InvalidParameterMinimumLengthRule `json:"rule"`
+	Minimum int64                             `json:"minimum"`
+	Source  *string                           `default:"null" json:"source"`
+	Reason  string                            `json:"reason"`
 }
 
 func (i InvalidParameterMinimumLength) MarshalJSON() ([]byte, error) {
@@ -61,9 +74,9 @@ func (i *InvalidParameterMinimumLength) GetField() string {
 	return i.Field
 }
 
-func (i *InvalidParameterMinimumLength) GetRule() Rule {
+func (i *InvalidParameterMinimumLength) GetRule() InvalidParameterMinimumLengthRule {
 	if i == nil {
-		return Rule("")
+		return InvalidParameterMinimumLengthRule("")
 	}
 	return i.Rule
 }

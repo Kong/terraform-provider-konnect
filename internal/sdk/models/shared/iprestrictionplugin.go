@@ -236,6 +236,22 @@ func (e IPRestrictionPluginProtocols) ToPointer() *IPRestrictionPluginProtocols 
 	return &e
 }
 
+// IPRestrictionPluginProtocolsValues returns every known IPRestrictionPluginProtocols value in schema order.
+func IPRestrictionPluginProtocolsValues() []IPRestrictionPluginProtocols {
+	return []IPRestrictionPluginProtocols{
+		IPRestrictionPluginProtocolsGrpc,
+		IPRestrictionPluginProtocolsGrpcs,
+		IPRestrictionPluginProtocolsHTTP,
+		IPRestrictionPluginProtocolsHTTPS,
+		IPRestrictionPluginProtocolsTCP,
+		IPRestrictionPluginProtocolsTLS,
+		IPRestrictionPluginProtocolsTLSPassthrough,
+		IPRestrictionPluginProtocolsUDP,
+		IPRestrictionPluginProtocolsWs,
+		IPRestrictionPluginProtocolsWss,
+	}
+}
+
 // IsExact returns true if the value matches a known enum value, false otherwise.
 func (e *IPRestrictionPluginProtocols) IsExact() bool {
 	if e != nil {

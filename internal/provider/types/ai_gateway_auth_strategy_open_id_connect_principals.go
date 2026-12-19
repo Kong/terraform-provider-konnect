@@ -7,6 +7,7 @@ import (
 )
 
 type AIGatewayAuthStrategyOpenIDConnectPrincipals struct {
+	Actors              *Actors        `tfsdk:"actors"`
 	Directory           types.String   `tfsdk:"directory"`
 	Enabled             types.Bool     `tfsdk:"enabled"`
 	ErrorOnMiss         types.Bool     `tfsdk:"error_on_miss"`

@@ -24,6 +24,15 @@ func (e UpsertCostExportScheduleCadence) ToPointer() *UpsertCostExportScheduleCa
 	return &e
 }
 
+// UpsertCostExportScheduleCadenceValues returns every known UpsertCostExportScheduleCadence value in schema order.
+func UpsertCostExportScheduleCadenceValues() []UpsertCostExportScheduleCadence {
+	return []UpsertCostExportScheduleCadence{
+		UpsertCostExportScheduleCadenceDaily,
+		UpsertCostExportScheduleCadenceWeekly,
+		UpsertCostExportScheduleCadenceMonthly,
+	}
+}
+
 // IsExact returns true if the value matches a known enum value, false otherwise.
 func (e *UpsertCostExportScheduleCadence) IsExact() bool {
 	if e != nil {
@@ -49,6 +58,14 @@ func (e UpsertCostExportScheduleStatus) ToPointer() *UpsertCostExportScheduleSta
 	return &e
 }
 
+// UpsertCostExportScheduleStatusValues returns every known UpsertCostExportScheduleStatus value in schema order.
+func UpsertCostExportScheduleStatusValues() []UpsertCostExportScheduleStatus {
+	return []UpsertCostExportScheduleStatus{
+		UpsertCostExportScheduleStatusActive,
+		UpsertCostExportScheduleStatusPaused,
+	}
+}
+
 // IsExact returns true if the value matches a known enum value, false otherwise.
 func (e *UpsertCostExportScheduleStatus) IsExact() bool {
 	if e != nil {
@@ -70,6 +87,14 @@ const (
 
 func (e UpsertCostExportScheduleDataset) ToPointer() *UpsertCostExportScheduleDataset {
 	return &e
+}
+
+// UpsertCostExportScheduleDatasetValues returns every known UpsertCostExportScheduleDataset value in schema order.
+func UpsertCostExportScheduleDatasetValues() []UpsertCostExportScheduleDataset {
+	return []UpsertCostExportScheduleDataset{
+		UpsertCostExportScheduleDatasetUsageEvents,
+		UpsertCostExportScheduleDatasetFocus,
+	}
 }
 
 // IsExact returns true if the value matches a known enum value, false otherwise.
@@ -97,6 +122,14 @@ func (e UpsertCostExportScheduleSchemaVersion) ToPointer() *UpsertCostExportSche
 	return &e
 }
 
+// UpsertCostExportScheduleSchemaVersionValues returns every known UpsertCostExportScheduleSchemaVersion value in schema order.
+func UpsertCostExportScheduleSchemaVersionValues() []UpsertCostExportScheduleSchemaVersion {
+	return []UpsertCostExportScheduleSchemaVersion{
+		UpsertCostExportScheduleSchemaVersionOne,
+		UpsertCostExportScheduleSchemaVersionTwo,
+	}
+}
+
 // IsExact returns true if the value matches a known enum value, false otherwise.
 func (e *UpsertCostExportScheduleSchemaVersion) IsExact() bool {
 	if e != nil {
@@ -118,6 +151,14 @@ const (
 
 func (e UpsertCostExportScheduleFormat) ToPointer() *UpsertCostExportScheduleFormat {
 	return &e
+}
+
+// UpsertCostExportScheduleFormatValues returns every known UpsertCostExportScheduleFormat value in schema order.
+func UpsertCostExportScheduleFormatValues() []UpsertCostExportScheduleFormat {
+	return []UpsertCostExportScheduleFormat{
+		UpsertCostExportScheduleFormatParquet,
+		UpsertCostExportScheduleFormatCsv,
+	}
 }
 
 // IsExact returns true if the value matches a known enum value, false otherwise.
@@ -146,6 +187,15 @@ func (e UpsertCostExportScheduleCompression) ToPointer() *UpsertCostExportSchedu
 	return &e
 }
 
+// UpsertCostExportScheduleCompressionValues returns every known UpsertCostExportScheduleCompression value in schema order.
+func UpsertCostExportScheduleCompressionValues() []UpsertCostExportScheduleCompression {
+	return []UpsertCostExportScheduleCompression{
+		UpsertCostExportScheduleCompressionNone,
+		UpsertCostExportScheduleCompressionGzip,
+		UpsertCostExportScheduleCompressionZstd,
+	}
+}
+
 // IsExact returns true if the value matches a known enum value, false otherwise.
 func (e *UpsertCostExportScheduleCompression) IsExact() bool {
 	if e != nil {
@@ -157,11 +207,11 @@ func (e *UpsertCostExportScheduleCompression) IsExact() bool {
 	return false
 }
 
-// UpsertCostExportScheduleRequestBody - The body of a request that creates or replaces an export schedule. It carries the full schedule without `id`, `next_run_at`, `created_at`, and `updated_at`, which the server sets.
+// UpsertCostExportScheduleRequestBody - The body of a request that creates or replaces an export schedule. It carries the full schedule without `id`, `next_run_at`, `created_at`, and `updated_at`, which the service sets.
 type UpsertCostExportScheduleRequestBody struct {
 	// A human-readable name for the schedule.
 	//
-	// 1 to 100 characters after the server removes leading and trailing whitespace.
+	// 1 to 100 characters after the service removes leading and trailing whitespace.
 	Name string `json:"name"`
 	// The length of each period, which sets the range of each export.
 	//
@@ -341,6 +391,15 @@ func (e UpsertCostExportScheduleExportsCadence) ToPointer() *UpsertCostExportSch
 	return &e
 }
 
+// UpsertCostExportScheduleExportsCadenceValues returns every known UpsertCostExportScheduleExportsCadence value in schema order.
+func UpsertCostExportScheduleExportsCadenceValues() []UpsertCostExportScheduleExportsCadence {
+	return []UpsertCostExportScheduleExportsCadence{
+		UpsertCostExportScheduleExportsCadenceDaily,
+		UpsertCostExportScheduleExportsCadenceWeekly,
+		UpsertCostExportScheduleExportsCadenceMonthly,
+	}
+}
+
 // IsExact returns true if the value matches a known enum value, false otherwise.
 func (e *UpsertCostExportScheduleExportsCadence) IsExact() bool {
 	if e != nil {
@@ -362,6 +421,14 @@ const (
 
 func (e UpsertCostExportScheduleExportsStatus) ToPointer() *UpsertCostExportScheduleExportsStatus {
 	return &e
+}
+
+// UpsertCostExportScheduleExportsStatusValues returns every known UpsertCostExportScheduleExportsStatus value in schema order.
+func UpsertCostExportScheduleExportsStatusValues() []UpsertCostExportScheduleExportsStatus {
+	return []UpsertCostExportScheduleExportsStatus{
+		UpsertCostExportScheduleExportsStatusActive,
+		UpsertCostExportScheduleExportsStatusPaused,
+	}
 }
 
 // IsExact returns true if the value matches a known enum value, false otherwise.
@@ -387,6 +454,14 @@ func (e UpsertCostExportScheduleExportsDataset) ToPointer() *UpsertCostExportSch
 	return &e
 }
 
+// UpsertCostExportScheduleExportsDatasetValues returns every known UpsertCostExportScheduleExportsDataset value in schema order.
+func UpsertCostExportScheduleExportsDatasetValues() []UpsertCostExportScheduleExportsDataset {
+	return []UpsertCostExportScheduleExportsDataset{
+		UpsertCostExportScheduleExportsDatasetUsageEvents,
+		UpsertCostExportScheduleExportsDatasetFocus,
+	}
+}
+
 // IsExact returns true if the value matches a known enum value, false otherwise.
 func (e *UpsertCostExportScheduleExportsDataset) IsExact() bool {
 	if e != nil {
@@ -408,6 +483,14 @@ const (
 
 func (e UpsertCostExportScheduleExportsSchemaVersion) ToPointer() *UpsertCostExportScheduleExportsSchemaVersion {
 	return &e
+}
+
+// UpsertCostExportScheduleExportsSchemaVersionValues returns every known UpsertCostExportScheduleExportsSchemaVersion value in schema order.
+func UpsertCostExportScheduleExportsSchemaVersionValues() []UpsertCostExportScheduleExportsSchemaVersion {
+	return []UpsertCostExportScheduleExportsSchemaVersion{
+		UpsertCostExportScheduleExportsSchemaVersionOne,
+		UpsertCostExportScheduleExportsSchemaVersionTwo,
+	}
 }
 
 // IsExact returns true if the value matches a known enum value, false otherwise.
@@ -433,6 +516,14 @@ func (e UpsertCostExportScheduleVersion) ToPointer() *UpsertCostExportScheduleVe
 	return &e
 }
 
+// UpsertCostExportScheduleVersionValues returns every known UpsertCostExportScheduleVersion value in schema order.
+func UpsertCostExportScheduleVersionValues() []UpsertCostExportScheduleVersion {
+	return []UpsertCostExportScheduleVersion{
+		UpsertCostExportScheduleVersionOneDot3,
+		UpsertCostExportScheduleVersionOneDot4,
+	}
+}
+
 // IsExact returns true if the value matches a known enum value, false otherwise.
 func (e *UpsertCostExportScheduleVersion) IsExact() bool {
 	if e != nil {
@@ -454,6 +545,14 @@ const (
 
 func (e UpsertCostExportScheduleChargePeriod) ToPointer() *UpsertCostExportScheduleChargePeriod {
 	return &e
+}
+
+// UpsertCostExportScheduleChargePeriodValues returns every known UpsertCostExportScheduleChargePeriod value in schema order.
+func UpsertCostExportScheduleChargePeriodValues() []UpsertCostExportScheduleChargePeriod {
+	return []UpsertCostExportScheduleChargePeriod{
+		UpsertCostExportScheduleChargePeriodDay,
+		UpsertCostExportScheduleChargePeriodHour,
+	}
 }
 
 // IsExact returns true if the value matches a known enum value, false otherwise.
@@ -525,6 +624,14 @@ func (e UpsertCostExportScheduleExportsFormat) ToPointer() *UpsertCostExportSche
 	return &e
 }
 
+// UpsertCostExportScheduleExportsFormatValues returns every known UpsertCostExportScheduleExportsFormat value in schema order.
+func UpsertCostExportScheduleExportsFormatValues() []UpsertCostExportScheduleExportsFormat {
+	return []UpsertCostExportScheduleExportsFormat{
+		UpsertCostExportScheduleExportsFormatParquet,
+		UpsertCostExportScheduleExportsFormatCsv,
+	}
+}
+
 // IsExact returns true if the value matches a known enum value, false otherwise.
 func (e *UpsertCostExportScheduleExportsFormat) IsExact() bool {
 	if e != nil {
@@ -549,6 +656,15 @@ func (e UpsertCostExportScheduleExportsCompression) ToPointer() *UpsertCostExpor
 	return &e
 }
 
+// UpsertCostExportScheduleExportsCompressionValues returns every known UpsertCostExportScheduleExportsCompression value in schema order.
+func UpsertCostExportScheduleExportsCompressionValues() []UpsertCostExportScheduleExportsCompression {
+	return []UpsertCostExportScheduleExportsCompression{
+		UpsertCostExportScheduleExportsCompressionNone,
+		UpsertCostExportScheduleExportsCompressionGzip,
+		UpsertCostExportScheduleExportsCompressionZstd,
+	}
+}
+
 // IsExact returns true if the value matches a known enum value, false otherwise.
 func (e *UpsertCostExportScheduleExportsCompression) IsExact() bool {
 	if e != nil {
@@ -562,16 +678,16 @@ func (e *UpsertCostExportScheduleExportsCompression) IsExact() bool {
 
 // UpsertCostExportScheduleResponseBody - An export schedule exports the organization's usage period by period, such as month by month. An `active` schedule creates one export of each period as the period ends. Each export is an ordinary export whose `schedule` names the schedule: it's listed, downloaded, and expires like a one-time export. Its files follow the dataset's rule: one for each day for `usage_events`, and one for each calendar month for `focus`. Each export of a `daily` `usage_events` schedule or a `monthly` `focus` schedule therefore has one file.
 //
-// - The export of a period has the period's start as `starts_at` and its end as `ends_at`, and the schedule's other settings as they are when the export is created.
+// - The export of a period has the period's start as `starts_at` and its end as `ends_at`. It takes the schedule's other settings as they are when the export is created.
 // - When a schedule becomes `active`, by creation or by resuming, its first period is the one in progress. That period's export covers the whole period, including the time before the schedule became `active`.
 // - A schedule exports each period once and never refreshes it, even when events of the period arrive later. A scheduled export that fails stays `failed`, and the schedule doesn't create it again. To include later events or to fill a failed period, a client creates a one-time export of the same range.
-// - When runs are late, for example after an outage, the schedule catches up on at most the 31 most recent periods that ended while it was `active`, and skips older ones.
+// - Runs can be late, for example after an outage. The schedule then catches up on at most the 31 most recent periods that ended while it was `active`, and skips older ones.
 type UpsertCostExportScheduleResponseBody struct {
 	// Contains a unique identifier used for this resource.
 	ID string `json:"id"`
 	// A human-readable name for the schedule.
 	//
-	// 1 to 100 characters after the server removes leading and trailing whitespace.
+	// 1 to 100 characters after the service removes leading and trailing whitespace.
 	Name string `json:"name"`
 	// The length of each period, which sets the range of each export.
 	//
@@ -601,7 +717,7 @@ type UpsertCostExportScheduleResponseBody struct {
 	Labels map[string]*string `json:"labels"`
 	// Identifies the tool that manages this resource, such as `{"tool": "terraform-provider-konnect"}`. The service stores the value and never acts on it.
 	ManagedBy map[string]string `json:"managed_by"`
-	// When the period in progress ends and the schedule creates its export, as an RFC 3339 timestamp in UTC. That export starts 6 hours later, so that events that arrive late can be stored first.
+	// When the period in progress ends and the schedule creates its export, as an RFC 3339 timestamp in UTC. That export starts 6 hours later, so it can include events that arrive late.
 	//
 	// `null` while the schedule is `paused`. It's in the past while a run is late.
 	NextRunAt *time.Time `default:"null" json:"next_run_at"`

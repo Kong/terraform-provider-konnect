@@ -197,6 +197,16 @@ func (e UpstreamTimeoutPluginProtocols) ToPointer() *UpstreamTimeoutPluginProtoc
 	return &e
 }
 
+// UpstreamTimeoutPluginProtocolsValues returns every known UpstreamTimeoutPluginProtocols value in schema order.
+func UpstreamTimeoutPluginProtocolsValues() []UpstreamTimeoutPluginProtocols {
+	return []UpstreamTimeoutPluginProtocols{
+		UpstreamTimeoutPluginProtocolsGrpc,
+		UpstreamTimeoutPluginProtocolsGrpcs,
+		UpstreamTimeoutPluginProtocolsHTTP,
+		UpstreamTimeoutPluginProtocolsHTTPS,
+	}
+}
+
 // IsExact returns true if the value matches a known enum value, false otherwise.
 func (e *UpstreamTimeoutPluginProtocols) IsExact() bool {
 	if e != nil {

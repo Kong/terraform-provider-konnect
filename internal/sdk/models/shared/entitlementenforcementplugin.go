@@ -134,6 +134,16 @@ func (e LookUpValueIn) ToPointer() *LookUpValueIn {
 	return &e
 }
 
+// LookUpValueInValues returns every known LookUpValueIn value in schema order.
+func LookUpValueInValues() []LookUpValueIn {
+	return []LookUpValueIn{
+		LookUpValueInApplication,
+		LookUpValueInConsumer,
+		LookUpValueInHeader,
+		LookUpValueInQuery,
+	}
+}
+
 // IsExact returns true if the value matches a known enum value, false otherwise.
 func (e *LookUpValueIn) IsExact() bool {
 	if e != nil {
@@ -190,6 +200,14 @@ func (e FailPolicy) ToPointer() *FailPolicy {
 	return &e
 }
 
+// FailPolicyValues returns every known FailPolicy value in schema order.
+func FailPolicyValues() []FailPolicy {
+	return []FailPolicy{
+		FailPolicyAllow,
+		FailPolicyBlock,
+	}
+}
+
 // IsExact returns true if the value matches a known enum value, false otherwise.
 func (e *FailPolicy) IsExact() bool {
 	if e != nil {
@@ -239,6 +257,16 @@ func (e EntitlementEnforcementPluginAuthProvider) ToPointer() *EntitlementEnforc
 	return &e
 }
 
+// EntitlementEnforcementPluginAuthProviderValues returns every known EntitlementEnforcementPluginAuthProvider value in schema order.
+func EntitlementEnforcementPluginAuthProviderValues() []EntitlementEnforcementPluginAuthProvider {
+	return []EntitlementEnforcementPluginAuthProvider{
+		EntitlementEnforcementPluginAuthProviderAws,
+		EntitlementEnforcementPluginAuthProviderAzure,
+		EntitlementEnforcementPluginAuthProviderGcp,
+		EntitlementEnforcementPluginAuthProviderOauth,
+	}
+}
+
 // IsExact returns true if the value matches a known enum value, false otherwise.
 func (e *EntitlementEnforcementPluginAuthProvider) IsExact() bool {
 	if e != nil {
@@ -261,6 +289,15 @@ const (
 
 func (e EntitlementEnforcementPluginAuthMethod) ToPointer() *EntitlementEnforcementPluginAuthMethod {
 	return &e
+}
+
+// EntitlementEnforcementPluginAuthMethodValues returns every known EntitlementEnforcementPluginAuthMethod value in schema order.
+func EntitlementEnforcementPluginAuthMethodValues() []EntitlementEnforcementPluginAuthMethod {
+	return []EntitlementEnforcementPluginAuthMethod{
+		EntitlementEnforcementPluginAuthMethodClientSecretBasic,
+		EntitlementEnforcementPluginAuthMethodClientSecretJwt,
+		EntitlementEnforcementPluginAuthMethodClientSecretPost,
+	}
 }
 
 // IsExact returns true if the value matches a known enum value, false otherwise.
@@ -286,6 +323,14 @@ func (e EntitlementEnforcementPluginClientSecretJwtAlg) ToPointer() *Entitlement
 	return &e
 }
 
+// EntitlementEnforcementPluginClientSecretJwtAlgValues returns every known EntitlementEnforcementPluginClientSecretJwtAlg value in schema order.
+func EntitlementEnforcementPluginClientSecretJwtAlgValues() []EntitlementEnforcementPluginClientSecretJwtAlg {
+	return []EntitlementEnforcementPluginClientSecretJwtAlg{
+		EntitlementEnforcementPluginClientSecretJwtAlgHs256,
+		EntitlementEnforcementPluginClientSecretJwtAlgHs512,
+	}
+}
+
 // IsExact returns true if the value matches a known enum value, false otherwise.
 func (e *EntitlementEnforcementPluginClientSecretJwtAlg) IsExact() bool {
 	if e != nil {
@@ -307,6 +352,14 @@ const (
 
 func (e EntitlementEnforcementPluginGrantType) ToPointer() *EntitlementEnforcementPluginGrantType {
 	return &e
+}
+
+// EntitlementEnforcementPluginGrantTypeValues returns every known EntitlementEnforcementPluginGrantType value in schema order.
+func EntitlementEnforcementPluginGrantTypeValues() []EntitlementEnforcementPluginGrantType {
+	return []EntitlementEnforcementPluginGrantType{
+		EntitlementEnforcementPluginGrantTypeClientCredentials,
+		EntitlementEnforcementPluginGrantTypePassword,
+	}
 }
 
 // IsExact returns true if the value matches a known enum value, false otherwise.
@@ -677,6 +730,15 @@ const (
 
 func (e EntitlementEnforcementPluginSentinelRole) ToPointer() *EntitlementEnforcementPluginSentinelRole {
 	return &e
+}
+
+// EntitlementEnforcementPluginSentinelRoleValues returns every known EntitlementEnforcementPluginSentinelRole value in schema order.
+func EntitlementEnforcementPluginSentinelRoleValues() []EntitlementEnforcementPluginSentinelRole {
+	return []EntitlementEnforcementPluginSentinelRole{
+		EntitlementEnforcementPluginSentinelRoleAny,
+		EntitlementEnforcementPluginSentinelRoleMaster,
+		EntitlementEnforcementPluginSentinelRoleSlave,
+	}
 }
 
 // IsExact returns true if the value matches a known enum value, false otherwise.
@@ -1328,6 +1390,16 @@ const (
 
 func (e EntitlementEnforcementPluginProtocols) ToPointer() *EntitlementEnforcementPluginProtocols {
 	return &e
+}
+
+// EntitlementEnforcementPluginProtocolsValues returns every known EntitlementEnforcementPluginProtocols value in schema order.
+func EntitlementEnforcementPluginProtocolsValues() []EntitlementEnforcementPluginProtocols {
+	return []EntitlementEnforcementPluginProtocols{
+		EntitlementEnforcementPluginProtocolsGrpc,
+		EntitlementEnforcementPluginProtocolsGrpcs,
+		EntitlementEnforcementPluginProtocolsHTTP,
+		EntitlementEnforcementPluginProtocolsHTTPS,
+	}
 }
 
 // IsExact returns true if the value matches a known enum value, false otherwise.

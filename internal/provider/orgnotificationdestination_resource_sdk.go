@@ -240,9 +240,9 @@ func (r *OrgNotificationDestinationResourceModel) ToSharedDestinationUpdatePaylo
 				customHeaders[customHeadersKey] = customHeadersInst
 			}
 		}
-		state := new(shared.State)
+		state := new(shared.HTTPDestinationUpdatePayloadState)
 		if !r.HTTP.State.IsUnknown() && !r.HTTP.State.IsNull() {
-			*state = shared.State(r.HTTP.State.ValueString())
+			*state = shared.HTTPDestinationUpdatePayloadState(r.HTTP.State.ValueString())
 		} else {
 			state = nil
 		}

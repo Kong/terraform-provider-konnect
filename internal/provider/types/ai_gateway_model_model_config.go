@@ -8,6 +8,7 @@ import (
 
 type AIGatewayModelModelConfig struct {
 	Balancer           *AIGatewayModelBalancerConfig `tfsdk:"balancer"`
+	Listed             types.Bool                    `tfsdk:"listed"`
 	Logging            *AIGatewayLoggingConfig       `tfsdk:"logging"`
 	MaxRequestBodySize types.Int64                   `tfsdk:"max_request_body_size"`
 	Model              *Model                        `tfsdk:"model"`

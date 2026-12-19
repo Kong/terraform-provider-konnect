@@ -133,6 +133,15 @@ func (e DatadogPluginConsumerIdentifier) ToPointer() *DatadogPluginConsumerIdent
 	return &e
 }
 
+// DatadogPluginConsumerIdentifierValues returns every known DatadogPluginConsumerIdentifier value in schema order.
+func DatadogPluginConsumerIdentifierValues() []DatadogPluginConsumerIdentifier {
+	return []DatadogPluginConsumerIdentifier{
+		DatadogPluginConsumerIdentifierConsumerID,
+		DatadogPluginConsumerIdentifierCustomID,
+		DatadogPluginConsumerIdentifierUsername,
+	}
+}
+
 // IsExact returns true if the value matches a known enum value, false otherwise.
 func (e *DatadogPluginConsumerIdentifier) IsExact() bool {
 	if e != nil {
@@ -158,6 +167,18 @@ const (
 
 func (e DatadogPluginName) ToPointer() *DatadogPluginName {
 	return &e
+}
+
+// DatadogPluginNameValues returns every known DatadogPluginName value in schema order.
+func DatadogPluginNameValues() []DatadogPluginName {
+	return []DatadogPluginName{
+		DatadogPluginNameKongLatency,
+		DatadogPluginNameLatency,
+		DatadogPluginNameRequestCount,
+		DatadogPluginNameRequestSize,
+		DatadogPluginNameResponseSize,
+		DatadogPluginNameUpstreamLatency,
+	}
 }
 
 // IsExact returns true if the value matches a known enum value, false otherwise.
@@ -186,6 +207,19 @@ const (
 
 func (e StatType) ToPointer() *StatType {
 	return &e
+}
+
+// StatTypeValues returns every known StatType value in schema order.
+func StatTypeValues() []StatType {
+	return []StatType{
+		StatTypeCounter,
+		StatTypeDistribution,
+		StatTypeGauge,
+		StatTypeHistogram,
+		StatTypeMeter,
+		StatTypeSet,
+		StatTypeTimer,
+	}
 }
 
 // IsExact returns true if the value matches a known enum value, false otherwise.
@@ -268,6 +302,14 @@ const (
 
 func (e ConcurrencyLimit) ToPointer() *ConcurrencyLimit {
 	return &e
+}
+
+// ConcurrencyLimitValues returns every known ConcurrencyLimit value in schema order.
+func ConcurrencyLimitValues() []ConcurrencyLimit {
+	return []ConcurrencyLimit{
+		ConcurrencyLimitMinus1,
+		ConcurrencyLimitOne,
+	}
 }
 
 // IsExact returns true if the value matches a known enum value, false otherwise.
@@ -547,6 +589,22 @@ const (
 
 func (e DatadogPluginProtocols) ToPointer() *DatadogPluginProtocols {
 	return &e
+}
+
+// DatadogPluginProtocolsValues returns every known DatadogPluginProtocols value in schema order.
+func DatadogPluginProtocolsValues() []DatadogPluginProtocols {
+	return []DatadogPluginProtocols{
+		DatadogPluginProtocolsGrpc,
+		DatadogPluginProtocolsGrpcs,
+		DatadogPluginProtocolsHTTP,
+		DatadogPluginProtocolsHTTPS,
+		DatadogPluginProtocolsTCP,
+		DatadogPluginProtocolsTLS,
+		DatadogPluginProtocolsTLSPassthrough,
+		DatadogPluginProtocolsUDP,
+		DatadogPluginProtocolsWs,
+		DatadogPluginProtocolsWss,
+	}
 }
 
 // IsExact returns true if the value matches a known enum value, false otherwise.

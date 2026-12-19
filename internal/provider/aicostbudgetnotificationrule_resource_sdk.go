@@ -41,14 +41,28 @@ func (r *AICostBudgetNotificationRuleResourceModel) RefreshFromSharedAICostNotif
 			r.Message.Body = types.StringValue(resp.Message.Body)
 			r.Message.Subject = types.StringValue(resp.Message.Subject)
 		}
-		r.Thresholds = []tfTypes.AICostNotificationThreshold{}
+		if r.Recipients == nil {
+			r.Recipients = &tfTypes.Recipients{}
+		}
+		r.Recipients.Subject = types.BoolValue(resp.Recipients.Subject)
+		if resp.Recipients.TeamManager == nil {
+			r.Recipients.TeamManager = nil
+		} else {
+			r.Recipients.TeamManager = &tfTypes.TeamManager{}
+			r.Recipients.TeamManager.Levels = types.Int64Value(resp.Recipients.TeamManager.Levels)
+		}
+		if resp.Thresholds != nil {
+			r.Thresholds = []tfTypes.AICostNotificationThreshold{}
 
-		for _, thresholdsItem := range resp.Thresholds {
-			var thresholds tfTypes.AICostNotificationThreshold
+			for _, thresholdsItem := range resp.Thresholds {
+				var thresholds tfTypes.AICostNotificationThreshold
 
-			thresholds.Percent = types.Int64Value(thresholdsItem.Percent)
+				thresholds.Percent = types.Int64Value(thresholdsItem.Percent)
 
-			r.Thresholds = append(r.Thresholds, thresholds)
+				r.Thresholds = append(r.Thresholds, thresholds)
+			}
+		} else {
+			r.Thresholds = nil
 		}
 		r.UpdatedAt = types.StringValue(typeconvert.TimeToString(resp.UpdatedAt))
 	}
@@ -106,14 +120,17 @@ func (r *AICostBudgetNotificationRuleResourceModel) ToOperationsUpsertCostNotifi
 func (r *AICostBudgetNotificationRuleResourceModel) ToOperationsUpsertCostNotificationRuleRequestBody(ctx context.Context) (*operations.UpsertCostNotificationRuleRequestBody, diag.Diagnostics) {
 	var diags diag.Diagnostics
 
-	thresholds := make([]shared.AICostNotificationThreshold, 0, len(r.Thresholds))
-	for thresholdsIndex := range r.Thresholds {
-		var percent int64
-		percent = r.Thresholds[thresholdsIndex].Percent.ValueInt64()
+	var thresholds []shared.AICostNotificationThreshold
+	if r.Thresholds != nil {
+		thresholds = make([]shared.AICostNotificationThreshold, 0, len(r.Thresholds))
+		for thresholdsIndex := range r.Thresholds {
+			var percent int64
+			percent = r.Thresholds[thresholdsIndex].Percent.ValueInt64()
 
-		thresholds = append(thresholds, shared.AICostNotificationThreshold{
-			Percent: percent,
-		})
+			thresholds = append(thresholds, shared.AICostNotificationThreshold{
+				Percent: percent,
+			})
+		}
 	}
 	channels := make([]operations.Channels, 0, len(r.Channels))
 	for channelsIndex := range r.Channels {
@@ -124,16 +141,38 @@ func (r *AICostBudgetNotificationRuleResourceModel) ToOperationsUpsertCostNotifi
 			ID: id,
 		})
 	}
+	var recipients *operations.Recipients
+	if r.Recipients != nil {
+		subject := new(bool)
+		if !r.Recipients.Subject.IsUnknown() && !r.Recipients.Subject.IsNull() {
+			*subject = r.Recipients.Subject.ValueBool()
+		} else {
+			subject = nil
+		}
+		var teamManager *operations.TeamManager
+		if r.Recipients.TeamManager != nil {
+			var levels int64
+			levels = r.Recipients.TeamManager.Levels.ValueInt64()
+
+			teamManager = &operations.TeamManager{
+				Levels: levels,
+			}
+		}
+		recipients = &operations.Recipients{
+			Subject:     subject,
+			TeamManager: teamManager,
+		}
+	}
 	var message *operations.Message
 	if r.Message != nil {
-		var subject string
-		subject = r.Message.Subject.ValueString()
+		var subject1 string
+		subject1 = r.Message.Subject.ValueString()
 
 		var body string
 		body = r.Message.Body.ValueString()
 
 		message = &operations.Message{
-			Subject: subject,
+			Subject: subject1,
 			Body:    body,
 		}
 	}
@@ -147,6 +186,7 @@ func (r *AICostBudgetNotificationRuleResourceModel) ToOperationsUpsertCostNotifi
 	out := operations.UpsertCostNotificationRuleRequestBody{
 		Thresholds: thresholds,
 		Channels:   channels,
+		Recipients: recipients,
 		Message:    message,
 		ManagedBy:  managedBy,
 	}

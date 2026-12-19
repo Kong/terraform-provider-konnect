@@ -133,6 +133,15 @@ func (e AiGcpModelArmorPluginGuardingMode) ToPointer() *AiGcpModelArmorPluginGua
 	return &e
 }
 
+// AiGcpModelArmorPluginGuardingModeValues returns every known AiGcpModelArmorPluginGuardingMode value in schema order.
+func AiGcpModelArmorPluginGuardingModeValues() []AiGcpModelArmorPluginGuardingMode {
+	return []AiGcpModelArmorPluginGuardingMode{
+		AiGcpModelArmorPluginGuardingModeBoth,
+		AiGcpModelArmorPluginGuardingModeInput,
+		AiGcpModelArmorPluginGuardingModeOutput,
+	}
+}
+
 // IsExact returns true if the value matches a known enum value, false otherwise.
 func (e *AiGcpModelArmorPluginGuardingMode) IsExact() bool {
 	if e != nil {
@@ -155,6 +164,15 @@ const (
 
 func (e AiGcpModelArmorPluginTextSource) ToPointer() *AiGcpModelArmorPluginTextSource {
 	return &e
+}
+
+// AiGcpModelArmorPluginTextSourceValues returns every known AiGcpModelArmorPluginTextSource value in schema order.
+func AiGcpModelArmorPluginTextSourceValues() []AiGcpModelArmorPluginTextSource {
+	return []AiGcpModelArmorPluginTextSource{
+		AiGcpModelArmorPluginTextSourceConcatenateAllContent,
+		AiGcpModelArmorPluginTextSourceConcatenateUserContent,
+		AiGcpModelArmorPluginTextSourceLastMessage,
+	}
 }
 
 // IsExact returns true if the value matches a known enum value, false otherwise.
@@ -401,6 +419,16 @@ const (
 
 func (e AiGcpModelArmorPluginProtocols) ToPointer() *AiGcpModelArmorPluginProtocols {
 	return &e
+}
+
+// AiGcpModelArmorPluginProtocolsValues returns every known AiGcpModelArmorPluginProtocols value in schema order.
+func AiGcpModelArmorPluginProtocolsValues() []AiGcpModelArmorPluginProtocols {
+	return []AiGcpModelArmorPluginProtocols{
+		AiGcpModelArmorPluginProtocolsGrpc,
+		AiGcpModelArmorPluginProtocolsGrpcs,
+		AiGcpModelArmorPluginProtocolsHTTP,
+		AiGcpModelArmorPluginProtocolsHTTPS,
+	}
 }
 
 // IsExact returns true if the value matches a known enum value, false otherwise.

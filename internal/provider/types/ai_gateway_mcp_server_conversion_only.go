@@ -9,7 +9,7 @@ import (
 type AIGatewayMCPServerConversionOnly struct {
 	Config      *AIGatewayMCPServerWithUpstreamNoProxyConfigNoServerConfig `tfsdk:"config"`
 	CreatedAt   types.String                                               `tfsdk:"created_at"`
-	Datastores  []AIGatewayDatastoreRef                                    `tfsdk:"datastores"`
+	Datastores  []AICostAttributionPluginPrefixMapping                     `tfsdk:"datastores"`
 	DisplayName types.String                                               `tfsdk:"display_name"`
 	Enabled     types.Bool                                                 `tfsdk:"enabled"`
 	ID          types.String                                               `tfsdk:"id"`

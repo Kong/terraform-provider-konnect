@@ -56,7 +56,7 @@ possible known values include one of ["none", "gzip", "zstd"]
 - `format` (String) The file format of each export's data files. possible known values include one of ["parquet", "csv"]
 - `name` (String) A human-readable name for the schedule.
 
-1 to 100 characters after the server removes leading and trailing whitespace.
+1 to 100 characters after the service removes leading and trailing whitespace.
 
 ### Optional
 
@@ -86,17 +86,13 @@ Default: "UTC"; Requires replacement if changed.
 
 - `created_at` (String) An ISO-8601 timestamp representation of entity creation date.
 - `id` (String) Contains a unique identifier used for this resource.
-- `next_run_at` (String) When the period in progress ends and the schedule creates its export, as an RFC 3339 timestamp in UTC. That export starts 6 hours later, so that events that arrive late can be stored first.
+- `next_run_at` (String) When the period in progress ends and the schedule creates its export, as an RFC 3339 timestamp in UTC. That export starts 6 hours later, so it can include events that arrive late.
 
 `null` while the schedule is `paused`. It's in the past while a run is late.
 - `updated_at` (String) An ISO-8601 timestamp representation of entity update date.
 
 <a id="nestedatt--focus"></a>
 ### Nested Schema for `focus`
-
-Required:
-
-- `version` (String) The FOCUS version of the files, which decides what their cost columns hold. possible known values include one of ["1.3", "1.4"]
 
 Optional:
 
@@ -108,6 +104,7 @@ possible known values include one of ["day", "hour"]; Default: "day"
 
 At most 64 keys, each listed once and following the tag key rules: 1 to 128 characters, each a lowercase ASCII letter, a digit, `.`, `_`, or `-`. Defaults to `[]`.
 Default: []
+- `version` (String) The FOCUS version of the files, which decides what their cost columns hold. possible known values include one of ["1.3", "1.4"]; Not Null
 
 ## Import
 

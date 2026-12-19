@@ -46,6 +46,8 @@ type DeleteSystemAccountsIDResponse struct {
 	UnauthorizedError *shared.UnauthorizedError
 	// Not Found
 	NotFoundError *shared.NotFoundError
+	// Conflict
+	ConflictError *shared.ConflictError
 }
 
 func (d DeleteSystemAccountsIDResponse) MarshalJSON() ([]byte, error) {
@@ -92,4 +94,11 @@ func (d *DeleteSystemAccountsIDResponse) GetNotFoundError() *shared.NotFoundErro
 		return nil
 	}
 	return d.NotFoundError
+}
+
+func (d *DeleteSystemAccountsIDResponse) GetConflictError() *shared.ConflictError {
+	if d == nil {
+		return nil
+	}
+	return d.ConflictError
 }

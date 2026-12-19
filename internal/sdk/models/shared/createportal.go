@@ -18,6 +18,14 @@ func (e DefaultAPIVisibility) ToPointer() *DefaultAPIVisibility {
 	return &e
 }
 
+// DefaultAPIVisibilityValues returns every known DefaultAPIVisibility value in schema order.
+func DefaultAPIVisibilityValues() []DefaultAPIVisibility {
+	return []DefaultAPIVisibility{
+		DefaultAPIVisibilityPublic,
+		DefaultAPIVisibilityPrivate,
+	}
+}
+
 // IsExact returns true if the value matches a known enum value, false otherwise.
 func (e *DefaultAPIVisibility) IsExact() bool {
 	if e != nil {
@@ -39,6 +47,14 @@ const (
 
 func (e DefaultPageVisibility) ToPointer() *DefaultPageVisibility {
 	return &e
+}
+
+// DefaultPageVisibilityValues returns every known DefaultPageVisibility value in schema order.
+func DefaultPageVisibilityValues() []DefaultPageVisibility {
+	return []DefaultPageVisibility{
+		DefaultPageVisibilityPublic,
+		DefaultPageVisibilityPrivate,
+	}
 }
 
 // IsExact returns true if the value matches a known enum value, false otherwise.
@@ -86,7 +102,7 @@ type CreatePortal struct {
 	Labels map[string]*string `json:"labels,omitempty"`
 	// When enabled, portal registration notifications include the registering developer's identifying information (such as name and email).
 	NotificationsDeveloperPiiVisibilityEnabled *bool `default:"false" json:"notifications_developer_pii_visibility_enabled"`
-	// Name of the theme to use for the default content created upon creation of this portal. Must match an available theme name; if omitted or unrecognized, the default theme is used. Only applies when `create_default_content` is true.
+	// Name of the theme to use for the default content created upon creation of this portal. Must match an available theme name; if omitted or unrecognized, the default theme is used.
 	ThemeName *string `json:"theme_name,omitempty"`
 }
 

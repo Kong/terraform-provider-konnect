@@ -37,11 +37,11 @@ type IdentityGroupMembershipResource struct {
 
 // IdentityGroupMembershipResourceModel describes the resource data model.
 type IdentityGroupMembershipResourceModel struct {
-	CreatedAt   types.String             `tfsdk:"created_at"`
-	DirectoryID types.String             `tfsdk:"directory_id"`
-	GroupID     types.String             `tfsdk:"group_id"`
-	ID          types.String             `tfsdk:"id"`
-	Member      *tfTypes.KongGroupMember `tfsdk:"member"`
+	CreatedAt   types.String                    `tfsdk:"created_at"`
+	DirectoryID types.String                    `tfsdk:"directory_id"`
+	GroupID     types.String                    `tfsdk:"group_id"`
+	ID          types.String                    `tfsdk:"id"`
+	Member      *tfTypes.KongGroupMemberRequest `tfsdk:"member"`
 }
 
 func (r *IdentityGroupMembershipResource) Metadata(ctx context.Context, req resource.MetadataRequest, resp *resource.MetadataResponse) {
@@ -92,7 +92,22 @@ func (r *IdentityGroupMembershipResource) Schema(ctx context.Context, req resour
 						PlanModifiers: []planmodifier.String{
 							speakeasy_stringplanmodifier.SuppressDiff(speakeasy_stringplanmodifier.ExplicitSuppress),
 						},
-						Description: `Human-readable name of the member. For a principal, its ` + "`" + `display_name` + "`" + `; for a group, its ` + "`" + `name` + "`" + `.`,
+						MarkdownDescription: `Human-readable name of the member - the principal's ` + "`" + `display_name` + "`" + `.` + "\n" +
+							`` + "\n" +
+							`Human-readable name of the member - the group's ` + "`" + `name` + "`" + `.`,
+					},
+					"entity_type": schema.StringAttribute{
+						Computed: true,
+						Optional: true,
+						PlanModifiers: []planmodifier.String{
+							stringplanmodifier.RequiresReplaceIfConfigured(),
+							speakeasy_stringplanmodifier.SuppressDiff(speakeasy_stringplanmodifier.ExplicitSuppress),
+						},
+						MarkdownDescription: `Which collection of endpoints manages the entity: a ` + "`" + `principal` + "`" + ` is managed under` + "\n" +
+							`` + "`" + `/directories/{directoryId}/principals/{principalId}` + "`" + `, a ` + "`" + `group` + "`" + ` under` + "\n" +
+							`` + "`" + `/directories/{directoryId}/groups/{groupId}` + "`" + `. This is distinct from ` + "`" + `kind` + "`" + `, which classifies the entity.` + "\n" +
+							`A stored type this API does not recognize is reported as ` + "`" + `principal` + "`" + `.` + "\n" +
+							`possible known values include one of ["principal", "group"]; Requires replacement if changed.`,
 					},
 					"id": schema.StringAttribute{
 						Required: true,
@@ -102,16 +117,41 @@ func (r *IdentityGroupMembershipResource) Schema(ctx context.Context, req resour
 						},
 						Description: `Contains a unique identifier used for this resource. Requires replacement if changed.`,
 					},
+					"kind": schema.StringAttribute{
+						Computed: true,
+						MarkdownDescription: `Classifies the kind of principal. ` + "`" + `principal` + "`" + ` is an unclassified principal, ` + "`" + `user` + "`" + ` is a human` + "\n" +
+							`in the organization, and ` + "`" + `agent` + "`" + ` is a deployed AI agent.` + "\n" +
+							`A stored type this API does not recognize is reported as ` + "`" + `principal` + "`" + `.` + "\n" +
+							`` + "\n" +
+							`` + "\n" +
+							`Classifies the kind of group. There are three group kinds: ` + "`" + `group` + "`" + `,` + "\n" +
+							`` + "`" + `team` + "`" + `, and ` + "`" + `project` + "`" + `. ` + "`" + `group` + "`" + ` is the default policy-attachment point` + "\n" +
+							`for access across principals. ` + "`" + `team` + "`" + ` is a node of the organization` + "\n" +
+							`chart: its members are principals of kind ` + "`" + `user` + "`" + ` and other ` + "`" + `team` + "`" + `` + "\n" +
+							`groups, and it may carry a ` + "`" + `team_manager` + "`" + ` custom identity referencing` + "\n" +
+							`a principal of kind ` + "`" + `user` + "`" + `. ` + "`" + `project` + "`" + ` groups ` + "`" + `user` + "`" + ` and ` + "`" + `agent` + "`" + `` + "\n" +
+							`principals. Groups do not admit groups or projects as members, and` + "\n" +
+							`projects cannot be members of groups.` + "\n" +
+							`` + "\n" +
+							`Teams come from the organization import; of the three group kinds,` + "\n" +
+							`only ` + "`" + `group` + "`" + ` and ` + "`" + `project` + "`" + ` are mutable through this API.`,
+					},
 					"type": schema.StringAttribute{
-						Required: true,
+						Computed: true,
+						Optional: true,
 						PlanModifiers: []planmodifier.String{
 							stringplanmodifier.RequiresReplaceIfConfigured(),
 							speakeasy_stringplanmodifier.SuppressDiff(speakeasy_stringplanmodifier.ExplicitSuppress),
 						},
-						Description: `Classifies the kind of member referenced by a group membership entry. possible known values include one of ["principal", "group"]; Requires replacement if changed.`,
+						DeprecationMessage: `This will be removed in a future release, please migrate away from it as soon as possible`,
+						Description:        `Deprecated: use ` + "`" + `entity_type` + "`" + `. Classifies the member referenced by a group membership entry. possible known values include one of ["principal", "group"]; Requires replacement if changed.`,
 					},
 				},
-				Description: `Identifies a single member (principal or group) of a group. Requires replacement if changed.`,
+				MarkdownDescription: `Identifies a single member (principal or group) to add to a group. Supply ` + "`" + `entity_type` + "`" + `; the deprecated` + "\n" +
+					`` + "`" + `type` + "`" + ` is accepted as an alias. ` + "`" + `entity_type` + "`" + ` and ` + "`" + `type` + "`" + ` may both be supplied only if they are identical;` + "\n" +
+					`otherwise the request is rejected with a 400, as is supplying neither.` + "\n" +
+					`If ` + "`" + `entity_type` + "`" + ` is present, ` + "`" + `id` + "`" + ` must refer to an entity of that type.` + "\n" +
+					`Requires replacement if changed.`,
 			},
 		},
 	}

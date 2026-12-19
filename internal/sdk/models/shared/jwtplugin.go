@@ -131,6 +131,14 @@ func (e ClaimsToVerify) ToPointer() *ClaimsToVerify {
 	return &e
 }
 
+// ClaimsToVerifyValues returns every known ClaimsToVerify value in schema order.
+func ClaimsToVerifyValues() []ClaimsToVerify {
+	return []ClaimsToVerify{
+		ClaimsToVerifyExp,
+		ClaimsToVerifyNbf,
+	}
+}
+
 // IsExact returns true if the value matches a known enum value, false otherwise.
 func (e *ClaimsToVerify) IsExact() bool {
 	if e != nil {
@@ -257,6 +265,16 @@ const (
 
 func (e JwtPluginProtocols) ToPointer() *JwtPluginProtocols {
 	return &e
+}
+
+// JwtPluginProtocolsValues returns every known JwtPluginProtocols value in schema order.
+func JwtPluginProtocolsValues() []JwtPluginProtocols {
+	return []JwtPluginProtocols{
+		JwtPluginProtocolsGrpc,
+		JwtPluginProtocolsGrpcs,
+		JwtPluginProtocolsHTTP,
+		JwtPluginProtocolsHTTPS,
+	}
 }
 
 // IsExact returns true if the value matches a known enum value, false otherwise.

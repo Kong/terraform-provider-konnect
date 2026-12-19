@@ -23,3 +23,24 @@ resource "konnect_ai_cost_budget_notification_rule" "alerts" {
     body    = "Spend reached {{threshold}} of the {{limit}} limit. Current spend is {{spend}}."
   }
 }
+
+# A rule for a budget on a person can also alert the person and their managers
+# by email. The budget must be for a person, such as one with each = "subject".
+resource "konnect_ai_cost_budget_notification_rule" "per_user_alerts" {
+  budget_id = konnect_ai_cost_budget.per_user.id
+
+  thresholds = [
+    { percent = 80 },
+    { percent = 100 },
+  ]
+
+  recipients = {
+    # Email the person the alert is about, at the address in their directory.
+    subject = true
+
+    # Also email their team manager and the manager above them.
+    team_manager = {
+      levels = 1
+    }
+  }
+}

@@ -234,6 +234,22 @@ func (e PreFunctionPluginProtocols) ToPointer() *PreFunctionPluginProtocols {
 	return &e
 }
 
+// PreFunctionPluginProtocolsValues returns every known PreFunctionPluginProtocols value in schema order.
+func PreFunctionPluginProtocolsValues() []PreFunctionPluginProtocols {
+	return []PreFunctionPluginProtocols{
+		PreFunctionPluginProtocolsGrpc,
+		PreFunctionPluginProtocolsGrpcs,
+		PreFunctionPluginProtocolsHTTP,
+		PreFunctionPluginProtocolsHTTPS,
+		PreFunctionPluginProtocolsTCP,
+		PreFunctionPluginProtocolsTLS,
+		PreFunctionPluginProtocolsTLSPassthrough,
+		PreFunctionPluginProtocolsUDP,
+		PreFunctionPluginProtocolsWs,
+		PreFunctionPluginProtocolsWss,
+	}
+}
+
 // IsExact returns true if the value matches a known enum value, false otherwise.
 func (e *PreFunctionPluginProtocols) IsExact() bool {
 	if e != nil {

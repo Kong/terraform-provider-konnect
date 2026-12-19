@@ -138,6 +138,21 @@ func (e Methods) ToPointer() *Methods {
 	return &e
 }
 
+// MethodsValues returns every known Methods value in schema order.
+func MethodsValues() []Methods {
+	return []Methods{
+		MethodsConnect,
+		MethodsDelete,
+		MethodsGet,
+		MethodsHead,
+		MethodsOptions,
+		MethodsPatch,
+		MethodsPost,
+		MethodsPut,
+		MethodsTrace,
+	}
+}
+
 // IsExact returns true if the value matches a known enum value, false otherwise.
 func (e *Methods) IsExact() bool {
 	if e != nil {
@@ -255,6 +270,16 @@ const (
 
 func (e CorsPluginProtocols) ToPointer() *CorsPluginProtocols {
 	return &e
+}
+
+// CorsPluginProtocolsValues returns every known CorsPluginProtocols value in schema order.
+func CorsPluginProtocolsValues() []CorsPluginProtocols {
+	return []CorsPluginProtocols{
+		CorsPluginProtocolsGrpc,
+		CorsPluginProtocolsGrpcs,
+		CorsPluginProtocolsHTTP,
+		CorsPluginProtocolsHTTPS,
+	}
 }
 
 // IsExact returns true if the value matches a known enum value, false otherwise.

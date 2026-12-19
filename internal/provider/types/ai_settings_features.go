@@ -3,6 +3,6 @@
 package types
 
 type AISettingsFeatures struct {
-	AiSearch  *AuthStrategyPrincipals `tfsdk:"ai_search"`
-	McpServer *McpServer              `tfsdk:"mcp_server"`
+	AiSearch  *AIGatewaySettingsAccessPolicyEngine `tfsdk:"ai_search"`
+	McpServer *McpServer                           `tfsdk:"mcp_server"`
 }

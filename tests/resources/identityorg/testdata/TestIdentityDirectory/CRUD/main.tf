@@ -2,6 +2,9 @@ resource "konnect_identity_directory" "my_identitydirectory" {
   name          = "tf-test-identity-directory"
   description   = "TF test directory"
   force_destroy = "true"
+
+  # A single-directory org requires this to be true.
+  allow_all_control_planes = true
   vault_enabled = true
 }
 
@@ -96,4 +99,57 @@ resource "konnect_identity_vault_provider_credential" "my_identityvaultproviderc
   directory_id = konnect_identity_directory.my_identitydirectory.id
   provider_id  = konnect_identity_vault_provider.my_identityvaultprovider.id
   secret       = "tftest-static-secret"
+}
+
+resource "konnect_identity_acl" "my_identityacl" {
+  definition = {
+    type         = "definition"
+    display_name = "TF Test ACL"
+    effect       = "allow"
+
+    anchor = {
+      group = {
+        id           = konnect_identity_group.my_identitygroup.id
+        directory_id = konnect_identity_directory.my_identitydirectory.id
+      }
+    }
+
+    resources = [
+      {
+        model = {
+          id = "claude-sonnet-4-5"
+          provider = "anthropic"
+        }
+      }
+    ]
+
+    labels = {
+      env = "test"
+    }
+  }
+}
+
+resource "konnect_identity_acl" "my_identityacl_mcp" {
+  definition = {
+    type         = "definition"
+    display_name = "TF Test MCP ACL"
+    effect       = "deny"
+
+    resources = [
+      {
+        mcp_server = {
+          name  = "payments"
+          tools = ["delete_*"]
+        }
+      }
+    ]
+  }
+}
+
+resource "konnect_identity_acl" "my_identityacl_raw" {
+  raw = {
+    type         = "raw"
+    display_name = "TF Test Raw ACL"
+    cedar_policy = "permit(principal, action == Action::\"CallModel\", resource);"
+  }
 }

@@ -20,7 +20,12 @@ resource "konnect_identity_group_api_key" "my_identitygroupapikey" {
   managed_by = {
     key = "value"
   }
-  name   = "...my_name..."
+  metadata = "{ \"see\": \"documentation\" }"
+  name     = "...my_name..."
+  owner = {
+    entity_type = "group"
+    id          = "5f9fd312-a987-4628-b4c5-bb4f4fddd5f7"
+  }
   secret = "...my_secret..."
   type   = "v1"
 }
@@ -43,7 +48,9 @@ resource "konnect_identity_group_api_key" "my_identitygroupapikey" {
 Keys must be 1–63 characters long, start and end with an alphanumeric character, and may contain dashes (`-`), underscores (`_`), and dots (`.`).
 Values must be 1–127 characters long and must not be empty.
 Keys and values must not contain spaces or control characters.
+- `metadata` (String) A map of metadata key-value pairs associated with this entity. This metadata is passed to the data plane to enrich the execution context. During authentication, metadata is inherited and overridden in a hierarchical manner: Directory metadata is inherited by Principals, which is then inherited and overridden by Credentials. Parsed as JSON.
 - `name` (String) Human-readable name of the API key. `null` if the key has no name.
+- `owner` (Attributes) The principal that owns a project key. Optional: omit it to create a key with no owner. Rejected with `invalid_parameters` (400) when the holder group is not a project group, or when the owner is not a member of the project. Immutable. (see [below for nested schema](#nestedatt--owner))
 - `secret` (String, Sensitive) Required if `type` is `imported`. Requires replacement if changed.
 
 ### Read-Only
@@ -51,6 +58,24 @@ Keys and values must not contain spaces or control characters.
 - `created_at` (String) An ISO-8601 timestamp representation of entity creation date.
 - `id` (String) Contains a unique identifier used for this resource.
 - `updated_at` (String) An ISO-8601 timestamp representation of entity update date.
+
+<a id="nestedatt--owner"></a>
+### Nested Schema for `owner`
+
+Required:
+
+- `id` (String) Contains a unique identifier used for this resource.
+
+Optional:
+
+- `entity_type` (String) Optional. If present, `id` must refer to an entity of this type. Owners are always principals, so `group` is rejected with a 400. possible known values include one of ["principal", "group"]
+
+Read-Only:
+
+- `display_name` (String) Human-readable name of the principal.
+- `kind` (String) Classifies the kind of principal. `principal` is an unclassified principal, `user` is a human
+in the organization, and `agent` is a deployed AI agent.
+A stored type this API does not recognize is reported as `principal`.
 
 ## Import
 

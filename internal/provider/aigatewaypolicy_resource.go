@@ -43,21 +43,21 @@ type AIGatewayPolicyResource struct {
 
 // AIGatewayPolicyResourceModel describes the resource data model.
 type AIGatewayPolicyResourceModel struct {
-	Condition   types.String                    `tfsdk:"condition"`
-	Config      jsontypes.Normalized            `tfsdk:"config"`
-	CreatedAt   types.String                    `tfsdk:"created_at"`
-	Datastores  []tfTypes.AIGatewayDatastoreRef `tfsdk:"datastores"`
-	DisplayName types.String                    `tfsdk:"display_name"`
-	Enabled     types.Bool                      `tfsdk:"enabled"`
-	Expressions map[string]jsontypes.Normalized `tfsdk:"expressions"`
-	GatewayID   types.String                    `tfsdk:"gateway_id"`
-	Global      types.Bool                      `tfsdk:"global"`
-	ID          types.String                    `tfsdk:"id"`
-	Labels      map[string]types.String         `tfsdk:"labels"`
-	ManagedBy   map[string]types.String         `tfsdk:"managed_by"`
-	Name        types.String                    `tfsdk:"name"`
-	Type        types.String                    `tfsdk:"type"`
-	UpdatedAt   types.String                    `tfsdk:"updated_at"`
+	Condition   types.String                                   `tfsdk:"condition"`
+	Config      jsontypes.Normalized                           `tfsdk:"config"`
+	CreatedAt   types.String                                   `tfsdk:"created_at"`
+	Datastores  []tfTypes.AICostAttributionPluginPrefixMapping `tfsdk:"datastores"`
+	DisplayName types.String                                   `tfsdk:"display_name"`
+	Enabled     types.Bool                                     `tfsdk:"enabled"`
+	Expressions map[string]jsontypes.Normalized                `tfsdk:"expressions"`
+	GatewayID   types.String                                   `tfsdk:"gateway_id"`
+	Global      types.Bool                                     `tfsdk:"global"`
+	ID          types.String                                   `tfsdk:"id"`
+	Labels      map[string]types.String                        `tfsdk:"labels"`
+	ManagedBy   map[string]types.String                        `tfsdk:"managed_by"`
+	Name        types.String                                   `tfsdk:"name"`
+	Type        types.String                                   `tfsdk:"type"`
+	UpdatedAt   types.String                                   `tfsdk:"updated_at"`
 }
 
 func (r *AIGatewayPolicyResource) Metadata(ctx context.Context, req resource.MetadataRequest, resp *resource.MetadataResponse) {

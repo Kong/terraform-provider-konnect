@@ -18,9 +18,11 @@ func (r *IdentityGroupMembershipResourceModel) RefreshFromSharedKongGroupMembers
 	if resp != nil {
 		r.CreatedAt = types.StringValue(typeconvert.TimeToString(resp.CreatedAt))
 		r.ID = types.StringValue(resp.ID)
-		r.Member = &tfTypes.KongGroupMember{}
+		r.Member = &tfTypes.KongGroupMemberRequest{}
 		r.Member.DisplayName = types.StringPointerValue(resp.Member.DisplayName)
+		r.Member.EntityType = types.StringValue(string(resp.Member.EntityType))
 		r.Member.ID = types.StringValue(resp.Member.ID)
+		r.Member.Kind = types.StringValue(string(resp.Member.Kind))
 		r.Member.Type = types.StringValue(string(resp.Member.Type))
 	}
 
@@ -100,10 +102,22 @@ func (r *IdentityGroupMembershipResourceModel) ToSharedCreateGroupMembershipEntr
 	var id string
 	id = r.Member.ID.ValueString()
 
-	typeVar := shared.KongGroupMembershipType(r.Member.Type.ValueString())
-	member := shared.KongGroupMemberInput{
-		ID:   id,
-		Type: typeVar,
+	entityType := new(shared.KongEntityType)
+	if !r.Member.EntityType.IsUnknown() && !r.Member.EntityType.IsNull() {
+		*entityType = shared.KongEntityType(r.Member.EntityType.ValueString())
+	} else {
+		entityType = nil
+	}
+	typeVar := new(shared.KongGroupMembershipType)
+	if !r.Member.Type.IsUnknown() && !r.Member.Type.IsNull() {
+		*typeVar = shared.KongGroupMembershipType(r.Member.Type.ValueString())
+	} else {
+		typeVar = nil
+	}
+	member := shared.KongGroupMemberRequest{
+		ID:         id,
+		EntityType: entityType,
+		Type:       typeVar,
 	}
 	out := shared.CreateGroupMembershipEntryBody{
 		Member: member,

@@ -18,6 +18,14 @@ func (e CreatePrincipalKeyBodyType) ToPointer() *CreatePrincipalKeyBodyType {
 	return &e
 }
 
+// CreatePrincipalKeyBodyTypeValues returns every known CreatePrincipalKeyBodyType value in schema order.
+func CreatePrincipalKeyBodyTypeValues() []CreatePrincipalKeyBodyType {
+	return []CreatePrincipalKeyBodyType{
+		CreatePrincipalKeyBodyTypeImported,
+		CreatePrincipalKeyBodyTypeV1,
+	}
+}
+
 // IsExact returns true if the value matches a known enum value, false otherwise.
 func (e *CreatePrincipalKeyBodyType) IsExact() bool {
 	if e != nil {
@@ -46,6 +54,8 @@ type CreatePrincipalKeyBody struct {
 	// Keys and values must not contain spaces or control characters.
 	//
 	ManagedBy map[string]string `json:"managed_by,omitempty"`
+	// A map of metadata key-value pairs associated with this entity. This metadata is passed to the data plane to enrich the execution context. During authentication, metadata is inherited and overridden in a hierarchical manner: Directory metadata is inherited by Principals, which is then inherited and overridden by Credentials.
+	Metadata any `json:"metadata,omitempty"`
 }
 
 func (c CreatePrincipalKeyBody) MarshalJSON() ([]byte, error) {
@@ -92,4 +102,11 @@ func (c *CreatePrincipalKeyBody) GetManagedBy() map[string]string {
 		return nil
 	}
 	return c.ManagedBy
+}
+
+func (c *CreatePrincipalKeyBody) GetMetadata() any {
+	if c == nil {
+		return nil
+	}
+	return c.Metadata
 }

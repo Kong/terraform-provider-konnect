@@ -18,6 +18,14 @@ func (e APIProductDocumentStatus) ToPointer() *APIProductDocumentStatus {
 	return &e
 }
 
+// APIProductDocumentStatusValues returns every known APIProductDocumentStatus value in schema order.
+func APIProductDocumentStatusValues() []APIProductDocumentStatus {
+	return []APIProductDocumentStatus{
+		APIProductDocumentStatusUnpublished,
+		APIProductDocumentStatusPublished,
+	}
+}
+
 // IsExact returns true if the value matches a known enum value, false otherwise.
 func (e *APIProductDocumentStatus) IsExact() bool {
 	if e != nil {

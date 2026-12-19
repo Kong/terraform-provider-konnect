@@ -62,6 +62,13 @@ func (r *AIGatewayAgentResourceModel) RefreshFromSharedAIGatewayAgent(ctx contex
 		}
 		configPriorData := r.Config
 		r.Config = &tfTypes.Config{}
+		if resp.Config.Balancer == nil {
+			r.Config.Balancer = nil
+		} else {
+			r.Config.Balancer = &tfTypes.CreateAIGatewayAgentRequestBalancer{}
+			r.Config.Balancer.Algorithm = types.StringValue(string(resp.Config.Balancer.Algorithm))
+			r.Config.Balancer.HashOnHeader = types.StringPointerValue(resp.Config.Balancer.HashOnHeader)
+		}
 		r.Config.CaCertificates = make([]types.String, 0, len(resp.Config.CaCertificates))
 		for _, v := range resp.Config.CaCertificates {
 			r.Config.CaCertificates = append(r.Config.CaCertificates, types.StringValue(v))
@@ -78,6 +85,12 @@ func (r *AIGatewayAgentResourceModel) RefreshFromSharedAIGatewayAgent(ctx contex
 			r.Config.Logging.Payloads = types.BoolPointerValue(resp.Config.Logging.Payloads)
 		}
 		r.Config.MaxRequestBodySize = types.Int64PointerValue(resp.Config.MaxRequestBodySize)
+		r.Config.Path = types.StringPointerValue(resp.Config.Path)
+		if resp.Config.Protocol != nil {
+			r.Config.Protocol = types.StringValue(string(*resp.Config.Protocol))
+		} else {
+			r.Config.Protocol = types.StringNull()
+		}
 		if resp.Config.Proxy == nil {
 			r.Config.Proxy = nil
 		} else {
@@ -158,14 +171,29 @@ func (r *AIGatewayAgentResourceModel) RefreshFromSharedAIGatewayAgent(ctx contex
 				r.Config.Route.Tags = append(r.Config.Route.Tags, types.StringValue(v))
 			}
 		}
+		if resp.Config.Targets != nil {
+			r.Config.Targets = []tfTypes.AIGatewayUpstreamTarget{}
+
+			for _, targetsItem := range resp.Config.Targets {
+				var targets tfTypes.AIGatewayUpstreamTarget
+
+				targets.Address = types.StringValue(targetsItem.Address)
+				targets.Failover = types.BoolPointerValue(targetsItem.Failover)
+				targets.Weight = types.Int64PointerValue(targetsItem.Weight)
+
+				r.Config.Targets = append(r.Config.Targets, targets)
+			}
+		} else {
+			r.Config.Targets = nil
+		}
 		if resp.Config.Upstream == nil {
 			r.Config.Upstream = nil
 		} else {
-			var upstreamPriorData *tfTypes.AIGatewayUpstreamConfig
+			var upstreamPriorData *tfTypes.AIGatewayMCPServerUpstreamConfig
 			if configPriorData != nil {
 				upstreamPriorData = configPriorData.Upstream
 			}
-			r.Config.Upstream = &tfTypes.AIGatewayUpstreamConfig{}
+			r.Config.Upstream = &tfTypes.AIGatewayMCPServerUpstreamConfig{}
 			if resp.Config.Upstream.Auth != nil {
 				authPriorData1 := upstreamPriorData.Auth
 				r.Config.Upstream.Auth = &tfTypes.Auth{}
@@ -369,7 +397,59 @@ func (r *AIGatewayAgentResourceModel) ToSharedCreateAIGatewayAgentRequest(ctx co
 	} else {
 		url = nil
 	}
-	var upstream *shared.AIGatewayUpstreamConfig
+	var targets []shared.AIGatewayUpstreamTarget
+	if r.Config.Targets != nil {
+		targets = make([]shared.AIGatewayUpstreamTarget, 0, len(r.Config.Targets))
+		for targetsIndex := range r.Config.Targets {
+			var address string
+			address = r.Config.Targets[targetsIndex].Address.ValueString()
+
+			failover := new(bool)
+			if !r.Config.Targets[targetsIndex].Failover.IsUnknown() && !r.Config.Targets[targetsIndex].Failover.IsNull() {
+				*failover = r.Config.Targets[targetsIndex].Failover.ValueBool()
+			} else {
+				failover = nil
+			}
+			weight := new(int64)
+			if !r.Config.Targets[targetsIndex].Weight.IsUnknown() && !r.Config.Targets[targetsIndex].Weight.IsNull() {
+				*weight = r.Config.Targets[targetsIndex].Weight.ValueInt64()
+			} else {
+				weight = nil
+			}
+			targets = append(targets, shared.AIGatewayUpstreamTarget{
+				Address:  address,
+				Failover: failover,
+				Weight:   weight,
+			})
+		}
+	}
+	var balancer *shared.CreateAIGatewayAgentRequestBalancer
+	if r.Config.Balancer != nil {
+		algorithm := shared.CreateAIGatewayAgentRequestAlgorithm(r.Config.Balancer.Algorithm.ValueString())
+		hashOnHeader := new(string)
+		if !r.Config.Balancer.HashOnHeader.IsUnknown() && !r.Config.Balancer.HashOnHeader.IsNull() {
+			*hashOnHeader = r.Config.Balancer.HashOnHeader.ValueString()
+		} else {
+			hashOnHeader = nil
+		}
+		balancer = &shared.CreateAIGatewayAgentRequestBalancer{
+			Algorithm:    algorithm,
+			HashOnHeader: hashOnHeader,
+		}
+	}
+	protocol := new(shared.CreateAIGatewayAgentRequestProtocol)
+	if !r.Config.Protocol.IsUnknown() && !r.Config.Protocol.IsNull() {
+		*protocol = shared.CreateAIGatewayAgentRequestProtocol(r.Config.Protocol.ValueString())
+	} else {
+		protocol = nil
+	}
+	path := new(string)
+	if !r.Config.Path.IsUnknown() && !r.Config.Path.IsNull() {
+		*path = r.Config.Path.ValueString()
+	} else {
+		path = nil
+	}
+	var upstream *shared.AIGatewayMCPServerUpstreamConfig
 	if r.Config.Upstream != nil {
 		var auth *shared.Auth
 		if r.Config.Upstream.Auth != nil {
@@ -433,7 +513,7 @@ func (r *AIGatewayAgentResourceModel) ToSharedCreateAIGatewayAgentRequest(ctx co
 				}
 			}
 		}
-		upstream = &shared.AIGatewayUpstreamConfig{
+		upstream = &shared.AIGatewayMCPServerUpstreamConfig{
 			Auth: auth,
 		}
 	}
@@ -630,6 +710,10 @@ func (r *AIGatewayAgentResourceModel) ToSharedCreateAIGatewayAgentRequest(ctx co
 	}
 	config := shared.Config{
 		URL:                url,
+		Targets:            targets,
+		Balancer:           balancer,
+		Protocol:           protocol,
+		Path:               path,
 		Upstream:           upstream,
 		Route:              route,
 		Proxy:              proxy,
@@ -740,7 +824,59 @@ func (r *AIGatewayAgentResourceModel) ToSharedUpdateAIGatewayAgentRequest(ctx co
 	} else {
 		url = nil
 	}
-	var upstream *shared.AIGatewayUpstreamConfig
+	var targets []shared.AIGatewayUpstreamTarget
+	if r.Config.Targets != nil {
+		targets = make([]shared.AIGatewayUpstreamTarget, 0, len(r.Config.Targets))
+		for targetsIndex := range r.Config.Targets {
+			var address string
+			address = r.Config.Targets[targetsIndex].Address.ValueString()
+
+			failover := new(bool)
+			if !r.Config.Targets[targetsIndex].Failover.IsUnknown() && !r.Config.Targets[targetsIndex].Failover.IsNull() {
+				*failover = r.Config.Targets[targetsIndex].Failover.ValueBool()
+			} else {
+				failover = nil
+			}
+			weight := new(int64)
+			if !r.Config.Targets[targetsIndex].Weight.IsUnknown() && !r.Config.Targets[targetsIndex].Weight.IsNull() {
+				*weight = r.Config.Targets[targetsIndex].Weight.ValueInt64()
+			} else {
+				weight = nil
+			}
+			targets = append(targets, shared.AIGatewayUpstreamTarget{
+				Address:  address,
+				Failover: failover,
+				Weight:   weight,
+			})
+		}
+	}
+	var balancer *shared.UpdateAIGatewayAgentRequestBalancer
+	if r.Config.Balancer != nil {
+		algorithm := shared.UpdateAIGatewayAgentRequestAlgorithm(r.Config.Balancer.Algorithm.ValueString())
+		hashOnHeader := new(string)
+		if !r.Config.Balancer.HashOnHeader.IsUnknown() && !r.Config.Balancer.HashOnHeader.IsNull() {
+			*hashOnHeader = r.Config.Balancer.HashOnHeader.ValueString()
+		} else {
+			hashOnHeader = nil
+		}
+		balancer = &shared.UpdateAIGatewayAgentRequestBalancer{
+			Algorithm:    algorithm,
+			HashOnHeader: hashOnHeader,
+		}
+	}
+	protocol := new(shared.UpdateAIGatewayAgentRequestProtocol)
+	if !r.Config.Protocol.IsUnknown() && !r.Config.Protocol.IsNull() {
+		*protocol = shared.UpdateAIGatewayAgentRequestProtocol(r.Config.Protocol.ValueString())
+	} else {
+		protocol = nil
+	}
+	path := new(string)
+	if !r.Config.Path.IsUnknown() && !r.Config.Path.IsNull() {
+		*path = r.Config.Path.ValueString()
+	} else {
+		path = nil
+	}
+	var upstream *shared.AIGatewayMCPServerUpstreamConfig
 	if r.Config.Upstream != nil {
 		var auth *shared.Auth
 		if r.Config.Upstream.Auth != nil {
@@ -804,7 +940,7 @@ func (r *AIGatewayAgentResourceModel) ToSharedUpdateAIGatewayAgentRequest(ctx co
 				}
 			}
 		}
-		upstream = &shared.AIGatewayUpstreamConfig{
+		upstream = &shared.AIGatewayMCPServerUpstreamConfig{
 			Auth: auth,
 		}
 	}
@@ -1001,6 +1137,10 @@ func (r *AIGatewayAgentResourceModel) ToSharedUpdateAIGatewayAgentRequest(ctx co
 	}
 	config := shared.UpdateAIGatewayAgentRequestConfig{
 		URL:                url,
+		Targets:            targets,
+		Balancer:           balancer,
+		Protocol:           protocol,
+		Path:               path,
 		Upstream:           upstream,
 		Route:              route,
 		Proxy:              proxy,
