@@ -29,6 +29,37 @@ func (c *ClientCertificate) GetID() *string {
 	return c.ID
 }
 
+// HTTPVersion - The HTTP version used to talk to the upstream server. `2` needs an upstream that accepts HTTP/2, in cleartext with prior knowledge when the protocol is `http`. If unset, Kong uses HTTP/1.1.
+type HTTPVersion string
+
+const (
+	HTTPVersionOneDot1 HTTPVersion = "1.1"
+	HTTPVersionTwo     HTTPVersion = "2"
+)
+
+func (e HTTPVersion) ToPointer() *HTTPVersion {
+	return &e
+}
+
+// HTTPVersionValues returns every known HTTPVersion value in schema order.
+func HTTPVersionValues() []HTTPVersion {
+	return []HTTPVersion{
+		HTTPVersionOneDot1,
+		HTTPVersionTwo,
+	}
+}
+
+// IsExact returns true if the value matches a known enum value, false otherwise.
+func (e *HTTPVersion) IsExact() bool {
+	if e != nil {
+		switch *e {
+		case "1.1", "2":
+			return true
+		}
+	}
+	return false
+}
+
 // ServiceRequestProtocol - The protocol used to communicate with the upstream.
 type ServiceRequestProtocol string
 
@@ -124,6 +155,8 @@ type ServiceRequest struct {
 	Enabled *bool `default:"true" json:"enabled"`
 	// The host of the upstream server. Note that the host value is case sensitive.
 	Host *string `default:"null" json:"host"`
+	// The HTTP version used to talk to the upstream server. `2` needs an upstream that accepts HTTP/2, in cleartext with prior knowledge when the protocol is `http`. If unset, Kong uses HTTP/1.1.
+	HTTPVersion *HTTPVersion `json:"http_version,omitempty"`
 	// A string representing a UUID (universally unique identifier).
 	ID *string `json:"id,omitempty"`
 	// Stores information about what manages this entity, such as the tool or system responsible for its lifecycle (for example, `terraform`).
@@ -216,6 +249,13 @@ func (s *ServiceRequest) GetHost() *string {
 		return nil
 	}
 	return s.Host
+}
+
+func (s *ServiceRequest) GetHTTPVersion() *HTTPVersion {
+	if s == nil {
+		return nil
+	}
+	return s.HTTPVersion
 }
 
 func (s *ServiceRequest) GetID() *string {

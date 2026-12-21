@@ -17,10 +17,12 @@ resource "konnect_gateway_plugin_ai_lakera_guard" "my_gatewaypluginailakeraguard
   condition = "...my_condition..."
   config = {
     api_key                   = "...my_api_key..."
+    continue_on_detection     = false
     guarding_mode             = "INPUT"
     lakera_service_url        = "https://api.lakera.ai/v2/guard"
     log_blocked_content       = false
     project_id                = "...my_project_id..."
+    rejection_mode            = "none"
     request_failure_message   = "Request was filtered by Lakera Guard"
     response_buffer_size      = 100
     response_failure_message  = "Response was filtered by Lakera Guard"
@@ -109,18 +111,20 @@ resource "konnect_gateway_plugin_ai_lakera_guard" "my_gatewaypluginailakeraguard
 Optional:
 
 - `api_key` (String) API key for the Lakera Guard subscription.
+- `continue_on_detection` (Boolean) If true, the guardrail will not block the request or response. Block data and details will still be visible via kong logs. You can expect this field to work coherently with `guarding_mode` parameter. Default: false
 - `guarding_mode` (String) The guardrail mode to use for the request. possible known values include one of ["BOTH", "INPUT", "OUTPUT"]; Default: "INPUT"
 - `lakera_service_url` (String) The guard-operation URL of the Lakera Guard service. Defaults to the SaaS /v2/guard endpoint. It can be set to a locally hosted instance of Lakera Guard. Default: "https://api.lakera.ai/v2/guard"
 - `log_blocked_content` (Boolean) Whether to log prompts and responses that are blocked by the guardrail. Default: false
 - `project_id` (String) Project ID to apply filters from. If null, it will use the subscription's default project.
+- `rejection_mode` (String) Controls block response format and status code. 'none' returns 400 with plain text block reason, 'stealth' 403 without details and 'verbose' returns 403 with rich JSON details.In streaming mode, the final SSE chunk includes finish_reason='blocked_by_guard' and 'verbose' will include a 'guardrail_result' metadata entry under 'data.choices[0]' in OpenAI format. possible known values include one of ["none", "stealth", "verbose"]; Default: "none"
 - `request_failure_message` (String) The message to return when a failure occurs on the request phase. Default: "Request was filtered by Lakera Guard"
-- `response_buffer_size` (Number) The amount of bytes receiving from upstream to be buffered before sending to the Lakera Guard service. This only applies to the response content guard. Default: 100
+- `response_buffer_size` (Number) The amount of bytes receiving from upstream to be buffered before sending to the guardrail service. This only applies to the response content guard. Default: 100
 - `response_failure_message` (String) The message to return when a failure occurs on the response phase. Default: "Response was filtered by Lakera Guard"
-- `reveal_failure_categories` (Boolean) Whether to reveal failure categories in the response to the caller. They will always be written to the gateway logs, even if set to false. Default: false
+- `reveal_failure_categories` (Boolean) Whether to reveal failure categories in the response to the caller. Default: false
 - `stop_on_error` (Boolean) Stop processing if an error occurs. Default: true
 - `text_source` (String) Select where to pick the 'text' for the Lakera Guard request (when text/generation is selected). possible known values include one of ["concatenate_all_content", "concatenate_user_content", "last_message"]; Default: "concatenate_all_content"
-- `timeout` (Number) Connection timeout with the Lakera Guard service. Default: 10000
-- `verify_ssl` (Boolean) Whether to verify the SSL certificate of the configured Lakera Guard endpoint. Default: true
+- `timeout` (Number) Connection timeout with the guardrail service. Default: 10000
+- `verify_ssl` (Boolean) Whether to verify the SSL certificate of the guardrail service endpoint. Default: true
 
 
 <a id="nestedatt--consumer"></a>

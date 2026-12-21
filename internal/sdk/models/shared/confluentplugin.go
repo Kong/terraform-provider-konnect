@@ -1172,6 +1172,8 @@ type ConfluentPluginConfig struct {
 	ProducerAsyncHealthRecoveryThreshold *int64 `default:"1" json:"producer_async_health_recovery_threshold"`
 	// Honor the `producer_*` delivery settings (asynchronous mode, request acks/limits/retries). Historically the Confluent plugin ignored these and always produced synchronously; this flag defaults to false to preserve that behavior. Set to true to opt into the configured producer behavior.
 	ProducerConfigEnabled *bool `default:"false" json:"producer_config_enabled"`
+	// Prevent duplicate messages when the plugin retries a request to Kafka. Requires `producer_config_enabled` to be true and `producer_request_acks` to be `-1`.
+	ProducerIdempotent *bool `default:"false" json:"producer_idempotent"`
 	// The number of acknowledgments the producer requires the leader to have received before considering a request complete. Allowed values: 0 for no acknowledgments; 1 for only the leader; and -1 for the full ISR (In-Sync Replica set).
 	ProducerRequestAcks *ProducerRequestAcks `default:"1" json:"producer_request_acks"`
 	// Maximum size of a Produce request in bytes.
@@ -1184,6 +1186,12 @@ type ConfluentPluginConfig struct {
 	ProducerRequestRetriesMaxAttempts *int64 `default:"10" json:"producer_request_retries_max_attempts"`
 	// Time to wait for a Produce response in milliseconds.
 	ProducerRequestTimeout *int64 `default:"2000" json:"producer_request_timeout"`
+	// The maximum time in milliseconds that a transaction can stay open. After this time, Kafka aborts it. Must be greater than `producer_request_timeout`, and cannot be greater than the `transaction.max.timeout.ms` setting of the Kafka broker (900000 by default).
+	ProducerTransactionTimeout *int64 `default:"10000" json:"producer_transaction_timeout"`
+	// Write the message to all topics of a request in one transaction, so that either all topics get the message or none does. Requests of one plugin instance in one worker run one after the other, and a request that waits longer than `producer_request_timeout` gets 503. Consumers must use `isolation.level=read_committed` to see only committed messages. Requires `producer_config_enabled`, `producer_idempotent`, `topics_query_arg` and `producer_async` set to `false`.
+	ProducerTransactional *bool `default:"false" json:"producer_transactional"`
+	// The prefix of the transactional ID that the plugin uses for Kafka transactions.
+	ProducerTransactionalIDPrefix *string `default:"kong-tx" json:"producer_transactional_id_prefix"`
 	// The plugin-global schema registry configuration. This can be overwritten by the topic configuration.
 	SchemaRegistry *ConfluentPluginSchemaRegistry `json:"schema_registry,omitempty"`
 	Security       *ConfluentPluginSecurity       `json:"security,omitempty"`
@@ -1402,6 +1410,13 @@ func (c *ConfluentPluginConfig) GetProducerConfigEnabled() *bool {
 	return c.ProducerConfigEnabled
 }
 
+func (c *ConfluentPluginConfig) GetProducerIdempotent() *bool {
+	if c == nil {
+		return nil
+	}
+	return c.ProducerIdempotent
+}
+
 func (c *ConfluentPluginConfig) GetProducerRequestAcks() *ProducerRequestAcks {
 	if c == nil {
 		return nil
@@ -1442,6 +1457,27 @@ func (c *ConfluentPluginConfig) GetProducerRequestTimeout() *int64 {
 		return nil
 	}
 	return c.ProducerRequestTimeout
+}
+
+func (c *ConfluentPluginConfig) GetProducerTransactionTimeout() *int64 {
+	if c == nil {
+		return nil
+	}
+	return c.ProducerTransactionTimeout
+}
+
+func (c *ConfluentPluginConfig) GetProducerTransactional() *bool {
+	if c == nil {
+		return nil
+	}
+	return c.ProducerTransactional
+}
+
+func (c *ConfluentPluginConfig) GetProducerTransactionalIDPrefix() *string {
+	if c == nil {
+		return nil
+	}
+	return c.ProducerTransactionalIDPrefix
 }
 
 func (c *ConfluentPluginConfig) GetSchemaRegistry() *ConfluentPluginSchemaRegistry {

@@ -35,9 +35,10 @@ resource "konnect_gateway_plugin_rate_limiting_advanced" "my_gatewaypluginrateli
     limit = [
       4.52
     ]
-    lock_dictionary_name = "kong_locks"
-    namespace            = "...my_namespace..."
-    path                 = "...my_path..."
+    lock_dictionary_name        = "kong_locks"
+    missing_identifier_behavior = "ip"
+    namespace                   = "...my_namespace..."
+    path                        = "...my_path..."
     redis = {
       cloud_authentication = {
         auth_provider            = "azure"
@@ -218,7 +219,7 @@ Optional:
 - `counter_key` (String) The key used to identify the counter for rate limiting. This can be based on consumer attributes such as `consumer.id`, `consumer.username`, or `consumer.custom_id`. Only applicable when `identifier` is set to `consumer`. possible known values include one of ["consumer.custom_id", "consumer.id", "consumer.username"]
 - `custom_key` (String) Overrides the computed rate-limiting key with a literal value for this request, regardless of `identifier` or `compound_identifier`.
 - `dictionary_name` (String) The shared dictionary where counters are stored. When the plugin is configured to synchronize counter data externally (that is `config.strategy` is `cluster` or `redis` and `config.sync_rate` isn't `-1`), this dictionary serves as a buffer to populate counters in the data store on each synchronization cycle. Default: "kong_rate_limiting_counters"
-- `disable_penalty` (Boolean) If set to `true`, this doesn't count denied requests (status = `429`). If set to `false`, all requests, including denied ones, are counted. This parameter only affects the `sliding` window_type. Default: false
+- `disable_penalty` (Boolean) If set to `true`, the counters incremented by this instance are rolled back if the request ends up with being denied (by itself or by another instance). If set to `false`, the counters incremented by this instance are not rolled back on denial. Default: false
 - `enforce_consumer_groups` (Boolean) Determines if consumer groups are allowed to override the rate limiting settings for the given Route or Service. Flipping `enforce_consumer_groups` from `true` to `false` disables the group override, but does not clear the list of consumer groups. You can then flip `enforce_consumer_groups` to `true` to re-enforce the groups. Default: false
 - `error_code` (Number) Set a custom error code to return when the rate limit is exceeded. Default: 429
 - `error_message` (String) Set a custom error message to return when the rate limit is exceeded. Default: "API rate limit exceeded"
@@ -226,6 +227,7 @@ Optional:
 - `hide_client_headers` (Boolean) Optionally hide informative response headers that would otherwise provide information about the current status of limits and counters. Default: false
 - `identifier` (String) The type of identifier used to generate the rate limit key. Defines the scope used to increment the rate limiting counters. Note if `identifier` is `consumer-group`, the plugin must be applied on a consumer group entity. Because a consumer may belong to multiple consumer groups, the plugin needs to know explicitly which consumer group to limit the rate. possible known values include one of ["consumer", "consumer-group", "credential", "header", "ip", "path", "principal", "route", "service"]; Default: "consumer"
 - `lock_dictionary_name` (String) The shared dictionary where concurrency control locks are stored. The default shared dictionary is `kong_locks`. The shared dictionary should be declare in nginx-kong.conf. Default: "kong_locks"
+- `missing_identifier_behavior` (String) What to do when `identifier` cannot resolve a value for the request. `ip` falls back to the client IP address. `reject` responds with `403 Forbidden` and does not count the request. `skip` lets the request through without counting it. `fixed_key` counts the request under one shared, fixed key. possible known values include one of ["fixed_key", "ip", "reject", "skip"]; Default: "ip"
 - `namespace` (String) Specifies the rate-limiting namespace for this plugin instance. A namespace acts as a logical grouping for configuration and counter data used by the rate-limiting algorithm. Namespaces define how and where counter data is stored and synchronized. When multiple plugin instances share the same namespace, they also share the same rate-limiting counters and synchronization configuration. Conversely, using different namespaces ensures that each plugin instance maintains its own independent counters.
 - `path` (String) A string representing a URL path, such as /path/to/resource. Must start with a forward slash (/) and must not contain empty segments (i.e., two consecutive forward slashes).
 - `redis` (Attributes) (see [below for nested schema](#nestedatt--config--redis))

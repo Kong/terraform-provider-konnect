@@ -154,9 +154,9 @@ func (e *AiSemanticResponseGuardPluginParamLocation) IsExact() bool {
 type AiSemanticResponseGuardPluginAuth struct {
 	// If enabled, the authorization header or parameter can be overridden in the request by the value configured in the plugin.
 	AllowOverride *bool `default:"false" json:"allow_override"`
-	// Set this if you are using an AWS provider (Bedrock) and you are authenticating using static IAM User credentials. Setting this will override the AWS_ACCESS_KEY_ID environment variable for this plugin instance.
+	// Set this if you are using an AWS provider (Bedrock) and you are authenticating using static IAM User credentials. Set it together with aws_secret_access_key. If neither is set, Kong uses the AWS default credential chain.
 	AwsAccessKeyID *string `default:"null" json:"aws_access_key_id"`
-	// Set this if you are using an AWS provider (Bedrock) and you are authenticating using static IAM User credentials. Setting this will override the AWS_SECRET_ACCESS_KEY environment variable for this plugin instance.
+	// Set this if you are using an AWS provider (Bedrock) and you are authenticating using static IAM User credentials. Set it together with aws_access_key_id. If neither is set, Kong uses the AWS default credential chain.
 	AwsSecretAccessKey *string `default:"null" json:"aws_secret_access_key"`
 	// If azure_use_managed_identity is set to true, and you need to use a different user-assigned identity for this LLM instance, set the client ID.
 	AzureClientID *string `default:"null" json:"azure_client_id"`
@@ -760,6 +760,39 @@ func (e *AiSemanticResponseGuardPluginLlmFormat) IsExact() bool {
 	if e != nil {
 		switch *e {
 		case "anthropic", "bedrock", "cohere", "gemini", "huggingface", "openai":
+			return true
+		}
+	}
+	return false
+}
+
+// AiSemanticResponseGuardPluginRejectionMode - Controls block response format and status code. 'none' returns 400 with plain text block reason, 'stealth' 403 without details and 'verbose' returns 403 with rich JSON details.In streaming mode, the final SSE chunk includes finish_reason='blocked_by_guard' and 'verbose' will include a 'guardrail_result' metadata entry under 'data.choices[0]' in OpenAI format.
+type AiSemanticResponseGuardPluginRejectionMode string
+
+const (
+	AiSemanticResponseGuardPluginRejectionModeNone    AiSemanticResponseGuardPluginRejectionMode = "none"
+	AiSemanticResponseGuardPluginRejectionModeStealth AiSemanticResponseGuardPluginRejectionMode = "stealth"
+	AiSemanticResponseGuardPluginRejectionModeVerbose AiSemanticResponseGuardPluginRejectionMode = "verbose"
+)
+
+func (e AiSemanticResponseGuardPluginRejectionMode) ToPointer() *AiSemanticResponseGuardPluginRejectionMode {
+	return &e
+}
+
+// AiSemanticResponseGuardPluginRejectionModeValues returns every known AiSemanticResponseGuardPluginRejectionMode value in schema order.
+func AiSemanticResponseGuardPluginRejectionModeValues() []AiSemanticResponseGuardPluginRejectionMode {
+	return []AiSemanticResponseGuardPluginRejectionMode{
+		AiSemanticResponseGuardPluginRejectionModeNone,
+		AiSemanticResponseGuardPluginRejectionModeStealth,
+		AiSemanticResponseGuardPluginRejectionModeVerbose,
+	}
+}
+
+// IsExact returns true if the value matches a known enum value, false otherwise.
+func (e *AiSemanticResponseGuardPluginRejectionMode) IsExact() bool {
+	if e != nil {
+		switch *e {
+		case "none", "stealth", "verbose":
 			return true
 		}
 	}
@@ -1848,14 +1881,18 @@ func (a *AiSemanticResponseGuardPluginVectordb) GetThreshold() *float64 {
 }
 
 type AiSemanticResponseGuardPluginConfig struct {
-	Embeddings *AiSemanticResponseGuardPluginEmbeddings `json:"embeddings,omitempty"`
+	// If true, the guardrail will not block the request or response. Block data and details will still be visible via kong logs. You can expect this field to work coherently with `guarding_mode` parameter.
+	ContinueOnDetection *bool                                    `default:"false" json:"continue_on_detection"`
+	Embeddings          *AiSemanticResponseGuardPluginEmbeddings `json:"embeddings,omitempty"`
 	// Generative AI category of the request
 	GenaiCategory *AiSemanticResponseGuardPluginGenaiCategory `default:"text/generation" json:"genai_category"`
 	// LLM input and output format and schema to use
 	LlmFormat *AiSemanticResponseGuardPluginLlmFormat `default:"openai" json:"llm_format"`
-	Rules     *AiSemanticResponseGuardPluginRules     `json:"rules"`
-	Search    *AiSemanticResponseGuardPluginSearch    `json:"search"`
-	Vectordb  *AiSemanticResponseGuardPluginVectordb  `json:"vectordb,omitempty"`
+	// Controls block response format and status code. 'none' returns 400 with plain text block reason, 'stealth' 403 without details and 'verbose' returns 403 with rich JSON details.In streaming mode, the final SSE chunk includes finish_reason='blocked_by_guard' and 'verbose' will include a 'guardrail_result' metadata entry under 'data.choices[0]' in OpenAI format.
+	RejectionMode *AiSemanticResponseGuardPluginRejectionMode `default:"none" json:"rejection_mode"`
+	Rules         *AiSemanticResponseGuardPluginRules         `json:"rules"`
+	Search        *AiSemanticResponseGuardPluginSearch        `json:"search"`
+	Vectordb      *AiSemanticResponseGuardPluginVectordb      `json:"vectordb,omitempty"`
 }
 
 func (a AiSemanticResponseGuardPluginConfig) MarshalJSON() ([]byte, error) {
@@ -1867,6 +1904,13 @@ func (a *AiSemanticResponseGuardPluginConfig) UnmarshalJSON(data []byte) error {
 		return err
 	}
 	return nil
+}
+
+func (a *AiSemanticResponseGuardPluginConfig) GetContinueOnDetection() *bool {
+	if a == nil {
+		return nil
+	}
+	return a.ContinueOnDetection
 }
 
 func (a *AiSemanticResponseGuardPluginConfig) GetEmbeddings() *AiSemanticResponseGuardPluginEmbeddings {
@@ -1888,6 +1932,13 @@ func (a *AiSemanticResponseGuardPluginConfig) GetLlmFormat() *AiSemanticResponse
 		return nil
 	}
 	return a.LlmFormat
+}
+
+func (a *AiSemanticResponseGuardPluginConfig) GetRejectionMode() *AiSemanticResponseGuardPluginRejectionMode {
+	if a == nil {
+		return nil
+	}
+	return a.RejectionMode
 }
 
 func (a *AiSemanticResponseGuardPluginConfig) GetRules() *AiSemanticResponseGuardPluginRules {

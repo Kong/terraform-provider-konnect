@@ -33,6 +33,11 @@ func (r *GatewayServiceResourceModel) RefreshFromSharedService(ctx context.Conte
 		r.CreatedAt = types.Int64PointerValue(resp.CreatedAt)
 		r.Enabled = types.BoolPointerValue(resp.Enabled)
 		r.Host = types.StringValue(resp.Host)
+		if resp.HTTPVersion != nil {
+			r.HTTPVersion = types.StringValue(string(*resp.HTTPVersion))
+		} else {
+			r.HTTPVersion = types.StringNull()
+		}
 		r.ID = types.StringPointerValue(resp.ID)
 		r.Name = types.StringPointerValue(resp.Name)
 		r.Path = types.StringPointerValue(resp.Path)
@@ -230,6 +235,12 @@ func (r *GatewayServiceResourceModel) ToSharedServiceRequest(ctx context.Context
 	} else {
 		host = nil
 	}
+	httpVersion := new(shared.HTTPVersion)
+	if !r.HTTPVersion.IsUnknown() && !r.HTTPVersion.IsNull() {
+		*httpVersion = shared.HTTPVersion(r.HTTPVersion.ValueString())
+	} else {
+		httpVersion = nil
+	}
 	id1 := new(string)
 	if !r.ID.IsUnknown() && !r.ID.IsNull() {
 		*id1 = r.ID.ValueString()
@@ -348,6 +359,7 @@ func (r *GatewayServiceResourceModel) ToSharedServiceRequest(ctx context.Context
 		Description:       description,
 		Enabled:           enabled,
 		Host:              host,
+		HTTPVersion:       httpVersion,
 		ID:                id1,
 		ManagedBy:         managedBy,
 		Name:              name,

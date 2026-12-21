@@ -11,6 +11,7 @@ type TCPLogPluginConfig struct {
 	Host              types.String            `tfsdk:"host"`
 	Keepalive         types.Float64           `tfsdk:"keepalive"`
 	Port              types.Int64             `tfsdk:"port"`
+	Queue             *Queue                  `tfsdk:"queue"`
 	SslVerify         types.Bool              `tfsdk:"ssl_verify"`
 	Timeout           types.Float64           `tfsdk:"timeout"`
 	TLS               types.Bool              `tfsdk:"tls"`

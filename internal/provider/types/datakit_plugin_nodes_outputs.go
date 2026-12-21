@@ -8,6 +8,7 @@ import (
 
 type DatakitPluginNodesOutputs struct {
 	Body    types.String `tfsdk:"body"`
+	Error   types.String `tfsdk:"error"`
 	Headers types.String `tfsdk:"headers"`
 	RawBody types.String `tfsdk:"raw_body"`
 	Status  types.String `tfsdk:"status"`

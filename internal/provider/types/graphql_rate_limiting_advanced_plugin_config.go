@@ -8,6 +8,7 @@ import (
 
 type GraphqlRateLimitingAdvancedPluginConfig struct {
 	CostStrategy             types.String          `tfsdk:"cost_strategy"`
+	CustomKey                types.String          `tfsdk:"custom_key"`
 	DictionaryName           types.String          `tfsdk:"dictionary_name"`
 	HideClientHeaders        types.Bool            `tfsdk:"hide_client_headers"`
 	Identifier               types.String          `tfsdk:"identifier"`

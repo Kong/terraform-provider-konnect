@@ -24,6 +24,7 @@ func (r *GatewayPluginAiAwsGuardrailsResourceModel) RefreshFromSharedAiAwsGuardr
 		r.Config.AwsRoleSessionName = types.StringPointerValue(resp.Config.AwsRoleSessionName)
 		r.Config.AwsSecretAccessKey = types.StringPointerValue(resp.Config.AwsSecretAccessKey)
 		r.Config.AwsStsEndpointURL = types.StringPointerValue(resp.Config.AwsStsEndpointURL)
+		r.Config.ContinueOnDetection = types.BoolPointerValue(resp.Config.ContinueOnDetection)
 		if resp.Config.GuardingMode != nil {
 			r.Config.GuardingMode = types.StringValue(string(*resp.Config.GuardingMode))
 		} else {
@@ -32,6 +33,11 @@ func (r *GatewayPluginAiAwsGuardrailsResourceModel) RefreshFromSharedAiAwsGuardr
 		r.Config.GuardrailsID = types.StringValue(resp.Config.GuardrailsID)
 		r.Config.GuardrailsVersion = types.StringValue(resp.Config.GuardrailsVersion)
 		r.Config.LogBlockedContent = types.BoolPointerValue(resp.Config.LogBlockedContent)
+		if resp.Config.RejectionMode != nil {
+			r.Config.RejectionMode = types.StringValue(string(*resp.Config.RejectionMode))
+		} else {
+			r.Config.RejectionMode = types.StringNull()
+		}
 		r.Config.ResponseBufferSize = types.Float64PointerValue(resp.Config.ResponseBufferSize)
 		r.Config.SslVerify = types.BoolPointerValue(resp.Config.SslVerify)
 		r.Config.StopOnError = types.BoolPointerValue(resp.Config.StopOnError)
@@ -359,6 +365,12 @@ func (r *GatewayPluginAiAwsGuardrailsResourceModel) ToSharedAiAwsGuardrailsPlugi
 	} else {
 		awsStsEndpointURL = nil
 	}
+	continueOnDetection := new(bool)
+	if !r.Config.ContinueOnDetection.IsUnknown() && !r.Config.ContinueOnDetection.IsNull() {
+		*continueOnDetection = r.Config.ContinueOnDetection.ValueBool()
+	} else {
+		continueOnDetection = nil
+	}
 	guardingMode := new(shared.GuardingMode)
 	if !r.Config.GuardingMode.IsUnknown() && !r.Config.GuardingMode.IsNull() {
 		*guardingMode = shared.GuardingMode(r.Config.GuardingMode.ValueString())
@@ -376,6 +388,12 @@ func (r *GatewayPluginAiAwsGuardrailsResourceModel) ToSharedAiAwsGuardrailsPlugi
 		*logBlockedContent = r.Config.LogBlockedContent.ValueBool()
 	} else {
 		logBlockedContent = nil
+	}
+	rejectionMode := new(shared.RejectionMode)
+	if !r.Config.RejectionMode.IsUnknown() && !r.Config.RejectionMode.IsNull() {
+		*rejectionMode = shared.RejectionMode(r.Config.RejectionMode.ValueString())
+	} else {
+		rejectionMode = nil
 	}
 	responseBufferSize := new(float64)
 	if !r.Config.ResponseBufferSize.IsUnknown() && !r.Config.ResponseBufferSize.IsNull() {
@@ -408,22 +426,24 @@ func (r *GatewayPluginAiAwsGuardrailsResourceModel) ToSharedAiAwsGuardrailsPlugi
 		timeout = nil
 	}
 	config := shared.AiAwsGuardrailsPluginConfig{
-		AllowMasking:       allowMasking,
-		AwsAccessKeyID:     awsAccessKeyID,
-		AwsAssumeRoleArn:   awsAssumeRoleArn,
-		AwsRegion:          awsRegion,
-		AwsRoleSessionName: awsRoleSessionName,
-		AwsSecretAccessKey: awsSecretAccessKey,
-		AwsStsEndpointURL:  awsStsEndpointURL,
-		GuardingMode:       guardingMode,
-		GuardrailsID:       guardrailsID,
-		GuardrailsVersion:  guardrailsVersion,
-		LogBlockedContent:  logBlockedContent,
-		ResponseBufferSize: responseBufferSize,
-		SslVerify:          sslVerify,
-		StopOnError:        stopOnError,
-		TextSource:         textSource,
-		Timeout:            timeout,
+		AllowMasking:        allowMasking,
+		AwsAccessKeyID:      awsAccessKeyID,
+		AwsAssumeRoleArn:    awsAssumeRoleArn,
+		AwsRegion:           awsRegion,
+		AwsRoleSessionName:  awsRoleSessionName,
+		AwsSecretAccessKey:  awsSecretAccessKey,
+		AwsStsEndpointURL:   awsStsEndpointURL,
+		ContinueOnDetection: continueOnDetection,
+		GuardingMode:        guardingMode,
+		GuardrailsID:        guardrailsID,
+		GuardrailsVersion:   guardrailsVersion,
+		LogBlockedContent:   logBlockedContent,
+		RejectionMode:       rejectionMode,
+		ResponseBufferSize:  responseBufferSize,
+		SslVerify:           sslVerify,
+		StopOnError:         stopOnError,
+		TextSource:          textSource,
+		Timeout:             timeout,
 	}
 	var consumer *shared.AiAwsGuardrailsPluginConsumer
 	if r.Consumer != nil {

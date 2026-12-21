@@ -8,6 +8,7 @@ import (
 	"encoding/json"
 	"fmt"
 	"github.com/hashicorp/terraform-plugin-framework-jsontypes/jsontypes"
+	"github.com/hashicorp/terraform-plugin-framework-validators/float64validator"
 	"github.com/hashicorp/terraform-plugin-framework-validators/int64validator"
 	"github.com/hashicorp/terraform-plugin-framework-validators/listvalidator"
 	"github.com/hashicorp/terraform-plugin-framework-validators/objectvalidator"
@@ -17,6 +18,7 @@ import (
 	"github.com/hashicorp/terraform-plugin-framework/resource"
 	"github.com/hashicorp/terraform-plugin-framework/resource/schema"
 	"github.com/hashicorp/terraform-plugin-framework/resource/schema/booldefault"
+	"github.com/hashicorp/terraform-plugin-framework/resource/schema/float64default"
 	"github.com/hashicorp/terraform-plugin-framework/resource/schema/int64default"
 	"github.com/hashicorp/terraform-plugin-framework/resource/schema/listdefault"
 	"github.com/hashicorp/terraform-plugin-framework/resource/schema/objectdefault"
@@ -316,6 +318,12 @@ func (r *GatewayPluginDatakitResource) Schema(ctx context.Context, req resource.
 								"call": schema.SingleNestedAttribute{
 									Optional: true,
 									Attributes: map[string]schema.Attribute{
+										"continue_on_error": schema.BoolAttribute{
+											Computed:    true,
+											Optional:    true,
+											Default:     booldefault.StaticBool(false),
+											Description: `Whether the node completes and continues the flow after a failed call, instead of stopping the flow with an error. Default: false`,
+										},
 										"input": schema.StringAttribute{
 											Optional:    true,
 											Description: `call node input`,
@@ -424,6 +432,7 @@ func (r *GatewayPluginDatakitResource) Schema(ctx context.Context, req resource.
 											Optional: true,
 											Default: objectdefault.StaticValue(types.ObjectNull(map[string]attr.Type{
 												"body":     types.StringType,
+												"error":    types.StringType,
 												"headers":  types.StringType,
 												"raw_body": types.StringType,
 												"status":   types.StringType,
@@ -432,6 +441,13 @@ func (r *GatewayPluginDatakitResource) Schema(ctx context.Context, req resource.
 												"body": schema.StringAttribute{
 													Optional:    true,
 													Description: `HTTP response body`,
+													Validators: []validator.String{
+														stringvalidator.UTF8LengthBetween(1, 255),
+													},
+												},
+												"error": schema.StringAttribute{
+													Optional:    true,
+													Description: `The reason the call failed. ` + "`" + `nil` + "`" + ` on a normal response. Keys: ` + "`" + `kind` + "`" + ` (either ` + "`" + `"transport"` + "`" + ` or ` + "`" + `"decode"` + "`" + `) and ` + "`" + `message` + "`" + ` (a human-readable, redacted reason).`,
 													Validators: []validator.String{
 														stringvalidator.UTF8LengthBetween(1, 255),
 													},
@@ -459,6 +475,47 @@ func (r *GatewayPluginDatakitResource) Schema(ctx context.Context, req resource.
 												},
 											},
 											Description: `call node outputs`,
+										},
+										"retry": schema.SingleNestedAttribute{
+											Computed: true,
+											Optional: true,
+											Default: objectdefault.StaticValue(types.ObjectNull(map[string]attr.Type{
+												"count":    types.Int64Type,
+												"interval": types.Float64Type,
+												"status_codes": types.ListType{
+													ElemType: types.StringType,
+												},
+											})),
+											Attributes: map[string]schema.Attribute{
+												"count": schema.Int64Attribute{
+													Computed:    true,
+													Optional:    true,
+													Default:     int64default.StaticInt64(0),
+													Description: `The number of extra attempts to make after the first attempt. Default: 0`,
+													Validators: []validator.Int64{
+														int64validator.Between(0, 10),
+													},
+												},
+												"interval": schema.Float64Attribute{
+													Computed:    true,
+													Optional:    true,
+													Default:     float64default.StaticFloat64(0),
+													Description: `The wait, in seconds, before each extra attempt. Default: 0`,
+													Validators: []validator.Float64{
+														float64validator.Between(0, 30),
+													},
+												},
+												"status_codes": schema.ListAttribute{
+													Optional:    true,
+													ElementType: types.StringType,
+													Description: `Response status codes that trigger a retry. Transport failures always retry when ` + "`" + `count` + "`" + ` is above 0, whatever this lists.`,
+													Validators: []validator.List{
+														listvalidator.SizeAtLeast(1),
+														listvalidator.SizeAtMost(32),
+													},
+												},
+											},
+											Description: `Retries for a failed call. Every transport failure retries when ` + "`" + `count` + "`" + ` is above 0. A transport failure can happen after the upstream already processed the request, so a retry repeats it and can duplicate its side effects. Do not enable retries for a call that is not safe to repeat.`,
 										},
 										"ssl_server_name": schema.StringAttribute{
 											Optional:    true,
@@ -1175,6 +1232,13 @@ func (r *GatewayPluginDatakitResource) Schema(ctx context.Context, req resource.
 											Validators: []validator.String{
 												stringvalidator.UTF8LengthBetween(1, 32),
 											},
+										},
+										"force_array_paths": schema.ListAttribute{
+											Computed:    true,
+											Optional:    true,
+											Default:     listdefault.StaticValue(types.ListValueMust(types.StringType, []attr.Value{})),
+											ElementType: types.StringType,
+											Description: `Element paths that always serialize as a JSON array, even when the element occurs once. Each path is a '/'-separated list of element names from the document root, for example 'store/product'. When 'xpath' is set, paths start at the matched node, not the document root. Default: []`,
 										},
 										"input": schema.StringAttribute{
 											Optional:    true,

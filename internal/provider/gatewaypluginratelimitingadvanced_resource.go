@@ -50,24 +50,24 @@ type GatewayPluginRateLimitingAdvancedResource struct {
 
 // GatewayPluginRateLimitingAdvancedResourceModel describes the resource data model.
 type GatewayPluginRateLimitingAdvancedResourceModel struct {
-	Condition      types.String                                   `tfsdk:"condition"`
-	Config         *tfTypes.RateLimitingAdvancedPluginConfig      `tfsdk:"config"`
-	Consumer       *tfTypes.Set                                   `tfsdk:"consumer"`
-	ConsumerGroup  *tfTypes.Set                                   `tfsdk:"consumer_group"`
-	ControlPlaneID types.String                                   `tfsdk:"control_plane_id"`
-	CreatedAt      types.Int64                                    `tfsdk:"created_at"`
-	Enabled        types.Bool                                     `tfsdk:"enabled"`
-	Expressions    *tfTypes.RateLimitingAdvancedPluginExpressions `tfsdk:"expressions"`
-	ID             types.String                                   `tfsdk:"id"`
-	InstanceName   types.String                                   `tfsdk:"instance_name"`
-	Ordering       *tfTypes.ACLPluginOrdering                     `tfsdk:"ordering"`
-	Partials       []tfTypes.ACLPluginPartials                    `tfsdk:"partials"`
-	Protocols      []types.String                                 `tfsdk:"protocols"`
-	Route          *tfTypes.Set                                   `tfsdk:"route"`
-	Service        *tfTypes.Set                                   `tfsdk:"service"`
-	Tags           []types.String                                 `tfsdk:"tags"`
-	UpdatedAt      types.Int64                                    `tfsdk:"updated_at"`
-	Workspace      types.String                                   `tfsdk:"workspace"`
+	Condition      types.String                              `tfsdk:"condition"`
+	Config         *tfTypes.RateLimitingAdvancedPluginConfig `tfsdk:"config"`
+	Consumer       *tfTypes.Set                              `tfsdk:"consumer"`
+	ConsumerGroup  *tfTypes.Set                              `tfsdk:"consumer_group"`
+	ControlPlaneID types.String                              `tfsdk:"control_plane_id"`
+	CreatedAt      types.Int64                               `tfsdk:"created_at"`
+	Enabled        types.Bool                                `tfsdk:"enabled"`
+	Expressions    *tfTypes.Expressions                      `tfsdk:"expressions"`
+	ID             types.String                              `tfsdk:"id"`
+	InstanceName   types.String                              `tfsdk:"instance_name"`
+	Ordering       *tfTypes.ACLPluginOrdering                `tfsdk:"ordering"`
+	Partials       []tfTypes.ACLPluginPartials               `tfsdk:"partials"`
+	Protocols      []types.String                            `tfsdk:"protocols"`
+	Route          *tfTypes.Set                              `tfsdk:"route"`
+	Service        *tfTypes.Set                              `tfsdk:"service"`
+	Tags           []types.String                            `tfsdk:"tags"`
+	UpdatedAt      types.Int64                               `tfsdk:"updated_at"`
+	Workspace      types.String                              `tfsdk:"workspace"`
 }
 
 func (r *GatewayPluginRateLimitingAdvancedResource) Metadata(ctx context.Context, req resource.MetadataRequest, resp *resource.MetadataResponse) {
@@ -121,7 +121,7 @@ func (r *GatewayPluginRateLimitingAdvancedResource) Schema(ctx context.Context, 
 						Computed:    true,
 						Optional:    true,
 						Default:     booldefault.StaticBool(false),
-						Description: `If set to ` + "`" + `true` + "`" + `, this doesn't count denied requests (status = ` + "`" + `429` + "`" + `). If set to ` + "`" + `false` + "`" + `, all requests, including denied ones, are counted. This parameter only affects the ` + "`" + `sliding` + "`" + ` window_type. Default: false`,
+						Description: `If set to ` + "`" + `true` + "`" + `, the counters incremented by this instance are rolled back if the request ends up with being denied (by itself or by another instance). If set to ` + "`" + `false` + "`" + `, the counters incremented by this instance are not rolled back on denial. Default: false`,
 					},
 					"enforce_consumer_groups": schema.BoolAttribute{
 						Computed:    true,
@@ -167,6 +167,12 @@ func (r *GatewayPluginRateLimitingAdvancedResource) Schema(ctx context.Context, 
 						Optional:    true,
 						Default:     stringdefault.StaticString(`kong_locks`),
 						Description: `The shared dictionary where concurrency control locks are stored. The default shared dictionary is ` + "`" + `kong_locks` + "`" + `. The shared dictionary should be declare in nginx-kong.conf. Default: "kong_locks"`,
+					},
+					"missing_identifier_behavior": schema.StringAttribute{
+						Computed:    true,
+						Optional:    true,
+						Default:     stringdefault.StaticString(`ip`),
+						Description: `What to do when ` + "`" + `identifier` + "`" + ` cannot resolve a value for the request. ` + "`" + `ip` + "`" + ` falls back to the client IP address. ` + "`" + `reject` + "`" + ` responds with ` + "`" + `403 Forbidden` + "`" + ` and does not count the request. ` + "`" + `skip` + "`" + ` lets the request through without counting it. ` + "`" + `fixed_key` + "`" + ` counts the request under one shared, fixed key. possible known values include one of ["fixed_key", "ip", "reject", "skip"]; Default: "ip"`,
 					},
 					"namespace": schema.StringAttribute{
 						Optional:    true,

@@ -87,7 +87,11 @@ func (r *GatewayPluginGraphqlProxyCacheAdvancedResource) Schema(ctx context.Cont
 				Optional: true,
 				Default: objectdefault.StaticValue(types.ObjectNull(map[string]attr.Type{
 					"bypass_on_err": types.BoolType,
+					"cache_control": types.BoolType,
 					"cache_ttl":     types.Int64Type,
+					"content_type": types.ListType{
+						ElemType: types.StringType,
+					},
 					"memory": types.ObjectType{
 						AttrTypes: map[string]attr.Type{
 							`dictionary_name`: types.StringType,
@@ -173,6 +177,9 @@ func (r *GatewayPluginGraphqlProxyCacheAdvancedResource) Schema(ctx context.Cont
 							`username`:          types.StringType,
 						},
 					},
+					"response_code": types.ListType{
+						ElemType: types.Int64Type,
+					},
 					"strategy": types.StringType,
 					"vary_headers": types.ListType{
 						ElemType: types.StringType,
@@ -185,11 +192,24 @@ func (r *GatewayPluginGraphqlProxyCacheAdvancedResource) Schema(ctx context.Cont
 						Default:     booldefault.StaticBool(false),
 						Description: `Unhandled errors while trying to retrieve a cache entry (such as redis down) are resolved with ` + "`" + `Bypass` + "`" + `, with the request going upstream. Default: false`,
 					},
+					"cache_control": schema.BoolAttribute{
+						Computed:    true,
+						Optional:    true,
+						Default:     booldefault.StaticBool(false),
+						Description: `When enabled, respect the Cache-Control behaviors defined in RFC7234. Default: false`,
+					},
 					"cache_ttl": schema.Int64Attribute{
 						Computed:    true,
 						Optional:    true,
 						Default:     int64default.StaticInt64(300),
 						Description: `TTL in seconds of cache entities. Must be a value greater than 0. Default: 300`,
+					},
+					"content_type": schema.ListAttribute{
+						Computed:    true,
+						Optional:    true,
+						Default:     listdefault.StaticValue(types.ListValueMust(types.StringType, []attr.Value{types.StringValue("application/json")})),
+						ElementType: types.StringType,
+						Description: `Upstream response content types considered cacheable. The plugin matches each specified value's type, subtype, and parameters exactly. Default: ["application/json"]`,
 					},
 					"memory": schema.SingleNestedAttribute{
 						Computed: true,
@@ -665,6 +685,16 @@ func (r *GatewayPluginGraphqlProxyCacheAdvancedResource) Schema(ctx context.Cont
 								Optional:    true,
 								Description: `Username to use for Redis connections. If undefined, ACL authentication won't be performed. This requires Redis v6.0.0+. To be compatible with Redis v5.x.y, you can set it to ` + "`" + `default` + "`" + `.`,
 							},
+						},
+					},
+					"response_code": schema.ListAttribute{
+						Computed:    true,
+						Optional:    true,
+						Default:     listdefault.StaticValue(types.ListValueMust(types.Int64Type, []attr.Value{types.Int64Value(200)})),
+						ElementType: types.Int64Type,
+						Description: `Upstream response status code considered cacheable. Default: [200]`,
+						Validators: []validator.List{
+							listvalidator.SizeAtLeast(1),
 						},
 					},
 					"strategy": schema.StringAttribute{

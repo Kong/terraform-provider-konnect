@@ -32,10 +32,12 @@ resource "konnect_gateway_plugin_ai_azure_content_safety" "my_gatewaypluginaiazu
     ]
     content_safety_key    = "...my_content_safety_key..."
     content_safety_url    = "...my_content_safety_url..."
+    continue_on_detection = false
     guarding_mode         = "INPUT"
     halt_on_blocklist_hit = true
     log_blocked_content   = false
     output_type           = "FourSeverityLevels"
+    rejection_mode        = "none"
     response_buffer_size  = 100
     reveal_failure_reason = true
     ssl_verify            = false
@@ -124,13 +126,15 @@ Optional:
 - `blocklist_names` (List of String) Use these configured blocklists (in Azure Content Services) when inspecting content.
 - `categories` (Attributes List) Array of categories, and their thresholds, to measure on. (see [below for nested schema](#nestedatt--config--categories))
 - `content_safety_key` (String) If `azure_use_managed_identity` is true, set the API key to call Content Safety.
-- `guarding_mode` (String) The guard mode to use for the request. possible known values include one of ["BOTH", "INPUT", "OUTPUT"]; Default: "INPUT"
+- `continue_on_detection` (Boolean) If true, the guardrail will not block the request or response. Block data and details will still be visible via kong logs. You can expect this field to work coherently with `guarding_mode` parameter. Default: false
+- `guarding_mode` (String) The guardrail mode to use for the request. possible known values include one of ["BOTH", "INPUT", "OUTPUT"]; Default: "INPUT"
 - `halt_on_blocklist_hit` (Boolean) Tells Azure to reject the request if any blocklist filter is hit. Default: true
 - `log_blocked_content` (Boolean) Whether to log prompts and responses that are blocked by the guardrail. Default: false
 - `output_type` (String) See https://learn.microsoft.com/en-us/azure/ai-services/openai/concepts/content-filter#content-filtering-categories. possible known values include one of ["EightSeverityLevels", "FourSeverityLevels"]; Default: "FourSeverityLevels"
-- `response_buffer_size` (Number) The amount of bytes receiving from upstream to be buffered before sending to the guardrails service. This only applies to the response content guard. Default: 100
+- `rejection_mode` (String) Controls block response format and status code. 'none' returns 400 with plain text block reason, 'stealth' 403 without details and 'verbose' returns 403 with rich JSON details.In streaming mode, the final SSE chunk includes finish_reason='blocked_by_guard' and 'verbose' will include a 'guardrail_result' metadata entry under 'data.choices[0]' in OpenAI format. possible known values include one of ["none", "stealth", "verbose"]; Default: "none"
+- `response_buffer_size` (Number) The amount of bytes receiving from upstream to be buffered before sending to the guardrail service. This only applies to the response content guard. Default: 100
 - `reveal_failure_reason` (Boolean) Set true to tell the caller why their request was rejected, if so. Default: true
-- `ssl_verify` (Boolean) Whether to verify the certificate presented by the Azure Content Safety service when using HTTPS. Default: false
+- `ssl_verify` (Boolean) Whether to verify the SSL certificate of the guardrail service endpoint. Default: false
 - `stop_on_error` (Boolean) Stop processing if an error occurs. Default: true
 - `text_source` (String) Select where to pick the 'text' for the Azure Content Services request. possible known values include one of ["concatenate_all_content", "concatenate_user_content", "last_message"]; Default: "concatenate_all_content"
 

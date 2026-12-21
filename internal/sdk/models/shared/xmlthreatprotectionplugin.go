@@ -165,6 +165,8 @@ type XMLThreatProtectionPluginConfig struct {
 	Pitarget *int64 `default:"1024" json:"pitarget"`
 	// Maximum size of the prefix. This applies to tags and attributes. This value is required if parsing is namespace-aware.
 	Prefix *int64 `default:"1024" json:"prefix"`
+	// Inspect the XML parts of multipart requests. When true, the plugin parses a multipart request body and validates each part whose content type matches `checked_content_types`, including the parts of nested multipart bodies and the parts that have no name. The plugin does not reject the other parts. The plugin rejects a multipart body that it cannot parse safely with a 400 response.
+	ScanMultipartParts *bool `default:"false" json:"scan_multipart_parts"`
 	// Maximum text inside tags (counted over all adjacent text/CDATA elements combined).
 	Text *int64 `default:"1048576" json:"text"`
 }
@@ -332,6 +334,13 @@ func (x *XMLThreatProtectionPluginConfig) GetPrefix() *int64 {
 		return nil
 	}
 	return x.Prefix
+}
+
+func (x *XMLThreatProtectionPluginConfig) GetScanMultipartParts() *bool {
+	if x == nil {
+		return nil
+	}
+	return x.ScanMultipartParts
 }
 
 func (x *XMLThreatProtectionPluginConfig) GetText() *int64 {

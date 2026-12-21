@@ -210,6 +210,11 @@ resource "konnect_gateway_plugin_openid_connect" "my_gatewaypluginopenidconnect"
     credential_claim = [
       "..."
     ]
+    credential_claims = [
+      [
+        # ...
+      ]
+    ]
     disable_session = [
       "bearer"
     ]
@@ -349,15 +354,38 @@ resource "konnect_gateway_plugin_openid_connect" "my_gatewaypluginopenidconnect"
     ]
     preserve_query_args = false
     principals = {
-      directory             = "default"
-      enabled               = false
-      error_on_miss         = true
+      actors = {
+        enabled      = false
+        principal_by = "...my_principal_by..."
+        sources = [
+          {
+            claim = [
+              "..."
+            ]
+            max_depth = 5
+            type      = "claim"
+          }
+        ]
+      }
+      directory     = "default"
+      enabled       = false
+      error_on_miss = true
+      jit = {
+        all_claims = false
+        claims = [
+          "..."
+        ]
+      }
       match_consumer        = true
       match_consumer_groups = true
       principal_by          = "...my_principal_by..."
       principal_claim = [
         "..."
       ]
+    }
+    principals_cache = {
+      pepper   = "...my_pepper..."
+      strategy = "off"
     }
     proof_of_possession_auth_methods_validation = true
     proof_of_possession_dpop                    = "off"
@@ -597,6 +625,7 @@ resource "konnect_gateway_plugin_openid_connect" "my_gatewaypluginopenidconnect"
               "..."
             ]
           }
+          deny_on_mismatch = false
           issuer           = "...my_issuer..."
           jwks_uri         = "...my_jwks_uri..."
           verify_signature = false
@@ -810,6 +839,7 @@ Optional:
 - `consumer_groups_optional` (Boolean) Do not terminate the request if consumer groups mapping fails. Default: false
 - `consumer_optional` (Boolean) Do not terminate the request if consumer mapping fails. Default: false
 - `credential_claim` (List of String) The claim used to derive virtual credentials (e.g. to be consumed by the rate-limiting plugin), in case the consumer mapping is not used. If multiple values are set, it means the claim is inside a nested object of the token payload. Default: ["sub"]
+- `credential_claims` (List of List of String) The claims used to derive a virtual credential, for example to be consumed by the rate-limiting plugin, when consumer mapping is not used. Each entry represents a claim path inside the token payload. The paths are evaluated in order, and the first matching claim is used.
 - `disable_session` (List of String) Disable issuing the session cookie with the specified grants.
 - `discovery_headers_names` (List of String) Extra header names passed to the discovery endpoint.
 - `discovery_headers_values` (List of String) Extra header values passed to the discovery endpoint.
@@ -892,6 +922,7 @@ Default: false
 - `password_param_type` (List of String) Where to look for the username and password: - `header`: search the HTTP headers - `query`: search the URL's query string - `body`: search the HTTP request body. Default: ["body","header","query"]
 - `preserve_query_args` (Boolean) With this parameter, you can preserve request query arguments even when doing authorization code flow. Default: false
 - `principals` (Attributes) Configuration for Kong Identity principal hydration after token verification. (see [below for nested schema](#nestedatt--config--principals))
+- `principals_cache` (Attributes) Configuration for the shared Kong Identity principal cache. The shared cache lets gateway nodes use each other's Kong Identity answers. (see [below for nested schema](#nestedatt--config--principals_cache))
 - `proof_of_possession_auth_methods_validation` (Boolean) If set to true, only the auth_methods that are compatible with Proof of Possession (PoP) can be configured when PoP is enabled. If set to false, all auth_methods will be configurable and PoP checks will be silently skipped for those auth_methods that are not compatible with PoP. Default: true
 - `proof_of_possession_dpop` (String) Enable Demonstrating Proof-of-Possession (DPoP). If set to strict, all request are verified despite the presence of the DPoP key claim (cnf.jkt). If set to optional, only tokens bound with DPoP's key are verified with the proof. possible known values include one of ["off", "optional", "strict"]; Default: "off"
 - `proof_of_possession_mtls` (String) Enable mtls proof of possession. If set to strict, all tokens (from supported auth_methods: bearer, introspection, and session granted with bearer or introspection) are verified, if set to optional, only tokens that contain the certificate hash claim are verified. If the verification fails, the request will be rejected with 401. possible known values include one of ["off", "optional", "strict"]; Default: "off"
@@ -1135,13 +1166,53 @@ Optional:
 
 Optional:
 
+- `actors` (Attributes) Resolve the entities that act on behalf of the subject (for example an AI agent or a workload) as Kong Identity principals. Kong exposes them with `kong.client.get_actors()`. Requires principals.enabled. (see [below for nested schema](#nestedatt--config--principals--actors))
 - `directory` (String) The Kong Identity directory instance to look up against. Default: "default"
 - `enabled` (Boolean) When true, query Kong Identity to map a Principal after token verification. Default: false
 - `error_on_miss` (Boolean) When true (default), return 401 if fail to match a Principal in Kong Identity after token verification. When false, the request continues without authenticated_principal set. Default: true
+- `jit` (Attributes) Token claims to share with the Kong Identity principal lookup. Kong Identity, not this plugin, decides whether the claims are used: a trusted IdP with JIT provisioning enabled in Konnect maps them onto a principal provisioned just in time. By default the lookup only carries the principal claim (e.g. 'sub') and no additional claims are shared. (see [below for nested schema](#nestedatt--config--principals--jit))
 - `match_consumer` (Boolean) If a Consumer is attached to the matched Principal in Kong Identity, load it and set it in the request context, overriding consumer_by. Default: true
 - `match_consumer_groups` (Boolean) If Consumer Groups are attached to the matched Principal in Kong Identity, load them, overriding consumer_groups_claim. Default: true
 - `principal_by` (String) Custom identity name for a type=custom Kong Identity lookup. When absent and principal_claim is set, an OIDC lookup is performed using principal_claim as the claim name instead of 'sub'.
 - `principal_claim` (List of String) Token claim to use for the Kong Identity lookup. If multiple values are set, it means the claim is inside a nested object of the token payload. When principal_by is also set, performs a custom identity lookup (type=custom). When set alone, performs an OIDC lookup using this claim name instead of the default 'sub'.
+
+<a id="nestedatt--config--principals--actors"></a>
+### Nested Schema for `config.principals.actors`
+
+Optional:
+
+- `enabled` (Boolean) When true, resolve the actors named by sources after the subject principal is found. Default: false
+- `principal_by` (String) Custom identity name for the actor lookups. When absent, principals.principal_by applies.
+- `sources` (Attributes List) Ordered list of places to find actors. The order of the sources is the order of the actors. A source that finds nothing in the token adds no actor. (see [below for nested schema](#nestedatt--config--principals--actors--sources))
+
+<a id="nestedatt--config--principals--actors--sources"></a>
+### Nested Schema for `config.principals.actors.sources`
+
+Optional:
+
+- `claim` (List of String) Path of the claim that holds the actor identifier. Required for `claim`. Not allowed for the other types.
+- `max_depth` (Number) Maximum number of `act` levels to resolve. Used by `act_chain` only. Other source types ignore it. Default: 5
+- `type` (String) `client_id` uses the client id that the plugin selected for the request. `claim` uses the value of the claim in `claim`. `act_chain` uses `act.sub`, `act.act.sub`, and so on (RFC 8693). A verified `act.iss` at a level selects the issuer of that actor lookup. A level with no `act.iss` uses the token issuer. possible known values include one of ["act_chain", "claim", "client_id"]; Not Null
+
+
+
+<a id="nestedatt--config--principals--jit"></a>
+### Nested Schema for `config.principals.jit`
+
+Optional:
+
+- `all_claims` (Boolean) Send the full set of verified token claims with the Kong Identity principal lookup. Default: false
+- `claims` (List of String) Send only the named token claims with the Kong Identity principal lookup. The claims are picked from the same source the principal claim is read from. Set all_claims to send every verified claim instead.
+
+
+
+<a id="nestedatt--config--principals_cache"></a>
+### Nested Schema for `config.principals_cache`
+
+Optional:
+
+- `pepper` (String) The secret key for the HMAC-SHA256 that names the entries in the shared principal cache. Use the same value on all plugin instances that share the cache. A Redis dump cannot be read back to credentials without this value. If you change the value, the shared cache starts empty.
+- `strategy` (String) The storage for the shared principal cache. `redis` uses the Redis connection in `config.redis`. `off` uses only the cache of each node. possible known values include one of ["off", "redis"]; Default: "off"
 
 
 <a id="nestedatt--config--proof_of_possession_mtls_from_header"></a>
@@ -1293,6 +1364,7 @@ Optional:
 Optional:
 
 - `conditions` (Attributes) A token will only be exchanged when it matches all these criteria. To exchange tokens issued by a different issuer, `conditions` must not be defined -- every token from that issuer is exchanged unconditionally, since a foreign-issued token that isn't exchanged can never pass normal verification against the target issuer anyway. In contrast, to exchange tokens issued by the target issuer itself, `conditions` must be defined. (see [below for nested schema](#nestedatt--config--token_exchange--subject_token_issuers--conditions))
+- `deny_on_mismatch` (Boolean) When true, a token issued by `issuer` that fails to match `conditions` is denied instead of being passed through unexchanged. Evaluated independently for this item only, with no effect on other `subject_token_issuers` items. Only allowed when this issuer is the target issuer, since `conditions` is required there and foreign-issuer items always match. Default: false
 - `issuer` (String) Tokens of whose iss claim matches this value will be exchanged. Not Null
 - `jwks_uri` (String) An explicit JWKS endpoint for this issuer. This field should be left empty when this issuer is the same as the target issuer. It is only used when `verify_signature` is `true`. When set, Kong fetches the signing keys from this URI directly instead of using OIDC Discovery.
 - `verify_signature` (Boolean) When true, Kong cryptographically verifies the signature of the incoming subject token before exchanging it. Defaults to `false` for backward compatibility, which skips this local check; the token exchange request to the issuer still validates the subject token itself, so this is defense in depth, not the only safeguard. This field should be left empty or set to `false` when this issuer is the same as the target issuer. Default: false

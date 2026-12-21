@@ -83,6 +83,12 @@ func (r *GatewayPluginAiGcpModelArmorResource) Schema(ctx context.Context, req r
 			"config": schema.SingleNestedAttribute{
 				Required: true,
 				Attributes: map[string]schema.Attribute{
+					"continue_on_detection": schema.BoolAttribute{
+						Computed:    true,
+						Optional:    true,
+						Default:     booldefault.StaticBool(false),
+						Description: `If true, the guardrail will not block the request or response. Block data and details will still be visible via kong logs. You can expect this field to work coherently with ` + "`" + `guarding_mode` + "`" + ` parameter. Default: false`,
+					},
 					"enable_multi_language_detection": schema.BoolAttribute{
 						Computed:    true,
 						Optional:    true,
@@ -127,6 +133,12 @@ func (r *GatewayPluginAiGcpModelArmorResource) Schema(ctx context.Context, req r
 						Required:    true,
 						Description: `GCP Project ID for the GCP Model Armor subscription.`,
 					},
+					"rejection_mode": schema.StringAttribute{
+						Computed:    true,
+						Optional:    true,
+						Default:     stringdefault.StaticString(`none`),
+						Description: `Controls block response format and status code. 'none' returns 400 with plain text block reason, 'stealth' 403 without details and 'verbose' returns 403 with rich JSON details.In streaming mode, the final SSE chunk includes finish_reason='blocked_by_guard' and 'verbose' will include a 'guardrail_result' metadata entry under 'data.choices[0]' in OpenAI format. possible known values include one of ["none", "stealth", "verbose"]; Default: "none"`,
+					},
 					"request_failure_message": schema.StringAttribute{
 						Computed:    true,
 						Optional:    true,
@@ -137,7 +149,7 @@ func (r *GatewayPluginAiGcpModelArmorResource) Schema(ctx context.Context, req r
 						Computed:    true,
 						Optional:    true,
 						Default:     float64default.StaticFloat64(100),
-						Description: `The amount of bytes receiving from upstream to be buffered before sending to the model armor service. This only applies to the response content guard. Default: 100`,
+						Description: `The amount of bytes receiving from upstream to be buffered before sending to the guardrail service. This only applies to the response content guard. Default: 100`,
 					},
 					"response_failure_message": schema.StringAttribute{
 						Computed:    true,
@@ -169,13 +181,13 @@ func (r *GatewayPluginAiGcpModelArmorResource) Schema(ctx context.Context, req r
 						Computed:    true,
 						Optional:    true,
 						Default:     stringdefault.StaticString(`last_message`),
-						Description: `Select where to pick the 'text' for the GCP Model Armor Services request. possible known values include one of ["concatenate_all_content", "concatenate_user_content", "last_message"]; Default: "last_message"`,
+						Description: `Select where to pick the 'text' for the guardrail service request. possible known values include one of ["concatenate_all_content", "concatenate_user_content", "last_message"]; Default: "last_message"`,
 					},
 					"timeout": schema.Float64Attribute{
 						Computed:    true,
 						Optional:    true,
 						Default:     float64default.StaticFloat64(10000),
-						Description: `Connection timeout with the GCP Model Armor service. Default: 10000`,
+						Description: `Connection timeout with the guardrail service. Default: 10000`,
 					},
 				},
 			},

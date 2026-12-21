@@ -56,6 +56,11 @@ func (r *GatewayPluginRateLimitingAdvancedResourceModel) RefreshFromSharedRateLi
 			r.Config.Limit = append(r.Config.Limit, types.Float64Value(v))
 		}
 		r.Config.LockDictionaryName = types.StringPointerValue(resp.Config.LockDictionaryName)
+		if resp.Config.MissingIdentifierBehavior != nil {
+			r.Config.MissingIdentifierBehavior = types.StringValue(string(*resp.Config.MissingIdentifierBehavior))
+		} else {
+			r.Config.MissingIdentifierBehavior = types.StringNull()
+		}
 		r.Config.Namespace = types.StringPointerValue(resp.Config.Namespace)
 		r.Config.Path = types.StringPointerValue(resp.Config.Path)
 		if resp.Config.Redis == nil {
@@ -227,7 +232,7 @@ func (r *GatewayPluginRateLimitingAdvancedResourceModel) RefreshFromSharedRateLi
 		if resp.Expressions == nil {
 			r.Expressions = nil
 		} else {
-			r.Expressions = &tfTypes.RateLimitingAdvancedPluginExpressions{}
+			r.Expressions = &tfTypes.Expressions{}
 			r.Expressions.CustomKey = types.StringPointerValue(resp.Expressions.CustomKey)
 			if resp.Expressions.Limit != nil {
 				r.Expressions.Limit = make([]types.String, 0, len(resp.Expressions.Limit))
@@ -586,6 +591,12 @@ func (r *GatewayPluginRateLimitingAdvancedResourceModel) ToSharedRateLimitingAdv
 		*lockDictionaryName = r.Config.LockDictionaryName.ValueString()
 	} else {
 		lockDictionaryName = nil
+	}
+	missingIdentifierBehavior := new(shared.MissingIdentifierBehavior)
+	if !r.Config.MissingIdentifierBehavior.IsUnknown() && !r.Config.MissingIdentifierBehavior.IsNull() {
+		*missingIdentifierBehavior = shared.MissingIdentifierBehavior(r.Config.MissingIdentifierBehavior.ValueString())
+	} else {
+		missingIdentifierBehavior = nil
 	}
 	namespace := new(string)
 	if !r.Config.Namespace.IsUnknown() && !r.Config.Namespace.IsNull() {
@@ -1059,29 +1070,30 @@ func (r *GatewayPluginRateLimitingAdvancedResourceModel) ToSharedRateLimitingAdv
 		windowType = nil
 	}
 	config := shared.RateLimitingAdvancedPluginConfig{
-		CompoundIdentifier:    compoundIdentifier,
-		ConsumerGroups:        consumerGroups,
-		CounterKey:            counterKey,
-		CustomKey:             customKey,
-		DictionaryName:        dictionaryName,
-		DisablePenalty:        disablePenalty,
-		EnforceConsumerGroups: enforceConsumerGroups,
-		ErrorCode:             errorCode,
-		ErrorMessage:          errorMessage,
-		HeaderName:            headerName,
-		HideClientHeaders:     hideClientHeaders,
-		Identifier:            identifier,
-		Limit:                 limit,
-		LockDictionaryName:    lockDictionaryName,
-		Namespace:             namespace,
-		Path:                  path1,
-		Redis:                 redis,
-		RetryAfterJitterMax:   retryAfterJitterMax,
-		Strategy:              strategy,
-		SyncRate:              syncRate,
-		Throttling:            throttling,
-		WindowSize:            windowSize,
-		WindowType:            windowType,
+		CompoundIdentifier:        compoundIdentifier,
+		ConsumerGroups:            consumerGroups,
+		CounterKey:                counterKey,
+		CustomKey:                 customKey,
+		DictionaryName:            dictionaryName,
+		DisablePenalty:            disablePenalty,
+		EnforceConsumerGroups:     enforceConsumerGroups,
+		ErrorCode:                 errorCode,
+		ErrorMessage:              errorMessage,
+		HeaderName:                headerName,
+		HideClientHeaders:         hideClientHeaders,
+		Identifier:                identifier,
+		Limit:                     limit,
+		LockDictionaryName:        lockDictionaryName,
+		MissingIdentifierBehavior: missingIdentifierBehavior,
+		Namespace:                 namespace,
+		Path:                      path1,
+		Redis:                     redis,
+		RetryAfterJitterMax:       retryAfterJitterMax,
+		Strategy:                  strategy,
+		SyncRate:                  syncRate,
+		Throttling:                throttling,
+		WindowSize:                windowSize,
+		WindowType:                windowType,
 	}
 	var consumer *shared.RateLimitingAdvancedPluginConsumer
 	if r.Consumer != nil {

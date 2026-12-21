@@ -251,7 +251,7 @@ func (r *GatewayPluginAiProxyAdvancedResource) Schema(ctx context.Context, req r
 								Computed:    true,
 								Optional:    true,
 								Default:     int64default.StaticInt64(60000),
-								Description: `Default: 60000`,
+								Description: `The timeout, in milliseconds, to connect to a target. The plugin ignores the ` + "`" + `connect_timeout` + "`" + ` value of the Gateway Service. Default: 60000`,
 								Validators: []validator.Int64{
 									int64validator.Between(1, 2147483646),
 								},
@@ -300,7 +300,7 @@ func (r *GatewayPluginAiProxyAdvancedResource) Schema(ctx context.Context, req r
 								Computed:    true,
 								Optional:    true,
 								Default:     int64default.StaticInt64(60000),
-								Description: `Default: 60000`,
+								Description: `The timeout, in milliseconds, between two successive read operations from a target. The plugin ignores the ` + "`" + `read_timeout` + "`" + ` value of the Gateway Service. Default: 60000`,
 								Validators: []validator.Int64{
 									int64validator.Between(1, 2147483646),
 								},
@@ -309,7 +309,7 @@ func (r *GatewayPluginAiProxyAdvancedResource) Schema(ctx context.Context, req r
 								Computed:    true,
 								Optional:    true,
 								Default:     int64default.StaticInt64(5),
-								Description: `The number of retries to execute upon failure to proxy. Default: 5`,
+								Description: `The number of retries to execute upon failure to proxy. The plugin ignores the ` + "`" + `retries` + "`" + ` value of the Gateway Service. Retries also apply when the plugin has only one target. A request that uses a non-idempotent method, such as POST, is retried only if ` + "`" + `non_idempotent` + "`" + ` is in ` + "`" + `failover_criteria` + "`" + `. Default: 5`,
 								Validators: []validator.Int64{
 									int64validator.Between(0, 32767),
 								},
@@ -333,7 +333,7 @@ func (r *GatewayPluginAiProxyAdvancedResource) Schema(ctx context.Context, req r
 								Computed:    true,
 								Optional:    true,
 								Default:     int64default.StaticInt64(60000),
-								Description: `Default: 60000`,
+								Description: `The timeout, in milliseconds, between two successive write operations to a target. The plugin ignores the ` + "`" + `write_timeout` + "`" + ` value of the Gateway Service. Default: 60000`,
 								Validators: []validator.Int64{
 									int64validator.Between(1, 2147483646),
 								},
@@ -440,11 +440,11 @@ func (r *GatewayPluginAiProxyAdvancedResource) Schema(ctx context.Context, req r
 									},
 									"aws_access_key_id": schema.StringAttribute{
 										Optional:    true,
-										Description: `Set this if you are using an AWS provider (Bedrock) and you are authenticating using static IAM User credentials. Setting this will override the AWS_ACCESS_KEY_ID environment variable for this plugin instance.`,
+										Description: `Set this if you are using an AWS provider (Bedrock) and you are authenticating using static IAM User credentials. Set it together with aws_secret_access_key. If neither is set, Kong uses the AWS default credential chain.`,
 									},
 									"aws_secret_access_key": schema.StringAttribute{
 										Optional:    true,
-										Description: `Set this if you are using an AWS provider (Bedrock) and you are authenticating using static IAM User credentials. Setting this will override the AWS_SECRET_ACCESS_KEY environment variable for this plugin instance.`,
+										Description: `Set this if you are using an AWS provider (Bedrock) and you are authenticating using static IAM User credentials. Set it together with aws_access_key_id. If neither is set, Kong uses the AWS default credential chain.`,
 									},
 									"azure_client_id": schema.StringAttribute{
 										Optional:    true,
@@ -755,11 +755,11 @@ func (r *GatewayPluginAiProxyAdvancedResource) Schema(ctx context.Context, req r
 										},
 										"aws_access_key_id": schema.StringAttribute{
 											Optional:    true,
-											Description: `Set this if you are using an AWS provider (Bedrock) and you are authenticating using static IAM User credentials. Setting this will override the AWS_ACCESS_KEY_ID environment variable for this plugin instance.`,
+											Description: `Set this if you are using an AWS provider (Bedrock) and you are authenticating using static IAM User credentials. Set it together with aws_secret_access_key. If neither is set, Kong uses the AWS default credential chain.`,
 										},
 										"aws_secret_access_key": schema.StringAttribute{
 											Optional:    true,
-											Description: `Set this if you are using an AWS provider (Bedrock) and you are authenticating using static IAM User credentials. Setting this will override the AWS_SECRET_ACCESS_KEY environment variable for this plugin instance.`,
+											Description: `Set this if you are using an AWS provider (Bedrock) and you are authenticating using static IAM User credentials. Set it together with aws_access_key_id. If neither is set, Kong uses the AWS default credential chain.`,
 										},
 										"azure_client_id": schema.StringAttribute{
 											Optional:    true,

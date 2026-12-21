@@ -29,6 +29,7 @@ func (r *GatewayPluginAiPromptGuardResourceModel) RefreshFromSharedAiPromptGuard
 			} else {
 				r.Config.AllowPatterns = nil
 			}
+			r.Config.ContinueOnDetection = types.BoolPointerValue(resp.Config.ContinueOnDetection)
 			if resp.Config.DenyPatterns != nil {
 				r.Config.DenyPatterns = make([]types.String, 0, len(resp.Config.DenyPatterns))
 				for _, v := range resp.Config.DenyPatterns {
@@ -49,6 +50,11 @@ func (r *GatewayPluginAiPromptGuardResourceModel) RefreshFromSharedAiPromptGuard
 			}
 			r.Config.MatchAllRoles = types.BoolPointerValue(resp.Config.MatchAllRoles)
 			r.Config.MaxRequestBodySize = types.Int64PointerValue(resp.Config.MaxRequestBodySize)
+			if resp.Config.RejectionMode != nil {
+				r.Config.RejectionMode = types.StringValue(string(*resp.Config.RejectionMode))
+			} else {
+				r.Config.RejectionMode = types.StringNull()
+			}
 		}
 		if resp.Consumer == nil {
 			r.Consumer = nil
@@ -344,6 +350,12 @@ func (r *GatewayPluginAiPromptGuardResourceModel) ToSharedAiPromptGuardPlugin(ct
 				allowPatterns = append(allowPatterns, r.Config.AllowPatterns[allowPatternsIndex].ValueString())
 			}
 		}
+		continueOnDetection := new(bool)
+		if !r.Config.ContinueOnDetection.IsUnknown() && !r.Config.ContinueOnDetection.IsNull() {
+			*continueOnDetection = r.Config.ContinueOnDetection.ValueBool()
+		} else {
+			continueOnDetection = nil
+		}
 		var denyPatterns []string
 		if r.Config.DenyPatterns != nil {
 			denyPatterns = make([]string, 0, len(r.Config.DenyPatterns))
@@ -375,14 +387,22 @@ func (r *GatewayPluginAiPromptGuardResourceModel) ToSharedAiPromptGuardPlugin(ct
 		} else {
 			maxRequestBodySize = nil
 		}
+		rejectionMode := new(shared.AiPromptGuardPluginRejectionMode)
+		if !r.Config.RejectionMode.IsUnknown() && !r.Config.RejectionMode.IsNull() {
+			*rejectionMode = shared.AiPromptGuardPluginRejectionMode(r.Config.RejectionMode.ValueString())
+		} else {
+			rejectionMode = nil
+		}
 		config = &shared.AiPromptGuardPluginConfig{
 			AllowAllConversationHistory: allowAllConversationHistory,
 			AllowPatterns:               allowPatterns,
+			ContinueOnDetection:         continueOnDetection,
 			DenyPatterns:                denyPatterns,
 			GenaiCategory:               genaiCategory,
 			LlmFormat:                   llmFormat,
 			MatchAllRoles:               matchAllRoles,
 			MaxRequestBodySize:          maxRequestBodySize,
+			RejectionMode:               rejectionMode,
 		}
 	}
 	var consumer *shared.AiPromptGuardPluginConsumer

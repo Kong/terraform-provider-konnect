@@ -19,9 +19,21 @@ resource "konnect_gateway_plugin_tcp_log" "my_gatewayplugintcplog" {
     custom_fields_by_lua = {
       key = "value"
     }
-    host       = "...my_host..."
-    keepalive  = 60000
-    port       = 54956
+    host      = "...my_host..."
+    keepalive = 60000
+    port      = 54956
+    queue = {
+      breaker_cooldown     = 60
+      concurrency_limit    = 1
+      failure_threshold    = 0
+      initial_retry_delay  = 502360.12
+      max_batch_size       = 1
+      max_bytes            = 0
+      max_coalescing_delay = 1
+      max_entries          = 10000
+      max_retry_delay      = 60
+      max_retry_time       = 60
+    }
     ssl_verify = false
     timeout    = 10000
     tls        = false
@@ -108,10 +120,28 @@ Optional:
 
 - `custom_fields_by_lua` (Map of String) A list of key-value pairs, where the key is the name of a log field and the value is a chunk of Lua code, whose return value sets or replaces the log field value.
 - `keepalive` (Number) An optional value in milliseconds that defines how long an idle connection lives before being closed. Default: 60000
+- `queue` (Attributes) (see [below for nested schema](#nestedatt--config--queue))
 - `ssl_verify` (Boolean) When using TLS, this option enables verification of the certificate presented by the server. Default: false
 - `timeout` (Number) An optional timeout in milliseconds when sending data to the upstream server. Default: 10000
 - `tls` (Boolean) Indicates whether to perform a TLS handshake against the remote server. Default: false
 - `tls_sni` (String) An optional string that defines the SNI (Server Name Indication) hostname to send in the TLS handshake.
+
+<a id="nestedatt--config--queue"></a>
+### Nested Schema for `config.queue`
+
+Optional:
+
+- `breaker_cooldown` (Number) Time in seconds the circuit breaker stays open (fast-shedding entries) before it allows a single batch through to probe whether the destination has recovered. Default: 60
+- `concurrency_limit` (Number) The number of of queue delivery timers. -1 indicates unlimited. possible known values include one of [-1, 1]; Default: 1
+- `failure_threshold` (Number) Number of consecutive failed batches after which the queue opens its circuit breaker and drops entries instead of retrying. 0 disables the circuit breaker. Default: 0
+- `initial_retry_delay` (Number) Time in seconds before the initial retry is made for a failing batch.
+- `max_batch_size` (Number) Maximum number of entries that can be processed at a time. Default: 1
+- `max_bytes` (Number) Maximum number of bytes that can be waiting on a queue, requires string content.
+- `max_coalescing_delay` (Number) Maximum number of (fractional) seconds to elapse after the first entry was queued before the queue starts calling the handler. Default: 1
+- `max_entries` (Number) Maximum number of entries that can be waiting on the queue. Default: 10000
+- `max_retry_delay` (Number) Maximum time in seconds between retries, caps exponential backoff. Default: 60
+- `max_retry_time` (Number) Time in seconds before the queue gives up calling a failed handler for a batch. Default: 60
+
 
 
 <a id="nestedatt--consumer"></a>

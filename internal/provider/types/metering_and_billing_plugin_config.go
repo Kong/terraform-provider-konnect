@@ -17,5 +17,7 @@ type MeteringAndBillingPluginConfig struct {
 	Queue             *Queue         `tfsdk:"queue"`
 	SslVerify         types.Bool     `tfsdk:"ssl_verify"`
 	Subject           *Customer      `tfsdk:"subject"`
+	SubjectAdvanced   types.String   `tfsdk:"subject_advanced"`
 	Timeout           types.Float64  `tfsdk:"timeout"`
+	UseClusterProxy   types.Bool     `tfsdk:"use_cluster_proxy"`
 }

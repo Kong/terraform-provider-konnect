@@ -30,12 +30,16 @@ type KafkaUpstreamPluginConfig struct {
 	ProducerAsyncHealthGating                    types.Bool                     `tfsdk:"producer_async_health_gating"`
 	ProducerAsyncHealthProbeInterval             types.Int64                    `tfsdk:"producer_async_health_probe_interval"`
 	ProducerAsyncHealthRecoveryThreshold         types.Int64                    `tfsdk:"producer_async_health_recovery_threshold"`
+	ProducerIdempotent                           types.Bool                     `tfsdk:"producer_idempotent"`
 	ProducerRequestAcks                          types.Int64                    `tfsdk:"producer_request_acks"`
 	ProducerRequestLimitsBytesPerRequest         types.Int64                    `tfsdk:"producer_request_limits_bytes_per_request"`
 	ProducerRequestLimitsMessagesPerRequest      types.Int64                    `tfsdk:"producer_request_limits_messages_per_request"`
 	ProducerRequestRetriesBackoffTimeout         types.Int64                    `tfsdk:"producer_request_retries_backoff_timeout"`
 	ProducerRequestRetriesMaxAttempts            types.Int64                    `tfsdk:"producer_request_retries_max_attempts"`
 	ProducerRequestTimeout                       types.Int64                    `tfsdk:"producer_request_timeout"`
+	ProducerTransactionTimeout                   types.Int64                    `tfsdk:"producer_transaction_timeout"`
+	ProducerTransactional                        types.Bool                     `tfsdk:"producer_transactional"`
+	ProducerTransactionalIDPrefix                types.String                   `tfsdk:"producer_transactional_id_prefix"`
 	SchemaRegistry                               *ConfluentPluginSchemaRegistry `tfsdk:"schema_registry"`
 	Security                                     *KafkaConsumePluginSecurity    `tfsdk:"security"`
 	Timeout                                      types.Int64                    `tfsdk:"timeout"`

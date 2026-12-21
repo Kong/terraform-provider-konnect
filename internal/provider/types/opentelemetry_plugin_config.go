@@ -11,6 +11,7 @@ type OpentelemetryPluginConfig struct {
 	AccessLogsEndpoint           types.String                `tfsdk:"access_logs_endpoint"`
 	BatchFlushDelay              types.Int64                 `tfsdk:"batch_flush_delay"`
 	BatchSpanCount               types.Int64                 `tfsdk:"batch_span_count"`
+	ClientCertificate            *Set                        `tfsdk:"client_certificate"`
 	ConnectTimeout               types.Int64                 `tfsdk:"connect_timeout"`
 	HeaderType                   types.String                `tfsdk:"header_type"`
 	Headers                      map[string]types.String     `tfsdk:"headers"`

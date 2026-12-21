@@ -16,14 +16,16 @@ GatewayPluginAiCustomGuardrail Resource
 resource "konnect_gateway_plugin_ai_custom_guardrail" "my_gatewaypluginaicustomguardrail" {
   condition = "...my_condition..."
   config = {
-    allow_masking = false
+    allow_masking         = false
+    continue_on_detection = false
     custom_metrics = {
       key = "value"
     }
     functions = {
       key = "value"
     }
-    guarding_mode = "INPUT"
+    guarding_mode       = "INPUT"
+    log_blocked_content = false
     metrics = {
       block_detail = "...my_block_detail..."
       block_reason = "...my_block_reason..."
@@ -32,6 +34,7 @@ resource "konnect_gateway_plugin_ai_custom_guardrail" "my_gatewaypluginaicustomg
     params = {
       key = "value"
     }
+    rejection_mode = "none"
     request = {
       auth = {
         location = "header"
@@ -142,14 +145,17 @@ Required:
 
 Optional:
 
-- `allow_masking` (Boolean) Allow to masking the request/response instead of blocking it. Streaming will be disabled if this is enabled. Default: false
+- `allow_masking` (Boolean) Allow masking the request/response instead of blocking it. Streaming will be disabled if this is enabled. Default: false
+- `continue_on_detection` (Boolean) If true, the guardrail will not block the request or response. Block data and details will still be visible via kong logs. You can expect this field to work coherently with `guarding_mode` parameter. Default: false
 - `custom_metrics` (Map of String) A list of custom metrics to be recorded.
 - `functions` (Map of String) Custom functions to be used in expression templates.
 - `guarding_mode` (String) The guardrail mode to use for the request. possible known values include one of ["BOTH", "INPUT", "OUTPUT"]; Default: "INPUT"
+- `log_blocked_content` (Boolean) Whether to log prompts and responses that are blocked by the guardrail. Default: false
 - `metrics` (Attributes) (see [below for nested schema](#nestedatt--config--metrics))
 - `params` (Map of String) Parameters to be used in the guardrail service request. Keys are the parameter name and values can be either Lua expressions in the form `$(some_lua_expression)`or string. For expression, it will be evaluated as the value for the corresponding key. For string, it will be attempted to be parsed as string in JSON format, otherwise it will be used as is.
+- `rejection_mode` (String) Controls block response format and status code. 'none' returns 400 with plain text block reason, 'stealth' 403 without details and 'verbose' returns 403 with rich JSON details.In streaming mode, the final SSE chunk includes finish_reason='blocked_by_guard' and 'verbose' will include a 'guardrail_result' metadata entry under 'data.choices[0]' in OpenAI format. possible known values include one of ["none", "stealth", "verbose"]; Default: "none"
 - `response_buffer_size` (Number) The amount of bytes receiving from upstream to be buffered before sending to the guardrail service. This only applies to the response content guard. Default: 100
-- `ssl_verify` (Boolean) Whether to verify SSL certificate when Kong makes request to guardrail service. Default: false
+- `ssl_verify` (Boolean) Whether to verify the SSL certificate of the guardrail service endpoint. Default: false
 - `stop_on_error` (Boolean) Stop processing if an error occurs. Default: true
 - `text_source` (String) Select where to pick the 'text' for the guardrail service request. possible known values include one of ["concatenate_all_content", "concatenate_user_content", "last_message"]; Default: "last_message"
 - `timeout` (Number) Connection timeout with the guardrail service. Default: 10000

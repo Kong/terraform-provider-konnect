@@ -6,8 +6,7 @@ import (
 	"github.com/hashicorp/terraform-plugin-framework/types"
 )
 
-type KeyAuthPluginIdentityRealms struct {
-	ID     types.String `tfsdk:"id"`
-	Region types.String `tfsdk:"region"`
-	Scope  types.String `tfsdk:"scope"`
+type OpenidConnectPluginPrincipalsCache struct {
+	Pepper   types.String `tfsdk:"pepper"`
+	Strategy types.String `tfsdk:"strategy"`
 }

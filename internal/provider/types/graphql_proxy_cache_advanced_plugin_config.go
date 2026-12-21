@@ -7,10 +7,13 @@ import (
 )
 
 type GraphqlProxyCacheAdvancedPluginConfig struct {
-	BypassOnErr types.Bool            `tfsdk:"bypass_on_err"`
-	CacheTTL    types.Int64           `tfsdk:"cache_ttl"`
-	Memory      *DatakitPluginMemory  `tfsdk:"memory"`
-	Redis       *PartialVectordbRedis `tfsdk:"redis"`
-	Strategy    types.String          `tfsdk:"strategy"`
-	VaryHeaders []types.String        `tfsdk:"vary_headers"`
+	BypassOnErr  types.Bool            `tfsdk:"bypass_on_err"`
+	CacheControl types.Bool            `tfsdk:"cache_control"`
+	CacheTTL     types.Int64           `tfsdk:"cache_ttl"`
+	ContentType  []types.String        `tfsdk:"content_type"`
+	Memory       *DatakitPluginMemory  `tfsdk:"memory"`
+	Redis        *PartialVectordbRedis `tfsdk:"redis"`
+	ResponseCode []types.Int64         `tfsdk:"response_code"`
+	Strategy     types.String          `tfsdk:"strategy"`
+	VaryHeaders  []types.String        `tfsdk:"vary_headers"`
 }

@@ -153,6 +153,29 @@ func (a *AccessLogs) GetEndpoint() *string {
 	return a.Endpoint
 }
 
+// OpentelemetryPluginClientCertificate - Certificate to use as the mTLS client certificate when connecting to a configured HTTPS endpoint. It applies to every signal: traces, logs, access_logs and metrics.
+type OpentelemetryPluginClientCertificate struct {
+	ID *string `json:"id,omitempty"`
+}
+
+func (o OpentelemetryPluginClientCertificate) MarshalJSON() ([]byte, error) {
+	return utils.MarshalJSON(o, "", false)
+}
+
+func (o *OpentelemetryPluginClientCertificate) UnmarshalJSON(data []byte) error {
+	if err := utils.UnmarshalJSON(data, &o, "", false, nil); err != nil {
+		return err
+	}
+	return nil
+}
+
+func (o *OpentelemetryPluginClientCertificate) GetID() *string {
+	if o == nil {
+		return nil
+	}
+	return o.ID
+}
+
 type HeaderType string
 
 const (
@@ -201,7 +224,7 @@ func (e *HeaderType) IsExact() bool {
 	return false
 }
 
-// OpentelemetryPluginMetrics - Configuration for exporting metrics to an OTLP/HTTP endpoint. If `endpoint` is set, Kong will export metrics to the specified endpoint at the interval defined by `push_interval`.
+// OpentelemetryPluginMetrics - Configuration for exporting metrics to an OTLP/HTTP endpoint. If `endpoint` is set, Kong exports metrics to it every `push_interval` seconds. If `opentelemetry_metrics_workspace_isolation` is on in `kong.conf`, an instance exports only the data points of its own workspace, so use one instance per workspace. Every instance exports the data points without a `kong.workspace.name` label: node-level metrics, Metrics PDK custom metrics, and `kong.upstream.target.status` of every workspace.
 type OpentelemetryPluginMetrics struct {
 	// A boolean value that determines if AI metrics should be collected. If enabled, `gen_ai.*`, `mcp.*`, `kong.gen_ai.*`, `kong.gen_ai.a2a.*` and `kong.mcp.*` metrics will be exported. To enable latency metrics for AI metrics, `enable_latency_metrics` must also be set to `true`. To enable `error.type` attribute for AI metrics, `enable_request_metrics` must also be set to `true`.
 	EnableAiMetrics *bool `default:"false" json:"enable_ai_metrics"`
@@ -209,6 +232,8 @@ type OpentelemetryPluginMetrics struct {
 	EnableBandwidthMetrics *bool `default:"false" json:"enable_bandwidth_metrics"`
 	// A boolean value that determines if `http.server.request.count`, `http.server.request.size` and `http.server.response.size` metrics should fill in the consumer attribute when available.
 	EnableConsumerAttribute *bool `default:"false" json:"enable_consumer_attribute"`
+	// A boolean value that determines if `http.server.request.count`, `http.server.request.size`, `http.server.response.size`, `gen_ai.client.token.usage` and `kong.gen_ai.llm.cost` metrics should fill in the credential attribute when available.
+	EnableCredentialAttribute *bool `default:"false" json:"enable_credential_attribute"`
 	// A boolean value that determines if latency metrics should be collected. If enabled, `kong.latency.total`, `kong.latency.internal` and `kong.latency.upstream` metrics will be exported.
 	EnableLatencyMetrics *bool `default:"false" json:"enable_latency_metrics"`
 	// A boolean value that determines if `http.server.request.count`, `http.server.request.size` and `http.server.response.size` metrics should fill in the principal attributes when an authenticated principal is available.
@@ -219,6 +244,8 @@ type OpentelemetryPluginMetrics struct {
 	EnableUpstreamHealthMetrics *bool `default:"false" json:"enable_upstream_health_metrics"`
 	// An HTTP URL endpoint where metrics are exported.
 	Endpoint *string `default:"null" json:"endpoint"`
+	// The maximum number of data points in a batch that are exported at once. If set, the metrics are split into several requests of up to this many data points, which avoids the request being rejected by an OTLP server that limits the request body size. If it is not set, the `OTEL_METRIC_EXPORT_MAX_BATCH_SIZE` environment variable is used, and if that is not set either, all metrics are exported in one request.
+	MaxExportBatchSize *int64 `default:"null" json:"max_export_batch_size"`
 	// The interval in seconds at which metrics are pushed to the OTLP server. This setting is only applicable when `endpoint` is set.
 	PushInterval *float64 `default:"60" json:"push_interval"`
 }
@@ -255,6 +282,13 @@ func (o *OpentelemetryPluginMetrics) GetEnableConsumerAttribute() *bool {
 	return o.EnableConsumerAttribute
 }
 
+func (o *OpentelemetryPluginMetrics) GetEnableCredentialAttribute() *bool {
+	if o == nil {
+		return nil
+	}
+	return o.EnableCredentialAttribute
+}
+
 func (o *OpentelemetryPluginMetrics) GetEnableLatencyMetrics() *bool {
 	if o == nil {
 		return nil
@@ -288,6 +322,13 @@ func (o *OpentelemetryPluginMetrics) GetEndpoint() *string {
 		return nil
 	}
 	return o.Endpoint
+}
+
+func (o *OpentelemetryPluginMetrics) GetMaxExportBatchSize() *int64 {
+	if o == nil {
+		return nil
+	}
+	return o.MaxExportBatchSize
 }
 
 func (o *OpentelemetryPluginMetrics) GetPushInterval() *float64 {
@@ -653,6 +694,8 @@ type OpentelemetryPluginConfig struct {
 	BatchFlushDelay *int64 `default:"null" json:"batch_flush_delay"`
 	// The number of spans to be sent in a single batch.
 	BatchSpanCount *int64 `default:"null" json:"batch_span_count"`
+	// Certificate to use as the mTLS client certificate when connecting to a configured HTTPS endpoint. It applies to every signal: traces, logs, access_logs and metrics.
+	ClientCertificate *OpentelemetryPluginClientCertificate `json:"client_certificate"`
 	// An integer representing a timeout in milliseconds. Must be between 0 and 2^31-2.
 	ConnectTimeout *int64      `default:"1000" json:"connect_timeout"`
 	HeaderType     *HeaderType `default:"preserve" json:"header_type"`
@@ -661,7 +704,7 @@ type OpentelemetryPluginConfig struct {
 	HTTPResponseHeaderForTraceid *string           `default:"null" json:"http_response_header_for_traceid"`
 	// An HTTP URL endpoint where internal logs are exported.
 	LogsEndpoint *string `default:"null" json:"logs_endpoint"`
-	// Configuration for exporting metrics to an OTLP/HTTP endpoint. If `endpoint` is set, Kong will export metrics to the specified endpoint at the interval defined by `push_interval`.
+	// Configuration for exporting metrics to an OTLP/HTTP endpoint. If `endpoint` is set, Kong exports metrics to it every `push_interval` seconds. If `opentelemetry_metrics_workspace_isolation` is on in `kong.conf`, an instance exports only the data points of its own workspace, so use one instance per workspace. Every instance exports the data points without a `kong.workspace.name` label: node-level metrics, Metrics PDK custom metrics, and `kong.upstream.target.status` of every workspace.
 	Metrics     *OpentelemetryPluginMetrics `json:"metrics,omitempty"`
 	Propagation *Propagation                `json:"propagation,omitempty"`
 	Queue       *OpentelemetryPluginQueue   `json:"queue,omitempty"`
@@ -713,6 +756,13 @@ func (o *OpentelemetryPluginConfig) GetBatchSpanCount() *int64 {
 		return nil
 	}
 	return o.BatchSpanCount
+}
+
+func (o *OpentelemetryPluginConfig) GetClientCertificate() *OpentelemetryPluginClientCertificate {
+	if o == nil {
+		return nil
+	}
+	return o.ClientCertificate
 }
 
 func (o *OpentelemetryPluginConfig) GetConnectTimeout() *int64 {

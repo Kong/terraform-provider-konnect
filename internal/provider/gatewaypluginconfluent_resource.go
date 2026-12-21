@@ -358,6 +358,12 @@ func (r *GatewayPluginConfluentResource) Schema(ctx context.Context, req resourc
 						Default:     booldefault.StaticBool(false),
 						Description: `Honor the ` + "`" + `producer_*` + "`" + ` delivery settings (asynchronous mode, request acks/limits/retries). Historically the Confluent plugin ignored these and always produced synchronously; this flag defaults to false to preserve that behavior. Set to true to opt into the configured producer behavior. Default: false`,
 					},
+					"producer_idempotent": schema.BoolAttribute{
+						Computed:    true,
+						Optional:    true,
+						Default:     booldefault.StaticBool(false),
+						Description: `Prevent duplicate messages when the plugin retries a request to Kafka. Requires ` + "`" + `producer_config_enabled` + "`" + ` to be true and ` + "`" + `producer_request_acks` + "`" + ` to be ` + "`" + `-1` + "`" + `. Default: false`,
+					},
 					"producer_request_acks": schema.Int64Attribute{
 						Computed:    true,
 						Optional:    true,
@@ -393,6 +399,27 @@ func (r *GatewayPluginConfluentResource) Schema(ctx context.Context, req resourc
 						Optional:    true,
 						Default:     int64default.StaticInt64(2000),
 						Description: `Time to wait for a Produce response in milliseconds. Default: 2000`,
+					},
+					"producer_transaction_timeout": schema.Int64Attribute{
+						Computed:    true,
+						Optional:    true,
+						Default:     int64default.StaticInt64(10000),
+						Description: `The maximum time in milliseconds that a transaction can stay open. After this time, Kafka aborts it. Must be greater than ` + "`" + `producer_request_timeout` + "`" + `, and cannot be greater than the ` + "`" + `transaction.max.timeout.ms` + "`" + ` setting of the Kafka broker (900000 by default). Default: 10000`,
+						Validators: []validator.Int64{
+							int64validator.Between(1, 900000),
+						},
+					},
+					"producer_transactional": schema.BoolAttribute{
+						Computed:    true,
+						Optional:    true,
+						Default:     booldefault.StaticBool(false),
+						Description: `Write the message to all topics of a request in one transaction, so that either all topics get the message or none does. Requests of one plugin instance in one worker run one after the other, and a request that waits longer than ` + "`" + `producer_request_timeout` + "`" + ` gets 503. Consumers must use ` + "`" + `isolation.level=read_committed` + "`" + ` to see only committed messages. Requires ` + "`" + `producer_config_enabled` + "`" + `, ` + "`" + `producer_idempotent` + "`" + `, ` + "`" + `topics_query_arg` + "`" + ` and ` + "`" + `producer_async` + "`" + ` set to ` + "`" + `false` + "`" + `. Default: false`,
+					},
+					"producer_transactional_id_prefix": schema.StringAttribute{
+						Computed:    true,
+						Optional:    true,
+						Default:     stringdefault.StaticString(`kong-tx`),
+						Description: `The prefix of the transactional ID that the plugin uses for Kafka transactions. Default: "kong-tx"`,
 					},
 					"schema_registry": schema.SingleNestedAttribute{
 						Computed: true,

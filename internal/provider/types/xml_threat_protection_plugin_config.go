@@ -29,5 +29,6 @@ type XMLThreatProtectionPluginConfig struct {
 	Pidata              types.Int64    `tfsdk:"pidata"`
 	Pitarget            types.Int64    `tfsdk:"pitarget"`
 	Prefix              types.Int64    `tfsdk:"prefix"`
+	ScanMultipartParts  types.Bool     `tfsdk:"scan_multipart_parts"`
 	Text                types.Int64    `tfsdk:"text"`
 }

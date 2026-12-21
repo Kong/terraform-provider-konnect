@@ -84,6 +84,7 @@ func (r *GatewayPluginPrometheusResource) Schema(ctx context.Context, req resour
 				Default: objectdefault.StaticValue(types.ObjectNull(map[string]attr.Type{
 					"ai_metrics":              types.BoolType,
 					"bandwidth_metrics":       types.BoolType,
+					"config_risk_metrics":     types.BoolType,
 					"latency_metrics":         types.BoolType,
 					"per_consumer":            types.BoolType,
 					"status_code_metrics":     types.BoolType,
@@ -95,13 +96,19 @@ func (r *GatewayPluginPrometheusResource) Schema(ctx context.Context, req resour
 						Computed:    true,
 						Optional:    true,
 						Default:     booldefault.StaticBool(false),
-						Description: `A boolean value that determines if ai metrics should be collected. If enabled, the ` + "`" + `ai_llm_requests_total` + "`" + `, ` + "`" + `ai_llm_cost_total` + "`" + ` and ` + "`" + `ai_llm_tokens_total` + "`" + ` metrics will be exported. Default: false`,
+						Description: `A boolean value that determines if AI metrics should be collected. If enabled, the ` + "`" + `ai_llm_requests_total` + "`" + `, ` + "`" + `ai_llm_cost_total` + "`" + `, and ` + "`" + `ai_llm_tokens_total` + "`" + ` metrics will be exported. Additionally, if AI MCP plugins are used, MCP-related metrics like ` + "`" + `kong_ai_mcp_response_body_size_bytes` + "`" + `, ` + "`" + `kong_ai_mcp_latency_ms` + "`" + `, and ` + "`" + `kong_ai_mcp_error_total` + "`" + ` will also be exported. Default: false`,
 					},
 					"bandwidth_metrics": schema.BoolAttribute{
 						Computed:    true,
 						Optional:    true,
 						Default:     booldefault.StaticBool(false),
 						Description: `A boolean value that determines if bandwidth metrics should be collected. If enabled, ` + "`" + `bandwidth_bytes` + "`" + ` and ` + "`" + `stream_sessions_total` + "`" + ` metrics will be exported. Default: false`,
+					},
+					"config_risk_metrics": schema.BoolAttribute{
+						Computed:    true,
+						Optional:    true,
+						Default:     booldefault.StaticBool(false),
+						Description: `A boolean value that determines if configuration risk metrics, such as ` + "`" + `config_risk_active` + "`" + `, are exported on nodes where ` + "`" + `config_risk_detection` + "`" + ` is on. If any instance of this plugin enables it, the metrics count the findings of all workspaces. The Status API, which has no authentication, also serves them. A control plane and a node without proxy listeners read this option from the database, after their first configuration risk scan. Default: false`,
 					},
 					"latency_metrics": schema.BoolAttribute{
 						Computed:    true,

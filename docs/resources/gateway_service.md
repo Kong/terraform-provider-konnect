@@ -26,6 +26,7 @@ resource "konnect_gateway_service" "my_gatewayservice" {
   description      = "...my_description..."
   enabled          = true
   host             = "...my_host..."
+  http_version     = "2"
   id               = "...my_id..."
   managed_by = {
     key = "value"
@@ -72,6 +73,7 @@ resource "konnect_gateway_service" "my_gatewayservice" {
 - `description` (String) User-defined entity description. Konnect only field, not synced to the Gateway.
 - `enabled` (Boolean) Whether the Service is active. If set to `false`, the proxy behavior will be as if any routes attached to it do not exist (404). Default: `true`. Default: true
 - `host` (String) The host of the upstream server. Note that the host value is case sensitive.
+- `http_version` (String) The HTTP version used to talk to the upstream server. `2` needs an upstream that accepts HTTP/2, in cleartext with prior knowledge when the protocol is `http`. If unset, Kong uses HTTP/1.1. possible known values include one of ["1.1", "2"]
 - `id` (String) A string representing a UUID (universally unique identifier).
 - `managed_by` (Map of String) Stores information about what manages this entity, such as the tool or system responsible for its lifecycle (for example, `terraform`).
 
