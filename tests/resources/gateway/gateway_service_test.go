@@ -42,4 +42,31 @@ func TestGatewayService(t *testing.T) {
 			},
 		})
 	})
+
+	t.Run("update-http-version", func(t *testing.T) {
+		resource.Test(t, resource.TestCase{
+			ProtoV6ProviderFactories: providerFactory,
+			Steps: []resource.TestStep{
+				{
+					Config:          providerConfigUs,
+					ConfigDirectory: config.TestNameDirectory(),
+					Check: resource.ComposeAggregateTestCheckFunc(
+						resource.TestCheckResourceAttr("konnect_gateway_service.httpbin-http-version", "name", "my-service-http-version"),
+						resource.TestCheckResourceAttr("konnect_gateway_service.httpbin-http-version", "host", "httpbin.org"),
+						resource.TestCheckResourceAttr("konnect_gateway_service.httpbin-http-version", "protocol", "https"),
+						resource.TestCheckResourceAttr("konnect_gateway_service.httpbin-http-version", "port", "443"),
+						resource.TestCheckResourceAttr("konnect_gateway_service.httpbin-http-version", "http_version", "1.1"),
+					),
+				},
+				{
+					// Update http_version to HTTP/2
+					Config:          providerConfigUs,
+					ConfigDirectory: config.TestStepDirectory(),
+					Check: resource.ComposeAggregateTestCheckFunc(
+						resource.TestCheckResourceAttr("konnect_gateway_service.httpbin-http-version", "http_version", "2"),
+					),
+				},
+			},
+		})
+	})
 }
