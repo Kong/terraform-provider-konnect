@@ -11018,8 +11018,10 @@ paths:
                   example: cf4c7e60-11db-49dd-b300-7c7e5f0f7e6b
                   default: null
                   nullable: true
+                  x-ansible-rename: consumer_id
                   x-speakeasy-name-override: consumer_id
                   x-speakeasy-param-computed: false
+                  x-declarative-match: consumer_id
               x-speakeasy-entity-version: 1
       responses:
         '201':
