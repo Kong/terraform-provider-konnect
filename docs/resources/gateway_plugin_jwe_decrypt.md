@@ -22,6 +22,7 @@ resource "konnect_gateway_plugin_jwe_decrypt" "my_gatewaypluginjwedecrypt" {
     ]
     lookup_header_name = "Authorization"
     strict             = true
+    strict_key_check   = false
   }
   control_plane_id = "9524ec7d-36d9-465d-a8c5-83a3c9390458"
   created_at       = 8
@@ -100,6 +101,7 @@ Optional:
 - `forward_header_name` (String) The name of the header that is used to set the decrypted value. Default: "Authorization"
 - `lookup_header_name` (String) The name of the header to look for the JWE token. Default: "Authorization"
 - `strict` (Boolean) Defines how the plugin behaves in cases where no token was found in the request. When using `strict` mode, the request requires a token to be present and subsequently raise an error if none could be found. Default: true
+- `strict_key_check` (Boolean) Defines how the plugin behaves when the JWK algorithm doesn't match the JWE header algorithm, or when an RSA key used with `RSA-OAEP`, `RSA-OAEP-256`, `RSA-OAEP-384`, or `RSA-OAEP-512` is smaller than 2048 bits. When `false` (default), the plugin logs a warning and continues to decrypt the token. When `true`, the plugin rejects the request with an HTTP 403 response. Default: false
 
 
 <a id="nestedatt--ordering"></a>

@@ -11,4 +11,5 @@ type JweDecryptPluginConfig struct {
 	KeySets           []types.String `tfsdk:"key_sets"`
 	LookupHeaderName  types.String   `tfsdk:"lookup_header_name"`
 	Strict            types.Bool     `tfsdk:"strict"`
+	StrictKeyCheck    types.Bool     `tfsdk:"strict_key_check"`
 }

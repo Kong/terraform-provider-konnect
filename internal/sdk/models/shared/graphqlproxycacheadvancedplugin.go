@@ -911,10 +911,16 @@ func (e *GraphqlProxyCacheAdvancedPluginStrategy) IsExact() bool {
 type GraphqlProxyCacheAdvancedPluginConfig struct {
 	// Unhandled errors while trying to retrieve a cache entry (such as redis down) are resolved with `Bypass`, with the request going upstream.
 	BypassOnErr *bool `default:"false" json:"bypass_on_err"`
+	// When enabled, respect the Cache-Control behaviors defined in RFC7234.
+	CacheControl *bool `default:"false" json:"cache_control"`
 	// TTL in seconds of cache entities. Must be a value greater than 0.
-	CacheTTL *int64                                `default:"300" json:"cache_ttl"`
-	Memory   *Memory                               `json:"memory"`
-	Redis    *GraphqlProxyCacheAdvancedPluginRedis `json:"redis"`
+	CacheTTL *int64 `default:"300" json:"cache_ttl"`
+	// Upstream response content types considered cacheable. The plugin matches each specified value's type, subtype, and parameters exactly.
+	ContentType []string                              `json:"content_type,omitempty"`
+	Memory      *Memory                               `json:"memory"`
+	Redis       *GraphqlProxyCacheAdvancedPluginRedis `json:"redis"`
+	// Upstream response status code considered cacheable.
+	ResponseCode []int64 `json:"response_code,omitempty"`
 	// The backing data store in which to hold cached entities. Accepted value is `memory`.
 	Strategy *GraphqlProxyCacheAdvancedPluginStrategy `default:"memory" json:"strategy"`
 	// Relevant headers considered for the cache key. If undefined, none of the headers are taken into consideration.
@@ -939,11 +945,25 @@ func (g *GraphqlProxyCacheAdvancedPluginConfig) GetBypassOnErr() *bool {
 	return g.BypassOnErr
 }
 
+func (g *GraphqlProxyCacheAdvancedPluginConfig) GetCacheControl() *bool {
+	if g == nil {
+		return nil
+	}
+	return g.CacheControl
+}
+
 func (g *GraphqlProxyCacheAdvancedPluginConfig) GetCacheTTL() *int64 {
 	if g == nil {
 		return nil
 	}
 	return g.CacheTTL
+}
+
+func (g *GraphqlProxyCacheAdvancedPluginConfig) GetContentType() []string {
+	if g == nil {
+		return nil
+	}
+	return g.ContentType
 }
 
 func (g *GraphqlProxyCacheAdvancedPluginConfig) GetMemory() *Memory {
@@ -958,6 +978,13 @@ func (g *GraphqlProxyCacheAdvancedPluginConfig) GetRedis() *GraphqlProxyCacheAdv
 		return nil
 	}
 	return g.Redis
+}
+
+func (g *GraphqlProxyCacheAdvancedPluginConfig) GetResponseCode() []int64 {
+	if g == nil {
+		return nil
+	}
+	return g.ResponseCode
 }
 
 func (g *GraphqlProxyCacheAdvancedPluginConfig) GetStrategy() *GraphqlProxyCacheAdvancedPluginStrategy {

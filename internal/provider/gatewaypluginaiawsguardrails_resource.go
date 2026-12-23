@@ -87,7 +87,7 @@ func (r *GatewayPluginAiAwsGuardrailsResource) Schema(ctx context.Context, req r
 						Computed:    true,
 						Optional:    true,
 						Default:     booldefault.StaticBool(false),
-						Description: `Allow to masking the request/response instead of blocking it. Streaming will be disabled if this is enabled. Default: false`,
+						Description: `Allow masking the request/response instead of blocking it. Streaming will be disabled if this is enabled. Default: false`,
 					},
 					"aws_access_key_id": schema.StringAttribute{
 						Optional:    true,
@@ -113,6 +113,12 @@ func (r *GatewayPluginAiAwsGuardrailsResource) Schema(ctx context.Context, req r
 						Optional:    true,
 						Description: `Override the STS endpoint URL when assuming a different role`,
 					},
+					"continue_on_detection": schema.BoolAttribute{
+						Computed:    true,
+						Optional:    true,
+						Default:     booldefault.StaticBool(false),
+						Description: `If true, the guardrail will not block the request or response. Block data and details will still be visible via kong logs. You can expect this field to work coherently with ` + "`" + `guarding_mode` + "`" + ` parameter. Default: false`,
+					},
 					"guarding_mode": schema.StringAttribute{
 						Computed:    true,
 						Optional:    true,
@@ -133,11 +139,17 @@ func (r *GatewayPluginAiAwsGuardrailsResource) Schema(ctx context.Context, req r
 						Default:     booldefault.StaticBool(false),
 						Description: `Whether to log prompts and responses that are blocked by the guardrail. Default: false`,
 					},
+					"rejection_mode": schema.StringAttribute{
+						Computed:    true,
+						Optional:    true,
+						Default:     stringdefault.StaticString(`none`),
+						Description: `Controls block response format and status code. 'none' returns 400 with plain text block reason, 'stealth' 403 without details and 'verbose' returns 403 with rich JSON details.In streaming mode, the final SSE chunk includes finish_reason='blocked_by_guard' and 'verbose' will include a 'guardrail_result' metadata entry under 'data.choices[0]' in OpenAI format. possible known values include one of ["none", "stealth", "verbose"]; Default: "none"`,
+					},
 					"response_buffer_size": schema.Float64Attribute{
 						Computed:    true,
 						Optional:    true,
 						Default:     float64default.StaticFloat64(100),
-						Description: `The amount of bytes receiving from upstream to be buffered before sending to the guardrails service. This only applies to the response content guard. Default: 100`,
+						Description: `The amount of bytes receiving from upstream to be buffered before sending to the guardrail service. This only applies to the response content guard. Default: 100`,
 					},
 					"ssl_verify": schema.BoolAttribute{
 						Computed:    true,
@@ -161,7 +173,7 @@ func (r *GatewayPluginAiAwsGuardrailsResource) Schema(ctx context.Context, req r
 						Computed:    true,
 						Optional:    true,
 						Default:     float64default.StaticFloat64(10000),
-						Description: `Connection timeout with the bedrock service. Default: 10000`,
+						Description: `Connection timeout with the guardrail service. Default: 10000`,
 					},
 				},
 			},

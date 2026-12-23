@@ -24,6 +24,7 @@ func (r *GatewayPluginJweDecryptResourceModel) RefreshFromSharedJweDecryptPlugin
 		}
 		r.Config.LookupHeaderName = types.StringPointerValue(resp.Config.LookupHeaderName)
 		r.Config.Strict = types.BoolPointerValue(resp.Config.Strict)
+		r.Config.StrictKeyCheck = types.BoolPointerValue(resp.Config.StrictKeyCheck)
 		r.CreatedAt = types.Int64PointerValue(resp.CreatedAt)
 		r.Enabled = types.BoolPointerValue(resp.Enabled)
 		r.ID = types.StringPointerValue(resp.ID)
@@ -313,11 +314,18 @@ func (r *GatewayPluginJweDecryptResourceModel) ToSharedJweDecryptPlugin(ctx cont
 	} else {
 		strict = nil
 	}
+	strictKeyCheck := new(bool)
+	if !r.Config.StrictKeyCheck.IsUnknown() && !r.Config.StrictKeyCheck.IsNull() {
+		*strictKeyCheck = r.Config.StrictKeyCheck.ValueBool()
+	} else {
+		strictKeyCheck = nil
+	}
 	config := shared.JweDecryptPluginConfig{
 		ForwardHeaderName: forwardHeaderName,
 		KeySets:           keySets,
 		LookupHeaderName:  lookupHeaderName,
 		Strict:            strict,
+		StrictKeyCheck:    strictKeyCheck,
 	}
 	protocols := make([]shared.JweDecryptPluginProtocols, 0, len(r.Protocols))
 	for _, protocolsItem := range r.Protocols {

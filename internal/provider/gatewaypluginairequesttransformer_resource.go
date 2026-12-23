@@ -153,11 +153,11 @@ func (r *GatewayPluginAiRequestTransformerResource) Schema(ctx context.Context, 
 									},
 									"aws_access_key_id": schema.StringAttribute{
 										Optional:    true,
-										Description: `Set this if you are using an AWS provider (Bedrock) and you are authenticating using static IAM User credentials. Setting this will override the AWS_ACCESS_KEY_ID environment variable for this plugin instance.`,
+										Description: `Set this if you are using an AWS provider (Bedrock) and you are authenticating using static IAM User credentials. Set it together with aws_secret_access_key. If neither is set, Kong uses the AWS default credential chain.`,
 									},
 									"aws_secret_access_key": schema.StringAttribute{
 										Optional:    true,
-										Description: `Set this if you are using an AWS provider (Bedrock) and you are authenticating using static IAM User credentials. Setting this will override the AWS_SECRET_ACCESS_KEY environment variable for this plugin instance.`,
+										Description: `Set this if you are using an AWS provider (Bedrock) and you are authenticating using static IAM User credentials. Set it together with aws_access_key_id. If neither is set, Kong uses the AWS default credential chain.`,
 									},
 									"azure_client_id": schema.StringAttribute{
 										Optional:    true,

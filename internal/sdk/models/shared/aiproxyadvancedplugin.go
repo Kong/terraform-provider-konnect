@@ -526,8 +526,9 @@ func (e *AiProxyAdvancedPluginTokensCountStrategy) IsExact() bool {
 
 type AiProxyAdvancedPluginBalancer struct {
 	// Which load balancing algorithm to use.
-	Algorithm      *AiProxyAdvancedPluginAlgorithm `default:"round-robin" json:"algorithm"`
-	ConnectTimeout *int64                          `default:"60000" json:"connect_timeout"`
+	Algorithm *AiProxyAdvancedPluginAlgorithm `default:"round-robin" json:"algorithm"`
+	// The timeout, in milliseconds, to connect to a target. The plugin ignores the `connect_timeout` value of the Gateway Service.
+	ConnectTimeout *int64 `default:"60000" json:"connect_timeout"`
 	// The period of time (in milliseconds) the target will be considered unavailable after the number of unsuccessful attempts reaches `max_fails`.
 	FailTimeout *int64 `default:"10000" json:"fail_timeout"`
 	// Specifies in which cases an upstream response should be failover to the next target. Each option in the array is equivalent to the function of http://nginx.org/en/docs/http/ngx_http_proxy_module.html#proxy_next_upstream
@@ -537,15 +538,17 @@ type AiProxyAdvancedPluginBalancer struct {
 	// What metrics to use for latency. Available values are: `tpot` (time-per-output-token) and `e2e`.
 	LatencyStrategy *AiProxyAdvancedPluginLatencyStrategy `default:"tpot" json:"latency_strategy"`
 	// Number of unsuccessful attempts to communicate with a target that should occur in the duration defined by `fail_timeout` before the target is considered unavailable. The zero value disables the circuit breaker. What is considered an unsuccessful attempt is defined by `failover_criteria`. Note the cases of `error`, `timeout` and `invalid_header` are always considered unsuccessful attempts, while the cases of `http_403` and `http_404` are never considered unsuccessful attempts.
-	MaxFails    *int64 `default:"0" json:"max_fails"`
+	MaxFails *int64 `default:"0" json:"max_fails"`
+	// The timeout, in milliseconds, between two successive read operations from a target. The plugin ignores the `read_timeout` value of the Gateway Service.
 	ReadTimeout *int64 `default:"60000" json:"read_timeout"`
-	// The number of retries to execute upon failure to proxy.
+	// The number of retries to execute upon failure to proxy. The plugin ignores the `retries` value of the Gateway Service. Retries also apply when the plugin has only one target. A request that uses a non-idempotent method, such as POST, is retried only if `non_idempotent` is in `failover_criteria`.
 	Retries *int64 `default:"5" json:"retries"`
 	// The number of slots in the load balancer algorithm.
 	Slots *int64 `default:"10000" json:"slots"`
 	// What tokens to use for usage calculation. Available values are: `total_tokens` `prompt_tokens`, `completion_tokens` and `cost`.
 	TokensCountStrategy *AiProxyAdvancedPluginTokensCountStrategy `default:"total-tokens" json:"tokens_count_strategy"`
-	WriteTimeout        *int64                                    `default:"60000" json:"write_timeout"`
+	// The timeout, in milliseconds, between two successive write operations to a target. The plugin ignores the `write_timeout` value of the Gateway Service.
+	WriteTimeout *int64 `default:"60000" json:"write_timeout"`
 }
 
 func (a AiProxyAdvancedPluginBalancer) MarshalJSON() ([]byte, error) {
@@ -677,9 +680,9 @@ func (e *AiProxyAdvancedPluginParamLocation) IsExact() bool {
 type AiProxyAdvancedPluginAuth struct {
 	// If enabled, the authorization header or parameter can be overridden in the request by the value configured in the plugin.
 	AllowOverride *bool `default:"false" json:"allow_override"`
-	// Set this if you are using an AWS provider (Bedrock) and you are authenticating using static IAM User credentials. Setting this will override the AWS_ACCESS_KEY_ID environment variable for this plugin instance.
+	// Set this if you are using an AWS provider (Bedrock) and you are authenticating using static IAM User credentials. Set it together with aws_secret_access_key. If neither is set, Kong uses the AWS default credential chain.
 	AwsAccessKeyID *string `default:"null" json:"aws_access_key_id"`
-	// Set this if you are using an AWS provider (Bedrock) and you are authenticating using static IAM User credentials. Setting this will override the AWS_SECRET_ACCESS_KEY environment variable for this plugin instance.
+	// Set this if you are using an AWS provider (Bedrock) and you are authenticating using static IAM User credentials. Set it together with aws_access_key_id. If neither is set, Kong uses the AWS default credential chain.
 	AwsSecretAccessKey *string `default:"null" json:"aws_secret_access_key"`
 	// If azure_use_managed_identity is set to true, and you need to use a different user-assigned identity for this LLM instance, set the client ID.
 	AzureClientID *string `default:"null" json:"azure_client_id"`
@@ -1356,9 +1359,9 @@ func (e *AiProxyAdvancedPluginConfigParamLocation) IsExact() bool {
 type AiProxyAdvancedPluginConfigAuth struct {
 	// If enabled, the authorization header or parameter can be overridden in the request by the value configured in the plugin.
 	AllowOverride *bool `default:"false" json:"allow_override"`
-	// Set this if you are using an AWS provider (Bedrock) and you are authenticating using static IAM User credentials. Setting this will override the AWS_ACCESS_KEY_ID environment variable for this plugin instance.
+	// Set this if you are using an AWS provider (Bedrock) and you are authenticating using static IAM User credentials. Set it together with aws_secret_access_key. If neither is set, Kong uses the AWS default credential chain.
 	AwsAccessKeyID *string `default:"null" json:"aws_access_key_id"`
-	// Set this if you are using an AWS provider (Bedrock) and you are authenticating using static IAM User credentials. Setting this will override the AWS_SECRET_ACCESS_KEY environment variable for this plugin instance.
+	// Set this if you are using an AWS provider (Bedrock) and you are authenticating using static IAM User credentials. Set it together with aws_access_key_id. If neither is set, Kong uses the AWS default credential chain.
 	AwsSecretAccessKey *string `default:"null" json:"aws_secret_access_key"`
 	// If azure_use_managed_identity is set to true, and you need to use a different user-assigned identity for this LLM instance, set the client ID.
 	AzureClientID *string `default:"null" json:"azure_client_id"`

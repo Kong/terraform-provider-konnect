@@ -200,11 +200,46 @@ func (e *AiPromptGuardPluginLlmFormat) IsExact() bool {
 	return false
 }
 
+// AiPromptGuardPluginRejectionMode - Controls block response format and status code. 'none' returns 400 with plain text block reason, 'stealth' 403 without details and 'verbose' returns 403 with rich JSON details.In streaming mode, the final SSE chunk includes finish_reason='blocked_by_guard' and 'verbose' will include a 'guardrail_result' metadata entry under 'data.choices[0]' in OpenAI format.
+type AiPromptGuardPluginRejectionMode string
+
+const (
+	AiPromptGuardPluginRejectionModeNone    AiPromptGuardPluginRejectionMode = "none"
+	AiPromptGuardPluginRejectionModeStealth AiPromptGuardPluginRejectionMode = "stealth"
+	AiPromptGuardPluginRejectionModeVerbose AiPromptGuardPluginRejectionMode = "verbose"
+)
+
+func (e AiPromptGuardPluginRejectionMode) ToPointer() *AiPromptGuardPluginRejectionMode {
+	return &e
+}
+
+// AiPromptGuardPluginRejectionModeValues returns every known AiPromptGuardPluginRejectionMode value in schema order.
+func AiPromptGuardPluginRejectionModeValues() []AiPromptGuardPluginRejectionMode {
+	return []AiPromptGuardPluginRejectionMode{
+		AiPromptGuardPluginRejectionModeNone,
+		AiPromptGuardPluginRejectionModeStealth,
+		AiPromptGuardPluginRejectionModeVerbose,
+	}
+}
+
+// IsExact returns true if the value matches a known enum value, false otherwise.
+func (e *AiPromptGuardPluginRejectionMode) IsExact() bool {
+	if e != nil {
+		switch *e {
+		case "none", "stealth", "verbose":
+			return true
+		}
+	}
+	return false
+}
+
 type AiPromptGuardPluginConfig struct {
 	// If true, will ignore all previous chat prompts from the conversation history.
 	AllowAllConversationHistory *bool `default:"false" json:"allow_all_conversation_history"`
 	// Array of valid regex patterns, or valid questions from the 'user' role in chat.
 	AllowPatterns []string `json:"allow_patterns"`
+	// If true, the guardrail will not block the request or response. Block data and details will still be visible via kong logs. You can expect this field to work coherently with `guarding_mode` parameter.
+	ContinueOnDetection *bool `default:"false" json:"continue_on_detection"`
 	// Array of invalid regex patterns, or invalid questions from the 'user' role in chat.
 	DenyPatterns []string `json:"deny_patterns"`
 	// Generative AI category of the request
@@ -215,6 +250,8 @@ type AiPromptGuardPluginConfig struct {
 	MatchAllRoles *bool `default:"false" json:"match_all_roles"`
 	// max allowed body size allowed to be introspected. 0 means unlimited, but the size of this body will still be limited by Nginx's client_max_body_size.
 	MaxRequestBodySize *int64 `default:"1048576" json:"max_request_body_size"`
+	// Controls block response format and status code. 'none' returns 400 with plain text block reason, 'stealth' 403 without details and 'verbose' returns 403 with rich JSON details.In streaming mode, the final SSE chunk includes finish_reason='blocked_by_guard' and 'verbose' will include a 'guardrail_result' metadata entry under 'data.choices[0]' in OpenAI format.
+	RejectionMode *AiPromptGuardPluginRejectionMode `default:"none" json:"rejection_mode"`
 }
 
 func (a AiPromptGuardPluginConfig) MarshalJSON() ([]byte, error) {
@@ -240,6 +277,13 @@ func (a *AiPromptGuardPluginConfig) GetAllowPatterns() []string {
 		return nil
 	}
 	return a.AllowPatterns
+}
+
+func (a *AiPromptGuardPluginConfig) GetContinueOnDetection() *bool {
+	if a == nil {
+		return nil
+	}
+	return a.ContinueOnDetection
 }
 
 func (a *AiPromptGuardPluginConfig) GetDenyPatterns() []string {
@@ -275,6 +319,13 @@ func (a *AiPromptGuardPluginConfig) GetMaxRequestBodySize() *int64 {
 		return nil
 	}
 	return a.MaxRequestBodySize
+}
+
+func (a *AiPromptGuardPluginConfig) GetRejectionMode() *AiPromptGuardPluginRejectionMode {
+	if a == nil {
+		return nil
+	}
+	return a.RejectionMode
 }
 
 // AiPromptGuardPluginConsumer - If set, the plugin will activate only for requests where the specified has been authenticated. (Note that some plugins can not be restricted to consumers this way.). Leave unset for the plugin to activate regardless of the authenticated Consumer.

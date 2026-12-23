@@ -91,7 +91,8 @@ func (r *GatewayPluginAiSanitizerResource) Schema(ctx context.Context, req resou
 					"anonymize": types.ListType{
 						ElemType: types.StringType,
 					},
-					"block_if_detected": types.BoolType,
+					"block_if_detected":     types.BoolType,
+					"continue_on_detection": types.BoolType,
 					"custom_patterns": types.ListType{
 						ElemType: types.ObjectType{
 							AttrTypes: map[string]attr.Type{
@@ -106,6 +107,7 @@ func (r *GatewayPluginAiSanitizerResource) Schema(ctx context.Context, req resou
 					"port":                         types.Float64Type,
 					"recover_redacted":             types.BoolType,
 					"redact_type":                  types.StringType,
+					"rejection_mode":               types.StringType,
 					"sanitization_mode":            types.StringType,
 					"scheme":                       types.StringType,
 					"skip_logging_sanitized_items": types.BoolType,
@@ -131,6 +133,12 @@ func (r *GatewayPluginAiSanitizerResource) Schema(ctx context.Context, req resou
 						Optional:    true,
 						Default:     booldefault.StaticBool(false),
 						Description: `Whether to block requests containing PII data. Default: false`,
+					},
+					"continue_on_detection": schema.BoolAttribute{
+						Computed:    true,
+						Optional:    true,
+						Default:     booldefault.StaticBool(false),
+						Description: `If true, the guardrail will not block the request or response. Sanitization data and details will still be visible via kong logs. You can expect this field to work coherently with ` + "`" + `sanitization_mode` + "`" + ` parameter. Default: false`,
 					},
 					"custom_patterns": schema.ListNestedAttribute{
 						Optional: true,
@@ -199,6 +207,12 @@ func (r *GatewayPluginAiSanitizerResource) Schema(ctx context.Context, req resou
 						Default:     stringdefault.StaticString(`placeholder`),
 						Description: `What value to be used to redacted to. possible known values include one of ["placeholder", "synthetic"]; Default: "placeholder"`,
 					},
+					"rejection_mode": schema.StringAttribute{
+						Computed:    true,
+						Optional:    true,
+						Default:     stringdefault.StaticString(`none`),
+						Description: `Controls block response format and status code. 'none' returns 400 with plain text block reason, 'stealth' 403 without details and 'verbose' returns 403 with rich JSON details.In streaming mode, the final SSE chunk includes finish_reason='blocked_by_guard' and 'verbose' will include a 'guardrail_result' metadata entry under 'data.choices[0]' in OpenAI format. possible known values include one of ["none", "stealth", "verbose"]; Default: "none"`,
+					},
 					"sanitization_mode": schema.StringAttribute{
 						Computed:    true,
 						Optional:    true,
@@ -227,7 +241,7 @@ func (r *GatewayPluginAiSanitizerResource) Schema(ctx context.Context, req resou
 						Computed:    true,
 						Optional:    true,
 						Default:     float64default.StaticFloat64(10000),
-						Description: `Connection timeout with the sanitizer. Default: 10000`,
+						Description: `Connection timeout with the sanitizer service. Default: 10000`,
 					},
 				},
 			},

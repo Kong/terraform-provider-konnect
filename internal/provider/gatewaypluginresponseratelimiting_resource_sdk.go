@@ -21,6 +21,7 @@ func (r *GatewayPluginResponseRatelimitingResourceModel) RefreshFromSharedRespon
 		} else {
 			r.Config = &tfTypes.ResponseRatelimitingPluginConfig{}
 			r.Config.BlockOnFirstViolation = types.BoolPointerValue(resp.Config.BlockOnFirstViolation)
+			r.Config.CustomKey = types.StringPointerValue(resp.Config.CustomKey)
 			r.Config.FaultTolerant = types.BoolPointerValue(resp.Config.FaultTolerant)
 			r.Config.HeaderName = types.StringPointerValue(resp.Config.HeaderName)
 			r.Config.HideClientHeaders = types.BoolPointerValue(resp.Config.HideClientHeaders)
@@ -137,6 +138,12 @@ func (r *GatewayPluginResponseRatelimitingResourceModel) RefreshFromSharedRespon
 		}
 		r.CreatedAt = types.Int64PointerValue(resp.CreatedAt)
 		r.Enabled = types.BoolPointerValue(resp.Enabled)
+		if resp.Expressions == nil {
+			r.Expressions = nil
+		} else {
+			r.Expressions = &tfTypes.ResponseRatelimitingPluginExpressions{}
+			r.Expressions.CustomKey = types.StringPointerValue(resp.Expressions.CustomKey)
+		}
 		r.ID = types.StringPointerValue(resp.ID)
 		r.InstanceName = types.StringPointerValue(resp.InstanceName)
 		if resp.Ordering == nil {
@@ -409,6 +416,12 @@ func (r *GatewayPluginResponseRatelimitingResourceModel) ToSharedResponseRatelim
 			*blockOnFirstViolation = r.Config.BlockOnFirstViolation.ValueBool()
 		} else {
 			blockOnFirstViolation = nil
+		}
+		customKey := new(string)
+		if !r.Config.CustomKey.IsUnknown() && !r.Config.CustomKey.IsNull() {
+			*customKey = r.Config.CustomKey.ValueString()
+		} else {
+			customKey = nil
 		}
 		faultTolerant := new(bool)
 		if !r.Config.FaultTolerant.IsUnknown() && !r.Config.FaultTolerant.IsNull() {
@@ -768,6 +781,7 @@ func (r *GatewayPluginResponseRatelimitingResourceModel) ToSharedResponseRatelim
 		}
 		config = &shared.ResponseRatelimitingPluginConfig{
 			BlockOnFirstViolation: blockOnFirstViolation,
+			CustomKey:             customKey,
 			FaultTolerant:         faultTolerant,
 			HeaderName:            headerName,
 			HideClientHeaders:     hideClientHeaders,
@@ -787,6 +801,18 @@ func (r *GatewayPluginResponseRatelimitingResourceModel) ToSharedResponseRatelim
 		}
 		consumer = &shared.ResponseRatelimitingPluginConsumer{
 			ID: id2,
+		}
+	}
+	var expressions *shared.ResponseRatelimitingPluginExpressions
+	if r.Expressions != nil {
+		customKey1 := new(string)
+		if !r.Expressions.CustomKey.IsUnknown() && !r.Expressions.CustomKey.IsNull() {
+			*customKey1 = r.Expressions.CustomKey.ValueString()
+		} else {
+			customKey1 = nil
+		}
+		expressions = &shared.ResponseRatelimitingPluginExpressions{
+			CustomKey: customKey1,
 		}
 	}
 	protocols := make([]shared.ResponseRatelimitingPluginProtocols, 0, len(r.Protocols))
@@ -829,6 +855,7 @@ func (r *GatewayPluginResponseRatelimitingResourceModel) ToSharedResponseRatelim
 		UpdatedAt:    updatedAt,
 		Config:       config,
 		Consumer:     consumer,
+		Expressions:  expressions,
 		Protocols:    protocols,
 		Route:        route,
 		Service:      service,

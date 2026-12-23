@@ -55,6 +55,7 @@ type GatewayPluginGraphqlRateLimitingAdvancedResourceModel struct {
 	ControlPlaneID types.String                                     `tfsdk:"control_plane_id"`
 	CreatedAt      types.Int64                                      `tfsdk:"created_at"`
 	Enabled        types.Bool                                       `tfsdk:"enabled"`
+	Expressions    *tfTypes.Expressions                             `tfsdk:"expressions"`
 	ID             types.String                                     `tfsdk:"id"`
 	InstanceName   types.String                                     `tfsdk:"instance_name"`
 	Ordering       *tfTypes.ACLPluginOrdering                       `tfsdk:"ordering"`
@@ -91,6 +92,13 @@ func (r *GatewayPluginGraphqlRateLimitingAdvancedResource) Schema(ctx context.Co
 						Optional:    true,
 						Default:     stringdefault.StaticString(`default`),
 						Description: `Strategy to use to evaluate query costs. Either ` + "`" + `default` + "`" + ` or ` + "`" + `node_quantifier` + "`" + `. possible known values include one of ["default", "node_quantifier"]; Default: "default"`,
+					},
+					"custom_key": schema.StringAttribute{
+						Optional:    true,
+						Description: `Overrides the computed rate-limiting key with a literal value for this request, regardless of ` + "`" + `identifier` + "`" + `.`,
+						Validators: []validator.String{
+							stringvalidator.UTF8LengthBetween(1, 256),
+						},
 					},
 					"dictionary_name": schema.StringAttribute{
 						Computed:    true,
@@ -652,6 +660,28 @@ func (r *GatewayPluginGraphqlRateLimitingAdvancedResource) Schema(ctx context.Co
 				Optional:    true,
 				Default:     booldefault.StaticBool(true),
 				Description: `Whether the plugin is applied. Default: true`,
+			},
+			"expressions": schema.SingleNestedAttribute{
+				Computed: true,
+				Optional: true,
+				Default: objectdefault.StaticValue(types.ObjectNull(map[string]attr.Type{
+					"custom_key": types.StringType,
+					"limit": types.ListType{
+						ElemType: types.StringType,
+					},
+				})),
+				Attributes: map[string]schema.Attribute{
+					"custom_key": schema.StringAttribute{
+						Optional: true,
+						Validators: []validator.String{
+							stringvalidator.UTF8LengthAtMost(1024),
+						},
+					},
+					"limit": schema.ListAttribute{
+						Optional:    true,
+						ElementType: types.StringType,
+					},
+				},
 			},
 			"id": schema.StringAttribute{
 				Computed:    true,

@@ -94,7 +94,7 @@ func (r *GatewayPluginServiceProtectionResource) Schema(ctx context.Context, req
 						Computed:    true,
 						Optional:    true,
 						Default:     booldefault.StaticBool(false),
-						Description: `If set to ` + "`" + `true` + "`" + `, this doesn't count denied requests (status = ` + "`" + `429` + "`" + `). If set to ` + "`" + `false` + "`" + `, all requests, including denied ones, are counted. This parameter only affects the ` + "`" + `sliding` + "`" + ` window_type. Default: false`,
+						Description: `If set to ` + "`" + `true` + "`" + `, the counters incremented by this instance are rolled back if the request ends up with being denied (by itself or by another instance). If set to ` + "`" + `false` + "`" + `, the counters incremented by this instance are not rolled back on denial. Default: false`,
 					},
 					"error_code": schema.Float64Attribute{
 						Computed:    true,

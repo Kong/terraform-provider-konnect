@@ -31,7 +31,7 @@ func (r *PortalApplicationResourceModel) RefreshFromSharedGetApplicationResponse
 		for _, v := range resp.AuthStrategy.KeyNames {
 			r.AuthStrategy.KeyNames = append(r.AuthStrategy.KeyNames, types.StringValue(v))
 		}
-		r.AuthStrategy.Name = types.StringPointerValue(resp.AuthStrategy.Name)
+		r.AuthStrategy.Name = types.StringValue(resp.AuthStrategy.Name)
 		if resp.AuthStrategy.TTL == nil {
 			r.AuthStrategy.TTL = nil
 		} else {
@@ -61,6 +61,12 @@ func (r *PortalApplicationResourceModel) RefreshFromSharedGetApplicationResponse
 			r.GrantedScopes = nil
 		}
 		r.ID = types.StringValue(resp.ID)
+		if resp.Labels != nil {
+			r.Labels = make(map[string]types.String, len(resp.Labels))
+			for key, value := range resp.Labels {
+				r.Labels[key] = types.StringPointerValue(value)
+			}
+		}
 		r.Name = types.StringValue(resp.Name)
 		if resp.Owner != nil {
 			r.Owner = &tfTypes.ApplicationOwner{}
@@ -223,6 +229,19 @@ func (r *PortalApplicationResourceModel) ToSharedCreateApplicationRequest(ctx co
 func (r *PortalApplicationResourceModel) ToSharedUpdateApplicationRequest(ctx context.Context) (*shared.UpdateApplicationRequest, diag.Diagnostics) {
 	var diags diag.Diagnostics
 
+	var labels map[string]*string
+	if r.Labels != nil {
+		labels = make(map[string]*string)
+		for labelsKey := range r.Labels {
+			labelsInst := new(string)
+			if !r.Labels[labelsKey].IsUnknown() && !r.Labels[labelsKey].IsNull() {
+				*labelsInst = r.Labels[labelsKey].ValueString()
+			} else {
+				labelsInst = nil
+			}
+			labels[labelsKey] = labelsInst
+		}
+	}
 	var owner *shared.ApplicationOwner
 	typeVar := shared.ApplicationOwnerType(r.Owner.Type.ValueString())
 	var id string
@@ -233,7 +252,8 @@ func (r *PortalApplicationResourceModel) ToSharedUpdateApplicationRequest(ctx co
 		ID:   id,
 	}
 	out := shared.UpdateApplicationRequest{
-		Owner: owner,
+		Labels: labels,
+		Owner:  owner,
 	}
 
 	return &out, diags

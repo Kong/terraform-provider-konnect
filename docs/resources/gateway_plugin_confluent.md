@@ -79,12 +79,16 @@ resource "konnect_gateway_plugin_confluent" "my_gatewaypluginconfluent" {
     producer_async_health_probe_interval               = 5000
     producer_async_health_recovery_threshold           = 1
     producer_config_enabled                            = false
+    producer_idempotent                                = false
     producer_request_acks                              = 1
     producer_request_limits_bytes_per_request          = 1048576
     producer_request_limits_messages_per_request       = 200
     producer_request_retries_backoff_timeout           = 100
     producer_request_retries_max_attempts              = 10
     producer_request_timeout                           = 2000
+    producer_transaction_timeout                       = 10000
+    producer_transactional                             = false
+    producer_transactional_id_prefix                   = "kong-tx"
     schema_registry = {
       confluent = {
         authentication = {
@@ -257,12 +261,16 @@ Optional:
 - `producer_async_health_probe_interval` (Number) Interval in milliseconds between background recovery probes while the producer is unhealthy. Default: 5000
 - `producer_async_health_recovery_threshold` (Number) Number of consecutive successful recovery probes required before the producer resumes accepting async requests. Default: 1
 - `producer_config_enabled` (Boolean) Honor the `producer_*` delivery settings (asynchronous mode, request acks/limits/retries). Historically the Confluent plugin ignored these and always produced synchronously; this flag defaults to false to preserve that behavior. Set to true to opt into the configured producer behavior. Default: false
+- `producer_idempotent` (Boolean) Prevent duplicate messages when the plugin retries a request to Kafka. Requires `producer_config_enabled` to be true and `producer_request_acks` to be `-1`. Default: false
 - `producer_request_acks` (Number) The number of acknowledgments the producer requires the leader to have received before considering a request complete. Allowed values: 0 for no acknowledgments; 1 for only the leader; and -1 for the full ISR (In-Sync Replica set). possible known values include one of [-1, 0, 1]; Default: 1
 - `producer_request_limits_bytes_per_request` (Number) Maximum size of a Produce request in bytes. Default: 1048576
 - `producer_request_limits_messages_per_request` (Number) Maximum number of messages to include into a single producer request. Default: 200
 - `producer_request_retries_backoff_timeout` (Number) Backoff interval between retry attempts in milliseconds. Default: 100
 - `producer_request_retries_max_attempts` (Number) Maximum number of retry attempts per single Produce request. Default: 10
 - `producer_request_timeout` (Number) Time to wait for a Produce response in milliseconds. Default: 2000
+- `producer_transaction_timeout` (Number) The maximum time in milliseconds that a transaction can stay open. After this time, Kafka aborts it. Must be greater than `producer_request_timeout`, and cannot be greater than the `transaction.max.timeout.ms` setting of the Kafka broker (900000 by default). Default: 10000
+- `producer_transactional` (Boolean) Write the message to all topics of a request in one transaction, so that either all topics get the message or none does. Requests of one plugin instance in one worker run one after the other, and a request that waits longer than `producer_request_timeout` gets 503. Consumers must use `isolation.level=read_committed` to see only committed messages. Requires `producer_config_enabled`, `producer_idempotent`, `topics_query_arg` and `producer_async` set to `false`. Default: false
+- `producer_transactional_id_prefix` (String) The prefix of the transactional ID that the plugin uses for Kafka transactions. Default: "kong-tx"
 - `schema_registry` (Attributes) The plugin-global schema registry configuration. This can be overwritten by the topic configuration. (see [below for nested schema](#nestedatt--config--schema_registry))
 - `security` (Attributes) (see [below for nested schema](#nestedatt--config--security))
 - `timeout` (Number) Socket timeout in milliseconds. Default: 10000

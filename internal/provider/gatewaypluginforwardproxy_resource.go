@@ -83,20 +83,27 @@ func (r *GatewayPluginForwardProxyResource) Schema(ctx context.Context, req reso
 				Computed: true,
 				Optional: true,
 				Default: objectdefault.StaticValue(types.ObjectNull(map[string]attr.Type{
-					"auth_password": types.StringType,
-					"auth_username": types.StringType,
+					"allow_response_buffering": types.BoolType,
+					"auth_password":            types.StringType,
+					"auth_username":            types.StringType,
 					"ca_certificates": types.ListType{
 						ElemType: types.StringType,
 					},
-					"http_proxy_host":  types.StringType,
-					"http_proxy_port":  types.Int64Type,
-					"https_proxy_host": types.StringType,
-					"https_proxy_port": types.Int64Type,
-					"https_verify":     types.BoolType,
-					"proxy_scheme":     types.StringType,
-					"x_headers":        types.StringType,
+					"http_proxy_host":        types.StringType,
+					"http_proxy_port":        types.Int64Type,
+					"https_proxy_host":       types.StringType,
+					"https_proxy_port":       types.Int64Type,
+					"https_verify":           types.BoolType,
+					"keepalive_idle_timeout": types.Int64Type,
+					"keepalive_pool_size":    types.Int64Type,
+					"proxy_scheme":           types.StringType,
+					"x_headers":              types.StringType,
 				})),
 				Attributes: map[string]schema.Attribute{
+					"allow_response_buffering": schema.BoolAttribute{
+						Optional:    true,
+						Description: `Whether to buffer the proxied response so that response-phase plugins and the PDK can read it. When unset or false, the plugin streams the response and the response phase does not run. When true and a plugin on the route needs the response body, Kong buffers the whole response in memory and runs the response phase over it. Event-stream responses are always streamed, because they never end. Do not turn this option on for an upstream that streams its responses.`,
+					},
 					"auth_password": schema.StringAttribute{
 						Optional: true,
 						MarkdownDescription: `The password to authenticate with, if the forward proxy is protected` + "\n" +
@@ -139,6 +146,20 @@ func (r *GatewayPluginForwardProxyResource) Schema(ctx context.Context, req reso
 						Optional:    true,
 						Default:     booldefault.StaticBool(false),
 						Description: `Whether the server certificate will be verified. When ca_certificates is configured, those certificates are used for verification. Otherwise, verification uses the CA certificates specified in lua_ssl_trusted_certificate. Default: false`,
+					},
+					"keepalive_idle_timeout": schema.Int64Attribute{
+						Optional:    true,
+						Description: `The maximum time, in milliseconds, that an upstream connection stays in the connection pool. Set ` + "`" + `0` + "`" + ` to close the connection after each response, which stops connection reuse. Use a low value, or ` + "`" + `0` + "`" + `, when a component on the path to the upstream server drops idle connections without a TCP close. When unset, the ` + "`" + `lua_socket_keepalive_timeout` + "`" + ` NGINX directive decides the value.`,
+						Validators: []validator.Int64{
+							int64validator.Between(0, 2147483646),
+						},
+					},
+					"keepalive_pool_size": schema.Int64Attribute{
+						Optional:    true,
+						Description: `The maximum number of upstream connections that the connection pool keeps. When unset, the ` + "`" + `lua_socket_pool_size` + "`" + ` NGINX directive decides the value.`,
+						Validators: []validator.Int64{
+							int64validator.Between(1, 2147483646),
+						},
 					},
 					"proxy_scheme": schema.StringAttribute{
 						Computed:    true,

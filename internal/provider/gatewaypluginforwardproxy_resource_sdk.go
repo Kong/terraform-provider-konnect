@@ -20,6 +20,7 @@ func (r *GatewayPluginForwardProxyResourceModel) RefreshFromSharedForwardProxyPl
 			r.Config = nil
 		} else {
 			r.Config = &tfTypes.ForwardProxyPluginConfig{}
+			r.Config.AllowResponseBuffering = types.BoolPointerValue(resp.Config.AllowResponseBuffering)
 			r.Config.AuthPassword = types.StringPointerValue(resp.Config.AuthPassword)
 			r.Config.AuthUsername = types.StringPointerValue(resp.Config.AuthUsername)
 			if resp.Config.CaCertificates != nil {
@@ -35,6 +36,8 @@ func (r *GatewayPluginForwardProxyResourceModel) RefreshFromSharedForwardProxyPl
 			r.Config.HTTPSProxyHost = types.StringPointerValue(resp.Config.HTTPSProxyHost)
 			r.Config.HTTPSProxyPort = types.Int64PointerValue(resp.Config.HTTPSProxyPort)
 			r.Config.HTTPSVerify = types.BoolPointerValue(resp.Config.HTTPSVerify)
+			r.Config.KeepaliveIdleTimeout = types.Int64PointerValue(resp.Config.KeepaliveIdleTimeout)
+			r.Config.KeepalivePoolSize = types.Int64PointerValue(resp.Config.KeepalivePoolSize)
 			if resp.Config.ProxyScheme != nil {
 				r.Config.ProxyScheme = types.StringValue(string(*resp.Config.ProxyScheme))
 			} else {
@@ -321,6 +324,12 @@ func (r *GatewayPluginForwardProxyResourceModel) ToSharedForwardProxyPlugin(ctx 
 	}
 	var config *shared.ForwardProxyPluginConfig
 	if r.Config != nil {
+		allowResponseBuffering := new(bool)
+		if !r.Config.AllowResponseBuffering.IsUnknown() && !r.Config.AllowResponseBuffering.IsNull() {
+			*allowResponseBuffering = r.Config.AllowResponseBuffering.ValueBool()
+		} else {
+			allowResponseBuffering = nil
+		}
 		authPassword := new(string)
 		if !r.Config.AuthPassword.IsUnknown() && !r.Config.AuthPassword.IsNull() {
 			*authPassword = r.Config.AuthPassword.ValueString()
@@ -370,6 +379,18 @@ func (r *GatewayPluginForwardProxyResourceModel) ToSharedForwardProxyPlugin(ctx 
 		} else {
 			httpsVerify = nil
 		}
+		keepaliveIdleTimeout := new(int64)
+		if !r.Config.KeepaliveIdleTimeout.IsUnknown() && !r.Config.KeepaliveIdleTimeout.IsNull() {
+			*keepaliveIdleTimeout = r.Config.KeepaliveIdleTimeout.ValueInt64()
+		} else {
+			keepaliveIdleTimeout = nil
+		}
+		keepalivePoolSize := new(int64)
+		if !r.Config.KeepalivePoolSize.IsUnknown() && !r.Config.KeepalivePoolSize.IsNull() {
+			*keepalivePoolSize = r.Config.KeepalivePoolSize.ValueInt64()
+		} else {
+			keepalivePoolSize = nil
+		}
 		proxyScheme := new(shared.ForwardProxyPluginProxyScheme)
 		if !r.Config.ProxyScheme.IsUnknown() && !r.Config.ProxyScheme.IsNull() {
 			*proxyScheme = shared.ForwardProxyPluginProxyScheme(r.Config.ProxyScheme.ValueString())
@@ -383,16 +404,19 @@ func (r *GatewayPluginForwardProxyResourceModel) ToSharedForwardProxyPlugin(ctx 
 			xHeaders = nil
 		}
 		config = &shared.ForwardProxyPluginConfig{
-			AuthPassword:   authPassword,
-			AuthUsername:   authUsername,
-			CaCertificates: caCertificates,
-			HTTPProxyHost:  httpProxyHost,
-			HTTPProxyPort:  httpProxyPort,
-			HTTPSProxyHost: httpsProxyHost,
-			HTTPSProxyPort: httpsProxyPort,
-			HTTPSVerify:    httpsVerify,
-			ProxyScheme:    proxyScheme,
-			XHeaders:       xHeaders,
+			AllowResponseBuffering: allowResponseBuffering,
+			AuthPassword:           authPassword,
+			AuthUsername:           authUsername,
+			CaCertificates:         caCertificates,
+			HTTPProxyHost:          httpProxyHost,
+			HTTPProxyPort:          httpProxyPort,
+			HTTPSProxyHost:         httpsProxyHost,
+			HTTPSProxyPort:         httpsProxyPort,
+			HTTPSVerify:            httpsVerify,
+			KeepaliveIdleTimeout:   keepaliveIdleTimeout,
+			KeepalivePoolSize:      keepalivePoolSize,
+			ProxyScheme:            proxyScheme,
+			XHeaders:               xHeaders,
 		}
 	}
 	var consumer *shared.ForwardProxyPluginConsumer

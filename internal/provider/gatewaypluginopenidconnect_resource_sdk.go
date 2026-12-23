@@ -365,6 +365,15 @@ func (r *GatewayPluginOpenidConnectResourceModel) RefreshFromSharedOpenidConnect
 		for _, v := range resp.Config.CredentialClaim {
 			r.Config.CredentialClaim = append(r.Config.CredentialClaim, types.StringValue(v))
 		}
+		r.Config.CredentialClaims = nil
+		for _, credentialClaimsItem := range resp.Config.CredentialClaims {
+			var credentialClaims []types.String
+			credentialClaims = make([]types.String, 0, len(credentialClaimsItem))
+			for _, v := range credentialClaimsItem {
+				credentialClaims = append(credentialClaims, types.StringValue(v))
+			}
+			r.Config.CredentialClaims = append(r.Config.CredentialClaims, credentialClaims)
+		}
 		if resp.Config.DisableSession != nil {
 			r.Config.DisableSession = make([]types.String, 0, len(resp.Config.DisableSession))
 			for _, v := range resp.Config.DisableSession {
@@ -634,9 +643,52 @@ func (r *GatewayPluginOpenidConnectResourceModel) RefreshFromSharedOpenidConnect
 			r.Config.Principals = nil
 		} else {
 			r.Config.Principals = &tfTypes.OpenidConnectPluginPrincipals{}
+			if resp.Config.Principals.Actors == nil {
+				r.Config.Principals.Actors = nil
+			} else {
+				r.Config.Principals.Actors = &tfTypes.Actors{}
+				r.Config.Principals.Actors.Enabled = types.BoolPointerValue(resp.Config.Principals.Actors.Enabled)
+				r.Config.Principals.Actors.PrincipalBy = types.StringPointerValue(resp.Config.Principals.Actors.PrincipalBy)
+				if resp.Config.Principals.Actors.Sources != nil {
+					r.Config.Principals.Actors.Sources = []tfTypes.AIGatewayAuthStrategyOpenIDConnectSources{}
+
+					for _, sourcesItem := range resp.Config.Principals.Actors.Sources {
+						var sources tfTypes.AIGatewayAuthStrategyOpenIDConnectSources
+
+						if sourcesItem.Claim != nil {
+							sources.Claim = make([]types.String, 0, len(sourcesItem.Claim))
+							for _, v := range sourcesItem.Claim {
+								sources.Claim = append(sources.Claim, types.StringValue(v))
+							}
+						} else {
+							sources.Claim = nil
+						}
+						sources.MaxDepth = types.Int64PointerValue(sourcesItem.MaxDepth)
+						sources.Type = types.StringValue(string(sourcesItem.Type))
+
+						r.Config.Principals.Actors.Sources = append(r.Config.Principals.Actors.Sources, sources)
+					}
+				} else {
+					r.Config.Principals.Actors.Sources = nil
+				}
+			}
 			r.Config.Principals.Directory = types.StringPointerValue(resp.Config.Principals.Directory)
 			r.Config.Principals.Enabled = types.BoolPointerValue(resp.Config.Principals.Enabled)
 			r.Config.Principals.ErrorOnMiss = types.BoolPointerValue(resp.Config.Principals.ErrorOnMiss)
+			if resp.Config.Principals.Jit == nil {
+				r.Config.Principals.Jit = nil
+			} else {
+				r.Config.Principals.Jit = &tfTypes.Jit{}
+				r.Config.Principals.Jit.AllClaims = types.BoolPointerValue(resp.Config.Principals.Jit.AllClaims)
+				if resp.Config.Principals.Jit.Claims != nil {
+					r.Config.Principals.Jit.Claims = make([]types.String, 0, len(resp.Config.Principals.Jit.Claims))
+					for _, v := range resp.Config.Principals.Jit.Claims {
+						r.Config.Principals.Jit.Claims = append(r.Config.Principals.Jit.Claims, types.StringValue(v))
+					}
+				} else {
+					r.Config.Principals.Jit.Claims = nil
+				}
+			}
 			r.Config.Principals.MatchConsumer = types.BoolPointerValue(resp.Config.Principals.MatchConsumer)
 			r.Config.Principals.MatchConsumerGroups = types.BoolPointerValue(resp.Config.Principals.MatchConsumerGroups)
 			r.Config.Principals.PrincipalBy = types.StringPointerValue(resp.Config.Principals.PrincipalBy)
@@ -647,6 +699,17 @@ func (r *GatewayPluginOpenidConnectResourceModel) RefreshFromSharedOpenidConnect
 				}
 			} else {
 				r.Config.Principals.PrincipalClaim = nil
+			}
+		}
+		if resp.Config.PrincipalsCache == nil {
+			r.Config.PrincipalsCache = nil
+		} else {
+			r.Config.PrincipalsCache = &tfTypes.OpenidConnectPluginPrincipalsCache{}
+			r.Config.PrincipalsCache.Pepper = types.StringPointerValue(resp.Config.PrincipalsCache.Pepper)
+			if resp.Config.PrincipalsCache.Strategy != nil {
+				r.Config.PrincipalsCache.Strategy = types.StringValue(string(*resp.Config.PrincipalsCache.Strategy))
+			} else {
+				r.Config.PrincipalsCache.Strategy = types.StringNull()
 			}
 		}
 		r.Config.ProofOfPossessionAuthMethodsValidation = types.BoolPointerValue(resp.Config.ProofOfPossessionAuthMethodsValidation)
@@ -1115,6 +1178,7 @@ func (r *GatewayPluginOpenidConnectResourceModel) RefreshFromSharedOpenidConnect
 						subjectTokenIssuers.Conditions.MissingScopes = nil
 					}
 				}
+				subjectTokenIssuers.DenyOnMismatch = types.BoolPointerValue(subjectTokenIssuersItem.DenyOnMismatch)
 				subjectTokenIssuers.Issuer = types.StringValue(subjectTokenIssuersItem.Issuer)
 				subjectTokenIssuers.JwksURI = types.StringPointerValue(subjectTokenIssuersItem.JwksURI)
 				subjectTokenIssuers.VerifySignature = types.BoolPointerValue(subjectTokenIssuersItem.VerifySignature)
@@ -2426,9 +2490,13 @@ func (r *GatewayPluginOpenidConnectResourceModel) ToSharedOpenidConnectPlugin(ct
 	} else {
 		consumerOptional = nil
 	}
-	credentialClaim := make([]string, 0, len(r.Config.CredentialClaim))
-	for credentialClaimIndex := range r.Config.CredentialClaim {
-		credentialClaim = append(credentialClaim, r.Config.CredentialClaim[credentialClaimIndex].ValueString())
+	credentialClaims := make([][]string, 0, len(r.Config.CredentialClaims))
+	for credentialClaimsIndex := range r.Config.CredentialClaims {
+		credentialClaimsTmp := make([]string, 0, len(r.Config.CredentialClaims[credentialClaimsIndex]))
+		for index1 := range r.Config.CredentialClaims[credentialClaimsIndex] {
+			credentialClaimsTmp = append(credentialClaimsTmp, r.Config.CredentialClaims[credentialClaimsIndex][index1].ValueString())
+		}
+		credentialClaims = append(credentialClaims, credentialClaimsTmp)
 	}
 	var disableSession []shared.OpenidConnectPluginDisableSession
 	if r.Config.DisableSession != nil {
@@ -2919,23 +2987,88 @@ func (r *GatewayPluginOpenidConnectResourceModel) ToSharedOpenidConnectPlugin(ct
 	}
 	var principals *shared.OpenidConnectPluginPrincipals
 	if r.Config.Principals != nil {
+		var actors *shared.OpenidConnectPluginActors
+		if r.Config.Principals.Actors != nil {
+			enabled1 := new(bool)
+			if !r.Config.Principals.Actors.Enabled.IsUnknown() && !r.Config.Principals.Actors.Enabled.IsNull() {
+				*enabled1 = r.Config.Principals.Actors.Enabled.ValueBool()
+			} else {
+				enabled1 = nil
+			}
+			principalBy := new(string)
+			if !r.Config.Principals.Actors.PrincipalBy.IsUnknown() && !r.Config.Principals.Actors.PrincipalBy.IsNull() {
+				*principalBy = r.Config.Principals.Actors.PrincipalBy.ValueString()
+			} else {
+				principalBy = nil
+			}
+			var sources []shared.OpenidConnectPluginSources
+			if r.Config.Principals.Actors.Sources != nil {
+				sources = make([]shared.OpenidConnectPluginSources, 0, len(r.Config.Principals.Actors.Sources))
+				for sourcesIndex := range r.Config.Principals.Actors.Sources {
+					var claim []string
+					if r.Config.Principals.Actors.Sources[sourcesIndex].Claim != nil {
+						claim = make([]string, 0, len(r.Config.Principals.Actors.Sources[sourcesIndex].Claim))
+						for claimIndex := range r.Config.Principals.Actors.Sources[sourcesIndex].Claim {
+							claim = append(claim, r.Config.Principals.Actors.Sources[sourcesIndex].Claim[claimIndex].ValueString())
+						}
+					}
+					maxDepth := new(int64)
+					if !r.Config.Principals.Actors.Sources[sourcesIndex].MaxDepth.IsUnknown() && !r.Config.Principals.Actors.Sources[sourcesIndex].MaxDepth.IsNull() {
+						*maxDepth = r.Config.Principals.Actors.Sources[sourcesIndex].MaxDepth.ValueInt64()
+					} else {
+						maxDepth = nil
+					}
+					typeVar := shared.OpenidConnectPluginType(r.Config.Principals.Actors.Sources[sourcesIndex].Type.ValueString())
+					sources = append(sources, shared.OpenidConnectPluginSources{
+						Claim:    claim,
+						MaxDepth: maxDepth,
+						Type:     typeVar,
+					})
+				}
+			}
+			actors = &shared.OpenidConnectPluginActors{
+				Enabled:     enabled1,
+				PrincipalBy: principalBy,
+				Sources:     sources,
+			}
+		}
 		directory := new(string)
 		if !r.Config.Principals.Directory.IsUnknown() && !r.Config.Principals.Directory.IsNull() {
 			*directory = r.Config.Principals.Directory.ValueString()
 		} else {
 			directory = nil
 		}
-		enabled1 := new(bool)
+		enabled2 := new(bool)
 		if !r.Config.Principals.Enabled.IsUnknown() && !r.Config.Principals.Enabled.IsNull() {
-			*enabled1 = r.Config.Principals.Enabled.ValueBool()
+			*enabled2 = r.Config.Principals.Enabled.ValueBool()
 		} else {
-			enabled1 = nil
+			enabled2 = nil
 		}
 		errorOnMiss := new(bool)
 		if !r.Config.Principals.ErrorOnMiss.IsUnknown() && !r.Config.Principals.ErrorOnMiss.IsNull() {
 			*errorOnMiss = r.Config.Principals.ErrorOnMiss.ValueBool()
 		} else {
 			errorOnMiss = nil
+		}
+		var jit *shared.OpenidConnectPluginJit
+		if r.Config.Principals.Jit != nil {
+			allClaims := new(bool)
+			if !r.Config.Principals.Jit.AllClaims.IsUnknown() && !r.Config.Principals.Jit.AllClaims.IsNull() {
+				*allClaims = r.Config.Principals.Jit.AllClaims.ValueBool()
+			} else {
+				allClaims = nil
+			}
+			var claims []string
+			if r.Config.Principals.Jit.Claims != nil {
+				claims = make([]string, 0, len(r.Config.Principals.Jit.Claims))
+				for claimsIndex := range r.Config.Principals.Jit.Claims {
+					claims = append(claims, r.Config.Principals.Jit.Claims[claimsIndex].ValueString())
+				}
+			}
+			jit = &shared.OpenidConnectPluginJit{
+				AllClaims: allClaims,
+				Claims:    claims,
+			}
 		}
 		matchConsumer := new(bool)
 		if !r.Config.Principals.MatchConsumer.IsUnknown() && !r.Config.Principals.MatchConsumer.IsNull() {
@@ -2949,11 +3082,11 @@ func (r *GatewayPluginOpenidConnectResourceModel) ToSharedOpenidConnectPlugin(ct
 		} else {
 			matchConsumerGroups = nil
 		}
-		principalBy := new(string)
+		principalBy1 := new(string)
 		if !r.Config.Principals.PrincipalBy.IsUnknown() && !r.Config.Principals.PrincipalBy.IsNull() {
-			*principalBy = r.Config.Principals.PrincipalBy.ValueString()
+			*principalBy1 = r.Config.Principals.PrincipalBy.ValueString()
 		} else {
-			principalBy = nil
+			principalBy1 = nil
 		}
 		var principalClaim []string
 		if r.Config.Principals.PrincipalClaim != nil {
@@ -2963,13 +3096,34 @@ func (r *GatewayPluginOpenidConnectResourceModel) ToSharedOpenidConnectPlugin(ct
 			}
 		}
 		principals = &shared.OpenidConnectPluginPrincipals{
+			Actors:              actors,
 			Directory:           directory,
-			Enabled:             enabled1,
+			Enabled:             enabled2,
 			ErrorOnMiss:         errorOnMiss,
+			Jit:                 jit,
 			MatchConsumer:       matchConsumer,
 			MatchConsumerGroups: matchConsumerGroups,
-			PrincipalBy:         principalBy,
+			PrincipalBy:         principalBy1,
 			PrincipalClaim:      principalClaim,
+		}
+	}
+	var principalsCache *shared.OpenidConnectPluginPrincipalsCache
+	if r.Config.PrincipalsCache != nil {
+		pepper := new(string)
+		if !r.Config.PrincipalsCache.Pepper.IsUnknown() && !r.Config.PrincipalsCache.Pepper.IsNull() {
+			*pepper = r.Config.PrincipalsCache.Pepper.ValueString()
+		} else {
+			pepper = nil
+		}
+		strategy := new(shared.OpenidConnectPluginStrategy)
+		if !r.Config.PrincipalsCache.Strategy.IsUnknown() && !r.Config.PrincipalsCache.Strategy.IsNull() {
+			*strategy = shared.OpenidConnectPluginStrategy(r.Config.PrincipalsCache.Strategy.ValueString())
+		} else {
+			strategy = nil
+		}
+		principalsCache = &shared.OpenidConnectPluginPrincipalsCache{
+			Pepper:   pepper,
+			Strategy: strategy,
 		}
 	}
 	proofOfPossessionAuthMethodsValidation := new(bool)
@@ -3878,11 +4032,11 @@ func (r *GatewayPluginOpenidConnectResourceModel) ToSharedOpenidConnectPlugin(ct
 	if r.Config.TokenExchange != nil {
 		var cache *shared.OpenidConnectPluginCache
 		if r.Config.TokenExchange.Cache != nil {
-			enabled2 := new(bool)
+			enabled3 := new(bool)
 			if !r.Config.TokenExchange.Cache.Enabled.IsUnknown() && !r.Config.TokenExchange.Cache.Enabled.IsNull() {
-				*enabled2 = r.Config.TokenExchange.Cache.Enabled.ValueBool()
+				*enabled3 = r.Config.TokenExchange.Cache.Enabled.ValueBool()
 			} else {
-				enabled2 = nil
+				enabled3 = nil
 			}
 			ttl := new(int64)
 			if !r.Config.TokenExchange.Cache.TTL.IsUnknown() && !r.Config.TokenExchange.Cache.TTL.IsNull() {
@@ -3891,7 +4045,7 @@ func (r *GatewayPluginOpenidConnectResourceModel) ToSharedOpenidConnectPlugin(ct
 				ttl = nil
 			}
 			cache = &shared.OpenidConnectPluginCache{
-				Enabled: enabled2,
+				Enabled: enabled3,
 				TTL:     ttl,
 			}
 		}
@@ -3935,17 +4089,17 @@ func (r *GatewayPluginOpenidConnectResourceModel) ToSharedOpenidConnectPlugin(ct
 				} else {
 					staticToken = nil
 				}
-				typeVar := new(string)
+				typeVar1 := new(string)
 				if !r.Config.TokenExchange.Request.ActorToken.Type.IsUnknown() && !r.Config.TokenExchange.Request.ActorToken.Type.IsNull() {
-					*typeVar = r.Config.TokenExchange.Request.ActorToken.Type.ValueString()
+					*typeVar1 = r.Config.TokenExchange.Request.ActorToken.Type.ValueString()
 				} else {
-					typeVar = nil
+					typeVar1 = nil
 				}
 				actorToken = &shared.OpenidConnectPluginActorToken{
 					HeaderName:  headerName,
 					Source:      source,
 					StaticToken: staticToken,
-					Type:        typeVar,
+					Type:        typeVar1,
 				}
 			}
 			var audience1 []string
@@ -4067,6 +4221,12 @@ func (r *GatewayPluginOpenidConnectResourceModel) ToSharedOpenidConnectPlugin(ct
 					MissingScopes:   missingScopes,
 				}
 			}
+			denyOnMismatch := new(bool)
+			if !r.Config.TokenExchange.SubjectTokenIssuers[subjectTokenIssuersIndex].DenyOnMismatch.IsUnknown() && !r.Config.TokenExchange.SubjectTokenIssuers[subjectTokenIssuersIndex].DenyOnMismatch.IsNull() {
+				*denyOnMismatch = r.Config.TokenExchange.SubjectTokenIssuers[subjectTokenIssuersIndex].DenyOnMismatch.ValueBool()
+			} else {
+				denyOnMismatch = nil
+			}
 			var issuer2 string
 			issuer2 = r.Config.TokenExchange.SubjectTokenIssuers[subjectTokenIssuersIndex].Issuer.ValueString()
 
@@ -4084,6 +4244,7 @@ func (r *GatewayPluginOpenidConnectResourceModel) ToSharedOpenidConnectPlugin(ct
 			}
 			subjectTokenIssuers = append(subjectTokenIssuers, shared.OpenidConnectPluginSubjectTokenIssuers{
 				Conditions:      conditions,
+				DenyOnMismatch:  denyOnMismatch,
 				Issuer:          issuer2,
 				JwksURI:         jwksURI,
 				VerifySignature: verifySignature,
@@ -4367,6 +4528,10 @@ func (r *GatewayPluginOpenidConnectResourceModel) ToSharedOpenidConnectPlugin(ct
 	} else {
 		verifySignature1 = nil
 	}
+	credentialClaim := make([]string, 0, len(r.Config.CredentialClaim))
+	for credentialClaimIndex := range r.Config.CredentialClaim {
+		credentialClaim = append(credentialClaim, r.Config.CredentialClaim[credentialClaimIndex].ValueString())
+	}
 	consumerClaim := make([]string, 0, len(r.Config.ConsumerClaim))
 	for consumerClaimIndex := range r.Config.ConsumerClaim {
 		consumerClaim = append(consumerClaim, r.Config.ConsumerClaim[consumerClaimIndex].ValueString())
@@ -4419,7 +4584,7 @@ func (r *GatewayPluginOpenidConnectResourceModel) ToSharedOpenidConnectPlugin(ct
 		ConsumerGroupsClaim:                    consumerGroupsClaim,
 		ConsumerGroupsOptional:                 consumerGroupsOptional,
 		ConsumerOptional:                       consumerOptional,
-		CredentialClaim:                        credentialClaim,
+		CredentialClaims:                       credentialClaims,
 		DisableSession:                         disableSession,
 		DiscoveryHeadersNames:                  discoveryHeadersNames,
 		DiscoveryHeadersValues:                 discoveryHeadersValues,
@@ -4500,6 +4665,7 @@ func (r *GatewayPluginOpenidConnectResourceModel) ToSharedOpenidConnectPlugin(ct
 		PasswordParamType:                      passwordParamType,
 		PreserveQueryArgs:                      preserveQueryArgs,
 		Principals:                             principals,
+		PrincipalsCache:                        principalsCache,
 		ProofOfPossessionAuthMethodsValidation: proofOfPossessionAuthMethodsValidation,
 		ProofOfPossessionDpop:                  proofOfPossessionDpop,
 		ProofOfPossessionMtls:                  proofOfPossessionMtls,
@@ -4607,6 +4773,7 @@ func (r *GatewayPluginOpenidConnectResourceModel) ToSharedOpenidConnectPlugin(ct
 		VerifyNonce:                        verifyNonce,
 		VerifyParameters:                   verifyParameters,
 		VerifySignature:                    verifySignature1,
+		CredentialClaim:                    credentialClaim,
 		ConsumerClaim:                      consumerClaim,
 	}
 	protocols := make([]shared.OpenidConnectPluginProtocols, 0, len(r.Protocols))

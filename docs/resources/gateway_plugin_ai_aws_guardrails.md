@@ -23,10 +23,12 @@ resource "konnect_gateway_plugin_ai_aws_guardrails" "my_gatewaypluginaiawsguardr
     aws_role_session_name = "...my_aws_role_session_name..."
     aws_secret_access_key = "...my_aws_secret_access_key..."
     aws_sts_endpoint_url  = "...my_aws_sts_endpoint_url..."
+    continue_on_detection = false
     guarding_mode         = "INPUT"
     guardrails_id         = "...my_guardrails_id..."
     guardrails_version    = "...my_guardrails_version..."
     log_blocked_content   = false
+    rejection_mode        = "none"
     response_buffer_size  = 100
     ssl_verify            = false
     stop_on_error         = true
@@ -117,19 +119,21 @@ Required:
 
 Optional:
 
-- `allow_masking` (Boolean) Allow to masking the request/response instead of blocking it. Streaming will be disabled if this is enabled. Default: false
+- `allow_masking` (Boolean) Allow masking the request/response instead of blocking it. Streaming will be disabled if this is enabled. Default: false
 - `aws_access_key_id` (String) The AWS access key ID to use for authentication
 - `aws_assume_role_arn` (String) The target AWS IAM role ARN used to access the guardrails service
 - `aws_role_session_name` (String) The identifier of the assumed role session
 - `aws_secret_access_key` (String) The AWS secret access key to use for authentication
 - `aws_sts_endpoint_url` (String) Override the STS endpoint URL when assuming a different role
+- `continue_on_detection` (Boolean) If true, the guardrail will not block the request or response. Block data and details will still be visible via kong logs. You can expect this field to work coherently with `guarding_mode` parameter. Default: false
 - `guarding_mode` (String) The guardrail mode to use for the request. possible known values include one of ["BOTH", "INPUT", "OUTPUT"]; Default: "INPUT"
 - `log_blocked_content` (Boolean) Whether to log prompts and responses that are blocked by the guardrail. Default: false
-- `response_buffer_size` (Number) The amount of bytes receiving from upstream to be buffered before sending to the guardrails service. This only applies to the response content guard. Default: 100
+- `rejection_mode` (String) Controls block response format and status code. 'none' returns 400 with plain text block reason, 'stealth' 403 without details and 'verbose' returns 403 with rich JSON details.In streaming mode, the final SSE chunk includes finish_reason='blocked_by_guard' and 'verbose' will include a 'guardrail_result' metadata entry under 'data.choices[0]' in OpenAI format. possible known values include one of ["none", "stealth", "verbose"]; Default: "none"
+- `response_buffer_size` (Number) The amount of bytes receiving from upstream to be buffered before sending to the guardrail service. This only applies to the response content guard. Default: 100
 - `ssl_verify` (Boolean) Verify TLS certificate when connecting to the bedrock service. Default: false
 - `stop_on_error` (Boolean) Stop processing if an error occurs. Default: true
 - `text_source` (String) Select where to pick the 'text' for the Content Guard Services request. possible known values include one of ["concatenate_all_content", "concatenate_user_content", "last_message"]; Default: "concatenate_all_content"
-- `timeout` (Number) Connection timeout with the bedrock service. Default: 10000
+- `timeout` (Number) Connection timeout with the guardrail service. Default: 10000
 
 
 <a id="nestedatt--consumer"></a>

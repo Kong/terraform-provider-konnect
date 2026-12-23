@@ -94,6 +94,7 @@ func (r *GatewayPluginJSONThreatProtectionResource) Schema(ctx context.Context, 
 					"max_object_entry_count":            types.Int64Type,
 					"max_object_entry_name_length":      types.Int64Type,
 					"max_string_value_length":           types.Int64Type,
+					"scan_multipart_parts":              types.BoolType,
 				})),
 				Attributes: map[string]schema.Attribute{
 					"allow_duplicate_object_entry_name": schema.BoolAttribute{
@@ -182,6 +183,12 @@ func (r *GatewayPluginJSONThreatProtectionResource) Schema(ctx context.Context, 
 						Validators: []validator.Int64{
 							int64validator.Between(-1, 2147483648),
 						},
+					},
+					"scan_multipart_parts": schema.BoolAttribute{
+						Computed:    true,
+						Optional:    true,
+						Default:     booldefault.StaticBool(false),
+						Description: `Inspect the JSON parts of multipart requests. When true, the plugin parses a multipart request body and validates each part that has a JSON content type, including the parts of nested multipart bodies and the parts that have no name. The plugin does not validate the other parts. The plugin rejects a multipart body that it cannot parse safely with a 400 response in every enforcement mode. Default: false`,
 					},
 				},
 			},

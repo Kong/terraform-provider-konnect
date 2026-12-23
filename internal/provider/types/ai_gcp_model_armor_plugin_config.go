@@ -7,6 +7,7 @@ import (
 )
 
 type AiGcpModelArmorPluginConfig struct {
+	ContinueOnDetection          types.Bool    `tfsdk:"continue_on_detection"`
 	EnableMultiLanguageDetection types.Bool    `tfsdk:"enable_multi_language_detection"`
 	GcpMetadataURL               types.String  `tfsdk:"gcp_metadata_url"`
 	GcpOauthTokenURL             types.String  `tfsdk:"gcp_oauth_token_url"`
@@ -16,6 +17,7 @@ type AiGcpModelArmorPluginConfig struct {
 	LocationID                   types.String  `tfsdk:"location_id"`
 	LogBlockedContent            types.Bool    `tfsdk:"log_blocked_content"`
 	ProjectID                    types.String  `tfsdk:"project_id"`
+	RejectionMode                types.String  `tfsdk:"rejection_mode"`
 	RequestFailureMessage        types.String  `tfsdk:"request_failure_message"`
 	ResponseBufferSize           types.Float64 `tfsdk:"response_buffer_size"`
 	ResponseFailureMessage       types.String  `tfsdk:"response_failure_message"`

@@ -120,7 +120,7 @@ func (a *AiLakeraGuardPluginPartials) GetPath() string {
 	return a.Path
 }
 
-// AiLakeraGuardPluginGuardingMode - The guardrail mode to use for the request
+// AiLakeraGuardPluginGuardingMode - The guardrail mode to use for the request.
 type AiLakeraGuardPluginGuardingMode string
 
 const (
@@ -147,6 +147,39 @@ func (e *AiLakeraGuardPluginGuardingMode) IsExact() bool {
 	if e != nil {
 		switch *e {
 		case "BOTH", "INPUT", "OUTPUT":
+			return true
+		}
+	}
+	return false
+}
+
+// AiLakeraGuardPluginRejectionMode - Controls block response format and status code. 'none' returns 400 with plain text block reason, 'stealth' 403 without details and 'verbose' returns 403 with rich JSON details.In streaming mode, the final SSE chunk includes finish_reason='blocked_by_guard' and 'verbose' will include a 'guardrail_result' metadata entry under 'data.choices[0]' in OpenAI format.
+type AiLakeraGuardPluginRejectionMode string
+
+const (
+	AiLakeraGuardPluginRejectionModeNone    AiLakeraGuardPluginRejectionMode = "none"
+	AiLakeraGuardPluginRejectionModeStealth AiLakeraGuardPluginRejectionMode = "stealth"
+	AiLakeraGuardPluginRejectionModeVerbose AiLakeraGuardPluginRejectionMode = "verbose"
+)
+
+func (e AiLakeraGuardPluginRejectionMode) ToPointer() *AiLakeraGuardPluginRejectionMode {
+	return &e
+}
+
+// AiLakeraGuardPluginRejectionModeValues returns every known AiLakeraGuardPluginRejectionMode value in schema order.
+func AiLakeraGuardPluginRejectionModeValues() []AiLakeraGuardPluginRejectionMode {
+	return []AiLakeraGuardPluginRejectionMode{
+		AiLakeraGuardPluginRejectionModeNone,
+		AiLakeraGuardPluginRejectionModeStealth,
+		AiLakeraGuardPluginRejectionModeVerbose,
+	}
+}
+
+// IsExact returns true if the value matches a known enum value, false otherwise.
+func (e *AiLakeraGuardPluginRejectionMode) IsExact() bool {
+	if e != nil {
+		switch *e {
+		case "none", "stealth", "verbose":
 			return true
 		}
 	}
@@ -189,7 +222,9 @@ func (e *AiLakeraGuardPluginTextSource) IsExact() bool {
 type AiLakeraGuardPluginConfig struct {
 	// API key for the Lakera Guard subscription.
 	APIKey *string `default:"null" json:"api_key"`
-	// The guardrail mode to use for the request
+	// If true, the guardrail will not block the request or response. Block data and details will still be visible via kong logs. You can expect this field to work coherently with `guarding_mode` parameter.
+	ContinueOnDetection *bool `default:"false" json:"continue_on_detection"`
+	// The guardrail mode to use for the request.
 	GuardingMode *AiLakeraGuardPluginGuardingMode `default:"INPUT" json:"guarding_mode"`
 	// The guard-operation URL of the Lakera Guard service. Defaults to the SaaS /v2/guard endpoint. It can be set to a locally hosted instance of Lakera Guard.
 	LakeraServiceURL *string `default:"https://api.lakera.ai/v2/guard" json:"lakera_service_url"`
@@ -197,21 +232,23 @@ type AiLakeraGuardPluginConfig struct {
 	LogBlockedContent *bool `default:"false" json:"log_blocked_content"`
 	// Project ID to apply filters from. If null, it will use the subscription's default project.
 	ProjectID *string `default:"null" json:"project_id"`
+	// Controls block response format and status code. 'none' returns 400 with plain text block reason, 'stealth' 403 without details and 'verbose' returns 403 with rich JSON details.In streaming mode, the final SSE chunk includes finish_reason='blocked_by_guard' and 'verbose' will include a 'guardrail_result' metadata entry under 'data.choices[0]' in OpenAI format.
+	RejectionMode *AiLakeraGuardPluginRejectionMode `default:"none" json:"rejection_mode"`
 	// The message to return when a failure occurs on the request phase.
 	RequestFailureMessage *string `default:"Request was filtered by Lakera Guard" json:"request_failure_message"`
-	// The amount of bytes receiving from upstream to be buffered before sending to the Lakera Guard service. This only applies to the response content guard.
+	// The amount of bytes receiving from upstream to be buffered before sending to the guardrail service. This only applies to the response content guard.
 	ResponseBufferSize *float64 `default:"100" json:"response_buffer_size"`
 	// The message to return when a failure occurs on the response phase.
 	ResponseFailureMessage *string `default:"Response was filtered by Lakera Guard" json:"response_failure_message"`
-	// Whether to reveal failure categories in the response to the caller. They will always be written to the gateway logs, even if set to false.
+	// Whether to reveal failure categories in the response to the caller.
 	RevealFailureCategories *bool `default:"false" json:"reveal_failure_categories"`
 	// Stop processing if an error occurs.
 	StopOnError *bool `default:"true" json:"stop_on_error"`
 	// Select where to pick the 'text' for the Lakera Guard request (when text/generation is selected).
 	TextSource *AiLakeraGuardPluginTextSource `default:"concatenate_all_content" json:"text_source"`
-	// Connection timeout with the Lakera Guard service
+	// Connection timeout with the guardrail service.
 	Timeout *float64 `default:"10000" json:"timeout"`
-	// Whether to verify the SSL certificate of the configured Lakera Guard endpoint.
+	// Whether to verify the SSL certificate of the guardrail service endpoint.
 	VerifySsl *bool `default:"true" json:"verify_ssl"`
 }
 
@@ -231,6 +268,13 @@ func (a *AiLakeraGuardPluginConfig) GetAPIKey() *string {
 		return nil
 	}
 	return a.APIKey
+}
+
+func (a *AiLakeraGuardPluginConfig) GetContinueOnDetection() *bool {
+	if a == nil {
+		return nil
+	}
+	return a.ContinueOnDetection
 }
 
 func (a *AiLakeraGuardPluginConfig) GetGuardingMode() *AiLakeraGuardPluginGuardingMode {
@@ -259,6 +303,13 @@ func (a *AiLakeraGuardPluginConfig) GetProjectID() *string {
 		return nil
 	}
 	return a.ProjectID
+}
+
+func (a *AiLakeraGuardPluginConfig) GetRejectionMode() *AiLakeraGuardPluginRejectionMode {
+	if a == nil {
+		return nil
+	}
+	return a.RejectionMode
 }
 
 func (a *AiLakeraGuardPluginConfig) GetRequestFailureMessage() *string {

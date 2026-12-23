@@ -35,6 +35,7 @@ func (r *GatewayPluginJSONThreatProtectionResourceModel) RefreshFromSharedJSONTh
 			r.Config.MaxObjectEntryCount = types.Int64PointerValue(resp.Config.MaxObjectEntryCount)
 			r.Config.MaxObjectEntryNameLength = types.Int64PointerValue(resp.Config.MaxObjectEntryNameLength)
 			r.Config.MaxStringValueLength = types.Int64PointerValue(resp.Config.MaxStringValueLength)
+			r.Config.ScanMultipartParts = types.BoolPointerValue(resp.Config.ScanMultipartParts)
 		}
 		r.CreatedAt = types.Int64PointerValue(resp.CreatedAt)
 		r.Enabled = types.BoolPointerValue(resp.Enabled)
@@ -371,6 +372,12 @@ func (r *GatewayPluginJSONThreatProtectionResourceModel) ToSharedJSONThreatProte
 		} else {
 			maxStringValueLength = nil
 		}
+		scanMultipartParts := new(bool)
+		if !r.Config.ScanMultipartParts.IsUnknown() && !r.Config.ScanMultipartParts.IsNull() {
+			*scanMultipartParts = r.Config.ScanMultipartParts.ValueBool()
+		} else {
+			scanMultipartParts = nil
+		}
 		config = &shared.JSONThreatProtectionPluginConfig{
 			AllowDuplicateObjectEntryName: allowDuplicateObjectEntryName,
 			AllowNonJSONRequests:          allowNonJSONRequests,
@@ -383,6 +390,7 @@ func (r *GatewayPluginJSONThreatProtectionResourceModel) ToSharedJSONThreatProte
 			MaxObjectEntryCount:           maxObjectEntryCount,
 			MaxObjectEntryNameLength:      maxObjectEntryNameLength,
 			MaxStringValueLength:          maxStringValueLength,
+			ScanMultipartParts:            scanMultipartParts,
 		}
 	}
 	protocols := make([]shared.JSONThreatProtectionPluginProtocols, 0, len(r.Protocols))

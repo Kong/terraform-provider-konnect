@@ -20,7 +20,8 @@ resource "konnect_gateway_plugin_ai_sanitizer" "my_gatewaypluginaisanitizer" {
     anonymize = [
       "ssn"
     ]
-    block_if_detected = false
+    block_if_detected     = false
+    continue_on_detection = false
     custom_patterns = [
       {
         name  = "...my_name..."
@@ -33,6 +34,7 @@ resource "konnect_gateway_plugin_ai_sanitizer" "my_gatewaypluginaisanitizer" {
     port                         = 8080
     recover_redacted             = true
     redact_type                  = "placeholder"
+    rejection_mode               = "none"
     sanitization_mode            = "INPUT"
     scheme                       = "http"
     skip_logging_sanitized_items = false
@@ -120,17 +122,19 @@ Optional:
 - `allow_all_conversation_history` (Boolean) If false, will ignore all previous chat messages from the conversation history. Default: true
 - `anonymize` (List of String) List of types to be anonymized. Default: ["all_and_credentials"]
 - `block_if_detected` (Boolean) Whether to block requests containing PII data. Default: false
+- `continue_on_detection` (Boolean) If true, the guardrail will not block the request or response. Sanitization data and details will still be visible via kong logs. You can expect this field to work coherently with `sanitization_mode` parameter. Default: false
 - `custom_patterns` (Attributes List) List of custom patterns to be used for anonymization (see [below for nested schema](#nestedatt--config--custom_patterns))
 - `host` (String) The host of the sanitizer. Default: "localhost"
 - `keepalive_timeout` (Number) The keepalive timeout for the established http connnection. Default: 60000
 - `port` (Number) The port of the sanitizer. Default: 8080
 - `recover_redacted` (Boolean) Whether to recover redacted data. This doesn't apply to the redacted output. Default: true
 - `redact_type` (String) What value to be used to redacted to. possible known values include one of ["placeholder", "synthetic"]; Default: "placeholder"
+- `rejection_mode` (String) Controls block response format and status code. 'none' returns 400 with plain text block reason, 'stealth' 403 without details and 'verbose' returns 403 with rich JSON details.In streaming mode, the final SSE chunk includes finish_reason='blocked_by_guard' and 'verbose' will include a 'guardrail_result' metadata entry under 'data.choices[0]' in OpenAI format. possible known values include one of ["none", "stealth", "verbose"]; Default: "none"
 - `sanitization_mode` (String) The sanitization mode to use for the request. possible known values include one of ["BOTH", "INPUT", "OUTPUT"]; Default: "INPUT"
 - `scheme` (String) The protocol can be http and https. Default: "http"
 - `skip_logging_sanitized_items` (Boolean) Whether to log sanitized items in the Kong log plugins. Turn it on if you want to hide sensitive data from logs. Default: false
 - `stop_on_error` (Boolean) Stop processing if an error occurs. Default: true
-- `timeout` (Number) Connection timeout with the sanitizer. Default: 10000
+- `timeout` (Number) Connection timeout with the sanitizer service. Default: 10000
 
 <a id="nestedatt--config--custom_patterns"></a>
 ### Nested Schema for `config.custom_patterns`

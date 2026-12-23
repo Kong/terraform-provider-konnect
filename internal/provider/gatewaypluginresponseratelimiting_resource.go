@@ -48,22 +48,23 @@ type GatewayPluginResponseRatelimitingResource struct {
 
 // GatewayPluginResponseRatelimitingResourceModel describes the resource data model.
 type GatewayPluginResponseRatelimitingResourceModel struct {
-	Condition      types.String                              `tfsdk:"condition"`
-	Config         *tfTypes.ResponseRatelimitingPluginConfig `tfsdk:"config"`
-	Consumer       *tfTypes.Set                              `tfsdk:"consumer"`
-	ControlPlaneID types.String                              `tfsdk:"control_plane_id"`
-	CreatedAt      types.Int64                               `tfsdk:"created_at"`
-	Enabled        types.Bool                                `tfsdk:"enabled"`
-	ID             types.String                              `tfsdk:"id"`
-	InstanceName   types.String                              `tfsdk:"instance_name"`
-	Ordering       *tfTypes.ACLPluginOrdering                `tfsdk:"ordering"`
-	Partials       []tfTypes.ACLPluginPartials               `tfsdk:"partials"`
-	Protocols      []types.String                            `tfsdk:"protocols"`
-	Route          *tfTypes.Set                              `tfsdk:"route"`
-	Service        *tfTypes.Set                              `tfsdk:"service"`
-	Tags           []types.String                            `tfsdk:"tags"`
-	UpdatedAt      types.Int64                               `tfsdk:"updated_at"`
-	Workspace      types.String                              `tfsdk:"workspace"`
+	Condition      types.String                                   `tfsdk:"condition"`
+	Config         *tfTypes.ResponseRatelimitingPluginConfig      `tfsdk:"config"`
+	Consumer       *tfTypes.Set                                   `tfsdk:"consumer"`
+	ControlPlaneID types.String                                   `tfsdk:"control_plane_id"`
+	CreatedAt      types.Int64                                    `tfsdk:"created_at"`
+	Enabled        types.Bool                                     `tfsdk:"enabled"`
+	Expressions    *tfTypes.ResponseRatelimitingPluginExpressions `tfsdk:"expressions"`
+	ID             types.String                                   `tfsdk:"id"`
+	InstanceName   types.String                                   `tfsdk:"instance_name"`
+	Ordering       *tfTypes.ACLPluginOrdering                     `tfsdk:"ordering"`
+	Partials       []tfTypes.ACLPluginPartials                    `tfsdk:"partials"`
+	Protocols      []types.String                                 `tfsdk:"protocols"`
+	Route          *tfTypes.Set                                   `tfsdk:"route"`
+	Service        *tfTypes.Set                                   `tfsdk:"service"`
+	Tags           []types.String                                 `tfsdk:"tags"`
+	UpdatedAt      types.Int64                                    `tfsdk:"updated_at"`
+	Workspace      types.String                                   `tfsdk:"workspace"`
 }
 
 func (r *GatewayPluginResponseRatelimitingResource) Metadata(ctx context.Context, req resource.MetadataRequest, resp *resource.MetadataResponse) {
@@ -87,6 +88,7 @@ func (r *GatewayPluginResponseRatelimitingResource) Schema(ctx context.Context, 
 				Optional: true,
 				Default: objectdefault.StaticValue(types.ObjectNull(map[string]attr.Type{
 					"block_on_first_violation": types.BoolType,
+					"custom_key":               types.StringType,
 					"fault_tolerant":           types.BoolType,
 					"header_name":              types.StringType,
 					"hide_client_headers":      types.BoolType,
@@ -165,6 +167,13 @@ func (r *GatewayPluginResponseRatelimitingResource) Schema(ctx context.Context, 
 						Optional:    true,
 						Default:     booldefault.StaticBool(false),
 						Description: `A boolean value that determines if the requests should be blocked as soon as one limit is being exceeded. This will block requests that are supposed to consume other limits too. Default: false`,
+					},
+					"custom_key": schema.StringAttribute{
+						Optional:    true,
+						Description: `Overrides the computed rate-limiting key with a literal value for this request, regardless of ` + "`" + `limit_by` + "`" + `.`,
+						Validators: []validator.String{
+							stringvalidator.UTF8LengthBetween(1, 256),
+						},
 					},
 					"fault_tolerant": schema.BoolAttribute{
 						Computed:    true,
@@ -568,6 +577,21 @@ func (r *GatewayPluginResponseRatelimitingResource) Schema(ctx context.Context, 
 				Optional:    true,
 				Default:     booldefault.StaticBool(true),
 				Description: `Whether the plugin is applied. Default: true`,
+			},
+			"expressions": schema.SingleNestedAttribute{
+				Computed: true,
+				Optional: true,
+				Default: objectdefault.StaticValue(types.ObjectNull(map[string]attr.Type{
+					"custom_key": types.StringType,
+				})),
+				Attributes: map[string]schema.Attribute{
+					"custom_key": schema.StringAttribute{
+						Optional: true,
+						Validators: []validator.String{
+							stringvalidator.UTF8LengthAtMost(1024),
+						},
+					},
+				},
 			},
 			"id": schema.StringAttribute{
 				Computed:    true,

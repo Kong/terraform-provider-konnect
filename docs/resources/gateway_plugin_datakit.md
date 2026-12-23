@@ -300,12 +300,14 @@ Optional:
 
 Optional:
 
+- `continue_on_error` (Boolean) Whether the node completes and continues the flow after a failed call, instead of stopping the flow with an error. Default: false
 - `input` (String) call node input
 - `inputs` (Attributes) call node inputs (see [below for nested schema](#nestedatt--config--nodes--call--inputs))
 - `method` (String) A string representing an HTTP method, such as GET, POST, PUT, or DELETE. The string must contain only uppercase letters. Default: "GET"
 - `name` (String) A label that uniquely identifies the node within the plugin configuration so that it can be used for input/output connections. Must be valid `snake_case` or `kebab-case`.
 - `output` (String) call node output
 - `outputs` (Attributes) call node outputs (see [below for nested schema](#nestedatt--config--nodes--call--outputs))
+- `retry` (Attributes) Retries for a failed call. Every transport failure retries when `count` is above 0. A transport failure can happen after the upstream already processed the request, so a retry repeats it and can duplicate its side effects. Do not enable retries for a call that is not safe to repeat. (see [below for nested schema](#nestedatt--config--nodes--call--retry))
 - `ssl_server_name` (String) A string representing an SNI (server name indication) value for TLS.
 - `ssl_verify` (Boolean) Whether to verify the TLS certificate when making HTTPS requests. Default: true
 - `timeout` (Number) An integer representing a timeout in milliseconds. Must be between 0 and 2^31-2.
@@ -332,9 +334,20 @@ Optional:
 Optional:
 
 - `body` (String) HTTP response body
+- `error` (String) The reason the call failed. `nil` on a normal response. Keys: `kind` (either `"transport"` or `"decode"`) and `message` (a human-readable, redacted reason).
 - `headers` (String) HTTP response headers
 - `raw_body` (String) The raw, non-decoded HTTP response body
 - `status` (String) HTTP response status code
+
+
+<a id="nestedatt--config--nodes--call--retry"></a>
+### Nested Schema for `config.nodes.call.retry`
+
+Optional:
+
+- `count` (Number) The number of extra attempts to make after the first attempt. Default: 0
+- `interval` (Number) The wait, in seconds, before each extra attempt. Default: 0
+- `status_codes` (List of String) Response status codes that trigger a retry. Transport failures always retry when `count` is above 0, whatever this lists.
 
 
 
@@ -512,6 +525,7 @@ Optional:
 
 - `attributes_block_name` (String)
 - `attributes_name_prefix` (String)
+- `force_array_paths` (List of String) Element paths that always serialize as a JSON array, even when the element occurs once. Each path is a '/'-separated list of element names from the document root, for example 'store/product'. When 'xpath' is set, paths start at the matched node, not the document root. Default: []
 - `input` (String) XML document string
 - `name` (String) A label that uniquely identifies the node within the plugin configuration so that it can be used for input/output connections. Must be valid `snake_case` or `kebab-case`.
 - `output` (String) a map object converted from XML document. If connected to `request.body` or `response.body`, the output will be a JSON object.

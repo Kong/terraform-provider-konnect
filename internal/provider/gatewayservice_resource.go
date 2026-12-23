@@ -51,6 +51,7 @@ type GatewayServiceResourceModel struct {
 	Description       types.String            `tfsdk:"description"`
 	Enabled           types.Bool              `tfsdk:"enabled"`
 	Host              types.String            `tfsdk:"host"`
+	HTTPVersion       types.String            `tfsdk:"http_version"`
 	ID                types.String            `tfsdk:"id"`
 	ManagedBy         map[string]types.String `tfsdk:"managed_by"`
 	Name              types.String            `tfsdk:"name"`
@@ -131,6 +132,11 @@ func (r *GatewayServiceResource) Schema(ctx context.Context, req resource.Schema
 			"host": schema.StringAttribute{
 				Optional:    true,
 				Description: `The host of the upstream server. Note that the host value is case sensitive.`,
+			},
+			"http_version": schema.StringAttribute{
+				Computed:    true,
+				Optional:    true,
+				Description: `The HTTP version used to talk to the upstream server. ` + "`" + `2` + "`" + ` needs an upstream that accepts HTTP/2, in cleartext with prior knowledge when the protocol is ` + "`" + `http` + "`" + `. If unset, Kong uses HTTP/1.1. possible known values include one of ["1.1", "2"]`,
 			},
 			"id": schema.StringAttribute{
 				Computed:    true,

@@ -174,6 +174,8 @@ type JSONThreatProtectionPluginConfig struct {
 	MaxObjectEntryNameLength *int64 `default:"-1" json:"max_object_entry_name_length"`
 	// Max string value length. -1 means unlimited.
 	MaxStringValueLength *int64 `default:"-1" json:"max_string_value_length"`
+	// Inspect the JSON parts of multipart requests. When true, the plugin parses a multipart request body and validates each part that has a JSON content type, including the parts of nested multipart bodies and the parts that have no name. The plugin does not validate the other parts. The plugin rejects a multipart body that it cannot parse safely with a 400 response in every enforcement mode.
+	ScanMultipartParts *bool `default:"false" json:"scan_multipart_parts"`
 }
 
 func (j JSONThreatProtectionPluginConfig) MarshalJSON() ([]byte, error) {
@@ -262,6 +264,13 @@ func (j *JSONThreatProtectionPluginConfig) GetMaxStringValueLength() *int64 {
 		return nil
 	}
 	return j.MaxStringValueLength
+}
+
+func (j *JSONThreatProtectionPluginConfig) GetScanMultipartParts() *bool {
+	if j == nil {
+		return nil
+	}
+	return j.ScanMultipartParts
 }
 
 type JSONThreatProtectionPluginProtocols string

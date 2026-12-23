@@ -150,7 +150,7 @@ func (c *Categories) GetRejectionLevel() int64 {
 	return c.RejectionLevel
 }
 
-// AiAzureContentSafetyPluginGuardingMode - The guard mode to use for the request
+// AiAzureContentSafetyPluginGuardingMode - The guardrail mode to use for the request.
 type AiAzureContentSafetyPluginGuardingMode string
 
 const (
@@ -214,6 +214,39 @@ func (e *OutputType) IsExact() bool {
 	return false
 }
 
+// AiAzureContentSafetyPluginRejectionMode - Controls block response format and status code. 'none' returns 400 with plain text block reason, 'stealth' 403 without details and 'verbose' returns 403 with rich JSON details.In streaming mode, the final SSE chunk includes finish_reason='blocked_by_guard' and 'verbose' will include a 'guardrail_result' metadata entry under 'data.choices[0]' in OpenAI format.
+type AiAzureContentSafetyPluginRejectionMode string
+
+const (
+	AiAzureContentSafetyPluginRejectionModeNone    AiAzureContentSafetyPluginRejectionMode = "none"
+	AiAzureContentSafetyPluginRejectionModeStealth AiAzureContentSafetyPluginRejectionMode = "stealth"
+	AiAzureContentSafetyPluginRejectionModeVerbose AiAzureContentSafetyPluginRejectionMode = "verbose"
+)
+
+func (e AiAzureContentSafetyPluginRejectionMode) ToPointer() *AiAzureContentSafetyPluginRejectionMode {
+	return &e
+}
+
+// AiAzureContentSafetyPluginRejectionModeValues returns every known AiAzureContentSafetyPluginRejectionMode value in schema order.
+func AiAzureContentSafetyPluginRejectionModeValues() []AiAzureContentSafetyPluginRejectionMode {
+	return []AiAzureContentSafetyPluginRejectionMode{
+		AiAzureContentSafetyPluginRejectionModeNone,
+		AiAzureContentSafetyPluginRejectionModeStealth,
+		AiAzureContentSafetyPluginRejectionModeVerbose,
+	}
+}
+
+// IsExact returns true if the value matches a known enum value, false otherwise.
+func (e *AiAzureContentSafetyPluginRejectionMode) IsExact() bool {
+	if e != nil {
+		switch *e {
+		case "none", "stealth", "verbose":
+			return true
+		}
+	}
+	return false
+}
+
 // AiAzureContentSafetyPluginTextSource - Select where to pick the 'text' for the Azure Content Services request.
 type AiAzureContentSafetyPluginTextSource string
 
@@ -266,7 +299,9 @@ type AiAzureContentSafetyPluginConfig struct {
 	ContentSafetyKey *string `default:"null" json:"content_safety_key"`
 	// Full URL, inc protocol, of the Azure Content Safety instance.
 	ContentSafetyURL string `json:"content_safety_url"`
-	// The guard mode to use for the request
+	// If true, the guardrail will not block the request or response. Block data and details will still be visible via kong logs. You can expect this field to work coherently with `guarding_mode` parameter.
+	ContinueOnDetection *bool `default:"false" json:"continue_on_detection"`
+	// The guardrail mode to use for the request.
 	GuardingMode *AiAzureContentSafetyPluginGuardingMode `default:"INPUT" json:"guarding_mode"`
 	// Tells Azure to reject the request if any blocklist filter is hit.
 	HaltOnBlocklistHit *bool `default:"true" json:"halt_on_blocklist_hit"`
@@ -274,13 +309,15 @@ type AiAzureContentSafetyPluginConfig struct {
 	LogBlockedContent *bool `default:"false" json:"log_blocked_content"`
 	// See https://learn.microsoft.com/en-us/azure/ai-services/openai/concepts/content-filter#content-filtering-categories
 	OutputType *OutputType `default:"FourSeverityLevels" json:"output_type"`
-	// The amount of bytes receiving from upstream to be buffered before sending to the guardrails service. This only applies to the response content guard.
+	// Controls block response format and status code. 'none' returns 400 with plain text block reason, 'stealth' 403 without details and 'verbose' returns 403 with rich JSON details.In streaming mode, the final SSE chunk includes finish_reason='blocked_by_guard' and 'verbose' will include a 'guardrail_result' metadata entry under 'data.choices[0]' in OpenAI format.
+	RejectionMode *AiAzureContentSafetyPluginRejectionMode `default:"none" json:"rejection_mode"`
+	// The amount of bytes receiving from upstream to be buffered before sending to the guardrail service. This only applies to the response content guard.
 	ResponseBufferSize *float64 `default:"100" json:"response_buffer_size"`
 	// Set true to tell the caller why their request was rejected, if so.
 	RevealFailureReason *bool `default:"true" json:"reveal_failure_reason"`
-	// Whether to verify the certificate presented by the Azure Content Safety service when using HTTPS.
+	// Whether to verify the SSL certificate of the guardrail service endpoint.
 	SslVerify *bool `default:"false" json:"ssl_verify"`
-	// Stop processing if an error occurs
+	// Stop processing if an error occurs.
 	StopOnError *bool `default:"true" json:"stop_on_error"`
 	// Select where to pick the 'text' for the Azure Content Services request.
 	TextSource *AiAzureContentSafetyPluginTextSource `default:"concatenate_all_content" json:"text_source"`
@@ -360,6 +397,13 @@ func (a *AiAzureContentSafetyPluginConfig) GetContentSafetyURL() string {
 	return a.ContentSafetyURL
 }
 
+func (a *AiAzureContentSafetyPluginConfig) GetContinueOnDetection() *bool {
+	if a == nil {
+		return nil
+	}
+	return a.ContinueOnDetection
+}
+
 func (a *AiAzureContentSafetyPluginConfig) GetGuardingMode() *AiAzureContentSafetyPluginGuardingMode {
 	if a == nil {
 		return nil
@@ -386,6 +430,13 @@ func (a *AiAzureContentSafetyPluginConfig) GetOutputType() *OutputType {
 		return nil
 	}
 	return a.OutputType
+}
+
+func (a *AiAzureContentSafetyPluginConfig) GetRejectionMode() *AiAzureContentSafetyPluginRejectionMode {
+	if a == nil {
+		return nil
+	}
+	return a.RejectionMode
 }
 
 func (a *AiAzureContentSafetyPluginConfig) GetResponseBufferSize() *float64 {

@@ -18,6 +18,7 @@ func (r *GatewayPluginAiCustomGuardrailResourceModel) RefreshFromSharedAiCustomG
 		r.Condition = types.StringPointerValue(resp.Condition)
 		r.Config = &tfTypes.AiCustomGuardrailPluginConfig{}
 		r.Config.AllowMasking = types.BoolPointerValue(resp.Config.AllowMasking)
+		r.Config.ContinueOnDetection = types.BoolPointerValue(resp.Config.ContinueOnDetection)
 		if resp.Config.CustomMetrics != nil {
 			r.Config.CustomMetrics = make(map[string]types.String, len(resp.Config.CustomMetrics))
 			for key, value := range resp.Config.CustomMetrics {
@@ -35,6 +36,7 @@ func (r *GatewayPluginAiCustomGuardrailResourceModel) RefreshFromSharedAiCustomG
 		} else {
 			r.Config.GuardingMode = types.StringNull()
 		}
+		r.Config.LogBlockedContent = types.BoolPointerValue(resp.Config.LogBlockedContent)
 		if resp.Config.Metrics == nil {
 			r.Config.Metrics = nil
 		} else {
@@ -48,6 +50,11 @@ func (r *GatewayPluginAiCustomGuardrailResourceModel) RefreshFromSharedAiCustomG
 			for key2, value2 := range resp.Config.Params {
 				r.Config.Params[key2] = types.StringValue(value2)
 			}
+		}
+		if resp.Config.RejectionMode != nil {
+			r.Config.RejectionMode = types.StringValue(string(*resp.Config.RejectionMode))
+		} else {
+			r.Config.RejectionMode = types.StringNull()
 		}
 		r.Config.Request = &tfTypes.Request{}
 		if resp.Config.Request.Auth == nil {
@@ -378,6 +385,12 @@ func (r *GatewayPluginAiCustomGuardrailResourceModel) ToSharedAiCustomGuardrailP
 	} else {
 		allowMasking = nil
 	}
+	continueOnDetection := new(bool)
+	if !r.Config.ContinueOnDetection.IsUnknown() && !r.Config.ContinueOnDetection.IsNull() {
+		*continueOnDetection = r.Config.ContinueOnDetection.ValueBool()
+	} else {
+		continueOnDetection = nil
+	}
 	var customMetrics map[string]string
 	if r.Config.CustomMetrics != nil {
 		customMetrics = make(map[string]string)
@@ -403,6 +416,12 @@ func (r *GatewayPluginAiCustomGuardrailResourceModel) ToSharedAiCustomGuardrailP
 		*guardingMode = shared.AiCustomGuardrailPluginGuardingMode(r.Config.GuardingMode.ValueString())
 	} else {
 		guardingMode = nil
+	}
+	logBlockedContent := new(bool)
+	if !r.Config.LogBlockedContent.IsUnknown() && !r.Config.LogBlockedContent.IsNull() {
+		*logBlockedContent = r.Config.LogBlockedContent.ValueBool()
+	} else {
+		logBlockedContent = nil
 	}
 	var metrics *shared.Metrics
 	if r.Config.Metrics != nil {
@@ -439,6 +458,12 @@ func (r *GatewayPluginAiCustomGuardrailResourceModel) ToSharedAiCustomGuardrailP
 
 			params[paramsKey] = paramsInst
 		}
+	}
+	rejectionMode := new(shared.AiCustomGuardrailPluginRejectionMode)
+	if !r.Config.RejectionMode.IsUnknown() && !r.Config.RejectionMode.IsNull() {
+		*rejectionMode = shared.AiCustomGuardrailPluginRejectionMode(r.Config.RejectionMode.ValueString())
+	} else {
+		rejectionMode = nil
 	}
 	var auth *shared.AiCustomGuardrailPluginAuth
 	if r.Config.Request.Auth != nil {
@@ -547,19 +572,22 @@ func (r *GatewayPluginAiCustomGuardrailResourceModel) ToSharedAiCustomGuardrailP
 		timeout = nil
 	}
 	config := shared.AiCustomGuardrailPluginConfig{
-		AllowMasking:       allowMasking,
-		CustomMetrics:      customMetrics,
-		Functions:          functions,
-		GuardingMode:       guardingMode,
-		Metrics:            metrics,
-		Params:             params,
-		Request:            request,
-		Response:           response,
-		ResponseBufferSize: responseBufferSize,
-		SslVerify:          sslVerify,
-		StopOnError:        stopOnError,
-		TextSource:         textSource,
-		Timeout:            timeout,
+		AllowMasking:        allowMasking,
+		ContinueOnDetection: continueOnDetection,
+		CustomMetrics:       customMetrics,
+		Functions:           functions,
+		GuardingMode:        guardingMode,
+		LogBlockedContent:   logBlockedContent,
+		Metrics:             metrics,
+		Params:              params,
+		RejectionMode:       rejectionMode,
+		Request:             request,
+		Response:            response,
+		ResponseBufferSize:  responseBufferSize,
+		SslVerify:           sslVerify,
+		StopOnError:         stopOnError,
+		TextSource:          textSource,
+		Timeout:             timeout,
 	}
 	var consumer *shared.AiCustomGuardrailPluginConsumer
 	if r.Consumer != nil {

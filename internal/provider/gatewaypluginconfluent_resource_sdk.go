@@ -128,6 +128,7 @@ func (r *GatewayPluginConfluentResourceModel) RefreshFromSharedConfluentPlugin(c
 		r.Config.ProducerAsyncHealthProbeInterval = types.Int64PointerValue(resp.Config.ProducerAsyncHealthProbeInterval)
 		r.Config.ProducerAsyncHealthRecoveryThreshold = types.Int64PointerValue(resp.Config.ProducerAsyncHealthRecoveryThreshold)
 		r.Config.ProducerConfigEnabled = types.BoolPointerValue(resp.Config.ProducerConfigEnabled)
+		r.Config.ProducerIdempotent = types.BoolPointerValue(resp.Config.ProducerIdempotent)
 		if resp.Config.ProducerRequestAcks != nil {
 			r.Config.ProducerRequestAcks = types.Int64Value(int64(*resp.Config.ProducerRequestAcks))
 		} else {
@@ -138,6 +139,9 @@ func (r *GatewayPluginConfluentResourceModel) RefreshFromSharedConfluentPlugin(c
 		r.Config.ProducerRequestRetriesBackoffTimeout = types.Int64PointerValue(resp.Config.ProducerRequestRetriesBackoffTimeout)
 		r.Config.ProducerRequestRetriesMaxAttempts = types.Int64PointerValue(resp.Config.ProducerRequestRetriesMaxAttempts)
 		r.Config.ProducerRequestTimeout = types.Int64PointerValue(resp.Config.ProducerRequestTimeout)
+		r.Config.ProducerTransactionTimeout = types.Int64PointerValue(resp.Config.ProducerTransactionTimeout)
+		r.Config.ProducerTransactional = types.BoolPointerValue(resp.Config.ProducerTransactional)
+		r.Config.ProducerTransactionalIDPrefix = types.StringPointerValue(resp.Config.ProducerTransactionalIDPrefix)
 		if resp.Config.SchemaRegistry == nil {
 			r.Config.SchemaRegistry = nil
 		} else {
@@ -805,6 +809,12 @@ func (r *GatewayPluginConfluentResourceModel) ToSharedConfluentPlugin(ctx contex
 	} else {
 		producerConfigEnabled = nil
 	}
+	producerIdempotent := new(bool)
+	if !r.Config.ProducerIdempotent.IsUnknown() && !r.Config.ProducerIdempotent.IsNull() {
+		*producerIdempotent = r.Config.ProducerIdempotent.ValueBool()
+	} else {
+		producerIdempotent = nil
+	}
 	producerRequestAcks := new(shared.ProducerRequestAcks)
 	if !r.Config.ProducerRequestAcks.IsUnknown() && !r.Config.ProducerRequestAcks.IsNull() {
 		*producerRequestAcks = shared.ProducerRequestAcks(r.Config.ProducerRequestAcks.ValueInt64())
@@ -840,6 +850,24 @@ func (r *GatewayPluginConfluentResourceModel) ToSharedConfluentPlugin(ctx contex
 		*producerRequestTimeout = r.Config.ProducerRequestTimeout.ValueInt64()
 	} else {
 		producerRequestTimeout = nil
+	}
+	producerTransactionTimeout := new(int64)
+	if !r.Config.ProducerTransactionTimeout.IsUnknown() && !r.Config.ProducerTransactionTimeout.IsNull() {
+		*producerTransactionTimeout = r.Config.ProducerTransactionTimeout.ValueInt64()
+	} else {
+		producerTransactionTimeout = nil
+	}
+	producerTransactional := new(bool)
+	if !r.Config.ProducerTransactional.IsUnknown() && !r.Config.ProducerTransactional.IsNull() {
+		*producerTransactional = r.Config.ProducerTransactional.ValueBool()
+	} else {
+		producerTransactional = nil
+	}
+	producerTransactionalIDPrefix := new(string)
+	if !r.Config.ProducerTransactionalIDPrefix.IsUnknown() && !r.Config.ProducerTransactionalIDPrefix.IsNull() {
+		*producerTransactionalIDPrefix = r.Config.ProducerTransactionalIDPrefix.ValueString()
+	} else {
+		producerTransactionalIDPrefix = nil
 	}
 	var schemaRegistry *shared.ConfluentPluginSchemaRegistry
 	if r.Config.SchemaRegistry != nil {
@@ -1184,12 +1212,16 @@ func (r *GatewayPluginConfluentResourceModel) ToSharedConfluentPlugin(ctx contex
 		ProducerAsyncHealthProbeInterval:             producerAsyncHealthProbeInterval,
 		ProducerAsyncHealthRecoveryThreshold:         producerAsyncHealthRecoveryThreshold,
 		ProducerConfigEnabled:                        producerConfigEnabled,
+		ProducerIdempotent:                           producerIdempotent,
 		ProducerRequestAcks:                          producerRequestAcks,
 		ProducerRequestLimitsBytesPerRequest:         producerRequestLimitsBytesPerRequest,
 		ProducerRequestLimitsMessagesPerRequest:      producerRequestLimitsMessagesPerRequest,
 		ProducerRequestRetriesBackoffTimeout:         producerRequestRetriesBackoffTimeout,
 		ProducerRequestRetriesMaxAttempts:            producerRequestRetriesMaxAttempts,
 		ProducerRequestTimeout:                       producerRequestTimeout,
+		ProducerTransactionTimeout:                   producerTransactionTimeout,
+		ProducerTransactional:                        producerTransactional,
+		ProducerTransactionalIDPrefix:                producerTransactionalIDPrefix,
 		SchemaRegistry:                               schemaRegistry,
 		Security:                                     security,
 		Timeout:                                      timeout1,

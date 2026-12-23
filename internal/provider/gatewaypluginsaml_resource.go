@@ -602,6 +602,12 @@ func (r *GatewayPluginSamlResource) Schema(ctx context.Context, req resource.Sch
 						Optional:    true,
 						Description: `The private key for signing requests.  If this parameter is set, requests sent to the IdP are signed.  The ` + "`" + `request_signing_certificate` + "`" + ` parameter must be set as well.`,
 					},
+					"require_audience_restriction": schema.BoolAttribute{
+						Computed:    true,
+						Optional:    true,
+						Default:     booldefault.StaticBool(false),
+						Description: `Controls whether the assertion's audience must always be verified against the configured ` + "`" + `issuer` + "`" + `. When disabled (the default), an assertion whose ` + "`" + `saml:Conditions` + "`" + ` has no ` + "`" + `saml:AudienceRestriction` + "`" + `, or an ` + "`" + `AudienceRestriction` + "`" + ` with no ` + "`" + `saml:Audience` + "`" + ` values, is still accepted and a warning is logged. When enabled, such an assertion is rejected instead. Default: false`,
+					},
 					"response_digest_algorithm": schema.StringAttribute{
 						Computed:    true,
 						Optional:    true,

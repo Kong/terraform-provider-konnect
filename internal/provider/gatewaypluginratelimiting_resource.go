@@ -48,24 +48,24 @@ type GatewayPluginRateLimitingResource struct {
 
 // GatewayPluginRateLimitingResourceModel describes the resource data model.
 type GatewayPluginRateLimitingResourceModel struct {
-	Condition      types.String                      `tfsdk:"condition"`
-	Config         *tfTypes.RateLimitingPluginConfig `tfsdk:"config"`
-	Consumer       *tfTypes.Set                      `tfsdk:"consumer"`
-	ConsumerGroup  *tfTypes.Set                      `tfsdk:"consumer_group"`
-	ControlPlaneID types.String                      `tfsdk:"control_plane_id"`
-	CreatedAt      types.Int64                       `tfsdk:"created_at"`
-	Enabled        types.Bool                        `tfsdk:"enabled"`
-	Expressions    *tfTypes.Expressions              `tfsdk:"expressions"`
-	ID             types.String                      `tfsdk:"id"`
-	InstanceName   types.String                      `tfsdk:"instance_name"`
-	Ordering       *tfTypes.ACLPluginOrdering        `tfsdk:"ordering"`
-	Partials       []tfTypes.ACLPluginPartials       `tfsdk:"partials"`
-	Protocols      []types.String                    `tfsdk:"protocols"`
-	Route          *tfTypes.Set                      `tfsdk:"route"`
-	Service        *tfTypes.Set                      `tfsdk:"service"`
-	Tags           []types.String                    `tfsdk:"tags"`
-	UpdatedAt      types.Int64                       `tfsdk:"updated_at"`
-	Workspace      types.String                      `tfsdk:"workspace"`
+	Condition      types.String                           `tfsdk:"condition"`
+	Config         *tfTypes.RateLimitingPluginConfig      `tfsdk:"config"`
+	Consumer       *tfTypes.Set                           `tfsdk:"consumer"`
+	ConsumerGroup  *tfTypes.Set                           `tfsdk:"consumer_group"`
+	ControlPlaneID types.String                           `tfsdk:"control_plane_id"`
+	CreatedAt      types.Int64                            `tfsdk:"created_at"`
+	Enabled        types.Bool                             `tfsdk:"enabled"`
+	Expressions    *tfTypes.RateLimitingPluginExpressions `tfsdk:"expressions"`
+	ID             types.String                           `tfsdk:"id"`
+	InstanceName   types.String                           `tfsdk:"instance_name"`
+	Ordering       *tfTypes.ACLPluginOrdering             `tfsdk:"ordering"`
+	Partials       []tfTypes.ACLPluginPartials            `tfsdk:"partials"`
+	Protocols      []types.String                         `tfsdk:"protocols"`
+	Route          *tfTypes.Set                           `tfsdk:"route"`
+	Service        *tfTypes.Set                           `tfsdk:"service"`
+	Tags           []types.String                         `tfsdk:"tags"`
+	UpdatedAt      types.Int64                            `tfsdk:"updated_at"`
+	Workspace      types.String                           `tfsdk:"workspace"`
 }
 
 func (r *GatewayPluginRateLimitingResource) Metadata(ctx context.Context, req resource.MetadataRequest, resp *resource.MetadataResponse) {

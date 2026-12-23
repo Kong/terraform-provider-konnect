@@ -255,6 +255,39 @@ func (e *RedactType) IsExact() bool {
 	return false
 }
 
+// AiSanitizerPluginRejectionMode - Controls block response format and status code. 'none' returns 400 with plain text block reason, 'stealth' 403 without details and 'verbose' returns 403 with rich JSON details.In streaming mode, the final SSE chunk includes finish_reason='blocked_by_guard' and 'verbose' will include a 'guardrail_result' metadata entry under 'data.choices[0]' in OpenAI format.
+type AiSanitizerPluginRejectionMode string
+
+const (
+	AiSanitizerPluginRejectionModeNone    AiSanitizerPluginRejectionMode = "none"
+	AiSanitizerPluginRejectionModeStealth AiSanitizerPluginRejectionMode = "stealth"
+	AiSanitizerPluginRejectionModeVerbose AiSanitizerPluginRejectionMode = "verbose"
+)
+
+func (e AiSanitizerPluginRejectionMode) ToPointer() *AiSanitizerPluginRejectionMode {
+	return &e
+}
+
+// AiSanitizerPluginRejectionModeValues returns every known AiSanitizerPluginRejectionMode value in schema order.
+func AiSanitizerPluginRejectionModeValues() []AiSanitizerPluginRejectionMode {
+	return []AiSanitizerPluginRejectionMode{
+		AiSanitizerPluginRejectionModeNone,
+		AiSanitizerPluginRejectionModeStealth,
+		AiSanitizerPluginRejectionModeVerbose,
+	}
+}
+
+// IsExact returns true if the value matches a known enum value, false otherwise.
+func (e *AiSanitizerPluginRejectionMode) IsExact() bool {
+	if e != nil {
+		switch *e {
+		case "none", "stealth", "verbose":
+			return true
+		}
+	}
+	return false
+}
+
 // SanitizationMode - The sanitization mode to use for the request
 type SanitizationMode string
 
@@ -295,6 +328,8 @@ type AiSanitizerPluginConfig struct {
 	Anonymize []Anonymize `json:"anonymize,omitempty"`
 	// Whether to block requests containing PII data
 	BlockIfDetected *bool `default:"false" json:"block_if_detected"`
+	// If true, the guardrail will not block the request or response. Sanitization data and details will still be visible via kong logs. You can expect this field to work coherently with `sanitization_mode` parameter.
+	ContinueOnDetection *bool `default:"false" json:"continue_on_detection"`
 	// List of custom patterns to be used for anonymization
 	CustomPatterns []CustomPatterns `json:"custom_patterns"`
 	// The host of the sanitizer
@@ -307,6 +342,8 @@ type AiSanitizerPluginConfig struct {
 	RecoverRedacted *bool `default:"true" json:"recover_redacted"`
 	// What value to be used to redacted to
 	RedactType *RedactType `default:"placeholder" json:"redact_type"`
+	// Controls block response format and status code. 'none' returns 400 with plain text block reason, 'stealth' 403 without details and 'verbose' returns 403 with rich JSON details.In streaming mode, the final SSE chunk includes finish_reason='blocked_by_guard' and 'verbose' will include a 'guardrail_result' metadata entry under 'data.choices[0]' in OpenAI format.
+	RejectionMode *AiSanitizerPluginRejectionMode `default:"none" json:"rejection_mode"`
 	// The sanitization mode to use for the request
 	SanitizationMode *SanitizationMode `default:"INPUT" json:"sanitization_mode"`
 	// The protocol can be http and https
@@ -315,7 +352,7 @@ type AiSanitizerPluginConfig struct {
 	SkipLoggingSanitizedItems *bool `default:"false" json:"skip_logging_sanitized_items"`
 	// Stop processing if an error occurs.
 	StopOnError *bool `default:"true" json:"stop_on_error"`
-	// Connection timeout with the sanitizer
+	// Connection timeout with the sanitizer service.
 	Timeout *float64 `default:"10000" json:"timeout"`
 }
 
@@ -349,6 +386,13 @@ func (a *AiSanitizerPluginConfig) GetBlockIfDetected() *bool {
 		return nil
 	}
 	return a.BlockIfDetected
+}
+
+func (a *AiSanitizerPluginConfig) GetContinueOnDetection() *bool {
+	if a == nil {
+		return nil
+	}
+	return a.ContinueOnDetection
 }
 
 func (a *AiSanitizerPluginConfig) GetCustomPatterns() []CustomPatterns {
@@ -391,6 +435,13 @@ func (a *AiSanitizerPluginConfig) GetRedactType() *RedactType {
 		return nil
 	}
 	return a.RedactType
+}
+
+func (a *AiSanitizerPluginConfig) GetRejectionMode() *AiSanitizerPluginRejectionMode {
+	if a == nil {
+		return nil
+	}
+	return a.RejectionMode
 }
 
 func (a *AiSanitizerPluginConfig) GetSanitizationMode() *SanitizationMode {

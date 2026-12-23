@@ -6,7 +6,7 @@ import (
 	"github.com/hashicorp/terraform-plugin-framework/types"
 )
 
-type RateLimitingAdvancedPluginExpressions struct {
-	CustomKey types.String   `tfsdk:"custom_key"`
-	Limit     []types.String `tfsdk:"limit"`
+type BasicAuthPluginPrincipalsCache struct {
+	Pepper types.String          `tfsdk:"pepper"`
+	Redis  *PartialVectordbRedis `tfsdk:"redis"`
 }

@@ -16,7 +16,7 @@ terraform {
   required_providers {
     konnect = {
       source  = "kong/konnect"
-      version = "3.32.0"
+      version = "3.33.0"
     }
   }
 }

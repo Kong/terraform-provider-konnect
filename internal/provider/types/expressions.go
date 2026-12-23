@@ -7,11 +7,6 @@ import (
 )
 
 type Expressions struct {
-	CustomKey types.String `tfsdk:"custom_key"`
-	Day       types.String `tfsdk:"day"`
-	Hour      types.String `tfsdk:"hour"`
-	Minute    types.String `tfsdk:"minute"`
-	Month     types.String `tfsdk:"month"`
-	Second    types.String `tfsdk:"second"`
-	Year      types.String `tfsdk:"year"`
+	CustomKey types.String   `tfsdk:"custom_key"`
+	Limit     []types.String `tfsdk:"limit"`
 }

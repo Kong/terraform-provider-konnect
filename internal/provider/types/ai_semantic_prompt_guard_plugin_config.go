@@ -7,11 +7,13 @@ import (
 )
 
 type AiSemanticPromptGuardPluginConfig struct {
-	Embeddings         *PartialEmbeddingsConfig `tfsdk:"embeddings"`
-	GenaiCategory      types.String             `tfsdk:"genai_category"`
-	LlmFormat          types.String             `tfsdk:"llm_format"`
-	MaxRequestBodySize types.Int64              `tfsdk:"max_request_body_size"`
-	Rules              *Rules                   `tfsdk:"rules"`
-	Search             *Search                  `tfsdk:"search"`
-	Vectordb           *PartialVectordbConfig   `tfsdk:"vectordb"`
+	ContinueOnDetection types.Bool               `tfsdk:"continue_on_detection"`
+	Embeddings          *PartialEmbeddingsConfig `tfsdk:"embeddings"`
+	GenaiCategory       types.String             `tfsdk:"genai_category"`
+	LlmFormat           types.String             `tfsdk:"llm_format"`
+	MaxRequestBodySize  types.Int64              `tfsdk:"max_request_body_size"`
+	RejectionMode       types.String             `tfsdk:"rejection_mode"`
+	Rules               *Rules                   `tfsdk:"rules"`
+	Search              *Search                  `tfsdk:"search"`
+	Vectordb            *PartialVectordbConfig   `tfsdk:"vectordb"`
 }

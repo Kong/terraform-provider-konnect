@@ -74,6 +74,79 @@ resource "konnect_gateway_plugin_basic_auth" "my_gatewaypluginbasicauth" {
       enabled       = false
       error_on_miss = true
     }
+    principals_cache = {
+      pepper = "...my_pepper..."
+      redis = {
+        cloud_authentication = {
+          auth_provider            = "aws"
+          aws_access_key_id        = "...my_aws_access_key_id..."
+          aws_assume_role_arn      = "...my_aws_assume_role_arn..."
+          aws_cache_name           = "...my_aws_cache_name..."
+          aws_is_serverless        = true
+          aws_region               = "...my_aws_region..."
+          aws_role_session_name    = "...my_aws_role_session_name..."
+          aws_secret_access_key    = "...my_aws_secret_access_key..."
+          azure_client_id          = "...my_azure_client_id..."
+          azure_client_secret      = "...my_azure_client_secret..."
+          azure_tenant_id          = "...my_azure_tenant_id..."
+          gcp_service_account_json = "...my_gcp_service_account_json..."
+          oauth = {
+            auth_method           = "client_secret_post"
+            client_id             = "...my_client_id..."
+            client_secret         = "...my_client_secret..."
+            client_secret_jwt_alg = "HS512"
+            grant_type            = "client_credentials"
+            password              = "...my_password..."
+            redis_username        = "...my_redis_username..."
+            redis_username_claim  = "...my_redis_username_claim..."
+            scopes = [
+              "..."
+            ]
+            ssl_verify     = true
+            timeout        = 10000
+            token_endpoint = "...my_token_endpoint..."
+            token_headers = {
+              key = "value"
+            }
+            token_post_args = {
+              key = "value"
+            }
+            username = "...my_username..."
+          }
+        }
+        cluster_max_redirections = 5
+        cluster_nodes = [
+          {
+            ip   = "127.0.0.1"
+            port = 6379
+          }
+        ]
+        connect_timeout       = 2000
+        connection_is_proxied = false
+        database              = 0
+        host                  = "127.0.0.1"
+        keepalive_backlog     = 967152647
+        keepalive_pool_size   = 256
+        password              = "...my_password..."
+        port                  = "6379"
+        read_timeout          = 2000
+        send_timeout          = 2000
+        sentinel_master       = "...my_sentinel_master..."
+        sentinel_nodes = [
+          {
+            host = "127.0.0.1"
+            port = 6379
+          }
+        ]
+        sentinel_password = "...my_sentinel_password..."
+        sentinel_role     = "any"
+        sentinel_username = "...my_sentinel_username..."
+        server_name       = "...my_server_name..."
+        ssl               = false
+        ssl_verify        = true
+        username          = "...my_username..."
+      }
+    }
     realm = "service"
   }
   control_plane_id = "9524ec7d-36d9-465d-a8c5-83a3c9390458"
@@ -150,6 +223,7 @@ Optional:
 - `brute_force_protection` (Attributes) (see [below for nested schema](#nestedatt--config--brute_force_protection))
 - `hide_credentials` (Boolean) An optional boolean value telling the plugin to show or hide the credential from the upstream service. If `true`, the plugin will strip the credential from the request (i.e. the `Authorization` header) before proxying it. Default: false
 - `principals` (Attributes) (see [below for nested schema](#nestedatt--config--principals))
+- `principals_cache` (Attributes) Configuration for the shared Kong Identity principal cache. The shared cache lets gateway nodes use each other's Kong Identity answers. (see [below for nested schema](#nestedatt--config--principals_cache))
 - `realm` (String) When authentication fails the plugin sends `WWW-Authenticate` header with `realm` attribute value. Default: "service"
 
 <a id="nestedatt--config--brute_force_protection"></a>
@@ -228,6 +302,104 @@ Optional:
 - `directory` (String) The Kong Identity directory instance to authenticate against. Default: "default"
 - `enabled` (Boolean) When true, authenticate against Kong Identity instead of local credentials. Default: false
 - `error_on_miss` (Boolean) When true (default), return 401 if no matching principal is found in Kong Identity. When false, allow the request to continue unauthenticated instead. Default: true
+
+
+<a id="nestedatt--config--principals_cache"></a>
+### Nested Schema for `config.principals_cache`
+
+Optional:
+
+- `pepper` (String) The secret key for the HMAC-SHA256 that names the entries in the shared principal cache. Use the same value on all plugin instances that share the cache. A Redis dump cannot be read back to credentials without this value. If you change the value, the shared cache starts empty.
+- `redis` (Attributes) The Redis connection for the shared principal cache. If you do not set it, each node uses only its own cache. (see [below for nested schema](#nestedatt--config--principals_cache--redis))
+
+<a id="nestedatt--config--principals_cache--redis"></a>
+### Nested Schema for `config.principals_cache.redis`
+
+Optional:
+
+- `cloud_authentication` (Attributes) Cloud auth related configs for connecting to a Cloud Provider's Redis instance. (see [below for nested schema](#nestedatt--config--principals_cache--redis--cloud_authentication))
+- `cluster_max_redirections` (Number) Maximum retry attempts for redirection. Default: 5
+- `cluster_nodes` (Attributes List) Cluster addresses to use for Redis connections when the `redis` strategy is defined. Defining this field implies using a Redis Cluster. The minimum length of the array is 1 element. (see [below for nested schema](#nestedatt--config--principals_cache--redis--cluster_nodes))
+- `connect_timeout` (Number) An integer representing a timeout in milliseconds. Must be between 0 and 2^31-2. Default: 2000
+- `connection_is_proxied` (Boolean) If the connection to Redis is proxied (e.g. Envoy), set it `true`. Set the `host` and `port` to point to the proxy address. Default: false
+- `database` (Number) Database to use for the Redis connection when using the `redis` strategy. Default: 0
+- `host` (String) A string representing a host name, such as example.com. Default: "127.0.0.1"
+- `keepalive_backlog` (Number) Limits the total number of opened connections for a pool. If the connection pool is full, connection queues above the limit go into the backlog queue. If the backlog queue is full, subsequent connect operations fail and return `nil`. Queued operations (subject to set timeouts) resume once the number of connections in the pool is less than `keepalive_pool_size`. If latency is high or throughput is low, try increasing this value. Empirically, this value is larger than `keepalive_pool_size`.
+- `keepalive_pool_size` (Number) The size limit for every cosocket connection pool associated with every remote server, per worker process. If neither `keepalive_pool_size` nor `keepalive_backlog` is specified, no pool is created. If `keepalive_pool_size` isn't specified but `keepalive_backlog` is specified, then the pool uses the default value. Try to increase (e.g. 512) this value if latency is high or throughput is low. Default: 256
+- `password` (String) Password to use for Redis connections. If undefined, no AUTH commands are sent to Redis.
+- `port` (String) An integer representing a port number between 0 and 65535, inclusive. Default: "6379"
+- `read_timeout` (Number) An integer representing a timeout in milliseconds. Must be between 0 and 2^31-2. Default: 2000
+- `send_timeout` (Number) An integer representing a timeout in milliseconds. Must be between 0 and 2^31-2. Default: 2000
+- `sentinel_master` (String) Sentinel master to use for Redis connections. Defining this value implies using Redis Sentinel.
+- `sentinel_nodes` (Attributes List) Sentinel node addresses to use for Redis connections when the `redis` strategy is defined. Defining this field implies using a Redis Sentinel. The minimum length of the array is 1 element. (see [below for nested schema](#nestedatt--config--principals_cache--redis--sentinel_nodes))
+- `sentinel_password` (String) Sentinel password to authenticate with a Redis Sentinel instance. If undefined, no AUTH commands are sent to Redis Sentinels.
+- `sentinel_role` (String) Sentinel role to use for Redis connections when the `redis` strategy is defined. Defining this value implies using Redis Sentinel. possible known values include one of ["any", "master", "slave"]
+- `sentinel_username` (String) Sentinel username to authenticate with a Redis Sentinel instance. If undefined, ACL authentication won't be performed. This requires Redis v6.2.0+.
+- `server_name` (String) A string representing an SNI (server name indication) value for TLS.
+- `ssl` (Boolean) If set to true, uses SSL to connect to Redis. Default: false
+- `ssl_verify` (Boolean) If set to true, verifies the validity of the server SSL certificate. If setting this parameter, also configure `lua_ssl_trusted_certificate` in `kong.conf` to specify the CA (or server) certificate used by your Redis server. You may also need to configure `lua_ssl_verify_depth` accordingly. Default: true
+- `username` (String) Username to use for Redis connections. If undefined, ACL authentication won't be performed. This requires Redis v6.0.0+. To be compatible with Redis v5.x.y, you can set it to `default`.
+
+<a id="nestedatt--config--principals_cache--redis--cloud_authentication"></a>
+### Nested Schema for `config.principals_cache.redis.cloud_authentication`
+
+Optional:
+
+- `auth_provider` (String) Auth providers to be used to authenticate to a Cloud Provider's Redis instance. possible known values include one of ["aws", "azure", "gcp", "oauth"]
+- `aws_access_key_id` (String) AWS Access Key ID to be used for authentication when `auth_provider` is set to `aws`.
+- `aws_assume_role_arn` (String) The ARN of the IAM role to assume for generating ElastiCache IAM authentication tokens.
+- `aws_cache_name` (String) The name of the AWS Elasticache cluster when `auth_provider` is set to `aws`.
+- `aws_is_serverless` (Boolean) This flag specifies whether the cluster is serverless when auth_provider is set to `aws`. Default: true
+- `aws_region` (String) The region of the AWS ElastiCache cluster when `auth_provider` is set to `aws`.
+- `aws_role_session_name` (String) The session name for the temporary credentials when assuming the IAM role.
+- `aws_secret_access_key` (String) AWS Secret Access Key to be used for authentication when `auth_provider` is set to `aws`.
+- `azure_client_id` (String) Azure Client ID to be used for authentication when `auth_provider` is set to `azure`.
+- `azure_client_secret` (String) Azure Client Secret to be used for authentication when `auth_provider` is set to `azure`.
+- `azure_tenant_id` (String) Azure Tenant ID to be used for authentication when `auth_provider` is set to `azure`.
+- `gcp_service_account_json` (String) GCP Service Account JSON to be used for authentication when `auth_provider` is set to `gcp`.
+- `oauth` (Attributes) OAuth 2.0 client configuration used to authenticate to Redis when `auth_provider` is set to `oauth`. (see [below for nested schema](#nestedatt--config--principals_cache--redis--cloud_authentication--oauth))
+
+<a id="nestedatt--config--principals_cache--redis--cloud_authentication--oauth"></a>
+### Nested Schema for `config.principals_cache.redis.cloud_authentication.oauth`
+
+Optional:
+
+- `auth_method` (String) Client authentication method used against the token endpoint. possible known values include one of ["client_secret_basic", "client_secret_jwt", "client_secret_post"]; Default: "client_secret_post"
+- `client_id` (String) OAuth 2.0 client ID.
+- `client_secret` (String) OAuth 2.0 client secret.
+- `client_secret_jwt_alg` (String) Signing algorithm used for `client_secret_jwt` client authentication. possible known values include one of ["HS256", "HS512"]; Default: "HS512"
+- `grant_type` (String) OAuth 2.0 grant type used to request access tokens. possible known values include one of ["client_credentials", "password"]; Default: "client_credentials"
+- `password` (String) Resource owner password, used with the `password` grant type.
+- `redis_username` (String) Static Redis ACL username sent with `AUTH <username> <token>`.
+- `redis_username_claim` (String) JWT claim in the access token used to derive the Redis ACL username (for example, `oid` for Microsoft Entra ID).
+- `scopes` (List of String) OAuth 2.0 scopes to request. Default: []
+- `ssl_verify` (Boolean) Whether to verify the TLS certificate of the token endpoint. Default: true
+- `timeout` (Number) Timeout, in milliseconds, for requests to the token endpoint. Default: 10000
+- `token_endpoint` (String) OAuth 2.0 token endpoint URL used to request access tokens.
+- `token_headers` (Map of String) Additional HTTP headers to send with the token request.
+- `token_post_args` (Map of String) Additional POST body arguments to send with the token request.
+- `username` (String) Resource owner username, used with the `password` grant type.
+
+
+
+<a id="nestedatt--config--principals_cache--redis--cluster_nodes"></a>
+### Nested Schema for `config.principals_cache.redis.cluster_nodes`
+
+Optional:
+
+- `ip` (String) A string representing a host name, such as example.com. Default: "127.0.0.1"
+- `port` (Number) An integer representing a port number between 0 and 65535, inclusive. Default: 6379
+
+
+<a id="nestedatt--config--principals_cache--redis--sentinel_nodes"></a>
+### Nested Schema for `config.principals_cache.redis.sentinel_nodes`
+
+Optional:
+
+- `host` (String) A string representing a host name, such as example.com. Default: "127.0.0.1"
+- `port` (Number) An integer representing a port number between 0 and 65535, inclusive. Default: 6379
+
+
 
 
 

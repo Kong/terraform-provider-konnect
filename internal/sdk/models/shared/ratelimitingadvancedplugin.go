@@ -244,6 +244,41 @@ func (e *RateLimitingAdvancedPluginIdentifier) IsExact() bool {
 	return false
 }
 
+// MissingIdentifierBehavior - What to do when `identifier` cannot resolve a value for the request. `ip` falls back to the client IP address. `reject` responds with `403 Forbidden` and does not count the request. `skip` lets the request through without counting it. `fixed_key` counts the request under one shared, fixed key.
+type MissingIdentifierBehavior string
+
+const (
+	MissingIdentifierBehaviorFixedKey MissingIdentifierBehavior = "fixed_key"
+	MissingIdentifierBehaviorIP       MissingIdentifierBehavior = "ip"
+	MissingIdentifierBehaviorReject   MissingIdentifierBehavior = "reject"
+	MissingIdentifierBehaviorSkip     MissingIdentifierBehavior = "skip"
+)
+
+func (e MissingIdentifierBehavior) ToPointer() *MissingIdentifierBehavior {
+	return &e
+}
+
+// MissingIdentifierBehaviorValues returns every known MissingIdentifierBehavior value in schema order.
+func MissingIdentifierBehaviorValues() []MissingIdentifierBehavior {
+	return []MissingIdentifierBehavior{
+		MissingIdentifierBehaviorFixedKey,
+		MissingIdentifierBehaviorIP,
+		MissingIdentifierBehaviorReject,
+		MissingIdentifierBehaviorSkip,
+	}
+}
+
+// IsExact returns true if the value matches a known enum value, false otherwise.
+func (e *MissingIdentifierBehavior) IsExact() bool {
+	if e != nil {
+		switch *e {
+		case "fixed_key", "ip", "reject", "skip":
+			return true
+		}
+	}
+	return false
+}
+
 // RateLimitingAdvancedPluginAuthProvider - Auth providers to be used to authenticate to a Cloud Provider's Redis instance.
 type RateLimitingAdvancedPluginAuthProvider string
 
@@ -1143,7 +1178,7 @@ type RateLimitingAdvancedPluginConfig struct {
 	CustomKey *string `default:"null" json:"custom_key"`
 	// The shared dictionary where counters are stored. When the plugin is configured to synchronize counter data externally (that is `config.strategy` is `cluster` or `redis` and `config.sync_rate` isn't `-1`), this dictionary serves as a buffer to populate counters in the data store on each synchronization cycle.
 	DictionaryName *string `default:"kong_rate_limiting_counters" json:"dictionary_name"`
-	// If set to `true`, this doesn't count denied requests (status = `429`). If set to `false`, all requests, including denied ones, are counted. This parameter only affects the `sliding` window_type.
+	// If set to `true`, the counters incremented by this instance are rolled back if the request ends up with being denied (by itself or by another instance). If set to `false`, the counters incremented by this instance are not rolled back on denial.
 	DisablePenalty *bool `default:"false" json:"disable_penalty"`
 	// Determines if consumer groups are allowed to override the rate limiting settings for the given Route or Service. Flipping `enforce_consumer_groups` from `true` to `false` disables the group override, but does not clear the list of consumer groups. You can then flip `enforce_consumer_groups` to `true` to re-enforce the groups.
 	EnforceConsumerGroups *bool `default:"false" json:"enforce_consumer_groups"`
@@ -1161,6 +1196,8 @@ type RateLimitingAdvancedPluginConfig struct {
 	Limit []float64 `json:"limit"`
 	// The shared dictionary where concurrency control locks are stored. The default shared dictionary is `kong_locks`. The shared dictionary should be declare in nginx-kong.conf.
 	LockDictionaryName *string `default:"kong_locks" json:"lock_dictionary_name"`
+	// What to do when `identifier` cannot resolve a value for the request. `ip` falls back to the client IP address. `reject` responds with `403 Forbidden` and does not count the request. `skip` lets the request through without counting it. `fixed_key` counts the request under one shared, fixed key.
+	MissingIdentifierBehavior *MissingIdentifierBehavior `default:"ip" json:"missing_identifier_behavior"`
 	// Specifies the rate-limiting namespace for this plugin instance. A namespace acts as a logical grouping for configuration and counter data used by the rate-limiting algorithm. Namespaces define how and where counter data is stored and synchronized. When multiple plugin instances share the same namespace, they also share the same rate-limiting counters and synchronization configuration. Conversely, using different namespaces ensures that each plugin instance maintains its own independent counters.
 	Namespace *string `default:"null" json:"namespace"`
 	// A string representing a URL path, such as /path/to/resource. Must start with a forward slash (/) and must not contain empty segments (i.e., two consecutive forward slashes).
@@ -1286,6 +1323,13 @@ func (r *RateLimitingAdvancedPluginConfig) GetLockDictionaryName() *string {
 		return nil
 	}
 	return r.LockDictionaryName
+}
+
+func (r *RateLimitingAdvancedPluginConfig) GetMissingIdentifierBehavior() *MissingIdentifierBehavior {
+	if r == nil {
+		return nil
+	}
+	return r.MissingIdentifierBehavior
 }
 
 func (r *RateLimitingAdvancedPluginConfig) GetNamespace() *string {

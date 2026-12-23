@@ -16,10 +16,12 @@ type AiAzureContentSafetyPluginConfig struct {
 	Categories              []Categories   `tfsdk:"categories"`
 	ContentSafetyKey        types.String   `tfsdk:"content_safety_key"`
 	ContentSafetyURL        types.String   `tfsdk:"content_safety_url"`
+	ContinueOnDetection     types.Bool     `tfsdk:"continue_on_detection"`
 	GuardingMode            types.String   `tfsdk:"guarding_mode"`
 	HaltOnBlocklistHit      types.Bool     `tfsdk:"halt_on_blocklist_hit"`
 	LogBlockedContent       types.Bool     `tfsdk:"log_blocked_content"`
 	OutputType              types.String   `tfsdk:"output_type"`
+	RejectionMode           types.String   `tfsdk:"rejection_mode"`
 	ResponseBufferSize      types.Float64  `tfsdk:"response_buffer_size"`
 	RevealFailureReason     types.Bool     `tfsdk:"reveal_failure_reason"`
 	SslVerify               types.Bool     `tfsdk:"ssl_verify"`

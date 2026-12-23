@@ -7,14 +7,16 @@ import (
 )
 
 type Call struct {
-	Input         types.String               `tfsdk:"input"`
-	Inputs        *NodesInputs               `tfsdk:"inputs"`
-	Method        types.String               `tfsdk:"method"`
-	Name          types.String               `tfsdk:"name"`
-	Output        types.String               `tfsdk:"output"`
-	Outputs       *DatakitPluginNodesOutputs `tfsdk:"outputs"`
-	SslServerName types.String               `tfsdk:"ssl_server_name"`
-	SslVerify     types.Bool                 `tfsdk:"ssl_verify"`
-	Timeout       types.Int64                `tfsdk:"timeout"`
-	URL           types.String               `tfsdk:"url"`
+	ContinueOnError types.Bool                 `tfsdk:"continue_on_error"`
+	Input           types.String               `tfsdk:"input"`
+	Inputs          *NodesInputs               `tfsdk:"inputs"`
+	Method          types.String               `tfsdk:"method"`
+	Name            types.String               `tfsdk:"name"`
+	Output          types.String               `tfsdk:"output"`
+	Outputs         *DatakitPluginNodesOutputs `tfsdk:"outputs"`
+	Retry           *Retry                     `tfsdk:"retry"`
+	SslServerName   types.String               `tfsdk:"ssl_server_name"`
+	SslVerify       types.Bool                 `tfsdk:"ssl_verify"`
+	Timeout         types.Int64                `tfsdk:"timeout"`
+	URL             types.String               `tfsdk:"url"`
 }

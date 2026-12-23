@@ -48,7 +48,9 @@ resource "konnect_gateway_plugin_metering_and_billing" "my_gatewaypluginmetering
       field            = "...my_field..."
       look_up_value_in = "consumer"
     }
-    timeout = 10000
+    subject_advanced  = "...my_subject_advanced..."
+    timeout           = 10000
+    use_cluster_proxy = false
   }
   consumer = {
     id = "...my_id..."
@@ -56,8 +58,11 @@ resource "konnect_gateway_plugin_metering_and_billing" "my_gatewaypluginmetering
   control_plane_id = "9524ec7d-36d9-465d-a8c5-83a3c9390458"
   created_at       = 1
   enabled          = true
-  id               = "...my_id..."
-  instance_name    = "...my_instance_name..."
+  expressions = {
+    subject_advanced = "...my_subject_advanced..."
+  }
+  id            = "...my_id..."
+  instance_name = "...my_instance_name..."
   ordering = {
     after = {
       access = [
@@ -108,6 +113,7 @@ resource "konnect_gateway_plugin_metering_and_billing" "my_gatewaypluginmetering
 - `consumer` (Attributes) If set, the plugin will activate only for requests where the specified has been authenticated. (Note that some plugins can not be restricted to consumers this way.). Leave unset for the plugin to activate regardless of the authenticated Consumer. (see [below for nested schema](#nestedatt--consumer))
 - `created_at` (Number) Unix epoch when the resource was created.
 - `enabled` (Boolean) Whether the plugin is applied. Default: true
+- `expressions` (Attributes) (see [below for nested schema](#nestedatt--expressions))
 - `id` (String) A string representing a UUID (universally unique identifier).
 - `instance_name` (String) A unique string representing a UTF-8 encoded name.
 - `ordering` (Attributes) (see [below for nested schema](#nestedatt--ordering))
@@ -137,7 +143,9 @@ Optional:
 - `queue` (Attributes) (see [below for nested schema](#nestedatt--config--queue))
 - `ssl_verify` (Boolean) Verify the TLS certificate presented by the ingest endpoint. Default: true
 - `subject` (Attributes) The subject identifies who gets billed for each request. Choose where the plugin should look for the customer identifier. (see [below for nested schema](#nestedatt--config--subject))
+- `subject_advanced` (String) Overrides the billing subject computed from `subject` with a literal value for this request.
 - `timeout` (Number) Maximum time in milliseconds to wait for a response from the ingest endpoint. Default: 10000
+- `use_cluster_proxy` (Boolean) Send usage events through the data plane's `proxy_server` when `cluster_use_proxy` is enabled. Only an `http://` `proxy_server` is supported. Default: false
 
 <a id="nestedatt--config--attributes"></a>
 ### Nested Schema for `config.attributes`
@@ -182,6 +190,14 @@ Optional:
 Optional:
 
 - `id` (String)
+
+
+<a id="nestedatt--expressions"></a>
+### Nested Schema for `expressions`
+
+Optional:
+
+- `subject_advanced` (String)
 
 
 <a id="nestedatt--ordering"></a>
