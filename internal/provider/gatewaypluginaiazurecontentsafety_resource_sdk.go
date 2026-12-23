@@ -46,6 +46,7 @@ func (r *GatewayPluginAiAzureContentSafetyResourceModel) RefreshFromSharedAiAzur
 		}
 		r.Config.ContentSafetyKey = types.StringPointerValue(resp.Config.ContentSafetyKey)
 		r.Config.ContentSafetyURL = types.StringValue(resp.Config.ContentSafetyURL)
+		r.Config.ContinueOnDetection = types.BoolPointerValue(resp.Config.ContinueOnDetection)
 		if resp.Config.GuardingMode != nil {
 			r.Config.GuardingMode = types.StringValue(string(*resp.Config.GuardingMode))
 		} else {
@@ -57,6 +58,11 @@ func (r *GatewayPluginAiAzureContentSafetyResourceModel) RefreshFromSharedAiAzur
 			r.Config.OutputType = types.StringValue(string(*resp.Config.OutputType))
 		} else {
 			r.Config.OutputType = types.StringNull()
+		}
+		if resp.Config.RejectionMode != nil {
+			r.Config.RejectionMode = types.StringValue(string(*resp.Config.RejectionMode))
+		} else {
+			r.Config.RejectionMode = types.StringNull()
 		}
 		r.Config.ResponseBufferSize = types.Float64PointerValue(resp.Config.ResponseBufferSize)
 		r.Config.RevealFailureReason = types.BoolPointerValue(resp.Config.RevealFailureReason)
@@ -396,6 +402,12 @@ func (r *GatewayPluginAiAzureContentSafetyResourceModel) ToSharedAiAzureContentS
 	var contentSafetyURL string
 	contentSafetyURL = r.Config.ContentSafetyURL.ValueString()
 
+	continueOnDetection := new(bool)
+	if !r.Config.ContinueOnDetection.IsUnknown() && !r.Config.ContinueOnDetection.IsNull() {
+		*continueOnDetection = r.Config.ContinueOnDetection.ValueBool()
+	} else {
+		continueOnDetection = nil
+	}
 	guardingMode := new(shared.AiAzureContentSafetyPluginGuardingMode)
 	if !r.Config.GuardingMode.IsUnknown() && !r.Config.GuardingMode.IsNull() {
 		*guardingMode = shared.AiAzureContentSafetyPluginGuardingMode(r.Config.GuardingMode.ValueString())
@@ -419,6 +431,12 @@ func (r *GatewayPluginAiAzureContentSafetyResourceModel) ToSharedAiAzureContentS
 		*outputType = shared.OutputType(r.Config.OutputType.ValueString())
 	} else {
 		outputType = nil
+	}
+	rejectionMode := new(shared.AiAzureContentSafetyPluginRejectionMode)
+	if !r.Config.RejectionMode.IsUnknown() && !r.Config.RejectionMode.IsNull() {
+		*rejectionMode = shared.AiAzureContentSafetyPluginRejectionMode(r.Config.RejectionMode.ValueString())
+	} else {
+		rejectionMode = nil
 	}
 	responseBufferSize := new(float64)
 	if !r.Config.ResponseBufferSize.IsUnknown() && !r.Config.ResponseBufferSize.IsNull() {
@@ -460,10 +478,12 @@ func (r *GatewayPluginAiAzureContentSafetyResourceModel) ToSharedAiAzureContentS
 		Categories:              categories,
 		ContentSafetyKey:        contentSafetyKey,
 		ContentSafetyURL:        contentSafetyURL,
+		ContinueOnDetection:     continueOnDetection,
 		GuardingMode:            guardingMode,
 		HaltOnBlocklistHit:      haltOnBlocklistHit,
 		LogBlockedContent:       logBlockedContent,
 		OutputType:              outputType,
+		RejectionMode:           rejectionMode,
 		ResponseBufferSize:      responseBufferSize,
 		RevealFailureReason:     revealFailureReason,
 		SslVerify:               sslVerify,

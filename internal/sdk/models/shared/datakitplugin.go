@@ -127,6 +127,8 @@ func (d *DatakitPluginPartials) GetPath() string {
 type XMLToJSON struct {
 	AttributesBlockName  *string `default:"null" json:"attributes_block_name"`
 	AttributesNamePrefix *string `default:"null" json:"attributes_name_prefix"`
+	// Element paths that always serialize as a JSON array, even when the element occurs once. Each path is a '/'-separated list of element names from the document root, for example 'store/product'. When 'xpath' is set, paths start at the matched node, not the document root.
+	ForceArrayPaths []string `json:"force_array_paths,omitempty"`
 	// XML document string
 	Input *string `default:"null" json:"input"`
 	// A label that uniquely identifies the node within the plugin configuration so that it can be used for input/output connections. Must be valid `snake_case` or `kebab-case`.
@@ -164,6 +166,13 @@ func (x *XMLToJSON) GetAttributesNamePrefix() *string {
 		return nil
 	}
 	return x.AttributesNamePrefix
+}
+
+func (x *XMLToJSON) GetForceArrayPaths() []string {
+	if x == nil {
+		return nil
+	}
+	return x.ForceArrayPaths
 }
 
 func (x *XMLToJSON) GetInput() *string {
@@ -1332,6 +1341,8 @@ func (n *NodesInputs) GetURL() *string {
 type DatakitPluginNodesOutputs struct {
 	// HTTP response body
 	Body *string `default:"null" json:"body"`
+	// The reason the call failed. `nil` on a normal response. Keys: `kind` (either `"transport"` or `"decode"`) and `message` (a human-readable, redacted reason).
+	Error *string `default:"null" json:"error"`
 	// HTTP response headers
 	Headers *string `default:"null" json:"headers"`
 	// The raw, non-decoded HTTP response body
@@ -1358,6 +1369,13 @@ func (d *DatakitPluginNodesOutputs) GetBody() *string {
 	return d.Body
 }
 
+func (d *DatakitPluginNodesOutputs) GetError() *string {
+	if d == nil {
+		return nil
+	}
+	return d.Error
+}
+
 func (d *DatakitPluginNodesOutputs) GetHeaders() *string {
 	if d == nil {
 		return nil
@@ -1379,8 +1397,52 @@ func (d *DatakitPluginNodesOutputs) GetStatus() *string {
 	return d.Status
 }
 
+// Retry - Retries for a failed call. Every transport failure retries when `count` is above 0. A transport failure can happen after the upstream already processed the request, so a retry repeats it and can duplicate its side effects. Do not enable retries for a call that is not safe to repeat.
+type Retry struct {
+	// The number of extra attempts to make after the first attempt.
+	Count *int64 `default:"0" json:"count"`
+	// The wait, in seconds, before each extra attempt.
+	Interval *float64 `default:"0" json:"interval"`
+	// Response status codes that trigger a retry. Transport failures always retry when `count` is above 0, whatever this lists.
+	StatusCodes []string `json:"status_codes"`
+}
+
+func (r Retry) MarshalJSON() ([]byte, error) {
+	return utils.MarshalJSON(r, "", false)
+}
+
+func (r *Retry) UnmarshalJSON(data []byte) error {
+	if err := utils.UnmarshalJSON(data, &r, "", false, nil); err != nil {
+		return err
+	}
+	return nil
+}
+
+func (r *Retry) GetCount() *int64 {
+	if r == nil {
+		return nil
+	}
+	return r.Count
+}
+
+func (r *Retry) GetInterval() *float64 {
+	if r == nil {
+		return nil
+	}
+	return r.Interval
+}
+
+func (r *Retry) GetStatusCodes() []string {
+	if r == nil {
+		return nil
+	}
+	return r.StatusCodes
+}
+
 // Call - Make an external HTTP request
 type Call struct {
+	// Whether the node completes and continues the flow after a failed call, instead of stopping the flow with an error.
+	ContinueOnError *bool `default:"false" json:"continue_on_error"`
 	// call node input
 	Input *string `default:"null" json:"input"`
 	// call node inputs
@@ -1393,6 +1455,8 @@ type Call struct {
 	Output *string `default:"null" json:"output"`
 	// call node outputs
 	Outputs *DatakitPluginNodesOutputs `json:"outputs"`
+	// Retries for a failed call. Every transport failure retries when `count` is above 0. A transport failure can happen after the upstream already processed the request, so a retry repeats it and can duplicate its side effects. Do not enable retries for a call that is not safe to repeat.
+	Retry *Retry `json:"retry"`
 	// A string representing an SNI (server name indication) value for TLS.
 	SslServerName *string `default:"null" json:"ssl_server_name"`
 	// Whether to verify the TLS certificate when making HTTPS requests.
@@ -1414,6 +1478,13 @@ func (c *Call) UnmarshalJSON(data []byte) error {
 		return err
 	}
 	return nil
+}
+
+func (c *Call) GetContinueOnError() *bool {
+	if c == nil {
+		return nil
+	}
+	return c.ContinueOnError
 }
 
 func (c *Call) GetInput() *string {
@@ -1456,6 +1527,13 @@ func (c *Call) GetOutputs() *DatakitPluginNodesOutputs {
 		return nil
 	}
 	return c.Outputs
+}
+
+func (c *Call) GetRetry() *Retry {
+	if c == nil {
+		return nil
+	}
+	return c.Retry
 }
 
 func (c *Call) GetSslServerName() *string {

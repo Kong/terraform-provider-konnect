@@ -176,7 +176,7 @@ Required:
 Optional:
 
 - `dictionary_name` (String) The shared dictionary where counters are stored. When the plugin is configured to synchronize counter data externally (that is `config.strategy` is `cluster` or `redis` and `config.sync_rate` isn't `-1`), this dictionary serves as a buffer to populate counters in the data store on each synchronization cycle. Default: "kong_rate_limiting_counters"
-- `disable_penalty` (Boolean) If set to `true`, this doesn't count denied requests (status = `429`). If set to `false`, all requests, including denied ones, are counted. This parameter only affects the `sliding` window_type. Default: false
+- `disable_penalty` (Boolean) If set to `true`, the counters incremented by this instance are rolled back if the request ends up with being denied (by itself or by another instance). If set to `false`, the counters incremented by this instance are not rolled back on denial. Default: false
 - `error_code` (Number) Set a custom error code to return when the rate limit is exceeded. Default: 429
 - `error_message` (String) Set a custom error message to return when the rate limit is exceeded. Default: "API rate limit exceeded"
 - `hide_client_headers` (Boolean) Optionally hide informative response headers that would otherwise provide information about the current status of limits and counters. Default: false

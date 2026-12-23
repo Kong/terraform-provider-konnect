@@ -8,6 +8,7 @@ import (
 	"encoding/json"
 	"fmt"
 	"github.com/hashicorp/terraform-plugin-framework-validators/int64validator"
+	"github.com/hashicorp/terraform-plugin-framework-validators/listvalidator"
 	"github.com/hashicorp/terraform-plugin-framework-validators/stringvalidator"
 	"github.com/hashicorp/terraform-plugin-framework/attr"
 	"github.com/hashicorp/terraform-plugin-framework/path"
@@ -151,6 +152,91 @@ func (r *GatewayPluginBasicAuthResource) Schema(ctx context.Context, req resourc
 							`directory`:     types.StringType,
 							`enabled`:       types.BoolType,
 							`error_on_miss`: types.BoolType,
+						},
+					},
+					"principals_cache": types.ObjectType{
+						AttrTypes: map[string]attr.Type{
+							`pepper`: types.StringType,
+							`redis`: types.ObjectType{
+								AttrTypes: map[string]attr.Type{
+									`cloud_authentication`: types.ObjectType{
+										AttrTypes: map[string]attr.Type{
+											`auth_provider`:            types.StringType,
+											`aws_access_key_id`:        types.StringType,
+											`aws_assume_role_arn`:      types.StringType,
+											`aws_cache_name`:           types.StringType,
+											`aws_is_serverless`:        types.BoolType,
+											`aws_region`:               types.StringType,
+											`aws_role_session_name`:    types.StringType,
+											`aws_secret_access_key`:    types.StringType,
+											`azure_client_id`:          types.StringType,
+											`azure_client_secret`:      types.StringType,
+											`azure_tenant_id`:          types.StringType,
+											`gcp_service_account_json`: types.StringType,
+											`oauth`: types.ObjectType{
+												AttrTypes: map[string]attr.Type{
+													`auth_method`:           types.StringType,
+													`client_id`:             types.StringType,
+													`client_secret`:         types.StringType,
+													`client_secret_jwt_alg`: types.StringType,
+													`grant_type`:            types.StringType,
+													`password`:              types.StringType,
+													`redis_username`:        types.StringType,
+													`redis_username_claim`:  types.StringType,
+													`scopes`: types.ListType{
+														ElemType: types.StringType,
+													},
+													`ssl_verify`:     types.BoolType,
+													`timeout`:        types.Int64Type,
+													`token_endpoint`: types.StringType,
+													`token_headers`: types.MapType{
+														ElemType: types.StringType,
+													},
+													`token_post_args`: types.MapType{
+														ElemType: types.StringType,
+													},
+													`username`: types.StringType,
+												},
+											},
+										},
+									},
+									`cluster_max_redirections`: types.Int64Type,
+									`cluster_nodes`: types.ListType{
+										ElemType: types.ObjectType{
+											AttrTypes: map[string]attr.Type{
+												`ip`:   types.StringType,
+												`port`: types.Int64Type,
+											},
+										},
+									},
+									`connect_timeout`:       types.Int64Type,
+									`connection_is_proxied`: types.BoolType,
+									`database`:              types.Int64Type,
+									`host`:                  types.StringType,
+									`keepalive_backlog`:     types.Int64Type,
+									`keepalive_pool_size`:   types.Int64Type,
+									`password`:              types.StringType,
+									`port`:                  types.StringType,
+									`read_timeout`:          types.Int64Type,
+									`send_timeout`:          types.Int64Type,
+									`sentinel_master`:       types.StringType,
+									`sentinel_nodes`: types.ListType{
+										ElemType: types.ObjectType{
+											AttrTypes: map[string]attr.Type{
+												`host`: types.StringType,
+												`port`: types.Int64Type,
+											},
+										},
+									},
+									`sentinel_password`: types.StringType,
+									`sentinel_role`:     types.StringType,
+									`sentinel_username`: types.StringType,
+									`server_name`:       types.StringType,
+									`ssl`:               types.BoolType,
+									`ssl_verify`:        types.BoolType,
+									`username`:          types.StringType,
+								},
+							},
 						},
 					},
 					"realm": types.StringType,
@@ -459,6 +545,565 @@ func (r *GatewayPluginBasicAuthResource) Schema(ctx context.Context, req resourc
 								Description: `When true (default), return 401 if no matching principal is found in Kong Identity. When false, allow the request to continue unauthenticated instead. Default: true`,
 							},
 						},
+					},
+					"principals_cache": schema.SingleNestedAttribute{
+						Computed: true,
+						Optional: true,
+						Default: objectdefault.StaticValue(types.ObjectNull(map[string]attr.Type{
+							"pepper": types.StringType,
+							"redis": types.ObjectType{
+								AttrTypes: map[string]attr.Type{
+									`cloud_authentication`: types.ObjectType{
+										AttrTypes: map[string]attr.Type{
+											`auth_provider`:            types.StringType,
+											`aws_access_key_id`:        types.StringType,
+											`aws_assume_role_arn`:      types.StringType,
+											`aws_cache_name`:           types.StringType,
+											`aws_is_serverless`:        types.BoolType,
+											`aws_region`:               types.StringType,
+											`aws_role_session_name`:    types.StringType,
+											`aws_secret_access_key`:    types.StringType,
+											`azure_client_id`:          types.StringType,
+											`azure_client_secret`:      types.StringType,
+											`azure_tenant_id`:          types.StringType,
+											`gcp_service_account_json`: types.StringType,
+											`oauth`: types.ObjectType{
+												AttrTypes: map[string]attr.Type{
+													`auth_method`:           types.StringType,
+													`client_id`:             types.StringType,
+													`client_secret`:         types.StringType,
+													`client_secret_jwt_alg`: types.StringType,
+													`grant_type`:            types.StringType,
+													`password`:              types.StringType,
+													`redis_username`:        types.StringType,
+													`redis_username_claim`:  types.StringType,
+													`scopes`: types.ListType{
+														ElemType: types.StringType,
+													},
+													`ssl_verify`:     types.BoolType,
+													`timeout`:        types.Int64Type,
+													`token_endpoint`: types.StringType,
+													`token_headers`: types.MapType{
+														ElemType: types.StringType,
+													},
+													`token_post_args`: types.MapType{
+														ElemType: types.StringType,
+													},
+													`username`: types.StringType,
+												},
+											},
+										},
+									},
+									`cluster_max_redirections`: types.Int64Type,
+									`cluster_nodes`: types.ListType{
+										ElemType: types.ObjectType{
+											AttrTypes: map[string]attr.Type{
+												`ip`:   types.StringType,
+												`port`: types.Int64Type,
+											},
+										},
+									},
+									`connect_timeout`:       types.Int64Type,
+									`connection_is_proxied`: types.BoolType,
+									`database`:              types.Int64Type,
+									`host`:                  types.StringType,
+									`keepalive_backlog`:     types.Int64Type,
+									`keepalive_pool_size`:   types.Int64Type,
+									`password`:              types.StringType,
+									`port`:                  types.StringType,
+									`read_timeout`:          types.Int64Type,
+									`send_timeout`:          types.Int64Type,
+									`sentinel_master`:       types.StringType,
+									`sentinel_nodes`: types.ListType{
+										ElemType: types.ObjectType{
+											AttrTypes: map[string]attr.Type{
+												`host`: types.StringType,
+												`port`: types.Int64Type,
+											},
+										},
+									},
+									`sentinel_password`: types.StringType,
+									`sentinel_role`:     types.StringType,
+									`sentinel_username`: types.StringType,
+									`server_name`:       types.StringType,
+									`ssl`:               types.BoolType,
+									`ssl_verify`:        types.BoolType,
+									`username`:          types.StringType,
+								},
+							},
+						})),
+						Attributes: map[string]schema.Attribute{
+							"pepper": schema.StringAttribute{
+								Optional:    true,
+								Description: `The secret key for the HMAC-SHA256 that names the entries in the shared principal cache. Use the same value on all plugin instances that share the cache. A Redis dump cannot be read back to credentials without this value. If you change the value, the shared cache starts empty.`,
+								Validators: []validator.String{
+									stringvalidator.UTF8LengthAtLeast(32),
+								},
+							},
+							"redis": schema.SingleNestedAttribute{
+								Computed: true,
+								Optional: true,
+								Default: objectdefault.StaticValue(types.ObjectNull(map[string]attr.Type{
+									"cloud_authentication": types.ObjectType{
+										AttrTypes: map[string]attr.Type{
+											`auth_provider`:            types.StringType,
+											`aws_access_key_id`:        types.StringType,
+											`aws_assume_role_arn`:      types.StringType,
+											`aws_cache_name`:           types.StringType,
+											`aws_is_serverless`:        types.BoolType,
+											`aws_region`:               types.StringType,
+											`aws_role_session_name`:    types.StringType,
+											`aws_secret_access_key`:    types.StringType,
+											`azure_client_id`:          types.StringType,
+											`azure_client_secret`:      types.StringType,
+											`azure_tenant_id`:          types.StringType,
+											`gcp_service_account_json`: types.StringType,
+											`oauth`: types.ObjectType{
+												AttrTypes: map[string]attr.Type{
+													`auth_method`:           types.StringType,
+													`client_id`:             types.StringType,
+													`client_secret`:         types.StringType,
+													`client_secret_jwt_alg`: types.StringType,
+													`grant_type`:            types.StringType,
+													`password`:              types.StringType,
+													`redis_username`:        types.StringType,
+													`redis_username_claim`:  types.StringType,
+													`scopes`: types.ListType{
+														ElemType: types.StringType,
+													},
+													`ssl_verify`:     types.BoolType,
+													`timeout`:        types.Int64Type,
+													`token_endpoint`: types.StringType,
+													`token_headers`: types.MapType{
+														ElemType: types.StringType,
+													},
+													`token_post_args`: types.MapType{
+														ElemType: types.StringType,
+													},
+													`username`: types.StringType,
+												},
+											},
+										},
+									},
+									"cluster_max_redirections": types.Int64Type,
+									"cluster_nodes": types.ListType{
+										ElemType: types.ObjectType{
+											AttrTypes: map[string]attr.Type{
+												`ip`:   types.StringType,
+												`port`: types.Int64Type,
+											},
+										},
+									},
+									"connect_timeout":       types.Int64Type,
+									"connection_is_proxied": types.BoolType,
+									"database":              types.Int64Type,
+									"host":                  types.StringType,
+									"keepalive_backlog":     types.Int64Type,
+									"keepalive_pool_size":   types.Int64Type,
+									"password":              types.StringType,
+									"port":                  types.StringType,
+									"read_timeout":          types.Int64Type,
+									"send_timeout":          types.Int64Type,
+									"sentinel_master":       types.StringType,
+									"sentinel_nodes": types.ListType{
+										ElemType: types.ObjectType{
+											AttrTypes: map[string]attr.Type{
+												`host`: types.StringType,
+												`port`: types.Int64Type,
+											},
+										},
+									},
+									"sentinel_password": types.StringType,
+									"sentinel_role":     types.StringType,
+									"sentinel_username": types.StringType,
+									"server_name":       types.StringType,
+									"ssl":               types.BoolType,
+									"ssl_verify":        types.BoolType,
+									"username":          types.StringType,
+								})),
+								Attributes: map[string]schema.Attribute{
+									"cloud_authentication": schema.SingleNestedAttribute{
+										Computed: true,
+										Optional: true,
+										Default: objectdefault.StaticValue(types.ObjectNull(map[string]attr.Type{
+											"auth_provider":            types.StringType,
+											"aws_access_key_id":        types.StringType,
+											"aws_assume_role_arn":      types.StringType,
+											"aws_cache_name":           types.StringType,
+											"aws_is_serverless":        types.BoolType,
+											"aws_region":               types.StringType,
+											"aws_role_session_name":    types.StringType,
+											"aws_secret_access_key":    types.StringType,
+											"azure_client_id":          types.StringType,
+											"azure_client_secret":      types.StringType,
+											"azure_tenant_id":          types.StringType,
+											"gcp_service_account_json": types.StringType,
+											"oauth": types.ObjectType{
+												AttrTypes: map[string]attr.Type{
+													`auth_method`:           types.StringType,
+													`client_id`:             types.StringType,
+													`client_secret`:         types.StringType,
+													`client_secret_jwt_alg`: types.StringType,
+													`grant_type`:            types.StringType,
+													`password`:              types.StringType,
+													`redis_username`:        types.StringType,
+													`redis_username_claim`:  types.StringType,
+													`scopes`: types.ListType{
+														ElemType: types.StringType,
+													},
+													`ssl_verify`:     types.BoolType,
+													`timeout`:        types.Int64Type,
+													`token_endpoint`: types.StringType,
+													`token_headers`: types.MapType{
+														ElemType: types.StringType,
+													},
+													`token_post_args`: types.MapType{
+														ElemType: types.StringType,
+													},
+													`username`: types.StringType,
+												},
+											},
+										})),
+										Attributes: map[string]schema.Attribute{
+											"auth_provider": schema.StringAttribute{
+												Computed:    true,
+												Optional:    true,
+												Description: `Auth providers to be used to authenticate to a Cloud Provider's Redis instance. possible known values include one of ["aws", "azure", "gcp", "oauth"]`,
+											},
+											"aws_access_key_id": schema.StringAttribute{
+												Optional:    true,
+												Description: `AWS Access Key ID to be used for authentication when ` + "`" + `auth_provider` + "`" + ` is set to ` + "`" + `aws` + "`" + `.`,
+											},
+											"aws_assume_role_arn": schema.StringAttribute{
+												Optional:    true,
+												Description: `The ARN of the IAM role to assume for generating ElastiCache IAM authentication tokens.`,
+											},
+											"aws_cache_name": schema.StringAttribute{
+												Optional:    true,
+												Description: `The name of the AWS Elasticache cluster when ` + "`" + `auth_provider` + "`" + ` is set to ` + "`" + `aws` + "`" + `.`,
+											},
+											"aws_is_serverless": schema.BoolAttribute{
+												Computed:    true,
+												Optional:    true,
+												Default:     booldefault.StaticBool(true),
+												Description: `This flag specifies whether the cluster is serverless when auth_provider is set to ` + "`" + `aws` + "`" + `. Default: true`,
+											},
+											"aws_region": schema.StringAttribute{
+												Optional:    true,
+												Description: `The region of the AWS ElastiCache cluster when ` + "`" + `auth_provider` + "`" + ` is set to ` + "`" + `aws` + "`" + `.`,
+											},
+											"aws_role_session_name": schema.StringAttribute{
+												Optional:    true,
+												Description: `The session name for the temporary credentials when assuming the IAM role.`,
+											},
+											"aws_secret_access_key": schema.StringAttribute{
+												Optional:    true,
+												Description: `AWS Secret Access Key to be used for authentication when ` + "`" + `auth_provider` + "`" + ` is set to ` + "`" + `aws` + "`" + `.`,
+											},
+											"azure_client_id": schema.StringAttribute{
+												Optional:    true,
+												Description: `Azure Client ID to be used for authentication when ` + "`" + `auth_provider` + "`" + ` is set to ` + "`" + `azure` + "`" + `.`,
+											},
+											"azure_client_secret": schema.StringAttribute{
+												Optional:    true,
+												Description: `Azure Client Secret to be used for authentication when ` + "`" + `auth_provider` + "`" + ` is set to ` + "`" + `azure` + "`" + `.`,
+											},
+											"azure_tenant_id": schema.StringAttribute{
+												Optional:    true,
+												Description: `Azure Tenant ID to be used for authentication when ` + "`" + `auth_provider` + "`" + ` is set to ` + "`" + `azure` + "`" + `.`,
+											},
+											"gcp_service_account_json": schema.StringAttribute{
+												Optional:    true,
+												Description: `GCP Service Account JSON to be used for authentication when ` + "`" + `auth_provider` + "`" + ` is set to ` + "`" + `gcp` + "`" + `.`,
+											},
+											"oauth": schema.SingleNestedAttribute{
+												Computed: true,
+												Optional: true,
+												Default: objectdefault.StaticValue(types.ObjectNull(map[string]attr.Type{
+													"auth_method":           types.StringType,
+													"client_id":             types.StringType,
+													"client_secret":         types.StringType,
+													"client_secret_jwt_alg": types.StringType,
+													"grant_type":            types.StringType,
+													"password":              types.StringType,
+													"redis_username":        types.StringType,
+													"redis_username_claim":  types.StringType,
+													"scopes": types.ListType{
+														ElemType: types.StringType,
+													},
+													"ssl_verify":     types.BoolType,
+													"timeout":        types.Int64Type,
+													"token_endpoint": types.StringType,
+													"token_headers": types.MapType{
+														ElemType: types.StringType,
+													},
+													"token_post_args": types.MapType{
+														ElemType: types.StringType,
+													},
+													"username": types.StringType,
+												})),
+												Attributes: map[string]schema.Attribute{
+													"auth_method": schema.StringAttribute{
+														Computed:    true,
+														Optional:    true,
+														Default:     stringdefault.StaticString(`client_secret_post`),
+														Description: `Client authentication method used against the token endpoint. possible known values include one of ["client_secret_basic", "client_secret_jwt", "client_secret_post"]; Default: "client_secret_post"`,
+													},
+													"client_id": schema.StringAttribute{
+														Optional:    true,
+														Description: `OAuth 2.0 client ID.`,
+													},
+													"client_secret": schema.StringAttribute{
+														Optional:    true,
+														Description: `OAuth 2.0 client secret.`,
+													},
+													"client_secret_jwt_alg": schema.StringAttribute{
+														Computed:    true,
+														Optional:    true,
+														Default:     stringdefault.StaticString(`HS512`),
+														Description: `Signing algorithm used for ` + "`" + `client_secret_jwt` + "`" + ` client authentication. possible known values include one of ["HS256", "HS512"]; Default: "HS512"`,
+													},
+													"grant_type": schema.StringAttribute{
+														Computed:    true,
+														Optional:    true,
+														Default:     stringdefault.StaticString(`client_credentials`),
+														Description: `OAuth 2.0 grant type used to request access tokens. possible known values include one of ["client_credentials", "password"]; Default: "client_credentials"`,
+													},
+													"password": schema.StringAttribute{
+														Optional:    true,
+														Description: `Resource owner password, used with the ` + "`" + `password` + "`" + ` grant type.`,
+													},
+													"redis_username": schema.StringAttribute{
+														Optional:    true,
+														Description: `Static Redis ACL username sent with ` + "`" + `AUTH <username> <token>` + "`" + `.`,
+													},
+													"redis_username_claim": schema.StringAttribute{
+														Optional:    true,
+														Description: `JWT claim in the access token used to derive the Redis ACL username (for example, ` + "`" + `oid` + "`" + ` for Microsoft Entra ID).`,
+													},
+													"scopes": schema.ListAttribute{
+														Computed:    true,
+														Optional:    true,
+														Default:     listdefault.StaticValue(types.ListValueMust(types.StringType, []attr.Value{})),
+														ElementType: types.StringType,
+														Description: `OAuth 2.0 scopes to request. Default: []`,
+													},
+													"ssl_verify": schema.BoolAttribute{
+														Computed:    true,
+														Optional:    true,
+														Default:     booldefault.StaticBool(true),
+														Description: `Whether to verify the TLS certificate of the token endpoint. Default: true`,
+													},
+													"timeout": schema.Int64Attribute{
+														Computed:    true,
+														Optional:    true,
+														Default:     int64default.StaticInt64(10000),
+														Description: `Timeout, in milliseconds, for requests to the token endpoint. Default: 10000`,
+														Validators: []validator.Int64{
+															int64validator.Between(0, 2147483646),
+														},
+													},
+													"token_endpoint": schema.StringAttribute{
+														Optional:    true,
+														Description: `OAuth 2.0 token endpoint URL used to request access tokens.`,
+													},
+													"token_headers": schema.MapAttribute{
+														Optional:    true,
+														ElementType: types.StringType,
+														Description: `Additional HTTP headers to send with the token request.`,
+													},
+													"token_post_args": schema.MapAttribute{
+														Optional:    true,
+														ElementType: types.StringType,
+														Description: `Additional POST body arguments to send with the token request.`,
+													},
+													"username": schema.StringAttribute{
+														Optional:    true,
+														Description: `Resource owner username, used with the ` + "`" + `password` + "`" + ` grant type.`,
+													},
+												},
+												Description: `OAuth 2.0 client configuration used to authenticate to Redis when ` + "`" + `auth_provider` + "`" + ` is set to ` + "`" + `oauth` + "`" + `.`,
+											},
+										},
+										Description: `Cloud auth related configs for connecting to a Cloud Provider's Redis instance.`,
+									},
+									"cluster_max_redirections": schema.Int64Attribute{
+										Computed:    true,
+										Optional:    true,
+										Default:     int64default.StaticInt64(5),
+										Description: `Maximum retry attempts for redirection. Default: 5`,
+									},
+									"cluster_nodes": schema.ListNestedAttribute{
+										Optional: true,
+										NestedObject: schema.NestedAttributeObject{
+											Validators: []validator.Object{
+												speakeasy_objectvalidators.NotNull(),
+											},
+											Attributes: map[string]schema.Attribute{
+												"ip": schema.StringAttribute{
+													Computed:    true,
+													Optional:    true,
+													Default:     stringdefault.StaticString(`127.0.0.1`),
+													Description: `A string representing a host name, such as example.com. Default: "127.0.0.1"`,
+												},
+												"port": schema.Int64Attribute{
+													Computed:    true,
+													Optional:    true,
+													Default:     int64default.StaticInt64(6379),
+													Description: `An integer representing a port number between 0 and 65535, inclusive. Default: 6379`,
+													Validators: []validator.Int64{
+														int64validator.Between(0, 65535),
+													},
+												},
+											},
+										},
+										Description: `Cluster addresses to use for Redis connections when the ` + "`" + `redis` + "`" + ` strategy is defined. Defining this field implies using a Redis Cluster. The minimum length of the array is 1 element.`,
+										Validators: []validator.List{
+											listvalidator.SizeAtLeast(1),
+										},
+									},
+									"connect_timeout": schema.Int64Attribute{
+										Computed:    true,
+										Optional:    true,
+										Default:     int64default.StaticInt64(2000),
+										Description: `An integer representing a timeout in milliseconds. Must be between 0 and 2^31-2. Default: 2000`,
+										Validators: []validator.Int64{
+											int64validator.Between(0, 2147483646),
+										},
+									},
+									"connection_is_proxied": schema.BoolAttribute{
+										Computed:    true,
+										Optional:    true,
+										Default:     booldefault.StaticBool(false),
+										Description: `If the connection to Redis is proxied (e.g. Envoy), set it ` + "`" + `true` + "`" + `. Set the ` + "`" + `host` + "`" + ` and ` + "`" + `port` + "`" + ` to point to the proxy address. Default: false`,
+									},
+									"database": schema.Int64Attribute{
+										Computed:    true,
+										Optional:    true,
+										Default:     int64default.StaticInt64(0),
+										Description: `Database to use for the Redis connection when using the ` + "`" + `redis` + "`" + ` strategy. Default: 0`,
+									},
+									"host": schema.StringAttribute{
+										Computed:    true,
+										Optional:    true,
+										Default:     stringdefault.StaticString(`127.0.0.1`),
+										Description: `A string representing a host name, such as example.com. Default: "127.0.0.1"`,
+									},
+									"keepalive_backlog": schema.Int64Attribute{
+										Optional:    true,
+										Description: `Limits the total number of opened connections for a pool. If the connection pool is full, connection queues above the limit go into the backlog queue. If the backlog queue is full, subsequent connect operations fail and return ` + "`" + `nil` + "`" + `. Queued operations (subject to set timeouts) resume once the number of connections in the pool is less than ` + "`" + `keepalive_pool_size` + "`" + `. If latency is high or throughput is low, try increasing this value. Empirically, this value is larger than ` + "`" + `keepalive_pool_size` + "`" + `.`,
+										Validators: []validator.Int64{
+											int64validator.Between(0, 2147483646),
+										},
+									},
+									"keepalive_pool_size": schema.Int64Attribute{
+										Computed:    true,
+										Optional:    true,
+										Default:     int64default.StaticInt64(256),
+										Description: `The size limit for every cosocket connection pool associated with every remote server, per worker process. If neither ` + "`" + `keepalive_pool_size` + "`" + ` nor ` + "`" + `keepalive_backlog` + "`" + ` is specified, no pool is created. If ` + "`" + `keepalive_pool_size` + "`" + ` isn't specified but ` + "`" + `keepalive_backlog` + "`" + ` is specified, then the pool uses the default value. Try to increase (e.g. 512) this value if latency is high or throughput is low. Default: 256`,
+										Validators: []validator.Int64{
+											int64validator.Between(1, 2147483646),
+										},
+									},
+									"password": schema.StringAttribute{
+										Optional:    true,
+										Description: `Password to use for Redis connections. If undefined, no AUTH commands are sent to Redis.`,
+									},
+									"port": schema.StringAttribute{
+										Computed:    true,
+										Optional:    true,
+										Default:     stringdefault.StaticString(`6379`),
+										Description: `An integer representing a port number between 0 and 65535, inclusive. Default: "6379"`,
+									},
+									"read_timeout": schema.Int64Attribute{
+										Computed:    true,
+										Optional:    true,
+										Default:     int64default.StaticInt64(2000),
+										Description: `An integer representing a timeout in milliseconds. Must be between 0 and 2^31-2. Default: 2000`,
+										Validators: []validator.Int64{
+											int64validator.Between(0, 2147483646),
+										},
+									},
+									"send_timeout": schema.Int64Attribute{
+										Computed:    true,
+										Optional:    true,
+										Default:     int64default.StaticInt64(2000),
+										Description: `An integer representing a timeout in milliseconds. Must be between 0 and 2^31-2. Default: 2000`,
+										Validators: []validator.Int64{
+											int64validator.Between(0, 2147483646),
+										},
+									},
+									"sentinel_master": schema.StringAttribute{
+										Optional:    true,
+										Description: `Sentinel master to use for Redis connections. Defining this value implies using Redis Sentinel.`,
+									},
+									"sentinel_nodes": schema.ListNestedAttribute{
+										Optional: true,
+										NestedObject: schema.NestedAttributeObject{
+											Validators: []validator.Object{
+												speakeasy_objectvalidators.NotNull(),
+											},
+											Attributes: map[string]schema.Attribute{
+												"host": schema.StringAttribute{
+													Computed:    true,
+													Optional:    true,
+													Default:     stringdefault.StaticString(`127.0.0.1`),
+													Description: `A string representing a host name, such as example.com. Default: "127.0.0.1"`,
+												},
+												"port": schema.Int64Attribute{
+													Computed:    true,
+													Optional:    true,
+													Default:     int64default.StaticInt64(6379),
+													Description: `An integer representing a port number between 0 and 65535, inclusive. Default: 6379`,
+													Validators: []validator.Int64{
+														int64validator.Between(0, 65535),
+													},
+												},
+											},
+										},
+										Description: `Sentinel node addresses to use for Redis connections when the ` + "`" + `redis` + "`" + ` strategy is defined. Defining this field implies using a Redis Sentinel. The minimum length of the array is 1 element.`,
+										Validators: []validator.List{
+											listvalidator.SizeAtLeast(1),
+										},
+									},
+									"sentinel_password": schema.StringAttribute{
+										Optional:    true,
+										Description: `Sentinel password to authenticate with a Redis Sentinel instance. If undefined, no AUTH commands are sent to Redis Sentinels.`,
+									},
+									"sentinel_role": schema.StringAttribute{
+										Computed:    true,
+										Optional:    true,
+										Description: `Sentinel role to use for Redis connections when the ` + "`" + `redis` + "`" + ` strategy is defined. Defining this value implies using Redis Sentinel. possible known values include one of ["any", "master", "slave"]`,
+									},
+									"sentinel_username": schema.StringAttribute{
+										Optional:    true,
+										Description: `Sentinel username to authenticate with a Redis Sentinel instance. If undefined, ACL authentication won't be performed. This requires Redis v6.2.0+.`,
+									},
+									"server_name": schema.StringAttribute{
+										Optional:    true,
+										Description: `A string representing an SNI (server name indication) value for TLS.`,
+									},
+									"ssl": schema.BoolAttribute{
+										Computed:    true,
+										Optional:    true,
+										Default:     booldefault.StaticBool(false),
+										Description: `If set to true, uses SSL to connect to Redis. Default: false`,
+									},
+									"ssl_verify": schema.BoolAttribute{
+										Computed:    true,
+										Optional:    true,
+										Default:     booldefault.StaticBool(true),
+										Description: `If set to true, verifies the validity of the server SSL certificate. If setting this parameter, also configure ` + "`" + `lua_ssl_trusted_certificate` + "`" + ` in ` + "`" + `kong.conf` + "`" + ` to specify the CA (or server) certificate used by your Redis server. You may also need to configure ` + "`" + `lua_ssl_verify_depth` + "`" + ` accordingly. Default: true`,
+									},
+									"username": schema.StringAttribute{
+										Optional:    true,
+										Description: `Username to use for Redis connections. If undefined, ACL authentication won't be performed. This requires Redis v6.0.0+. To be compatible with Redis v5.x.y, you can set it to ` + "`" + `default` + "`" + `.`,
+									},
+								},
+								Description: `The Redis connection for the shared principal cache. If you do not set it, each node uses only its own cache.`,
+							},
+						},
+						Description: `Configuration for the shared Kong Identity principal cache. The shared cache lets gateway nodes use each other's Kong Identity answers.`,
 					},
 					"realm": schema.StringAttribute{
 						Computed:    true,

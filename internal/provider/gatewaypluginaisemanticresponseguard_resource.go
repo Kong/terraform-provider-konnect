@@ -88,6 +88,12 @@ func (r *GatewayPluginAiSemanticResponseGuardResource) Schema(ctx context.Contex
 			"config": schema.SingleNestedAttribute{
 				Required: true,
 				Attributes: map[string]schema.Attribute{
+					"continue_on_detection": schema.BoolAttribute{
+						Computed:    true,
+						Optional:    true,
+						Default:     booldefault.StaticBool(false),
+						Description: `If true, the guardrail will not block the request or response. Block data and details will still be visible via kong logs. You can expect this field to work coherently with ` + "`" + `guarding_mode` + "`" + ` parameter. Default: false`,
+					},
 					"embeddings": schema.SingleNestedAttribute{
 						Computed: true,
 						Optional: true,
@@ -122,11 +128,11 @@ func (r *GatewayPluginAiSemanticResponseGuardResource) Schema(ctx context.Contex
 									},
 									"aws_access_key_id": schema.StringAttribute{
 										Optional:    true,
-										Description: `Set this if you are using an AWS provider (Bedrock) and you are authenticating using static IAM User credentials. Setting this will override the AWS_ACCESS_KEY_ID environment variable for this plugin instance.`,
+										Description: `Set this if you are using an AWS provider (Bedrock) and you are authenticating using static IAM User credentials. Set it together with aws_secret_access_key. If neither is set, Kong uses the AWS default credential chain.`,
 									},
 									"aws_secret_access_key": schema.StringAttribute{
 										Optional:    true,
-										Description: `Set this if you are using an AWS provider (Bedrock) and you are authenticating using static IAM User credentials. Setting this will override the AWS_SECRET_ACCESS_KEY environment variable for this plugin instance.`,
+										Description: `Set this if you are using an AWS provider (Bedrock) and you are authenticating using static IAM User credentials. Set it together with aws_access_key_id. If neither is set, Kong uses the AWS default credential chain.`,
 									},
 									"azure_client_id": schema.StringAttribute{
 										Optional:    true,
@@ -394,6 +400,12 @@ func (r *GatewayPluginAiSemanticResponseGuardResource) Schema(ctx context.Contex
 						Optional:    true,
 						Default:     stringdefault.StaticString(`openai`),
 						Description: `LLM input and output format and schema to use. possible known values include one of ["anthropic", "bedrock", "cohere", "gemini", "huggingface", "openai"]; Default: "openai"`,
+					},
+					"rejection_mode": schema.StringAttribute{
+						Computed:    true,
+						Optional:    true,
+						Default:     stringdefault.StaticString(`none`),
+						Description: `Controls block response format and status code. 'none' returns 400 with plain text block reason, 'stealth' 403 without details and 'verbose' returns 403 with rich JSON details.In streaming mode, the final SSE chunk includes finish_reason='blocked_by_guard' and 'verbose' will include a 'guardrail_result' metadata entry under 'data.choices[0]' in OpenAI format. possible known values include one of ["none", "stealth", "verbose"]; Default: "none"`,
 					},
 					"rules": schema.SingleNestedAttribute{
 						Computed: true,

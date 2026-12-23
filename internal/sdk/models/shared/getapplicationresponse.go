@@ -153,7 +153,7 @@ func (g *GetApplicationResponseTTL) GetUnit() *GetApplicationResponseUnit {
 type GetApplicationResponseAuthStrategy struct {
 	// The Application Auth Strategy ID.
 	ID             string                               `json:"id"`
-	Name           *string                              `default:"name" json:"name"`
+	Name           string                               `json:"name"`
 	CredentialType GetApplicationResponseCredentialType `json:"credential_type"`
 	KeyNames       []string                             `json:"key_names,omitempty"`
 	// Default maximum Time-To-Live for keys created under this strategy.
@@ -168,7 +168,7 @@ func (g GetApplicationResponseAuthStrategy) MarshalJSON() ([]byte, error) {
 }
 
 func (g *GetApplicationResponseAuthStrategy) UnmarshalJSON(data []byte) error {
-	if err := utils.UnmarshalJSON(data, &g, "", false, []string{"id", "credential_type"}); err != nil {
+	if err := utils.UnmarshalJSON(data, &g, "", false, []string{"id", "name", "credential_type"}); err != nil {
 		return err
 	}
 	return nil
@@ -181,9 +181,9 @@ func (g *GetApplicationResponseAuthStrategy) GetID() string {
 	return g.ID
 }
 
-func (g *GetApplicationResponseAuthStrategy) GetName() *string {
+func (g *GetApplicationResponseAuthStrategy) GetName() string {
 	if g == nil {
-		return nil
+		return ""
 	}
 	return g.Name
 }
@@ -235,6 +235,11 @@ type GetApplicationResponse struct {
 	Name string `json:"name"`
 	// A description of the application.
 	Description *string `default:"null" json:"description"`
+	// Labels store metadata of an entity that can be used for filtering an entity list or for searching across entity types.
+	//
+	// Keys must be of length 1-63 characters, and cannot start with "kong", "konnect", "mesh", "kic", or "_".
+	//
+	Labels map[string]*string `json:"labels"`
 	// The ID used to linked the portal application to an Identity Provider application.
 	ClientID *string `json:"client_id,omitempty"`
 	// The number of API registrations that are associated with the application. Registrations of any status are included in the count.
@@ -254,7 +259,7 @@ func (g GetApplicationResponse) MarshalJSON() ([]byte, error) {
 }
 
 func (g *GetApplicationResponse) UnmarshalJSON(data []byte) error {
-	if err := utils.UnmarshalJSON(data, &g, "", false, []string{"id", "created_at", "updated_at", "name", "registration_count", "portal", "auth_strategy"}); err != nil {
+	if err := utils.UnmarshalJSON(data, &g, "", false, []string{"id", "created_at", "updated_at", "name", "labels", "registration_count", "portal", "auth_strategy"}); err != nil {
 		return err
 	}
 	return nil
@@ -293,6 +298,13 @@ func (g *GetApplicationResponse) GetDescription() *string {
 		return nil
 	}
 	return g.Description
+}
+
+func (g *GetApplicationResponse) GetLabels() map[string]*string {
+	if g == nil {
+		return map[string]*string{}
+	}
+	return g.Labels
 }
 
 func (g *GetApplicationResponse) GetClientID() *string {

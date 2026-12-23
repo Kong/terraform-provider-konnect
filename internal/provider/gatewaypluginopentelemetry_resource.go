@@ -116,6 +116,20 @@ func (r *GatewayPluginOpentelemetryResource) Schema(ctx context.Context, req res
 						Optional:    true,
 						Description: `The number of spans to be sent in a single batch.`,
 					},
+					"client_certificate": schema.SingleNestedAttribute{
+						Computed: true,
+						Optional: true,
+						Default: objectdefault.StaticValue(types.ObjectNull(map[string]attr.Type{
+							"id": types.StringType,
+						})),
+						Attributes: map[string]schema.Attribute{
+							"id": schema.StringAttribute{
+								Computed: true,
+								Optional: true,
+							},
+						},
+						Description: `Certificate to use as the mTLS client certificate when connecting to a configured HTTPS endpoint. It applies to every signal: traces, logs, access_logs and metrics.`,
+					},
 					"connect_timeout": schema.Int64Attribute{
 						Computed:    true,
 						Optional:    true,
@@ -165,6 +179,12 @@ func (r *GatewayPluginOpentelemetryResource) Schema(ctx context.Context, req res
 								Default:     booldefault.StaticBool(false),
 								Description: `A boolean value that determines if ` + "`" + `http.server.request.count` + "`" + `, ` + "`" + `http.server.request.size` + "`" + ` and ` + "`" + `http.server.response.size` + "`" + ` metrics should fill in the consumer attribute when available. Default: false`,
 							},
+							"enable_credential_attribute": schema.BoolAttribute{
+								Computed:    true,
+								Optional:    true,
+								Default:     booldefault.StaticBool(false),
+								Description: `A boolean value that determines if ` + "`" + `http.server.request.count` + "`" + `, ` + "`" + `http.server.request.size` + "`" + `, ` + "`" + `http.server.response.size` + "`" + `, ` + "`" + `gen_ai.client.token.usage` + "`" + ` and ` + "`" + `kong.gen_ai.llm.cost` + "`" + ` metrics should fill in the credential attribute when available. Default: false`,
+							},
 							"enable_latency_metrics": schema.BoolAttribute{
 								Computed:    true,
 								Optional:    true,
@@ -193,6 +213,10 @@ func (r *GatewayPluginOpentelemetryResource) Schema(ctx context.Context, req res
 								Optional:    true,
 								Description: `An HTTP URL endpoint where metrics are exported.`,
 							},
+							"max_export_batch_size": schema.Int64Attribute{
+								Optional:    true,
+								Description: `The maximum number of data points in a batch that are exported at once. If set, the metrics are split into several requests of up to this many data points, which avoids the request being rejected by an OTLP server that limits the request body size. If it is not set, the ` + "`" + `OTEL_METRIC_EXPORT_MAX_BATCH_SIZE` + "`" + ` environment variable is used, and if that is not set either, all metrics are exported in one request.`,
+							},
 							"push_interval": schema.Float64Attribute{
 								Computed:    true,
 								Optional:    true,
@@ -200,7 +224,7 @@ func (r *GatewayPluginOpentelemetryResource) Schema(ctx context.Context, req res
 								Description: `The interval in seconds at which metrics are pushed to the OTLP server. This setting is only applicable when ` + "`" + `endpoint` + "`" + ` is set. Default: 60`,
 							},
 						},
-						Description: `Configuration for exporting metrics to an OTLP/HTTP endpoint. If ` + "`" + `endpoint` + "`" + ` is set, Kong will export metrics to the specified endpoint at the interval defined by ` + "`" + `push_interval` + "`" + `.`,
+						Description: `Configuration for exporting metrics to an OTLP/HTTP endpoint. If ` + "`" + `endpoint` + "`" + ` is set, Kong exports metrics to it every ` + "`" + `push_interval` + "`" + ` seconds. If ` + "`" + `opentelemetry_metrics_workspace_isolation` + "`" + ` is on in ` + "`" + `kong.conf` + "`" + `, an instance exports only the data points of its own workspace, so use one instance per workspace. Every instance exports the data points without a ` + "`" + `kong.workspace.name` + "`" + ` label: node-level metrics, Metrics PDK custom metrics, and ` + "`" + `kong.upstream.target.status` + "`" + ` of every workspace.`,
 					},
 					"propagation": schema.SingleNestedAttribute{
 						Computed: true,

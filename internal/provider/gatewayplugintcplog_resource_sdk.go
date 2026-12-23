@@ -26,6 +26,25 @@ func (r *GatewayPluginTCPLogResourceModel) RefreshFromSharedTCPLogPlugin(ctx con
 		r.Config.Host = types.StringValue(resp.Config.Host)
 		r.Config.Keepalive = types.Float64PointerValue(resp.Config.Keepalive)
 		r.Config.Port = types.Int64Value(resp.Config.Port)
+		if resp.Config.Queue == nil {
+			r.Config.Queue = nil
+		} else {
+			r.Config.Queue = &tfTypes.Queue{}
+			r.Config.Queue.BreakerCooldown = types.Float64PointerValue(resp.Config.Queue.BreakerCooldown)
+			if resp.Config.Queue.ConcurrencyLimit != nil {
+				r.Config.Queue.ConcurrencyLimit = types.Int64Value(int64(*resp.Config.Queue.ConcurrencyLimit))
+			} else {
+				r.Config.Queue.ConcurrencyLimit = types.Int64Null()
+			}
+			r.Config.Queue.FailureThreshold = types.Int64PointerValue(resp.Config.Queue.FailureThreshold)
+			r.Config.Queue.InitialRetryDelay = types.Float64PointerValue(resp.Config.Queue.InitialRetryDelay)
+			r.Config.Queue.MaxBatchSize = types.Int64PointerValue(resp.Config.Queue.MaxBatchSize)
+			r.Config.Queue.MaxBytes = types.Int64PointerValue(resp.Config.Queue.MaxBytes)
+			r.Config.Queue.MaxCoalescingDelay = types.Float64PointerValue(resp.Config.Queue.MaxCoalescingDelay)
+			r.Config.Queue.MaxEntries = types.Int64PointerValue(resp.Config.Queue.MaxEntries)
+			r.Config.Queue.MaxRetryDelay = types.Float64PointerValue(resp.Config.Queue.MaxRetryDelay)
+			r.Config.Queue.MaxRetryTime = types.Float64PointerValue(resp.Config.Queue.MaxRetryTime)
+		}
 		r.Config.SslVerify = types.BoolPointerValue(resp.Config.SslVerify)
 		r.Config.Timeout = types.Float64PointerValue(resp.Config.Timeout)
 		r.Config.TLS = types.BoolPointerValue(resp.Config.TLS)
@@ -325,6 +344,81 @@ func (r *GatewayPluginTCPLogResourceModel) ToSharedTCPLogPlugin(ctx context.Cont
 	var port int64
 	port = r.Config.Port.ValueInt64()
 
+	var queue *shared.TCPLogPluginQueue
+	if r.Config.Queue != nil {
+		breakerCooldown := new(float64)
+		if !r.Config.Queue.BreakerCooldown.IsUnknown() && !r.Config.Queue.BreakerCooldown.IsNull() {
+			*breakerCooldown = r.Config.Queue.BreakerCooldown.ValueFloat64()
+		} else {
+			breakerCooldown = nil
+		}
+		concurrencyLimit := new(shared.TCPLogPluginConcurrencyLimit)
+		if !r.Config.Queue.ConcurrencyLimit.IsUnknown() && !r.Config.Queue.ConcurrencyLimit.IsNull() {
+			*concurrencyLimit = shared.TCPLogPluginConcurrencyLimit(r.Config.Queue.ConcurrencyLimit.ValueInt64())
+		} else {
+			concurrencyLimit = nil
+		}
+		failureThreshold := new(int64)
+		if !r.Config.Queue.FailureThreshold.IsUnknown() && !r.Config.Queue.FailureThreshold.IsNull() {
+			*failureThreshold = r.Config.Queue.FailureThreshold.ValueInt64()
+		} else {
+			failureThreshold = nil
+		}
+		initialRetryDelay := new(float64)
+		if !r.Config.Queue.InitialRetryDelay.IsUnknown() && !r.Config.Queue.InitialRetryDelay.IsNull() {
+			*initialRetryDelay = r.Config.Queue.InitialRetryDelay.ValueFloat64()
+		} else {
+			initialRetryDelay = nil
+		}
+		maxBatchSize := new(int64)
+		if !r.Config.Queue.MaxBatchSize.IsUnknown() && !r.Config.Queue.MaxBatchSize.IsNull() {
+			*maxBatchSize = r.Config.Queue.MaxBatchSize.ValueInt64()
+		} else {
+			maxBatchSize = nil
+		}
+		maxBytes := new(int64)
+		if !r.Config.Queue.MaxBytes.IsUnknown() && !r.Config.Queue.MaxBytes.IsNull() {
+			*maxBytes = r.Config.Queue.MaxBytes.ValueInt64()
+		} else {
+			maxBytes = nil
+		}
+		maxCoalescingDelay := new(float64)
+		if !r.Config.Queue.MaxCoalescingDelay.IsUnknown() && !r.Config.Queue.MaxCoalescingDelay.IsNull() {
+			*maxCoalescingDelay = r.Config.Queue.MaxCoalescingDelay.ValueFloat64()
+		} else {
+			maxCoalescingDelay = nil
+		}
+		maxEntries := new(int64)
+		if !r.Config.Queue.MaxEntries.IsUnknown() && !r.Config.Queue.MaxEntries.IsNull() {
+			*maxEntries = r.Config.Queue.MaxEntries.ValueInt64()
+		} else {
+			maxEntries = nil
+		}
+		maxRetryDelay := new(float64)
+		if !r.Config.Queue.MaxRetryDelay.IsUnknown() && !r.Config.Queue.MaxRetryDelay.IsNull() {
+			*maxRetryDelay = r.Config.Queue.MaxRetryDelay.ValueFloat64()
+		} else {
+			maxRetryDelay = nil
+		}
+		maxRetryTime := new(float64)
+		if !r.Config.Queue.MaxRetryTime.IsUnknown() && !r.Config.Queue.MaxRetryTime.IsNull() {
+			*maxRetryTime = r.Config.Queue.MaxRetryTime.ValueFloat64()
+		} else {
+			maxRetryTime = nil
+		}
+		queue = &shared.TCPLogPluginQueue{
+			BreakerCooldown:    breakerCooldown,
+			ConcurrencyLimit:   concurrencyLimit,
+			FailureThreshold:   failureThreshold,
+			InitialRetryDelay:  initialRetryDelay,
+			MaxBatchSize:       maxBatchSize,
+			MaxBytes:           maxBytes,
+			MaxCoalescingDelay: maxCoalescingDelay,
+			MaxEntries:         maxEntries,
+			MaxRetryDelay:      maxRetryDelay,
+			MaxRetryTime:       maxRetryTime,
+		}
+	}
 	sslVerify := new(bool)
 	if !r.Config.SslVerify.IsUnknown() && !r.Config.SslVerify.IsNull() {
 		*sslVerify = r.Config.SslVerify.ValueBool()
@@ -354,6 +448,7 @@ func (r *GatewayPluginTCPLogResourceModel) ToSharedTCPLogPlugin(ctx context.Cont
 		Host:              host,
 		Keepalive:         keepalive,
 		Port:              port,
+		Queue:             queue,
 		SslVerify:         sslVerify,
 		Timeout:           timeout,
 		TLS:               tls,

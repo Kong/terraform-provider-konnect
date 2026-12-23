@@ -230,6 +230,774 @@ func (k *KeyAuthPluginPrincipals) GetErrorOnMiss() *bool {
 	return k.ErrorOnMiss
 }
 
+// KeyAuthPluginAuthProvider - Auth providers to be used to authenticate to a Cloud Provider's Redis instance.
+type KeyAuthPluginAuthProvider string
+
+const (
+	KeyAuthPluginAuthProviderAws   KeyAuthPluginAuthProvider = "aws"
+	KeyAuthPluginAuthProviderAzure KeyAuthPluginAuthProvider = "azure"
+	KeyAuthPluginAuthProviderGcp   KeyAuthPluginAuthProvider = "gcp"
+	KeyAuthPluginAuthProviderOauth KeyAuthPluginAuthProvider = "oauth"
+)
+
+func (e KeyAuthPluginAuthProvider) ToPointer() *KeyAuthPluginAuthProvider {
+	return &e
+}
+
+// KeyAuthPluginAuthProviderValues returns every known KeyAuthPluginAuthProvider value in schema order.
+func KeyAuthPluginAuthProviderValues() []KeyAuthPluginAuthProvider {
+	return []KeyAuthPluginAuthProvider{
+		KeyAuthPluginAuthProviderAws,
+		KeyAuthPluginAuthProviderAzure,
+		KeyAuthPluginAuthProviderGcp,
+		KeyAuthPluginAuthProviderOauth,
+	}
+}
+
+// IsExact returns true if the value matches a known enum value, false otherwise.
+func (e *KeyAuthPluginAuthProvider) IsExact() bool {
+	if e != nil {
+		switch *e {
+		case "aws", "azure", "gcp", "oauth":
+			return true
+		}
+	}
+	return false
+}
+
+// KeyAuthPluginAuthMethod - Client authentication method used against the token endpoint.
+type KeyAuthPluginAuthMethod string
+
+const (
+	KeyAuthPluginAuthMethodClientSecretBasic KeyAuthPluginAuthMethod = "client_secret_basic"
+	KeyAuthPluginAuthMethodClientSecretJwt   KeyAuthPluginAuthMethod = "client_secret_jwt"
+	KeyAuthPluginAuthMethodClientSecretPost  KeyAuthPluginAuthMethod = "client_secret_post"
+)
+
+func (e KeyAuthPluginAuthMethod) ToPointer() *KeyAuthPluginAuthMethod {
+	return &e
+}
+
+// KeyAuthPluginAuthMethodValues returns every known KeyAuthPluginAuthMethod value in schema order.
+func KeyAuthPluginAuthMethodValues() []KeyAuthPluginAuthMethod {
+	return []KeyAuthPluginAuthMethod{
+		KeyAuthPluginAuthMethodClientSecretBasic,
+		KeyAuthPluginAuthMethodClientSecretJwt,
+		KeyAuthPluginAuthMethodClientSecretPost,
+	}
+}
+
+// IsExact returns true if the value matches a known enum value, false otherwise.
+func (e *KeyAuthPluginAuthMethod) IsExact() bool {
+	if e != nil {
+		switch *e {
+		case "client_secret_basic", "client_secret_jwt", "client_secret_post":
+			return true
+		}
+	}
+	return false
+}
+
+// KeyAuthPluginClientSecretJwtAlg - Signing algorithm used for `client_secret_jwt` client authentication.
+type KeyAuthPluginClientSecretJwtAlg string
+
+const (
+	KeyAuthPluginClientSecretJwtAlgHs256 KeyAuthPluginClientSecretJwtAlg = "HS256"
+	KeyAuthPluginClientSecretJwtAlgHs512 KeyAuthPluginClientSecretJwtAlg = "HS512"
+)
+
+func (e KeyAuthPluginClientSecretJwtAlg) ToPointer() *KeyAuthPluginClientSecretJwtAlg {
+	return &e
+}
+
+// KeyAuthPluginClientSecretJwtAlgValues returns every known KeyAuthPluginClientSecretJwtAlg value in schema order.
+func KeyAuthPluginClientSecretJwtAlgValues() []KeyAuthPluginClientSecretJwtAlg {
+	return []KeyAuthPluginClientSecretJwtAlg{
+		KeyAuthPluginClientSecretJwtAlgHs256,
+		KeyAuthPluginClientSecretJwtAlgHs512,
+	}
+}
+
+// IsExact returns true if the value matches a known enum value, false otherwise.
+func (e *KeyAuthPluginClientSecretJwtAlg) IsExact() bool {
+	if e != nil {
+		switch *e {
+		case "HS256", "HS512":
+			return true
+		}
+	}
+	return false
+}
+
+// KeyAuthPluginGrantType - OAuth 2.0 grant type used to request access tokens.
+type KeyAuthPluginGrantType string
+
+const (
+	KeyAuthPluginGrantTypeClientCredentials KeyAuthPluginGrantType = "client_credentials"
+	KeyAuthPluginGrantTypePassword          KeyAuthPluginGrantType = "password"
+)
+
+func (e KeyAuthPluginGrantType) ToPointer() *KeyAuthPluginGrantType {
+	return &e
+}
+
+// KeyAuthPluginGrantTypeValues returns every known KeyAuthPluginGrantType value in schema order.
+func KeyAuthPluginGrantTypeValues() []KeyAuthPluginGrantType {
+	return []KeyAuthPluginGrantType{
+		KeyAuthPluginGrantTypeClientCredentials,
+		KeyAuthPluginGrantTypePassword,
+	}
+}
+
+// IsExact returns true if the value matches a known enum value, false otherwise.
+func (e *KeyAuthPluginGrantType) IsExact() bool {
+	if e != nil {
+		switch *e {
+		case "client_credentials", "password":
+			return true
+		}
+	}
+	return false
+}
+
+// KeyAuthPluginOauth - OAuth 2.0 client configuration used to authenticate to Redis when `auth_provider` is set to `oauth`.
+type KeyAuthPluginOauth struct {
+	// Client authentication method used against the token endpoint.
+	AuthMethod *KeyAuthPluginAuthMethod `default:"client_secret_post" json:"auth_method"`
+	// OAuth 2.0 client ID.
+	ClientID *string `default:"null" json:"client_id"`
+	// OAuth 2.0 client secret.
+	ClientSecret *string `default:"null" json:"client_secret"`
+	// Signing algorithm used for `client_secret_jwt` client authentication.
+	ClientSecretJwtAlg *KeyAuthPluginClientSecretJwtAlg `default:"HS512" json:"client_secret_jwt_alg"`
+	// OAuth 2.0 grant type used to request access tokens.
+	GrantType *KeyAuthPluginGrantType `default:"client_credentials" json:"grant_type"`
+	// Resource owner password, used with the `password` grant type.
+	Password *string `default:"null" json:"password"`
+	// Static Redis ACL username sent with `AUTH <username> <token>`.
+	RedisUsername *string `default:"null" json:"redis_username"`
+	// JWT claim in the access token used to derive the Redis ACL username (for example, `oid` for Microsoft Entra ID).
+	RedisUsernameClaim *string `default:"null" json:"redis_username_claim"`
+	// OAuth 2.0 scopes to request.
+	Scopes []string `json:"scopes,omitempty"`
+	// Whether to verify the TLS certificate of the token endpoint.
+	SslVerify *bool `default:"true" json:"ssl_verify"`
+	// Timeout, in milliseconds, for requests to the token endpoint.
+	Timeout *int64 `default:"10000" json:"timeout"`
+	// OAuth 2.0 token endpoint URL used to request access tokens.
+	TokenEndpoint *string `default:"null" json:"token_endpoint"`
+	// Additional HTTP headers to send with the token request.
+	TokenHeaders map[string]string `json:"token_headers,omitempty"`
+	// Additional POST body arguments to send with the token request.
+	TokenPostArgs map[string]string `json:"token_post_args,omitempty"`
+	// Resource owner username, used with the `password` grant type.
+	Username *string `default:"null" json:"username"`
+}
+
+func (k KeyAuthPluginOauth) MarshalJSON() ([]byte, error) {
+	return utils.MarshalJSON(k, "", false)
+}
+
+func (k *KeyAuthPluginOauth) UnmarshalJSON(data []byte) error {
+	if err := utils.UnmarshalJSON(data, &k, "", false, nil); err != nil {
+		return err
+	}
+	return nil
+}
+
+func (k *KeyAuthPluginOauth) GetAuthMethod() *KeyAuthPluginAuthMethod {
+	if k == nil {
+		return nil
+	}
+	return k.AuthMethod
+}
+
+func (k *KeyAuthPluginOauth) GetClientID() *string {
+	if k == nil {
+		return nil
+	}
+	return k.ClientID
+}
+
+func (k *KeyAuthPluginOauth) GetClientSecret() *string {
+	if k == nil {
+		return nil
+	}
+	return k.ClientSecret
+}
+
+func (k *KeyAuthPluginOauth) GetClientSecretJwtAlg() *KeyAuthPluginClientSecretJwtAlg {
+	if k == nil {
+		return nil
+	}
+	return k.ClientSecretJwtAlg
+}
+
+func (k *KeyAuthPluginOauth) GetGrantType() *KeyAuthPluginGrantType {
+	if k == nil {
+		return nil
+	}
+	return k.GrantType
+}
+
+func (k *KeyAuthPluginOauth) GetPassword() *string {
+	if k == nil {
+		return nil
+	}
+	return k.Password
+}
+
+func (k *KeyAuthPluginOauth) GetRedisUsername() *string {
+	if k == nil {
+		return nil
+	}
+	return k.RedisUsername
+}
+
+func (k *KeyAuthPluginOauth) GetRedisUsernameClaim() *string {
+	if k == nil {
+		return nil
+	}
+	return k.RedisUsernameClaim
+}
+
+func (k *KeyAuthPluginOauth) GetScopes() []string {
+	if k == nil {
+		return nil
+	}
+	return k.Scopes
+}
+
+func (k *KeyAuthPluginOauth) GetSslVerify() *bool {
+	if k == nil {
+		return nil
+	}
+	return k.SslVerify
+}
+
+func (k *KeyAuthPluginOauth) GetTimeout() *int64 {
+	if k == nil {
+		return nil
+	}
+	return k.Timeout
+}
+
+func (k *KeyAuthPluginOauth) GetTokenEndpoint() *string {
+	if k == nil {
+		return nil
+	}
+	return k.TokenEndpoint
+}
+
+func (k *KeyAuthPluginOauth) GetTokenHeaders() map[string]string {
+	if k == nil {
+		return nil
+	}
+	return k.TokenHeaders
+}
+
+func (k *KeyAuthPluginOauth) GetTokenPostArgs() map[string]string {
+	if k == nil {
+		return nil
+	}
+	return k.TokenPostArgs
+}
+
+func (k *KeyAuthPluginOauth) GetUsername() *string {
+	if k == nil {
+		return nil
+	}
+	return k.Username
+}
+
+// KeyAuthPluginCloudAuthentication - Cloud auth related configs for connecting to a Cloud Provider's Redis instance.
+type KeyAuthPluginCloudAuthentication struct {
+	// Auth providers to be used to authenticate to a Cloud Provider's Redis instance.
+	AuthProvider *KeyAuthPluginAuthProvider `json:"auth_provider,omitempty"`
+	// AWS Access Key ID to be used for authentication when `auth_provider` is set to `aws`.
+	AwsAccessKeyID *string `default:"null" json:"aws_access_key_id"`
+	// The ARN of the IAM role to assume for generating ElastiCache IAM authentication tokens.
+	AwsAssumeRoleArn *string `default:"null" json:"aws_assume_role_arn"`
+	// The name of the AWS Elasticache cluster when `auth_provider` is set to `aws`.
+	AwsCacheName *string `default:"null" json:"aws_cache_name"`
+	// This flag specifies whether the cluster is serverless when auth_provider is set to `aws`.
+	AwsIsServerless *bool `default:"true" json:"aws_is_serverless"`
+	// The region of the AWS ElastiCache cluster when `auth_provider` is set to `aws`.
+	AwsRegion *string `default:"null" json:"aws_region"`
+	// The session name for the temporary credentials when assuming the IAM role.
+	AwsRoleSessionName *string `default:"null" json:"aws_role_session_name"`
+	// AWS Secret Access Key to be used for authentication when `auth_provider` is set to `aws`.
+	AwsSecretAccessKey *string `default:"null" json:"aws_secret_access_key"`
+	// Azure Client ID to be used for authentication when `auth_provider` is set to `azure`.
+	AzureClientID *string `default:"null" json:"azure_client_id"`
+	// Azure Client Secret to be used for authentication when `auth_provider` is set to `azure`.
+	AzureClientSecret *string `default:"null" json:"azure_client_secret"`
+	// Azure Tenant ID to be used for authentication when `auth_provider` is set to `azure`.
+	AzureTenantID *string `default:"null" json:"azure_tenant_id"`
+	// GCP Service Account JSON to be used for authentication when `auth_provider` is set to `gcp`.
+	GcpServiceAccountJSON *string `default:"null" json:"gcp_service_account_json"`
+	// OAuth 2.0 client configuration used to authenticate to Redis when `auth_provider` is set to `oauth`.
+	Oauth *KeyAuthPluginOauth `json:"oauth"`
+}
+
+func (k KeyAuthPluginCloudAuthentication) MarshalJSON() ([]byte, error) {
+	return utils.MarshalJSON(k, "", false)
+}
+
+func (k *KeyAuthPluginCloudAuthentication) UnmarshalJSON(data []byte) error {
+	if err := utils.UnmarshalJSON(data, &k, "", false, nil); err != nil {
+		return err
+	}
+	return nil
+}
+
+func (k *KeyAuthPluginCloudAuthentication) GetAuthProvider() *KeyAuthPluginAuthProvider {
+	if k == nil {
+		return nil
+	}
+	return k.AuthProvider
+}
+
+func (k *KeyAuthPluginCloudAuthentication) GetAwsAccessKeyID() *string {
+	if k == nil {
+		return nil
+	}
+	return k.AwsAccessKeyID
+}
+
+func (k *KeyAuthPluginCloudAuthentication) GetAwsAssumeRoleArn() *string {
+	if k == nil {
+		return nil
+	}
+	return k.AwsAssumeRoleArn
+}
+
+func (k *KeyAuthPluginCloudAuthentication) GetAwsCacheName() *string {
+	if k == nil {
+		return nil
+	}
+	return k.AwsCacheName
+}
+
+func (k *KeyAuthPluginCloudAuthentication) GetAwsIsServerless() *bool {
+	if k == nil {
+		return nil
+	}
+	return k.AwsIsServerless
+}
+
+func (k *KeyAuthPluginCloudAuthentication) GetAwsRegion() *string {
+	if k == nil {
+		return nil
+	}
+	return k.AwsRegion
+}
+
+func (k *KeyAuthPluginCloudAuthentication) GetAwsRoleSessionName() *string {
+	if k == nil {
+		return nil
+	}
+	return k.AwsRoleSessionName
+}
+
+func (k *KeyAuthPluginCloudAuthentication) GetAwsSecretAccessKey() *string {
+	if k == nil {
+		return nil
+	}
+	return k.AwsSecretAccessKey
+}
+
+func (k *KeyAuthPluginCloudAuthentication) GetAzureClientID() *string {
+	if k == nil {
+		return nil
+	}
+	return k.AzureClientID
+}
+
+func (k *KeyAuthPluginCloudAuthentication) GetAzureClientSecret() *string {
+	if k == nil {
+		return nil
+	}
+	return k.AzureClientSecret
+}
+
+func (k *KeyAuthPluginCloudAuthentication) GetAzureTenantID() *string {
+	if k == nil {
+		return nil
+	}
+	return k.AzureTenantID
+}
+
+func (k *KeyAuthPluginCloudAuthentication) GetGcpServiceAccountJSON() *string {
+	if k == nil {
+		return nil
+	}
+	return k.GcpServiceAccountJSON
+}
+
+func (k *KeyAuthPluginCloudAuthentication) GetOauth() *KeyAuthPluginOauth {
+	if k == nil {
+		return nil
+	}
+	return k.Oauth
+}
+
+type KeyAuthPluginClusterNodes struct {
+	// A string representing a host name, such as example.com.
+	IP *string `default:"127.0.0.1" json:"ip"`
+	// An integer representing a port number between 0 and 65535, inclusive.
+	Port *int64 `default:"6379" json:"port"`
+}
+
+func (k KeyAuthPluginClusterNodes) MarshalJSON() ([]byte, error) {
+	return utils.MarshalJSON(k, "", false)
+}
+
+func (k *KeyAuthPluginClusterNodes) UnmarshalJSON(data []byte) error {
+	if err := utils.UnmarshalJSON(data, &k, "", false, nil); err != nil {
+		return err
+	}
+	return nil
+}
+
+func (k *KeyAuthPluginClusterNodes) GetIP() *string {
+	if k == nil {
+		return nil
+	}
+	return k.IP
+}
+
+func (k *KeyAuthPluginClusterNodes) GetPort() *int64 {
+	if k == nil {
+		return nil
+	}
+	return k.Port
+}
+
+type KeyAuthPluginSentinelNodes struct {
+	// A string representing a host name, such as example.com.
+	Host *string `default:"127.0.0.1" json:"host"`
+	// An integer representing a port number between 0 and 65535, inclusive.
+	Port *int64 `default:"6379" json:"port"`
+}
+
+func (k KeyAuthPluginSentinelNodes) MarshalJSON() ([]byte, error) {
+	return utils.MarshalJSON(k, "", false)
+}
+
+func (k *KeyAuthPluginSentinelNodes) UnmarshalJSON(data []byte) error {
+	if err := utils.UnmarshalJSON(data, &k, "", false, nil); err != nil {
+		return err
+	}
+	return nil
+}
+
+func (k *KeyAuthPluginSentinelNodes) GetHost() *string {
+	if k == nil {
+		return nil
+	}
+	return k.Host
+}
+
+func (k *KeyAuthPluginSentinelNodes) GetPort() *int64 {
+	if k == nil {
+		return nil
+	}
+	return k.Port
+}
+
+// KeyAuthPluginSentinelRole - Sentinel role to use for Redis connections when the `redis` strategy is defined. Defining this value implies using Redis Sentinel.
+type KeyAuthPluginSentinelRole string
+
+const (
+	KeyAuthPluginSentinelRoleAny    KeyAuthPluginSentinelRole = "any"
+	KeyAuthPluginSentinelRoleMaster KeyAuthPluginSentinelRole = "master"
+	KeyAuthPluginSentinelRoleSlave  KeyAuthPluginSentinelRole = "slave"
+)
+
+func (e KeyAuthPluginSentinelRole) ToPointer() *KeyAuthPluginSentinelRole {
+	return &e
+}
+
+// KeyAuthPluginSentinelRoleValues returns every known KeyAuthPluginSentinelRole value in schema order.
+func KeyAuthPluginSentinelRoleValues() []KeyAuthPluginSentinelRole {
+	return []KeyAuthPluginSentinelRole{
+		KeyAuthPluginSentinelRoleAny,
+		KeyAuthPluginSentinelRoleMaster,
+		KeyAuthPluginSentinelRoleSlave,
+	}
+}
+
+// IsExact returns true if the value matches a known enum value, false otherwise.
+func (e *KeyAuthPluginSentinelRole) IsExact() bool {
+	if e != nil {
+		switch *e {
+		case "any", "master", "slave":
+			return true
+		}
+	}
+	return false
+}
+
+// KeyAuthPluginRedis - The Redis connection for the shared principal cache. If you do not set it, each node uses only its own cache.
+type KeyAuthPluginRedis struct {
+	// Cloud auth related configs for connecting to a Cloud Provider's Redis instance.
+	CloudAuthentication *KeyAuthPluginCloudAuthentication `json:"cloud_authentication"`
+	// Maximum retry attempts for redirection.
+	ClusterMaxRedirections *int64 `default:"5" json:"cluster_max_redirections"`
+	// Cluster addresses to use for Redis connections when the `redis` strategy is defined. Defining this field implies using a Redis Cluster. The minimum length of the array is 1 element.
+	ClusterNodes []KeyAuthPluginClusterNodes `json:"cluster_nodes"`
+	// An integer representing a timeout in milliseconds. Must be between 0 and 2^31-2.
+	ConnectTimeout *int64 `default:"2000" json:"connect_timeout"`
+	// If the connection to Redis is proxied (e.g. Envoy), set it `true`. Set the `host` and `port` to point to the proxy address.
+	ConnectionIsProxied *bool `default:"false" json:"connection_is_proxied"`
+	// Database to use for the Redis connection when using the `redis` strategy
+	Database *int64 `default:"0" json:"database"`
+	// A string representing a host name, such as example.com.
+	Host *string `default:"127.0.0.1" json:"host"`
+	// Limits the total number of opened connections for a pool. If the connection pool is full, connection queues above the limit go into the backlog queue. If the backlog queue is full, subsequent connect operations fail and return `nil`. Queued operations (subject to set timeouts) resume once the number of connections in the pool is less than `keepalive_pool_size`. If latency is high or throughput is low, try increasing this value. Empirically, this value is larger than `keepalive_pool_size`.
+	KeepaliveBacklog *int64 `default:"null" json:"keepalive_backlog"`
+	// The size limit for every cosocket connection pool associated with every remote server, per worker process. If neither `keepalive_pool_size` nor `keepalive_backlog` is specified, no pool is created. If `keepalive_pool_size` isn't specified but `keepalive_backlog` is specified, then the pool uses the default value. Try to increase (e.g. 512) this value if latency is high or throughput is low.
+	KeepalivePoolSize *int64 `default:"256" json:"keepalive_pool_size"`
+	// Password to use for Redis connections. If undefined, no AUTH commands are sent to Redis.
+	Password *string `default:"null" json:"password"`
+	// An integer representing a port number between 0 and 65535, inclusive.
+	Port *string `default:"6379" json:"port"`
+	// An integer representing a timeout in milliseconds. Must be between 0 and 2^31-2.
+	ReadTimeout *int64 `default:"2000" json:"read_timeout"`
+	// An integer representing a timeout in milliseconds. Must be between 0 and 2^31-2.
+	SendTimeout *int64 `default:"2000" json:"send_timeout"`
+	// Sentinel master to use for Redis connections. Defining this value implies using Redis Sentinel.
+	SentinelMaster *string `default:"null" json:"sentinel_master"`
+	// Sentinel node addresses to use for Redis connections when the `redis` strategy is defined. Defining this field implies using a Redis Sentinel. The minimum length of the array is 1 element.
+	SentinelNodes []KeyAuthPluginSentinelNodes `json:"sentinel_nodes"`
+	// Sentinel password to authenticate with a Redis Sentinel instance. If undefined, no AUTH commands are sent to Redis Sentinels.
+	SentinelPassword *string `default:"null" json:"sentinel_password"`
+	// Sentinel role to use for Redis connections when the `redis` strategy is defined. Defining this value implies using Redis Sentinel.
+	SentinelRole *KeyAuthPluginSentinelRole `json:"sentinel_role,omitempty"`
+	// Sentinel username to authenticate with a Redis Sentinel instance. If undefined, ACL authentication won't be performed. This requires Redis v6.2.0+.
+	SentinelUsername *string `default:"null" json:"sentinel_username"`
+	// A string representing an SNI (server name indication) value for TLS.
+	ServerName *string `default:"null" json:"server_name"`
+	// If set to true, uses SSL to connect to Redis.
+	Ssl *bool `default:"false" json:"ssl"`
+	// If set to true, verifies the validity of the server SSL certificate. If setting this parameter, also configure `lua_ssl_trusted_certificate` in `kong.conf` to specify the CA (or server) certificate used by your Redis server. You may also need to configure `lua_ssl_verify_depth` accordingly.
+	SslVerify *bool `default:"true" json:"ssl_verify"`
+	// Username to use for Redis connections. If undefined, ACL authentication won't be performed. This requires Redis v6.0.0+. To be compatible with Redis v5.x.y, you can set it to `default`.
+	Username *string `default:"null" json:"username"`
+}
+
+func (k KeyAuthPluginRedis) MarshalJSON() ([]byte, error) {
+	jsonBytes, err := utils.MarshalJSON(k, "", false)
+	if err != nil {
+		return nil, err
+	}
+	out, err := utils.RunJQBytes(jsonBytes, "if has(\"port\") then if (.port | type) == \"string\" and (.port | test(\"^[0-9]+$\")) then .port |= tonumber else . end else . end")
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (k *KeyAuthPluginRedis) UnmarshalJSON(data []byte) error {
+	if out, err := utils.RunJQBytes(data, "if has(\"port\") then .port |= if type == \"number\" then tostring else . end else . end"); err != nil {
+		return err
+	} else {
+		data = out
+	}
+	if err := utils.UnmarshalJSON(data, &k, "", false, nil); err != nil {
+		return err
+	}
+	return nil
+}
+
+func (k *KeyAuthPluginRedis) GetCloudAuthentication() *KeyAuthPluginCloudAuthentication {
+	if k == nil {
+		return nil
+	}
+	return k.CloudAuthentication
+}
+
+func (k *KeyAuthPluginRedis) GetClusterMaxRedirections() *int64 {
+	if k == nil {
+		return nil
+	}
+	return k.ClusterMaxRedirections
+}
+
+func (k *KeyAuthPluginRedis) GetClusterNodes() []KeyAuthPluginClusterNodes {
+	if k == nil {
+		return nil
+	}
+	return k.ClusterNodes
+}
+
+func (k *KeyAuthPluginRedis) GetConnectTimeout() *int64 {
+	if k == nil {
+		return nil
+	}
+	return k.ConnectTimeout
+}
+
+func (k *KeyAuthPluginRedis) GetConnectionIsProxied() *bool {
+	if k == nil {
+		return nil
+	}
+	return k.ConnectionIsProxied
+}
+
+func (k *KeyAuthPluginRedis) GetDatabase() *int64 {
+	if k == nil {
+		return nil
+	}
+	return k.Database
+}
+
+func (k *KeyAuthPluginRedis) GetHost() *string {
+	if k == nil {
+		return nil
+	}
+	return k.Host
+}
+
+func (k *KeyAuthPluginRedis) GetKeepaliveBacklog() *int64 {
+	if k == nil {
+		return nil
+	}
+	return k.KeepaliveBacklog
+}
+
+func (k *KeyAuthPluginRedis) GetKeepalivePoolSize() *int64 {
+	if k == nil {
+		return nil
+	}
+	return k.KeepalivePoolSize
+}
+
+func (k *KeyAuthPluginRedis) GetPassword() *string {
+	if k == nil {
+		return nil
+	}
+	return k.Password
+}
+
+func (k *KeyAuthPluginRedis) GetPort() *string {
+	if k == nil {
+		return nil
+	}
+	return k.Port
+}
+
+func (k *KeyAuthPluginRedis) GetReadTimeout() *int64 {
+	if k == nil {
+		return nil
+	}
+	return k.ReadTimeout
+}
+
+func (k *KeyAuthPluginRedis) GetSendTimeout() *int64 {
+	if k == nil {
+		return nil
+	}
+	return k.SendTimeout
+}
+
+func (k *KeyAuthPluginRedis) GetSentinelMaster() *string {
+	if k == nil {
+		return nil
+	}
+	return k.SentinelMaster
+}
+
+func (k *KeyAuthPluginRedis) GetSentinelNodes() []KeyAuthPluginSentinelNodes {
+	if k == nil {
+		return nil
+	}
+	return k.SentinelNodes
+}
+
+func (k *KeyAuthPluginRedis) GetSentinelPassword() *string {
+	if k == nil {
+		return nil
+	}
+	return k.SentinelPassword
+}
+
+func (k *KeyAuthPluginRedis) GetSentinelRole() *KeyAuthPluginSentinelRole {
+	if k == nil {
+		return nil
+	}
+	return k.SentinelRole
+}
+
+func (k *KeyAuthPluginRedis) GetSentinelUsername() *string {
+	if k == nil {
+		return nil
+	}
+	return k.SentinelUsername
+}
+
+func (k *KeyAuthPluginRedis) GetServerName() *string {
+	if k == nil {
+		return nil
+	}
+	return k.ServerName
+}
+
+func (k *KeyAuthPluginRedis) GetSsl() *bool {
+	if k == nil {
+		return nil
+	}
+	return k.Ssl
+}
+
+func (k *KeyAuthPluginRedis) GetSslVerify() *bool {
+	if k == nil {
+		return nil
+	}
+	return k.SslVerify
+}
+
+func (k *KeyAuthPluginRedis) GetUsername() *string {
+	if k == nil {
+		return nil
+	}
+	return k.Username
+}
+
+// KeyAuthPluginPrincipalsCache - Configuration for the shared Kong Identity principal cache. The shared cache lets gateway nodes use each other's Kong Identity answers.
+type KeyAuthPluginPrincipalsCache struct {
+	// The secret key for the HMAC-SHA256 that names the entries in the shared principal cache. Use the same value on all plugin instances that share the cache. A Redis dump cannot be read back to credentials without this value. If you change the value, the shared cache starts empty.
+	Pepper *string `default:"null" json:"pepper"`
+	// The Redis connection for the shared principal cache. If you do not set it, each node uses only its own cache.
+	Redis *KeyAuthPluginRedis `json:"redis"`
+}
+
+func (k KeyAuthPluginPrincipalsCache) MarshalJSON() ([]byte, error) {
+	return utils.MarshalJSON(k, "", false)
+}
+
+func (k *KeyAuthPluginPrincipalsCache) UnmarshalJSON(data []byte) error {
+	if err := utils.UnmarshalJSON(data, &k, "", false, nil); err != nil {
+		return err
+	}
+	return nil
+}
+
+func (k *KeyAuthPluginPrincipalsCache) GetPepper() *string {
+	if k == nil {
+		return nil
+	}
+	return k.Pepper
+}
+
+func (k *KeyAuthPluginPrincipalsCache) GetRedis() *KeyAuthPluginRedis {
+	if k == nil {
+		return nil
+	}
+	return k.Redis
+}
+
 type KeyAuthPluginConfig struct {
 	// An optional string (consumer UUID or username) value to use as an “anonymous” consumer if authentication fails. If empty (default null), the request will fail with an authentication failure `4xx`.
 	Anonymous *string `default:"null" json:"anonymous"`
@@ -246,6 +1014,8 @@ type KeyAuthPluginConfig struct {
 	// Describes an array of parameter names where the plugin will look for a key. The key names may only contain [a-z], [A-Z], [0-9], [_] underscore, and [-] hyphen.
 	KeyNames   []string                 `json:"key_names,omitempty"`
 	Principals *KeyAuthPluginPrincipals `json:"principals,omitempty"`
+	// Configuration for the shared Kong Identity principal cache. The shared cache lets gateway nodes use each other's Kong Identity answers.
+	PrincipalsCache *KeyAuthPluginPrincipalsCache `json:"principals_cache"`
 	// When authentication fails the plugin sends `WWW-Authenticate` header with `realm` attribute value.
 	Realm *string `default:"null" json:"realm"`
 	// A boolean value that indicates whether the plugin should run (and try to authenticate) on `OPTIONS` preflight requests. If set to `false`, then `OPTIONS` requests are always allowed.
@@ -317,6 +1087,13 @@ func (k *KeyAuthPluginConfig) GetPrincipals() *KeyAuthPluginPrincipals {
 		return nil
 	}
 	return k.Principals
+}
+
+func (k *KeyAuthPluginConfig) GetPrincipalsCache() *KeyAuthPluginPrincipalsCache {
+	if k == nil {
+		return nil
+	}
+	return k.PrincipalsCache
 }
 
 func (k *KeyAuthPluginConfig) GetRealm() *string {

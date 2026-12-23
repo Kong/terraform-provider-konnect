@@ -17,7 +17,11 @@ resource "konnect_gateway_plugin_graphql_proxy_cache_advanced" "my_gatewayplugin
   condition = "...my_condition..."
   config = {
     bypass_on_err = false
+    cache_control = false
     cache_ttl     = 300
+    content_type = [
+      "..."
+    ]
     memory = {
       dictionary_name = "kong_db_cache"
     }
@@ -91,6 +95,9 @@ resource "konnect_gateway_plugin_graphql_proxy_cache_advanced" "my_gatewayplugin
       ssl_verify        = false
       username          = "...my_username..."
     }
+    response_code = [
+      169
+    ]
     strategy = "memory"
     vary_headers = [
       "..."
@@ -171,9 +178,12 @@ resource "konnect_gateway_plugin_graphql_proxy_cache_advanced" "my_gatewayplugin
 Optional:
 
 - `bypass_on_err` (Boolean) Unhandled errors while trying to retrieve a cache entry (such as redis down) are resolved with `Bypass`, with the request going upstream. Default: false
+- `cache_control` (Boolean) When enabled, respect the Cache-Control behaviors defined in RFC7234. Default: false
 - `cache_ttl` (Number) TTL in seconds of cache entities. Must be a value greater than 0. Default: 300
+- `content_type` (List of String) Upstream response content types considered cacheable. The plugin matches each specified value's type, subtype, and parameters exactly. Default: ["application/json"]
 - `memory` (Attributes) (see [below for nested schema](#nestedatt--config--memory))
 - `redis` (Attributes) (see [below for nested schema](#nestedatt--config--redis))
+- `response_code` (List of Number) Upstream response status code considered cacheable. Default: [200]
 - `strategy` (String) The backing data store in which to hold cached entities. Accepted value is `memory`. possible known values include one of ["memory", "redis"]; Default: "memory"
 - `vary_headers` (List of String) Relevant headers considered for the cache key. If undefined, none of the headers are taken into consideration.
 

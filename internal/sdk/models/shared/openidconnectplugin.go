@@ -1828,14 +1828,167 @@ func (e *OpenidConnectPluginPasswordParamType) IsExact() bool {
 	return false
 }
 
+// OpenidConnectPluginType - `client_id` uses the client id that the plugin selected for the request. `claim` uses the value of the claim in `claim`. `act_chain` uses `act.sub`, `act.act.sub`, and so on (RFC 8693). A verified `act.iss` at a level selects the issuer of that actor lookup. A level with no `act.iss` uses the token issuer.
+type OpenidConnectPluginType string
+
+const (
+	OpenidConnectPluginTypeActChain OpenidConnectPluginType = "act_chain"
+	OpenidConnectPluginTypeClaim    OpenidConnectPluginType = "claim"
+	OpenidConnectPluginTypeClientID OpenidConnectPluginType = "client_id"
+)
+
+func (e OpenidConnectPluginType) ToPointer() *OpenidConnectPluginType {
+	return &e
+}
+
+// OpenidConnectPluginTypeValues returns every known OpenidConnectPluginType value in schema order.
+func OpenidConnectPluginTypeValues() []OpenidConnectPluginType {
+	return []OpenidConnectPluginType{
+		OpenidConnectPluginTypeActChain,
+		OpenidConnectPluginTypeClaim,
+		OpenidConnectPluginTypeClientID,
+	}
+}
+
+// IsExact returns true if the value matches a known enum value, false otherwise.
+func (e *OpenidConnectPluginType) IsExact() bool {
+	if e != nil {
+		switch *e {
+		case "act_chain", "claim", "client_id":
+			return true
+		}
+	}
+	return false
+}
+
+type OpenidConnectPluginSources struct {
+	// Path of the claim that holds the actor identifier. Required for `claim`. Not allowed for the other types.
+	Claim []string `json:"claim"`
+	// Maximum number of `act` levels to resolve. Used by `act_chain` only. Other source types ignore it.
+	MaxDepth *int64 `default:"5" json:"max_depth"`
+	// `client_id` uses the client id that the plugin selected for the request. `claim` uses the value of the claim in `claim`. `act_chain` uses `act.sub`, `act.act.sub`, and so on (RFC 8693). A verified `act.iss` at a level selects the issuer of that actor lookup. A level with no `act.iss` uses the token issuer.
+	Type OpenidConnectPluginType `json:"type"`
+}
+
+func (o OpenidConnectPluginSources) MarshalJSON() ([]byte, error) {
+	return utils.MarshalJSON(o, "", false)
+}
+
+func (o *OpenidConnectPluginSources) UnmarshalJSON(data []byte) error {
+	if err := utils.UnmarshalJSON(data, &o, "", false, []string{"type"}); err != nil {
+		return err
+	}
+	return nil
+}
+
+func (o *OpenidConnectPluginSources) GetClaim() []string {
+	if o == nil {
+		return nil
+	}
+	return o.Claim
+}
+
+func (o *OpenidConnectPluginSources) GetMaxDepth() *int64 {
+	if o == nil {
+		return nil
+	}
+	return o.MaxDepth
+}
+
+func (o *OpenidConnectPluginSources) GetType() OpenidConnectPluginType {
+	if o == nil {
+		return OpenidConnectPluginType("")
+	}
+	return o.Type
+}
+
+// OpenidConnectPluginActors - Resolve the entities that act on behalf of the subject (for example an AI agent or a workload) as Kong Identity principals. Kong exposes them with `kong.client.get_actors()`. Requires principals.enabled.
+type OpenidConnectPluginActors struct {
+	// When true, resolve the actors named by sources after the subject principal is found.
+	Enabled *bool `default:"false" json:"enabled"`
+	// Custom identity name for the actor lookups. When absent, principals.principal_by applies.
+	PrincipalBy *string `default:"null" json:"principal_by"`
+	// Ordered list of places to find actors. The order of the sources is the order of the actors. A source that finds nothing in the token adds no actor.
+	Sources []OpenidConnectPluginSources `json:"sources"`
+}
+
+func (o OpenidConnectPluginActors) MarshalJSON() ([]byte, error) {
+	return utils.MarshalJSON(o, "", false)
+}
+
+func (o *OpenidConnectPluginActors) UnmarshalJSON(data []byte) error {
+	if err := utils.UnmarshalJSON(data, &o, "", false, nil); err != nil {
+		return err
+	}
+	return nil
+}
+
+func (o *OpenidConnectPluginActors) GetEnabled() *bool {
+	if o == nil {
+		return nil
+	}
+	return o.Enabled
+}
+
+func (o *OpenidConnectPluginActors) GetPrincipalBy() *string {
+	if o == nil {
+		return nil
+	}
+	return o.PrincipalBy
+}
+
+func (o *OpenidConnectPluginActors) GetSources() []OpenidConnectPluginSources {
+	if o == nil {
+		return nil
+	}
+	return o.Sources
+}
+
+// OpenidConnectPluginJit - Token claims to share with the Kong Identity principal lookup. Kong Identity, not this plugin, decides whether the claims are used: a trusted IdP with JIT provisioning enabled in Konnect maps them onto a principal provisioned just in time. By default the lookup only carries the principal claim (e.g. 'sub') and no additional claims are shared.
+type OpenidConnectPluginJit struct {
+	// Send the full set of verified token claims with the Kong Identity principal lookup.
+	AllClaims *bool `default:"false" json:"all_claims"`
+	// Send only the named token claims with the Kong Identity principal lookup. The claims are picked from the same source the principal claim is read from. Set all_claims to send every verified claim instead.
+	Claims []string `json:"claims"`
+}
+
+func (o OpenidConnectPluginJit) MarshalJSON() ([]byte, error) {
+	return utils.MarshalJSON(o, "", false)
+}
+
+func (o *OpenidConnectPluginJit) UnmarshalJSON(data []byte) error {
+	if err := utils.UnmarshalJSON(data, &o, "", false, nil); err != nil {
+		return err
+	}
+	return nil
+}
+
+func (o *OpenidConnectPluginJit) GetAllClaims() *bool {
+	if o == nil {
+		return nil
+	}
+	return o.AllClaims
+}
+
+func (o *OpenidConnectPluginJit) GetClaims() []string {
+	if o == nil {
+		return nil
+	}
+	return o.Claims
+}
+
 // OpenidConnectPluginPrincipals - Configuration for Kong Identity principal hydration after token verification.
 type OpenidConnectPluginPrincipals struct {
+	// Resolve the entities that act on behalf of the subject (for example an AI agent or a workload) as Kong Identity principals. Kong exposes them with `kong.client.get_actors()`. Requires principals.enabled.
+	Actors *OpenidConnectPluginActors `json:"actors"`
 	// The Kong Identity directory instance to look up against.
 	Directory *string `default:"default" json:"directory"`
 	// When true, query Kong Identity to map a Principal after token verification.
 	Enabled *bool `default:"false" json:"enabled"`
 	// When true (default), return 401 if fail to match a Principal in Kong Identity after token verification. When false, the request continues without authenticated_principal set.
 	ErrorOnMiss *bool `default:"true" json:"error_on_miss"`
+	// Token claims to share with the Kong Identity principal lookup. Kong Identity, not this plugin, decides whether the claims are used: a trusted IdP with JIT provisioning enabled in Konnect maps them onto a principal provisioned just in time. By default the lookup only carries the principal claim (e.g. 'sub') and no additional claims are shared.
+	Jit *OpenidConnectPluginJit `json:"jit,omitempty"`
 	// If a Consumer is attached to the matched Principal in Kong Identity, load it and set it in the request context, overriding consumer_by.
 	MatchConsumer *bool `default:"true" json:"match_consumer"`
 	// If Consumer Groups are attached to the matched Principal in Kong Identity, load them, overriding consumer_groups_claim.
@@ -1857,6 +2010,13 @@ func (o *OpenidConnectPluginPrincipals) UnmarshalJSON(data []byte) error {
 	return nil
 }
 
+func (o *OpenidConnectPluginPrincipals) GetActors() *OpenidConnectPluginActors {
+	if o == nil {
+		return nil
+	}
+	return o.Actors
+}
+
 func (o *OpenidConnectPluginPrincipals) GetDirectory() *string {
 	if o == nil {
 		return nil
@@ -1876,6 +2036,13 @@ func (o *OpenidConnectPluginPrincipals) GetErrorOnMiss() *bool {
 		return nil
 	}
 	return o.ErrorOnMiss
+}
+
+func (o *OpenidConnectPluginPrincipals) GetJit() *OpenidConnectPluginJit {
+	if o == nil {
+		return nil
+	}
+	return o.Jit
 }
 
 func (o *OpenidConnectPluginPrincipals) GetMatchConsumer() *bool {
@@ -1904,6 +2071,70 @@ func (o *OpenidConnectPluginPrincipals) GetPrincipalClaim() []string {
 		return nil
 	}
 	return o.PrincipalClaim
+}
+
+// OpenidConnectPluginStrategy - The storage for the shared principal cache. `redis` uses the Redis connection in `config.redis`. `off` uses only the cache of each node.
+type OpenidConnectPluginStrategy string
+
+const (
+	OpenidConnectPluginStrategyOff   OpenidConnectPluginStrategy = "off"
+	OpenidConnectPluginStrategyRedis OpenidConnectPluginStrategy = "redis"
+)
+
+func (e OpenidConnectPluginStrategy) ToPointer() *OpenidConnectPluginStrategy {
+	return &e
+}
+
+// OpenidConnectPluginStrategyValues returns every known OpenidConnectPluginStrategy value in schema order.
+func OpenidConnectPluginStrategyValues() []OpenidConnectPluginStrategy {
+	return []OpenidConnectPluginStrategy{
+		OpenidConnectPluginStrategyOff,
+		OpenidConnectPluginStrategyRedis,
+	}
+}
+
+// IsExact returns true if the value matches a known enum value, false otherwise.
+func (e *OpenidConnectPluginStrategy) IsExact() bool {
+	if e != nil {
+		switch *e {
+		case "off", "redis":
+			return true
+		}
+	}
+	return false
+}
+
+// OpenidConnectPluginPrincipalsCache - Configuration for the shared Kong Identity principal cache. The shared cache lets gateway nodes use each other's Kong Identity answers.
+type OpenidConnectPluginPrincipalsCache struct {
+	// The secret key for the HMAC-SHA256 that names the entries in the shared principal cache. Use the same value on all plugin instances that share the cache. A Redis dump cannot be read back to credentials without this value. If you change the value, the shared cache starts empty.
+	Pepper *string `default:"null" json:"pepper"`
+	// The storage for the shared principal cache. `redis` uses the Redis connection in `config.redis`. `off` uses only the cache of each node.
+	Strategy *OpenidConnectPluginStrategy `default:"off" json:"strategy"`
+}
+
+func (o OpenidConnectPluginPrincipalsCache) MarshalJSON() ([]byte, error) {
+	return utils.MarshalJSON(o, "", false)
+}
+
+func (o *OpenidConnectPluginPrincipalsCache) UnmarshalJSON(data []byte) error {
+	if err := utils.UnmarshalJSON(data, &o, "", false, nil); err != nil {
+		return err
+	}
+	return nil
+}
+
+func (o *OpenidConnectPluginPrincipalsCache) GetPepper() *string {
+	if o == nil {
+		return nil
+	}
+	return o.Pepper
+}
+
+func (o *OpenidConnectPluginPrincipalsCache) GetStrategy() *OpenidConnectPluginStrategy {
+	if o == nil {
+		return nil
+	}
+	return o.Strategy
 }
 
 // OpenidConnectPluginProofOfPossessionDpop - Enable Demonstrating Proof-of-Possession (DPoP). If set to strict, all request are verified despite the presence of the DPoP key claim (cnf.jkt). If set to optional, only tokens bound with DPoP's key are verified with the proof.
@@ -3727,6 +3958,8 @@ func (o *OpenidConnectPluginConditions) GetMissingScopes() []string {
 type OpenidConnectPluginSubjectTokenIssuers struct {
 	// A token will only be exchanged when it matches all these criteria. To exchange tokens issued by a different issuer, `conditions` must not be defined -- every token from that issuer is exchanged unconditionally, since a foreign-issued token that isn't exchanged can never pass normal verification against the target issuer anyway. In contrast, to exchange tokens issued by the target issuer itself, `conditions` must be defined.
 	Conditions *OpenidConnectPluginConditions `json:"conditions"`
+	// When true, a token issued by `issuer` that fails to match `conditions` is denied instead of being passed through unexchanged. Evaluated independently for this item only, with no effect on other `subject_token_issuers` items. Only allowed when this issuer is the target issuer, since `conditions` is required there and foreign-issuer items always match.
+	DenyOnMismatch *bool `default:"false" json:"deny_on_mismatch"`
 	// Tokens of whose iss claim matches this value will be exchanged.
 	Issuer string `json:"issuer"`
 	// An explicit JWKS endpoint for this issuer. This field should be left empty when this issuer is the same as the target issuer. It is only used when `verify_signature` is `true`. When set, Kong fetches the signing keys from this URI directly instead of using OIDC Discovery.
@@ -3751,6 +3984,13 @@ func (o *OpenidConnectPluginSubjectTokenIssuers) GetConditions() *OpenidConnectP
 		return nil
 	}
 	return o.Conditions
+}
+
+func (o *OpenidConnectPluginSubjectTokenIssuers) GetDenyOnMismatch() *bool {
+	if o == nil {
+		return nil
+	}
+	return o.DenyOnMismatch
 }
 
 func (o *OpenidConnectPluginSubjectTokenIssuers) GetIssuer() string {
@@ -4034,8 +4274,8 @@ type OpenidConnectPluginConfig struct {
 	ConsumerGroupsOptional *bool `default:"false" json:"consumer_groups_optional"`
 	// Do not terminate the request if consumer mapping fails.
 	ConsumerOptional *bool `default:"false" json:"consumer_optional"`
-	// The claim used to derive virtual credentials (e.g. to be consumed by the rate-limiting plugin), in case the consumer mapping is not used. If multiple values are set, it means the claim is inside a nested object of the token payload.
-	CredentialClaim []string `json:"credential_claim,omitempty"`
+	// The claims used to derive a virtual credential, for example to be consumed by the rate-limiting plugin, when consumer mapping is not used. Each entry represents a claim path inside the token payload. The paths are evaluated in order, and the first matching claim is used.
+	CredentialClaims [][]string `json:"credential_claims,omitempty"`
 	// Disable issuing the session cookie with the specified grants.
 	DisableSession []OpenidConnectPluginDisableSession `json:"disable_session"`
 	// Extra header names passed to the discovery endpoint.
@@ -4198,6 +4438,8 @@ type OpenidConnectPluginConfig struct {
 	PreserveQueryArgs *bool `default:"false" json:"preserve_query_args"`
 	// Configuration for Kong Identity principal hydration after token verification.
 	Principals *OpenidConnectPluginPrincipals `json:"principals,omitempty"`
+	// Configuration for the shared Kong Identity principal cache. The shared cache lets gateway nodes use each other's Kong Identity answers.
+	PrincipalsCache *OpenidConnectPluginPrincipalsCache `json:"principals_cache"`
 	// If set to true, only the auth_methods that are compatible with Proof of Possession (PoP) can be configured when PoP is enabled. If set to false, all auth_methods will be configurable and PoP checks will be silently skipped for those auth_methods that are not compatible with PoP.
 	ProofOfPossessionAuthMethodsValidation *bool `default:"true" json:"proof_of_possession_auth_methods_validation"`
 	// Enable Demonstrating Proof-of-Possession (DPoP). If set to strict, all request are verified despite the presence of the DPoP key claim (cnf.jkt). If set to optional, only tokens bound with DPoP's key are verified with the proof.
@@ -4411,6 +4653,8 @@ type OpenidConnectPluginConfig struct {
 	VerifyParameters *bool `default:"false" json:"verify_parameters"`
 	// Verify the cryptographic signature of tokens. Disabling this skips verification for every token source, including tokens presented directly by clients (bearer); this is insecure for that path. To trust only tokens fetched from the identity provider for specific grants, use `ignore_signature` instead, which never affects bearer tokens.
 	VerifySignature *bool `default:"true" json:"verify_signature"`
+	// The claim used to derive virtual credentials (e.g. to be consumed by the rate-limiting plugin), in case the consumer mapping is not used. If multiple values are set, it means the claim is inside a nested object of the token payload.
+	CredentialClaim []string `json:"credential_claim,omitempty"`
 	// The claim used for consumer mapping. If multiple values are set, it means the claim is inside a nested object of the token payload.
 	ConsumerClaim []string `json:"consumer_claim,omitempty"`
 }
@@ -4755,11 +4999,11 @@ func (o *OpenidConnectPluginConfig) GetConsumerOptional() *bool {
 	return o.ConsumerOptional
 }
 
-func (o *OpenidConnectPluginConfig) GetCredentialClaim() []string {
+func (o *OpenidConnectPluginConfig) GetCredentialClaims() [][]string {
 	if o == nil {
 		return nil
 	}
-	return o.CredentialClaim
+	return o.CredentialClaims
 }
 
 func (o *OpenidConnectPluginConfig) GetDisableSession() []OpenidConnectPluginDisableSession {
@@ -5320,6 +5564,13 @@ func (o *OpenidConnectPluginConfig) GetPrincipals() *OpenidConnectPluginPrincipa
 		return nil
 	}
 	return o.Principals
+}
+
+func (o *OpenidConnectPluginConfig) GetPrincipalsCache() *OpenidConnectPluginPrincipalsCache {
+	if o == nil {
+		return nil
+	}
+	return o.PrincipalsCache
 }
 
 func (o *OpenidConnectPluginConfig) GetProofOfPossessionAuthMethodsValidation() *bool {
@@ -6069,6 +6320,13 @@ func (o *OpenidConnectPluginConfig) GetVerifySignature() *bool {
 		return nil
 	}
 	return o.VerifySignature
+}
+
+func (o *OpenidConnectPluginConfig) GetCredentialClaim() []string {
+	if o == nil {
+		return nil
+	}
+	return o.CredentialClaim
 }
 
 func (o *OpenidConnectPluginConfig) GetConsumerClaim() []string {

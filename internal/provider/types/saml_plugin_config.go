@@ -18,6 +18,7 @@ type SamlPluginConfig struct {
 	RequestSignatureAlgorithm      types.String              `tfsdk:"request_signature_algorithm"`
 	RequestSigningCertificate      types.String              `tfsdk:"request_signing_certificate"`
 	RequestSigningKey              types.String              `tfsdk:"request_signing_key"`
+	RequireAudienceRestriction     types.Bool                `tfsdk:"require_audience_restriction"`
 	ResponseDigestAlgorithm        types.String              `tfsdk:"response_digest_algorithm"`
 	ResponseEncryptionKey          types.String              `tfsdk:"response_encryption_key"`
 	ResponseSignatureAlgorithm     types.String              `tfsdk:"response_signature_algorithm"`

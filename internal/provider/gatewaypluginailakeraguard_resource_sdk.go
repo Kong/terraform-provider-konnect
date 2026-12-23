@@ -21,6 +21,7 @@ func (r *GatewayPluginAiLakeraGuardResourceModel) RefreshFromSharedAiLakeraGuard
 		} else {
 			r.Config = &tfTypes.AiLakeraGuardPluginConfig{}
 			r.Config.APIKey = types.StringPointerValue(resp.Config.APIKey)
+			r.Config.ContinueOnDetection = types.BoolPointerValue(resp.Config.ContinueOnDetection)
 			if resp.Config.GuardingMode != nil {
 				r.Config.GuardingMode = types.StringValue(string(*resp.Config.GuardingMode))
 			} else {
@@ -29,6 +30,11 @@ func (r *GatewayPluginAiLakeraGuardResourceModel) RefreshFromSharedAiLakeraGuard
 			r.Config.LakeraServiceURL = types.StringPointerValue(resp.Config.LakeraServiceURL)
 			r.Config.LogBlockedContent = types.BoolPointerValue(resp.Config.LogBlockedContent)
 			r.Config.ProjectID = types.StringPointerValue(resp.Config.ProjectID)
+			if resp.Config.RejectionMode != nil {
+				r.Config.RejectionMode = types.StringValue(string(*resp.Config.RejectionMode))
+			} else {
+				r.Config.RejectionMode = types.StringNull()
+			}
 			r.Config.RequestFailureMessage = types.StringPointerValue(resp.Config.RequestFailureMessage)
 			r.Config.ResponseBufferSize = types.Float64PointerValue(resp.Config.ResponseBufferSize)
 			r.Config.ResponseFailureMessage = types.StringPointerValue(resp.Config.ResponseFailureMessage)
@@ -329,6 +335,12 @@ func (r *GatewayPluginAiLakeraGuardResourceModel) ToSharedAiLakeraGuardPlugin(ct
 		} else {
 			apiKey = nil
 		}
+		continueOnDetection := new(bool)
+		if !r.Config.ContinueOnDetection.IsUnknown() && !r.Config.ContinueOnDetection.IsNull() {
+			*continueOnDetection = r.Config.ContinueOnDetection.ValueBool()
+		} else {
+			continueOnDetection = nil
+		}
 		guardingMode := new(shared.AiLakeraGuardPluginGuardingMode)
 		if !r.Config.GuardingMode.IsUnknown() && !r.Config.GuardingMode.IsNull() {
 			*guardingMode = shared.AiLakeraGuardPluginGuardingMode(r.Config.GuardingMode.ValueString())
@@ -352,6 +364,12 @@ func (r *GatewayPluginAiLakeraGuardResourceModel) ToSharedAiLakeraGuardPlugin(ct
 			*projectID = r.Config.ProjectID.ValueString()
 		} else {
 			projectID = nil
+		}
+		rejectionMode := new(shared.AiLakeraGuardPluginRejectionMode)
+		if !r.Config.RejectionMode.IsUnknown() && !r.Config.RejectionMode.IsNull() {
+			*rejectionMode = shared.AiLakeraGuardPluginRejectionMode(r.Config.RejectionMode.ValueString())
+		} else {
+			rejectionMode = nil
 		}
 		requestFailureMessage := new(string)
 		if !r.Config.RequestFailureMessage.IsUnknown() && !r.Config.RequestFailureMessage.IsNull() {
@@ -403,10 +421,12 @@ func (r *GatewayPluginAiLakeraGuardResourceModel) ToSharedAiLakeraGuardPlugin(ct
 		}
 		config = &shared.AiLakeraGuardPluginConfig{
 			APIKey:                  apiKey,
+			ContinueOnDetection:     continueOnDetection,
 			GuardingMode:            guardingMode,
 			LakeraServiceURL:        lakeraServiceURL,
 			LogBlockedContent:       logBlockedContent,
 			ProjectID:               projectID,
+			RejectionMode:           rejectionMode,
 			RequestFailureMessage:   requestFailureMessage,
 			ResponseBufferSize:      responseBufferSize,
 			ResponseFailureMessage:  responseFailureMessage,

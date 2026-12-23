@@ -87,7 +87,13 @@ func (r *GatewayPluginAiCustomGuardrailResource) Schema(ctx context.Context, req
 						Computed:    true,
 						Optional:    true,
 						Default:     booldefault.StaticBool(false),
-						Description: `Allow to masking the request/response instead of blocking it. Streaming will be disabled if this is enabled. Default: false`,
+						Description: `Allow masking the request/response instead of blocking it. Streaming will be disabled if this is enabled. Default: false`,
+					},
+					"continue_on_detection": schema.BoolAttribute{
+						Computed:    true,
+						Optional:    true,
+						Default:     booldefault.StaticBool(false),
+						Description: `If true, the guardrail will not block the request or response. Block data and details will still be visible via kong logs. You can expect this field to work coherently with ` + "`" + `guarding_mode` + "`" + ` parameter. Default: false`,
 					},
 					"custom_metrics": schema.MapAttribute{
 						Optional:    true,
@@ -104,6 +110,12 @@ func (r *GatewayPluginAiCustomGuardrailResource) Schema(ctx context.Context, req
 						Optional:    true,
 						Default:     stringdefault.StaticString(`INPUT`),
 						Description: `The guardrail mode to use for the request. possible known values include one of ["BOTH", "INPUT", "OUTPUT"]; Default: "INPUT"`,
+					},
+					"log_blocked_content": schema.BoolAttribute{
+						Computed:    true,
+						Optional:    true,
+						Default:     booldefault.StaticBool(false),
+						Description: `Whether to log prompts and responses that are blocked by the guardrail. Default: false`,
 					},
 					"metrics": schema.SingleNestedAttribute{
 						Computed: true,
@@ -127,6 +139,12 @@ func (r *GatewayPluginAiCustomGuardrailResource) Schema(ctx context.Context, req
 						Optional:    true,
 						ElementType: types.StringType,
 						Description: `Parameters to be used in the guardrail service request. Keys are the parameter name and values can be either Lua expressions in the form ` + "`" + `$(some_lua_expression)` + "`" + `or string. For expression, it will be evaluated as the value for the corresponding key. For string, it will be attempted to be parsed as string in JSON format, otherwise it will be used as is.`,
+					},
+					"rejection_mode": schema.StringAttribute{
+						Computed:    true,
+						Optional:    true,
+						Default:     stringdefault.StaticString(`none`),
+						Description: `Controls block response format and status code. 'none' returns 400 with plain text block reason, 'stealth' 403 without details and 'verbose' returns 403 with rich JSON details.In streaming mode, the final SSE chunk includes finish_reason='blocked_by_guard' and 'verbose' will include a 'guardrail_result' metadata entry under 'data.choices[0]' in OpenAI format. possible known values include one of ["none", "stealth", "verbose"]; Default: "none"`,
 					},
 					"request": schema.SingleNestedAttribute{
 						Required: true,
@@ -198,7 +216,7 @@ func (r *GatewayPluginAiCustomGuardrailResource) Schema(ctx context.Context, req
 						Computed:    true,
 						Optional:    true,
 						Default:     booldefault.StaticBool(false),
-						Description: `Whether to verify SSL certificate when Kong makes request to guardrail service. Default: false`,
+						Description: `Whether to verify the SSL certificate of the guardrail service endpoint. Default: false`,
 					},
 					"stop_on_error": schema.BoolAttribute{
 						Computed:    true,

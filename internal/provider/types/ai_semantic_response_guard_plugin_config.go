@@ -7,10 +7,12 @@ import (
 )
 
 type AiSemanticResponseGuardPluginConfig struct {
-	Embeddings    *PartialEmbeddingsConfig               `tfsdk:"embeddings"`
-	GenaiCategory types.String                           `tfsdk:"genai_category"`
-	LlmFormat     types.String                           `tfsdk:"llm_format"`
-	Rules         *AiSemanticResponseGuardPluginRules    `tfsdk:"rules"`
-	Search        *Search                                `tfsdk:"search"`
-	Vectordb      *AiSemanticResponseGuardPluginVectordb `tfsdk:"vectordb"`
+	ContinueOnDetection types.Bool                             `tfsdk:"continue_on_detection"`
+	Embeddings          *PartialEmbeddingsConfig               `tfsdk:"embeddings"`
+	GenaiCategory       types.String                           `tfsdk:"genai_category"`
+	LlmFormat           types.String                           `tfsdk:"llm_format"`
+	RejectionMode       types.String                           `tfsdk:"rejection_mode"`
+	Rules               *AiSemanticResponseGuardPluginRules    `tfsdk:"rules"`
+	Search              *Search                                `tfsdk:"search"`
+	Vectordb            *AiSemanticResponseGuardPluginVectordb `tfsdk:"vectordb"`
 }

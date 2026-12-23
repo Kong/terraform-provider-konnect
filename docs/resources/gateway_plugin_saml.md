@@ -98,6 +98,7 @@ resource "konnect_gateway_plugin_saml" "my_gatewaypluginsaml" {
     request_signature_algorithm       = "SHA256"
     request_signing_certificate       = "...my_request_signing_certificate..."
     request_signing_key               = "...my_request_signing_key..."
+    require_audience_restriction      = false
     response_digest_algorithm         = "SHA256"
     response_encryption_key           = "...my_response_encryption_key..."
     response_signature_algorithm      = "SHA256"
@@ -218,6 +219,7 @@ Optional:
 - `request_signature_algorithm` (String) The signature algorithm for signing Authn requests. Options available are: - `SHA256` - `SHA384` - `SHA512`. possible known values include one of ["SHA256", "SHA384", "SHA512"]; Default: "SHA256"
 - `request_signing_certificate` (String) The certificate for signing requests.
 - `request_signing_key` (String) The private key for signing requests.  If this parameter is set, requests sent to the IdP are signed.  The `request_signing_certificate` parameter must be set as well.
+- `require_audience_restriction` (Boolean) Controls whether the assertion's audience must always be verified against the configured `issuer`. When disabled (the default), an assertion whose `saml:Conditions` has no `saml:AudienceRestriction`, or an `AudienceRestriction` with no `saml:Audience` values, is still accepted and a warning is logged. When enabled, such an assertion is rejected instead. Default: false
 - `response_digest_algorithm` (String) The algorithm for verifying digest in SAML responses: - `SHA256` - `SHA1`. possible known values include one of ["SHA1", "SHA256"]; Default: "SHA256"
 - `response_encryption_key` (String) The private encryption key required to decrypt encrypted assertions.
 - `response_signature_algorithm` (String) The algorithm for validating signatures in SAML responses. Options available are: - `SHA256` - `SHA384` - `SHA512`. possible known values include one of ["SHA256", "SHA384", "SHA512"]; Default: "SHA256"

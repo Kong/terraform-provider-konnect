@@ -1207,6 +1207,8 @@ type SamlPluginConfig struct {
 	RequestSigningCertificate *string `default:"null" json:"request_signing_certificate"`
 	// The private key for signing requests.  If this parameter is set, requests sent to the IdP are signed.  The `request_signing_certificate` parameter must be set as well.
 	RequestSigningKey *string `default:"null" json:"request_signing_key"`
+	// Controls whether the assertion's audience must always be verified against the configured `issuer`. When disabled (the default), an assertion whose `saml:Conditions` has no `saml:AudienceRestriction`, or an `AudienceRestriction` with no `saml:Audience` values, is still accepted and a warning is logged. When enabled, such an assertion is rejected instead.
+	RequireAudienceRestriction *bool `default:"false" json:"require_audience_restriction"`
 	// The algorithm for verifying digest in SAML responses: - `SHA256` - `SHA1`
 	ResponseDigestAlgorithm *ResponseDigestAlgorithm `default:"SHA256" json:"response_digest_algorithm"`
 	// The private encryption key required to decrypt encrypted assertions.
@@ -1353,6 +1355,13 @@ func (s *SamlPluginConfig) GetRequestSigningKey() *string {
 		return nil
 	}
 	return s.RequestSigningKey
+}
+
+func (s *SamlPluginConfig) GetRequireAudienceRestriction() *bool {
+	if s == nil {
+		return nil
+	}
+	return s.RequireAudienceRestriction
 }
 
 func (s *SamlPluginConfig) GetResponseDigestAlgorithm() *ResponseDigestAlgorithm {

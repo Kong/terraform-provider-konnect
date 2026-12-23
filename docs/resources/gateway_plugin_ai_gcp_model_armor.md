@@ -16,6 +16,7 @@ GatewayPluginAiGcpModelArmor Resource
 resource "konnect_gateway_plugin_ai_gcp_model_armor" "my_gatewaypluginaigcpmodelarmor" {
   condition = "...my_condition..."
   config = {
+    continue_on_detection           = false
     enable_multi_language_detection = false
     gcp_metadata_url                = "...my_gcp_metadata_url..."
     gcp_oauth_token_url             = "...my_gcp_oauth_token_url..."
@@ -25,6 +26,7 @@ resource "konnect_gateway_plugin_ai_gcp_model_armor" "my_gatewaypluginaigcpmodel
     location_id                     = "...my_location_id..."
     log_blocked_content             = false
     project_id                      = "...my_project_id..."
+    rejection_mode                  = "none"
     request_failure_message         = "Request was filtered by GCP Model Armor"
     response_buffer_size            = 100
     response_failure_message        = "Response was filtered by GCP Model Armor"
@@ -119,6 +121,7 @@ Required:
 
 Optional:
 
+- `continue_on_detection` (Boolean) If true, the guardrail will not block the request or response. Block data and details will still be visible via kong logs. You can expect this field to work coherently with `guarding_mode` parameter. Default: false
 - `enable_multi_language_detection` (Boolean) Enables multi-language detection mode. Must be used with 'source_language'. Default: false
 - `gcp_metadata_url` (String) Custom metadata URL for GCP authentication. Useful for restricted network environments or custom GCP endpoints. If null, Kong will use the default Google metadata endpoint.
 - `gcp_oauth_token_url` (String) Custom OAuth token URL for GCP authentication. Useful for restricted network environments or custom GCP endpoints. If null, Kong will use the default Google OAuth token endpoint.
@@ -126,14 +129,15 @@ Optional:
 - `gcp_use_service_account` (Boolean) Use service account auth for GCP-based providers and models. Default: false
 - `guarding_mode` (String) The guardrail mode to use for the request. possible known values include one of ["BOTH", "INPUT", "OUTPUT"]; Default: "INPUT"
 - `log_blocked_content` (Boolean) Whether to log prompts and responses that are blocked by the guardrail. Default: false
+- `rejection_mode` (String) Controls block response format and status code. 'none' returns 400 with plain text block reason, 'stealth' 403 without details and 'verbose' returns 403 with rich JSON details.In streaming mode, the final SSE chunk includes finish_reason='blocked_by_guard' and 'verbose' will include a 'guardrail_result' metadata entry under 'data.choices[0]' in OpenAI format. possible known values include one of ["none", "stealth", "verbose"]; Default: "none"
 - `request_failure_message` (String) The message to return when a failure occurs on the request phase. Default: "Request was filtered by GCP Model Armor"
-- `response_buffer_size` (Number) The amount of bytes receiving from upstream to be buffered before sending to the model armor service. This only applies to the response content guard. Default: 100
+- `response_buffer_size` (Number) The amount of bytes receiving from upstream to be buffered before sending to the guardrail service. This only applies to the response content guard. Default: 100
 - `response_failure_message` (String) The message to return when a failure occurs on the response phase. Default: "Response was filtered by GCP Model Armor"
 - `reveal_failure_categories` (Boolean) Whether to reveal failure categories in the response to the caller. Default: false
 - `source_language` (String) Source language (ISO code) to use when 'enable_multi_language_detection' is enabled.
 - `stop_on_error` (Boolean) Stop processing if an error occurs. Default: true
-- `text_source` (String) Select where to pick the 'text' for the GCP Model Armor Services request. possible known values include one of ["concatenate_all_content", "concatenate_user_content", "last_message"]; Default: "last_message"
-- `timeout` (Number) Connection timeout with the GCP Model Armor service. Default: 10000
+- `text_source` (String) Select where to pick the 'text' for the guardrail service request. possible known values include one of ["concatenate_all_content", "concatenate_user_content", "last_message"]; Default: "last_message"
+- `timeout` (Number) Connection timeout with the guardrail service. Default: 10000
 
 
 <a id="nestedatt--consumer"></a>

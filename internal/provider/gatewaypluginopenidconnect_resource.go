@@ -838,6 +838,14 @@ func (r *GatewayPluginOpenidConnectResource) Schema(ctx context.Context, req res
 						ElementType: types.StringType,
 						Description: `The claim used to derive virtual credentials (e.g. to be consumed by the rate-limiting plugin), in case the consumer mapping is not used. If multiple values are set, it means the claim is inside a nested object of the token payload. Default: ["sub"]`,
 					},
+					"credential_claims": schema.ListAttribute{
+						Computed: true,
+						Optional: true,
+						ElementType: types.ListType{
+							ElemType: types.StringType,
+						},
+						Description: `The claims used to derive a virtual credential, for example to be consumed by the rate-limiting plugin, when consumer mapping is not used. Each entry represents a claim path inside the token payload. The paths are evaluated in order, and the first matching claim is used.`,
+					},
 					"disable_session": schema.ListAttribute{
 						Optional:    true,
 						ElementType: types.StringType,
@@ -1283,6 +1291,81 @@ func (r *GatewayPluginOpenidConnectResource) Schema(ctx context.Context, req res
 						Computed: true,
 						Optional: true,
 						Attributes: map[string]schema.Attribute{
+							"actors": schema.SingleNestedAttribute{
+								Computed: true,
+								Optional: true,
+								Default: objectdefault.StaticValue(types.ObjectNull(map[string]attr.Type{
+									"enabled":      types.BoolType,
+									"principal_by": types.StringType,
+									"sources": types.ListType{
+										ElemType: types.ObjectType{
+											AttrTypes: map[string]attr.Type{
+												`claim`: types.ListType{
+													ElemType: types.StringType,
+												},
+												`max_depth`: types.Int64Type,
+												`type`:      types.StringType,
+											},
+										},
+									},
+								})),
+								Attributes: map[string]schema.Attribute{
+									"enabled": schema.BoolAttribute{
+										Computed:    true,
+										Optional:    true,
+										Default:     booldefault.StaticBool(false),
+										Description: `When true, resolve the actors named by sources after the subject principal is found. Default: false`,
+									},
+									"principal_by": schema.StringAttribute{
+										Optional:    true,
+										Description: `Custom identity name for the actor lookups. When absent, principals.principal_by applies.`,
+										Validators: []validator.String{
+											stringvalidator.UTF8LengthAtLeast(1),
+										},
+									},
+									"sources": schema.ListNestedAttribute{
+										Optional: true,
+										NestedObject: schema.NestedAttributeObject{
+											Validators: []validator.Object{
+												speakeasy_objectvalidators.NotNull(),
+											},
+											Attributes: map[string]schema.Attribute{
+												"claim": schema.ListAttribute{
+													Optional:    true,
+													ElementType: types.StringType,
+													Description: `Path of the claim that holds the actor identifier. Required for ` + "`" + `claim` + "`" + `. Not allowed for the other types.`,
+													Validators: []validator.List{
+														listvalidator.SizeAtLeast(1),
+													},
+												},
+												"max_depth": schema.Int64Attribute{
+													Computed:    true,
+													Optional:    true,
+													Default:     int64default.StaticInt64(5),
+													Description: `Maximum number of ` + "`" + `act` + "`" + ` levels to resolve. Used by ` + "`" + `act_chain` + "`" + ` only. Other source types ignore it. Default: 5`,
+													Validators: []validator.Int64{
+														int64validator.Between(1, 10),
+													},
+												},
+												"type": schema.StringAttribute{
+													Computed:    true,
+													Optional:    true,
+													Description: `` + "`" + `client_id` + "`" + ` uses the client id that the plugin selected for the request. ` + "`" + `claim` + "`" + ` uses the value of the claim in ` + "`" + `claim` + "`" + `. ` + "`" + `act_chain` + "`" + ` uses ` + "`" + `act.sub` + "`" + `, ` + "`" + `act.act.sub` + "`" + `, and so on (RFC 8693). A verified ` + "`" + `act.iss` + "`" + ` at a level selects the issuer of that actor lookup. A level with no ` + "`" + `act.iss` + "`" + ` uses the token issuer. possible known values include one of ["act_chain", "claim", "client_id"]; Not Null`,
+													Validators: []validator.String{
+														speakeasy_stringvalidators.NotNull(),
+													},
+												},
+											},
+										},
+										Description: `Ordered list of places to find actors. The order of the sources is the order of the actors. A source that finds nothing in the token adds no actor.`,
+										Validators: []validator.List{
+											listvalidator.SizeAtLeast(1),
+											listvalidator.SizeAtMost(5),
+										},
+									},
+								},
+								Description: `Resolve the entities that act on behalf of the subject (for example an AI agent or a workload) as Kong Identity principals. Kong exposes them with ` + "`" + `kong.client.get_actors()` + "`" + `. Requires principals.enabled.`,
+							},
 							"directory": schema.StringAttribute{
 								Computed:    true,
 								Optional:    true,
@@ -1300,6 +1383,27 @@ func (r *GatewayPluginOpenidConnectResource) Schema(ctx context.Context, req res
 								Optional:    true,
 								Default:     booldefault.StaticBool(true),
 								Description: `When true (default), return 401 if fail to match a Principal in Kong Identity after token verification. When false, the request continues without authenticated_principal set. Default: true`,
+							},
+							"jit": schema.SingleNestedAttribute{
+								Computed: true,
+								Optional: true,
+								Attributes: map[string]schema.Attribute{
+									"all_claims": schema.BoolAttribute{
+										Computed:    true,
+										Optional:    true,
+										Default:     booldefault.StaticBool(false),
+										Description: `Send the full set of verified token claims with the Kong Identity principal lookup. Default: false`,
+									},
+									"claims": schema.ListAttribute{
+										Optional:    true,
+										ElementType: types.StringType,
+										Description: `Send only the named token claims with the Kong Identity principal lookup. The claims are picked from the same source the principal claim is read from. Set all_claims to send every verified claim instead.`,
+										Validators: []validator.List{
+											listvalidator.SizeAtLeast(1),
+										},
+									},
+								},
+								Description: `Token claims to share with the Kong Identity principal lookup. Kong Identity, not this plugin, decides whether the claims are used: a trusted IdP with JIT provisioning enabled in Konnect maps them onto a principal provisioned just in time. By default the lookup only carries the principal claim (e.g. 'sub') and no additional claims are shared.`,
 							},
 							"match_consumer": schema.BoolAttribute{
 								Computed:    true,
@@ -1330,6 +1434,30 @@ func (r *GatewayPluginOpenidConnectResource) Schema(ctx context.Context, req res
 							},
 						},
 						Description: `Configuration for Kong Identity principal hydration after token verification.`,
+					},
+					"principals_cache": schema.SingleNestedAttribute{
+						Computed: true,
+						Optional: true,
+						Default: objectdefault.StaticValue(types.ObjectNull(map[string]attr.Type{
+							"pepper":   types.StringType,
+							"strategy": types.StringType,
+						})),
+						Attributes: map[string]schema.Attribute{
+							"pepper": schema.StringAttribute{
+								Optional:    true,
+								Description: `The secret key for the HMAC-SHA256 that names the entries in the shared principal cache. Use the same value on all plugin instances that share the cache. A Redis dump cannot be read back to credentials without this value. If you change the value, the shared cache starts empty.`,
+								Validators: []validator.String{
+									stringvalidator.UTF8LengthAtLeast(32),
+								},
+							},
+							"strategy": schema.StringAttribute{
+								Computed:    true,
+								Optional:    true,
+								Default:     stringdefault.StaticString(`off`),
+								Description: `The storage for the shared principal cache. ` + "`" + `redis` + "`" + ` uses the Redis connection in ` + "`" + `config.redis` + "`" + `. ` + "`" + `off` + "`" + ` uses only the cache of each node. possible known values include one of ["off", "redis"]; Default: "off"`,
+							},
+						},
+						Description: `Configuration for the shared Kong Identity principal cache. The shared cache lets gateway nodes use each other's Kong Identity answers.`,
 					},
 					"proof_of_possession_auth_methods_validation": schema.BoolAttribute{
 						Computed:    true,
@@ -2281,6 +2409,7 @@ func (r *GatewayPluginOpenidConnectResource) Schema(ctx context.Context, req res
 												},
 											},
 										},
+										`deny_on_mismatch`: types.BoolType,
 										`issuer`:           types.StringType,
 										`jwks_uri`:         types.StringType,
 										`verify_signature`: types.BoolType,
@@ -2497,6 +2626,12 @@ func (r *GatewayPluginOpenidConnectResource) Schema(ctx context.Context, req res
 												},
 											},
 											Description: `A token will only be exchanged when it matches all these criteria. To exchange tokens issued by a different issuer, ` + "`" + `conditions` + "`" + ` must not be defined -- every token from that issuer is exchanged unconditionally, since a foreign-issued token that isn't exchanged can never pass normal verification against the target issuer anyway. In contrast, to exchange tokens issued by the target issuer itself, ` + "`" + `conditions` + "`" + ` must be defined.`,
+										},
+										"deny_on_mismatch": schema.BoolAttribute{
+											Computed:    true,
+											Optional:    true,
+											Default:     booldefault.StaticBool(false),
+											Description: `When true, a token issued by ` + "`" + `issuer` + "`" + ` that fails to match ` + "`" + `conditions` + "`" + ` is denied instead of being passed through unexchanged. Evaluated independently for this item only, with no effect on other ` + "`" + `subject_token_issuers` + "`" + ` items. Only allowed when this issuer is the target issuer, since ` + "`" + `conditions` + "`" + ` is required there and foreign-issuer items always match. Default: false`,
 										},
 										"issuer": schema.StringAttribute{
 											Computed:    true,

@@ -142,7 +142,7 @@ func (r *GatewayPluginRateLimitingResourceModel) RefreshFromSharedRateLimitingPl
 		if resp.Expressions == nil {
 			r.Expressions = nil
 		} else {
-			r.Expressions = &tfTypes.Expressions{}
+			r.Expressions = &tfTypes.RateLimitingPluginExpressions{}
 			r.Expressions.CustomKey = types.StringPointerValue(resp.Expressions.CustomKey)
 			r.Expressions.Day = types.StringPointerValue(resp.Expressions.Day)
 			r.Expressions.Hour = types.StringPointerValue(resp.Expressions.Hour)
@@ -833,7 +833,7 @@ func (r *GatewayPluginRateLimitingResourceModel) ToSharedRateLimitingPlugin(ctx 
 			ID: id3,
 		}
 	}
-	var expressions *shared.Expressions
+	var expressions *shared.RateLimitingPluginExpressions
 	if r.Expressions != nil {
 		customKey1 := new(string)
 		if !r.Expressions.CustomKey.IsUnknown() && !r.Expressions.CustomKey.IsNull() {
@@ -877,7 +877,7 @@ func (r *GatewayPluginRateLimitingResourceModel) ToSharedRateLimitingPlugin(ctx 
 		} else {
 			year1 = nil
 		}
-		expressions = &shared.Expressions{
+		expressions = &shared.RateLimitingPluginExpressions{
 			CustomKey: customKey1,
 			Day:       day1,
 			Hour:      hour1,

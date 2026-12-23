@@ -8,6 +8,7 @@ import (
 
 type ResponseRatelimitingPluginConfig struct {
 	BlockOnFirstViolation types.Bool            `tfsdk:"block_on_first_violation"`
+	CustomKey             types.String          `tfsdk:"custom_key"`
 	FaultTolerant         types.Bool            `tfsdk:"fault_tolerant"`
 	HeaderName            types.String          `tfsdk:"header_name"`
 	HideClientHeaders     types.Bool            `tfsdk:"hide_client_headers"`

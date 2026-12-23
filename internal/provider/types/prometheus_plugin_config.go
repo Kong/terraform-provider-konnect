@@ -9,6 +9,7 @@ import (
 type PrometheusPluginConfig struct {
 	AiMetrics             types.Bool `tfsdk:"ai_metrics"`
 	BandwidthMetrics      types.Bool `tfsdk:"bandwidth_metrics"`
+	ConfigRiskMetrics     types.Bool `tfsdk:"config_risk_metrics"`
 	LatencyMetrics        types.Bool `tfsdk:"latency_metrics"`
 	PerConsumer           types.Bool `tfsdk:"per_consumer"`
 	StatusCodeMetrics     types.Bool `tfsdk:"status_code_metrics"`

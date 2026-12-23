@@ -35,6 +35,12 @@ func (r *GatewayPluginOpentelemetryResourceModel) RefreshFromSharedOpentelemetry
 			r.Config.AccessLogsEndpoint = types.StringPointerValue(resp.Config.AccessLogsEndpoint)
 			r.Config.BatchFlushDelay = types.Int64PointerValue(resp.Config.BatchFlushDelay)
 			r.Config.BatchSpanCount = types.Int64PointerValue(resp.Config.BatchSpanCount)
+			if resp.Config.ClientCertificate == nil {
+				r.Config.ClientCertificate = nil
+			} else {
+				r.Config.ClientCertificate = &tfTypes.Set{}
+				r.Config.ClientCertificate.ID = types.StringPointerValue(resp.Config.ClientCertificate.ID)
+			}
 			r.Config.ConnectTimeout = types.Int64PointerValue(resp.Config.ConnectTimeout)
 			if resp.Config.HeaderType != nil {
 				r.Config.HeaderType = types.StringValue(string(*resp.Config.HeaderType))
@@ -56,11 +62,13 @@ func (r *GatewayPluginOpentelemetryResourceModel) RefreshFromSharedOpentelemetry
 				r.Config.Metrics.EnableAiMetrics = types.BoolPointerValue(resp.Config.Metrics.EnableAiMetrics)
 				r.Config.Metrics.EnableBandwidthMetrics = types.BoolPointerValue(resp.Config.Metrics.EnableBandwidthMetrics)
 				r.Config.Metrics.EnableConsumerAttribute = types.BoolPointerValue(resp.Config.Metrics.EnableConsumerAttribute)
+				r.Config.Metrics.EnableCredentialAttribute = types.BoolPointerValue(resp.Config.Metrics.EnableCredentialAttribute)
 				r.Config.Metrics.EnableLatencyMetrics = types.BoolPointerValue(resp.Config.Metrics.EnableLatencyMetrics)
 				r.Config.Metrics.EnablePrincipalAttribute = types.BoolPointerValue(resp.Config.Metrics.EnablePrincipalAttribute)
 				r.Config.Metrics.EnableRequestMetrics = types.BoolPointerValue(resp.Config.Metrics.EnableRequestMetrics)
 				r.Config.Metrics.EnableUpstreamHealthMetrics = types.BoolPointerValue(resp.Config.Metrics.EnableUpstreamHealthMetrics)
 				r.Config.Metrics.Endpoint = types.StringPointerValue(resp.Config.Metrics.Endpoint)
+				r.Config.Metrics.MaxExportBatchSize = types.Int64PointerValue(resp.Config.Metrics.MaxExportBatchSize)
 				r.Config.Metrics.PushInterval = types.Float64PointerValue(resp.Config.Metrics.PushInterval)
 			}
 			if resp.Config.Propagation == nil {
@@ -442,6 +450,18 @@ func (r *GatewayPluginOpentelemetryResourceModel) ToSharedOpentelemetryPlugin(ct
 		} else {
 			batchSpanCount = nil
 		}
+		var clientCertificate *shared.OpentelemetryPluginClientCertificate
+		if r.Config.ClientCertificate != nil {
+			id2 := new(string)
+			if !r.Config.ClientCertificate.ID.IsUnknown() && !r.Config.ClientCertificate.ID.IsNull() {
+				*id2 = r.Config.ClientCertificate.ID.ValueString()
+			} else {
+				id2 = nil
+			}
+			clientCertificate = &shared.OpentelemetryPluginClientCertificate{
+				ID: id2,
+			}
+		}
 		connectTimeout := new(int64)
 		if !r.Config.ConnectTimeout.IsUnknown() && !r.Config.ConnectTimeout.IsNull() {
 			*connectTimeout = r.Config.ConnectTimeout.ValueInt64()
@@ -496,6 +516,12 @@ func (r *GatewayPluginOpentelemetryResourceModel) ToSharedOpentelemetryPlugin(ct
 			} else {
 				enableConsumerAttribute = nil
 			}
+			enableCredentialAttribute := new(bool)
+			if !r.Config.Metrics.EnableCredentialAttribute.IsUnknown() && !r.Config.Metrics.EnableCredentialAttribute.IsNull() {
+				*enableCredentialAttribute = r.Config.Metrics.EnableCredentialAttribute.ValueBool()
+			} else {
+				enableCredentialAttribute = nil
+			}
 			enableLatencyMetrics := new(bool)
 			if !r.Config.Metrics.EnableLatencyMetrics.IsUnknown() && !r.Config.Metrics.EnableLatencyMetrics.IsNull() {
 				*enableLatencyMetrics = r.Config.Metrics.EnableLatencyMetrics.ValueBool()
@@ -526,6 +552,12 @@ func (r *GatewayPluginOpentelemetryResourceModel) ToSharedOpentelemetryPlugin(ct
 			} else {
 				endpoint1 = nil
 			}
+			maxExportBatchSize := new(int64)
+			if !r.Config.Metrics.MaxExportBatchSize.IsUnknown() && !r.Config.Metrics.MaxExportBatchSize.IsNull() {
+				*maxExportBatchSize = r.Config.Metrics.MaxExportBatchSize.ValueInt64()
+			} else {
+				maxExportBatchSize = nil
+			}
 			pushInterval := new(float64)
 			if !r.Config.Metrics.PushInterval.IsUnknown() && !r.Config.Metrics.PushInterval.IsNull() {
 				*pushInterval = r.Config.Metrics.PushInterval.ValueFloat64()
@@ -536,11 +568,13 @@ func (r *GatewayPluginOpentelemetryResourceModel) ToSharedOpentelemetryPlugin(ct
 				EnableAiMetrics:             enableAiMetrics,
 				EnableBandwidthMetrics:      enableBandwidthMetrics,
 				EnableConsumerAttribute:     enableConsumerAttribute,
+				EnableCredentialAttribute:   enableCredentialAttribute,
 				EnableLatencyMetrics:        enableLatencyMetrics,
 				EnablePrincipalAttribute:    enablePrincipalAttribute,
 				EnableRequestMetrics:        enableRequestMetrics,
 				EnableUpstreamHealthMetrics: enableUpstreamHealthMetrics,
 				Endpoint:                    endpoint1,
+				MaxExportBatchSize:          maxExportBatchSize,
 				PushInterval:                pushInterval,
 			}
 		}
@@ -702,6 +736,7 @@ func (r *GatewayPluginOpentelemetryResourceModel) ToSharedOpentelemetryPlugin(ct
 			AccessLogs:                   accessLogs,
 			BatchFlushDelay:              batchFlushDelay,
 			BatchSpanCount:               batchSpanCount,
+			ClientCertificate:            clientCertificate,
 			ConnectTimeout:               connectTimeout,
 			HeaderType:                   headerType,
 			Headers:                      headers,
@@ -721,14 +756,14 @@ func (r *GatewayPluginOpentelemetryResourceModel) ToSharedOpentelemetryPlugin(ct
 	}
 	var consumer *shared.OpentelemetryPluginConsumer
 	if r.Consumer != nil {
-		id2 := new(string)
+		id3 := new(string)
 		if !r.Consumer.ID.IsUnknown() && !r.Consumer.ID.IsNull() {
-			*id2 = r.Consumer.ID.ValueString()
+			*id3 = r.Consumer.ID.ValueString()
 		} else {
-			id2 = nil
+			id3 = nil
 		}
 		consumer = &shared.OpentelemetryPluginConsumer{
-			ID: id2,
+			ID: id3,
 		}
 	}
 	protocols := make([]shared.OpentelemetryPluginProtocols, 0, len(r.Protocols))
@@ -737,26 +772,26 @@ func (r *GatewayPluginOpentelemetryResourceModel) ToSharedOpentelemetryPlugin(ct
 	}
 	var route *shared.OpentelemetryPluginRoute
 	if r.Route != nil {
-		id3 := new(string)
+		id4 := new(string)
 		if !r.Route.ID.IsUnknown() && !r.Route.ID.IsNull() {
-			*id3 = r.Route.ID.ValueString()
+			*id4 = r.Route.ID.ValueString()
 		} else {
-			id3 = nil
+			id4 = nil
 		}
 		route = &shared.OpentelemetryPluginRoute{
-			ID: id3,
+			ID: id4,
 		}
 	}
 	var service *shared.OpentelemetryPluginService
 	if r.Service != nil {
-		id4 := new(string)
+		id5 := new(string)
 		if !r.Service.ID.IsUnknown() && !r.Service.ID.IsNull() {
-			*id4 = r.Service.ID.ValueString()
+			*id5 = r.Service.ID.ValueString()
 		} else {
-			id4 = nil
+			id5 = nil
 		}
 		service = &shared.OpentelemetryPluginService{
-			ID: id4,
+			ID: id5,
 		}
 	}
 	out := shared.OpentelemetryPlugin{

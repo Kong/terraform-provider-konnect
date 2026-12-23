@@ -89,6 +89,7 @@ func (r *GatewayPluginAiPromptGuardResource) Schema(ctx context.Context, req res
 					"allow_patterns": types.ListType{
 						ElemType: types.StringType,
 					},
+					"continue_on_detection": types.BoolType,
 					"deny_patterns": types.ListType{
 						ElemType: types.StringType,
 					},
@@ -96,6 +97,7 @@ func (r *GatewayPluginAiPromptGuardResource) Schema(ctx context.Context, req res
 					"llm_format":            types.StringType,
 					"match_all_roles":       types.BoolType,
 					"max_request_body_size": types.Int64Type,
+					"rejection_mode":        types.StringType,
 				})),
 				Attributes: map[string]schema.Attribute{
 					"allow_all_conversation_history": schema.BoolAttribute{
@@ -111,6 +113,12 @@ func (r *GatewayPluginAiPromptGuardResource) Schema(ctx context.Context, req res
 						Validators: []validator.List{
 							listvalidator.SizeAtMost(10),
 						},
+					},
+					"continue_on_detection": schema.BoolAttribute{
+						Computed:    true,
+						Optional:    true,
+						Default:     booldefault.StaticBool(false),
+						Description: `If true, the guardrail will not block the request or response. Block data and details will still be visible via kong logs. You can expect this field to work coherently with ` + "`" + `guarding_mode` + "`" + ` parameter. Default: false`,
 					},
 					"deny_patterns": schema.ListAttribute{
 						Optional:    true,
@@ -143,6 +151,12 @@ func (r *GatewayPluginAiPromptGuardResource) Schema(ctx context.Context, req res
 						Optional:    true,
 						Default:     int64default.StaticInt64(1048576),
 						Description: `max allowed body size allowed to be introspected. 0 means unlimited, but the size of this body will still be limited by Nginx's client_max_body_size. Default: 1048576`,
+					},
+					"rejection_mode": schema.StringAttribute{
+						Computed:    true,
+						Optional:    true,
+						Default:     stringdefault.StaticString(`none`),
+						Description: `Controls block response format and status code. 'none' returns 400 with plain text block reason, 'stealth' 403 without details and 'verbose' returns 403 with rich JSON details.In streaming mode, the final SSE chunk includes finish_reason='blocked_by_guard' and 'verbose' will include a 'guardrail_result' metadata entry under 'data.choices[0]' in OpenAI format. possible known values include one of ["none", "stealth", "verbose"]; Default: "none"`,
 					},
 				},
 			},

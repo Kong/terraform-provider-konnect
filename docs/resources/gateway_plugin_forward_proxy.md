@@ -16,18 +16,21 @@ GatewayPluginForwardProxy Resource
 resource "konnect_gateway_plugin_forward_proxy" "my_gatewaypluginforwardproxy" {
   condition = "...my_condition..."
   config = {
-    auth_password = "...my_auth_password..."
-    auth_username = "...my_auth_username..."
+    allow_response_buffering = false
+    auth_password            = "...my_auth_password..."
+    auth_username            = "...my_auth_username..."
     ca_certificates = [
       "..."
     ]
-    http_proxy_host  = "...my_http_proxy_host..."
-    http_proxy_port  = 61130
-    https_proxy_host = "...my_https_proxy_host..."
-    https_proxy_port = 38011
-    https_verify     = false
-    proxy_scheme     = "http"
-    x_headers        = "append"
+    http_proxy_host        = "...my_http_proxy_host..."
+    http_proxy_port        = 61130
+    https_proxy_host       = "...my_https_proxy_host..."
+    https_proxy_port       = 38011
+    https_verify           = false
+    keepalive_idle_timeout = 1867325986
+    keepalive_pool_size    = 354900023
+    proxy_scheme           = "http"
+    x_headers              = "append"
   }
   consumer = {
     id = "...my_id..."
@@ -103,6 +106,7 @@ resource "konnect_gateway_plugin_forward_proxy" "my_gatewaypluginforwardproxy" {
 
 Optional:
 
+- `allow_response_buffering` (Boolean) Whether to buffer the proxied response so that response-phase plugins and the PDK can read it. When unset or false, the plugin streams the response and the response phase does not run. When true and a plugin on the route needs the response body, Kong buffers the whole response in memory and runs the response phase over it. Event-stream responses are always streamed, because they never end. Do not turn this option on for an upstream that streams its responses.
 - `auth_password` (String) The password to authenticate with, if the forward proxy is protected
 by basic authentication.
 - `auth_username` (String) The username to authenticate with, if the forward proxy is protected
@@ -113,6 +117,8 @@ by basic authentication.
 - `https_proxy_host` (String) A string representing a host name, such as example.com.
 - `https_proxy_port` (Number) An integer representing a port number between 0 and 65535, inclusive.
 - `https_verify` (Boolean) Whether the server certificate will be verified. When ca_certificates is configured, those certificates are used for verification. Otherwise, verification uses the CA certificates specified in lua_ssl_trusted_certificate. Default: false
+- `keepalive_idle_timeout` (Number) The maximum time, in milliseconds, that an upstream connection stays in the connection pool. Set `0` to close the connection after each response, which stops connection reuse. Use a low value, or `0`, when a component on the path to the upstream server drops idle connections without a TCP close. When unset, the `lua_socket_keepalive_timeout` NGINX directive decides the value.
+- `keepalive_pool_size` (Number) The maximum number of upstream connections that the connection pool keeps. When unset, the `lua_socket_pool_size` NGINX directive decides the value.
 - `proxy_scheme` (String) The proxy scheme to use when connecting. Only `http` is supported. Default: "http"; must be "http"
 - `x_headers` (String) Determines how to handle headers when forwarding the request. possible known values include one of ["append", "delete", "transparent"]; Default: "append"
 

@@ -10,12 +10,14 @@ type AiSanitizerPluginConfig struct {
 	AllowAllConversationHistory types.Bool       `tfsdk:"allow_all_conversation_history"`
 	Anonymize                   []types.String   `tfsdk:"anonymize"`
 	BlockIfDetected             types.Bool       `tfsdk:"block_if_detected"`
+	ContinueOnDetection         types.Bool       `tfsdk:"continue_on_detection"`
 	CustomPatterns              []CustomPatterns `tfsdk:"custom_patterns"`
 	Host                        types.String     `tfsdk:"host"`
 	KeepaliveTimeout            types.Float64    `tfsdk:"keepalive_timeout"`
 	Port                        types.Float64    `tfsdk:"port"`
 	RecoverRedacted             types.Bool       `tfsdk:"recover_redacted"`
 	RedactType                  types.String     `tfsdk:"redact_type"`
+	RejectionMode               types.String     `tfsdk:"rejection_mode"`
 	SanitizationMode            types.String     `tfsdk:"sanitization_mode"`
 	Scheme                      types.String     `tfsdk:"scheme"`
 	SkipLoggingSanitizedItems   types.Bool       `tfsdk:"skip_logging_sanitized_items"`

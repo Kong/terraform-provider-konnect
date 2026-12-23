@@ -29,6 +29,37 @@ func (s *ServiceClientCertificate) GetID() *string {
 	return s.ID
 }
 
+// ServiceHTTPVersion - The HTTP version used to talk to the upstream server. `2` needs an upstream that accepts HTTP/2, in cleartext with prior knowledge when the protocol is `http`. If unset, Kong uses HTTP/1.1.
+type ServiceHTTPVersion string
+
+const (
+	ServiceHTTPVersionOneDot1 ServiceHTTPVersion = "1.1"
+	ServiceHTTPVersionTwo     ServiceHTTPVersion = "2"
+)
+
+func (e ServiceHTTPVersion) ToPointer() *ServiceHTTPVersion {
+	return &e
+}
+
+// ServiceHTTPVersionValues returns every known ServiceHTTPVersion value in schema order.
+func ServiceHTTPVersionValues() []ServiceHTTPVersion {
+	return []ServiceHTTPVersion{
+		ServiceHTTPVersionOneDot1,
+		ServiceHTTPVersionTwo,
+	}
+}
+
+// IsExact returns true if the value matches a known enum value, false otherwise.
+func (e *ServiceHTTPVersion) IsExact() bool {
+	if e != nil {
+		switch *e {
+		case "1.1", "2":
+			return true
+		}
+	}
+	return false
+}
+
 // ServiceProtocol - The protocol used to communicate with the upstream.
 type ServiceProtocol string
 
@@ -123,6 +154,8 @@ type Service struct {
 	Enabled *bool `default:"true" json:"enabled"`
 	// The host of the upstream server. Note that the host value is case sensitive.
 	Host string `json:"host"`
+	// The HTTP version used to talk to the upstream server. `2` needs an upstream that accepts HTTP/2, in cleartext with prior knowledge when the protocol is `http`. If unset, Kong uses HTTP/1.1.
+	HTTPVersion *ServiceHTTPVersion `json:"http_version,omitempty"`
 	// A string representing a UUID (universally unique identifier).
 	ID *string `json:"id,omitempty"`
 	// The Service name.
@@ -202,6 +235,13 @@ func (s *Service) GetHost() string {
 		return ""
 	}
 	return s.Host
+}
+
+func (s *Service) GetHTTPVersion() *ServiceHTTPVersion {
+	if s == nil {
+		return nil
+	}
+	return s.HTTPVersion
 }
 
 func (s *Service) GetID() *string {

@@ -20,6 +20,7 @@ resource "konnect_gateway_plugin_ai_prompt_guard" "my_gatewaypluginaipromptguard
     allow_patterns = [
       "..."
     ]
+    continue_on_detection = false
     deny_patterns = [
       "..."
     ]
@@ -27,6 +28,7 @@ resource "konnect_gateway_plugin_ai_prompt_guard" "my_gatewaypluginaipromptguard
     llm_format            = "openai"
     match_all_roles       = false
     max_request_body_size = 1048576
+    rejection_mode        = "none"
   }
   consumer = {
     id = "...my_id..."
@@ -108,11 +110,13 @@ Optional:
 
 - `allow_all_conversation_history` (Boolean) If true, will ignore all previous chat prompts from the conversation history. Default: false
 - `allow_patterns` (List of String) Array of valid regex patterns, or valid questions from the 'user' role in chat.
+- `continue_on_detection` (Boolean) If true, the guardrail will not block the request or response. Block data and details will still be visible via kong logs. You can expect this field to work coherently with `guarding_mode` parameter. Default: false
 - `deny_patterns` (List of String) Array of invalid regex patterns, or invalid questions from the 'user' role in chat.
 - `genai_category` (String) Generative AI category of the request. possible known values include one of ["audio/speech", "audio/transcription", "image/generation", "realtime/generation", "text/embeddings", "text/generation", "video/generation"]; Default: "text/generation"
 - `llm_format` (String) LLM input and output format and schema to use. possible known values include one of ["anthropic", "bedrock", "cohere", "gemini", "huggingface", "openai"]; Default: "openai"
 - `match_all_roles` (Boolean) If true, will match all roles in addition to 'user' role in conversation history. Default: false
 - `max_request_body_size` (Number) max allowed body size allowed to be introspected. 0 means unlimited, but the size of this body will still be limited by Nginx's client_max_body_size. Default: 1048576
+- `rejection_mode` (String) Controls block response format and status code. 'none' returns 400 with plain text block reason, 'stealth' 403 without details and 'verbose' returns 403 with rich JSON details.In streaming mode, the final SSE chunk includes finish_reason='blocked_by_guard' and 'verbose' will include a 'guardrail_result' metadata entry under 'data.choices[0]' in OpenAI format. possible known values include one of ["none", "stealth", "verbose"]; Default: "none"
 
 
 <a id="nestedatt--consumer"></a>

@@ -120,7 +120,7 @@ func (a *AiAwsGuardrailsPluginPartials) GetPath() string {
 	return a.Path
 }
 
-// GuardingMode - The guardrail mode to use for the request
+// GuardingMode - The guardrail mode to use for the request.
 type GuardingMode string
 
 const (
@@ -147,6 +147,39 @@ func (e *GuardingMode) IsExact() bool {
 	if e != nil {
 		switch *e {
 		case "BOTH", "INPUT", "OUTPUT":
+			return true
+		}
+	}
+	return false
+}
+
+// RejectionMode - Controls block response format and status code. 'none' returns 400 with plain text block reason, 'stealth' 403 without details and 'verbose' returns 403 with rich JSON details.In streaming mode, the final SSE chunk includes finish_reason='blocked_by_guard' and 'verbose' will include a 'guardrail_result' metadata entry under 'data.choices[0]' in OpenAI format.
+type RejectionMode string
+
+const (
+	RejectionModeNone    RejectionMode = "none"
+	RejectionModeStealth RejectionMode = "stealth"
+	RejectionModeVerbose RejectionMode = "verbose"
+)
+
+func (e RejectionMode) ToPointer() *RejectionMode {
+	return &e
+}
+
+// RejectionModeValues returns every known RejectionMode value in schema order.
+func RejectionModeValues() []RejectionMode {
+	return []RejectionMode{
+		RejectionModeNone,
+		RejectionModeStealth,
+		RejectionModeVerbose,
+	}
+}
+
+// IsExact returns true if the value matches a known enum value, false otherwise.
+func (e *RejectionMode) IsExact() bool {
+	if e != nil {
+		switch *e {
+		case "none", "stealth", "verbose":
 			return true
 		}
 	}
@@ -187,7 +220,7 @@ func (e *TextSource) IsExact() bool {
 }
 
 type AiAwsGuardrailsPluginConfig struct {
-	// Allow to masking the request/response instead of blocking it. Streaming will be disabled if this is enabled.
+	// Allow masking the request/response instead of blocking it. Streaming will be disabled if this is enabled.
 	AllowMasking *bool `default:"false" json:"allow_masking"`
 	// The AWS access key ID to use for authentication
 	AwsAccessKeyID *string `default:"null" json:"aws_access_key_id"`
@@ -201,7 +234,9 @@ type AiAwsGuardrailsPluginConfig struct {
 	AwsSecretAccessKey *string `default:"null" json:"aws_secret_access_key"`
 	// Override the STS endpoint URL when assuming a different role
 	AwsStsEndpointURL *string `default:"null" json:"aws_sts_endpoint_url"`
-	// The guardrail mode to use for the request
+	// If true, the guardrail will not block the request or response. Block data and details will still be visible via kong logs. You can expect this field to work coherently with `guarding_mode` parameter.
+	ContinueOnDetection *bool `default:"false" json:"continue_on_detection"`
+	// The guardrail mode to use for the request.
 	GuardingMode *GuardingMode `default:"INPUT" json:"guarding_mode"`
 	// The guardrail identifier used in the request to apply the guardrail.
 	GuardrailsID string `json:"guardrails_id"`
@@ -209,15 +244,17 @@ type AiAwsGuardrailsPluginConfig struct {
 	GuardrailsVersion string `json:"guardrails_version"`
 	// Whether to log prompts and responses that are blocked by the guardrail.
 	LogBlockedContent *bool `default:"false" json:"log_blocked_content"`
-	// The amount of bytes receiving from upstream to be buffered before sending to the guardrails service. This only applies to the response content guard.
+	// Controls block response format and status code. 'none' returns 400 with plain text block reason, 'stealth' 403 without details and 'verbose' returns 403 with rich JSON details.In streaming mode, the final SSE chunk includes finish_reason='blocked_by_guard' and 'verbose' will include a 'guardrail_result' metadata entry under 'data.choices[0]' in OpenAI format.
+	RejectionMode *RejectionMode `default:"none" json:"rejection_mode"`
+	// The amount of bytes receiving from upstream to be buffered before sending to the guardrail service. This only applies to the response content guard.
 	ResponseBufferSize *float64 `default:"100" json:"response_buffer_size"`
 	// Verify TLS certificate when connecting to the bedrock service.
 	SslVerify *bool `default:"false" json:"ssl_verify"`
-	// Stop processing if an error occurs
+	// Stop processing if an error occurs.
 	StopOnError *bool `default:"true" json:"stop_on_error"`
 	// Select where to pick the 'text' for the Content Guard Services request.
 	TextSource *TextSource `default:"concatenate_all_content" json:"text_source"`
-	// Connection timeout with the bedrock service
+	// Connection timeout with the guardrail service.
 	Timeout *float64 `default:"10000" json:"timeout"`
 }
 
@@ -281,6 +318,13 @@ func (a *AiAwsGuardrailsPluginConfig) GetAwsStsEndpointURL() *string {
 	return a.AwsStsEndpointURL
 }
 
+func (a *AiAwsGuardrailsPluginConfig) GetContinueOnDetection() *bool {
+	if a == nil {
+		return nil
+	}
+	return a.ContinueOnDetection
+}
+
 func (a *AiAwsGuardrailsPluginConfig) GetGuardingMode() *GuardingMode {
 	if a == nil {
 		return nil
@@ -307,6 +351,13 @@ func (a *AiAwsGuardrailsPluginConfig) GetLogBlockedContent() *bool {
 		return nil
 	}
 	return a.LogBlockedContent
+}
+
+func (a *AiAwsGuardrailsPluginConfig) GetRejectionMode() *RejectionMode {
+	if a == nil {
+		return nil
+	}
+	return a.RejectionMode
 }
 
 func (a *AiAwsGuardrailsPluginConfig) GetResponseBufferSize() *float64 {

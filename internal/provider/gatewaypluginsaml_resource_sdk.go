@@ -163,6 +163,7 @@ func (r *GatewayPluginSamlResourceModel) RefreshFromSharedSamlPlugin(ctx context
 		}
 		r.Config.RequestSigningCertificate = types.StringPointerValue(resp.Config.RequestSigningCertificate)
 		r.Config.RequestSigningKey = types.StringPointerValue(resp.Config.RequestSigningKey)
+		r.Config.RequireAudienceRestriction = types.BoolPointerValue(resp.Config.RequireAudienceRestriction)
 		if resp.Config.ResponseDigestAlgorithm != nil {
 			r.Config.ResponseDigestAlgorithm = types.StringValue(string(*resp.Config.ResponseDigestAlgorithm))
 		} else {
@@ -946,6 +947,12 @@ func (r *GatewayPluginSamlResourceModel) ToSharedSamlPlugin(ctx context.Context)
 	} else {
 		requestSigningKey = nil
 	}
+	requireAudienceRestriction := new(bool)
+	if !r.Config.RequireAudienceRestriction.IsUnknown() && !r.Config.RequireAudienceRestriction.IsNull() {
+		*requireAudienceRestriction = r.Config.RequireAudienceRestriction.ValueBool()
+	} else {
+		requireAudienceRestriction = nil
+	}
 	responseDigestAlgorithm := new(shared.ResponseDigestAlgorithm)
 	if !r.Config.ResponseDigestAlgorithm.IsUnknown() && !r.Config.ResponseDigestAlgorithm.IsNull() {
 		*responseDigestAlgorithm = shared.ResponseDigestAlgorithm(r.Config.ResponseDigestAlgorithm.ValueString())
@@ -1137,6 +1144,7 @@ func (r *GatewayPluginSamlResourceModel) ToSharedSamlPlugin(ctx context.Context)
 		RequestSignatureAlgorithm:      requestSignatureAlgorithm,
 		RequestSigningCertificate:      requestSigningCertificate,
 		RequestSigningKey:              requestSigningKey,
+		RequireAudienceRestriction:     requireAudienceRestriction,
 		ResponseDigestAlgorithm:        responseDigestAlgorithm,
 		ResponseEncryptionKey:          responseEncryptionKey,
 		ResponseSignatureAlgorithm:     responseSignatureAlgorithm,

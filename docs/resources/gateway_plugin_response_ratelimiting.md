@@ -17,6 +17,7 @@ resource "konnect_gateway_plugin_response_ratelimiting" "my_gatewaypluginrespons
   condition = "...my_condition..."
   config = {
     block_on_first_violation = false
+    custom_key               = "...my_custom_key..."
     fault_tolerant           = true
     header_name              = "x-kong-limit"
     hide_client_headers      = false
@@ -87,8 +88,11 @@ resource "konnect_gateway_plugin_response_ratelimiting" "my_gatewaypluginrespons
   control_plane_id = "9524ec7d-36d9-465d-a8c5-83a3c9390458"
   created_at       = 10
   enabled          = true
-  id               = "...my_id..."
-  instance_name    = "...my_instance_name..."
+  expressions = {
+    custom_key = "...my_custom_key..."
+  }
+  id            = "...my_id..."
+  instance_name = "...my_instance_name..."
   ordering = {
     after = {
       access = [
@@ -139,6 +143,7 @@ resource "konnect_gateway_plugin_response_ratelimiting" "my_gatewaypluginrespons
 - `consumer` (Attributes) If set, the plugin will activate only for requests where the specified has been authenticated. (Note that some plugins can not be restricted to consumers this way.). Leave unset for the plugin to activate regardless of the authenticated Consumer. (see [below for nested schema](#nestedatt--consumer))
 - `created_at` (Number) Unix epoch when the resource was created.
 - `enabled` (Boolean) Whether the plugin is applied. Default: true
+- `expressions` (Attributes) (see [below for nested schema](#nestedatt--expressions))
 - `id` (String) A string representing a UUID (universally unique identifier).
 - `instance_name` (String) A unique string representing a UTF-8 encoded name.
 - `ordering` (Attributes) (see [below for nested schema](#nestedatt--ordering))
@@ -156,6 +161,7 @@ resource "konnect_gateway_plugin_response_ratelimiting" "my_gatewaypluginrespons
 Optional:
 
 - `block_on_first_violation` (Boolean) A boolean value that determines if the requests should be blocked as soon as one limit is being exceeded. This will block requests that are supposed to consume other limits too. Default: false
+- `custom_key` (String) Overrides the computed rate-limiting key with a literal value for this request, regardless of `limit_by`.
 - `fault_tolerant` (Boolean) A boolean value that determines if the requests should be proxied even if Kong has troubles connecting a third-party datastore. If `true`, requests will be proxied anyway, effectively disabling the rate-limiting function until the datastore is working again. If `false`, then the clients will see `500` errors. Default: true
 - `header_name` (String) The name of the response header used to increment the counters. Default: "x-kong-limit"
 - `hide_client_headers` (Boolean) Optionally hide informative response headers. Default: false
@@ -243,6 +249,14 @@ Optional:
 Optional:
 
 - `id` (String)
+
+
+<a id="nestedatt--expressions"></a>
+### Nested Schema for `expressions`
+
+Optional:
+
+- `custom_key` (String)
 
 
 <a id="nestedatt--ordering"></a>

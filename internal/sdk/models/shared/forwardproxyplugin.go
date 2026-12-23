@@ -187,6 +187,8 @@ func (e *XHeaders) IsExact() bool {
 }
 
 type ForwardProxyPluginConfig struct {
+	// Whether to buffer the proxied response so that response-phase plugins and the PDK can read it. When unset or false, the plugin streams the response and the response phase does not run. When true and a plugin on the route needs the response body, Kong buffers the whole response in memory and runs the response phase over it. Event-stream responses are always streamed, because they never end. Do not turn this option on for an upstream that streams its responses.
+	AllowResponseBuffering *bool `default:"null" json:"allow_response_buffering"`
 	// The password to authenticate with, if the forward proxy is protected
 	// by basic authentication.
 	AuthPassword *string `default:"null" json:"auth_password"`
@@ -205,6 +207,10 @@ type ForwardProxyPluginConfig struct {
 	HTTPSProxyPort *int64 `default:"null" json:"https_proxy_port"`
 	// Whether the server certificate will be verified. When ca_certificates is configured, those certificates are used for verification. Otherwise, verification uses the CA certificates specified in lua_ssl_trusted_certificate.
 	HTTPSVerify *bool `default:"false" json:"https_verify"`
+	// The maximum time, in milliseconds, that an upstream connection stays in the connection pool. Set `0` to close the connection after each response, which stops connection reuse. Use a low value, or `0`, when a component on the path to the upstream server drops idle connections without a TCP close. When unset, the `lua_socket_keepalive_timeout` NGINX directive decides the value.
+	KeepaliveIdleTimeout *int64 `default:"null" json:"keepalive_idle_timeout"`
+	// The maximum number of upstream connections that the connection pool keeps. When unset, the `lua_socket_pool_size` NGINX directive decides the value.
+	KeepalivePoolSize *int64 `default:"null" json:"keepalive_pool_size"`
 	// The proxy scheme to use when connecting. Only `http` is supported.
 	ProxyScheme *ForwardProxyPluginProxyScheme `default:"http" json:"proxy_scheme"`
 	// Determines how to handle headers when forwarding the request.
@@ -220,6 +226,13 @@ func (f *ForwardProxyPluginConfig) UnmarshalJSON(data []byte) error {
 		return err
 	}
 	return nil
+}
+
+func (f *ForwardProxyPluginConfig) GetAllowResponseBuffering() *bool {
+	if f == nil {
+		return nil
+	}
+	return f.AllowResponseBuffering
 }
 
 func (f *ForwardProxyPluginConfig) GetAuthPassword() *string {
@@ -276,6 +289,20 @@ func (f *ForwardProxyPluginConfig) GetHTTPSVerify() *bool {
 		return nil
 	}
 	return f.HTTPSVerify
+}
+
+func (f *ForwardProxyPluginConfig) GetKeepaliveIdleTimeout() *int64 {
+	if f == nil {
+		return nil
+	}
+	return f.KeepaliveIdleTimeout
+}
+
+func (f *ForwardProxyPluginConfig) GetKeepalivePoolSize() *int64 {
+	if f == nil {
+		return nil
+	}
+	return f.KeepalivePoolSize
 }
 
 func (f *ForwardProxyPluginConfig) GetProxyScheme() *ForwardProxyPluginProxyScheme {

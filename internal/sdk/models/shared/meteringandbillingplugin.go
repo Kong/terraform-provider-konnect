@@ -415,8 +415,12 @@ type MeteringAndBillingPluginConfig struct {
 	SslVerify *bool `default:"true" json:"ssl_verify"`
 	// The subject identifies who gets billed for each request. Choose where the plugin should look for the customer identifier.
 	Subject *Subject `json:"subject,omitempty"`
+	// Overrides the billing subject computed from `subject` with a literal value for this request.
+	SubjectAdvanced *string `default:"null" json:"subject_advanced"`
 	// Maximum time in milliseconds to wait for a response from the ingest endpoint.
 	Timeout *float64 `default:"10000" json:"timeout"`
+	// Send usage events through the data plane's `proxy_server` when `cluster_use_proxy` is enabled. Only an `http://` `proxy_server` is supported.
+	UseClusterProxy *bool `default:"false" json:"use_cluster_proxy"`
 }
 
 func (m MeteringAndBillingPluginConfig) MarshalJSON() ([]byte, error) {
@@ -500,11 +504,25 @@ func (m *MeteringAndBillingPluginConfig) GetSubject() *Subject {
 	return m.Subject
 }
 
+func (m *MeteringAndBillingPluginConfig) GetSubjectAdvanced() *string {
+	if m == nil {
+		return nil
+	}
+	return m.SubjectAdvanced
+}
+
 func (m *MeteringAndBillingPluginConfig) GetTimeout() *float64 {
 	if m == nil {
 		return nil
 	}
 	return m.Timeout
+}
+
+func (m *MeteringAndBillingPluginConfig) GetUseClusterProxy() *bool {
+	if m == nil {
+		return nil
+	}
+	return m.UseClusterProxy
 }
 
 // MeteringAndBillingPluginConsumer - If set, the plugin will activate only for requests where the specified has been authenticated. (Note that some plugins can not be restricted to consumers this way.). Leave unset for the plugin to activate regardless of the authenticated Consumer.
@@ -528,6 +546,28 @@ func (m *MeteringAndBillingPluginConsumer) GetID() *string {
 		return nil
 	}
 	return m.ID
+}
+
+type MeteringAndBillingPluginExpressions struct {
+	SubjectAdvanced *string `default:"null" json:"subject_advanced"`
+}
+
+func (m MeteringAndBillingPluginExpressions) MarshalJSON() ([]byte, error) {
+	return utils.MarshalJSON(m, "", false)
+}
+
+func (m *MeteringAndBillingPluginExpressions) UnmarshalJSON(data []byte) error {
+	if err := utils.UnmarshalJSON(data, &m, "", false, nil); err != nil {
+		return err
+	}
+	return nil
+}
+
+func (m *MeteringAndBillingPluginExpressions) GetSubjectAdvanced() *string {
+	if m == nil {
+		return nil
+	}
+	return m.SubjectAdvanced
 }
 
 // MeteringAndBillingPluginProtocols - A string representing a protocol, such as HTTP or HTTPS.
@@ -646,7 +686,8 @@ type MeteringAndBillingPlugin struct {
 	UpdatedAt *int64                         `json:"updated_at,omitempty"`
 	Config    MeteringAndBillingPluginConfig `json:"config"`
 	// If set, the plugin will activate only for requests where the specified has been authenticated. (Note that some plugins can not be restricted to consumers this way.). Leave unset for the plugin to activate regardless of the authenticated Consumer.
-	Consumer *MeteringAndBillingPluginConsumer `json:"consumer"`
+	Consumer    *MeteringAndBillingPluginConsumer    `json:"consumer"`
+	Expressions *MeteringAndBillingPluginExpressions `json:"expressions"`
 	// A set of strings representing protocols.
 	Protocols []MeteringAndBillingPluginProtocols `json:"protocols"`
 	// If set, the plugin will only activate when receiving requests via the specified route. Leave unset for the plugin to activate regardless of the route being used.
@@ -745,6 +786,13 @@ func (m *MeteringAndBillingPlugin) GetConsumer() *MeteringAndBillingPluginConsum
 		return nil
 	}
 	return m.Consumer
+}
+
+func (m *MeteringAndBillingPlugin) GetExpressions() *MeteringAndBillingPluginExpressions {
+	if m == nil {
+		return nil
+	}
+	return m.Expressions
 }
 
 func (m *MeteringAndBillingPlugin) GetProtocols() []MeteringAndBillingPluginProtocols {

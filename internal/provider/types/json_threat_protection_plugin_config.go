@@ -18,4 +18,5 @@ type JSONThreatProtectionPluginConfig struct {
 	MaxObjectEntryCount           types.Int64  `tfsdk:"max_object_entry_count"`
 	MaxObjectEntryNameLength      types.Int64  `tfsdk:"max_object_entry_name_length"`
 	MaxStringValueLength          types.Int64  `tfsdk:"max_string_value_length"`
+	ScanMultipartParts            types.Bool   `tfsdk:"scan_multipart_parts"`
 }

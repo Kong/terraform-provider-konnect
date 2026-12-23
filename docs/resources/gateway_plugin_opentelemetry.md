@@ -25,8 +25,11 @@ resource "konnect_gateway_plugin_opentelemetry" "my_gatewaypluginopentelemetry" 
     access_logs_endpoint = "...my_access_logs_endpoint..."
     batch_flush_delay    = 7
     batch_span_count     = 5
-    connect_timeout      = 1000
-    header_type          = "preserve"
+    client_certificate = {
+      id = "...my_id..."
+    }
+    connect_timeout = 1000
+    header_type     = "preserve"
     headers = {
       key = "value"
     }
@@ -36,11 +39,13 @@ resource "konnect_gateway_plugin_opentelemetry" "my_gatewaypluginopentelemetry" 
       enable_ai_metrics              = false
       enable_bandwidth_metrics       = false
       enable_consumer_attribute      = false
+      enable_credential_attribute    = false
       enable_latency_metrics         = false
       enable_principal_attribute     = false
       enable_request_metrics         = false
       enable_upstream_health_metrics = false
       endpoint                       = "...my_endpoint..."
+      max_export_batch_size          = 2
       push_interval                  = 60
     }
     propagation = {
@@ -154,12 +159,13 @@ Optional:
 - `access_logs_endpoint` (String, Deprecated) An HTTP URL endpoint where access logs (e.g. request/response, route/service, latency, etc.) are exported.
 - `batch_flush_delay` (Number) The delay, in seconds, between two consecutive batches.
 - `batch_span_count` (Number) The number of spans to be sent in a single batch.
+- `client_certificate` (Attributes) Certificate to use as the mTLS client certificate when connecting to a configured HTTPS endpoint. It applies to every signal: traces, logs, access_logs and metrics. (see [below for nested schema](#nestedatt--config--client_certificate))
 - `connect_timeout` (Number) An integer representing a timeout in milliseconds. Must be between 0 and 2^31-2. Default: 1000
 - `header_type` (String) possible known values include one of ["aws", "b3", "b3-single", "datadog", "gcp", "ignore", "instana", "jaeger", "ot", "preserve", "w3c"]; Default: "preserve"
 - `headers` (Map of String) The custom headers to be added in the HTTP request sent to the OTLP server. This setting is useful for adding the authentication headers (token) for the APM backend.
 - `http_response_header_for_traceid` (String)
 - `logs_endpoint` (String) An HTTP URL endpoint where internal logs are exported.
-- `metrics` (Attributes) Configuration for exporting metrics to an OTLP/HTTP endpoint. If `endpoint` is set, Kong will export metrics to the specified endpoint at the interval defined by `push_interval`. (see [below for nested schema](#nestedatt--config--metrics))
+- `metrics` (Attributes) Configuration for exporting metrics to an OTLP/HTTP endpoint. If `endpoint` is set, Kong exports metrics to it every `push_interval` seconds. If `opentelemetry_metrics_workspace_isolation` is on in `kong.conf`, an instance exports only the data points of its own workspace, so use one instance per workspace. Every instance exports the data points without a `kong.workspace.name` label: node-level metrics, Metrics PDK custom metrics, and `kong.upstream.target.status` of every workspace. (see [below for nested schema](#nestedatt--config--metrics))
 - `propagation` (Attributes) (see [below for nested schema](#nestedatt--config--propagation))
 - `queue` (Attributes) (see [below for nested schema](#nestedatt--config--queue))
 - `read_timeout` (Number) An integer representing a timeout in milliseconds. Must be between 0 and 2^31-2. Default: 5000
@@ -178,6 +184,14 @@ Optional:
 - `endpoint` (String) An HTTP URL endpoint where access logs (e.g. request/response, route/service, latency, etc.) are exported.
 
 
+<a id="nestedatt--config--client_certificate"></a>
+### Nested Schema for `config.client_certificate`
+
+Optional:
+
+- `id` (String)
+
+
 <a id="nestedatt--config--metrics"></a>
 ### Nested Schema for `config.metrics`
 
@@ -186,11 +200,13 @@ Optional:
 - `enable_ai_metrics` (Boolean) A boolean value that determines if AI metrics should be collected. If enabled, `gen_ai.*`, `mcp.*`, `kong.gen_ai.*`, `kong.gen_ai.a2a.*` and `kong.mcp.*` metrics will be exported. To enable latency metrics for AI metrics, `enable_latency_metrics` must also be set to `true`. To enable `error.type` attribute for AI metrics, `enable_request_metrics` must also be set to `true`. Default: false
 - `enable_bandwidth_metrics` (Boolean) A boolean value that determines if bandwidth metrics should be collected. If enabled, `http.server.request.size` and `http.server.response.size` metrics will be exported. Default: false
 - `enable_consumer_attribute` (Boolean) A boolean value that determines if `http.server.request.count`, `http.server.request.size` and `http.server.response.size` metrics should fill in the consumer attribute when available. Default: false
+- `enable_credential_attribute` (Boolean) A boolean value that determines if `http.server.request.count`, `http.server.request.size`, `http.server.response.size`, `gen_ai.client.token.usage` and `kong.gen_ai.llm.cost` metrics should fill in the credential attribute when available. Default: false
 - `enable_latency_metrics` (Boolean) A boolean value that determines if latency metrics should be collected. If enabled, `kong.latency.total`, `kong.latency.internal` and `kong.latency.upstream` metrics will be exported. Default: false
 - `enable_principal_attribute` (Boolean) A boolean value that determines if `http.server.request.count`, `http.server.request.size` and `http.server.response.size` metrics should fill in the principal attributes when an authenticated principal is available. Default: false
 - `enable_request_metrics` (Boolean) A boolean value that determines if request count metrics should be collected. If enabled, `http.server.request.count` metrics will be exported. Default: false
 - `enable_upstream_health_metrics` (Boolean) A boolean value that determines if upstream health metrics should be collected. If enabled, `kong.upstream.target.status` metrics will be exported. Default: false
 - `endpoint` (String) An HTTP URL endpoint where metrics are exported.
+- `max_export_batch_size` (Number) The maximum number of data points in a batch that are exported at once. If set, the metrics are split into several requests of up to this many data points, which avoids the request being rejected by an OTLP server that limits the request body size. If it is not set, the `OTEL_METRIC_EXPORT_MAX_BATCH_SIZE` environment variable is used, and if that is not set either, all metrics are exported in one request.
 - `push_interval` (Number) The interval in seconds at which metrics are pushed to the OTLP server. This setting is only applicable when `endpoint` is set. Default: 60
 
 

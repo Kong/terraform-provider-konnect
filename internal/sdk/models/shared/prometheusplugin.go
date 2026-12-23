@@ -121,10 +121,12 @@ func (p *PrometheusPluginPartials) GetPath() string {
 }
 
 type PrometheusPluginConfig struct {
-	// A boolean value that determines if ai metrics should be collected. If enabled, the `ai_llm_requests_total`, `ai_llm_cost_total` and `ai_llm_tokens_total` metrics will be exported.
+	// A boolean value that determines if AI metrics should be collected. If enabled, the `ai_llm_requests_total`, `ai_llm_cost_total`, and `ai_llm_tokens_total` metrics will be exported. Additionally, if AI MCP plugins are used, MCP-related metrics like `kong_ai_mcp_response_body_size_bytes`, `kong_ai_mcp_latency_ms`, and `kong_ai_mcp_error_total` will also be exported.
 	AiMetrics *bool `default:"false" json:"ai_metrics"`
 	// A boolean value that determines if bandwidth metrics should be collected. If enabled, `bandwidth_bytes` and `stream_sessions_total` metrics will be exported.
 	BandwidthMetrics *bool `default:"false" json:"bandwidth_metrics"`
+	// A boolean value that determines if configuration risk metrics, such as `config_risk_active`, are exported on nodes where `config_risk_detection` is on. If any instance of this plugin enables it, the metrics count the findings of all workspaces. The Status API, which has no authentication, also serves them. A control plane and a node without proxy listeners read this option from the database, after their first configuration risk scan.
+	ConfigRiskMetrics *bool `default:"false" json:"config_risk_metrics"`
 	// A boolean value that determines if latency metrics should be collected. If enabled, `kong_latency_ms`, `upstream_latency_ms` and `request_latency_ms` metrics will be exported.
 	LatencyMetrics *bool `default:"false" json:"latency_metrics"`
 	// A boolean value that determines if per-consumer metrics should be collected. If enabled, the `kong_http_requests_total` and `kong_bandwidth_bytes` metrics fill in the consumer label when available.
@@ -159,6 +161,13 @@ func (p *PrometheusPluginConfig) GetBandwidthMetrics() *bool {
 		return nil
 	}
 	return p.BandwidthMetrics
+}
+
+func (p *PrometheusPluginConfig) GetConfigRiskMetrics() *bool {
+	if p == nil {
+		return nil
+	}
+	return p.ConfigRiskMetrics
 }
 
 func (p *PrometheusPluginConfig) GetLatencyMetrics() *bool {

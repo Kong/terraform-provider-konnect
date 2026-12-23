@@ -983,6 +983,8 @@ func (e *GraphqlRateLimitingAdvancedPluginWindowType) IsExact() bool {
 type GraphqlRateLimitingAdvancedPluginConfig struct {
 	// Strategy to use to evaluate query costs. Either `default` or `node_quantifier`.
 	CostStrategy *CostStrategy `default:"default" json:"cost_strategy"`
+	// Overrides the computed rate-limiting key with a literal value for this request, regardless of `identifier`.
+	CustomKey *string `default:"null" json:"custom_key"`
 	// The shared dictionary where counters will be stored until the next sync cycle.
 	DictionaryName *string `default:"kong_rate_limiting_counters" json:"dictionary_name"`
 	// Optionally hide informative response headers. Available options: `true` or `false`.
@@ -1026,6 +1028,13 @@ func (g *GraphqlRateLimitingAdvancedPluginConfig) GetCostStrategy() *CostStrateg
 		return nil
 	}
 	return g.CostStrategy
+}
+
+func (g *GraphqlRateLimitingAdvancedPluginConfig) GetCustomKey() *string {
+	if g == nil {
+		return nil
+	}
+	return g.CustomKey
 }
 
 func (g *GraphqlRateLimitingAdvancedPluginConfig) GetDictionaryName() *string {
@@ -1142,6 +1151,36 @@ func (g *GraphqlRateLimitingAdvancedPluginConsumer) GetID() *string {
 	return g.ID
 }
 
+type Expressions struct {
+	CustomKey *string  `default:"null" json:"custom_key"`
+	Limit     []string `json:"limit"`
+}
+
+func (e Expressions) MarshalJSON() ([]byte, error) {
+	return utils.MarshalJSON(e, "", false)
+}
+
+func (e *Expressions) UnmarshalJSON(data []byte) error {
+	if err := utils.UnmarshalJSON(data, &e, "", false, nil); err != nil {
+		return err
+	}
+	return nil
+}
+
+func (e *Expressions) GetCustomKey() *string {
+	if e == nil {
+		return nil
+	}
+	return e.CustomKey
+}
+
+func (e *Expressions) GetLimit() []string {
+	if e == nil {
+		return nil
+	}
+	return e.Limit
+}
+
 type GraphqlRateLimitingAdvancedPluginProtocols string
 
 const (
@@ -1245,7 +1284,8 @@ type GraphqlRateLimitingAdvancedPlugin struct {
 	UpdatedAt *int64                                  `json:"updated_at,omitempty"`
 	Config    GraphqlRateLimitingAdvancedPluginConfig `json:"config"`
 	// If set, the plugin will activate only for requests where the specified has been authenticated. (Note that some plugins can not be restricted to consumers this way.). Leave unset for the plugin to activate regardless of the authenticated Consumer.
-	Consumer *GraphqlRateLimitingAdvancedPluginConsumer `json:"consumer"`
+	Consumer    *GraphqlRateLimitingAdvancedPluginConsumer `json:"consumer"`
+	Expressions *Expressions                               `json:"expressions"`
 	// A set of strings representing HTTP protocols.
 	Protocols []GraphqlRateLimitingAdvancedPluginProtocols `json:"protocols"`
 	// If set, the plugin will only activate when receiving requests via the specified route. Leave unset for the plugin to activate regardless of the route being used.
@@ -1344,6 +1384,13 @@ func (g *GraphqlRateLimitingAdvancedPlugin) GetConsumer() *GraphqlRateLimitingAd
 		return nil
 	}
 	return g.Consumer
+}
+
+func (g *GraphqlRateLimitingAdvancedPlugin) GetExpressions() *Expressions {
+	if g == nil {
+		return nil
+	}
+	return g.Expressions
 }
 
 func (g *GraphqlRateLimitingAdvancedPlugin) GetProtocols() []GraphqlRateLimitingAdvancedPluginProtocols {

@@ -22,10 +22,10 @@ func (r *GatewayPluginKeyAuthResourceModel) RefreshFromSharedKeyAuthPlugin(ctx c
 			r.Config = &tfTypes.KeyAuthPluginConfig{}
 			r.Config.Anonymous = types.StringPointerValue(resp.Config.Anonymous)
 			r.Config.HideCredentials = types.BoolPointerValue(resp.Config.HideCredentials)
-			r.Config.IdentityRealms = []tfTypes.KeyAuthPluginIdentityRealms{}
+			r.Config.IdentityRealms = []tfTypes.IdentityRealms{}
 
 			for _, identityRealmsItem := range resp.Config.IdentityRealms {
-				var identityRealms tfTypes.KeyAuthPluginIdentityRealms
+				var identityRealms tfTypes.IdentityRealms
 
 				identityRealms.ID = types.StringPointerValue(identityRealmsItem.ID)
 				identityRealms.Region = types.StringPointerValue(identityRealmsItem.Region)
@@ -51,6 +51,134 @@ func (r *GatewayPluginKeyAuthResourceModel) RefreshFromSharedKeyAuthPlugin(ctx c
 				r.Config.Principals.Directory = types.StringPointerValue(resp.Config.Principals.Directory)
 				r.Config.Principals.Enabled = types.BoolPointerValue(resp.Config.Principals.Enabled)
 				r.Config.Principals.ErrorOnMiss = types.BoolPointerValue(resp.Config.Principals.ErrorOnMiss)
+			}
+			if resp.Config.PrincipalsCache == nil {
+				r.Config.PrincipalsCache = nil
+			} else {
+				r.Config.PrincipalsCache = &tfTypes.BasicAuthPluginPrincipalsCache{}
+				r.Config.PrincipalsCache.Pepper = types.StringPointerValue(resp.Config.PrincipalsCache.Pepper)
+				if resp.Config.PrincipalsCache.Redis == nil {
+					r.Config.PrincipalsCache.Redis = nil
+				} else {
+					r.Config.PrincipalsCache.Redis = &tfTypes.PartialVectordbRedis{}
+					if resp.Config.PrincipalsCache.Redis.CloudAuthentication == nil {
+						r.Config.PrincipalsCache.Redis.CloudAuthentication = nil
+					} else {
+						r.Config.PrincipalsCache.Redis.CloudAuthentication = &tfTypes.PartialRedisEeCloudAuthentication{}
+						if resp.Config.PrincipalsCache.Redis.CloudAuthentication.AuthProvider != nil {
+							r.Config.PrincipalsCache.Redis.CloudAuthentication.AuthProvider = types.StringValue(string(*resp.Config.PrincipalsCache.Redis.CloudAuthentication.AuthProvider))
+						} else {
+							r.Config.PrincipalsCache.Redis.CloudAuthentication.AuthProvider = types.StringNull()
+						}
+						r.Config.PrincipalsCache.Redis.CloudAuthentication.AwsAccessKeyID = types.StringPointerValue(resp.Config.PrincipalsCache.Redis.CloudAuthentication.AwsAccessKeyID)
+						r.Config.PrincipalsCache.Redis.CloudAuthentication.AwsAssumeRoleArn = types.StringPointerValue(resp.Config.PrincipalsCache.Redis.CloudAuthentication.AwsAssumeRoleArn)
+						r.Config.PrincipalsCache.Redis.CloudAuthentication.AwsCacheName = types.StringPointerValue(resp.Config.PrincipalsCache.Redis.CloudAuthentication.AwsCacheName)
+						r.Config.PrincipalsCache.Redis.CloudAuthentication.AwsIsServerless = types.BoolPointerValue(resp.Config.PrincipalsCache.Redis.CloudAuthentication.AwsIsServerless)
+						r.Config.PrincipalsCache.Redis.CloudAuthentication.AwsRegion = types.StringPointerValue(resp.Config.PrincipalsCache.Redis.CloudAuthentication.AwsRegion)
+						r.Config.PrincipalsCache.Redis.CloudAuthentication.AwsRoleSessionName = types.StringPointerValue(resp.Config.PrincipalsCache.Redis.CloudAuthentication.AwsRoleSessionName)
+						r.Config.PrincipalsCache.Redis.CloudAuthentication.AwsSecretAccessKey = types.StringPointerValue(resp.Config.PrincipalsCache.Redis.CloudAuthentication.AwsSecretAccessKey)
+						r.Config.PrincipalsCache.Redis.CloudAuthentication.AzureClientID = types.StringPointerValue(resp.Config.PrincipalsCache.Redis.CloudAuthentication.AzureClientID)
+						r.Config.PrincipalsCache.Redis.CloudAuthentication.AzureClientSecret = types.StringPointerValue(resp.Config.PrincipalsCache.Redis.CloudAuthentication.AzureClientSecret)
+						r.Config.PrincipalsCache.Redis.CloudAuthentication.AzureTenantID = types.StringPointerValue(resp.Config.PrincipalsCache.Redis.CloudAuthentication.AzureTenantID)
+						r.Config.PrincipalsCache.Redis.CloudAuthentication.GcpServiceAccountJSON = types.StringPointerValue(resp.Config.PrincipalsCache.Redis.CloudAuthentication.GcpServiceAccountJSON)
+						if resp.Config.PrincipalsCache.Redis.CloudAuthentication.Oauth == nil {
+							r.Config.PrincipalsCache.Redis.CloudAuthentication.Oauth = nil
+						} else {
+							r.Config.PrincipalsCache.Redis.CloudAuthentication.Oauth = &tfTypes.PartialRedisEeOauth{}
+							if resp.Config.PrincipalsCache.Redis.CloudAuthentication.Oauth.AuthMethod != nil {
+								r.Config.PrincipalsCache.Redis.CloudAuthentication.Oauth.AuthMethod = types.StringValue(string(*resp.Config.PrincipalsCache.Redis.CloudAuthentication.Oauth.AuthMethod))
+							} else {
+								r.Config.PrincipalsCache.Redis.CloudAuthentication.Oauth.AuthMethod = types.StringNull()
+							}
+							r.Config.PrincipalsCache.Redis.CloudAuthentication.Oauth.ClientID = types.StringPointerValue(resp.Config.PrincipalsCache.Redis.CloudAuthentication.Oauth.ClientID)
+							r.Config.PrincipalsCache.Redis.CloudAuthentication.Oauth.ClientSecret = types.StringPointerValue(resp.Config.PrincipalsCache.Redis.CloudAuthentication.Oauth.ClientSecret)
+							if resp.Config.PrincipalsCache.Redis.CloudAuthentication.Oauth.ClientSecretJwtAlg != nil {
+								r.Config.PrincipalsCache.Redis.CloudAuthentication.Oauth.ClientSecretJwtAlg = types.StringValue(string(*resp.Config.PrincipalsCache.Redis.CloudAuthentication.Oauth.ClientSecretJwtAlg))
+							} else {
+								r.Config.PrincipalsCache.Redis.CloudAuthentication.Oauth.ClientSecretJwtAlg = types.StringNull()
+							}
+							if resp.Config.PrincipalsCache.Redis.CloudAuthentication.Oauth.GrantType != nil {
+								r.Config.PrincipalsCache.Redis.CloudAuthentication.Oauth.GrantType = types.StringValue(string(*resp.Config.PrincipalsCache.Redis.CloudAuthentication.Oauth.GrantType))
+							} else {
+								r.Config.PrincipalsCache.Redis.CloudAuthentication.Oauth.GrantType = types.StringNull()
+							}
+							r.Config.PrincipalsCache.Redis.CloudAuthentication.Oauth.Password = types.StringPointerValue(resp.Config.PrincipalsCache.Redis.CloudAuthentication.Oauth.Password)
+							r.Config.PrincipalsCache.Redis.CloudAuthentication.Oauth.RedisUsername = types.StringPointerValue(resp.Config.PrincipalsCache.Redis.CloudAuthentication.Oauth.RedisUsername)
+							r.Config.PrincipalsCache.Redis.CloudAuthentication.Oauth.RedisUsernameClaim = types.StringPointerValue(resp.Config.PrincipalsCache.Redis.CloudAuthentication.Oauth.RedisUsernameClaim)
+							r.Config.PrincipalsCache.Redis.CloudAuthentication.Oauth.Scopes = make([]types.String, 0, len(resp.Config.PrincipalsCache.Redis.CloudAuthentication.Oauth.Scopes))
+							for _, v := range resp.Config.PrincipalsCache.Redis.CloudAuthentication.Oauth.Scopes {
+								r.Config.PrincipalsCache.Redis.CloudAuthentication.Oauth.Scopes = append(r.Config.PrincipalsCache.Redis.CloudAuthentication.Oauth.Scopes, types.StringValue(v))
+							}
+							r.Config.PrincipalsCache.Redis.CloudAuthentication.Oauth.SslVerify = types.BoolPointerValue(resp.Config.PrincipalsCache.Redis.CloudAuthentication.Oauth.SslVerify)
+							r.Config.PrincipalsCache.Redis.CloudAuthentication.Oauth.Timeout = types.Int64PointerValue(resp.Config.PrincipalsCache.Redis.CloudAuthentication.Oauth.Timeout)
+							r.Config.PrincipalsCache.Redis.CloudAuthentication.Oauth.TokenEndpoint = types.StringPointerValue(resp.Config.PrincipalsCache.Redis.CloudAuthentication.Oauth.TokenEndpoint)
+							if resp.Config.PrincipalsCache.Redis.CloudAuthentication.Oauth.TokenHeaders != nil {
+								r.Config.PrincipalsCache.Redis.CloudAuthentication.Oauth.TokenHeaders = make(map[string]types.String, len(resp.Config.PrincipalsCache.Redis.CloudAuthentication.Oauth.TokenHeaders))
+								for key, value := range resp.Config.PrincipalsCache.Redis.CloudAuthentication.Oauth.TokenHeaders {
+									r.Config.PrincipalsCache.Redis.CloudAuthentication.Oauth.TokenHeaders[key] = types.StringValue(value)
+								}
+							}
+							if resp.Config.PrincipalsCache.Redis.CloudAuthentication.Oauth.TokenPostArgs != nil {
+								r.Config.PrincipalsCache.Redis.CloudAuthentication.Oauth.TokenPostArgs = make(map[string]types.String, len(resp.Config.PrincipalsCache.Redis.CloudAuthentication.Oauth.TokenPostArgs))
+								for key1, value1 := range resp.Config.PrincipalsCache.Redis.CloudAuthentication.Oauth.TokenPostArgs {
+									r.Config.PrincipalsCache.Redis.CloudAuthentication.Oauth.TokenPostArgs[key1] = types.StringValue(value1)
+								}
+							}
+							r.Config.PrincipalsCache.Redis.CloudAuthentication.Oauth.Username = types.StringPointerValue(resp.Config.PrincipalsCache.Redis.CloudAuthentication.Oauth.Username)
+						}
+					}
+					r.Config.PrincipalsCache.Redis.ClusterMaxRedirections = types.Int64PointerValue(resp.Config.PrincipalsCache.Redis.ClusterMaxRedirections)
+					if resp.Config.PrincipalsCache.Redis.ClusterNodes != nil {
+						r.Config.PrincipalsCache.Redis.ClusterNodes = []tfTypes.AIGatewayAuthStrategyKeyAuthClusterNodes{}
+
+						for _, clusterNodesItem := range resp.Config.PrincipalsCache.Redis.ClusterNodes {
+							var clusterNodes tfTypes.AIGatewayAuthStrategyKeyAuthClusterNodes
+
+							clusterNodes.IP = types.StringPointerValue(clusterNodesItem.IP)
+							clusterNodes.Port = types.Int64PointerValue(clusterNodesItem.Port)
+
+							r.Config.PrincipalsCache.Redis.ClusterNodes = append(r.Config.PrincipalsCache.Redis.ClusterNodes, clusterNodes)
+						}
+					} else {
+						r.Config.PrincipalsCache.Redis.ClusterNodes = nil
+					}
+					r.Config.PrincipalsCache.Redis.ConnectTimeout = types.Int64PointerValue(resp.Config.PrincipalsCache.Redis.ConnectTimeout)
+					r.Config.PrincipalsCache.Redis.ConnectionIsProxied = types.BoolPointerValue(resp.Config.PrincipalsCache.Redis.ConnectionIsProxied)
+					r.Config.PrincipalsCache.Redis.Database = types.Int64PointerValue(resp.Config.PrincipalsCache.Redis.Database)
+					r.Config.PrincipalsCache.Redis.Host = types.StringPointerValue(resp.Config.PrincipalsCache.Redis.Host)
+					r.Config.PrincipalsCache.Redis.KeepaliveBacklog = types.Int64PointerValue(resp.Config.PrincipalsCache.Redis.KeepaliveBacklog)
+					r.Config.PrincipalsCache.Redis.KeepalivePoolSize = types.Int64PointerValue(resp.Config.PrincipalsCache.Redis.KeepalivePoolSize)
+					r.Config.PrincipalsCache.Redis.Password = types.StringPointerValue(resp.Config.PrincipalsCache.Redis.Password)
+					r.Config.PrincipalsCache.Redis.Port = types.StringPointerValue(resp.Config.PrincipalsCache.Redis.Port)
+					r.Config.PrincipalsCache.Redis.ReadTimeout = types.Int64PointerValue(resp.Config.PrincipalsCache.Redis.ReadTimeout)
+					r.Config.PrincipalsCache.Redis.SendTimeout = types.Int64PointerValue(resp.Config.PrincipalsCache.Redis.SendTimeout)
+					r.Config.PrincipalsCache.Redis.SentinelMaster = types.StringPointerValue(resp.Config.PrincipalsCache.Redis.SentinelMaster)
+					if resp.Config.PrincipalsCache.Redis.SentinelNodes != nil {
+						r.Config.PrincipalsCache.Redis.SentinelNodes = []tfTypes.AIGatewayAuthStrategyKeyAuthSentinelNodes{}
+
+						for _, sentinelNodesItem := range resp.Config.PrincipalsCache.Redis.SentinelNodes {
+							var sentinelNodes tfTypes.AIGatewayAuthStrategyKeyAuthSentinelNodes
+
+							sentinelNodes.Host = types.StringPointerValue(sentinelNodesItem.Host)
+							sentinelNodes.Port = types.Int64PointerValue(sentinelNodesItem.Port)
+
+							r.Config.PrincipalsCache.Redis.SentinelNodes = append(r.Config.PrincipalsCache.Redis.SentinelNodes, sentinelNodes)
+						}
+					} else {
+						r.Config.PrincipalsCache.Redis.SentinelNodes = nil
+					}
+					r.Config.PrincipalsCache.Redis.SentinelPassword = types.StringPointerValue(resp.Config.PrincipalsCache.Redis.SentinelPassword)
+					if resp.Config.PrincipalsCache.Redis.SentinelRole != nil {
+						r.Config.PrincipalsCache.Redis.SentinelRole = types.StringValue(string(*resp.Config.PrincipalsCache.Redis.SentinelRole))
+					} else {
+						r.Config.PrincipalsCache.Redis.SentinelRole = types.StringNull()
+					}
+					r.Config.PrincipalsCache.Redis.SentinelUsername = types.StringPointerValue(resp.Config.PrincipalsCache.Redis.SentinelUsername)
+					r.Config.PrincipalsCache.Redis.ServerName = types.StringPointerValue(resp.Config.PrincipalsCache.Redis.ServerName)
+					r.Config.PrincipalsCache.Redis.Ssl = types.BoolPointerValue(resp.Config.PrincipalsCache.Redis.Ssl)
+					r.Config.PrincipalsCache.Redis.SslVerify = types.BoolPointerValue(resp.Config.PrincipalsCache.Redis.SslVerify)
+					r.Config.PrincipalsCache.Redis.Username = types.StringPointerValue(resp.Config.PrincipalsCache.Redis.Username)
+				}
 			}
 			r.Config.Realm = types.StringPointerValue(resp.Config.Realm)
 			r.Config.RunOnPreflight = types.BoolPointerValue(resp.Config.RunOnPreflight)
@@ -410,6 +538,410 @@ func (r *GatewayPluginKeyAuthResourceModel) ToSharedKeyAuthPlugin(ctx context.Co
 				ErrorOnMiss: errorOnMiss,
 			}
 		}
+		var principalsCache *shared.KeyAuthPluginPrincipalsCache
+		if r.Config.PrincipalsCache != nil {
+			pepper := new(string)
+			if !r.Config.PrincipalsCache.Pepper.IsUnknown() && !r.Config.PrincipalsCache.Pepper.IsNull() {
+				*pepper = r.Config.PrincipalsCache.Pepper.ValueString()
+			} else {
+				pepper = nil
+			}
+			var redis *shared.KeyAuthPluginRedis
+			if r.Config.PrincipalsCache.Redis != nil {
+				var cloudAuthentication *shared.KeyAuthPluginCloudAuthentication
+				if r.Config.PrincipalsCache.Redis.CloudAuthentication != nil {
+					authProvider := new(shared.KeyAuthPluginAuthProvider)
+					if !r.Config.PrincipalsCache.Redis.CloudAuthentication.AuthProvider.IsUnknown() && !r.Config.PrincipalsCache.Redis.CloudAuthentication.AuthProvider.IsNull() {
+						*authProvider = shared.KeyAuthPluginAuthProvider(r.Config.PrincipalsCache.Redis.CloudAuthentication.AuthProvider.ValueString())
+					} else {
+						authProvider = nil
+					}
+					awsAccessKeyID := new(string)
+					if !r.Config.PrincipalsCache.Redis.CloudAuthentication.AwsAccessKeyID.IsUnknown() && !r.Config.PrincipalsCache.Redis.CloudAuthentication.AwsAccessKeyID.IsNull() {
+						*awsAccessKeyID = r.Config.PrincipalsCache.Redis.CloudAuthentication.AwsAccessKeyID.ValueString()
+					} else {
+						awsAccessKeyID = nil
+					}
+					awsAssumeRoleArn := new(string)
+					if !r.Config.PrincipalsCache.Redis.CloudAuthentication.AwsAssumeRoleArn.IsUnknown() && !r.Config.PrincipalsCache.Redis.CloudAuthentication.AwsAssumeRoleArn.IsNull() {
+						*awsAssumeRoleArn = r.Config.PrincipalsCache.Redis.CloudAuthentication.AwsAssumeRoleArn.ValueString()
+					} else {
+						awsAssumeRoleArn = nil
+					}
+					awsCacheName := new(string)
+					if !r.Config.PrincipalsCache.Redis.CloudAuthentication.AwsCacheName.IsUnknown() && !r.Config.PrincipalsCache.Redis.CloudAuthentication.AwsCacheName.IsNull() {
+						*awsCacheName = r.Config.PrincipalsCache.Redis.CloudAuthentication.AwsCacheName.ValueString()
+					} else {
+						awsCacheName = nil
+					}
+					awsIsServerless := new(bool)
+					if !r.Config.PrincipalsCache.Redis.CloudAuthentication.AwsIsServerless.IsUnknown() && !r.Config.PrincipalsCache.Redis.CloudAuthentication.AwsIsServerless.IsNull() {
+						*awsIsServerless = r.Config.PrincipalsCache.Redis.CloudAuthentication.AwsIsServerless.ValueBool()
+					} else {
+						awsIsServerless = nil
+					}
+					awsRegion := new(string)
+					if !r.Config.PrincipalsCache.Redis.CloudAuthentication.AwsRegion.IsUnknown() && !r.Config.PrincipalsCache.Redis.CloudAuthentication.AwsRegion.IsNull() {
+						*awsRegion = r.Config.PrincipalsCache.Redis.CloudAuthentication.AwsRegion.ValueString()
+					} else {
+						awsRegion = nil
+					}
+					awsRoleSessionName := new(string)
+					if !r.Config.PrincipalsCache.Redis.CloudAuthentication.AwsRoleSessionName.IsUnknown() && !r.Config.PrincipalsCache.Redis.CloudAuthentication.AwsRoleSessionName.IsNull() {
+						*awsRoleSessionName = r.Config.PrincipalsCache.Redis.CloudAuthentication.AwsRoleSessionName.ValueString()
+					} else {
+						awsRoleSessionName = nil
+					}
+					awsSecretAccessKey := new(string)
+					if !r.Config.PrincipalsCache.Redis.CloudAuthentication.AwsSecretAccessKey.IsUnknown() && !r.Config.PrincipalsCache.Redis.CloudAuthentication.AwsSecretAccessKey.IsNull() {
+						*awsSecretAccessKey = r.Config.PrincipalsCache.Redis.CloudAuthentication.AwsSecretAccessKey.ValueString()
+					} else {
+						awsSecretAccessKey = nil
+					}
+					azureClientID := new(string)
+					if !r.Config.PrincipalsCache.Redis.CloudAuthentication.AzureClientID.IsUnknown() && !r.Config.PrincipalsCache.Redis.CloudAuthentication.AzureClientID.IsNull() {
+						*azureClientID = r.Config.PrincipalsCache.Redis.CloudAuthentication.AzureClientID.ValueString()
+					} else {
+						azureClientID = nil
+					}
+					azureClientSecret := new(string)
+					if !r.Config.PrincipalsCache.Redis.CloudAuthentication.AzureClientSecret.IsUnknown() && !r.Config.PrincipalsCache.Redis.CloudAuthentication.AzureClientSecret.IsNull() {
+						*azureClientSecret = r.Config.PrincipalsCache.Redis.CloudAuthentication.AzureClientSecret.ValueString()
+					} else {
+						azureClientSecret = nil
+					}
+					azureTenantID := new(string)
+					if !r.Config.PrincipalsCache.Redis.CloudAuthentication.AzureTenantID.IsUnknown() && !r.Config.PrincipalsCache.Redis.CloudAuthentication.AzureTenantID.IsNull() {
+						*azureTenantID = r.Config.PrincipalsCache.Redis.CloudAuthentication.AzureTenantID.ValueString()
+					} else {
+						azureTenantID = nil
+					}
+					gcpServiceAccountJSON := new(string)
+					if !r.Config.PrincipalsCache.Redis.CloudAuthentication.GcpServiceAccountJSON.IsUnknown() && !r.Config.PrincipalsCache.Redis.CloudAuthentication.GcpServiceAccountJSON.IsNull() {
+						*gcpServiceAccountJSON = r.Config.PrincipalsCache.Redis.CloudAuthentication.GcpServiceAccountJSON.ValueString()
+					} else {
+						gcpServiceAccountJSON = nil
+					}
+					var oauth *shared.KeyAuthPluginOauth
+					if r.Config.PrincipalsCache.Redis.CloudAuthentication.Oauth != nil {
+						authMethod := new(shared.KeyAuthPluginAuthMethod)
+						if !r.Config.PrincipalsCache.Redis.CloudAuthentication.Oauth.AuthMethod.IsUnknown() && !r.Config.PrincipalsCache.Redis.CloudAuthentication.Oauth.AuthMethod.IsNull() {
+							*authMethod = shared.KeyAuthPluginAuthMethod(r.Config.PrincipalsCache.Redis.CloudAuthentication.Oauth.AuthMethod.ValueString())
+						} else {
+							authMethod = nil
+						}
+						clientID := new(string)
+						if !r.Config.PrincipalsCache.Redis.CloudAuthentication.Oauth.ClientID.IsUnknown() && !r.Config.PrincipalsCache.Redis.CloudAuthentication.Oauth.ClientID.IsNull() {
+							*clientID = r.Config.PrincipalsCache.Redis.CloudAuthentication.Oauth.ClientID.ValueString()
+						} else {
+							clientID = nil
+						}
+						clientSecret := new(string)
+						if !r.Config.PrincipalsCache.Redis.CloudAuthentication.Oauth.ClientSecret.IsUnknown() && !r.Config.PrincipalsCache.Redis.CloudAuthentication.Oauth.ClientSecret.IsNull() {
+							*clientSecret = r.Config.PrincipalsCache.Redis.CloudAuthentication.Oauth.ClientSecret.ValueString()
+						} else {
+							clientSecret = nil
+						}
+						clientSecretJwtAlg := new(shared.KeyAuthPluginClientSecretJwtAlg)
+						if !r.Config.PrincipalsCache.Redis.CloudAuthentication.Oauth.ClientSecretJwtAlg.IsUnknown() && !r.Config.PrincipalsCache.Redis.CloudAuthentication.Oauth.ClientSecretJwtAlg.IsNull() {
+							*clientSecretJwtAlg = shared.KeyAuthPluginClientSecretJwtAlg(r.Config.PrincipalsCache.Redis.CloudAuthentication.Oauth.ClientSecretJwtAlg.ValueString())
+						} else {
+							clientSecretJwtAlg = nil
+						}
+						grantType := new(shared.KeyAuthPluginGrantType)
+						if !r.Config.PrincipalsCache.Redis.CloudAuthentication.Oauth.GrantType.IsUnknown() && !r.Config.PrincipalsCache.Redis.CloudAuthentication.Oauth.GrantType.IsNull() {
+							*grantType = shared.KeyAuthPluginGrantType(r.Config.PrincipalsCache.Redis.CloudAuthentication.Oauth.GrantType.ValueString())
+						} else {
+							grantType = nil
+						}
+						password := new(string)
+						if !r.Config.PrincipalsCache.Redis.CloudAuthentication.Oauth.Password.IsUnknown() && !r.Config.PrincipalsCache.Redis.CloudAuthentication.Oauth.Password.IsNull() {
+							*password = r.Config.PrincipalsCache.Redis.CloudAuthentication.Oauth.Password.ValueString()
+						} else {
+							password = nil
+						}
+						redisUsername := new(string)
+						if !r.Config.PrincipalsCache.Redis.CloudAuthentication.Oauth.RedisUsername.IsUnknown() && !r.Config.PrincipalsCache.Redis.CloudAuthentication.Oauth.RedisUsername.IsNull() {
+							*redisUsername = r.Config.PrincipalsCache.Redis.CloudAuthentication.Oauth.RedisUsername.ValueString()
+						} else {
+							redisUsername = nil
+						}
+						redisUsernameClaim := new(string)
+						if !r.Config.PrincipalsCache.Redis.CloudAuthentication.Oauth.RedisUsernameClaim.IsUnknown() && !r.Config.PrincipalsCache.Redis.CloudAuthentication.Oauth.RedisUsernameClaim.IsNull() {
+							*redisUsernameClaim = r.Config.PrincipalsCache.Redis.CloudAuthentication.Oauth.RedisUsernameClaim.ValueString()
+						} else {
+							redisUsernameClaim = nil
+						}
+						scopes := make([]string, 0, len(r.Config.PrincipalsCache.Redis.CloudAuthentication.Oauth.Scopes))
+						for scopesIndex := range r.Config.PrincipalsCache.Redis.CloudAuthentication.Oauth.Scopes {
+							scopes = append(scopes, r.Config.PrincipalsCache.Redis.CloudAuthentication.Oauth.Scopes[scopesIndex].ValueString())
+						}
+						sslVerify := new(bool)
+						if !r.Config.PrincipalsCache.Redis.CloudAuthentication.Oauth.SslVerify.IsUnknown() && !r.Config.PrincipalsCache.Redis.CloudAuthentication.Oauth.SslVerify.IsNull() {
+							*sslVerify = r.Config.PrincipalsCache.Redis.CloudAuthentication.Oauth.SslVerify.ValueBool()
+						} else {
+							sslVerify = nil
+						}
+						timeout := new(int64)
+						if !r.Config.PrincipalsCache.Redis.CloudAuthentication.Oauth.Timeout.IsUnknown() && !r.Config.PrincipalsCache.Redis.CloudAuthentication.Oauth.Timeout.IsNull() {
+							*timeout = r.Config.PrincipalsCache.Redis.CloudAuthentication.Oauth.Timeout.ValueInt64()
+						} else {
+							timeout = nil
+						}
+						tokenEndpoint := new(string)
+						if !r.Config.PrincipalsCache.Redis.CloudAuthentication.Oauth.TokenEndpoint.IsUnknown() && !r.Config.PrincipalsCache.Redis.CloudAuthentication.Oauth.TokenEndpoint.IsNull() {
+							*tokenEndpoint = r.Config.PrincipalsCache.Redis.CloudAuthentication.Oauth.TokenEndpoint.ValueString()
+						} else {
+							tokenEndpoint = nil
+						}
+						var tokenHeaders map[string]string
+						if r.Config.PrincipalsCache.Redis.CloudAuthentication.Oauth.TokenHeaders != nil {
+							tokenHeaders = make(map[string]string)
+							for tokenHeadersKey := range r.Config.PrincipalsCache.Redis.CloudAuthentication.Oauth.TokenHeaders {
+								var tokenHeadersInst string
+								tokenHeadersInst = r.Config.PrincipalsCache.Redis.CloudAuthentication.Oauth.TokenHeaders[tokenHeadersKey].ValueString()
+
+								tokenHeaders[tokenHeadersKey] = tokenHeadersInst
+							}
+						}
+						var tokenPostArgs map[string]string
+						if r.Config.PrincipalsCache.Redis.CloudAuthentication.Oauth.TokenPostArgs != nil {
+							tokenPostArgs = make(map[string]string)
+							for tokenPostArgsKey := range r.Config.PrincipalsCache.Redis.CloudAuthentication.Oauth.TokenPostArgs {
+								var tokenPostArgsInst string
+								tokenPostArgsInst = r.Config.PrincipalsCache.Redis.CloudAuthentication.Oauth.TokenPostArgs[tokenPostArgsKey].ValueString()
+
+								tokenPostArgs[tokenPostArgsKey] = tokenPostArgsInst
+							}
+						}
+						username := new(string)
+						if !r.Config.PrincipalsCache.Redis.CloudAuthentication.Oauth.Username.IsUnknown() && !r.Config.PrincipalsCache.Redis.CloudAuthentication.Oauth.Username.IsNull() {
+							*username = r.Config.PrincipalsCache.Redis.CloudAuthentication.Oauth.Username.ValueString()
+						} else {
+							username = nil
+						}
+						oauth = &shared.KeyAuthPluginOauth{
+							AuthMethod:         authMethod,
+							ClientID:           clientID,
+							ClientSecret:       clientSecret,
+							ClientSecretJwtAlg: clientSecretJwtAlg,
+							GrantType:          grantType,
+							Password:           password,
+							RedisUsername:      redisUsername,
+							RedisUsernameClaim: redisUsernameClaim,
+							Scopes:             scopes,
+							SslVerify:          sslVerify,
+							Timeout:            timeout,
+							TokenEndpoint:      tokenEndpoint,
+							TokenHeaders:       tokenHeaders,
+							TokenPostArgs:      tokenPostArgs,
+							Username:           username,
+						}
+					}
+					cloudAuthentication = &shared.KeyAuthPluginCloudAuthentication{
+						AuthProvider:          authProvider,
+						AwsAccessKeyID:        awsAccessKeyID,
+						AwsAssumeRoleArn:      awsAssumeRoleArn,
+						AwsCacheName:          awsCacheName,
+						AwsIsServerless:       awsIsServerless,
+						AwsRegion:             awsRegion,
+						AwsRoleSessionName:    awsRoleSessionName,
+						AwsSecretAccessKey:    awsSecretAccessKey,
+						AzureClientID:         azureClientID,
+						AzureClientSecret:     azureClientSecret,
+						AzureTenantID:         azureTenantID,
+						GcpServiceAccountJSON: gcpServiceAccountJSON,
+						Oauth:                 oauth,
+					}
+				}
+				clusterMaxRedirections := new(int64)
+				if !r.Config.PrincipalsCache.Redis.ClusterMaxRedirections.IsUnknown() && !r.Config.PrincipalsCache.Redis.ClusterMaxRedirections.IsNull() {
+					*clusterMaxRedirections = r.Config.PrincipalsCache.Redis.ClusterMaxRedirections.ValueInt64()
+				} else {
+					clusterMaxRedirections = nil
+				}
+				var clusterNodes []shared.KeyAuthPluginClusterNodes
+				if r.Config.PrincipalsCache.Redis.ClusterNodes != nil {
+					clusterNodes = make([]shared.KeyAuthPluginClusterNodes, 0, len(r.Config.PrincipalsCache.Redis.ClusterNodes))
+					for clusterNodesIndex := range r.Config.PrincipalsCache.Redis.ClusterNodes {
+						ip := new(string)
+						if !r.Config.PrincipalsCache.Redis.ClusterNodes[clusterNodesIndex].IP.IsUnknown() && !r.Config.PrincipalsCache.Redis.ClusterNodes[clusterNodesIndex].IP.IsNull() {
+							*ip = r.Config.PrincipalsCache.Redis.ClusterNodes[clusterNodesIndex].IP.ValueString()
+						} else {
+							ip = nil
+						}
+						port := new(int64)
+						if !r.Config.PrincipalsCache.Redis.ClusterNodes[clusterNodesIndex].Port.IsUnknown() && !r.Config.PrincipalsCache.Redis.ClusterNodes[clusterNodesIndex].Port.IsNull() {
+							*port = r.Config.PrincipalsCache.Redis.ClusterNodes[clusterNodesIndex].Port.ValueInt64()
+						} else {
+							port = nil
+						}
+						clusterNodes = append(clusterNodes, shared.KeyAuthPluginClusterNodes{
+							IP:   ip,
+							Port: port,
+						})
+					}
+				}
+				connectTimeout := new(int64)
+				if !r.Config.PrincipalsCache.Redis.ConnectTimeout.IsUnknown() && !r.Config.PrincipalsCache.Redis.ConnectTimeout.IsNull() {
+					*connectTimeout = r.Config.PrincipalsCache.Redis.ConnectTimeout.ValueInt64()
+				} else {
+					connectTimeout = nil
+				}
+				connectionIsProxied := new(bool)
+				if !r.Config.PrincipalsCache.Redis.ConnectionIsProxied.IsUnknown() && !r.Config.PrincipalsCache.Redis.ConnectionIsProxied.IsNull() {
+					*connectionIsProxied = r.Config.PrincipalsCache.Redis.ConnectionIsProxied.ValueBool()
+				} else {
+					connectionIsProxied = nil
+				}
+				database := new(int64)
+				if !r.Config.PrincipalsCache.Redis.Database.IsUnknown() && !r.Config.PrincipalsCache.Redis.Database.IsNull() {
+					*database = r.Config.PrincipalsCache.Redis.Database.ValueInt64()
+				} else {
+					database = nil
+				}
+				host := new(string)
+				if !r.Config.PrincipalsCache.Redis.Host.IsUnknown() && !r.Config.PrincipalsCache.Redis.Host.IsNull() {
+					*host = r.Config.PrincipalsCache.Redis.Host.ValueString()
+				} else {
+					host = nil
+				}
+				keepaliveBacklog := new(int64)
+				if !r.Config.PrincipalsCache.Redis.KeepaliveBacklog.IsUnknown() && !r.Config.PrincipalsCache.Redis.KeepaliveBacklog.IsNull() {
+					*keepaliveBacklog = r.Config.PrincipalsCache.Redis.KeepaliveBacklog.ValueInt64()
+				} else {
+					keepaliveBacklog = nil
+				}
+				keepalivePoolSize := new(int64)
+				if !r.Config.PrincipalsCache.Redis.KeepalivePoolSize.IsUnknown() && !r.Config.PrincipalsCache.Redis.KeepalivePoolSize.IsNull() {
+					*keepalivePoolSize = r.Config.PrincipalsCache.Redis.KeepalivePoolSize.ValueInt64()
+				} else {
+					keepalivePoolSize = nil
+				}
+				password1 := new(string)
+				if !r.Config.PrincipalsCache.Redis.Password.IsUnknown() && !r.Config.PrincipalsCache.Redis.Password.IsNull() {
+					*password1 = r.Config.PrincipalsCache.Redis.Password.ValueString()
+				} else {
+					password1 = nil
+				}
+				port1 := new(string)
+				if !r.Config.PrincipalsCache.Redis.Port.IsUnknown() && !r.Config.PrincipalsCache.Redis.Port.IsNull() {
+					*port1 = r.Config.PrincipalsCache.Redis.Port.ValueString()
+				} else {
+					port1 = nil
+				}
+				readTimeout := new(int64)
+				if !r.Config.PrincipalsCache.Redis.ReadTimeout.IsUnknown() && !r.Config.PrincipalsCache.Redis.ReadTimeout.IsNull() {
+					*readTimeout = r.Config.PrincipalsCache.Redis.ReadTimeout.ValueInt64()
+				} else {
+					readTimeout = nil
+				}
+				sendTimeout := new(int64)
+				if !r.Config.PrincipalsCache.Redis.SendTimeout.IsUnknown() && !r.Config.PrincipalsCache.Redis.SendTimeout.IsNull() {
+					*sendTimeout = r.Config.PrincipalsCache.Redis.SendTimeout.ValueInt64()
+				} else {
+					sendTimeout = nil
+				}
+				sentinelMaster := new(string)
+				if !r.Config.PrincipalsCache.Redis.SentinelMaster.IsUnknown() && !r.Config.PrincipalsCache.Redis.SentinelMaster.IsNull() {
+					*sentinelMaster = r.Config.PrincipalsCache.Redis.SentinelMaster.ValueString()
+				} else {
+					sentinelMaster = nil
+				}
+				var sentinelNodes []shared.KeyAuthPluginSentinelNodes
+				if r.Config.PrincipalsCache.Redis.SentinelNodes != nil {
+					sentinelNodes = make([]shared.KeyAuthPluginSentinelNodes, 0, len(r.Config.PrincipalsCache.Redis.SentinelNodes))
+					for sentinelNodesIndex := range r.Config.PrincipalsCache.Redis.SentinelNodes {
+						host1 := new(string)
+						if !r.Config.PrincipalsCache.Redis.SentinelNodes[sentinelNodesIndex].Host.IsUnknown() && !r.Config.PrincipalsCache.Redis.SentinelNodes[sentinelNodesIndex].Host.IsNull() {
+							*host1 = r.Config.PrincipalsCache.Redis.SentinelNodes[sentinelNodesIndex].Host.ValueString()
+						} else {
+							host1 = nil
+						}
+						port2 := new(int64)
+						if !r.Config.PrincipalsCache.Redis.SentinelNodes[sentinelNodesIndex].Port.IsUnknown() && !r.Config.PrincipalsCache.Redis.SentinelNodes[sentinelNodesIndex].Port.IsNull() {
+							*port2 = r.Config.PrincipalsCache.Redis.SentinelNodes[sentinelNodesIndex].Port.ValueInt64()
+						} else {
+							port2 = nil
+						}
+						sentinelNodes = append(sentinelNodes, shared.KeyAuthPluginSentinelNodes{
+							Host: host1,
+							Port: port2,
+						})
+					}
+				}
+				sentinelPassword := new(string)
+				if !r.Config.PrincipalsCache.Redis.SentinelPassword.IsUnknown() && !r.Config.PrincipalsCache.Redis.SentinelPassword.IsNull() {
+					*sentinelPassword = r.Config.PrincipalsCache.Redis.SentinelPassword.ValueString()
+				} else {
+					sentinelPassword = nil
+				}
+				sentinelRole := new(shared.KeyAuthPluginSentinelRole)
+				if !r.Config.PrincipalsCache.Redis.SentinelRole.IsUnknown() && !r.Config.PrincipalsCache.Redis.SentinelRole.IsNull() {
+					*sentinelRole = shared.KeyAuthPluginSentinelRole(r.Config.PrincipalsCache.Redis.SentinelRole.ValueString())
+				} else {
+					sentinelRole = nil
+				}
+				sentinelUsername := new(string)
+				if !r.Config.PrincipalsCache.Redis.SentinelUsername.IsUnknown() && !r.Config.PrincipalsCache.Redis.SentinelUsername.IsNull() {
+					*sentinelUsername = r.Config.PrincipalsCache.Redis.SentinelUsername.ValueString()
+				} else {
+					sentinelUsername = nil
+				}
+				serverName := new(string)
+				if !r.Config.PrincipalsCache.Redis.ServerName.IsUnknown() && !r.Config.PrincipalsCache.Redis.ServerName.IsNull() {
+					*serverName = r.Config.PrincipalsCache.Redis.ServerName.ValueString()
+				} else {
+					serverName = nil
+				}
+				ssl := new(bool)
+				if !r.Config.PrincipalsCache.Redis.Ssl.IsUnknown() && !r.Config.PrincipalsCache.Redis.Ssl.IsNull() {
+					*ssl = r.Config.PrincipalsCache.Redis.Ssl.ValueBool()
+				} else {
+					ssl = nil
+				}
+				sslVerify1 := new(bool)
+				if !r.Config.PrincipalsCache.Redis.SslVerify.IsUnknown() && !r.Config.PrincipalsCache.Redis.SslVerify.IsNull() {
+					*sslVerify1 = r.Config.PrincipalsCache.Redis.SslVerify.ValueBool()
+				} else {
+					sslVerify1 = nil
+				}
+				username1 := new(string)
+				if !r.Config.PrincipalsCache.Redis.Username.IsUnknown() && !r.Config.PrincipalsCache.Redis.Username.IsNull() {
+					*username1 = r.Config.PrincipalsCache.Redis.Username.ValueString()
+				} else {
+					username1 = nil
+				}
+				redis = &shared.KeyAuthPluginRedis{
+					CloudAuthentication:    cloudAuthentication,
+					ClusterMaxRedirections: clusterMaxRedirections,
+					ClusterNodes:           clusterNodes,
+					ConnectTimeout:         connectTimeout,
+					ConnectionIsProxied:    connectionIsProxied,
+					Database:               database,
+					Host:                   host,
+					KeepaliveBacklog:       keepaliveBacklog,
+					KeepalivePoolSize:      keepalivePoolSize,
+					Password:               password1,
+					Port:                   port1,
+					ReadTimeout:            readTimeout,
+					SendTimeout:            sendTimeout,
+					SentinelMaster:         sentinelMaster,
+					SentinelNodes:          sentinelNodes,
+					SentinelPassword:       sentinelPassword,
+					SentinelRole:           sentinelRole,
+					SentinelUsername:       sentinelUsername,
+					ServerName:             serverName,
+					Ssl:                    ssl,
+					SslVerify:              sslVerify1,
+					Username:               username1,
+				}
+			}
+			principalsCache = &shared.KeyAuthPluginPrincipalsCache{
+				Pepper: pepper,
+				Redis:  redis,
+			}
+		}
 		realm := new(string)
 		if !r.Config.Realm.IsUnknown() && !r.Config.Realm.IsNull() {
 			*realm = r.Config.Realm.ValueString()
@@ -431,6 +963,7 @@ func (r *GatewayPluginKeyAuthResourceModel) ToSharedKeyAuthPlugin(ctx context.Co
 			KeyInQuery:      keyInQuery,
 			KeyNames:        keyNames,
 			Principals:      principals,
+			PrincipalsCache: principalsCache,
 			Realm:           realm,
 			RunOnPreflight:  runOnPreflight,
 		}

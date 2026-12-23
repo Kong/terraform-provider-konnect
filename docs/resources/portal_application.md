@@ -64,7 +64,6 @@ Requires replacement if changed.
 Labels are intended to store **INTERNAL** metadata.
 
 Keys must be of length 1-63 characters, and cannot start with "kong", "konnect", "mesh", "kic", or "_".
-Requires replacement if changed.
 
 ### Read-Only
 
@@ -96,7 +95,7 @@ Read-Only:
 - `credential_type` (String)
 - `id` (String) The Application Auth Strategy ID.
 - `key_names` (List of String)
-- `name` (String) Default: "name"
+- `name` (String)
 - `ttl` (Attributes) Default maximum Time-To-Live for keys created under this strategy. (see [below for nested schema](#nestedatt--auth_strategy--ttl))
 
 <a id="nestedatt--auth_strategy--ttl"></a>

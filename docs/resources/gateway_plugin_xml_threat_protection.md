@@ -27,22 +27,23 @@ resource "konnect_gateway_plugin_xml_threat_protection" "my_gatewaypluginxmlthre
     checked_content_types = [
       "..."
     ]
-    comment         = 1024
-    document        = 10485760
-    entity          = 1024
-    entityname      = 1024
-    entityproperty  = 1024
-    localname       = 1024
-    max_attributes  = 100
-    max_children    = 100
-    max_depth       = 50
-    max_namespaces  = 20
-    namespace_aware = true
-    namespaceuri    = 1024
-    pidata          = 1024
-    pitarget        = 1024
-    prefix          = 1024
-    text            = 1048576
+    comment              = 1024
+    document             = 10485760
+    entity               = 1024
+    entityname           = 1024
+    entityproperty       = 1024
+    localname            = 1024
+    max_attributes       = 100
+    max_children         = 100
+    max_depth            = 50
+    max_namespaces       = 20
+    namespace_aware      = true
+    namespaceuri         = 1024
+    pidata               = 1024
+    pitarget             = 1024
+    prefix               = 1024
+    scan_multipart_parts = false
+    text                 = 1048576
   }
   consumer = {
     id = "...my_id..."
@@ -140,6 +141,7 @@ Optional:
 - `pidata` (Number) Maximum size of processing instruction data. Default: 1024
 - `pitarget` (Number) Maximum size of processing instruction targets. Default: 1024
 - `prefix` (Number) Maximum size of the prefix. This applies to tags and attributes. This value is required if parsing is namespace-aware. Default: 1024
+- `scan_multipart_parts` (Boolean) Inspect the XML parts of multipart requests. When true, the plugin parses a multipart request body and validates each part whose content type matches `checked_content_types`, including the parts of nested multipart bodies and the parts that have no name. The plugin does not reject the other parts. The plugin rejects a multipart body that it cannot parse safely with a 400 response. Default: false
 - `text` (Number) Maximum text inside tags (counted over all adjacent text/CDATA elements combined). Default: 1048576
 
 

@@ -13747,6 +13747,74 @@ paths:
           $ref: '#/components/responses/HTTP401Error'
       tags:
         - Plugins
+  '/v2/control-planes/{controlPlaneId}/core-entities/{workspace}/plugins/{PluginId}#AnalyticsDimensions':
+    delete:
+      x-speakeasy-entity-operation:
+        terraform-datasource: null
+        terraform-resource: GatewayPluginAnalyticsDimensions#delete
+      operationId: delete-analyticsdimensions-plugin
+      summary: Delete a AnalyticsDimensions plugin in a workspace
+      description: Delete a AnalyticsDimensions plugin in a workspace
+      parameters:
+        - $ref: '#/components/parameters/Workspace'
+      responses:
+        '204':
+          description: Successfully deleted Plugin or the resource didn't exist
+        '401':
+          $ref: '#/components/responses/HTTP401Error'
+      tags:
+        - Plugins
+    get:
+      x-speakeasy-entity-operation:
+        terraform-datasource: null
+        terraform-resource: GatewayPluginAnalyticsDimensions#read
+      operationId: get-analyticsdimensions-plugin
+      summary: Get a AnalyticsDimensions plugin in a workspace
+      description: Get a AnalyticsDimensions plugin in a workspace
+      parameters:
+        - $ref: '#/components/parameters/Workspace'
+      responses:
+        '200':
+          description: AnalyticsDimensions plugin
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/AnalyticsDimensionsPlugin'
+        '401':
+          $ref: '#/components/responses/HTTP401Error'
+        '404':
+          description: Resource does not exist
+      tags:
+        - Plugins
+    parameters:
+      - $ref: '#/components/parameters/PluginId'
+      - $ref: '#/components/parameters/controlPlaneId'
+    put:
+      x-speakeasy-entity-operation:
+        terraform-datasource: null
+        terraform-resource: GatewayPluginAnalyticsDimensions#update
+      operationId: update-analyticsdimensions-plugin
+      summary: Update a AnalyticsDimensions plugin in a workspace
+      description: Update a AnalyticsDimensions plugin in a workspace
+      parameters:
+        - $ref: '#/components/parameters/Workspace'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/AnalyticsDimensionsPlugin'
+      responses:
+        '200':
+          description: AnalyticsDimensions plugin
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/AnalyticsDimensionsPlugin'
+        '401':
+          $ref: '#/components/responses/HTTP401Error'
+      tags:
+        - Plugins
   '/v2/control-planes/{controlPlaneId}/core-entities/{workspace}/plugins/{PluginId}#AppDynamics':
     delete:
       x-speakeasy-entity-operation:
@@ -15311,6 +15379,74 @@ paths:
           $ref: '#/components/responses/HTTP401Error'
       tags:
         - Plugins
+  '/v2/control-planes/{controlPlaneId}/core-entities/{workspace}/plugins/{PluginId}#HmacSignatureValidator':
+    delete:
+      x-speakeasy-entity-operation:
+        terraform-datasource: null
+        terraform-resource: GatewayPluginHmacSignatureValidator#delete
+      operationId: delete-hmacsignaturevalidator-plugin
+      summary: Delete a HmacSignatureValidator plugin in a workspace
+      description: Delete a HmacSignatureValidator plugin in a workspace
+      parameters:
+        - $ref: '#/components/parameters/Workspace'
+      responses:
+        '204':
+          description: Successfully deleted Plugin or the resource didn't exist
+        '401':
+          $ref: '#/components/responses/HTTP401Error'
+      tags:
+        - Plugins
+    get:
+      x-speakeasy-entity-operation:
+        terraform-datasource: null
+        terraform-resource: GatewayPluginHmacSignatureValidator#read
+      operationId: get-hmacsignaturevalidator-plugin
+      summary: Get a HmacSignatureValidator plugin in a workspace
+      description: Get a HmacSignatureValidator plugin in a workspace
+      parameters:
+        - $ref: '#/components/parameters/Workspace'
+      responses:
+        '200':
+          description: HmacSignatureValidator plugin
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/HmacSignatureValidatorPlugin'
+        '401':
+          $ref: '#/components/responses/HTTP401Error'
+        '404':
+          description: Resource does not exist
+      tags:
+        - Plugins
+    parameters:
+      - $ref: '#/components/parameters/PluginId'
+      - $ref: '#/components/parameters/controlPlaneId'
+    put:
+      x-speakeasy-entity-operation:
+        terraform-datasource: null
+        terraform-resource: GatewayPluginHmacSignatureValidator#update
+      operationId: update-hmacsignaturevalidator-plugin
+      summary: Update a HmacSignatureValidator plugin in a workspace
+      description: Update a HmacSignatureValidator plugin in a workspace
+      parameters:
+        - $ref: '#/components/parameters/Workspace'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/HmacSignatureValidatorPlugin'
+      responses:
+        '200':
+          description: HmacSignatureValidator plugin
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/HmacSignatureValidatorPlugin'
+        '401':
+          $ref: '#/components/responses/HTTP401Error'
+      tags:
+        - Plugins
   '/v2/control-planes/{controlPlaneId}/core-entities/{workspace}/plugins/{PluginId}#HttpLog':
     delete:
       x-speakeasy-entity-operation:
@@ -16123,6 +16259,74 @@ paths:
             application/json:
               schema:
                 $ref: '#/components/schemas/KeyAuthPlugin'
+        '401':
+          $ref: '#/components/responses/HTTP401Error'
+      tags:
+        - Plugins
+  '/v2/control-planes/{controlPlaneId}/core-entities/{workspace}/plugins/{PluginId}#KongCircuitBreaker':
+    delete:
+      x-speakeasy-entity-operation:
+        terraform-datasource: null
+        terraform-resource: GatewayPluginKongCircuitBreaker#delete
+      operationId: delete-kongcircuitbreaker-plugin
+      summary: Delete a KongCircuitBreaker plugin in a workspace
+      description: Delete a KongCircuitBreaker plugin in a workspace
+      parameters:
+        - $ref: '#/components/parameters/Workspace'
+      responses:
+        '204':
+          description: Successfully deleted Plugin or the resource didn't exist
+        '401':
+          $ref: '#/components/responses/HTTP401Error'
+      tags:
+        - Plugins
+    get:
+      x-speakeasy-entity-operation:
+        terraform-datasource: null
+        terraform-resource: GatewayPluginKongCircuitBreaker#read
+      operationId: get-kongcircuitbreaker-plugin
+      summary: Get a KongCircuitBreaker plugin in a workspace
+      description: Get a KongCircuitBreaker plugin in a workspace
+      parameters:
+        - $ref: '#/components/parameters/Workspace'
+      responses:
+        '200':
+          description: KongCircuitBreaker plugin
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/KongCircuitBreakerPlugin'
+        '401':
+          $ref: '#/components/responses/HTTP401Error'
+        '404':
+          description: Resource does not exist
+      tags:
+        - Plugins
+    parameters:
+      - $ref: '#/components/parameters/PluginId'
+      - $ref: '#/components/parameters/controlPlaneId'
+    put:
+      x-speakeasy-entity-operation:
+        terraform-datasource: null
+        terraform-resource: GatewayPluginKongCircuitBreaker#update
+      operationId: update-kongcircuitbreaker-plugin
+      summary: Update a KongCircuitBreaker plugin in a workspace
+      description: Update a KongCircuitBreaker plugin in a workspace
+      parameters:
+        - $ref: '#/components/parameters/Workspace'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/KongCircuitBreakerPlugin'
+      responses:
+        '200':
+          description: KongCircuitBreaker plugin
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/KongCircuitBreakerPlugin'
         '401':
           $ref: '#/components/responses/HTTP401Error'
       tags:
@@ -20349,6 +20553,35 @@ paths:
           $ref: '#/components/responses/HTTP401Error'
       tags:
         - Plugins
+  '/v2/control-planes/{controlPlaneId}/core-entities/{workspace}/plugins#AnalyticsDimensions':
+    parameters:
+      - $ref: '#/components/parameters/controlPlaneId'
+    post:
+      x-speakeasy-entity-operation:
+        terraform-datasource: null
+        terraform-resource: GatewayPluginAnalyticsDimensions#create
+      operationId: create-analyticsdimensions-plugin
+      summary: Create a AnalyticsDimensions plugin in a workspace
+      description: Create a AnalyticsDimensions plugin in a workspace
+      parameters:
+        - $ref: '#/components/parameters/Workspace'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/AnalyticsDimensionsPlugin'
+      responses:
+        '201':
+          description: Created AnalyticsDimensions plugin
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/AnalyticsDimensionsPlugin'
+        '401':
+          $ref: '#/components/responses/HTTP401Error'
+      tags:
+        - Plugins
   '/v2/control-planes/{controlPlaneId}/core-entities/{workspace}/plugins#AppDynamics':
     parameters:
       - $ref: '#/components/parameters/controlPlaneId'
@@ -21016,6 +21249,35 @@ paths:
           $ref: '#/components/responses/HTTP401Error'
       tags:
         - Plugins
+  '/v2/control-planes/{controlPlaneId}/core-entities/{workspace}/plugins#HmacSignatureValidator':
+    parameters:
+      - $ref: '#/components/parameters/controlPlaneId'
+    post:
+      x-speakeasy-entity-operation:
+        terraform-datasource: null
+        terraform-resource: GatewayPluginHmacSignatureValidator#create
+      operationId: create-hmacsignaturevalidator-plugin
+      summary: Create a HmacSignatureValidator plugin in a workspace
+      description: Create a HmacSignatureValidator plugin in a workspace
+      parameters:
+        - $ref: '#/components/parameters/Workspace'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/HmacSignatureValidatorPlugin'
+      responses:
+        '201':
+          description: Created HmacSignatureValidator plugin
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/HmacSignatureValidatorPlugin'
+        '401':
+          $ref: '#/components/responses/HTTP401Error'
+      tags:
+        - Plugins
   '/v2/control-planes/{controlPlaneId}/core-entities/{workspace}/plugins#HttpLog':
     parameters:
       - $ref: '#/components/parameters/controlPlaneId'
@@ -21360,6 +21622,35 @@ paths:
             application/json:
               schema:
                 $ref: '#/components/schemas/KeyAuthPlugin'
+        '401':
+          $ref: '#/components/responses/HTTP401Error'
+      tags:
+        - Plugins
+  '/v2/control-planes/{controlPlaneId}/core-entities/{workspace}/plugins#KongCircuitBreaker':
+    parameters:
+      - $ref: '#/components/parameters/controlPlaneId'
+    post:
+      x-speakeasy-entity-operation:
+        terraform-datasource: null
+        terraform-resource: GatewayPluginKongCircuitBreaker#create
+      operationId: create-kongcircuitbreaker-plugin
+      summary: Create a KongCircuitBreaker plugin in a workspace
+      description: Create a KongCircuitBreaker plugin in a workspace
+      parameters:
+        - $ref: '#/components/parameters/Workspace'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/KongCircuitBreakerPlugin'
+      responses:
+        '201':
+          description: Created KongCircuitBreaker plugin
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/KongCircuitBreakerPlugin'
         '401':
           $ref: '#/components/responses/HTTP401Error'
       tags:
@@ -40277,6 +40568,8 @@ components:
     UpdateApplicationRequest:
       type: object
       properties:
+        labels:
+          $ref: '#/components/schemas/LabelsUpdate'
         owner:
           $ref: '#/components/schemas/ApplicationOwner'
       additionalProperties: false
@@ -40306,7 +40599,7 @@ components:
           nullable: true
           x-speakeasy-param-computed: false
         labels:
-          $ref: '#/components/schemas/LabelsUpdate'
+          $ref: '#/components/schemas/Labels'
         client_id:
           description: The ID used to linked the portal application to an Identity Provider application.
           type: string
@@ -40353,7 +40646,6 @@ components:
             name:
               type: string
               example: name
-              default: name
             credential_type:
               type: string
               enum:
@@ -80656,7 +80948,7 @@ components:
           type: object
           properties:
             allow_masking:
-              description: Allow to masking the request/response instead of blocking it. Streaming will be disabled if this is enabled.
+              description: Allow masking the request/response instead of blocking it. Streaming will be disabled if this is enabled.
               type: boolean
               default: false
             aws_access_key_id:
@@ -80696,8 +80988,12 @@ components:
               default: null
               nullable: true
               x-speakeasy-param-computed: false
+            continue_on_detection:
+              description: 'If true, the guardrail will not block the request or response. Block data and details will still be visible via kong logs. You can expect this field to work coherently with `guarding_mode` parameter.'
+              type: boolean
+              default: false
             guarding_mode:
-              description: The guardrail mode to use for the request
+              description: The guardrail mode to use for the request.
               type: string
               default: INPUT
               enum:
@@ -80715,8 +81011,17 @@ components:
               description: Whether to log prompts and responses that are blocked by the guardrail.
               type: boolean
               default: false
+            rejection_mode:
+              description: 'Controls block response format and status code. ''none'' returns 400 with plain text block reason, ''stealth'' 403 without details and ''verbose'' returns 403 with rich JSON details.In streaming mode, the final SSE chunk includes finish_reason=''blocked_by_guard'' and ''verbose'' will include a ''guardrail_result'' metadata entry under ''data.choices[0]'' in OpenAI format.'
+              type: string
+              default: none
+              enum:
+                - none
+                - stealth
+                - verbose
+              x-speakeasy-unknown-values: allow
             response_buffer_size:
-              description: The amount of bytes receiving from upstream to be buffered before sending to the guardrails service. This only applies to the response content guard.
+              description: The amount of bytes receiving from upstream to be buffered before sending to the guardrail service. This only applies to the response content guard.
               type: number
               default: 100
             ssl_verify:
@@ -80724,7 +81029,7 @@ components:
               type: boolean
               default: false
             stop_on_error:
-              description: Stop processing if an error occurs
+              description: Stop processing if an error occurs.
               type: boolean
               default: true
             text_source:
@@ -80737,7 +81042,7 @@ components:
                 - last_message
               x-speakeasy-unknown-values: allow
             timeout:
-              description: Connection timeout with the bedrock service
+              description: Connection timeout with the guardrail service.
               type: number
               default: 10000
           required:
@@ -80880,8 +81185,12 @@ components:
               description: 'Full URL, inc protocol, of the Azure Content Safety instance.'
               type: string
               x-referenceable: true
+            continue_on_detection:
+              description: 'If true, the guardrail will not block the request or response. Block data and details will still be visible via kong logs. You can expect this field to work coherently with `guarding_mode` parameter.'
+              type: boolean
+              default: false
             guarding_mode:
-              description: The guard mode to use for the request
+              description: The guardrail mode to use for the request.
               type: string
               default: INPUT
               enum:
@@ -80905,8 +81214,17 @@ components:
                 - EightSeverityLevels
                 - FourSeverityLevels
               x-speakeasy-unknown-values: allow
+            rejection_mode:
+              description: 'Controls block response format and status code. ''none'' returns 400 with plain text block reason, ''stealth'' 403 without details and ''verbose'' returns 403 with rich JSON details.In streaming mode, the final SSE chunk includes finish_reason=''blocked_by_guard'' and ''verbose'' will include a ''guardrail_result'' metadata entry under ''data.choices[0]'' in OpenAI format.'
+              type: string
+              default: none
+              enum:
+                - none
+                - stealth
+                - verbose
+              x-speakeasy-unknown-values: allow
             response_buffer_size:
-              description: The amount of bytes receiving from upstream to be buffered before sending to the guardrails service. This only applies to the response content guard.
+              description: The amount of bytes receiving from upstream to be buffered before sending to the guardrail service. This only applies to the response content guard.
               type: number
               default: 100
             reveal_failure_reason:
@@ -80914,11 +81232,11 @@ components:
               type: boolean
               default: true
             ssl_verify:
-              description: Whether to verify the certificate presented by the Azure Content Safety service when using HTTPS.
+              description: Whether to verify the SSL certificate of the guardrail service endpoint.
               type: boolean
               default: false
             stop_on_error:
-              description: Stop processing if an error occurs
+              description: Stop processing if an error occurs.
               type: boolean
               default: true
             text_source:
@@ -80985,7 +81303,11 @@ components:
           type: object
           properties:
             allow_masking:
-              description: Allow to masking the request/response instead of blocking it. Streaming will be disabled if this is enabled.
+              description: Allow masking the request/response instead of blocking it. Streaming will be disabled if this is enabled.
+              type: boolean
+              default: false
+            continue_on_detection:
+              description: 'If true, the guardrail will not block the request or response. Block data and details will still be visible via kong logs. You can expect this field to work coherently with `guarding_mode` parameter.'
               type: boolean
               default: false
             custom_metrics:
@@ -81006,7 +81328,7 @@ components:
               nullable: true
               x-speakeasy-param-computed: false
             guarding_mode:
-              description: The guardrail mode to use for the request
+              description: The guardrail mode to use for the request.
               type: string
               default: INPUT
               enum:
@@ -81014,6 +81336,10 @@ components:
                 - INPUT
                 - OUTPUT
               x-speakeasy-unknown-values: allow
+            log_blocked_content:
+              description: Whether to log prompts and responses that are blocked by the guardrail.
+              type: boolean
+              default: false
             metrics:
               type: object
               properties:
@@ -81046,6 +81372,15 @@ components:
                 x-referenceable: true
               nullable: true
               x-speakeasy-param-computed: false
+            rejection_mode:
+              description: 'Controls block response format and status code. ''none'' returns 400 with plain text block reason, ''stealth'' 403 without details and ''verbose'' returns 403 with rich JSON details.In streaming mode, the final SSE chunk includes finish_reason=''blocked_by_guard'' and ''verbose'' will include a ''guardrail_result'' metadata entry under ''data.choices[0]'' in OpenAI format.'
+              type: string
+              default: none
+              enum:
+                - none
+                - stealth
+                - verbose
+              x-speakeasy-unknown-values: allow
             request:
               description: Configuration specific to guardrail request.
               type: object
@@ -81129,7 +81464,7 @@ components:
               type: number
               default: 100
             ssl_verify:
-              description: Whether to verify SSL certificate when Kong makes request to guardrail service.
+              description: Whether to verify the SSL certificate of the guardrail service endpoint.
               type: boolean
               default: false
             stop_on_error:
@@ -81146,7 +81481,7 @@ components:
                 - last_message
               x-speakeasy-unknown-values: allow
             timeout:
-              description: Connection timeout with the guardrail service
+              description: Connection timeout with the guardrail service.
               type: number
               default: 10000
           required:
@@ -81224,6 +81559,10 @@ components:
         config:
           type: object
           properties:
+            continue_on_detection:
+              description: 'If true, the guardrail will not block the request or response. Block data and details will still be visible via kong logs. You can expect this field to work coherently with `guarding_mode` parameter.'
+              type: boolean
+              default: false
             enable_multi_language_detection:
               description: Enables multi-language detection mode. Must be used with 'source_language'.
               type: boolean
@@ -81255,7 +81594,7 @@ components:
               type: boolean
               default: false
             guarding_mode:
-              description: The guardrail mode to use for the request
+              description: The guardrail mode to use for the request.
               type: string
               default: INPUT
               enum:
@@ -81273,12 +81612,21 @@ components:
             project_id:
               description: GCP Project ID for the GCP Model Armor subscription.
               type: string
+            rejection_mode:
+              description: 'Controls block response format and status code. ''none'' returns 400 with plain text block reason, ''stealth'' 403 without details and ''verbose'' returns 403 with rich JSON details.In streaming mode, the final SSE chunk includes finish_reason=''blocked_by_guard'' and ''verbose'' will include a ''guardrail_result'' metadata entry under ''data.choices[0]'' in OpenAI format.'
+              type: string
+              default: none
+              enum:
+                - none
+                - stealth
+                - verbose
+              x-speakeasy-unknown-values: allow
             request_failure_message:
               description: The message to return when a failure occurs on the request phase.
               type: string
               default: Request was filtered by GCP Model Armor
             response_buffer_size:
-              description: The amount of bytes receiving from upstream to be buffered before sending to the model armor service. This only applies to the response content guard.
+              description: The amount of bytes receiving from upstream to be buffered before sending to the guardrail service. This only applies to the response content guard.
               type: number
               default: 100
             response_failure_message:
@@ -81303,7 +81651,7 @@ components:
               description: GCP Model Armor Template ID to enforce.
               type: string
             text_source:
-              description: Select where to pick the 'text' for the GCP Model Armor Services request.
+              description: Select where to pick the 'text' for the guardrail service request.
               type: string
               default: last_message
               enum:
@@ -81312,7 +81660,7 @@ components:
                 - last_message
               x-speakeasy-unknown-values: allow
             timeout:
-              description: Connection timeout with the GCP Model Armor service
+              description: Connection timeout with the guardrail service.
               type: number
               default: 10000
           required:
@@ -81401,8 +81749,12 @@ components:
               x-encrypted: true
               x-referenceable: true
               x-speakeasy-param-computed: false
+            continue_on_detection:
+              description: 'If true, the guardrail will not block the request or response. Block data and details will still be visible via kong logs. You can expect this field to work coherently with `guarding_mode` parameter.'
+              type: boolean
+              default: false
             guarding_mode:
-              description: The guardrail mode to use for the request
+              description: The guardrail mode to use for the request.
               type: string
               default: INPUT
               enum:
@@ -81426,12 +81778,21 @@ components:
               nullable: true
               x-referenceable: true
               x-speakeasy-param-computed: false
+            rejection_mode:
+              description: 'Controls block response format and status code. ''none'' returns 400 with plain text block reason, ''stealth'' 403 without details and ''verbose'' returns 403 with rich JSON details.In streaming mode, the final SSE chunk includes finish_reason=''blocked_by_guard'' and ''verbose'' will include a ''guardrail_result'' metadata entry under ''data.choices[0]'' in OpenAI format.'
+              type: string
+              default: none
+              enum:
+                - none
+                - stealth
+                - verbose
+              x-speakeasy-unknown-values: allow
             request_failure_message:
               description: The message to return when a failure occurs on the request phase.
               type: string
               default: Request was filtered by Lakera Guard
             response_buffer_size:
-              description: The amount of bytes receiving from upstream to be buffered before sending to the Lakera Guard service. This only applies to the response content guard.
+              description: The amount of bytes receiving from upstream to be buffered before sending to the guardrail service. This only applies to the response content guard.
               type: number
               default: 100
             response_failure_message:
@@ -81439,7 +81800,7 @@ components:
               type: string
               default: Response was filtered by Lakera Guard
             reveal_failure_categories:
-              description: 'Whether to reveal failure categories in the response to the caller. They will always be written to the gateway logs, even if set to false.'
+              description: Whether to reveal failure categories in the response to the caller.
               type: boolean
               default: false
             stop_on_error:
@@ -81456,11 +81817,11 @@ components:
                 - last_message
               x-speakeasy-unknown-values: allow
             timeout:
-              description: Connection timeout with the Lakera Guard service
+              description: Connection timeout with the guardrail service.
               type: number
               default: 10000
             verify_ssl:
-              description: Whether to verify the SSL certificate of the configured Lakera Guard endpoint.
+              description: Whether to verify the SSL certificate of the guardrail service endpoint.
               type: boolean
               default: true
           x-speakeasy-param-computed: false
@@ -81595,7 +81956,7 @@ components:
                       type: boolean
                       default: false
                     aws_access_key_id:
-                      description: Set this if you are using an AWS provider (Bedrock) and you are authenticating using static IAM User credentials. Setting this will override the AWS_ACCESS_KEY_ID environment variable for this plugin instance.
+                      description: 'Set this if you are using an AWS provider (Bedrock) and you are authenticating using static IAM User credentials. Set it together with aws_secret_access_key. If neither is set, Kong uses the AWS default credential chain.'
                       type: string
                       default: null
                       nullable: true
@@ -81603,7 +81964,7 @@ components:
                       x-referenceable: true
                       x-speakeasy-param-computed: false
                     aws_secret_access_key:
-                      description: Set this if you are using an AWS provider (Bedrock) and you are authenticating using static IAM User credentials. Setting this will override the AWS_SECRET_ACCESS_KEY environment variable for this plugin instance.
+                      description: 'Set this if you are using an AWS provider (Bedrock) and you are authenticating using static IAM User credentials. Set it together with aws_access_key_id. If neither is set, Kong uses the AWS default credential chain.'
                       type: string
                       default: null
                       nullable: true
@@ -83719,6 +84080,10 @@ components:
               maxItems: 10
               nullable: true
               x-speakeasy-param-computed: false
+            continue_on_detection:
+              description: 'If true, the guardrail will not block the request or response. Block data and details will still be visible via kong logs. You can expect this field to work coherently with `guarding_mode` parameter.'
+              type: boolean
+              default: false
             deny_patterns:
               description: 'Array of invalid regex patterns, or invalid questions from the ''user'' role in chat.'
               type: array
@@ -83763,6 +84128,15 @@ components:
               description: 'max allowed body size allowed to be introspected. 0 means unlimited, but the size of this body will still be limited by Nginx''s client_max_body_size.'
               type: integer
               default: 1048576
+            rejection_mode:
+              description: 'Controls block response format and status code. ''none'' returns 400 with plain text block reason, ''stealth'' 403 without details and ''verbose'' returns 403 with rich JSON details.In streaming mode, the final SSE chunk includes finish_reason=''blocked_by_guard'' and ''verbose'' will include a ''guardrail_result'' metadata entry under ''data.choices[0]'' in OpenAI format.'
+              type: string
+              default: none
+              enum:
+                - none
+                - stealth
+                - verbose
+              x-speakeasy-unknown-values: allow
           x-speakeasy-param-computed: false
         consumer:
           description: 'If set, the plugin will activate only for requests where the specified has been authenticated. (Note that some plugins can not be restricted to consumers this way.). Leave unset for the plugin to activate regardless of the authenticated Consumer.'
@@ -84055,6 +84429,7 @@ components:
                     - semantic
                   x-speakeasy-unknown-values: allow
                 connect_timeout:
+                  description: 'The timeout, in milliseconds, to connect to a target. The plugin ignores the `connect_timeout` value of the Gateway Service.'
                   type: integer
                   default: 60000
                   maximum: 2147483646
@@ -84105,12 +84480,13 @@ components:
                   maximum: 32767
                   minimum: 0
                 read_timeout:
+                  description: 'The timeout, in milliseconds, between two successive read operations from a target. The plugin ignores the `read_timeout` value of the Gateway Service.'
                   type: integer
                   default: 60000
                   maximum: 2147483646
                   minimum: 1
                 retries:
-                  description: The number of retries to execute upon failure to proxy.
+                  description: 'The number of retries to execute upon failure to proxy. The plugin ignores the `retries` value of the Gateway Service. Retries also apply when the plugin has only one target. A request that uses a non-idempotent method, such as POST, is retried only if `non_idempotent` is in `failover_criteria`.'
                   type: integer
                   default: 5
                   maximum: 32767
@@ -84133,6 +84509,7 @@ components:
                     - total-tokens
                   x-speakeasy-unknown-values: allow
                 write_timeout:
+                  description: 'The timeout, in milliseconds, between two successive write operations to a target. The plugin ignores the `write_timeout` value of the Gateway Service.'
                   type: integer
                   default: 60000
                   maximum: 2147483646
@@ -84153,7 +84530,7 @@ components:
                       type: boolean
                       default: false
                     aws_access_key_id:
-                      description: Set this if you are using an AWS provider (Bedrock) and you are authenticating using static IAM User credentials. Setting this will override the AWS_ACCESS_KEY_ID environment variable for this plugin instance.
+                      description: 'Set this if you are using an AWS provider (Bedrock) and you are authenticating using static IAM User credentials. Set it together with aws_secret_access_key. If neither is set, Kong uses the AWS default credential chain.'
                       type: string
                       default: null
                       nullable: true
@@ -84161,7 +84538,7 @@ components:
                       x-referenceable: true
                       x-speakeasy-param-computed: false
                     aws_secret_access_key:
-                      description: Set this if you are using an AWS provider (Bedrock) and you are authenticating using static IAM User credentials. Setting this will override the AWS_SECRET_ACCESS_KEY environment variable for this plugin instance.
+                      description: 'Set this if you are using an AWS provider (Bedrock) and you are authenticating using static IAM User credentials. Set it together with aws_access_key_id. If neither is set, Kong uses the AWS default credential chain.'
                       type: string
                       default: null
                       nullable: true
@@ -84473,7 +84850,7 @@ components:
                         type: boolean
                         default: false
                       aws_access_key_id:
-                        description: Set this if you are using an AWS provider (Bedrock) and you are authenticating using static IAM User credentials. Setting this will override the AWS_ACCESS_KEY_ID environment variable for this plugin instance.
+                        description: 'Set this if you are using an AWS provider (Bedrock) and you are authenticating using static IAM User credentials. Set it together with aws_secret_access_key. If neither is set, Kong uses the AWS default credential chain.'
                         type: string
                         default: null
                         nullable: true
@@ -84481,7 +84858,7 @@ components:
                         x-referenceable: true
                         x-speakeasy-param-computed: false
                       aws_secret_access_key:
-                        description: Set this if you are using an AWS provider (Bedrock) and you are authenticating using static IAM User credentials. Setting this will override the AWS_SECRET_ACCESS_KEY environment variable for this plugin instance.
+                        description: 'Set this if you are using an AWS provider (Bedrock) and you are authenticating using static IAM User credentials. Set it together with aws_access_key_id. If neither is set, Kong uses the AWS default credential chain.'
                         type: string
                         default: null
                         nullable: true
@@ -85571,7 +85948,7 @@ components:
                   type: boolean
                   default: false
                 aws_access_key_id:
-                  description: Set this if you are using an AWS provider (Bedrock) and you are authenticating using static IAM User credentials. Setting this will override the AWS_ACCESS_KEY_ID environment variable for this plugin instance.
+                  description: 'Set this if you are using an AWS provider (Bedrock) and you are authenticating using static IAM User credentials. Set it together with aws_secret_access_key. If neither is set, Kong uses the AWS default credential chain.'
                   type: string
                   default: null
                   nullable: true
@@ -85579,7 +85956,7 @@ components:
                   x-referenceable: true
                   x-speakeasy-param-computed: false
                 aws_secret_access_key:
-                  description: Set this if you are using an AWS provider (Bedrock) and you are authenticating using static IAM User credentials. Setting this will override the AWS_SECRET_ACCESS_KEY environment variable for this plugin instance.
+                  description: 'Set this if you are using an AWS provider (Bedrock) and you are authenticating using static IAM User credentials. Set it together with aws_access_key_id. If neither is set, Kong uses the AWS default credential chain.'
                   type: string
                   default: null
                   nullable: true
@@ -86232,7 +86609,7 @@ components:
                       type: boolean
                       default: false
                     aws_access_key_id:
-                      description: Set this if you are using an AWS provider (Bedrock) and you are authenticating using static IAM User credentials. Setting this will override the AWS_ACCESS_KEY_ID environment variable for this plugin instance.
+                      description: 'Set this if you are using an AWS provider (Bedrock) and you are authenticating using static IAM User credentials. Set it together with aws_secret_access_key. If neither is set, Kong uses the AWS default credential chain.'
                       type: string
                       default: null
                       nullable: true
@@ -86240,7 +86617,7 @@ components:
                       x-referenceable: true
                       x-speakeasy-param-computed: false
                     aws_secret_access_key:
-                      description: Set this if you are using an AWS provider (Bedrock) and you are authenticating using static IAM User credentials. Setting this will override the AWS_SECRET_ACCESS_KEY environment variable for this plugin instance.
+                      description: 'Set this if you are using an AWS provider (Bedrock) and you are authenticating using static IAM User credentials. Set it together with aws_access_key_id. If neither is set, Kong uses the AWS default credential chain.'
                       type: string
                       default: null
                       nullable: true
@@ -87866,7 +88243,7 @@ components:
                       type: boolean
                       default: false
                     aws_access_key_id:
-                      description: Set this if you are using an AWS provider (Bedrock) and you are authenticating using static IAM User credentials. Setting this will override the AWS_ACCESS_KEY_ID environment variable for this plugin instance.
+                      description: 'Set this if you are using an AWS provider (Bedrock) and you are authenticating using static IAM User credentials. Set it together with aws_secret_access_key. If neither is set, Kong uses the AWS default credential chain.'
                       type: string
                       default: null
                       nullable: true
@@ -87874,7 +88251,7 @@ components:
                       x-referenceable: true
                       x-speakeasy-param-computed: false
                     aws_secret_access_key:
-                      description: Set this if you are using an AWS provider (Bedrock) and you are authenticating using static IAM User credentials. Setting this will override the AWS_SECRET_ACCESS_KEY environment variable for this plugin instance.
+                      description: 'Set this if you are using an AWS provider (Bedrock) and you are authenticating using static IAM User credentials. Set it together with aws_access_key_id. If neither is set, Kong uses the AWS default credential chain.'
                       type: string
                       default: null
                       nullable: true
@@ -88515,7 +88892,7 @@ components:
                       type: boolean
                       default: false
                     aws_access_key_id:
-                      description: Set this if you are using an AWS provider (Bedrock) and you are authenticating using static IAM User credentials. Setting this will override the AWS_ACCESS_KEY_ID environment variable for this plugin instance.
+                      description: 'Set this if you are using an AWS provider (Bedrock) and you are authenticating using static IAM User credentials. Set it together with aws_secret_access_key. If neither is set, Kong uses the AWS default credential chain.'
                       type: string
                       default: null
                       nullable: true
@@ -88523,7 +88900,7 @@ components:
                       x-referenceable: true
                       x-speakeasy-param-computed: false
                     aws_secret_access_key:
-                      description: Set this if you are using an AWS provider (Bedrock) and you are authenticating using static IAM User credentials. Setting this will override the AWS_SECRET_ACCESS_KEY environment variable for this plugin instance.
+                      description: 'Set this if you are using an AWS provider (Bedrock) and you are authenticating using static IAM User credentials. Set it together with aws_access_key_id. If neither is set, Kong uses the AWS default credential chain.'
                       type: string
                       default: null
                       nullable: true
@@ -89168,6 +89545,10 @@ components:
               description: Whether to block requests containing PII data
               type: boolean
               default: false
+            continue_on_detection:
+              description: 'If true, the guardrail will not block the request or response. Sanitization data and details will still be visible via kong logs. You can expect this field to work coherently with `sanitization_mode` parameter.'
+              type: boolean
+              default: false
             custom_patterns:
               description: List of custom patterns to be used for anonymization
               type: array
@@ -89214,6 +89595,15 @@ components:
                 - placeholder
                 - synthetic
               x-speakeasy-unknown-values: allow
+            rejection_mode:
+              description: 'Controls block response format and status code. ''none'' returns 400 with plain text block reason, ''stealth'' 403 without details and ''verbose'' returns 403 with rich JSON details.In streaming mode, the final SSE chunk includes finish_reason=''blocked_by_guard'' and ''verbose'' will include a ''guardrail_result'' metadata entry under ''data.choices[0]'' in OpenAI format.'
+              type: string
+              default: none
+              enum:
+                - none
+                - stealth
+                - verbose
+              x-speakeasy-unknown-values: allow
             sanitization_mode:
               description: The sanitization mode to use for the request
               type: string
@@ -89236,7 +89626,7 @@ components:
               type: boolean
               default: true
             timeout:
-              description: Connection timeout with the sanitizer
+              description: Connection timeout with the sanitizer service.
               type: number
               default: 10000
           x-speakeasy-param-computed: false
@@ -89331,7 +89721,7 @@ components:
                       type: boolean
                       default: false
                     aws_access_key_id:
-                      description: Set this if you are using an AWS provider (Bedrock) and you are authenticating using static IAM User credentials. Setting this will override the AWS_ACCESS_KEY_ID environment variable for this plugin instance.
+                      description: 'Set this if you are using an AWS provider (Bedrock) and you are authenticating using static IAM User credentials. Set it together with aws_secret_access_key. If neither is set, Kong uses the AWS default credential chain.'
                       type: string
                       default: null
                       nullable: true
@@ -89339,7 +89729,7 @@ components:
                       x-referenceable: true
                       x-speakeasy-param-computed: false
                     aws_secret_access_key:
-                      description: Set this if you are using an AWS provider (Bedrock) and you are authenticating using static IAM User credentials. Setting this will override the AWS_SECRET_ACCESS_KEY environment variable for this plugin instance.
+                      description: 'Set this if you are using an AWS provider (Bedrock) and you are authenticating using static IAM User credentials. Set it together with aws_access_key_id. If neither is set, Kong uses the AWS default credential chain.'
                       type: string
                       default: null
                       nullable: true
@@ -90188,6 +90578,10 @@ components:
         config:
           type: object
           properties:
+            continue_on_detection:
+              description: 'If true, the guardrail will not block the request or response. Block data and details will still be visible via kong logs. You can expect this field to work coherently with `guarding_mode` parameter.'
+              type: boolean
+              default: false
             embeddings:
               type: object
               properties:
@@ -90201,7 +90595,7 @@ components:
                       type: boolean
                       default: false
                     aws_access_key_id:
-                      description: Set this if you are using an AWS provider (Bedrock) and you are authenticating using static IAM User credentials. Setting this will override the AWS_ACCESS_KEY_ID environment variable for this plugin instance.
+                      description: 'Set this if you are using an AWS provider (Bedrock) and you are authenticating using static IAM User credentials. Set it together with aws_secret_access_key. If neither is set, Kong uses the AWS default credential chain.'
                       type: string
                       default: null
                       nullable: true
@@ -90209,7 +90603,7 @@ components:
                       x-referenceable: true
                       x-speakeasy-param-computed: false
                     aws_secret_access_key:
-                      description: Set this if you are using an AWS provider (Bedrock) and you are authenticating using static IAM User credentials. Setting this will override the AWS_SECRET_ACCESS_KEY environment variable for this plugin instance.
+                      description: 'Set this if you are using an AWS provider (Bedrock) and you are authenticating using static IAM User credentials. Set it together with aws_access_key_id. If neither is set, Kong uses the AWS default credential chain.'
                       type: string
                       default: null
                       nullable: true
@@ -90493,6 +90887,15 @@ components:
               description: 'max allowed body size allowed to be introspected. 0 means unlimited, but the size of this body will still be limited by Nginx''s client_max_body_size.'
               type: integer
               default: 1048576
+            rejection_mode:
+              description: 'Controls block response format and status code. ''none'' returns 400 with plain text block reason, ''stealth'' 403 without details and ''verbose'' returns 403 with rich JSON details.In streaming mode, the final SSE chunk includes finish_reason=''blocked_by_guard'' and ''verbose'' will include a ''guardrail_result'' metadata entry under ''data.choices[0]'' in OpenAI format.'
+              type: string
+              default: none
+              enum:
+                - none
+                - stealth
+                - verbose
+              x-speakeasy-unknown-values: allow
             rules:
               type: object
               default: null
@@ -91101,6 +91504,10 @@ components:
         config:
           type: object
           properties:
+            continue_on_detection:
+              description: 'If true, the guardrail will not block the request or response. Block data and details will still be visible via kong logs. You can expect this field to work coherently with `guarding_mode` parameter.'
+              type: boolean
+              default: false
             embeddings:
               type: object
               properties:
@@ -91114,7 +91521,7 @@ components:
                       type: boolean
                       default: false
                     aws_access_key_id:
-                      description: Set this if you are using an AWS provider (Bedrock) and you are authenticating using static IAM User credentials. Setting this will override the AWS_ACCESS_KEY_ID environment variable for this plugin instance.
+                      description: 'Set this if you are using an AWS provider (Bedrock) and you are authenticating using static IAM User credentials. Set it together with aws_secret_access_key. If neither is set, Kong uses the AWS default credential chain.'
                       type: string
                       default: null
                       nullable: true
@@ -91122,7 +91529,7 @@ components:
                       x-referenceable: true
                       x-speakeasy-param-computed: false
                     aws_secret_access_key:
-                      description: Set this if you are using an AWS provider (Bedrock) and you are authenticating using static IAM User credentials. Setting this will override the AWS_SECRET_ACCESS_KEY environment variable for this plugin instance.
+                      description: 'Set this if you are using an AWS provider (Bedrock) and you are authenticating using static IAM User credentials. Set it together with aws_access_key_id. If neither is set, Kong uses the AWS default credential chain.'
                       type: string
                       default: null
                       nullable: true
@@ -91401,6 +91808,15 @@ components:
                 - gemini
                 - huggingface
                 - openai
+              x-speakeasy-unknown-values: allow
+            rejection_mode:
+              description: 'Controls block response format and status code. ''none'' returns 400 with plain text block reason, ''stealth'' 403 without details and ''verbose'' returns 403 with rich JSON details.In streaming mode, the final SSE chunk includes finish_reason=''blocked_by_guard'' and ''verbose'' will include a ''guardrail_result'' metadata entry under ''data.choices[0]'' in OpenAI format.'
+              type: string
+              default: none
+              enum:
+                - none
+                - stealth
+                - verbose
               x-speakeasy-unknown-values: allow
             rules:
               type: object
@@ -91988,6 +92404,58 @@ components:
         - name: vectordb
           paths:
             - config.vectordb
+    AnalyticsDimensionsPlugin:
+      allOf:
+        - $ref: '#/components/schemas/PluginBase'
+        - $ref: '#/components/schemas/AnalyticsDimensionsPluginConfig'
+    AnalyticsDimensionsPluginConfig:
+      x-speakeasy-entity: GatewayPluginAnalyticsDimensions
+      properties:
+        config:
+          type: object
+          properties:
+            dimensions:
+              description: The custom dimensions to add to each Konnect analytics event. Each value is added to the event as `analytics.<name>`.
+              type: array
+              items:
+                properties:
+                  name:
+                    description: 'The dimension name. Use one or more dot-separated segments of lowercase letters, digits, `_` and `-`.'
+                    type: string
+                    maxLength: 64
+                  value:
+                    description: 'A CEL expression that returns the dimension value. It uses the same variables as plugin conditions. An absent, null or empty result adds no field. The schema rejects the default credential headers and query arguments of the auth plugins. Do not use a header, query argument or `kong.ctx.shared` key that carries a credential under a custom name, for example a custom `key_names` value of key-auth, a `uri_param_names` value of jwt, or the `auth.header_name` or `auth.param_name` of an AI plugin.'
+                    type: string
+                    maxLength: 1024
+                required:
+                  - name
+                  - value
+                type: object
+              maxItems: 10
+              minItems: 1
+          required:
+            - dimensions
+        name:
+          const: analytics-dimensions
+        protocols:
+          description: A set of strings representing HTTP protocols.
+          type: array
+          items:
+            enum:
+              - grpc
+              - grpcs
+              - http
+              - https
+            type: string
+            x-speakeasy-unknown-values: allow
+          format: set
+          default:
+            - grpc
+            - grpcs
+            - http
+            - https
+      required:
+        - config
     AppDynamicsPlugin:
       allOf:
         - $ref: '#/components/schemas/PluginBase'
@@ -92775,6 +93243,402 @@ components:
                   type: boolean
                   default: true
               x-speakeasy-param-computed: true
+            principals_cache:
+              description: Configuration for the shared Kong Identity principal cache. The shared cache lets gateway nodes use each other's Kong Identity answers.
+              type: object
+              default: null
+              nullable: true
+              properties:
+                pepper:
+                  description: 'The secret key for the HMAC-SHA256 that names the entries in the shared principal cache. Use the same value on all plugin instances that share the cache. A Redis dump cannot be read back to credentials without this value. If you change the value, the shared cache starts empty.'
+                  type: string
+                  default: null
+                  minLength: 32
+                  nullable: true
+                  x-encrypted: true
+                  x-referenceable: true
+                  x-speakeasy-param-computed: false
+                redis:
+                  description: 'The Redis connection for the shared principal cache. If you do not set it, each node uses only its own cache.'
+                  type: object
+                  default: null
+                  nullable: true
+                  properties:
+                    cloud_authentication:
+                      description: Cloud auth related configs for connecting to a Cloud Provider's Redis instance.
+                      type: object
+                      default: null
+                      nullable: true
+                      properties:
+                        auth_provider:
+                          description: Auth providers to be used to authenticate to a Cloud Provider's Redis instance.
+                          type: string
+                          enum:
+                            - aws
+                            - azure
+                            - gcp
+                            - oauth
+                          x-referenceable: true
+                          x-speakeasy-unknown-values: allow
+                        aws_access_key_id:
+                          description: AWS Access Key ID to be used for authentication when `auth_provider` is set to `aws`.
+                          type: string
+                          default: null
+                          nullable: true
+                          x-encrypted: true
+                          x-referenceable: true
+                          x-speakeasy-param-computed: false
+                        aws_assume_role_arn:
+                          description: The ARN of the IAM role to assume for generating ElastiCache IAM authentication tokens.
+                          type: string
+                          default: null
+                          nullable: true
+                          x-encrypted: true
+                          x-referenceable: true
+                          x-speakeasy-param-computed: false
+                        aws_cache_name:
+                          description: The name of the AWS Elasticache cluster when `auth_provider` is set to `aws`.
+                          type: string
+                          default: null
+                          nullable: true
+                          x-referenceable: true
+                          x-speakeasy-param-computed: false
+                        aws_is_serverless:
+                          description: This flag specifies whether the cluster is serverless when auth_provider is set to `aws`.
+                          type: boolean
+                          default: true
+                        aws_region:
+                          description: The region of the AWS ElastiCache cluster when `auth_provider` is set to `aws`.
+                          type: string
+                          default: null
+                          nullable: true
+                          x-referenceable: true
+                          x-speakeasy-param-computed: false
+                        aws_role_session_name:
+                          description: The session name for the temporary credentials when assuming the IAM role.
+                          type: string
+                          default: null
+                          nullable: true
+                          x-encrypted: true
+                          x-referenceable: true
+                          x-speakeasy-param-computed: false
+                        aws_secret_access_key:
+                          description: AWS Secret Access Key to be used for authentication when `auth_provider` is set to `aws`.
+                          type: string
+                          default: null
+                          nullable: true
+                          x-encrypted: true
+                          x-referenceable: true
+                          x-speakeasy-param-computed: false
+                        azure_client_id:
+                          description: Azure Client ID to be used for authentication when `auth_provider` is set to `azure`.
+                          type: string
+                          default: null
+                          nullable: true
+                          x-encrypted: true
+                          x-referenceable: true
+                          x-speakeasy-param-computed: false
+                        azure_client_secret:
+                          description: Azure Client Secret to be used for authentication when `auth_provider` is set to `azure`.
+                          type: string
+                          default: null
+                          nullable: true
+                          x-encrypted: true
+                          x-referenceable: true
+                          x-speakeasy-param-computed: false
+                        azure_tenant_id:
+                          description: Azure Tenant ID to be used for authentication when `auth_provider` is set to `azure`.
+                          type: string
+                          default: null
+                          nullable: true
+                          x-encrypted: true
+                          x-referenceable: true
+                          x-speakeasy-param-computed: false
+                        gcp_service_account_json:
+                          description: GCP Service Account JSON to be used for authentication when `auth_provider` is set to `gcp`.
+                          type: string
+                          default: null
+                          nullable: true
+                          x-encrypted: true
+                          x-referenceable: true
+                          x-speakeasy-param-computed: false
+                        oauth:
+                          description: OAuth 2.0 client configuration used to authenticate to Redis when `auth_provider` is set to `oauth`.
+                          type: object
+                          default: null
+                          nullable: true
+                          properties:
+                            auth_method:
+                              description: Client authentication method used against the token endpoint.
+                              type: string
+                              default: client_secret_post
+                              enum:
+                                - client_secret_basic
+                                - client_secret_jwt
+                                - client_secret_post
+                              x-speakeasy-unknown-values: allow
+                            client_id:
+                              description: OAuth 2.0 client ID.
+                              type: string
+                              default: null
+                              nullable: true
+                              x-referenceable: true
+                              x-speakeasy-param-computed: false
+                            client_secret:
+                              description: OAuth 2.0 client secret.
+                              type: string
+                              default: null
+                              nullable: true
+                              x-encrypted: true
+                              x-referenceable: true
+                              x-speakeasy-param-computed: false
+                            client_secret_jwt_alg:
+                              description: Signing algorithm used for `client_secret_jwt` client authentication.
+                              type: string
+                              default: HS512
+                              enum:
+                                - HS256
+                                - HS512
+                              x-speakeasy-unknown-values: allow
+                            grant_type:
+                              description: OAuth 2.0 grant type used to request access tokens.
+                              type: string
+                              default: client_credentials
+                              enum:
+                                - client_credentials
+                                - password
+                              x-speakeasy-unknown-values: allow
+                            password:
+                              description: 'Resource owner password, used with the `password` grant type.'
+                              type: string
+                              default: null
+                              nullable: true
+                              x-encrypted: true
+                              x-referenceable: true
+                              x-speakeasy-param-computed: false
+                            redis_username:
+                              description: Static Redis ACL username sent with `AUTH <username> <token>`.
+                              type: string
+                              default: null
+                              nullable: true
+                              x-referenceable: true
+                              x-speakeasy-param-computed: false
+                            redis_username_claim:
+                              description: 'JWT claim in the access token used to derive the Redis ACL username (for example, `oid` for Microsoft Entra ID).'
+                              type: string
+                              default: null
+                              nullable: true
+                              x-speakeasy-param-computed: false
+                            scopes:
+                              description: OAuth 2.0 scopes to request.
+                              type: array
+                              items:
+                                type: string
+                              default: []
+                            ssl_verify:
+                              description: Whether to verify the TLS certificate of the token endpoint.
+                              type: boolean
+                              default: true
+                            timeout:
+                              description: 'Timeout, in milliseconds, for requests to the token endpoint.'
+                              type: integer
+                              default: 10000
+                              maximum: 2147483646
+                              minimum: 0
+                            token_endpoint:
+                              description: OAuth 2.0 token endpoint URL used to request access tokens.
+                              type: string
+                              default: null
+                              nullable: true
+                              x-speakeasy-param-computed: false
+                            token_headers:
+                              description: Additional HTTP headers to send with the token request.
+                              type: object
+                              default: null
+                              additionalProperties:
+                                type: string
+                              nullable: true
+                              x-speakeasy-param-computed: false
+                            token_post_args:
+                              description: Additional POST body arguments to send with the token request.
+                              type: object
+                              default: null
+                              additionalProperties:
+                                type: string
+                              nullable: true
+                              x-speakeasy-param-computed: false
+                            username:
+                              description: 'Resource owner username, used with the `password` grant type.'
+                              type: string
+                              default: null
+                              nullable: true
+                              x-referenceable: true
+                              x-speakeasy-param-computed: false
+                          x-speakeasy-param-computed: false
+                      x-speakeasy-param-computed: false
+                    cluster_max_redirections:
+                      description: Maximum retry attempts for redirection.
+                      type: integer
+                      default: 5
+                    cluster_nodes:
+                      description: Cluster addresses to use for Redis connections when the `redis` strategy is defined. Defining this field implies using a Redis Cluster. The minimum length of the array is 1 element.
+                      type: array
+                      items:
+                        properties:
+                          ip:
+                            description: 'A string representing a host name, such as example.com.'
+                            type: string
+                            default: 127.0.0.1
+                          port:
+                            description: 'An integer representing a port number between 0 and 65535, inclusive.'
+                            type: integer
+                            default: 6379
+                            maximum: 65535
+                            minimum: 0
+                        type: object
+                      default: null
+                      minItems: 1
+                      nullable: true
+                      x-speakeasy-param-computed: false
+                    connect_timeout:
+                      description: An integer representing a timeout in milliseconds. Must be between 0 and 2^31-2.
+                      type: integer
+                      default: 2000
+                      maximum: 2147483646
+                      minimum: 0
+                    connection_is_proxied:
+                      description: 'If the connection to Redis is proxied (e.g. Envoy), set it `true`. Set the `host` and `port` to point to the proxy address.'
+                      type: boolean
+                      default: false
+                    database:
+                      description: Database to use for the Redis connection when using the `redis` strategy
+                      type: integer
+                      default: 0
+                    host:
+                      description: 'A string representing a host name, such as example.com.'
+                      type: string
+                      default: 127.0.0.1
+                      x-referenceable: true
+                    keepalive_backlog:
+                      description: 'Limits the total number of opened connections for a pool. If the connection pool is full, connection queues above the limit go into the backlog queue. If the backlog queue is full, subsequent connect operations fail and return `nil`. Queued operations (subject to set timeouts) resume once the number of connections in the pool is less than `keepalive_pool_size`. If latency is high or throughput is low, try increasing this value. Empirically, this value is larger than `keepalive_pool_size`.'
+                      type: integer
+                      default: null
+                      maximum: 2147483646
+                      minimum: 0
+                      nullable: true
+                      x-speakeasy-param-computed: false
+                    keepalive_pool_size:
+                      description: 'The size limit for every cosocket connection pool associated with every remote server, per worker process. If neither `keepalive_pool_size` nor `keepalive_backlog` is specified, no pool is created. If `keepalive_pool_size` isn''t specified but `keepalive_backlog` is specified, then the pool uses the default value. Try to increase (e.g. 512) this value if latency is high or throughput is low.'
+                      type: integer
+                      default: 256
+                      maximum: 2147483646
+                      minimum: 1
+                    password:
+                      description: 'Password to use for Redis connections. If undefined, no AUTH commands are sent to Redis.'
+                      type: string
+                      default: null
+                      nullable: true
+                      x-encrypted: true
+                      x-referenceable: true
+                      x-speakeasy-param-computed: false
+                    port:
+                      description: 'An integer representing a port number between 0 and 65535, inclusive.'
+                      type: string
+                      default: '6379'
+                      maximum: 65535
+                      minimum: 0
+                      x-referenceable: true
+                    read_timeout:
+                      description: An integer representing a timeout in milliseconds. Must be between 0 and 2^31-2.
+                      type: integer
+                      default: 2000
+                      maximum: 2147483646
+                      minimum: 0
+                    send_timeout:
+                      description: An integer representing a timeout in milliseconds. Must be between 0 and 2^31-2.
+                      type: integer
+                      default: 2000
+                      maximum: 2147483646
+                      minimum: 0
+                    sentinel_master:
+                      description: Sentinel master to use for Redis connections. Defining this value implies using Redis Sentinel.
+                      type: string
+                      default: null
+                      nullable: true
+                      x-speakeasy-param-computed: false
+                    sentinel_nodes:
+                      description: Sentinel node addresses to use for Redis connections when the `redis` strategy is defined. Defining this field implies using a Redis Sentinel. The minimum length of the array is 1 element.
+                      type: array
+                      items:
+                        properties:
+                          host:
+                            description: 'A string representing a host name, such as example.com.'
+                            type: string
+                            default: 127.0.0.1
+                          port:
+                            description: 'An integer representing a port number between 0 and 65535, inclusive.'
+                            type: integer
+                            default: 6379
+                            maximum: 65535
+                            minimum: 0
+                        type: object
+                      default: null
+                      minItems: 1
+                      nullable: true
+                      x-speakeasy-param-computed: false
+                    sentinel_password:
+                      description: 'Sentinel password to authenticate with a Redis Sentinel instance. If undefined, no AUTH commands are sent to Redis Sentinels.'
+                      type: string
+                      default: null
+                      nullable: true
+                      x-encrypted: true
+                      x-referenceable: true
+                      x-speakeasy-param-computed: false
+                    sentinel_role:
+                      description: Sentinel role to use for Redis connections when the `redis` strategy is defined. Defining this value implies using Redis Sentinel.
+                      type: string
+                      enum:
+                        - any
+                        - master
+                        - slave
+                      x-speakeasy-unknown-values: allow
+                    sentinel_username:
+                      description: 'Sentinel username to authenticate with a Redis Sentinel instance. If undefined, ACL authentication won''t be performed. This requires Redis v6.2.0+.'
+                      type: string
+                      default: null
+                      nullable: true
+                      x-referenceable: true
+                      x-speakeasy-param-computed: false
+                    server_name:
+                      description: A string representing an SNI (server name indication) value for TLS.
+                      type: string
+                      default: null
+                      nullable: true
+                      x-referenceable: true
+                      x-speakeasy-param-computed: false
+                    ssl:
+                      description: 'If set to true, uses SSL to connect to Redis.'
+                      type: boolean
+                      default: false
+                    ssl_verify:
+                      description: 'If set to true, verifies the validity of the server SSL certificate. If setting this parameter, also configure `lua_ssl_trusted_certificate` in `kong.conf` to specify the CA (or server) certificate used by your Redis server. You may also need to configure `lua_ssl_verify_depth` accordingly.'
+                      type: boolean
+                      default: true
+                    username:
+                      description: 'Username to use for Redis connections. If undefined, ACL authentication won''t be performed. This requires Redis v6.0.0+. To be compatible with Redis v5.x.y, you can set it to `default`.'
+                      type: string
+                      default: null
+                      nullable: true
+                      x-referenceable: true
+                      x-speakeasy-param-computed: false
+                  x-speakeasy-param-computed: false
+                  x-speakeasy-transform-from-api:
+                    jq: |
+                      if has("port") then .port |= if type == "number" then tostring else . end else . end
+                  x-speakeasy-transform-to-api:
+                    jq: |
+                      if has("port") then if (.port | type) == "string" and (.port | test("^[0-9]+$")) then .port |= tonumber else . end else . end
+              x-speakeasy-param-computed: false
             realm:
               description: When authentication fails the plugin sends `WWW-Authenticate` header with `realm` attribute value.
               type: string
@@ -92828,6 +93692,9 @@ components:
         - name: redis-ce
           paths:
             - config.brute_force_protection.redis
+        - name: redis-ee
+          paths:
+            - config.principals_cache.redis
     BasicAuthWithoutParents:
       x-speakeasy-entity: GatewayBasicAuth
       type: object
@@ -94359,6 +95226,10 @@ components:
               description: 'Honor the `producer_*` delivery settings (asynchronous mode, request acks/limits/retries). Historically the Confluent plugin ignored these and always produced synchronously; this flag defaults to false to preserve that behavior. Set to true to opt into the configured producer behavior.'
               type: boolean
               default: false
+            producer_idempotent:
+              description: Prevent duplicate messages when the plugin retries a request to Kafka. Requires `producer_config_enabled` to be true and `producer_request_acks` to be `-1`.
+              type: boolean
+              default: false
             producer_request_acks:
               description: 'The number of acknowledgments the producer requires the leader to have received before considering a request complete. Allowed values: 0 for no acknowledgments; 1 for only the leader; and -1 for the full ISR (In-Sync Replica set).'
               type: integer
@@ -94388,6 +95259,20 @@ components:
               description: Time to wait for a Produce response in milliseconds.
               type: integer
               default: 2000
+            producer_transaction_timeout:
+              description: 'The maximum time in milliseconds that a transaction can stay open. After this time, Kafka aborts it. Must be greater than `producer_request_timeout`, and cannot be greater than the `transaction.max.timeout.ms` setting of the Kafka broker (900000 by default).'
+              type: integer
+              default: 10000
+              maximum: 900000
+              minimum: 1
+            producer_transactional:
+              description: 'Write the message to all topics of a request in one transaction, so that either all topics get the message or none does. Requests of one plugin instance in one worker run one after the other, and a request that waits longer than `producer_request_timeout` gets 503. Consumers must use `isolation.level=read_committed` to see only committed messages. Requires `producer_config_enabled`, `producer_idempotent`, `topics_query_arg` and `producer_async` set to `false`.'
+              type: boolean
+              default: false
+            producer_transactional_id_prefix:
+              description: The prefix of the transactional ID that the plugin uses for Kafka transactions.
+              type: string
+              default: kong-tx
             schema_registry:
               description: The plugin-global schema registry configuration. This can be overwritten by the topic configuration.
               type: object
@@ -95533,6 +96418,10 @@ components:
                     type: object
                   - description: Make an external HTTP request
                     properties:
+                      continue_on_error:
+                        description: 'Whether the node completes and continues the flow after a failed call, instead of stopping the flow with an error.'
+                        type: boolean
+                        default: false
                       input:
                         description: call node input
                         type: string
@@ -95649,6 +96538,14 @@ components:
                             minLength: 1
                             nullable: true
                             x-speakeasy-param-computed: false
+                          error:
+                            description: 'The reason the call failed. `nil` on a normal response. Keys: `kind` (either `"transport"` or `"decode"`) and `message` (a human-readable, redacted reason).'
+                            type: string
+                            default: null
+                            maxLength: 255
+                            minLength: 1
+                            nullable: true
+                            x-speakeasy-param-computed: false
                           headers:
                             description: HTTP response headers
                             type: string
@@ -95671,6 +96568,35 @@ components:
                             default: null
                             maxLength: 255
                             minLength: 1
+                            nullable: true
+                            x-speakeasy-param-computed: false
+                        x-speakeasy-param-computed: false
+                      retry:
+                        description: 'Retries for a failed call. Every transport failure retries when `count` is above 0. A transport failure can happen after the upstream already processed the request, so a retry repeats it and can duplicate its side effects. Do not enable retries for a call that is not safe to repeat.'
+                        type: object
+                        default: null
+                        nullable: true
+                        properties:
+                          count:
+                            description: The number of extra attempts to make after the first attempt.
+                            type: integer
+                            default: 0
+                            maximum: 10
+                            minimum: 0
+                          interval:
+                            description: 'The wait, in seconds, before each extra attempt.'
+                            type: number
+                            default: 0
+                            maximum: 30
+                            minimum: 0
+                          status_codes:
+                            description: 'Response status codes that trigger a retry. Transport failures always retry when `count` is above 0, whatever this lists.'
+                            type: array
+                            items:
+                              type: string
+                            default: null
+                            maxItems: 32
+                            minItems: 1
                             nullable: true
                             x-speakeasy-param-computed: false
                         x-speakeasy-param-computed: false
@@ -96309,6 +97235,14 @@ components:
                         minLength: 1
                         nullable: true
                         x-speakeasy-param-computed: false
+                      force_array_paths:
+                        description: 'Element paths that always serialize as a JSON array, even when the element occurs once. Each path is a ''/''-separated list of element names from the document root, for example ''store/product''. When ''xpath'' is set, paths start at the matched node, not the document root.'
+                        type: array
+                        items:
+                          maxLength: 256
+                          minLength: 1
+                          type: string
+                        default: []
                       input:
                         description: XML document string
                         type: string
@@ -97688,6 +98622,12 @@ components:
           default: null
           nullable: true
           properties:
+            allow_response_buffering:
+              description: 'Whether to buffer the proxied response so that response-phase plugins and the PDK can read it. When unset or false, the plugin streams the response and the response phase does not run. When true and a plugin on the route needs the response body, Kong buffers the whole response in memory and runs the response phase over it. Event-stream responses are always streamed, because they never end. Do not turn this option on for an upstream that streams its responses.'
+              type: boolean
+              default: null
+              nullable: true
+              x-speakeasy-param-computed: false
             auth_password:
               description: |-
                 The password to authenticate with, if the forward proxy is protected
@@ -97747,6 +98687,22 @@ components:
               description: 'Whether the server certificate will be verified. When ca_certificates is configured, those certificates are used for verification. Otherwise, verification uses the CA certificates specified in lua_ssl_trusted_certificate.'
               type: boolean
               default: false
+            keepalive_idle_timeout:
+              description: 'The maximum time, in milliseconds, that an upstream connection stays in the connection pool. Set `0` to close the connection after each response, which stops connection reuse. Use a low value, or `0`, when a component on the path to the upstream server drops idle connections without a TCP close. When unset, the `lua_socket_keepalive_timeout` NGINX directive decides the value.'
+              type: integer
+              default: null
+              maximum: 2147483646
+              minimum: 0
+              nullable: true
+              x-speakeasy-param-computed: false
+            keepalive_pool_size:
+              description: 'The maximum number of upstream connections that the connection pool keeps. When unset, the `lua_socket_pool_size` NGINX directive decides the value.'
+              type: integer
+              default: null
+              maximum: 2147483646
+              minimum: 1
+              nullable: true
+              x-speakeasy-param-computed: false
             proxy_scheme:
               description: The proxy scheme to use when connecting. Only `http` is supported.
               type: string
@@ -97885,10 +98841,21 @@ components:
               description: 'Unhandled errors while trying to retrieve a cache entry (such as redis down) are resolved with `Bypass`, with the request going upstream.'
               type: boolean
               default: false
+            cache_control:
+              description: 'When enabled, respect the Cache-Control behaviors defined in RFC7234.'
+              type: boolean
+              default: false
             cache_ttl:
               description: TTL in seconds of cache entities. Must be a value greater than 0.
               type: integer
               default: 300
+            content_type:
+              description: 'Upstream response content types considered cacheable. The plugin matches each specified value''s type, subtype, and parameters exactly.'
+              type: array
+              items:
+                type: string
+              default:
+                - application/json
             memory:
               type: object
               default: null
@@ -98278,6 +99245,16 @@ components:
               x-speakeasy-transform-to-api:
                 jq: |
                   if has("port") then if (.port | type) == "string" and (.port | test("^[0-9]+$")) then .port |= tonumber else . end else . end
+            response_code:
+              description: Upstream response status code considered cacheable.
+              type: array
+              items:
+                maximum: 900
+                minimum: 100
+                type: integer
+              default:
+                - 200
+              minItems: 1
             strategy:
               description: The backing data store in which to hold cached entities. Accepted value is `memory`.
               type: string
@@ -98367,6 +99344,14 @@ components:
                 - default
                 - node_quantifier
               x-speakeasy-unknown-values: allow
+            custom_key:
+              description: 'Overrides the computed rate-limiting key with a literal value for this request, regardless of `identifier`.'
+              type: string
+              default: null
+              maxLength: 256
+              minLength: 1
+              nullable: true
+              x-speakeasy-param-computed: false
             dictionary_name:
               description: The shared dictionary where counters will be stored until the next sync cycle.
               type: string
@@ -98823,6 +99808,26 @@ components:
           properties:
             id:
               type: string
+          x-speakeasy-param-computed: false
+        expressions:
+          type: object
+          default: null
+          nullable: true
+          properties:
+            custom_key:
+              type: string
+              default: null
+              maxLength: 1024
+              nullable: true
+              x-speakeasy-param-computed: false
+            limit:
+              type: array
+              items:
+                maxLength: 1024
+                type: string
+              default: null
+              nullable: true
+              x-speakeasy-param-computed: false
           x-speakeasy-param-computed: false
         name:
           const: graphql-rate-limiting-advanced
@@ -99393,6 +100398,95 @@ components:
               type: string
           x-speakeasy-param-computed: false
       x-speakeasy-entity-version: 1
+    HmacSignatureValidatorPlugin:
+      allOf:
+        - $ref: '#/components/schemas/PluginBase'
+        - $ref: '#/components/schemas/HmacSignatureValidatorPluginConfig'
+    HmacSignatureValidatorPluginConfig:
+      x-speakeasy-entity: GatewayPluginHmacSignatureValidator
+      properties:
+        config:
+          type: object
+          properties:
+            algorithm:
+              description: The HMAC algorithm that signs the request body. `hmac-sha1` is not available in FIPS mode.
+              type: string
+              enum:
+                - hmac-sha1
+                - hmac-sha224
+                - hmac-sha256
+                - hmac-sha384
+                - hmac-sha512
+              x-speakeasy-unknown-values: allow
+            hide_signature_header:
+              description: Remove the signature header from the request to the upstream service.
+              type: boolean
+              default: true
+            max_body_size:
+              description: The largest request body in bytes. The plugin returns 413 for a larger body.
+              type: integer
+              default: 1048576
+            shared_secret:
+              description: The secret key that signs the request body.
+              type: string
+              x-encrypted: true
+              x-referenceable: true
+            signature_format:
+              description: The encoding of the signature in the request header. A `hex` signature must not have a leading `0x`.
+              type: string
+              default: hex
+              enum:
+                - base64
+                - hex
+              x-speakeasy-unknown-values: allow
+            signature_header:
+              description: The request header that carries the signature.
+              type: string
+          required:
+            - algorithm
+            - shared_secret
+            - signature_header
+        name:
+          const: hmac-signature-validator
+        protocols:
+          description: A set of strings representing HTTP protocols.
+          type: array
+          items:
+            enum:
+              - grpc
+              - grpcs
+              - http
+              - https
+            type: string
+            x-speakeasy-unknown-values: allow
+          format: set
+          default:
+            - grpc
+            - grpcs
+            - http
+            - https
+        route:
+          description: 'If set, the plugin will only activate when receiving requests via the specified route. Leave unset for the plugin to activate regardless of the route being used.'
+          type: object
+          default: null
+          additionalProperties: false
+          nullable: true
+          properties:
+            id:
+              type: string
+          x-speakeasy-param-computed: false
+        service:
+          description: 'If set, the plugin will only activate when receiving requests via one of the routes belonging to the specified Service. Leave unset for the plugin to activate regardless of the Service being matched.'
+          type: object
+          default: null
+          additionalProperties: false
+          nullable: true
+          properties:
+            id:
+              type: string
+          x-speakeasy-param-computed: false
+      required:
+        - config
     HttpLogPlugin:
       allOf:
         - $ref: '#/components/schemas/PluginBase'
@@ -100202,6 +101296,10 @@ components:
               default: -1
               maximum: 2147483648
               minimum: -1
+            scan_multipart_parts:
+              description: 'Inspect the JSON parts of multipart requests. When true, the plugin parses a multipart request body and validates each part that has a JSON content type, including the parts of nested multipart bodies and the parts that have no name. The plugin does not validate the other parts. The plugin rejects a multipart body that it cannot parse safely with a 400 response in every enforcement mode.'
+              type: boolean
+              default: false
           x-speakeasy-param-computed: false
         name:
           const: json-threat-protection
@@ -100270,6 +101368,10 @@ components:
               description: 'Defines how the plugin behaves in cases where no token was found in the request. When using `strict` mode, the request requires a token to be present and subsequently raise an error if none could be found.'
               type: boolean
               default: true
+            strict_key_check:
+              description: 'Defines how the plugin behaves when the JWK algorithm doesn''t match the JWE header algorithm, or when an RSA key used with `RSA-OAEP`, `RSA-OAEP-256`, `RSA-OAEP-384`, or `RSA-OAEP-512` is smaller than 2048 bits. When `false` (default), the plugin logs a warning and continues to decrypt the token. When `true`, the plugin rejects the request with an HTTP 403 response.'
+              type: boolean
+              default: false
           required:
             - key_sets
         name:
@@ -103040,6 +104142,10 @@ components:
               default: 1
               maximum: 100
               minimum: 1
+            producer_idempotent:
+              description: Prevent duplicate messages when the plugin retries a request to Kafka. Requires `producer_request_acks` to be `-1`.
+              type: boolean
+              default: false
             producer_request_acks:
               description: 'The number of acknowledgments the producer requires the leader to have received before considering a request complete. Allowed values: 0 for no acknowledgments; 1 for only the leader; and -1 for the full ISR (In-Sync Replica set).'
               type: integer
@@ -103069,6 +104175,20 @@ components:
               description: Time to wait for a Produce response in milliseconds.
               type: integer
               default: 2000
+            producer_transaction_timeout:
+              description: 'The maximum time in milliseconds that a transaction can stay open. After this time, Kafka aborts it. Must be greater than `producer_request_timeout`, and cannot be greater than the `transaction.max.timeout.ms` setting of the Kafka broker (900000 by default).'
+              type: integer
+              default: 10000
+              maximum: 900000
+              minimum: 1
+            producer_transactional:
+              description: 'Write the message to all topics of a request in one transaction, so that either all topics get the message or none does. Requests of one plugin instance in one worker run one after the other, and a request that waits longer than `producer_request_timeout` gets 503. Consumers must use `isolation.level=read_committed` to see only committed messages. Requires `producer_idempotent`, `topics_query_arg` and `producer_async` set to `false`.'
+              type: boolean
+              default: false
+            producer_transactional_id_prefix:
+              description: The prefix of the transactional ID that the plugin uses for Kafka transactions.
+              type: string
+              default: kong-tx
             schema_registry:
               description: The plugin-global schema registry configuration. This can be overwritten by the topic configuration.
               type: object
@@ -103602,6 +104722,7 @@ components:
                   id:
                     description: A string representing a UUID (universally unique identifier).
                     type: string
+                    nullable: true
                   region:
                     type: string
                     default: null
@@ -103652,6 +104773,402 @@ components:
                   type: boolean
                   default: true
               x-speakeasy-param-computed: true
+            principals_cache:
+              description: Configuration for the shared Kong Identity principal cache. The shared cache lets gateway nodes use each other's Kong Identity answers.
+              type: object
+              default: null
+              nullable: true
+              properties:
+                pepper:
+                  description: 'The secret key for the HMAC-SHA256 that names the entries in the shared principal cache. Use the same value on all plugin instances that share the cache. A Redis dump cannot be read back to credentials without this value. If you change the value, the shared cache starts empty.'
+                  type: string
+                  default: null
+                  minLength: 32
+                  nullable: true
+                  x-encrypted: true
+                  x-referenceable: true
+                  x-speakeasy-param-computed: false
+                redis:
+                  description: 'The Redis connection for the shared principal cache. If you do not set it, each node uses only its own cache.'
+                  type: object
+                  default: null
+                  nullable: true
+                  properties:
+                    cloud_authentication:
+                      description: Cloud auth related configs for connecting to a Cloud Provider's Redis instance.
+                      type: object
+                      default: null
+                      nullable: true
+                      properties:
+                        auth_provider:
+                          description: Auth providers to be used to authenticate to a Cloud Provider's Redis instance.
+                          type: string
+                          enum:
+                            - aws
+                            - azure
+                            - gcp
+                            - oauth
+                          x-referenceable: true
+                          x-speakeasy-unknown-values: allow
+                        aws_access_key_id:
+                          description: AWS Access Key ID to be used for authentication when `auth_provider` is set to `aws`.
+                          type: string
+                          default: null
+                          nullable: true
+                          x-encrypted: true
+                          x-referenceable: true
+                          x-speakeasy-param-computed: false
+                        aws_assume_role_arn:
+                          description: The ARN of the IAM role to assume for generating ElastiCache IAM authentication tokens.
+                          type: string
+                          default: null
+                          nullable: true
+                          x-encrypted: true
+                          x-referenceable: true
+                          x-speakeasy-param-computed: false
+                        aws_cache_name:
+                          description: The name of the AWS Elasticache cluster when `auth_provider` is set to `aws`.
+                          type: string
+                          default: null
+                          nullable: true
+                          x-referenceable: true
+                          x-speakeasy-param-computed: false
+                        aws_is_serverless:
+                          description: This flag specifies whether the cluster is serverless when auth_provider is set to `aws`.
+                          type: boolean
+                          default: true
+                        aws_region:
+                          description: The region of the AWS ElastiCache cluster when `auth_provider` is set to `aws`.
+                          type: string
+                          default: null
+                          nullable: true
+                          x-referenceable: true
+                          x-speakeasy-param-computed: false
+                        aws_role_session_name:
+                          description: The session name for the temporary credentials when assuming the IAM role.
+                          type: string
+                          default: null
+                          nullable: true
+                          x-encrypted: true
+                          x-referenceable: true
+                          x-speakeasy-param-computed: false
+                        aws_secret_access_key:
+                          description: AWS Secret Access Key to be used for authentication when `auth_provider` is set to `aws`.
+                          type: string
+                          default: null
+                          nullable: true
+                          x-encrypted: true
+                          x-referenceable: true
+                          x-speakeasy-param-computed: false
+                        azure_client_id:
+                          description: Azure Client ID to be used for authentication when `auth_provider` is set to `azure`.
+                          type: string
+                          default: null
+                          nullable: true
+                          x-encrypted: true
+                          x-referenceable: true
+                          x-speakeasy-param-computed: false
+                        azure_client_secret:
+                          description: Azure Client Secret to be used for authentication when `auth_provider` is set to `azure`.
+                          type: string
+                          default: null
+                          nullable: true
+                          x-encrypted: true
+                          x-referenceable: true
+                          x-speakeasy-param-computed: false
+                        azure_tenant_id:
+                          description: Azure Tenant ID to be used for authentication when `auth_provider` is set to `azure`.
+                          type: string
+                          default: null
+                          nullable: true
+                          x-encrypted: true
+                          x-referenceable: true
+                          x-speakeasy-param-computed: false
+                        gcp_service_account_json:
+                          description: GCP Service Account JSON to be used for authentication when `auth_provider` is set to `gcp`.
+                          type: string
+                          default: null
+                          nullable: true
+                          x-encrypted: true
+                          x-referenceable: true
+                          x-speakeasy-param-computed: false
+                        oauth:
+                          description: OAuth 2.0 client configuration used to authenticate to Redis when `auth_provider` is set to `oauth`.
+                          type: object
+                          default: null
+                          nullable: true
+                          properties:
+                            auth_method:
+                              description: Client authentication method used against the token endpoint.
+                              type: string
+                              default: client_secret_post
+                              enum:
+                                - client_secret_basic
+                                - client_secret_jwt
+                                - client_secret_post
+                              x-speakeasy-unknown-values: allow
+                            client_id:
+                              description: OAuth 2.0 client ID.
+                              type: string
+                              default: null
+                              nullable: true
+                              x-referenceable: true
+                              x-speakeasy-param-computed: false
+                            client_secret:
+                              description: OAuth 2.0 client secret.
+                              type: string
+                              default: null
+                              nullable: true
+                              x-encrypted: true
+                              x-referenceable: true
+                              x-speakeasy-param-computed: false
+                            client_secret_jwt_alg:
+                              description: Signing algorithm used for `client_secret_jwt` client authentication.
+                              type: string
+                              default: HS512
+                              enum:
+                                - HS256
+                                - HS512
+                              x-speakeasy-unknown-values: allow
+                            grant_type:
+                              description: OAuth 2.0 grant type used to request access tokens.
+                              type: string
+                              default: client_credentials
+                              enum:
+                                - client_credentials
+                                - password
+                              x-speakeasy-unknown-values: allow
+                            password:
+                              description: 'Resource owner password, used with the `password` grant type.'
+                              type: string
+                              default: null
+                              nullable: true
+                              x-encrypted: true
+                              x-referenceable: true
+                              x-speakeasy-param-computed: false
+                            redis_username:
+                              description: Static Redis ACL username sent with `AUTH <username> <token>`.
+                              type: string
+                              default: null
+                              nullable: true
+                              x-referenceable: true
+                              x-speakeasy-param-computed: false
+                            redis_username_claim:
+                              description: 'JWT claim in the access token used to derive the Redis ACL username (for example, `oid` for Microsoft Entra ID).'
+                              type: string
+                              default: null
+                              nullable: true
+                              x-speakeasy-param-computed: false
+                            scopes:
+                              description: OAuth 2.0 scopes to request.
+                              type: array
+                              items:
+                                type: string
+                              default: []
+                            ssl_verify:
+                              description: Whether to verify the TLS certificate of the token endpoint.
+                              type: boolean
+                              default: true
+                            timeout:
+                              description: 'Timeout, in milliseconds, for requests to the token endpoint.'
+                              type: integer
+                              default: 10000
+                              maximum: 2147483646
+                              minimum: 0
+                            token_endpoint:
+                              description: OAuth 2.0 token endpoint URL used to request access tokens.
+                              type: string
+                              default: null
+                              nullable: true
+                              x-speakeasy-param-computed: false
+                            token_headers:
+                              description: Additional HTTP headers to send with the token request.
+                              type: object
+                              default: null
+                              additionalProperties:
+                                type: string
+                              nullable: true
+                              x-speakeasy-param-computed: false
+                            token_post_args:
+                              description: Additional POST body arguments to send with the token request.
+                              type: object
+                              default: null
+                              additionalProperties:
+                                type: string
+                              nullable: true
+                              x-speakeasy-param-computed: false
+                            username:
+                              description: 'Resource owner username, used with the `password` grant type.'
+                              type: string
+                              default: null
+                              nullable: true
+                              x-referenceable: true
+                              x-speakeasy-param-computed: false
+                          x-speakeasy-param-computed: false
+                      x-speakeasy-param-computed: false
+                    cluster_max_redirections:
+                      description: Maximum retry attempts for redirection.
+                      type: integer
+                      default: 5
+                    cluster_nodes:
+                      description: Cluster addresses to use for Redis connections when the `redis` strategy is defined. Defining this field implies using a Redis Cluster. The minimum length of the array is 1 element.
+                      type: array
+                      items:
+                        properties:
+                          ip:
+                            description: 'A string representing a host name, such as example.com.'
+                            type: string
+                            default: 127.0.0.1
+                          port:
+                            description: 'An integer representing a port number between 0 and 65535, inclusive.'
+                            type: integer
+                            default: 6379
+                            maximum: 65535
+                            minimum: 0
+                        type: object
+                      default: null
+                      minItems: 1
+                      nullable: true
+                      x-speakeasy-param-computed: false
+                    connect_timeout:
+                      description: An integer representing a timeout in milliseconds. Must be between 0 and 2^31-2.
+                      type: integer
+                      default: 2000
+                      maximum: 2147483646
+                      minimum: 0
+                    connection_is_proxied:
+                      description: 'If the connection to Redis is proxied (e.g. Envoy), set it `true`. Set the `host` and `port` to point to the proxy address.'
+                      type: boolean
+                      default: false
+                    database:
+                      description: Database to use for the Redis connection when using the `redis` strategy
+                      type: integer
+                      default: 0
+                    host:
+                      description: 'A string representing a host name, such as example.com.'
+                      type: string
+                      default: 127.0.0.1
+                      x-referenceable: true
+                    keepalive_backlog:
+                      description: 'Limits the total number of opened connections for a pool. If the connection pool is full, connection queues above the limit go into the backlog queue. If the backlog queue is full, subsequent connect operations fail and return `nil`. Queued operations (subject to set timeouts) resume once the number of connections in the pool is less than `keepalive_pool_size`. If latency is high or throughput is low, try increasing this value. Empirically, this value is larger than `keepalive_pool_size`.'
+                      type: integer
+                      default: null
+                      maximum: 2147483646
+                      minimum: 0
+                      nullable: true
+                      x-speakeasy-param-computed: false
+                    keepalive_pool_size:
+                      description: 'The size limit for every cosocket connection pool associated with every remote server, per worker process. If neither `keepalive_pool_size` nor `keepalive_backlog` is specified, no pool is created. If `keepalive_pool_size` isn''t specified but `keepalive_backlog` is specified, then the pool uses the default value. Try to increase (e.g. 512) this value if latency is high or throughput is low.'
+                      type: integer
+                      default: 256
+                      maximum: 2147483646
+                      minimum: 1
+                    password:
+                      description: 'Password to use for Redis connections. If undefined, no AUTH commands are sent to Redis.'
+                      type: string
+                      default: null
+                      nullable: true
+                      x-encrypted: true
+                      x-referenceable: true
+                      x-speakeasy-param-computed: false
+                    port:
+                      description: 'An integer representing a port number between 0 and 65535, inclusive.'
+                      type: string
+                      default: '6379'
+                      maximum: 65535
+                      minimum: 0
+                      x-referenceable: true
+                    read_timeout:
+                      description: An integer representing a timeout in milliseconds. Must be between 0 and 2^31-2.
+                      type: integer
+                      default: 2000
+                      maximum: 2147483646
+                      minimum: 0
+                    send_timeout:
+                      description: An integer representing a timeout in milliseconds. Must be between 0 and 2^31-2.
+                      type: integer
+                      default: 2000
+                      maximum: 2147483646
+                      minimum: 0
+                    sentinel_master:
+                      description: Sentinel master to use for Redis connections. Defining this value implies using Redis Sentinel.
+                      type: string
+                      default: null
+                      nullable: true
+                      x-speakeasy-param-computed: false
+                    sentinel_nodes:
+                      description: Sentinel node addresses to use for Redis connections when the `redis` strategy is defined. Defining this field implies using a Redis Sentinel. The minimum length of the array is 1 element.
+                      type: array
+                      items:
+                        properties:
+                          host:
+                            description: 'A string representing a host name, such as example.com.'
+                            type: string
+                            default: 127.0.0.1
+                          port:
+                            description: 'An integer representing a port number between 0 and 65535, inclusive.'
+                            type: integer
+                            default: 6379
+                            maximum: 65535
+                            minimum: 0
+                        type: object
+                      default: null
+                      minItems: 1
+                      nullable: true
+                      x-speakeasy-param-computed: false
+                    sentinel_password:
+                      description: 'Sentinel password to authenticate with a Redis Sentinel instance. If undefined, no AUTH commands are sent to Redis Sentinels.'
+                      type: string
+                      default: null
+                      nullable: true
+                      x-encrypted: true
+                      x-referenceable: true
+                      x-speakeasy-param-computed: false
+                    sentinel_role:
+                      description: Sentinel role to use for Redis connections when the `redis` strategy is defined. Defining this value implies using Redis Sentinel.
+                      type: string
+                      enum:
+                        - any
+                        - master
+                        - slave
+                      x-speakeasy-unknown-values: allow
+                    sentinel_username:
+                      description: 'Sentinel username to authenticate with a Redis Sentinel instance. If undefined, ACL authentication won''t be performed. This requires Redis v6.2.0+.'
+                      type: string
+                      default: null
+                      nullable: true
+                      x-referenceable: true
+                      x-speakeasy-param-computed: false
+                    server_name:
+                      description: A string representing an SNI (server name indication) value for TLS.
+                      type: string
+                      default: null
+                      nullable: true
+                      x-referenceable: true
+                      x-speakeasy-param-computed: false
+                    ssl:
+                      description: 'If set to true, uses SSL to connect to Redis.'
+                      type: boolean
+                      default: false
+                    ssl_verify:
+                      description: 'If set to true, verifies the validity of the server SSL certificate. If setting this parameter, also configure `lua_ssl_trusted_certificate` in `kong.conf` to specify the CA (or server) certificate used by your Redis server. You may also need to configure `lua_ssl_verify_depth` accordingly.'
+                      type: boolean
+                      default: true
+                    username:
+                      description: 'Username to use for Redis connections. If undefined, ACL authentication won''t be performed. This requires Redis v6.0.0+. To be compatible with Redis v5.x.y, you can set it to `default`.'
+                      type: string
+                      default: null
+                      nullable: true
+                      x-referenceable: true
+                      x-speakeasy-param-computed: false
+                  x-speakeasy-param-computed: false
+                  x-speakeasy-transform-from-api:
+                    jq: |
+                      if has("port") then .port |= if type == "number" then tostring else . end else . end
+                  x-speakeasy-transform-to-api:
+                    jq: |
+                      if has("port") then if (.port | type) == "string" and (.port | test("^[0-9]+$")) then .port |= tonumber else . end else . end
+              x-speakeasy-param-computed: false
             realm:
               description: When authentication fails the plugin sends `WWW-Authenticate` header with `realm` attribute value.
               type: string
@@ -103707,6 +105224,10 @@ components:
               type: string
           x-speakeasy-param-computed: false
       x-speakeasy-entity-version: 1
+      x-supported-partials:
+        - name: redis-ee
+          paths:
+            - config.principals_cache.redis
     KeyAuthWithoutParents:
       x-speakeasy-entity: GatewayKeyAuth
       type: object
@@ -103788,6 +105309,235 @@ components:
           - idp-keys
       additionalProperties: false
       x-speakeasy-entity-version: 1
+    KongCircuitBreakerPlugin:
+      allOf:
+        - $ref: '#/components/schemas/PluginBase'
+        - $ref: '#/components/schemas/KongCircuitBreakerPluginConfig'
+    KongCircuitBreakerPluginConfig:
+      x-speakeasy-entity: GatewayPluginKongCircuitBreaker
+      properties:
+        config:
+          description: Do not use dynamic plugin ordering to run this plugin before authentication or rate limiting. Dynamic ordering changes the access phase only. An already-open circuit then rejects the request before those plugins run. An early exit from those plugins is not a failure sample.
+          type: object
+          default: null
+          nullable: true
+          properties:
+            half_open_calls:
+              description: Number of probe requests admitted after the open period. Zero skips Half-Open and closes the circuit on the next request.
+              type: integer
+              default: 5
+              maximum: 10000
+              minimum: 0
+            half_open_failure_threshold_percent:
+              description: 'Reopen the circuit when the probe failure percentage is greater than or equal to this value. The percentage uses half_open_calls as the total, so the circuit reopens as soon as the probe failures reach it. Otherwise the circuit closes after all probe requests finish. Ignored when half_open_calls is 0.'
+              type: integer
+              default: 50
+              maximum: 100
+              minimum: 1
+            half_open_timeout_seconds:
+              description: 'Seconds to wait in Half-Open, counted from the first probe request. If the probe sample does not finish in this time, the next request closes the circuit.'
+              type: integer
+              default: 120
+              maximum: 86400
+              minimum: 1
+            identifier:
+              description: 'Which entity the circuit key uses. A global plugin instance still keys by service, so one backend cannot trip circuits for other backends. A route-level instance has one circuit with either value.'
+              type: string
+              default: service
+              enum:
+                - route
+                - service
+              x-speakeasy-unknown-values: allow
+            latency_circuit:
+              type: object
+              default: null
+              nullable: true
+              properties:
+                enabled:
+                  description: Enable this circuit. At least one circuit must be enabled.
+                  type: boolean
+                  default: false
+                failure_percentage:
+                  description: 'Open the circuit when the failure percentage of a sampling window reaches this value. Used when open_when is failure_percentage, either, or both. It is checked when the window ends, on the counts of that window. A slow response is a failure in the latency circuit.'
+                  type: number
+                  default: 10
+                  maximum: 100
+                  minimum: 1
+                max_failures:
+                  description: 'Open the circuit when the failure count in the window reaches this value. Used when open_when is max_failures, either, or both. The count is checked on each failure, except with both, which waits for the end of the window.'
+                  type: integer
+                  default: 10
+                max_upstream_ttfb_ms:
+                  description: 'A response is slow when the upstream time to first byte exceeds this value, in milliseconds. Full response time is not used, because a stream can stay open for a long time on a healthy backend.'
+                  type: integer
+                  default: 3000
+                min_samples:
+                  description: 'Minimum number of requests in a finished window before failure_percentage is checked. Leave it unset to check every window that has requests. Set it on low-traffic routes, so that a window with a few requests cannot open the circuit. It is a precondition and is not part of the percentage.'
+                  type: integer
+                  default: null
+                  nullable: true
+                  x-speakeasy-param-computed: false
+                open_when:
+                  description: 'Which thresholds can open the circuit. max_failures (default) uses only the failure count, checked on each failure. failure_percentage uses only the percentage, checked when the window ends. either opens when one of them is crossed. both opens only when both are crossed in the same window, and is checked when the window ends.'
+                  type: string
+                  default: max_failures
+                  enum:
+                    - both
+                    - either
+                    - failure_percentage
+                    - max_failures
+                  x-speakeasy-unknown-values: allow
+                recovery_period_ms:
+                  description: 'How long the circuit stays open before the next request may probe. Stored as a shared-dictionary TTL, which accepts fractions of a second.'
+                  type: integer
+                  default: 30000
+                  maximum: 86400000
+                  minimum: 100
+                sampling_window_seconds:
+                  description: 'Length of the counting window, in seconds. The counter library cannot honor a millisecond window.'
+                  type: integer
+                  default: 60
+                window_type:
+                  description: 'Sets the window to `sliding` (default) or `fixed`. A sliding window mixes in part of the previous window, so a burst that crosses the boundary can open the circuit. The count can exceed the failures in the current window. Set `fixed` to count only the current window. failure_percentage always uses whole fixed windows.'
+                  type: string
+                  default: sliding
+                  enum:
+                    - fixed
+                    - sliding
+                  x-speakeasy-unknown-values: allow
+              x-speakeasy-param-computed: false
+            policy_circuit:
+              type: object
+              default: null
+              nullable: true
+              properties:
+                enabled:
+                  description: Enable this circuit. At least one circuit must be enabled.
+                  type: boolean
+                  default: false
+                failure_percentage:
+                  description: 'Open the circuit when the failure percentage of a sampling window reaches this value. Used when open_when is failure_percentage, either, or both. It is checked when the window ends, on the counts of that window. A slow response is a failure in the latency circuit.'
+                  type: number
+                  default: 10
+                  maximum: 100
+                  minimum: 1
+                failure_types:
+                  description: 'Which outcomes count as one policy failure. A single client request increments the counter once, even if several types match.'
+                  type: array
+                  items:
+                    enum:
+                      - backend_connection_failure
+                      - backend_timeout
+                      - gateway_processing_failure
+                      - http_5xx
+                      - policy_execution_error
+                    type: string
+                    x-speakeasy-unknown-values: allow
+                  default:
+                    - backend_connection_failure
+                    - backend_timeout
+                    - gateway_processing_failure
+                    - http_5xx
+                    - policy_execution_error
+                max_failures:
+                  description: 'Open the circuit when the failure count in the window reaches this value. Used when open_when is max_failures, either, or both. The count is checked on each failure, except with both, which waits for the end of the window.'
+                  type: integer
+                  default: 20
+                min_samples:
+                  description: 'Minimum number of requests in a finished window before failure_percentage is checked. Leave it unset to check every window that has requests. Set it on low-traffic routes, so that a window with a few requests cannot open the circuit. It is a precondition and is not part of the percentage.'
+                  type: integer
+                  default: null
+                  nullable: true
+                  x-speakeasy-param-computed: false
+                open_when:
+                  description: 'Which thresholds can open the circuit. max_failures (default) uses only the failure count, checked on each failure. failure_percentage uses only the percentage, checked when the window ends. either opens when one of them is crossed. both opens only when both are crossed in the same window, and is checked when the window ends.'
+                  type: string
+                  default: max_failures
+                  enum:
+                    - both
+                    - either
+                    - failure_percentage
+                    - max_failures
+                  x-speakeasy-unknown-values: allow
+                recovery_period_ms:
+                  description: 'How long the circuit stays open before the next request may probe. Stored as a shared-dictionary TTL, which accepts fractions of a second.'
+                  type: integer
+                  default: 30000
+                  maximum: 86400000
+                  minimum: 100
+                sampling_window_seconds:
+                  description: 'Length of the counting window, in seconds. The counter library cannot honor a millisecond window.'
+                  type: integer
+                  default: 60
+                window_type:
+                  description: 'Sets the window to `sliding` (default) or `fixed`. A sliding window mixes in part of the previous window, so a burst that crosses the boundary can open the circuit. The count can exceed the failures in the current window. Set `fixed` to count only the current window. failure_percentage always uses whole fixed windows.'
+                  type: string
+                  default: sliding
+                  enum:
+                    - fixed
+                    - sliding
+                  x-speakeasy-unknown-values: allow
+              x-speakeasy-param-computed: false
+            response_body:
+              description: 'Body returned while a circuit is open when response_mode is custom. It is sent as written. When it is unset or empty, the body is empty. Ignored when response_mode is kong_default.'
+              type: string
+              default: null
+              nullable: true
+              x-speakeasy-param-computed: false
+            response_code:
+              description: Status code returned while a circuit is open.
+              type: integer
+              default: 503
+              maximum: 599
+              minimum: 400
+            response_content_type:
+              description: 'Content-Type header sent when response_mode is custom, also with an empty body. Ignored when response_mode is kong_default.'
+              type: string
+              default: application/json
+            response_mode:
+              description: How to build the response while a circuit is open. kong_default returns the standard Kong error response for response_code. custom returns response_body with response_content_type.
+              type: string
+              default: kong_default
+              enum:
+                - custom
+                - kong_default
+              x-speakeasy-unknown-values: allow
+          x-speakeasy-param-computed: false
+        name:
+          const: kong-circuit-breaker
+        protocols:
+          description: A set of strings representing HTTP protocols.
+          type: array
+          items:
+            enum:
+              - http
+              - https
+            type: string
+            x-speakeasy-unknown-values: allow
+          format: set
+          default:
+            - http
+            - https
+        route:
+          description: 'If set, the plugin will only activate when receiving requests via the specified route. Leave unset for the plugin to activate regardless of the route being used.'
+          type: object
+          default: null
+          additionalProperties: false
+          nullable: true
+          properties:
+            id:
+              type: string
+          x-speakeasy-param-computed: false
+        service:
+          description: 'If set, the plugin will only activate when receiving requests via one of the routes belonging to the specified Service. Leave unset for the plugin to activate regardless of the Service being matched.'
+          type: object
+          default: null
+          additionalProperties: false
+          nullable: true
+          properties:
+            id:
+              type: string
+          x-speakeasy-param-computed: false
     LdapAuthAdvancedPlugin:
       allOf:
         - $ref: '#/components/schemas/PluginBase'
@@ -104484,10 +106234,22 @@ components:
                     - query
                   x-speakeasy-unknown-values: allow
               x-speakeasy-param-computed: true
+            subject_advanced:
+              description: Overrides the billing subject computed from `subject` with a literal value for this request.
+              type: string
+              default: null
+              maxLength: 256
+              minLength: 1
+              nullable: true
+              x-speakeasy-param-computed: false
             timeout:
               description: Maximum time in milliseconds to wait for a response from the ingest endpoint.
               type: number
               default: 10000
+            use_cluster_proxy:
+              description: 'Send usage events through the data plane''s `proxy_server` when `cluster_use_proxy` is enabled. Only an `http://` `proxy_server` is supported.'
+              type: boolean
+              default: false
           required:
             - api_token
             - ingest_endpoint
@@ -104500,6 +106262,18 @@ components:
           properties:
             id:
               type: string
+          x-speakeasy-param-computed: false
+        expressions:
+          type: object
+          default: null
+          nullable: true
+          properties:
+            subject_advanced:
+              type: string
+              default: null
+              maxLength: 1024
+              nullable: true
+              x-speakeasy-param-computed: false
           x-speakeasy-param-computed: false
         name:
           const: metering-and-billing
@@ -106093,13 +107867,17 @@ components:
               description: Do not terminate the request if consumer mapping fails.
               type: boolean
               default: false
-            credential_claim:
-              description: 'The claim used to derive virtual credentials (e.g. to be consumed by the rate-limiting plugin), in case the consumer mapping is not used. If multiple values are set, it means the claim is inside a nested object of the token payload.'
+            credential_claims:
+              description: 'The claims used to derive a virtual credential, for example to be consumed by the rate-limiting plugin, when consumer mapping is not used. Each entry represents a claim path inside the token payload. The paths are evaluated in order, and the first matching claim is used.'
               type: array
               items:
-                type: string
+                description: 'A path of strings representing the location of the claim in a nested object. For example, to map to `account.id`, set `[ "account", "id" ]`.'
+                items:
+                  type: string
+                minItems: 1
+                type: array
               default:
-                - sub
+                - - sub
             disable_session:
               description: Disable issuing the session cookie with the specified grants.
               type: array
@@ -106683,6 +108461,61 @@ components:
               description: Configuration for Kong Identity principal hydration after token verification.
               type: object
               properties:
+                actors:
+                  description: Resolve the entities that act on behalf of the subject (for example an AI agent or a workload) as Kong Identity principals. Kong exposes them with `kong.client.get_actors()`. Requires principals.enabled.
+                  type: object
+                  default: null
+                  nullable: true
+                  properties:
+                    enabled:
+                      description: 'When true, resolve the actors named by sources after the subject principal is found.'
+                      type: boolean
+                      default: false
+                    principal_by:
+                      description: 'Custom identity name for the actor lookups. When absent, principals.principal_by applies.'
+                      type: string
+                      default: null
+                      minLength: 1
+                      nullable: true
+                      x-speakeasy-param-computed: false
+                    sources:
+                      description: Ordered list of places to find actors. The order of the sources is the order of the actors. A source that finds nothing in the token adds no actor.
+                      type: array
+                      items:
+                        properties:
+                          claim:
+                            description: Path of the claim that holds the actor identifier. Required for `claim`. Not allowed for the other types.
+                            type: array
+                            items:
+                              minLength: 1
+                              type: string
+                            default: null
+                            minItems: 1
+                            nullable: true
+                            x-speakeasy-param-computed: false
+                          max_depth:
+                            description: Maximum number of `act` levels to resolve. Used by `act_chain` only. Other source types ignore it.
+                            type: integer
+                            default: 5
+                            maximum: 10
+                            minimum: 1
+                          type:
+                            description: '`client_id` uses the client id that the plugin selected for the request. `claim` uses the value of the claim in `claim`. `act_chain` uses `act.sub`, `act.act.sub`, and so on (RFC 8693). A verified `act.iss` at a level selects the issuer of that actor lookup. A level with no `act.iss` uses the token issuer.'
+                            type: string
+                            enum:
+                              - act_chain
+                              - claim
+                              - client_id
+                            x-speakeasy-unknown-values: allow
+                        required:
+                          - type
+                        type: object
+                      default: null
+                      maxItems: 5
+                      minItems: 1
+                      nullable: true
+                      x-speakeasy-param-computed: false
+                  x-speakeasy-param-computed: false
                 directory:
                   description: The Kong Identity directory instance to look up against.
                   type: string
@@ -106695,6 +108528,25 @@ components:
                   description: 'When true (default), return 401 if fail to match a Principal in Kong Identity after token verification. When false, the request continues without authenticated_principal set.'
                   type: boolean
                   default: true
+                jit:
+                  description: 'Token claims to share with the Kong Identity principal lookup. Kong Identity, not this plugin, decides whether the claims are used: a trusted IdP with JIT provisioning enabled in Konnect maps them onto a principal provisioned just in time. By default the lookup only carries the principal claim (e.g. ''sub'') and no additional claims are shared.'
+                  type: object
+                  properties:
+                    all_claims:
+                      description: Send the full set of verified token claims with the Kong Identity principal lookup.
+                      type: boolean
+                      default: false
+                    claims:
+                      description: Send only the named token claims with the Kong Identity principal lookup. The claims are picked from the same source the principal claim is read from. Set all_claims to send every verified claim instead.
+                      type: array
+                      items:
+                        minLength: 1
+                        type: string
+                      default: null
+                      minItems: 1
+                      nullable: true
+                      x-speakeasy-param-computed: false
+                  x-speakeasy-param-computed: true
                 match_consumer:
                   description: 'If a Consumer is attached to the matched Principal in Kong Identity, load it and set it in the request context, overriding consumer_by.'
                   type: boolean
@@ -106721,6 +108573,30 @@ components:
                   nullable: true
                   x-speakeasy-param-computed: false
               x-speakeasy-param-computed: true
+            principals_cache:
+              description: Configuration for the shared Kong Identity principal cache. The shared cache lets gateway nodes use each other's Kong Identity answers.
+              type: object
+              default: null
+              nullable: true
+              properties:
+                pepper:
+                  description: 'The secret key for the HMAC-SHA256 that names the entries in the shared principal cache. Use the same value on all plugin instances that share the cache. A Redis dump cannot be read back to credentials without this value. If you change the value, the shared cache starts empty.'
+                  type: string
+                  default: null
+                  minLength: 32
+                  nullable: true
+                  x-encrypted: true
+                  x-referenceable: true
+                  x-speakeasy-param-computed: false
+                strategy:
+                  description: The storage for the shared principal cache. `redis` uses the Redis connection in `config.redis`. `off` uses only the cache of each node.
+                  type: string
+                  default: 'off'
+                  enum:
+                    - 'off'
+                    - redis
+                  x-speakeasy-unknown-values: allow
+              x-speakeasy-param-computed: false
             proof_of_possession_auth_methods_validation:
               description: 'If set to true, only the auth_methods that are compatible with Proof of Possession (PoP) can be configured when PoP is enabled. If set to false, all auth_methods will be configurable and PoP checks will be silently skipped for those auth_methods that are not compatible with PoP.'
               type: boolean
@@ -107831,6 +109707,10 @@ components:
                             nullable: true
                             x-speakeasy-param-computed: false
                         x-speakeasy-param-computed: false
+                      deny_on_mismatch:
+                        description: 'When true, a token issued by `issuer` that fails to match `conditions` is denied instead of being passed through unexchanged. Evaluated independently for this item only, with no effect on other `subject_token_issuers` items. Only allowed when this issuer is the target issuer, since `conditions` is required there and foreign-issuer items always match.'
+                        type: boolean
+                        default: false
                       issuer:
                         description: Tokens of whose iss claim matches this value will be exchanged.
                         type: string
@@ -108136,6 +110016,14 @@ components:
               description: 'Verify the cryptographic signature of tokens. Disabling this skips verification for every token source, including tokens presented directly by clients (bearer); this is insecure for that path. To trust only tokens fetched from the identity provider for specific grants, use `ignore_signature` instead, which never affects bearer tokens.'
               type: boolean
               default: true
+            credential_claim:
+              description: 'The claim used to derive virtual credentials (e.g. to be consumed by the rate-limiting plugin), in case the consumer mapping is not used. If multiple values are set, it means the claim is inside a nested object of the token payload.'
+              type: array
+              items:
+                type: string
+              default:
+                - sub
+              x-speakeasy-param-computed: true
             consumer_claim:
               description: 'The claim used for consumer mapping. If multiple values are set, it means the claim is inside a nested object of the token payload.'
               type: array
@@ -108235,6 +110123,16 @@ components:
               default: null
               nullable: true
               x-speakeasy-param-computed: false
+            client_certificate:
+              description: 'Certificate to use as the mTLS client certificate when connecting to a configured HTTPS endpoint. It applies to every signal: traces, logs, access_logs and metrics.'
+              type: object
+              default: null
+              nullable: true
+              properties:
+                id:
+                  type: string
+              x-foreign: true
+              x-speakeasy-param-computed: false
             connect_timeout:
               description: An integer representing a timeout in milliseconds. Must be between 0 and 2^31-2.
               type: integer
@@ -108279,7 +110177,7 @@ components:
               x-referenceable: true
               x-speakeasy-param-computed: false
             metrics:
-              description: 'Configuration for exporting metrics to an OTLP/HTTP endpoint. If `endpoint` is set, Kong will export metrics to the specified endpoint at the interval defined by `push_interval`.'
+              description: 'Configuration for exporting metrics to an OTLP/HTTP endpoint. If `endpoint` is set, Kong exports metrics to it every `push_interval` seconds. If `opentelemetry_metrics_workspace_isolation` is on in `kong.conf`, an instance exports only the data points of its own workspace, so use one instance per workspace. Every instance exports the data points without a `kong.workspace.name` label: node-level metrics, Metrics PDK custom metrics, and `kong.upstream.target.status` of every workspace.'
               type: object
               properties:
                 enable_ai_metrics:
@@ -108292,6 +110190,10 @@ components:
                   default: false
                 enable_consumer_attribute:
                   description: 'A boolean value that determines if `http.server.request.count`, `http.server.request.size` and `http.server.response.size` metrics should fill in the consumer attribute when available.'
+                  type: boolean
+                  default: false
+                enable_credential_attribute:
+                  description: 'A boolean value that determines if `http.server.request.count`, `http.server.request.size`, `http.server.response.size`, `gen_ai.client.token.usage` and `kong.gen_ai.llm.cost` metrics should fill in the credential attribute when available.'
                   type: boolean
                   default: false
                 enable_latency_metrics:
@@ -108316,6 +110218,12 @@ components:
                   default: null
                   nullable: true
                   x-referenceable: true
+                  x-speakeasy-param-computed: false
+                max_export_batch_size:
+                  description: 'The maximum number of data points in a batch that are exported at once. If set, the metrics are split into several requests of up to this many data points, which avoids the request being rejected by an OTLP server that limits the request body size. If it is not set, the `OTEL_METRIC_EXPORT_MAX_BATCH_SIZE` environment variable is used, and if that is not set either, all metrics are exported in one request.'
+                  type: integer
+                  default: null
+                  nullable: true
                   x-speakeasy-param-computed: false
                 push_interval:
                   description: The interval in seconds at which metrics are pushed to the OTLP server. This setting is only applicable when `endpoint` is set.
@@ -108593,7 +110501,7 @@ components:
                   type: boolean
                   default: false
                 aws_access_key_id:
-                  description: Set this if you are using an AWS provider (Bedrock) and you are authenticating using static IAM User credentials. Setting this will override the AWS_ACCESS_KEY_ID environment variable for this plugin instance.
+                  description: 'Set this if you are using an AWS provider (Bedrock) and you are authenticating using static IAM User credentials. Set it together with aws_secret_access_key. If neither is set, Kong uses the AWS default credential chain.'
                   type: string
                   default: null
                   nullable: true
@@ -108601,7 +110509,7 @@ components:
                   x-referenceable: true
                   x-speakeasy-param-computed: false
                 aws_secret_access_key:
-                  description: Set this if you are using an AWS provider (Bedrock) and you are authenticating using static IAM User credentials. Setting this will override the AWS_SECRET_ACCESS_KEY environment variable for this plugin instance.
+                  description: 'Set this if you are using an AWS provider (Bedrock) and you are authenticating using static IAM User credentials. Set it together with aws_access_key_id. If neither is set, Kong uses the AWS default credential chain.'
                   type: string
                   default: null
                   nullable: true
@@ -108915,7 +110823,7 @@ components:
                   type: boolean
                   default: false
                 aws_access_key_id:
-                  description: Set this if you are using an AWS provider (Bedrock) and you are authenticating using static IAM User credentials. Setting this will override the AWS_ACCESS_KEY_ID environment variable for this plugin instance.
+                  description: 'Set this if you are using an AWS provider (Bedrock) and you are authenticating using static IAM User credentials. Set it together with aws_secret_access_key. If neither is set, Kong uses the AWS default credential chain.'
                   type: string
                   default: null
                   nullable: true
@@ -108923,7 +110831,7 @@ components:
                   x-referenceable: true
                   x-speakeasy-param-computed: false
                 aws_secret_access_key:
-                  description: Set this if you are using an AWS provider (Bedrock) and you are authenticating using static IAM User credentials. Setting this will override the AWS_SECRET_ACCESS_KEY environment variable for this plugin instance.
+                  description: 'Set this if you are using an AWS provider (Bedrock) and you are authenticating using static IAM User credentials. Set it together with aws_access_key_id. If neither is set, Kong uses the AWS default credential chain.'
                   type: string
                   default: null
                   nullable: true
@@ -111265,11 +113173,15 @@ components:
           nullable: true
           properties:
             ai_metrics:
-              description: 'A boolean value that determines if ai metrics should be collected. If enabled, the `ai_llm_requests_total`, `ai_llm_cost_total` and `ai_llm_tokens_total` metrics will be exported.'
+              description: 'A boolean value that determines if AI metrics should be collected. If enabled, the `ai_llm_requests_total`, `ai_llm_cost_total`, and `ai_llm_tokens_total` metrics will be exported. Additionally, if AI MCP plugins are used, MCP-related metrics like `kong_ai_mcp_response_body_size_bytes`, `kong_ai_mcp_latency_ms`, and `kong_ai_mcp_error_total` will also be exported.'
               type: boolean
               default: false
             bandwidth_metrics:
               description: 'A boolean value that determines if bandwidth metrics should be collected. If enabled, `bandwidth_bytes` and `stream_sessions_total` metrics will be exported.'
+              type: boolean
+              default: false
+            config_risk_metrics:
+              description: 'A boolean value that determines if configuration risk metrics, such as `config_risk_active`, are exported on nodes where `config_risk_detection` is on. If any instance of this plugin enables it, the metrics count the findings of all workspaces. The Status API, which has no authentication, also serves them. A control plane and a node without proxy listeners read this option from the database, after their first configuration risk scan.'
               type: boolean
               default: false
             latency_metrics:
@@ -112155,7 +114067,7 @@ components:
               type: string
               default: kong_rate_limiting_counters
             disable_penalty:
-              description: 'If set to `true`, this doesn''t count denied requests (status = `429`). If set to `false`, all requests, including denied ones, are counted. This parameter only affects the `sliding` window_type.'
+              description: 'If set to `true`, the counters incremented by this instance are rolled back if the request ends up with being denied (by itself or by another instance). If set to `false`, the counters incremented by this instance are not rolled back on denial.'
               type: boolean
               default: false
             enforce_consumer_groups:
@@ -112204,6 +114116,16 @@ components:
               description: The shared dictionary where concurrency control locks are stored. The default shared dictionary is `kong_locks`. The shared dictionary should be declare in nginx-kong.conf.
               type: string
               default: kong_locks
+            missing_identifier_behavior:
+              description: 'What to do when `identifier` cannot resolve a value for the request. `ip` falls back to the client IP address. `reject` responds with `403 Forbidden` and does not count the request. `skip` lets the request through without counting it. `fixed_key` counts the request under one shared, fixed key.'
+              type: string
+              default: ip
+              enum:
+                - fixed_key
+                - ip
+                - reject
+                - skip
+              x-speakeasy-unknown-values: allow
             namespace:
               description: 'Specifies the rate-limiting namespace for this plugin instance. A namespace acts as a logical grouping for configuration and counter data used by the rate-limiting algorithm. Namespaces define how and where counter data is stored and synchronized. When multiple plugin instances share the same namespace, they also share the same rate-limiting counters and synchronization configuration. Conversely, using different namespaces ensures that each plugin instance maintains its own independent counters.'
               type: string
@@ -114932,6 +116854,14 @@ components:
               description: A boolean value that determines if the requests should be blocked as soon as one limit is being exceeded. This will block requests that are supposed to consume other limits too.
               type: boolean
               default: false
+            custom_key:
+              description: 'Overrides the computed rate-limiting key with a literal value for this request, regardless of `limit_by`.'
+              type: string
+              default: null
+              maxLength: 256
+              minLength: 1
+              nullable: true
+              x-speakeasy-param-computed: false
             fault_tolerant:
               description: 'A boolean value that determines if the requests should be proxied even if Kong has troubles connecting a third-party datastore. If `true`, requests will be proxied anyway, effectively disabling the rate-limiting function until the datastore is working again. If `false`, then the clients will see `500` errors.'
               type: boolean
@@ -115289,6 +117219,18 @@ components:
           properties:
             id:
               type: string
+          x-speakeasy-param-computed: false
+        expressions:
+          type: object
+          default: null
+          nullable: true
+          properties:
+            custom_key:
+              type: string
+              default: null
+              maxLength: 1024
+              nullable: true
+              x-speakeasy-param-computed: false
           x-speakeasy-param-computed: false
         name:
           const: response-ratelimiting
@@ -116748,6 +118690,10 @@ components:
               x-encrypted: true
               x-referenceable: true
               x-speakeasy-param-computed: false
+            require_audience_restriction:
+              description: 'Controls whether the assertion''s audience must always be verified against the configured `issuer`. When disabled (the default), an assertion whose `saml:Conditions` has no `saml:AudienceRestriction`, or an `AudienceRestriction` with no `saml:Audience` values, is still accepted and a warning is logged. When enabled, such an assertion is rejected instead.'
+              type: boolean
+              default: false
             response_digest_algorithm:
               description: 'The algorithm for verifying digest in SAML responses: - `SHA256` - `SHA1`'
               type: string
@@ -117023,6 +118969,14 @@ components:
         host:
           description: The host of the upstream server. Note that the host value is case sensitive.
           type: string
+        http_version:
+          description: 'The HTTP version used to talk to the upstream server. `2` needs an upstream that accepts HTTP/2, in cleartext with prior knowledge when the protocol is `http`. If unset, Kong uses HTTP/1.1.'
+          type: string
+          enum:
+            - '1.1'
+            - '2'
+          nullable: true
+          x-speakeasy-unknown-values: allow
         id:
           description: A string representing a UUID (universally unique identifier).
           type: string
@@ -117171,7 +119125,7 @@ components:
               type: string
               default: kong_rate_limiting_counters
             disable_penalty:
-              description: 'If set to `true`, this doesn''t count denied requests (status = `429`). If set to `false`, all requests, including denied ones, are counted. This parameter only affects the `sliding` window_type.'
+              description: 'If set to `true`, the counters incremented by this instance are rolled back if the request ends up with being denied (by itself or by another instance). If set to `false`, the counters incremented by this instance are not rolled back on denial.'
               type: boolean
               default: false
             error_code:
@@ -117700,6 +119654,14 @@ components:
           default: null
           nullable: true
           x-speakeasy-param-computed: false
+        http_version:
+          description: 'The HTTP version used to talk to the upstream server. `2` needs an upstream that accepts HTTP/2, in cleartext with prior knowledge when the protocol is `http`. If unset, Kong uses HTTP/1.1.'
+          type: string
+          enum:
+            - '1.1'
+            - '2'
+          nullable: true
+          x-speakeasy-unknown-values: allow
         id:
           description: A string representing a UUID (universally unique identifier).
           type: string
@@ -119999,6 +121961,72 @@ components:
               type: integer
               maximum: 65535
               minimum: 0
+            queue:
+              type: object
+              default: null
+              nullable: true
+              properties:
+                breaker_cooldown:
+                  description: Time in seconds the circuit breaker stays open (fast-shedding entries) before it allows a single batch through to probe whether the destination has recovered.
+                  type: number
+                  default: 60
+                  maximum: 1000000
+                  minimum: 0
+                concurrency_limit:
+                  description: The number of of queue delivery timers. -1 indicates unlimited.
+                  type: integer
+                  default: 1
+                  enum:
+                    - -1
+                    - 1
+                  x-speakeasy-unknown-values: allow
+                failure_threshold:
+                  description: Number of consecutive failed batches after which the queue opens its circuit breaker and drops entries instead of retrying. 0 disables the circuit breaker.
+                  type: integer
+                  default: 0
+                  maximum: 1000000
+                  minimum: 0
+                initial_retry_delay:
+                  description: Time in seconds before the initial retry is made for a failing batch.
+                  type: number
+                  maximum: 1000000
+                  minimum: 0.001
+                  x-speakeasy-param-computed: true
+                max_batch_size:
+                  description: Maximum number of entries that can be processed at a time.
+                  type: integer
+                  default: 1
+                  maximum: 1000000
+                  minimum: 1
+                max_bytes:
+                  description: 'Maximum number of bytes that can be waiting on a queue, requires string content.'
+                  type: integer
+                  default: null
+                  nullable: true
+                  x-speakeasy-param-computed: false
+                max_coalescing_delay:
+                  description: Maximum number of (fractional) seconds to elapse after the first entry was queued before the queue starts calling the handler.
+                  type: number
+                  default: 1
+                  maximum: 3600
+                  minimum: 0
+                max_entries:
+                  description: Maximum number of entries that can be waiting on the queue.
+                  type: integer
+                  default: 10000
+                  maximum: 1000000
+                  minimum: 1
+                max_retry_delay:
+                  description: 'Maximum time in seconds between retries, caps exponential backoff.'
+                  type: number
+                  default: 60
+                  maximum: 1000000
+                  minimum: 0.001
+                max_retry_time:
+                  description: Time in seconds before the queue gives up calling a failed handler for a batch.
+                  type: number
+                  default: 60
+              x-speakeasy-param-computed: false
             ssl_verify:
               description: 'When using TLS, this option enables verification of the certificate presented by the server.'
               type: boolean
@@ -122167,6 +124195,10 @@ components:
               description: Maximum size of the prefix. This applies to tags and attributes. This value is required if parsing is namespace-aware.
               type: integer
               default: 1024
+            scan_multipart_parts:
+              description: 'Inspect the XML parts of multipart requests. When true, the plugin parses a multipart request body and validates each part whose content type matches `checked_content_types`, including the parts of nested multipart bodies and the parts that have no name. The plugin does not reject the other parts. The plugin rejects a multipart body that it cannot parse safely with a 400 response.'
+              type: boolean
+              default: false
             text:
               description: Maximum text inside tags (counted over all adjacent text/CDATA elements combined).
               type: integer

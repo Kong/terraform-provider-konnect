@@ -1,5 +1,13 @@
 # Changelog
 
+## 3.33.0
+> Released 2026/12/22
+
+# Features
+* Add support for Kong Gateway 3.17
+    * Add support for the new Gateway 3.17 plugins `konnect_gateway_plugin_analytics_dimensions`, `konnect_gateway_plugin_hmac_signature_validator` and `konnect_gateway_plugin_kong_circuit_breaker`
+    * Add support for `http_version` in `konnect_gateway_service`
+
 ## 3.32.0
 > Released 2026/12/18
 

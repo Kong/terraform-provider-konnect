@@ -27,6 +27,7 @@ resource "konnect_gateway_plugin_json_threat_protection" "my_gatewaypluginjsonth
     max_object_entry_count            = -1
     max_object_entry_name_length      = -1
     max_string_value_length           = -1
+    scan_multipart_parts              = false
   }
   control_plane_id = "9524ec7d-36d9-465d-a8c5-83a3c9390458"
   created_at       = 6
@@ -109,6 +110,7 @@ Optional:
 - `max_object_entry_count` (Number) Max number of entries in an object. -1 means unlimited. Default: -1
 - `max_object_entry_name_length` (Number) Max string length of object name. -1 means unlimited. Default: -1
 - `max_string_value_length` (Number) Max string value length. -1 means unlimited. Default: -1
+- `scan_multipart_parts` (Boolean) Inspect the JSON parts of multipart requests. When true, the plugin parses a multipart request body and validates each part that has a JSON content type, including the parts of nested multipart bodies and the parts that have no name. The plugin does not validate the other parts. The plugin rejects a multipart body that it cannot parse safely with a 400 response in every enforcement mode. Default: false
 
 
 <a id="nestedatt--ordering"></a>
