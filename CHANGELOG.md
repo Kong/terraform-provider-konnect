@@ -1,7 +1,7 @@
 # Changelog
 
 ## 3.33.0
-> Released 2026/12/22
+> Released 2026/12/23
 
 # Features
 * Add support for Kong Gateway 3.17

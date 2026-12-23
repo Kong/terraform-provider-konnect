@@ -1,16 +1,16 @@
 lockVersion: 2.0.0
 id: 9d20c53e-7836-4ea8-88b8-a75fb7dce3a2
 management:
-  docChecksum: 040bc0c63e4caa1f240c3061ffe53a1a
+  docChecksum: d9b153f258a5a56d7a14c37956cb7b53
   docVersion: 2.0.0
   speakeasyVersion: 1.813.4
   generationVersion: 2.969.7
-  releaseVersion: 3.32.0
-  configChecksum: 41022464ca50226298de6a3c33cec4c3
+  releaseVersion: 3.33.0
+  configChecksum: 75c793a7b9fd501dd3fc3c43adbe3b29
 persistentEdits:
-  generation_id: aff3c02b-5cc0-486c-80a4-0cfb60f8bec2
-  pristine_commit_hash: 95dfb1e3dc96a790ceb448e2c9828fb2af5533a5
-  pristine_tree_hash: 3b0e800be1d53bc6a8f54b857c6aea6abd4386b2
+  generation_id: d61063af-b64f-4550-a3dd-686d0e8b74c5
+  pristine_commit_hash: 3bbf0298a7b261a0bd7ec35b9383d20377295e37
+  pristine_tree_hash: a9651a1c490b1e3f4abccb53bbf633528db31549
 features:
   terraform:
     additionalDependencies: 0.1.0
@@ -110,8 +110,8 @@ trackedFiles:
     pristine_git_object: 789a06eeee2dbb35228b4769d2ee9b62c99349b5
   examples/provider/provider.tf:
     id: 954e955c0240
-    last_write_checksum: sha1:fb9f2ae42d5d85fedb3bfa6e6e67828306b654cf
-    pristine_git_object: fc3b71fdd12ca3c228b6288914d6bbe0407b8ddd
+    last_write_checksum: sha1:3033d25c2cb1207ec76f70b2b4c4b6786cdf6780
+    pristine_git_object: 32cb25b720bbf098bfea188a015c4b5245748ef8
   examples/resources/konnect_ai_cost_attribution_plugin/import-by-string-id.tf:
     id: b83a91c83d0c
     last_write_checksum: sha1:0a5c312de597908a970eee4e157e379776137700
@@ -5894,12 +5894,12 @@ trackedFiles:
     pristine_git_object: 9a6e43c155474599249fc145660d8cb45ec59960
   internal/provider/portalapplication_resource.go:
     id: 2d0de77fcc64
-    last_write_checksum: sha1:bb5f63de69031abc5bb7ae826352f67b4c84237c
-    pristine_git_object: c8d11b82c35c3dbe44e7a37c60647eda64d95572
+    last_write_checksum: sha1:736dcef8a89b9cb528672c184531e111effff3a8
+    pristine_git_object: 1f0e7ff3c434339aa704bbdd1ffddc0e53f761c0
   internal/provider/portalapplication_resource_sdk.go:
     id: 9037b1b453e0
-    last_write_checksum: sha1:af6f9e835aff0b003310431da743f5423a08480b
-    pristine_git_object: 9585e89671ed1f574a47640ab657bb0fbd4aed4f
+    last_write_checksum: sha1:3df38e8ff263e16b00731bc5d7596af79597a900
+    pristine_git_object: 1fb5f66e0dbe8f1080a9aaff7410761c1f39a91c
   internal/provider/portalapplicationregistration_resource.go:
     id: 517fb5371fa7
     last_write_checksum: sha1:61c914ed5ed51ebe352d93447f1d9d460eee2f96
@@ -10158,8 +10158,8 @@ trackedFiles:
     pristine_git_object: 0cc33c05be457d0aa9e62887de89994dc15832e6
   internal/sdk/konnect.go:
     id: defee4f1aaf8
-    last_write_checksum: sha1:26147f9e7aa9285f53bf83b81cd55eb2a6a69944
-    pristine_git_object: fa34f74f5ad2d58013a51e74acf8b7bfb35623d5
+    last_write_checksum: sha1:e3f836464d7c2a2abdaad9e6bdcdcba38bb82e0b
+    pristine_git_object: d4cf73bd79993203fc646c31f031f9c6780095ca
   internal/sdk/mesh.go:
     id: c3f36614baba
     last_write_checksum: sha1:debb643dd2f4706132d47584ec6eaea61339bd17
@@ -16746,8 +16746,8 @@ trackedFiles:
     pristine_git_object: de1d28da6479280ab3203be3a75f921f03d9b583
   internal/sdk/models/shared/createapplicationrequest.go:
     id: d3e10c2f908b
-    last_write_checksum: sha1:01ab93e488f6cc9a49279e91b458d426e2325214
-    pristine_git_object: 486744f354184bb30eca728030ccddeb63275e65
+    last_write_checksum: sha1:db28f2d72bf09817affaea6c9ad0b5df3ad9e7a1
+    pristine_git_object: 3a71382974a852fe357f36439a818d32247d95d0
   internal/sdk/models/shared/createauditlogdestination.go:
     id: 434d66d57e95
     last_write_checksum: sha1:c8993d420ee434c828b83bb1de41342f73a63eae
